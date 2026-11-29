@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T02:54:42+09:00",
+  "generatedAt": "2026-11-30T02:59:25+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -473,13 +473,13 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-11-30T04:10:00+09:00",
+      "updatedAt": "2026-11-30T04:40:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 609,
-        "title": "data: 수집 2026-11-30 (Pickle · 현대카드 AMEX 선택서비스 3프로그램)",
-        "mergedAt": "2026-11-29T17:53:06Z",
-        "mergedAtKST": "2026-11-30 02:53"
+        "number": 613,
+        "title": "data: 검수 2026-11-30 (Pickle · KB국민카드 이벤트 10건 조건 보강 7)",
+        "mergedAt": "2026-11-29T17:59:03Z",
+        "mergedAtKST": "2026-11-30 02:59"
       },
       "runs": [
         {
@@ -3687,6 +3687,24 @@
           "queueKeys": [
             "hyundai-american-express-platinum-elite"
           ]
+        },
+        {
+          "at": "2026-11-30T04:25:00+09:00",
+          "kind": "audit",
+          "pr": 611,
+          "summary": "card-events KB 기존 이벤트 10건 conditions 보강(5)",
+          "queueKeys": [
+            "card-events:KB국민카드"
+          ]
+        },
+        {
+          "at": "2026-11-30T04:33:00+09:00",
+          "kind": "audit",
+          "pr": 613,
+          "summary": "card-events KB 기존 이벤트 10건 conditions 보강(6)",
+          "queueKeys": [
+            "card-events:KB국민카드"
+          ]
         }
       ],
       "openIssues": 155
@@ -3825,6 +3843,16 @@
   "locks": [],
   "openPRs": [
     {
+      "number": 612,
+      "title": "data: 롯데 Claude 구독료 행사 공식 상세 조건 복구",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/data-2026-11-30-lotte-claude-detail-audit",
+      "createdAtKST": "2026-11-30 02:58",
+      "area": "1파일 · data/inbox/card-events 1",
+      "url": "https://github.com/uio412-source/my-website/pull/612",
+      "draft": false
+    },
+    {
       "number": 608,
       "title": "data: 핫딜 수집 2026-11-30 02시 (Grok · 미확인 11건)",
       "agent": "Grok",
@@ -3916,6 +3944,48 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 613,
+      "title": "data: 검수 2026-11-30 (Pickle · KB국민카드 이벤트 10건 조건 보강 7)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-30-pickle13",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T17:59:03Z",
+      "mergedAtKST": "2026-11-30 02:59",
+      "createdAt": "2026-11-29T17:58:42Z",
+      "createdAtKST": "2026-11-30 02:58",
+      "area": "1파일 · data/inbox/card-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/613"
+    },
+    {
+      "number": 611,
+      "title": "data: 검수 2026-11-30 (Pickle · KB국민카드 이벤트 10건 조건 보강 6)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-30-pickle12",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T17:58:23Z",
+      "mergedAtKST": "2026-11-30 02:58",
+      "createdAt": "2026-11-29T17:58:04Z",
+      "createdAtKST": "2026-11-30 02:58",
+      "area": "1파일 · data/inbox/card-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/611"
+    },
+    {
+      "number": 610,
+      "title": "docs: 야간 수집·검수 기록·대기열·현황판 동기화 (Pickle 2026-11-30)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/night-sync-2026-11-30",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T17:55:49Z",
+      "mergedAtKST": "2026-11-30 02:55",
+      "createdAt": "2026-11-29T17:54:53Z",
+      "createdAtKST": "2026-11-30 02:54",
+      "area": "5파일 · data/ 3 · docs/ 2",
+      "files": 5,
+      "url": "https://github.com/uio412-source/my-website/pull/610"
+    },
     {
       "number": 609,
       "title": "data: 수집 2026-11-30 (Pickle · 현대카드 AMEX 선택서비스 3프로그램)",
@@ -4379,20 +4449,6 @@
       "url": "https://github.com/uio412-source/my-website/pull/576"
     },
     {
-      "number": 571,
-      "title": "data: Mr. Deal 잘못 표시된 가격 2건 철회",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/data-2026-11-30-hotdeal-price-correction",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:10:10Z",
-      "mergedAtKST": "2026-11-30 01:10",
-      "createdAt": "2026-11-29T15:59:57Z",
-      "createdAtKST": "2026-11-30 00:59",
-      "area": "1파일 · data/inbox/hot-deals 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/571"
-    },
-    {
       "number": 575,
       "title": "data: 수집 2026-11-30 (Pickle · 우리카드 상품설명서 3종)",
       "agent": "Pickle",
@@ -4419,34 +4475,6 @@
       "area": "1파일 · data/inbox/card-terms 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/574"
-    },
-    {
-      "number": 573,
-      "title": "data: 수집 2026-11-30 (Pickle · 하나카드 Mastercard/AMEX 선택서비스 5프로그램)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle14",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:06:17Z",
-      "mergedAtKST": "2026-11-30 01:06",
-      "createdAt": "2026-11-29T16:05:54Z",
-      "createdAtKST": "2026-11-30 01:05",
-      "area": "1파일 · data/inbox/brand-services 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/573"
-    },
-    {
-      "number": 570,
-      "title": "docs: 50배치 2차 22개 수집 PR 기록·대기열·현황판 동기화",
-      "agent": "Pickle",
-      "branch": "ai/pickle/sync-2026-11-30",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:54:18Z",
-      "mergedAtKST": "2026-11-30 00:54",
-      "createdAt": "2026-11-29T15:49:50Z",
-      "createdAtKST": "2026-11-30 00:49",
-      "area": "4파일 · data/ 3 · docs/ 1",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/570"
     }
   ],
   "queue": {
