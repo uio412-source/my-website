@@ -26,7 +26,7 @@
    "total": 94
   },
   "eventSources": {
-   "collected": 15,
+   "collected": 16,
    "total": 30
   }
  },
@@ -64,7 +64,7 @@
    "type": "card-events",
    "name": "우리카드",
    "url": "https://pc.wooricard.com/dcpc/yh1/bnf/bnf01/H1BNF201S00.do",
-   "lastCollected": "2026-11-28"
+   "lastCollected": "2026-11-29"
   },
   {
    "key": "card-events:하나카드",
@@ -95,18 +95,18 @@
    "lastCollected": null
   },
   {
-   "key": "card-events:발급 캐시백(네이버페이)",
+   "key": "card-events:간편결제(네이버페이)",
    "type": "card-events",
-   "name": "발급 캐시백(네이버페이)",
+   "name": "간편결제(네이버페이)",
    "url": "https://card.pay.naver.com/home/promotion",
-   "lastCollected": "2026-11-25"
+   "lastCollected": "2026-11-29"
   },
   {
-   "key": "card-events:발급 캐시백(카카오페이)",
+   "key": "card-events:간편결제(카카오페이)",
    "type": "card-events",
-   "name": "발급 캐시백(카카오페이)",
-   "url": "https://card-hub.kakaopay.com",
-   "lastCollected": null
+   "name": "간편결제(카카오페이)",
+   "url": "https://card-hub.kakaopay.com/events/current/credit",
+   "lastCollected": "2026-11-29"
   },
   {
    "key": "card-events:발급 캐시백(페이북)",

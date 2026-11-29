@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-11-29 16:02 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-11-29 17:17 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,12 @@ _자동 생성 2026-11-29 16:02 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#519](https://github.com/uio412-source/my-website/pull/519) | Grok | data: 수집 2026-11-29 (Grok · 네이버페이 19건·카카오페이 15건 카드 발급 이벤트) | 2026-11-29 17:17 | 17파일 · data/inbox/card-events 17 | 머지 |
+| [#518](https://github.com/uio412-source/my-website/pull/518) | ChatGPT | Mr. Deal: 상품권 판매 일정·할인 배너와 얼굴결제 명칭 | 2026-11-29 17:03 | 12파일 · assets/ 4 · pay/ 4 · 루트 2 외 2곳 | 머지 |
+| [#517](https://github.com/uio412-source/my-website/pull/517) | ChatGPT | Deal: Google One 한국 공식 요금제 주소 검증 허용 | 2026-11-29 17:01 | 2파일 · tools/data 2 | 머지 |
+| [#516](https://github.com/uio412-source/my-website/pull/516) | ChatGPT | Deal 핫딜알림 구축 및 Mr.Cards & Pay 이름 변경 | 2026-11-29 16:18 | 19파일 · pay/ 4 · paymorevent/ 4 · assets/ 3 외 4곳 | 머지 |
+| [#515](https://github.com/uio412-source/my-website/pull/515) | ChatGPT | data: 우리카드 11월 SUPER 해외 할인·S-OIL 캐시백 2건 | 2026-11-29 16:14 | 1파일 · data/inbox/card-events 1 | 머지 |
+| [#514](https://github.com/uio412-source/my-website/pull/514) | Grok | docs: 수집 2026-11-29 Grok 첫 회차 반영 — 대기열·Grok 기록·현황판 동기화, 잠금 … | 2026-11-29 16:03 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#513](https://github.com/uio412-source/my-website/pull/513) | Grok | data: 수집 2026-11-29 (Grok · 상품설명서 30종 + BC 페이북 이벤트 14건) | 2026-11-29 16:01 | 5파일 · data/inbox/card-terms 4 · data/inbox/card… | 머지 |
 | [#512](https://github.com/uio412-source/my-website/pull/512) | Grok | fix: 현황판 '열린 PR'에 최근 40건 밖의 오래된 열린 PR 누락 수정 | 2026-11-29 15:50 | 2파일 · tools/data 2 | 머지 |
 | [#511](https://github.com/uio412-source/my-website/pull/511) | Grok | docs: Grok 이름표 추가 — 현황판·수집 규칙·agent-notes/grok.json | 2026-11-29 15:50 | 5파일 · data/ 2 · docs/ 2 · tools/data 1 | 머지 |
@@ -55,12 +61,6 @@ _자동 생성 2026-11-29 16:02 KST · `python tools/data/agent_sync.py` · 기�
 | [#497](https://github.com/uio412-source/my-website/pull/497) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 ExK 체크 상품안내장) | 2026-11-29 14:28 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#496](https://github.com/uio412-source/my-website/pull/496) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 PAY 상품안내장) | 2026-11-29 14:26 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#495](https://github.com/uio412-source/my-website/pull/495) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 SHOPPING+ 상품안내장) | 2026-11-29 14:23 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#494](https://github.com/uio412-source/my-website/pull/494) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 7CORE 상품안내장) | 2026-11-29 14:21 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#493](https://github.com/uio412-source/my-website/pull/493) | Pickle | data: 수집 2026-11-29 (우리카드 Mastercard Platinum 선택서비스 · 공항 발레) | 2026-11-29 14:19 | 1파일 · data/inbox/brand-services 1 | 머지 |
-| [#492](https://github.com/uio412-source/my-website/pull/492) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 MILE&POINT 상품안내장) | 2026-11-29 14:18 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#491](https://github.com/uio412-source/my-website/pull/491) | Pickle | data: 수집 2026-11-29 (우리카드 상품안내장 2종 · 카드의정석2 AUTO·SHOPPER) | 2026-11-29 14:14 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#490](https://github.com/uio412-source/my-website/pull/490) | Pickle | data: 수집 2026-11-29 (우리카드 상품안내장 2종 · 카드의정석2 SOLID·ROUTINE) | 2026-11-29 14:11 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#489](https://github.com/uio412-source/my-website/pull/489) | ChatGPT | fix: 현대 MY BUSINESS M 3종 월 2만 M 공유 한도 적용 | 2026-11-29 14:05 | 2파일 · data/inbox/card-terms 1 · paymorevent/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -86,23 +86,23 @@ _지금 잠근 영역이 없습니다._
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
 - **다음 시작점** — cards `mg-15273` · brandPrograms `shinhan-mastercard-titanium`
-- **남은 카드** 279 / 1463종 · **브랜드 프로그램** todo 44 · valet-only 3 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 15 / 30곳
+- **남은 카드** 279 / 1463종 · **브랜드 프로그램** todo 44 · valet-only 3 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 16 / 30곳
 - **최근 수집일** — card-terms 2026-11-29 · brand-services 2026-11-29 · card-events 2026-11-29 · hotel-events 없음 · travel-events 2026-11-29 · card-products 2026-11-29
 
 ### 에이전트별 마지막 반영
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
-| ChatGPT | `data/agent-notes/chatgpt.json` | #510 카드 DB 전수 점검: 목록 실적 필터·정액할인 검산·설명서… | 2026-11-29 15:06 | 0건 |
+| ChatGPT | `data/agent-notes/chatgpt.json` | #518 Mr. Deal: 상품권 판매 일정·할인 배너와 얼굴결제 명칭 | 2026-11-29 17:03 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
 | Pickle | `data/agent-notes/pickle.json` | #509 docs: 수집 2026-11-29 8차 마무리 반영 — 대… | 2026-11-29 14:58 | 114건 |
-| Grok | `data/agent-notes/grok.json` | #513 data: 수집 2026-11-29 (Grok · 상품설명서… | 2026-11-29 16:01 | 7건 |
+| Grok | `data/agent-notes/grok.json` | #519 data: 수집 2026-11-29 (Grok · 네이버페이… | 2026-11-29 17:17 | 9건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 123건
+### 다시 볼 것 (open) — 124건
 
 - **2026-11-29 · Grok · MG새마을금고 체크카드(mg-15822 등)**
   - 사유: kfcc 상세 페이지가 빈 응답. mg-15273/15272/15486/15066은 Claude 열린 PR #277과 겹쳐 손대지 않음
@@ -119,6 +119,9 @@ _지금 잠근 영역이 없습니다._
 - **2026-11-29 · Grok · 오래된 문서 카드**
   - 사유: 상품설명서가 2024년 이전: nh-90000239·90000240, kj-CDR20180228001, 롯데 라스베이거스·파리·런던·햇살론·교통카드·포인트플러스 하이브리드·전자랜드·카카오뱅크 터치, bc-103132·103183, kb-04451·04918·09084, kb-04331(공통 약관만), sc-4420
   - 재시도: 2025/2026 판본이 올라오면 수집. 단종 여부는 card-products로 확인
+- **2026-11-29 · Grok · 토스페이 카드 이벤트**
+  - 사유: toss.im·pay.toss.im에 카드 이벤트 공개 목록이 없다(토스 앱 안에서만 보임). 공개된 '토스페이×카드사' 행사는 가맹점 페이지(온라인투어·Hmall·알라딘)에만 있어 인정 도메인이 아니다
+  - 재시도: 카드사 공식 이벤트 목록·상세에서 '토스페이' 행사(예: NH농협카드 홈쇼핑 프로모션 표의 'NH농협카드 X 토스페이')를 찾아 channel 토스페이로 담기
 - **2026-11-29 · Pickle · hyundai-kale2t2·kale2t3 대한항공카드 120·300**
   - 사유: 카드가 연결한 문서(c=03210·03211)가 상품설명서가 아니라 'Mastercard 프리미엄서비스 안내'(국내 공항 라운지 연 2회)임
   - 재시도: 대한항공카드 상품설명서(가이드북) 코드를 카드 상세 외 경로(상품공시실·고객센터)에서 확인
@@ -475,11 +478,14 @@ _지금 잠근 영역이 없습니다._
   - 사유: m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=… 를 셸로 받으면 연회비·전월·심의필 문자열이 0건(스크립트 렌더)
   - 재시도: 브라우저 렌더 후 상품설명서 PDF(/ATTACH/WWW/pdf/provision/…) 확인
 
-### 다른 경로로 처리 (workaround) — 16건
+### 다른 경로로 처리 (workaround) — 17건
 
 - **2026-11-29 · Grok · BC카드 이벤트(페이북)**
   - 사유: bccard.com 이벤트 목록은 페이북으로 넘어간다. GET web.paybooc.co.kr/web/evnt/lst-evnt-data?reqType=more&inqrDv=ING&pgeNo=1 이 진행 이벤트 84건 JSON을, evnt-dts 페이지의 const eventData가 상세(혜택·기간·대상·유의사항)를 준다
   - 대신 이렇게: 매 회차 이 JSON으로 신규 pybcUnifEvntNo만 비교
+- **2026-11-29 · Grok · 네이버페이·카카오페이 이벤트 데이터 경로**
+  - 사유: 두 페이지 모두 서버 렌더링 데이터로 상세가 읽힌다. 네이버: 상세 페이지 __NEXT_DATA__의 promotionDetail. 카카오: card-hub 상세 페이지의 self.__next_f 데이터 안 rewardGroup(events[]·targetCardProducts[])
+  - 대신 이렇게: docs/data-update.md 3장 '간편결제사 카드 이벤트' 표대로 매일 확인
 - **2026-11-29 · Grok · 롯데카드 '스크립트 페이지' 건너뜀 전반**
   - 사유: 롯데 카드 상세(LPCDADB_V100.lc?vtCdKndC=)는 서버 렌더링이라 curl+브라우저 UA로 상품설명 본문·심의필·제외 대상이 그대로 읽힌다. 이벤트 목록도 POST /app/LPBNFDA_A100.lc(pageNo, evnCtgSeq=9999)로 받아진다
   - 대신 이렇게: 롯데는 스크립트 사유로 건너뛰지 말고 이 경로로 수집
