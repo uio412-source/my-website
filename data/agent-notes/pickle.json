@@ -1,7 +1,7 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-11-30T02:40:00+09:00",
+ "updatedAt": "2026-11-30T09:30:00+09:00",
  "lock": null,
  "runs": [
   {
@@ -2894,6 +2894,193 @@
    "summary": "피킹률 전수 검사(merge 후 1,149종 정리본 기준): A1·A2 신규 0건, A3 8건(기존 5% 초과 카드, 한도·근거 확인 대상) 유지, C1 1건(taptap O)·C2 12건 유지. 작업트리에 card-terms.json을 merge해 만든 뒤 검사했고 docs/picking-audit.md는 덮지 않았습니다(브리프 지시).",
    "pr": null,
    "queueKeys": []
+  },
+  {
+   "at": "2026-11-30T03:05:00+09:00",
+   "kind": "collect",
+   "pr": 573,
+   "summary": "[3차 1배치] 하나카드 Mastercard Platinum 02·03·04·AMEX Platinum 01·02 선택서비스 5프로그램(호텔 발렛 16~21곳·인천공항 발렛·스카이허브 라운지)",
+   "queueKeys": [
+    "hana-mastercard-platinum-02",
+    "hana-mastercard-platinum-03",
+    "hana-mastercard-platinum-04",
+    "hana-american-express-platinum-01",
+    "hana-american-express-platinum-02"
+   ]
+  },
+  {
+   "at": "2026-11-30T03:20:00+09:00",
+   "kind": "collect",
+   "pr": 574,
+   "summary": "[3차 2배치] SC제일은행 상품설명서 2종(신세계이마트 삼성카드2·글로벌 삼성체크)",
+   "queueKeys": [
+    "sc-4420",
+    "sc-4753"
+   ]
+  },
+  {
+   "at": "2026-11-30T03:35:00+09:00",
+   "kind": "collect",
+   "pr": 575,
+   "summary": "[3차 3배치] 우리카드 3종(KREAM 신용·체크·U&I 체크+)",
+   "queueKeys": [
+    "woori-102098",
+    "woori-103117",
+    "woori-102861"
+   ]
+  },
+  {
+   "at": "2026-11-30T03:55:00+09:00",
+   "kind": "collect",
+   "pr": 576,
+   "summary": "[3차 4배치] 하나카드 체크 5종(CJ ONE·K-패스·L.PAY·HoYoverse·MULTI Any)",
+   "queueKeys": [
+    "hana-2622",
+    "hana-17034",
+    "hana-11306",
+    "hana-15005",
+    "hana-13824"
+   ]
+  },
+  {
+   "at": "2026-11-30T04:15:00+09:00",
+   "kind": "collect",
+   "pr": 577,
+   "summary": "[3차 5배치] 하나카드 체크 5종(VIVA+ Allpoint·VIVA+·금쪽이·건설올패스·국민연금증 1Q)",
+   "queueKeys": [
+    "hana-11459",
+    "hana-9049",
+    "hana-16145",
+    "hana-17307",
+    "hana-16736"
+   ]
+  },
+  {
+   "at": "2026-11-30T04:35:00+09:00",
+   "kind": "collect",
+   "pr": 578,
+   "summary": "[3차 6배치] 하나카드 체크 5종(길한통·등유나눔·리틀프렌즈·부산 동백전·해피포인트)",
+   "queueKeys": [
+    "hana-10223",
+    "hana-16351",
+    "hana-10539",
+    "hana-12954",
+    "hana-2635"
+   ]
+  },
+  {
+   "at": "2026-11-30T04:55:00+09:00",
+   "kind": "collect",
+   "pr": 579,
+   "summary": "[3차 7배치] 하나카드 4종(카카오페이 트래블로그·Young Hana ISIC·국민행복 체크·토스하나 2.0)",
+   "queueKeys": [
+    "hana-18242",
+    "hana-5545",
+    "hana-12796",
+    "hana-17668"
+   ]
+  },
+  {
+   "at": "2026-11-30T05:15:00+09:00",
+   "kind": "collect",
+   "pr": 580,
+   "summary": "[3차 8배치] 하나카드 프리미엄 5종(JADE First·First Centum·Prime·Prime 골드클럽·CLUB1 200)",
+   "queueKeys": [
+    "hana-17767",
+    "hana-17768",
+    "hana-17766",
+    "hana-19217",
+    "hana-10764"
+   ]
+  },
+  {
+   "at": "2026-11-30T05:40:00+09:00",
+   "kind": "collect",
+   "pr": 581,
+   "summary": "[3차 9배치] 삼성카드 국제브랜드 서비스 5프로그램(제주항공 Refresh Point·하나투어·THE O·3+ V2·taptap I)",
+   "queueKeys": [
+    "samsung-visa-platinum-02",
+    "samsung-visa-platinum-03",
+    "samsung-visa-infinite-02",
+    "samsung-mastercard-platinum-02",
+    "samsung-mastercard-platinum-03"
+   ]
+  },
+  {
+   "at": "2026-11-30T06:00:00+09:00",
+   "kind": "collect",
+   "pr": 582,
+   "summary": "[3차 10배치] 삼성카드 국제브랜드 서비스 4프로그램(4+ V2·지엔미+ 등 8종·Mastercard WORLD·삼성카드 1 시리즈)",
+   "queueKeys": [
+    "samsung-american-express-platinum-02",
+    "samsung-mastercard-platinum-04",
+    "samsung-mastercard-world-02",
+    "samsung-american-express-platinum-elite-02"
+   ]
+  },
+  {
+   "at": "2026-11-30T06:20:00+09:00",
+   "kind": "collect",
+   "pr": 583,
+   "summary": "[3차 11배치] 삼성카드 국제브랜드 서비스 2프로그램(THE 1 시리즈·&MILEAGE PLATINUM)",
+   "queueKeys": [
+    "samsung-american-express-platinum-elite-03",
+    "samsung-american-express-platinum-03"
+   ]
+  },
+  {
+   "at": "2026-11-30T06:45:00+09:00",
+   "kind": "collect",
+   "pr": 584,
+   "summary": "[3차 12배치] KB국민카드 상품설명서 4종(기후동행 신용·체크·노리2 학생증·금융포인트리 플래티늄)",
+   "queueKeys": [
+    "kb-04918",
+    "kb-04919",
+    "kb-07998",
+    "kb-09041"
+   ]
+  },
+  {
+   "at": "2026-11-30T07:05:00+09:00",
+   "kind": "collect",
+   "pr": 585,
+   "summary": "[3차 13배치] KB국민카드 상품설명서 3종(군인연금증·골든라이프올림·세라젬)",
+   "queueKeys": [
+    "kb-04131",
+    "kb-04451",
+    "kb-04331"
+   ]
+  },
+  {
+   "at": "2026-11-30T08:10:00+09:00",
+   "kind": "collect",
+   "pr": 586,
+   "summary": "[3차 14배치] Hilton 호텔 프로모션 2건(The Hilton Sale 아시아·태평양·사이버 세일 보너스 포인트)",
+   "queueKeys": [
+    "eventSources:hilton"
+   ]
+  },
+  {
+   "at": "2026-11-30T08:40:00+09:00",
+   "kind": "collect",
+   "pr": 587,
+   "summary": "[3차 15배치] Accor 호텔 프로모션 2건(APAC·MEA 25% 할인·미팅 2배 포인트)",
+   "queueKeys": [
+    "eventSources:accor"
+   ]
+  },
+  {
+   "at": "2026-11-30T09:20:00+09:00",
+   "kind": "collect",
+   "pr": 588,
+   "summary": "[3차 16배치] 케이뱅크 상품설명서 5종(모임·ONE K-패스·플러스·KT멤버십 더블혜택·알파카드)",
+   "queueKeys": [
+    "internet-7",
+    "internet-8",
+    "internet-9",
+    "internet-10",
+    "internet-11"
+   ]
   }
  ],
  "skipped": [
@@ -3798,6 +3985,62 @@
    "reason": "공시실 최신 등록일이 2023.07.07 판본뿐(7차 런과 동일)",
    "retry": "없음(판본 갱신 시)",
    "status": "open"
+  },
+  {
+   "target": "brandPrograms: 하나카드 Mastercard World Elite·AMEX Gold·AMEX The Platinum, NH Visa Infinite·Mastercard Platinum·World Elite",
+   "reason": "카드사가 해당 등급 안내문을 발행하지 않음. 하나 leaflet 코드는 MW(World)·MP(Platinum)·MT(Titanium)·AP(AMEX Platinum)·AE(Platinum Elite)뿐이고 AG·WE·ME 파일이 없으며, NH는 Mastercard_Platinum_250910.pdf가 World 안내문과 동일 문서",
+   "retry": "대기열 자동 산정에서 계속 todo로 남으므로 이 항목들은 수집 대상에서 제외하고 queue 자체를 정리하는 편이 낫다",
+   "status": "open",
+   "ref": "PR #573·#583"
+  },
+  {
+   "target": "수협은행 33종·전북은행 23종 카드 상품설명서",
+   "reason": "카드 상세 URL 접속이 응답 없음(000, connection refused/timeout) — 3회 시도 모두 실패",
+   "retry": "브라우저 세션으로 접속하거나 카드사 API 확인",
+   "status": "open",
+   "ref": null
+  },
+  {
+   "target": "부산은행 19종·MG새마을금고 16종·토스뱅크 4종 카드 상품설명서",
+   "reason": "부산은행 URL은 카드 목록 페이지로 혜택 표가 없고, MG·토스뱅크는 SPA(스크립트 렌더)라 정적 요청으로 혜택 데이터를 받을 수 없음",
+   "retry": "브라우저로 상세 페이지를 렌더해 읽거나 내부 API 확인",
+   "status": "open",
+   "ref": null
+  },
+  {
+   "target": "우체국예금 11종 카드 상품설명서",
+   "reason": "에버리치 삼성체크만 혜택 표·준법심의가 노출되고 나머지 11종은 혜택 영역이 스크립트로 그려지며 상품설명서 다운로드 링크도 주석 처리됨",
+   "retry": "브라우저 렌더 또는 삼성카드 쪽 상품설명서 PDF로 대체",
+   "status": "open",
+   "ref": null
+  },
+  {
+   "target": "롯데카드 5종(카카오뱅크 롯데 터치·후불하이패스Ⅱ·더케이손보·현대해상하이카·개인택시)",
+   "reason": "카드 상세의 혜택 영역이 탭·캐러셀로 그려져 정적 HTML에 없고, 브라우저에서도 탭 내용이 스냅숏에 펼쳐지지 않아 표를 확보하지 못함",
+   "retry": "브라우저에서 '혜택 모아보기' 탭을 열고 각 혜택 카드를 눌러 원문 확인",
+   "status": "open",
+   "ref": null
+  },
+  {
+   "target": "현대카드 3종(Kia Members 경차전용·대한항공카드 120·300)",
+   "reason": "카드 페이지에 혜택 요약은 있으나 상품설명서 기준일(준법심의·심의필)이 노출되지 않아 docDate를 근거 없이 정할 수 없음",
+   "retry": "상품설명서 PDF 링크를 찾아 심의필 날짜 확보 후 수집",
+   "status": "open",
+   "ref": null
+  },
+  {
+   "target": "card-events: BC카드",
+   "reason": "BC카드 진행중 이벤트 목록(`evntPgrsListInqrActn.do`)이 빈 화면으로 렌더되고 '페이북에서 확인' 안내만 노출 — 카드사 자체 이벤트는 페이북으로 이전",
+   "retry": "페이북(web.paybooc.co.kr) 이벤트 목록으로 대체 수집(11-29 Grok이 수집 완료)",
+   "status": "workaround",
+   "ref": null
+  },
+  {
+   "target": "hotel-events: IHG·Hyatt·Marriott",
+   "reason": "IHG·Hyatt 오퍼 페이지는 상시 프로모션(사이버 세일·가입 보너스)만 있고 기간이 표기된 프로모션이 없으며, Marriott은 목록에 마감일이 없어 상세를 하나씩 열어야 함",
+   "retry": "상세 페이지를 열어 stay/booking 기간이 있는 프로모션만 골라 수집",
+   "status": "open",
+   "ref": null
   }
  ]
 }

@@ -5,7 +5,7 @@
   "card-terms": "2026-11-30",
   "brand-services": "2026-11-30",
   "card-events": "2026-11-29",
-  "hotel-events": null,
+  "hotel-events": "2026-11-30",
   "travel-events": "2026-11-29",
   "card-products": "2026-11-29"
  },
@@ -15,8 +15,8 @@
  },
  "counts": {
   "cards": {
-   "done": 1296,
-   "todo": 167,
+   "done": 1337,
+   "todo": 126,
    "total": 1463
   },
   "brandPrograms": {
@@ -26,7 +26,7 @@
    "total": 94
   },
   "eventSources": {
-   "collected": 16,
+   "collected": 18,
    "total": 30
   }
  },
@@ -127,7 +127,7 @@
    "type": "hotel-events",
    "name": "Hilton",
    "url": "https://www.hilton.com/en/offers/",
-   "lastCollected": null
+   "lastCollected": "2026-11-30"
   },
   {
    "key": "hotel-events:IHG",
@@ -141,7 +141,7 @@
    "type": "hotel-events",
    "name": "Accor",
    "url": "https://all.accor.com/a/ko/deals-corner.html",
-   "lastCollected": null
+   "lastCollected": "2026-11-30"
   },
   {
    "key": "hotel-events:Hyatt",
@@ -1655,7 +1655,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-16910",
@@ -1732,7 +1732,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-17766",
@@ -1743,7 +1743,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-19217",
@@ -1754,7 +1754,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-17811",
@@ -7969,7 +7969,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/_04130__prdctOpmn_20260204.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-04404",
@@ -8431,7 +8431,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/04451__prdctOpmn_20241129.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-04417",
@@ -8464,7 +8464,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/_04918__prdctOpmn_20241125.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09169",
@@ -8640,7 +8640,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/contents/download/Terms_sheet_persnal.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09283",
@@ -9388,7 +9388,7 @@
    "termsUrl": "https://www.standardchartered.co.kr/hp/file/ap/pd/1218273_S_ShinsegaeEmart.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-311919",
@@ -11016,7 +11016,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/3/18/92b0e632-d2e5-4443-b469-6c748bb1b2a3.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104168",
@@ -11621,7 +11621,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "internet-8",
@@ -11632,7 +11632,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "internet-7",
@@ -11643,7 +11643,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "internet-11",
@@ -11654,7 +11654,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "internet-9",
@@ -11665,7 +11665,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "internet-5",
@@ -11962,7 +11962,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-17807",
@@ -13040,7 +13040,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 55,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-tre6",
@@ -13194,7 +13194,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/_04919__prdctOpmn_20241125.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-01664",
@@ -13447,7 +13447,7 @@
    "termsUrl": "https://www.standardchartered.co.kr/hp/file/ap/pd/1218278_S_ch_Global.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "sc-4239",
@@ -13975,7 +13975,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/3/18/148e507d-2f91-4f22-bd68-b64a1bf52e4b.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500101",
@@ -13997,7 +13997,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/9/9/7746308e-01f7-40c3-b5bc-570c75e177f0.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-227977",
@@ -14184,7 +14184,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-18641",
@@ -14206,7 +14206,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-17034",
@@ -14217,7 +14217,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-10209",
@@ -14239,7 +14239,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-13824",
@@ -14250,7 +14250,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-18901",
@@ -14305,7 +14305,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-9049",
@@ -14316,7 +14316,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-5471",
@@ -14349,7 +14349,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-16736",
@@ -14360,7 +14360,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-10358",
@@ -14382,7 +14382,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-10223",
@@ -14393,7 +14393,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-15428",
@@ -14448,7 +14448,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-10539",
@@ -14459,7 +14459,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-13550",
@@ -14492,7 +14492,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-2620",
@@ -14558,7 +14558,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-18062",
@@ -14624,7 +14624,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-mcsc",
@@ -14690,7 +14690,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-28",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09206",
@@ -16868,7 +16868,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/_07998__prdctOpmn_20260708.pdf",
    "lastVerified": "2026-10-05",
    "priority": -10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010510",
@@ -16967,7 +16967,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": -10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-12796",
@@ -16978,7 +16978,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": -10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-18704",
