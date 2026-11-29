@@ -1,0 +1,497 @@
+{
+ "type": "card-terms",
+ "issuer": "광주은행",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": null,
+   "queueKey": "kj-CDR20171202007",
+   "name": "국민행복카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20171202007",
+   "termsUrl": null,
+   "docDate": "2025-10-23",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불·할부 이용금액",
+   "grace": "카드 최초 발급 후 사용등록일부터 다음달 말일까지 실적 없어도 30만원 이상 구간 제공",
+   "spendExclusions": [
+    "할인받은 서비스 매출액 전체",
+    "병원·의원·조산원·산후조리원",
+    "어린이집·유치원·유아원",
+    "각종 상품권 구입",
+    "대학·대학원 등록금",
+    "각종 공과금, 지방세·국세",
+    "정부 지원금 매출",
+    "취소금액",
+    "장기카드대출(카드론)·단기카드대출(현금서비스)",
+    "각종 수수료·이자",
+    "무이자 할부 이용금액",
+    "기프트카드 구입·충전",
+    "대중교통 이용대금"
+   ],
+   "benefitExclusions": [
+    "할인받은 서비스 매출액 전체",
+    "병원·의원·조산원·산후조리원",
+    "어린이집·유치원·유아원",
+    "각종 상품권 구입",
+    "대학·대학원 등록금",
+    "각종 공과금, 지방세·국세",
+    "정부 지원금 매출",
+    "취소금액",
+    "장기카드대출(카드론)·단기카드대출(현금서비스)",
+    "각종 수수료·이자",
+    "무이자 할부 이용금액",
+    "기프트카드 구입·충전",
+    "대중교통 이용대금"
+   ],
+   "benefits": [
+    {
+     "label": "의료",
+     "place": "병·의원, 조산원, 산후조리원 업종(정부지원금 제외)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ],
+     "cap": null,
+     "capScope": null,
+     "shared": "월간 통합 캐시백 한도",
+     "limits": null,
+     "conditions": [
+      "월 2회, 최대 2만원",
+      "A-type(for Baby) 선택 시"
+     ]
+    },
+    {
+     "label": "온라인 쇼핑",
+     "place": "G마켓, 옥션, 11번가, 쿠팡, 위메프, 티몬, 보리보리",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ],
+     "cap": null,
+     "capScope": null,
+     "shared": "월간 통합 캐시백 한도",
+     "limits": null,
+     "conditions": [
+      "월 2회, 3만원 이상 승인건"
+     ]
+    },
+    {
+     "label": "커피",
+     "place": "스타벅스, 커피빈, 카페베네",
+     "value": "20%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ],
+     "cap": null,
+     "capScope": null,
+     "shared": "월간 통합 캐시백 한도",
+     "limits": null,
+     "conditions": [
+      "월 4회, 1만원 이상 승인건",
+      "상품권 구매·백화점/대형마트 입점 점포 제외"
+     ]
+    },
+    {
+     "label": "패밀리레스토랑",
+     "place": "아웃백, TGIF, VIPS",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ],
+     "cap": null,
+     "capScope": null,
+     "shared": "월간 통합 캐시백 한도",
+     "limits": null,
+     "conditions": [
+      "월 1회",
+      "백화점/대형마트 입점 점포 제외"
+     ]
+    },
+    {
+     "label": "이동통신",
+     "place": "이동통신요금 자동이체",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 1000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1,000원",
+     "conditions": [
+      "월 1회, 최초 접수분",
+      "1천원 이상 승인건"
+     ]
+    },
+    {
+     "label": "키즈할인",
+     "place": "딸기가 좋아 매장",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ],
+     "cap": null,
+     "capScope": null,
+     "shared": "월간 통합 캐시백 한도",
+     "limits": null,
+     "conditions": [
+      "일 1회, 1만원 이상 승인건"
+     ]
+    },
+    {
+     "label": "학원",
+     "place": "학원 업종(어린이집·유치원 포함, 정부지원금 제외)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ],
+     "cap": null,
+     "capScope": null,
+     "shared": "월간 통합 캐시백 한도",
+     "limits": null,
+     "conditions": [
+      "월 2회, 최대 2만원",
+      "B-type(for Children) 선택 시"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "kj-CDR20180228001",
+   "name": "광주·전남愛사랑카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20180228001",
+   "termsUrl": null,
+   "docDate": "2019-01-07",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 8000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불·할부 이용금액(30·70·150만원 구간)",
+   "grace": "카드 최초 발급 후 사용등록일부터 다음달 말일까지 전월 실적 없어도 30만원 이상 구간 제공",
+   "spendExclusions": [
+    "포인트 적립서비스를 받은 이용건(해당 매출 전체)",
+    "단기카드대출(현금서비스)·장기카드대출(카드론)",
+    "(부분)무이자 할부 이용금액",
+    "국세·지방세·공과금",
+    "대학·대학원 등록금",
+    "각종 수수료·이자·연체료·연회비",
+    "상품권·선불카드 구입·충전",
+    "취소금액",
+    "아파트관리비",
+    "스쿨뱅킹"
+   ],
+   "benefitExclusions": [
+    "단기카드대출(현금서비스)·장기카드대출(카드론)",
+    "(부분)무이자 할부 이용금액",
+    "국세·지방세·공과금",
+    "대학·대학원 등록금",
+    "각종 수수료·이자·연체료·연회비",
+    "상품권·선불카드 구입·충전",
+    "취소금액",
+    "아파트관리비",
+    "스쿨뱅킹"
+   ],
+   "benefits": [
+    {
+     "label": "기부",
+     "place": "광주·전남 지역 사회복지공동모금회(사랑의열매)",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "월간 통합적립한도",
+     "limits": "통합 한도와 별도 기부",
+     "conditions": [
+      "카드 이용금액(일시불·할부)의 0.5%를 선택 지역 명의로 기부",
+      "광주광역시·목포·나주·순천·광양·여수 등 23개 시군 선택"
+     ]
+    },
+    {
+     "label": "골프",
+     "place": "전국 모든 골프장",
+     "value": "10만원당 5,000포인트",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "월간 통합적립한도",
+     "limits": "월 최대 1만원",
+     "conditions": [
+      "월 1회, 월 최대 10,000원",
+      "건당 10만원 이상 결제만"
+     ]
+    },
+    {
+     "label": "패밀리레스토랑",
+     "place": "아웃백, TGIF, VIPS",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "월간 통합적립한도",
+     "limits": "월 최대 1만원",
+     "conditions": [
+      "월 1회, 월 최대 10,000원",
+      "3만원 이상 승인건"
+     ]
+    },
+    {
+     "label": "커피",
+     "place": "스타벅스, 카페베네, 엔제리너스, 드롭탑, 파스쿠찌",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "월간 통합적립한도",
+     "limits": "월 최대 1만원",
+     "conditions": [
+      "월 4회, 월 최대 10,000원",
+      "1만원 이상 승인건"
+     ]
+    },
+    {
+     "label": "온라인 쇼핑·예매",
+     "place": "쿠팡, 위메프, G마켓, 11번가, 옥션, 티켓링크, 인터파크",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "월간 통합적립한도",
+     "limits": "월 최대 1만원",
+     "conditions": [
+      "월 2회, 월 최대 10,000원",
+      "3만원 이상 승인건"
+     ]
+    },
+    {
+     "label": "교통",
+     "place": "대중교통(버스·지하철), 고속버스, 기차, 택시",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "월간 통합적립한도",
+     "limits": "월 최대 1만원",
+     "conditions": [
+      "월 최대 10,000원"
+     ]
+    }
+   ]
+  }
+ ]
+}
