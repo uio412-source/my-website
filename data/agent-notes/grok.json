@@ -1,7 +1,7 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-11-29T17:36:21+09:00",
+  "updatedAt": "2026-11-29T18:53:48+09:00",
   "lock": null,
   "runs": [
     {
@@ -90,9 +90,37 @@
       "pr": 522,
       "summary": "Deal 핫딜알림 첫 수집(#391 댓글 7252367416 인계, Ahn 수락). Slickdeals RSS에서 후보를 찾고 Steam 한국 스토어(cc=kr)에서 최종가·종료일을 검증해 활성 딜 9건을 data/inbox/hot-deals/2026-11-29-slickdeals-grok.json에 추가. 기존 Hades·Hades II는 가격 동일해 재제출하지 않음. validate 368 통과. 수집 전용 브랜치라 자동 병합 대상. 매시간 예약 작업은 이 PR과 별도로 상위 봇이 지시문 초안으로 등록할 예정(이 회차에서는 만들지 않음).",
       "queueKeys": []
+    },
+    {
+      "at": "2026-11-29T18:53:48+09:00",
+      "kind": "tools",
+      "pr": null,
+      "summary": "핫딜 공식 RSS 후보 수집기 구축(Ahn t288u). tools/data/hot_deals_collect.py와 테스트, 루리웹·다모앙 permalink 허용, docs/hot-deals.md 출처 표. 기본 5곳 RSS 실측 모두 HTTP 200, 후보 103건(우선 13). 에펨 430·쿨앤조이 robots 전면 금지·퀘이사존 403·딜바다 RSS 금지·알구몬 /api 금지는 수집기에서 빼 둠. inbox 가격은 쓰지 않음.",
+      "queueKeys": []
     }
   ],
   "skipped": [
+    {
+      "at": "2026-11-29",
+      "target": "퀘이사존 지름 RSS",
+      "status": "open",
+      "reason": "공식으로 보이는 RSS 주소가 Cloudflare 보안 확인 403. 우회하지 않음",
+      "retry": "공개 RSS가 로그인·도전 없이 200을 주면 그때 검토"
+    },
+    {
+      "at": "2026-11-29",
+      "target": "클리앙 알뜰구매 공식 RSS",
+      "status": "open",
+      "reason": "공식으로 보이는 /service/rss, /service/rss/jirum, /service/board/jirum/rss가 404·400. 제3자 RSS 생성기는 쓰지 않음",
+      "retry": "클리앙이 공식 보드 RSS를 열면 그 URL만 검토"
+    },
+    {
+      "at": "2026-11-29",
+      "target": "쿨앤조이 지름 RSS",
+      "status": "open",
+      "reason": "RSS는 HTTP 200이지만 robots.txt가 User-agent: * Disallow: / 이라 일반 수집기가 쓸 수 없다",
+      "retry": "robots가 일반 수집기를 허용하면 공식 RSS(https://coolenjoy.net/bbs/rss.php?bo_table=jirum)만 검토"
+    },
     {
       "at": "2026-11-29",
       "target": "G마켓 상품 페이지 최종가 확인(쿤룬 L5 등)",

@@ -89,6 +89,10 @@ class HotDealValidationTests(unittest.TestCase):
         self.assertTrue(validate(prepare(community="ppomppu")))
         self.assertEqual(validate(prepare(community="ppomppu", communityUrl="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=123")), [])
         self.assertEqual(validate(prepare(community="fmkorea", communityUrl="https://www.fmkorea.com/123")), [])
+        self.assertEqual(validate(prepare(community="ruliweb", communityUrl="https://bbs.ruliweb.com/market/board/1020/read/109462")), [])
+        self.assertTrue(validate(prepare(community="ruliweb", communityUrl="https://bbs.ruliweb.com/market/board/1020?page=1")))
+        self.assertEqual(validate(prepare(community="damoang", communityUrl="https://damoang.net/economy/83654")), [])
+        self.assertTrue(validate(prepare(community="damoang", communityUrl="https://damoang.net/free/83654")))
 
     def test_duplicate_and_expiry(self):
         self.assertEqual(len(publish(SAMPLE, when=date(2026, 11, 30))), 1)

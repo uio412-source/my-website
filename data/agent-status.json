@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T17:36:13+09:00",
+  "generatedAt": "2026-11-29T18:53:53+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-11-25T19:40:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 518,
-        "title": "Mr. Deal: 상품권 판매 일정·할인 배너와 얼굴결제 명칭",
-        "mergedAt": "2026-11-29T08:03:52Z",
-        "mergedAtKST": "2026-11-29 17:03"
+        "number": 525,
+        "title": "Mr. Deal: 온라인 서울사랑상품권 10% 별도 안내",
+        "mergedAt": "2026-11-29T09:02:31Z",
+        "mergedAtKST": "2026-11-29 18:02"
       },
       "runs": [
         {
@@ -3021,13 +3021,13 @@
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
       "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-      "updatedAt": "2026-11-29T17:35:00+09:00",
+      "updatedAt": "2026-11-29T18:53:48+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 521,
-        "title": "data: 광고성 BC 이벤트 3건 제거 (하나투어·노랑풍선·알리익스프레스)",
-        "mergedAt": "2026-11-29T08:26:35Z",
-        "mergedAtKST": "2026-11-29 17:26"
+        "number": 523,
+        "title": "docs: Deal 핫딜 첫 수집 기록과 현황판 동기화",
+        "mergedAt": "2026-11-29T08:37:58Z",
+        "mergedAtKST": "2026-11-29 17:37"
       },
       "runs": [
         {
@@ -3111,14 +3111,21 @@
           "queueKeys": []
         },
         {
-          "at": "2026-11-29T17:35:00+09:00",
+          "at": "2026-11-29T17:36:21+09:00",
           "kind": "collect",
           "pr": 522,
           "summary": "Deal 핫딜알림 첫 수집(#391 댓글 7252367416 인계, Ahn 수락). Slickdeals RSS에서 후보를 찾고 Steam 한국 스토어(cc=kr)에서 최종가·종료일을 검증해 활성 딜 9건을 data/inbox/hot-deals/2026-11-29-slickdeals-grok.json에 추가. 기존 Hades·Hades II는 가격 동일해 재제출하지 않음. validate 368 통과. 수집 전용 브랜치라 자동 병합 대상. 매시간 예약 작업은 이 PR과 별도로 상위 봇이 지시문 초안으로 등록할 예정(이 회차에서는 만들지 않음).",
           "queueKeys": []
+        },
+        {
+          "at": "2026-11-29T18:53:48+09:00",
+          "kind": "tools",
+          "pr": null,
+          "summary": "핫딜 공식 RSS 후보 수집기 구축(Ahn t288u). tools/data/hot_deals_collect.py와 테스트, 루리웹·다모앙 permalink 허용, docs/hot-deals.md 출처 표. 기본 5곳 RSS 실측 모두 HTTP 200, 후보 103건(우선 13). 에펨 430·쿨앤조이 robots 전면 금지·퀘이사존 403·딜바다 RSS 금지·알구몬 /api 금지는 수집기에서 빼 둠. inbox 가격은 쓰지 않음.",
+          "queueKeys": []
         }
       ],
-      "openIssues": 12
+      "openIssues": 15
     }
   },
   "locks": [],
@@ -3195,6 +3202,48 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 525,
+      "title": "Mr. Deal: 온라인 서울사랑상품권 10% 별도 안내",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/seoul-online-voucher-20261129",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T09:02:31Z",
+      "mergedAtKST": "2026-11-29 18:02",
+      "createdAt": "2026-11-29T09:01:52Z",
+      "createdAtKST": "2026-11-29 18:01",
+      "area": "3파일 · assets/ 2 · pay/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/525"
+    },
+    {
+      "number": 524,
+      "title": "fix: 핫딜 수집함을 기존 자동 병합에 포함",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/fix-hot-deals-automerge-20261129",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T09:01:13Z",
+      "mergedAtKST": "2026-11-29 18:01",
+      "createdAt": "2026-11-29T09:00:47Z",
+      "createdAtKST": "2026-11-29 18:00",
+      "area": "2파일 · tools/data 2",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/524"
+    },
+    {
+      "number": 523,
+      "title": "docs: Deal 핫딜 첫 수집 기록과 현황판 동기화",
+      "agent": "Grok",
+      "branch": "ai/grok/hotdeal-first-run",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T08:37:58Z",
+      "mergedAtKST": "2026-11-29 17:37",
+      "createdAt": "2026-11-29T08:36:38Z",
+      "createdAtKST": "2026-11-29 17:36",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/523"
+    },
     {
       "number": 521,
       "title": "data: 광고성 BC 이벤트 3건 제거 (하나투어·노랑풍선·알리익스프레스)",
@@ -3698,48 +3747,6 @@
       "area": "4파일 · data/ 3 · docs/ 1",
       "files": 4,
       "url": "https://github.com/uio412-source/my-website/pull/486"
-    },
-    {
-      "number": 485,
-      "title": "data: 수집 2026-11-29 (카드의정석2 상품안내장)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-29-run7-pickle6",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T04:51:25Z",
-      "mergedAtKST": "2026-11-29 13:51",
-      "createdAt": "2026-11-29T04:50:57Z",
-      "createdAtKST": "2026-11-29 13:50",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/485"
-    },
-    {
-      "number": 484,
-      "title": "data: 수집 2026-11-29 (ALL 우리카드 Premium 상품안내장)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-29-run7-pickle5",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T04:49:13Z",
-      "mergedAtKST": "2026-11-29 13:49",
-      "createdAt": "2026-11-29T04:48:45Z",
-      "createdAtKST": "2026-11-29 13:48",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/484"
-    },
-    {
-      "number": 483,
-      "title": "data: 수집 2026-11-29 (ROYAL BLUE MILEAGE 상품안내장)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-29-run7-pickle4",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T04:46:55Z",
-      "mergedAtKST": "2026-11-29 13:46",
-      "createdAt": "2026-11-29T04:46:38Z",
-      "createdAtKST": "2026-11-29 13:46",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/483"
     }
   ],
   "queue": {
@@ -3845,6 +3852,33 @@
       "status": "open",
       "reason": "상품설명서가 2024년 이전: nh-90000239·90000240, kj-CDR20180228001, 롯데 라스베이거스·파리·런던·햇살론·교통카드·포인트플러스 하이브리드·전자랜드·카카오뱅크 터치, bc-103132·103183, kb-04451·04918·09084, kb-04331(공통 약관만), sc-4420",
       "retry": "2025/2026 판본이 올라오면 수집. 단종 여부는 card-products로 확인",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-29",
+      "agent": "Grok",
+      "target": "쿨앤조이 지름 RSS",
+      "status": "open",
+      "reason": "RSS는 HTTP 200이지만 robots.txt가 User-agent: * Disallow: / 이라 일반 수집기가 쓸 수 없다",
+      "retry": "robots가 일반 수집기를 허용하면 공식 RSS(https://coolenjoy.net/bbs/rss.php?bo_table=jirum)만 검토",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-29",
+      "agent": "Grok",
+      "target": "퀘이사존 지름 RSS",
+      "status": "open",
+      "reason": "공식으로 보이는 RSS 주소가 Cloudflare 보안 확인 403. 우회하지 않음",
+      "retry": "공개 RSS가 로그인·도전 없이 200을 주면 그때 검토",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-29",
+      "agent": "Grok",
+      "target": "클리앙 알뜰구매 공식 RSS",
+      "status": "open",
+      "reason": "공식으로 보이는 /service/rss, /service/rss/jirum, /service/board/jirum/rss가 404·400. 제3자 RSS 생성기는 쓰지 않음",
+      "retry": "클리앙이 공식 보드 RSS를 열면 그 URL만 검토",
       "ref": ""
     },
     {

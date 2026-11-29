@@ -35,6 +35,8 @@ COMMUNITY_HOSTS = {
     "ppomppu": {"ppomppu.co.kr", "www.ppomppu.co.kr", "m.ppomppu.co.kr"},
     "fmkorea": {"fmkorea.com", "www.fmkorea.com", "m.fmkorea.com"},
     "slickdeals": {"slickdeals.net", "www.slickdeals.net"},
+    "ruliweb": {"bbs.ruliweb.com", "www.ruliweb.com", "m.ruliweb.com"},
+    "damoang": {"damoang.net", "www.damoang.net"},
 }
 PRODUCT_KEYS = {"itemid", "vendoritemid", "goodscode", "productid", "prdno", "sku"}
 ID = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -131,6 +133,10 @@ def community_permalink(name, value):
         return (not q and bool(re.fullmatch(r"/[1-9][0-9]*/?", u.path))) or (
             u.path == "/index.php" and set(q) == {"mid", "document_srl"} and q["mid"] == "hotdeal"
             and bool(re.fullmatch(r"[1-9][0-9]*", q["document_srl"])))
+    if name == "ruliweb":
+        return not q and bool(re.fullmatch(r"/market/board/1020/read/[1-9][0-9]*/?", u.path))
+    if name == "damoang":
+        return not q and bool(re.fullmatch(r"/economy/[1-9][0-9]*/?", u.path))
     return not q and bool(re.fullmatch(r"/f/[1-9][0-9]*(?:-[A-Za-z0-9_%-]+)?/?", u.path))
 
 
