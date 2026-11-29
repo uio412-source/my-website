@@ -1,0 +1,139 @@
+{
+  "type": "card-terms",
+  "issuer": "우리카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "woori-103496",
+      "queueKey": "woori-103496",
+      "name": "카드의정석2 ExK 체크",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103496",
+      "termsUrl": null,
+      "docDate": "2026-06-23",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용"
+      ],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일 카드별 국내 가맹점 이용실적(매출 승인일 기준)",
+      "grace": "카드 수령(사용)등록일과 사용개시일 중 빠른 날부터 다음 달 말일까지 실적 미충족 시에도 20만원 구간 서비스",
+      "spendExclusions": [
+        "무이자할부금액",
+        "정부지원금(보육료·유치원보조비·바우처)",
+        "아파트 관리비, 공공임대료·부동산임대료",
+        "대학(대학원) 등록금",
+        "국세·지방세·관세·공공요금",
+        "상품권·선불카드·기프트카드 구매 및 충전",
+        "교통카드 구매·충전, 고속버스 요금",
+        "각종 수수료와 이자, 연회비, 단기·장기카드대출, 매출취소",
+        "신차구매금액·의약품 전용몰, 해외 이용금액"
+      ],
+      "benefitExclusions": [
+        "국세·지방세·공공요금·상품권·선불카드",
+        "백화점·대형마트·면세점·공항 등 입점·임대 매장",
+        "PG·간편결제 가맹점으로 분류된 결제",
+        "커피 온라인스토어·단체주문·멤버십결제",
+        "여행: 여행사·구매대행·오픈마켓 결제"
+      ],
+      "benefits": [
+        {
+          "group": "캐시백",
+          "label": "F&B 5%",
+          "place": "메가MGC커피·컴포즈커피, GS25·CU, 배달의민족·쿠팡이츠",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 6000
+            }
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "F&B 영역별 월 캐시백 한도",
+          "limits": "영역별 월 한도, 건당 최대 1,000원",
+          "conditions": [
+            "커피는 오프라인·공식 카페앱 오더 결제만",
+            "편의점은 오프라인 일반 결제만",
+            "배달은 공식 앱 내 카드결제만"
+          ]
+        },
+        {
+          "group": "캐시백",
+          "label": "아웃백 5천원",
+          "place": "아웃백스테이크하우스",
+          "value": "5,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "tiers": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "반기별 1회(1~6월·7~12월 각 1회), 건당 5만원 이상",
+          "conditions": [
+            "전월 국내 가맹점 20만원 이상"
+          ]
+        },
+        {
+          "group": "여행",
+          "label": "여행 5%",
+          "place": "항공사 업종, 롯데·신세계·신라면세점, NOL(야놀자) 숙소",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "tiers": null,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "월 통합 5,000원, 건당 최대 1,000원",
+          "conditions": [
+            "전월 실적 조건 없음",
+            "여행사·구매대행·오픈마켓 결제 제외"
+          ]
+        },
+        {
+          "group": "공항",
+          "label": "공항 커피",
+          "place": "더라운지 공항 커피(아메리카노 1잔)",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 200000,
+          "tiers": null,
+          "cap": null,
+          "capScope": "연",
+          "limits": "연 2회, 이용권 2매 동시 사용 가능",
+          "conditions": [
+            "더라운지 앱에서 제휴카드 등록 후 이용권 발급"
+          ]
+        },
+        {
+          "group": "해외",
+          "label": "해외 ATM",
+          "place": "해외 ATM 예금인출(미국·필리핀·베트남·태국·인도네시아)",
+          "value": "환율우대 30%",
+          "valueType": "면제",
+          "minimumSpend": 0,
+          "tiers": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "예금인출 수수료 건당 500원, 국제브랜드 수수료 면제",
+          "conditions": [
+            "예금조회 수수료 건당 US$0.5",
+            "ATM 사정에 따라 현지 수수료 별도"
+          ]
+        }
+      ]
+    }
+  ]
+}
