@@ -90,13 +90,13 @@ SOURCES = (
 
 GIFT_RE = re.compile(r"상품권|기프트\s*카드|기프트코드|gift\s*card|e-?gift|월렛", re.I)
 SUB_RE = re.compile(
-    r"구독|프리미엄|youtube\s*premium|google\s*one|netflix|disney\s*\+|spotify|"
+    r"구독|유튜브\s*프리미엄|youtube\s*premium|google\s*(?:one|ai\s*(?:pro|ultra))|넷플릭스|netflix|디즈니\s*플러스|disney\s*\+|spotify|"
     r"adobe|microsoft\s*365|apple\s*(one|tv|music)|icloud|subscription",
     re.I,
 )
 ELEC_RE = re.compile(
     r"갤럭시|아이폰|아이패드|에어팟|맥북|노트북|태블릿|모니터|그래픽카드|지포스|라데온|"
-    r"ssd|nvme|키보드|마우스|이어폰|버즈|galaxy|iphone|ipad|airpods|macbook",
+    r"ssd|nvme|키보드|마우스|이어폰|버즈|헤드셋|스마트워치|galaxy|iphone|ipad|airpods|macbook|\bheadset\b|\blaptop\b|\bps5\s*pro\b",
     re.I,
 )
 HREF_RE = re.compile(r"https?://[^\s<>\"']+", re.I)
@@ -184,14 +184,14 @@ def _plain(value: str, limit: int = 350) -> str:
     return text[:limit]
 
 
-def guess_category(title: str, summary: str = "") -> str | None:
-    blob = f"{title} {summary}"
-    if GIFT_RE.search(blob):
+def guess_category(title: str) -> str | None:
+    # The description may mention a sponsor or unrelated cross-sell.
+    if GIFT_RE.search(title):
         return "gift-card"
-    if SUB_RE.search(blob):
-        return "subscription"
-    if ELEC_RE.search(blob):
+    if ELEC_RE.search(title):
         return "electronics"
+    if SUB_RE.search(title):
+        return "subscription"
     return None
 
 
@@ -251,7 +251,7 @@ def parse_rss(body: bytes, community: str, source_id: str) -> tuple[list[dict], 
             elif name in {"encoded", "content"}:
                 data["content"] = _text(child)
                 fields.add("content")
-        title = _plain(data.get("title") or "", 100)
+        title = _plain(data.get("title") or "", 1000)
         if not title:
             continue
         permalink = normalize_community_url(community, data.get("link") or data.get("guid") or "")
@@ -259,7 +259,7 @@ def parse_rss(body: bytes, community: str, source_id: str) -> tuple[list[dict], 
             continue
         blob = " ".join(filter(None, [data.get("description"), data.get("content"), data.get("title")]))
         summary = _plain(data.get("description") or data.get("content") or "", 350)
-        category = guess_category(title, summary)
+        category = guess_category(title)
         merchants = extract_merchant_urls(blob)
         published = _parse_date(data.get("pubdate") or data.get("published") or data.get("updated"))
         items.append({
@@ -271,7 +271,7 @@ def parse_rss(body: bytes, community: str, source_id: str) -> tuple[list[dict], 
             "publishedAt": published,
             "categoryGuess": category,
             "merchantUrls": merchants,
-            "priority": bool(category in {"gift-card", "electronics", "subscription"} or merchants),
+            "priority": category in hot_deals.PRIORITY_CATEGORIES,
         })
     return items, sorted(fields)
 
@@ -367,7 +367,7 @@ def format_probe(doc: dict) -> str:
 
 
 DOMESTIC_SOURCES = {"ppomppu", "ruliweb", "damoang"}
-WON_RE = re.compile(r"(?<!\d)(\d{1,3}(?:,\d{3})+|\d{4,8})\s*원")
+WON_RE = re.compile(r"(?<!\d)(\d{1,3}(?:,\d{3})+|\d{1,8})\s*원")
 MAN_RE = re.compile(r"(?<!\d)(\d+(?:\.\d+)?)\s*만\s*원")
 USD_RE = re.compile(r"\$\s*(\d{1,6}(?:,\d{3})*(?:\.\d{1,2})?)|(\d{1,6}(?:,\d{3})*(?:\.\d{1,2})?)\s*(?:달러|불|USD)\b", re.I)
 EUR_RE = re.compile(r"€\s*(\d{1,6}(?:,\d{3})*(?:\.\d{1,2})?)|(\d{1,6}(?:,\d{3})*(?:\.\d{1,2})?)\s*(?:유로|EUR)\b", re.I)
@@ -392,15 +392,46 @@ def _amounts(text: str) -> list[tuple[int | float, str]]:
     return found
 
 
+# These clauses describe a discount/condition, not a purchase price.
+NON_PRICE_RE = re.compile(
+    r"\b(?:minimum|min\.?\s+order|up\s+to|save|cash\s*back|on\s+orders?)\b|"
+    r"\boff\b(?!icial)|할인\s*(?:금액|한도)|(?:최소|이상)\s*(?:주문|구매|결제)|"
+    r"(?:원|달러|유로)\s*(?:이상|부터|대\b|할인(?!가))|"
+    r"(?:배송비|배달비|운임)\s*[:=]?\s*\d|[$€]\s*\d[\d,.]*\s*\+(?!\s*free\b)",
+    re.I,
+)
+SUMMARY_PRICE_RE = re.compile(
+    r"(?:판매가|최종가|결제액|할인가|특가|sale\s+price|final\s+price|price)"
+    r"\s*(?:[:=]|는|가)?\s*(?:[$€₩]\s*)?\d", re.I,
+)
+GIFT_FACE_RE = re.compile(r"권면가|원\s*권|face\s+value|[$€]\s*\d[\d,.]*\s+(?:\w+\s+){0,3}gift\s*card", re.I)
+GIFT_FACE_AND_PRICE_RE = re.compile(
+    r"(?P<face>[\d,.]+\s*(?:만\s*)?원)(?:\s*권)?\s*\(\s*"
+    r"(?P<price>[\d,.]+\s*(?:만\s*)?원)\s*\)\s*$",
+)
+
+
 def parse_posted_price(title: str, summary: str = "") -> tuple[int | float, str] | None:
-    """Best-effort posted price. Amounts in the title win over the body."""
-    found = _amounts(title) or _amounts(summary)
-    if not found:
+    """Return a single posted price only; ambiguous offers need manual review."""
+    title_amounts = list(dict.fromkeys(_amounts(title)))
+    source = title if title_amounts else summary
+    if NON_PRICE_RE.search(source) or (not title_amounts and NON_PRICE_RE.search(title)):
         return None
-    price, currency = found[-1]
-    if not hot_deals.valid_price(price, currency):
+    found = title_amounts or list(dict.fromkeys(_amounts(summary)))
+    if not title_amounts and not SUMMARY_PRICE_RE.search(summary or ""):
         return None
-    return price, currency
+    if len(found) == 1 and GIFT_RE.search(title) and GIFT_FACE_RE.search(source):
+        return None
+    if len(found) == 2 and title_amounts and GIFT_RE.search(title):
+        match = GIFT_FACE_AND_PRICE_RE.search(title)
+        if match and _amounts(match["face"]) + _amounts(match["price"]) == found:
+            face, price = found
+            if price[0] < face[0]:
+                found = [price]
+    if len(found) != 1:
+        return None
+    price, currency = found[0]
+    return (price, currency) if hot_deals.valid_price(price, currency) else None
 
 
 def deal_id(candidate: dict) -> str | None:
@@ -447,12 +478,13 @@ def _region_note(candidate: dict, currency: str) -> str:
 
 
 def candidate_to_deal(candidate: dict, today: str, *, existing_ids=None, existing_posts=None) -> dict | None:
-    title = _plain(candidate.get("title") or "", 100)
+    source_title = candidate.get("title") or ""
+    title = _plain(source_title, 100)
     if not hot_deals.plain(title, 2, 100):
         return None
     if hot_deals.is_game_deal(title, candidate.get("summary") or "", " ".join(candidate.get("merchantUrls") or [])):
         return None
-    posted = parse_posted_price(title, candidate.get("summary") or "")
+    posted = parse_posted_price(source_title, candidate.get("summary") or "")
     if not posted:
         return None
     price, currency = posted
@@ -474,9 +506,7 @@ def candidate_to_deal(candidate: dict, today: str, *, existing_ids=None, existin
     summary = _plain(f"{note} {snippet}".strip(), 350)
     if not hot_deals.plain(summary, 2, 350):
         summary = note
-    category = candidate.get("categoryGuess") or "other"
-    if category not in hot_deals.CATEGORIES:
-        category = "other"
+    category = guess_category(source_title) or "other"
     return {
         "id": key,
         "title": title,
@@ -502,8 +532,10 @@ def emit_inbox(doc: dict, *, inbox_dir: Path | None = None, prefer_domestic: boo
     chosen: list[dict] = []
     skipped_game = skipped_price = skipped_dup = skipped_overseas = 0
     rows = list(doc.get("candidates") or [])
-    if prefer_domestic:
-        rows = [row for row in rows if is_domestic(row)] + [row for row in rows if not is_domestic(row)]
+    rows.sort(key=lambda row: (
+        guess_category(row.get("title") or "") in hot_deals.PRIORITY_CATEGORIES,
+        row.get("publishedAt") or "",
+    ), reverse=True)
     for candidate in rows:
         if prefer_domestic and not is_domestic(candidate):
             skipped_overseas += 1

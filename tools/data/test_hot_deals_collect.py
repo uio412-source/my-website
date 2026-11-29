@@ -165,6 +165,48 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(collect.guess_category("에어팟 프로"), "electronics")
         self.assertIsNone(collect.guess_category("햇반 12개"))
 
+    def test_price_condition_and_multi_item_regressions(self):
+        for title, body in [
+            ("Uber Eats $6.90 Off $15+ (Valid thru 11/30)", "Courtesy of Netflix"),
+            ("Uber Eats app offer", "$15 minimum order"),
+            ("[버거킹] 와퍼주니어 2900원 & 롱치킨버거 3500원 (11/30~12/13)", ""),
+            ("주문 할인 안내", "2,000원 할인"),
+            ("이어폰 9,900원 + 배송비 3,000원", ""),
+            ("키보드 9,900원부터", ""),
+            ("네이버페이 상품권 5만원권", ""),
+            ("$100 Apple Gift Card Deal", ""),
+            ("상품 설명", "본 가격 외 사은품은 19,900원 상당"),
+        ]:
+            with self.subTest(title=title, body=body):
+                self.assertIsNone(collect.parse_posted_price(title, body))
+        self.assertEqual(collect.parse_posted_price("버즈 공지", "판매가: 99,900원"), (99900, "KRW"))
+        self.assertEqual(collect.parse_posted_price("AirPods $99.99 + Free Shipping"), (99.99, "USD"))
+        self.assertEqual(collect.parse_posted_price("갤럭시 버즈 99,000원 (쿠폰 적용)"), (99000, "KRW"))
+        self.assertEqual(collect.parse_posted_price("네이버페이 상품권 5만원권 (47,500원)"), (47500, "KRW"))
+
+    def test_category_uses_product_title_only(self):
+        self.assertIsNone(collect.guess_category("Uber Eats offer"))
+        self.assertIsNone(collect.guess_category("프리미엄 햇반"))
+        self.assertEqual(collect.guess_category("갤럭시 버즈"), "electronics")
+        self.assertEqual(collect.guess_category("Google AI Pro 1년"), "subscription")
+
+    def test_priority_category_beats_recency_and_then_prefers_newer_posts(self):
+        base = {"summary": "", "source": "damoang", "community": "damoang", "merchantUrls": []}
+        older = "2026-11-29T01:00:00+09:00"
+        newer = "2026-11-29T05:00:00+09:00"
+        rows = [
+            dict(base, title="햇반 12개 9,900원", communityUrl="https://damoang.net/economy/1",
+                 publishedAt=newer, priority=True, categoryGuess="subscription"),
+            dict(base, title="갤럭시 버즈 99,000원", summary="사은품으로 상품권 증정", communityUrl="https://damoang.net/economy/2",
+                 publishedAt=older, priority=False, categoryGuess="other"),
+            dict(base, title="Google One 연간 19,900원", communityUrl="https://damoang.net/economy/3",
+                 publishedAt=newer),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            payload, _ = collect.emit_inbox({"candidates": rows}, inbox_dir=Path(tmp), today="2026-11-29", limit=2)
+        self.assertEqual([(d["id"], d["category"]) for d in payload["deals"]],
+                         [("damoang-3", "subscription"), ("damoang-2", "electronics")])
+
     def test_parse_posted_price_and_emit_inbox(self):
         self.assertEqual(collect.parse_posted_price("햇반 12개 (9,900원/무료)"), (9900, "KRW"))
         self.assertEqual(collect.parse_posted_price(

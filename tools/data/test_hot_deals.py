@@ -112,6 +112,21 @@ class HotDealValidationTests(unittest.TestCase):
         self.assertEqual(validate(prepare(community="damoang", communityUrl="https://damoang.net/economy/83654")), [])
         self.assertTrue(validate(prepare(community="damoang", communityUrl="https://damoang.net/free/83654")))
 
+    def test_publisher_prioritizes_categories_before_verification_and_freshness(self):
+        def new_deal(n, category, checked, verified=True):
+            row = copy.deepcopy(SAMPLE["deals"][0])
+            row.update(id=f"deal-{n}", url=f"https://www.coupang.com/vp/products/{n}",
+                       communityUrl=f"https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no={n}",
+                       category=category, verifiedAt=checked, priceVerified=verified)
+            return row
+        doc = {**SAMPLE, "deals": [
+            new_deal(10, "other", "2026-11-29"),
+            new_deal(11, "subscription", "2026-11-29", False),
+            new_deal(12, "gift-card", "2026-11-28"),
+            new_deal(13, "electronics", "2026-11-29"),
+        ]}
+        self.assertEqual([row["id"] for row in publish(doc)], ["deal-13", "deal-12", "deal-11", "deal-10"])
+
     def test_duplicate_and_expiry(self):
         self.assertEqual(len(publish(SAMPLE, when=date(2026, 11, 30))), 1)
         self.assertEqual(publish(SAMPLE, when=date(2026, 12, 1)), [])

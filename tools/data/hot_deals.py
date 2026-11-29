@@ -5,7 +5,8 @@ import re
 import unicodedata
 from urllib.parse import parse_qsl, unquote, urlencode, urlsplit, urlunsplit
 
-CATEGORIES = {"gift-card", "electronics", "subscription", "other"}
+PRIORITY_CATEGORIES = {"gift-card", "electronics", "subscription"}
+CATEGORIES = PRIORITY_CATEGORIES | {"other"}
 CURRENCIES = {"KRW", "USD", "EUR", "JPY", "GBP", "CAD", "AUD"}
 # Exact direct merchant hosts only. Expand with normal code review.
 MERCHANT_PATHS = {
@@ -307,7 +308,12 @@ def publish(docs, today=None):
         if group not in latest or rank > latest[group][0]:
             latest[group] = (rank, row)
     live = []
-    for _rank, row in sorted(latest.values(), key=lambda entry: entry[0], reverse=True):
+    ordered = sorted(latest.values(), key=lambda entry: (
+        entry[1]["category"] in PRIORITY_CATEGORIES,
+        entry[1].get("priceVerified") is not False,
+        entry[0],
+    ), reverse=True)
+    for _rank, row in ordered:
         checked = as_day(row["verifiedAt"])
         end = as_day(row["endsAt"])
         if (row["status"] == "active" and row["price"] is not None and valid_price(row["price"], row["currency"])
