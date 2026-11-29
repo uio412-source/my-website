@@ -1,9 +1,60 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-11-29T11:15:00+09:00",
+ "updatedAt": "2026-11-29T11:40:00+09:00",
  "lock": null,
  "runs": [
+  {
+   "at": "2026-11-29T11:38:00+09:00",
+   "kind": "collect",
+   "pr": "409~423",
+   "summary": "삼성카드 상품설명서 37종(card-terms, 혜택 128줄) 15배치 연속 머지 — 정적 경로 신규 확보: PGHPPCCCardCardinfoDetails001 응답 본문(JSON 이스케이프 + div 표)을 셸에서 파싱해 연회비·서비스 표·이용조건·적립/할인 제외·심의필을 카드당 저비용으로 수집(/workspace/work/c3/extract_sc.py). termsUrl은 페이지에 PDF 링크가 없어 null, docDate는 심의필(또는 심의번호) 날짜. picking_audit 전수 검사 A1 6·A2 0·A3 8 모두 기존 카드, 신규 문제 0",
+   "queueKeys": [
+    "samsung-aap1483",
+    "samsung-aap1692",
+    "samsung-aap1450",
+    "samsung-aap1451",
+    "samsung-aap1910",
+    "samsung-aap1887",
+    "samsung-aap1780",
+    "samsung-aap1778",
+    "samsung-aap1886",
+    "samsung-aap1779",
+    "samsung-aap1777",
+    "samsung-aap1671",
+    "samsung-aap1764",
+    "samsung-aap1501",
+    "samsung-aap1889",
+    "samsung-aap1830",
+    "samsung-aap1665",
+    "samsung-aap1839",
+    "samsung-aap1864",
+    "samsung-aap1663",
+    "samsung-aap1792",
+    "samsung-aap1748",
+    "samsung-aap1711",
+    "samsung-aap1740",
+    "samsung-aap1686",
+    "samsung-aap1869",
+    "samsung-aap1613",
+    "samsung-aap1781",
+    "samsung-aap1752",
+    "samsung-aap1893",
+    "samsung-aap1812",
+    "samsung-aap1653",
+    "samsung-aap1733",
+    "samsung-aap1544",
+    "samsung-aap1666",
+    "samsung-aap1667",
+    "samsung-aap1668"
+   ],
+   "picking": {
+    "cards": 1579,
+    "A1": 6,
+    "A2": 0,
+    "A3": 8
+   }
+  },
   {
    "at": "2026-11-28T10:40:00+09:00",
    "kind": "audit",
@@ -2197,6 +2248,20 @@
   }
  ],
  "skipped": [
+  {
+   "at": "2026-11-29",
+   "target": "신협 제휴 신용카드 7종(cu-credit-1~7)",
+   "status": "open",
+   "reason": "신협 신용카드 목록(cu.co.kr selectCardList.do?searchCardTyCode=credit)은 카드별 cardSn을 HTML·JS에 싣지 않고 클릭 핸들러도 비어 있어 상세 주소를 알 수 없다. selectCard.do?cardSn=7~30을 전수 확인했으나 나온 것은 체크카드 변형(홈쇼핑·더마일리지·CU biz·CUbig hybrid)뿐",
+   "retry": "브라우저로 목록을 렌더한 뒤 카드 클릭 시 이동하는 cardSn을 확인하면 체크카드와 같은 정적 경로로 7종 즉시 수집"
+  },
+  {
+   "at": "2026-11-29",
+   "target": "삼성카드 상품설명서 PDF(termsUrl)",
+   "status": "workaround",
+   "reason": "카드 상세 페이지 본문에 상품설명서 PDF 링크가 없다(wcms html 조각만 연결). 대신 페이지가 게재한 연회비·서비스 표·이용조건·제외 대상과 여신금융협회 심의필(또는 심의번호) 날짜로 card-terms를 만든다",
+   "retry": "삼성카드 상품공시실에서 카드별 상품설명서 PDF 목록을 찾으면 termsUrl·docDate를 PDF 기준으로 교체"
+  },
   {
    "at": "2026-11-28",
    "target": "상품설명서 정리본은 있는데 피킹률이 비는 카드 613장(B1) · 요율 모델이 미완성이라 피킹률이 비는 카드 51장(A4)",
