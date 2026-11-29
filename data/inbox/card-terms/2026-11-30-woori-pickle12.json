@@ -1,0 +1,650 @@
+{
+ "type": "card-terms",
+ "issuer": "우리카드",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": null,
+   "queueKey": "woori-500054",
+   "name": "카드의정석2 오하CHECK",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500054",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/6/12/a5c2c306-31bf-4c06-b924-c816311c1e03.pdf",
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "캐시백",
+     "label": "SHOPPING",
+     "place": "쿠팡, 무신사, 지그재그, 안경·렌즈",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "상세 실적·한도는 상품설명서 기준"
+     ]
+    },
+    {
+     "group": "캐시백",
+     "label": "EAT",
+     "place": "배달의민족, 쿠팡이츠, B마트, 마켓컬리",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "상세 실적·한도는 상품설명서 기준"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-221287",
+   "name": "우리 국민연금증체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=221287",
+   "termsUrl": "https://pc.wooricard.com/upload/clause/2023/12/21/eca36c3a-e60d-4754-9343-04410b20fcf1.pdf",
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "교통",
+     "label": "버스요금 지원",
+     "place": "시내버스",
+     "value": "최대 5,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 최대 4회·5천원",
+     "conditions": [
+      "버스요금 통합 지원"
+     ]
+    },
+    {
+     "group": "캐시백",
+     "label": "전통시장",
+     "place": "전통시장 가맹점",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 최대 1만원",
+     "conditions": [
+      "전통시장 캐시백"
+     ]
+    },
+    {
+     "group": "캐시백",
+     "label": "온라인 서점",
+     "place": "온라인 서점",
+     "value": "3,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "온라인 서점 캐시백"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-227977",
+   "name": "그랑블루 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=227977",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/7/1/6370efd3-a62d-4689-ab20-3b778c249ec7.pdf",
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 100000
+    }
+   ],
+   "brands": [
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "여행",
+     "label": "공항라운지",
+     "place": "국내외 공항라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "연",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "상세 이용 횟수는 상품설명서 기준"
+     ]
+    },
+    {
+     "group": "기프트",
+     "label": "선택형 기프트",
+     "place": "연회비 상당 7가지 선택형 기프트",
+     "value": "연 1회",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "연",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "매년 선택형 기프트 제공"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-103444",
+   "name": "우리 화물차유류구매카드(개인체크)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103444",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/8/6/64a64880-8f71-4b69-9de6-cd52878319d1.pdf",
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "유가보조금",
+     "label": "유가보조금·캐시백",
+     "place": "주유소·충전소(화물차 유가보조금 대상)",
+     "value": "유가보조금",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "유가보조금은 승인일에 결제계좌 입금",
+      "캐시백은 매출표 접수 다음날 입금"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-100930",
+   "name": "GS칼텍스 화물복지카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=100930",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/6/18/274ccd6c-6baf-4cef-8867-d860d4c8f5b8.pdf",
+   "docDate": "2025-05-19",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "주유",
+     "label": "GS칼텍스",
+     "place": "GS칼텍스 주유소·충전소",
+     "value": "리터당 최대 110원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "GS칼텍스 주유할인",
+      "연회비 없음"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-103757",
+   "name": "SK LPG 화물복지카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103757",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/7/31/2be29cf6-2ea0-4484-b374-823066b0143e.pdf",
+   "docDate": "2025-07-22",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "주유",
+     "label": "SK LPG",
+     "place": "SK LPG 주유소·충전소",
+     "value": "리터당 5~15원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "화물우대충전소 현장할인 15원/ℓ",
+      "일반충전소 청구할인 5원/ℓ"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-102862",
+   "name": "카드의정석 화물복지카드+",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102862",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/7/31/4f3dd137-4538-4799-8478-a11fc198938c.pdf",
+   "docDate": "2025-07-22",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "주유",
+     "label": "화물복지 주유",
+     "place": "화물복지 주유 주유소·충전소",
+     "value": "유가보조금",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "유가보조금은 카드대금 결제일에 차감 후 출금",
+      "추가할인·현장할인 병행"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-102863",
+   "name": "카드의정석 화물복지카드(체크)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102863",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/7/31/2722fde9-6cca-44ae-b879-091a2d43d98e.pdf",
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "주유",
+     "label": "화물복지 주유",
+     "place": "화물복지 주유 주유소·충전소",
+     "value": "유가보조금",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "유가보조금은 승인일에 결제계좌 입금",
+      "추가할인은 익일 입금"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-104146",
+   "name": "우리 GS칼텍스 55 화물복지카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104146",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/11/17/73c48415-286c-4250-bd6d-8e6a7a38db7d.pdf",
+   "docDate": "2025-11-04",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "주유",
+     "label": "GS칼텍스 55",
+     "place": "GS칼텍스 55 주유소·충전소",
+     "value": "리터당 55원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "현장할인 L당 55원",
+      "전월 이용실적 조건 없음"
+     ]
+    }
+   ]
+  }
+ ]
+}
