@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T13:51:45+09:00",
+  "generatedAt": "2026-11-29T13:58:57+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -476,10 +476,10 @@
       "updatedAt": "2026-11-29T13:22:41+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 485,
-        "title": "data: 수집 2026-11-29 (카드의정석2 상품안내장)",
-        "mergedAt": "2026-11-29T04:51:25Z",
-        "mergedAtKST": "2026-11-29 13:51"
+        "number": 487,
+        "title": "data: 수집 2026-11-29 (the OPUS blue 상품안내장)",
+        "mergedAt": "2026-11-29T04:58:44Z",
+        "mergedAtKST": "2026-11-29 13:58"
       },
       "runs": [
         {
@@ -2969,14 +2969,51 @@
           "summary": "피킹률 전수 검사는 작업트리에 card-terms.json이 없으면 0장으로 계산되므로 docs/picking-audit.md를 덮지 않았고, 신규 6종은 통합·분기 한도 때문에 자동 변환 대상이 아니어서 rewardCoveragePending으로 남는다(새 A1/A2/A3 없음).",
           "pr": null,
           "queueKeys": []
+        },
+        {
+          "at": "2026-11-29T16:20:00+09:00",
+          "kind": "card-terms",
+          "summary": "the OPUS blue(woori-500049) 상품안내장(2026.10.30) 수집 — RAONKUPLOAD 전송 창이 뜬 뒤 브라우저 세션을 닫을 때 downloads/에 저장됐다. 다음 런은 다운로드 클릭 후 세션 종료 또는 페이지 이동으로 전송을 마무리하면 된다.",
+          "pr": 487,
+          "queueKeys": [
+            "woori-500049"
+          ]
         }
       ],
-      "openIssues": 110
+      "openIssues": 109
     }
   },
   "locks": [],
   "openPRs": [],
   "recentPRs": [
+    {
+      "number": 487,
+      "title": "data: 수집 2026-11-29 (the OPUS blue 상품안내장)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-29-run7-pickle7",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T04:58:44Z",
+      "mergedAtKST": "2026-11-29 13:58",
+      "createdAt": "2026-11-29T04:58:18Z",
+      "createdAtKST": "2026-11-29 13:58",
+      "area": "1파일 · data/inbox/card-terms 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/487"
+    },
+    {
+      "number": 486,
+      "title": "docs: 수집 2026-11-29 7차 반영 — 대기열·Pickle 기록·공용 현황판 동기화",
+      "agent": "Pickle",
+      "branch": "ai/pickle/sync-2026-11-29-run7",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T04:54:16Z",
+      "mergedAtKST": "2026-11-29 13:54",
+      "createdAt": "2026-11-29T04:52:02Z",
+      "createdAtKST": "2026-11-29 13:52",
+      "area": "4파일 · data/ 3 · docs/ 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/486"
+    },
     {
       "number": 485,
       "title": "data: 수집 2026-11-29 (카드의정석2 상품안내장)",
@@ -3508,34 +3545,6 @@
       "area": "1파일 · data/inbox/card-terms 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/448"
-    },
-    {
-      "number": 447,
-      "title": "data: 수집 2026-11-29 (삼성카드 화물복지 체크 상품설명서 1종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-29-run4-pickle21",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T03:14:09Z",
-      "mergedAtKST": "2026-11-29 12:14",
-      "createdAt": "2026-11-29T03:13:49Z",
-      "createdAtKST": "2026-11-29 12:13",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/447"
-    },
-    {
-      "number": 446,
-      "title": "data: 수집 2026-11-29 (삼성카드 상품설명서 5종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-29-run4-pickle20",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T03:13:26Z",
-      "mergedAtKST": "2026-11-29 12:13",
-      "createdAt": "2026-11-29T03:13:07Z",
-      "createdAtKST": "2026-11-29 12:13",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/446"
     }
   ],
   "queue": {
@@ -3546,8 +3555,8 @@
     },
     "counts": {
       "cards": {
-        "done": 1133,
-        "todo": 330,
+        "done": 1134,
+        "todo": 329,
         "total": 1463
       },
       "brandPrograms": {
@@ -4393,15 +4402,6 @@
     {
       "date": "",
       "agent": "Pickle",
-      "target": "the OPUS blue(woori-500049) 상품설명서(2026.10.30)",
-      "status": "open",
-      "reason": "RAONKUPLOAD 전송 창(38%)까지만 뜨고 downloads/에 파일이 저장되지 않음(카드의정석2는 1~2분 뒤 저장됨)",
-      "retry": "다운로드 클릭 후 전송이 끝날 때까지 기다렸다가(다른 카드 팝업을 열어 페이지 이벤트를 발생시키면 저장됨) 파일 확인, 안 되면 다시 클릭",
-      "ref": ""
-    },
-    {
-      "date": "",
-      "agent": "Pickle",
       "target": "롯데카드 59종(lotte-*)",
       "status": "open",
       "reason": "LPCDADB_V100.lc 정적 HTML에는 카드 요약만 있고 '카드혜택' 탭 내용(혜택표·실적·제외)은 탭 클릭 시 JS로 붙는다(전월·제외 문자열 0건, m.lottecard도 동일)",
@@ -4794,6 +4794,15 @@
       "reason": "Claude 세션에서 shinhancard.com은 Bash curl 프록시 403, WebFetch는 권한 요청 시간 초과. 신한 프리미엄 카드 상세에는 상품설명서 PDF 링크가 없고 브랜드 가이드 PDF(pconts/download/card/MO_26_*)만 있음",
       "retry": "브라우저가 있는 에이전트(Pickle)가 상세 페이지 본문(심의필 날짜)으로 옮기거나, 상품공시실에서 상품설명서 PDF 확인",
       "ref": "2026-11-27 Claude 2차 — shinhancard.com 상세 페이지 WebFetch로 읽힘(심의필 2026.09.17·2026.08.21)"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "the OPUS blue(woori-500049) 상품설명서(2026.10.30)",
+      "status": "resolved",
+      "reason": "RAONKUPLOAD 전송 창(38%)까지만 뜨고 downloads/에 파일이 저장되지 않음(카드의정석2는 1~2분 뒤 저장됨)",
+      "retry": "다운로드 클릭 후 전송이 끝날 때까지 기다렸다가(다른 카드 팝업을 열어 페이지 이벤트를 발생시키면 저장됨) 파일 확인, 안 되면 다시 클릭",
+      "ref": "PR #487"
     }
   ]
 }
