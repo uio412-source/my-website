@@ -1,0 +1,39 @@
+{
+  "type": "card-events",
+  "issuer": "하나카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Grok",
+  "listUrls": [
+    "https://card-hub.kakaopay.com/events/current/credit"
+  ],
+  "events": [
+    {
+      "id": "hana-202611-kakaopay-15e554",
+      "kind": "cashback",
+      "title": "카카오페이 하나카드 최대 24만원 상당 이벤트",
+      "summary": "혜택1. 35만원 이상 이용 시 20만 상당 혜택",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-11-01",
+      "endsAt": "2026-11-30",
+      "entryRequired": true,
+      "cards": [
+        "MOVING 카드 ALLDAY 모드",
+        "MOVING 카드 ONLINE 모드",
+        "MOVING 카드 PLAY 모드",
+        "MOVING 카드 LIFE 모드",
+        "MOVING 카드 GLOBAL 모드",
+        "JADE Classic"
+      ],
+      "conditions": [
+        "혜택1. 35만원 이상 이용 시 20만 상당 혜택 · ① 이벤트 시작일 기준 직전 6개월간(2026.5.1~2026.10.31) 하나 신용카드 결제 등 이력이 없는 회원 *…",
+        "이벤트 응모 필수(카카오페이 카드연구소 이벤트 페이지)",
+        "추가: 혜택2. 생활요금 자동납부 신청하고 최대 2만원 상당 혜택",
+        "추가: 혜택3. 정기구독 신청하고 최대 1만원 상당 혜택"
+      ],
+      "url": "https://card-hub.kakaopay.com/events/6adb18f36660ae57f115e554",
+      "cashbackAmount": 240000,
+      "cashbackIsMaximum": true,
+      "channel": "카카오페이"
+    }
+  ]
+}
