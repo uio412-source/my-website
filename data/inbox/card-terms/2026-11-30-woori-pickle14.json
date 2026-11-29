@@ -1,0 +1,278 @@
+{
+ "type": "card-terms",
+ "issuer": "우리카드",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": null,
+   "queueKey": "woori-102098",
+   "name": "KREAM 우리카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102098",
+   "termsUrl": null,
+   "docDate": "2024-01-02",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    },
+    {
+     "brand": "Visa",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 국내외 가맹점 이용실적",
+   "grace": "카드 수령(사용)등록일·사용개시일 중 빠른 날 기준 다음달 말일까지 30만원 구간 서비스 제공",
+   "spendExclusions": [
+    "무이자할부 이용금액",
+    "국세·지방세·공공요금(4대보험·전기·가스·수도 등)",
+    "대학(원) 등록금",
+    "상품권·기프트카드·선불카드 구매·충전",
+    "교통카드 구매·충전",
+    "고속버스(차내 단말기·앱 결제)",
+    "아파트관리비",
+    "각종 수수료·이자·연회비",
+    "단기·장기카드대출",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "정부지원금(보육료·바우처 등)",
+    "대학(원) 등록금",
+    "국세·지방세·공공요금",
+    "상품권·선불카드 구매·충전",
+    "교통카드 구매·충전",
+    "아파트관리비",
+    "각종 수수료·이자·연회비",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "쇼핑",
+     "label": "KREAM",
+     "place": "KREAM 앱·웹 결제",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 최대 3만원(본인+가족카드 합산)",
+     "conditions": [
+      "한도 초과분은 국내외 가맹점 0.5% 청구할인 적용",
+      "간편결제 승인명이 간편결제사로 표시되면 0.5% 적용",
+      "백화점·마트·아울렛·면세점 등 입점 KREAM 매장은 0.5% 적용"
+     ]
+    },
+    {
+     "group": "기본",
+     "label": "국내외 가맹점",
+     "place": "국내외 모든 가맹점",
+     "value": "0.5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "전월 실적·할인한도 제한 없음",
+     "conditions": [
+      "KREAM 청구할인과 중복 불가(KREAM 할인 우선)",
+      "해외 결제 시 별도 수수료 발생"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-103117",
+   "name": "KREAM 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103117",
+   "termsUrl": null,
+   "docDate": "2023-12-19",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 국내외 가맹점 이용실적",
+   "grace": "카드 수령(사용)등록일·사용개시일 중 빠른 날 기준 다음달 말일까지 20만원 구간 서비스 제공",
+   "spendExclusions": [
+    "무이자할부 이용금액",
+    "국세·지방세·공공요금(4대보험·전기·가스·수도 등)",
+    "대학(원) 등록금",
+    "상품권·기프트카드·선불카드 구매·충전",
+    "교통카드 구매·충전",
+    "고속버스(차내 단말기·앱 결제)",
+    "아파트관리비",
+    "각종 수수료·이자·연회비",
+    "단기·장기카드대출",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "정부지원금(보육료·바우처 등)",
+    "대학(원) 등록금",
+    "국세·지방세·공공요금",
+    "상품권·선불카드 구매·충전",
+    "교통카드 구매·충전",
+    "아파트관리비",
+    "각종 수수료·이자·연회비",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "쇼핑",
+     "label": "KREAM",
+     "place": "KREAM 앱·웹 결제",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "건당 최대 1천원·월 최대 5천원",
+     "conditions": [
+      "한도 초과분은 국내외 가맹점 0.2% 청구할인 적용",
+      "간편결제 승인명이 간편결제사로 표시되면 0.2% 적용"
+     ]
+    },
+    {
+     "group": "기본",
+     "label": "국내외 가맹점",
+     "place": "국내외 모든 가맹점",
+     "value": "0.2%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 최대 5천원",
+     "conditions": [
+      "KREAM 청구할인과 중복 불가"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-102861",
+   "name": "U&I우리카드(체크)+",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102861",
+   "termsUrl": null,
+   "docDate": "2026-08-11",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 국내 가맹점 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "무이자할부 이용금액",
+    "국세·지방세·공공요금(4대보험·전기·가스·수도 등)",
+    "대학(원) 등록금",
+    "상품권·기프트카드·선불카드 구매·충전",
+    "교통카드 구매·충전",
+    "고속버스(차내 단말기·앱 결제)",
+    "아파트관리비",
+    "각종 수수료·이자·연회비",
+    "단기·장기카드대출",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "정부지원금(보육료·바우처 등)",
+    "대학(원) 등록금",
+    "국세·지방세·공공요금",
+    "상품권·선불카드 구매·충전",
+    "교통카드 구매·충전",
+    "아파트관리비",
+    "각종 수수료·이자·연회비",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "포인트",
+     "label": "모아포인트 특별적립",
+     "place": "이동통신(SKT·KT·LG U+ 등 자동납부), 대중교통, 커피(스타벅스·엔제리너스·이디야), 영화(CGV·롯데시네마)",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": "모아포인트 통합 한도",
+     "limits": "기본·특별 통합 월 적립한도 1만/2만/3만점",
+     "conditions": [
+      "전월 국내가맹점 30만원 이상",
+      "기본적립과 특별적립 중복 불가",
+      "통신 결합상품·커피 상품권·예매대행 결제 제외"
+     ]
+    },
+    {
+     "group": "포인트",
+     "label": "모아포인트 0.5%",
+     "place": "백화점(신세계·현대·롯데), 대형마트(이마트·홈플러스·롯데마트 등), 온라인쇼핑(11번가·G마켓·쿠팡 등)",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": "모아포인트 통합 한도",
+     "limits": "통합 한도 1만/2만/3만점",
+     "conditions": [
+      "백화점·마트 온라인 결제는 적립 제외"
+     ]
+    },
+    {
+     "group": "포인트",
+     "label": "모아포인트 기본적립",
+     "place": "그 외 국내 적립 대상 가맹점",
+     "value": "0.3%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": "모아포인트 통합 한도",
+     "limits": "통합 한도 1만/2만/3만점",
+     "conditions": []
+    }
+   ]
+  }
+ ]
+}
