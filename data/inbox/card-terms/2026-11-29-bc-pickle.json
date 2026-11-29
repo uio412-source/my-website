@@ -1,0 +1,37 @@
+{
+  "type": "card-terms",
+  "issuer": "BC 바로카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "bc-100980",
+      "queueKey": "bc-100980",
+      "name": "그린카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+      "termsUrl": null,
+      "docDate": "2021-11-05",
+      "annualFee": [
+        {"brand": "BC Global", "amount": 0}
+      ],
+      "brands": ["BC Global"],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 이용금액",
+      "grace": "카드 수령일로부터 익월 말일까지 실적 20만원 미만이어도 20만원으로 간주",
+      "spendExclusions": ["단기카드대출", "장기카드대출", "수수료 및 이자", "연회비", "해외매출", "제세공과금", "상품권", "대학등록금", "아파트관리비", "후불교통"],
+      "benefitExclusions": ["단기카드대출", "장기카드대출", "수수료 및 이자", "연회비", "해외매출", "후불교통", "무이자할부", "제세공과금", "대학등록금", "아파트관리비"],
+      "benefits": [
+        {"group": "기본 적립", "label": "국내", "place": "국내 가맹점", "value": "0.2%", "valueType": "적립", "minimumSpend": 200000, "cap": null, "limits": "20만·50만·100만·150만원 구간별 0.2·0.4·0.6·0.8%"},
+        {"group": "5대 업종 추가", "label": "대형할인점", "place": "이마트·롯데마트·홈플러스·농협 하나로클럽 등(에브리데이·롯데슈퍼·익스프레스 제외)", "value": "1%~4%", "valueType": "적립", "minimumSpend": 200000, "cap": 5000, "capScope": "월", "shared": "5대 업종 통합", "limits": "월 매출 1·2위 업종 · 업종별 5천점"},
+        {"group": "5대 업종 추가", "label": "백화점", "place": "롯데·신세계·현대·갤러리아 등 모든 백화점(인터넷몰 제외)", "value": "1%~4%", "valueType": "적립", "minimumSpend": 200000, "cap": 5000, "capScope": "월", "shared": "5대 업종 통합", "limits": "월 매출 1·2위 업종 · 업종별 5천점"},
+        {"group": "5대 업종 추가", "label": "학원", "place": "전국 모든 학원(인터넷 결제 제외)", "value": "1%~4%", "valueType": "적립", "minimumSpend": 200000, "cap": 5000, "capScope": "월", "shared": "5대 업종 통합", "limits": "월 매출 1·2위 업종 · 업종별 5천점"},
+        {"group": "5대 업종 추가", "label": "병·의원", "place": "전국 병원·의원·한의원(약국·동물병원 제외)", "value": "1%~4%", "valueType": "적립", "minimumSpend": 200000, "cap": 5000, "capScope": "월", "shared": "5대 업종 통합", "limits": "월 매출 1·2위 업종 · 업종별 5천점"},
+        {"group": "5대 업종 추가", "label": "주유", "place": "SK에너지·GS칼텍스·S-OIL·현대오일뱅크 등 전국 주유소(LPG 포함)", "value": "1%~4%", "valueType": "적립", "minimumSpend": 200000, "cap": 5000, "capScope": "월", "shared": "5대 업종 통합", "limits": "월 매출 1·2위 업종 · 업종별 5천점"},
+        {"group": "교통", "label": "버스·지하철", "place": "전국 지하철·버스(후불교통 사용처)", "value": "10%", "valueType": "적립", "minimumSpend": 200000, "cap": null, "shared": "교통 통합", "limits": "100만원 이상 20% · 월 1만원 이상 이용 시", "conditions": ["100만원 이상 20%, 월 통합한도 1만점"]},
+        {"group": "교통", "label": "KTX·고속버스", "place": "KTX·고속버스", "value": "5%", "valueType": "적립", "minimumSpend": 200000, "cap": null, "shared": "교통 통합", "limits": "일 1회·월 2회"}
+      ]
+    }
+  ]
+}

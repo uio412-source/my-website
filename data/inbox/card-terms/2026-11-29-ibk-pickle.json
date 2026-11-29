@@ -1,0 +1,34 @@
+{
+  "type": "card-terms",
+  "issuer": "IBK기업은행",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "ibk-103991",
+      "queueKey": "ibk-103991",
+      "name": "IBK포인트3.8",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=103991&mbkNo=003",
+      "termsUrl": null,
+      "docDate": "2024-11-25",
+      "annualFee": [
+        {"brand": "국내전용", "amount": 37000},
+        {"brand": "Visa", "amount": 38000},
+        {"brand": "Mastercard", "amount": 38000}
+      ],
+      "brands": ["국내전용", "Visa", "Mastercard"],
+      "minimumSpend": 500000,
+      "spendBasis": "전월 1일~말일 국내·외 가맹점 이용금액(국내는 승인시점, 해외는 매출표 접수일 기준)",
+      "grace": "카드사용 등록일로부터 다음 월말까지 전월 이용실적과 관계없이 적립",
+      "spendExclusions": ["각종 세금·공과금", "4대보험", "국가·공공기관 가맹점", "대학(대학원) 등록금", "초중고 학부모부담금", "각종 수수료 및 이자", "상품권(선불카드 포함) 구입·충전", "아파트관리비", "단기카드대출", "장기카드대출", "무이자할부", "매출취소금액"],
+      "benefitExclusions": ["각종 세금·공과금", "4대보험", "국가·공공기관 가맹점", "대학(대학원) 등록금", "초중고 학부모부담금", "수수료 및 이자", "상품권(선불카드 포함) 구입·충전", "아파트관리비", "단기카드대출", "장기카드대출", "무이자할부", "매출취소금액"],
+      "benefits": [
+        {"group": "기본 포인트", "label": "국내외", "place": "국내외 가맹점", "value": "1.5%", "valueType": "적립", "minimumSpend": 500000, "cap": null, "limits": "월 적립한도 없음"},
+        {"group": "특별 포인트Ⅰ", "label": "해외", "place": "해외 가맹점", "value": "5%", "valueType": "적립", "minimumSpend": 500000, "cap": 15000, "capScope": "월", "limits": "월 15,000포인트"},
+        {"group": "특별 포인트Ⅱ", "label": "온라인쇼핑", "place": "쿠팡·G마켓·옥션·11번가", "value": "0.5%", "valueType": "적립", "minimumSpend": 500000, "cap": 10000, "capScope": "월", "limits": "월 10,000포인트"}
+      ]
+    }
+  ]
+}
