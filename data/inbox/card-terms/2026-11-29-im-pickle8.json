@@ -1,0 +1,60 @@
+{
+  "type": "card-terms",
+  "issuer": "iM뱅크",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "im-311621",
+      "queueKey": "im-311621",
+      "name": "부자되세요 홈쇼핑카드(신용)",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=311621&mbkNo=031",
+      "termsUrl": null,
+      "docDate": "2021-09-14",
+      "annualFee": [
+        {"brand": "UnionPay", "amount": 5000},
+        {"brand": "Visa", "amount": 8000}
+      ],
+      "brands": ["UnionPay", "Visa"],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일 국내외 가맹점 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {"group": "홈쇼핑", "label": "홈쇼핑", "place": "CJ오쇼핑·GS홈쇼핑·현대홈쇼핑·롯데홈쇼핑·홈앤쇼핑·NS쇼핑(TV·온라인·모바일)", "value": "6%", "valueType": "할인", "minimumSpend": 200000, "cap": 300000, "capScope": "월", "shared": "월간 통합할인한도", "limits": "홈쇼핑별 월 5만원 · 통합 월 30만원", "conditions": ["결제 건당 5만원 이상"]},
+        {"group": "생활", "label": "패밀리레스토랑", "place": "패밀리레스토랑 업종", "value": "10%", "valueType": "할인", "minimumSpend": 200000, "cap": null, "shared": "월간 통합할인한도"},
+        {"group": "생활", "label": "커피", "place": "스타벅스·커피빈·카페베네·탐앤탐스·투썸플레이스·엔제리너스·할리스", "value": "10%", "valueType": "할인", "minimumSpend": 200000, "cap": null, "shared": "월간 통합할인한도"},
+        {"group": "생활", "label": "베이커리", "place": "베이커리 업종", "value": "10%", "valueType": "할인", "minimumSpend": 200000, "cap": null, "shared": "월간 통합할인한도"},
+        {"group": "문화", "label": "영화", "place": "CGV·메가박스·롯데시네마(현장·온라인 예매 포함)", "value": "3,000원", "valueType": "할인", "minimumSpend": 200000, "cap": null, "shared": "월간 통합할인한도"}
+      ]
+    },
+    {
+      "cardId": "im-311744",
+      "queueKey": "im-311744",
+      "name": "부자되세요 아파트카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=311744&mbkNo=031",
+      "termsUrl": null,
+      "docDate": "2021-09-14",
+      "annualFee": [
+        {"brand": "국내전용", "amount": 10000},
+        {"brand": "Mastercard", "amount": 15000}
+      ],
+      "brands": ["국내전용", "Mastercard"],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내외 가맹점 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {"group": "관리비", "label": "아파트관리비", "place": "아파트 관리비 자동납부(건당 10만원 이상)", "value": "5,000원", "valueType": "할인", "minimumSpend": 300000, "cap": 5000, "capScope": "월", "limits": "월 1회 · 60만원 이상 1만원", "conditions": ["관리비 신용카드 납부 수수료 영구 면제"]},
+        {"group": "생활", "label": "병원·약국", "place": "병원 업종·약국", "value": "5%", "valueType": "할인", "minimumSpend": 300000, "cap": null, "shared": "월간 통합할인한도"},
+        {"group": "문화", "label": "영화", "place": "메가박스 현장할인", "value": "4,000원", "valueType": "할인", "minimumSpend": 300000, "cap": 4000, "capScope": "건", "shared": "월간 통합할인한도"}
+      ]
+    }
+  ]
+}
