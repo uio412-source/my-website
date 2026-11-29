@@ -1,0 +1,361 @@
+{
+  "type": "card-terms",
+  "issuer": "BC카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "shinhan-202101270001",
+      "queueKey": "shinhan-202101270001",
+      "name": "신한카드 국민행복",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200235_2207.html",
+      "termsUrl": null,
+      "docDate": "2021-08-06",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 이용금액(교통카드는 전전월, 해외는 매입일 기준)",
+      "grace": "신규 발급 회원은 사용등록월 다음 달 말까지 실적 무관하게 신용 1만원 할인한도 제공",
+      "spendExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "각종 수수료·이자(할부수수료·연체이자)",
+        "기프트카드·선불카드 구매·충전금액",
+        "포인트 사용거래 중 포인트금액",
+        "무이자할부(슬림할부 포함) 이용거래",
+        "지방세·수도요금·국세·4대보험",
+        "초중고 학교납입금(스쿨뱅킹)",
+        "아파트 관리비·도시가스·전기요금",
+        "상품권·선불전자지급수단 구매·충전",
+        "국민행복 할인서비스(이벤트 포함) 적용 거래",
+        "거래 취소금액",
+        "어린이집·유치원 결제금액(정부지원금·부모부담금)",
+        "아이돌봄지원 결제금액"
+      ],
+      "benefitExclusions": [
+        "간편결제명(네이버페이·스마일페이 등)으로 표시되는 결제",
+        "상품권(선불전자지급수단 포함)·항공권 구매(온라인몰)",
+        "별도 팝업 사이트(온라인몰)",
+        "앱 내 결제·앱마켓 결제·통신요금 합산결제(OTT)",
+        "만나서/현장 카드결제·페이결제(배달앱)"
+      ],
+      "benefits": [
+        {
+          "group": "의료",
+          "label": "병원·약국",
+          "place": "병원·약국·산후조리원(치과·한의원 포함, 동물병원 제외)",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 600000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 40000
+            }
+          ],
+          "cap": 5000,
+          "capScope": "건",
+          "shared": "통합할인",
+          "limits": "통합 월 2회"
+        },
+        {
+          "group": "쇼핑",
+          "label": "온라인몰",
+          "place": "쿠팡·SSG닷컴·롯데ON·11번가·G마켓(공식 사이트·앱)",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "건",
+          "shared": "통합할인",
+          "limits": "통합 월 2회"
+        },
+        {
+          "group": "교육",
+          "label": "교육",
+          "place": "어린이집·유치원 부모부담금·학원(방문 결제)·인터넷서점(YES24·알라딘·교보문고)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "건",
+          "shared": "통합할인",
+          "limits": "통합 월 2회"
+        },
+        {
+          "group": "외식",
+          "label": "밀딜리버리",
+          "place": "배달의민족·요기요 앱 내 카드 결제",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "건",
+          "shared": "통합할인",
+          "limits": "통합 월 2회"
+        },
+        {
+          "group": "구독",
+          "label": "OTT",
+          "place": "넷플릭스·유튜브프리미엄 정기결제(자동이체)",
+          "value": "50%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "건",
+          "shared": "통합할인",
+          "limits": "통합 월 1회"
+        },
+        {
+          "group": "구독",
+          "label": "온라인몰 월회비",
+          "place": "네이버 플러스멤버십·쿠팡 로켓와우·롯데ON 롯데오너스",
+          "value": "3,000원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 3000,
+          "capScope": "건",
+          "shared": "통합할인",
+          "limits": "월 1회"
+        }
+      ]
+    },
+    {
+      "cardId": "shinhan-202101270002",
+      "queueKey": "shinhan-202101270002",
+      "name": "신한카드 국민행복 체크",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/check/1200238_2206.html",
+      "termsUrl": null,
+      "docDate": "2021-08-13",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 이용금액(교통카드는 전전월, 해외는 매입일 기준)",
+      "grace": "신규 발급 회원은 사용등록월 다음 달 말까지 실적 무관하게 체크 5천원 할인한도 제공",
+      "spendExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "각종 수수료·이자(할부수수료·연체이자)",
+        "기프트카드·선불카드 구매·충전금액",
+        "포인트 사용거래 중 포인트금액",
+        "무이자할부(슬림할부 포함) 이용거래",
+        "지방세·수도요금·국세·4대보험",
+        "초중고 학교납입금(스쿨뱅킹)",
+        "아파트 관리비·도시가스·전기요금",
+        "상품권·선불전자지급수단 구매·충전",
+        "국민행복 할인서비스(이벤트 포함) 적용 거래",
+        "거래 취소금액",
+        "어린이집·유치원 결제금액(정부지원금·부모부담금)",
+        "아이돌봄지원 결제금액"
+      ],
+      "benefitExclusions": [
+        "간편결제명(네이버페이·스마일페이 등)으로 표시되는 결제",
+        "상품권(선불전자지급수단 포함)·항공권 구매(온라인몰)",
+        "별도 팝업 사이트(온라인몰)",
+        "앱 내 결제·앱마켓 결제·통신요금 합산결제(OTT)",
+        "만나서/현장 카드결제·페이결제(배달앱)"
+      ],
+      "benefits": [
+        {
+          "group": "의료",
+          "label": "병원·약국",
+          "place": "병원·약국·산후조리원(치과·한의원 포함, 동물병원 제외)",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            },
+            {
+              "spend": 1000000,
+              "cap": 15000
+            }
+          ],
+          "cap": 3000,
+          "capScope": "건",
+          "shared": "통합할인",
+          "limits": "통합 월 최대 1회"
+        },
+        {
+          "group": "쇼핑",
+          "label": "온라인몰",
+          "place": "쿠팡·SSG닷컴·롯데ON·11번가·G마켓(공식 사이트·앱)",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "cap": 3000,
+          "capScope": "건",
+          "shared": "통합할인",
+          "limits": "통합 월 최대 1회"
+        },
+        {
+          "group": "교육",
+          "label": "교육",
+          "place": "어린이집·유치원 부모부담금·인터넷서점(YES24·알라딘·교보문고)",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "cap": 3000,
+          "capScope": "건",
+          "shared": "통합할인",
+          "limits": "통합 월 최대 1회"
+        },
+        {
+          "group": "외식",
+          "label": "밀딜리버리",
+          "place": "배달의민족·요기요 앱 내 카드 결제",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "cap": 3000,
+          "capScope": "건",
+          "shared": "통합할인",
+          "limits": "통합 월 최대 1회"
+        },
+        {
+          "group": "구독",
+          "label": "OTT",
+          "place": "넷플릭스·유튜브프리미엄 정기결제(자동이체)",
+          "value": "50%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "건",
+          "shared": "통합할인",
+          "limits": "통합 월 최대 1회"
+        },
+        {
+          "group": "구독",
+          "label": "온라인몰 월회비",
+          "place": "네이버 플러스멤버십·쿠팡 로켓와우·롯데ON 롯데오너스",
+          "value": "3,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "cap": 3000,
+          "capScope": "건",
+          "shared": "통합할인",
+          "limits": "통합 월 최대 1회"
+        },
+        {
+          "group": "수수료",
+          "label": "신한은행 금융우대",
+          "place": "신한은행 전자금융 이체수수료 월 5회·CD/ATM 마감 후 인출수수료 월 5회",
+          "value": "면제",
+          "valueType": "면제",
+          "minimumSpend": 400000,
+          "limits": "매월 말 기준 40만원(또는 3개월 120만원) 이상"
+        }
+      ]
+    },
+    {
+      "cardId": "bc-100008",
+      "queueKey": "bc-100008",
+      "name": "GOAT BC 바로카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://m.bccard.com/app/mobileweb/CardDetail.do?cardGdsNo=100008&exec=cardDetail",
+      "termsUrl": null,
+      "docDate": "2026-04-06",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 12000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 12000
+        },
+        {
+          "brand": "Visa",
+          "amount": 15000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard",
+        "Visa"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월 실적 조건 없음(매일 페이북 머니 적립)",
+      "grace": null,
+      "spendExclusions": [
+        "무이자할부(변형무이자 포함) 이용금액",
+        "단기카드대출",
+        "장기카드대출",
+        "연회비",
+        "연체료",
+        "각종 수수료·이자",
+        "제세공과금",
+        "초·중·고교 납입금",
+        "대학등록금",
+        "아파트 관리비",
+        "기프트·선불카드 구매 및 충전"
+      ],
+      "benefitExclusions": [
+        "무이자할부(변형무이자 포함) 이용금액"
+      ],
+      "benefits": [
+        {
+          "group": "적립",
+          "label": "국내 가맹점",
+          "place": "국내 가맹점 이용금액(당월 100만원까지 1.5%, 초과분 1.0%)",
+          "value": "최대 1.5%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "실적·한도 없이 매일 페이북 머니 적립"
+        },
+        {
+          "group": "적립",
+          "label": "국외 가맹점",
+          "place": "국외 가맹점 이용금액(당월 100만원까지 3.0%, 초과분 2.0%)",
+          "value": "최대 3%",
+          "valueType": "적립",
+          "minimumSpend": 0
+        },
+        {
+          "group": "적립",
+          "label": "연간 추가 적립",
+          "place": "연간 국내·외 카드사용액 3천만원 이상 시 적립액의 10%",
+          "value": "10%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "실적 산정 기간 종료 후 익익월 15일 적립"
+        }
+      ]
+    }
+  ]
+}
