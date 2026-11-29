@@ -1,0 +1,288 @@
+{
+  "type": "card-terms",
+  "issuer": "우리카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "woori-500010",
+      "queueKey": "woori-500010",
+      "name": "카드의정석2 AUTO",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500010",
+      "termsUrl": null,
+      "docDate": "2026-03-05",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 400000,
+      "spendBasis": "전월 1일~말일 카드별 국내외 가맹점 이용실적(매출 승인일 기준), 해외 가맹점·교통카드·통신료 자동납부는 매출표 접수일 기준",
+      "grace": "카드 발급받은 달의 다음 달 말일까지 전월 실적 조건 미충족 시에도 최저 실적 구간(40만원 이상~80만원 미만) 혜택",
+      "spendExclusions": [
+        "무이자할부금액(부분무이자 포함)",
+        "정부지원금(보육료·유치원보조비·바우처)",
+        "LH·SH·전북개발공사 등 공공임대료·부동산임대료",
+        "초·중·고 학교 납부금·대학 등록금",
+        "국세·지방세·관세·공공요금",
+        "상품권·선불카드·기프트카드 구매 및 충전",
+        "교통카드 구매·충전, 시외·고속버스 요금",
+        "신차구매금액·의약품 전용몰",
+        "각종 수수료와 이자, 연회비, 단기·장기카드대출, 매출취소"
+      ],
+      "benefitExclusions": [
+        "리스·렌터카 및 오토론",
+        "가맹점 정보가 주차장이 아닌 간편결제·PG로 분류된 결제",
+        "무이자할부금액(부분무이자 포함)",
+        "상품권·선불카드·기프트카드 구매·충전, 교통카드 충전",
+        "국세·지방세·공공요금·대학 등록금"
+      ],
+      "benefits": [
+        {
+          "group": "자동차",
+          "label": "자동차 할부 월 납부금",
+          "place": "자동차 구매 할부(오토할부·오토카드론) 월 납부금",
+          "value": "월 1만·2만·3만원",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1200000,
+              "cap": 30000
+            }
+          ],
+          "cap": null,
+          "capScope": "월",
+          "limits": "월 1회, 할부기간 36개월 이상",
+          "conditions": [
+            "동시 2종 고객 대상(리스·렌터카 및 오토론 제외)",
+            "전월 국내 가맹점 이용실적 기준"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "주차비",
+          "place": "주차장 업종(주차타워)",
+          "value": "2,000원",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": null,
+          "cap": null,
+          "capScope": "월",
+          "limits": "월 2회, 건당 5,000원 이상 결제",
+          "conditions": [
+            "가맹점 정보가 '주차장'이 아닌 간편결제·PG로 분류된 결제는 제외"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "woori-104151",
+      "queueKey": "woori-104151",
+      "name": "카드의정석2 SHOPPER",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.html?cdPrdCd=104151",
+      "termsUrl": null,
+      "docDate": "2026-03-30",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 28000
+        },
+        {
+          "brand": "Visa",
+          "amount": 28000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 28000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "Visa",
+        "국내전용"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": "전월 1일~말일 카드별 국내외 가맹점 이용실적(매출 승인일 기준)",
+      "grace": "카드 발급받은 달의 다음 달 말일까지 전월 실적 조건 미충족 시에도 최저 실적 구간(50만원 이상~100만원 미만) 혜택",
+      "spendExclusions": [
+        "무이자할부금액(부분무이자 포함)",
+        "정부지원금(보육료·유치원보조비·바우처)",
+        "LH·SH 등 공공임대료·부동산임대료",
+        "초·중·고 학교 납부금·대학 등록금",
+        "국세·지방세·관세·공공요금",
+        "상품권·선불카드·기프트카드 구매 및 충전",
+        "교통카드 구매·충전, 시외·고속버스 요금",
+        "신차구매금액·의약품 전용몰",
+        "각종 수수료와 이자, 연회비, 단기·장기카드대출, 매출취소"
+      ],
+      "benefitExclusions": [
+        "공식 홈페이지·앱 링크를 통해 연결되는 다른 사이트·앱 결제",
+        "멤버십 정기결제 건 외 결제",
+        "매장 내 QR·바코드·MST/NFC 등 모바일 단말 오프라인 결제(온라인 쇼핑 할인)",
+        "가맹점이 결제대행업체(PG)·간편결제로 분류된 결제",
+        "무이자할부금액, 상품권·선불카드·기프트카드 구매·충전"
+      ],
+      "benefits": [
+        {
+          "group": "쇼핑 기본",
+          "label": "온라인 쇼핑",
+          "place": "쿠팡·네이버플러스 스토어·마켓컬리",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 1000000,
+              "cap": 20000
+            },
+            {
+              "spend": 2000000,
+              "cap": 40000
+            }
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "쇼핑 기본할인 한도",
+          "limits": "온라인·오프라인 합산 한도",
+          "conditions": [
+            "공식 홈페이지·앱 결제만"
+          ]
+        },
+        {
+          "group": "쇼핑 기본",
+          "label": "오프라인 쇼핑",
+          "place": "백화점·면세점·프리미엄 아울렛·스타필드·대형마트·대형슈퍼·잡화 매장",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 1000000,
+              "cap": 20000
+            },
+            {
+              "spend": 2000000,
+              "cap": 40000
+            }
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "쇼핑 기본할인 한도",
+          "limits": "온라인·오프라인 합산 한도",
+          "conditions": [
+            "백화점(롯데·신세계·현대), 면세점(롯데·신세계·신라), 프리미엄 아울렛(롯데·신세계사이먼·현대)",
+            "스타필드·시티, 이마트·트레이더스·롯데마트, GS더프레시·롯데슈퍼, 올리브영·다이소",
+            "오프라인 매장 결제 건에 한함"
+          ]
+        },
+        {
+          "group": "쇼핑 추가",
+          "label": "Week 할인",
+          "place": "온라인 쇼핑 주중(월~금) 결제",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "쇼핑 추가할인 한도",
+          "limits": "Week·Weekend 합산 한도",
+          "conditions": [
+            "쇼핑 기본할인과 중복 적용"
+          ]
+        },
+        {
+          "group": "쇼핑 추가",
+          "label": "Weekend 할인",
+          "place": "오프라인 쇼핑 주말(토·일) 결제",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "쇼핑 추가할인 한도",
+          "limits": "Week·Weekend 합산 한도",
+          "conditions": [
+            "쇼핑 기본할인과 중복 적용"
+          ]
+        },
+        {
+          "group": "쇼핑 멤버십",
+          "label": "쇼핑 멤버십",
+          "place": "쿠팡 와우·네이버플러스 멤버십·컬리멤버스 정기결제",
+          "value": "50%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "월 5,000원",
+          "conditions": [
+            "멤버십 정기결제 건에 한함"
+          ]
+        }
+      ],
+      "brandPrograms": [
+        "woori-mastercard-platinum",
+        "woori-visa-platinum"
+      ]
+    }
+  ]
+}
