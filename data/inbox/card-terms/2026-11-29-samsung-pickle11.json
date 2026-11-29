@@ -1,0 +1,204 @@
+{
+ "type": "card-terms",
+ "issuer": "삼성카드",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "samsung-aap1613",
+   "queueKey": "samsung-aap1613",
+   "name": "T 라이트 삼성카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1613",
+   "termsUrl": null,
+   "docDate": "2019-07-16",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 25000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 25000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 400000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월에 SKT 라이트할부 이용 시 40만원 미만이어도 40만~80만원 구간 혜택",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "라이트할부",
+     "place": "SKT 대상 기종",
+     "value": "24/36개월",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "24개월 48만원·36개월 72만원 이상, 월 2회·연 5회",
+     "conditions": [
+      "할부수수료 24개월 5.9%·36개월 7%"
+     ]
+    },
+    {
+     "group": "라이트할부 이용 시",
+     "label": "월 납부금액",
+     "place": "SKT 라이트할부 월 납부금액",
+     "value": "10,000~20,000원",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      },
+      {
+       "spend": 1200000,
+       "cap": 20000
+      }
+     ],
+     "limits": "통합 월 1회"
+    },
+    {
+     "group": "라이트할부 미이용 시",
+     "label": "SKT 통신요금",
+     "place": "SKT 통신요금 자동납부",
+     "value": "3,000~8,000원",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 3000
+      },
+      {
+       "spend": 800000,
+       "cap": 5000
+      },
+      {
+       "spend": 1200000,
+       "cap": 8000
+      }
+     ],
+     "limits": "통합 월 할인한도"
+    },
+    {
+     "label": "커피전문점",
+     "place": "스타벅스·투썸플레이스·카페베네·탐앤탐스·커피빈·엔제리너스·할리스커피·파스쿠찌·아티제·폴 바셋",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 800000,
+     "cap": null,
+     "capScope": null,
+     "limits": null
+    },
+    {
+     "label": "편의점·배달앱",
+     "place": "편의점, 배달앱",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 800000,
+     "cap": null,
+     "capScope": null,
+     "limits": null
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-aap1781",
+   "queueKey": "samsung-aap1781",
+   "name": "TRADERS CLUB 삼성카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1781",
+   "termsUrl": null,
+   "docDate": "2025-12-01",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 15000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 이용금액에 따라 TR CASH 적립률이 달라짐(50만원 미만 1%·50만원 이상 3%·100만원 이상 5%)",
+   "grace": "발급월에는 50만원 미만 구간 적용",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "트레이더스",
+     "place": "트레이더스 홀세일 클럽",
+     "value": "1/3/5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": [
+      {
+       "spend": 0,
+       "cap": 100000
+      },
+      {
+       "spend": 500000,
+       "cap": 100000
+      },
+      {
+       "spend": 1000000,
+       "cap": 100000
+      }
+     ],
+     "limits": "월 적립한도 10만원",
+     "conditions": [
+      "50만원 미만 1%·50만원 이상 3%·100만원 이상 5%"
+     ]
+    },
+    {
+     "label": "생활 편의",
+     "place": "대중교통(버스·지하철), 택시, 커피전문점(스타벅스·이디야·투썸·커피빈·블루보틀), 제과점(파리바게뜨·뚜레쥬르·던킨), 편의점(CU·GS25·세븐일레븐·미니스톱·이마트24), 영화(CGV·롯데시네마·메가박스)",
+     "value": "1~2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "적립한도 없음"
+    }
+   ]
+  }
+ ]
+}
