@@ -2123,6 +2123,40 @@
     "hyundai-mrdev",
     "hyundai-lsbsoilx"
    ]
+  },
+  {
+   "at": "2026-11-29T10:47:00+09:00",
+   "kind": "travel-events",
+   "summary": "아시아나항공 여행 이벤트 4건(유럽 크리스마스·일본 겨울·제주/국제선 마일리지 특별기) — 공식 이벤트 목록·상세 확인",
+   "pr": 401,
+   "queueKeys": [
+    "travel-events:아시아나항공"
+   ]
+  },
+  {
+   "at": "2026-11-29T11:05:00+09:00",
+   "kind": "card-terms",
+   "summary": "수협은행 All드림(suhyup-941) 상품설명서 1종 — 카드 상세 브라우저 렌더로 혜택 8줄·연회비·실적/혜택 제외·심의필 2026-06-08 확인",
+   "pr": 402,
+   "queueKeys": [
+    "suhyup-941"
+   ]
+  },
+  {
+   "at": "2026-11-29T11:05:00+09:00",
+   "kind": "travel-events",
+   "summary": "제주항공 여행 이벤트 12건(진행중 프로모션 목록의 제목·기간·혜택)",
+   "pr": 402,
+   "queueKeys": [
+    "travel-events:제주항공"
+   ]
+  },
+  {
+   "at": "2026-11-29T11:06:00+09:00",
+   "kind": "audit",
+   "summary": "피킹률 전수 검사: A1 6건·A2 0건·A3 8건 모두 기존 카드, 이번 수집분에서 새 A1/A2/A3 없음",
+   "pr": 402,
+   "queueKeys": []
   }
  ],
  "skipped": [
@@ -2699,6 +2733,48 @@
    "status": "workaround",
    "reason": "연결 문서(c=03186·03185·03184)가 '2026년 선택제공서비스 안내서'로 혜택이 브랜드 서비스뿐이고 연회비 표가 없음",
    "retry": "2026-11-28 판단 유지 — card-terms 대신 brand-services로 남김"
+  },
+  {
+   "target": "suhyup-956 The Aureum(더 아우름) 카드",
+   "reason": "카드 상세에서 주요혜택(프리미엄 바우처 4종·라이프스타일 패키지 5%·월 통합 한도 5천/1.5만/4.5만원)·심의필 2026-C1h-17196(유효 2026.11.20~2027.11.19)은 확인했으나 카드 상세 어디에도 연회비 금액이 없고 상품약관 PDF(product_info_*)가 이미지 2쪽(텍스트 0자)이라 연회비 미확인",
+   "retry": "상품(약관)공시실(PBM00248)에서 연회비 표가 있는 판본을 찾거나 PDF를 이미지 렌더해 판독한 뒤 card-terms로 담기",
+   "status": "open"
+  },
+  {
+   "target": "iM뱅크 26종(im-*) 상품설명서",
+   "reason": "bccard.com 카드 상세에 혜택 표는 정적으로 있고 web_fetch로 읽히나, 준법감시인 심의필이 2021년판(iM ONE 21-356, 2021.09.14)이라 '올해·작년 문서' 규칙 밖",
+   "retry": "상품공시실의 최신 심의필 PDF(2025~2026)로 docDate 근거를 확보한 카드만 수집",
+   "status": "open"
+  },
+  {
+   "target": "에어부산 이벤트 목록",
+   "reason": "https://www.airbusan.com/content/individual/event/eventList 접속 시 ERR_ABORTED(리다이렉트 실패)",
+   "retry": "airbusan.com 홈에서 이벤트 메뉴로 정상 진입해 목록 URL 확인",
+   "status": "open"
+  },
+  {
+   "target": "에어서울 이벤트 목록",
+   "reason": "https://flyairseoul.com/C/CK/KO/event/list → HTTP 403(봇 차단)",
+   "retry": "브라우저 세션으로 홈에서 이벤트 메뉴 진입",
+   "status": "open"
+  },
+  {
+   "target": "진에어 이벤트 목록",
+   "reason": "https://www.jinair.com/event/eventList → HTTP 403",
+   "retry": "브라우저로 jinair.com 홈에서 프로모션 메뉴 진입",
+   "status": "open"
+  },
+  {
+   "target": "티웨이항공 이벤트 목록",
+   "reason": "https://www.twayair.com/app/event/eventList → 404(경로 아님)",
+   "retry": "twayair.com 홈에서 이벤트 메뉴로 실제 경로 확인",
+   "status": "open"
+  },
+  {
+   "target": "수협 보탬e·국고보조금(e나라도움)·국민행복카드",
+   "reason": "지방/국고 보조금·국가바우처 전용 카드로 카드사 자체 혜택 표가 없음",
+   "retry": "수집 대상에서 제외(대기열에 남겨 두되 혜택 표 확인 시에만 담기)",
+   "status": "open"
   }
  ]
 }
