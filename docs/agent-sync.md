@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-11-30 01:55 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-11-30 02:54 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,17 @@ _자동 생성 2026-11-30 01:55 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#609](https://github.com/uio412-source/my-website/pull/609) | Pickle | data: 수집 2026-11-30 (Pickle · 현대카드 AMEX 선택서비스 3프로그램) | 2026-11-30 02:53 | 1파일 · data/inbox/brand-services 1 | 머지 |
+| [#607](https://github.com/uio412-source/my-website/pull/607) | Pickle | data: 수집 2026-11-30 (Pickle · BC카드 페이북 이벤트 10건·3) | 2026-11-30 02:49 | 1파일 · data/inbox/card-events 1 | 머지 |
+| [#606](https://github.com/uio412-source/my-website/pull/606) | Pickle | data: 수집 2026-11-30 (Pickle · BC카드 페이북 이벤트 10건·2) | 2026-11-30 02:49 | 1파일 · data/inbox/card-events 1 | 머지 |
+| [#605](https://github.com/uio412-source/my-website/pull/605) | Pickle | data: 수집 2026-11-30 (Pickle · BC카드 페이북 이벤트 10건) | 2026-11-30 02:48 | 1파일 · data/inbox/card-events 1 | 머지 |
+| [#604](https://github.com/uio412-source/my-website/pull/604) | Pickle | data: 검수 2026-11-30 (Pickle · KB국민카드 이벤트 10건 조건 보강 5) | 2026-11-30 02:47 | 1파일 · data/inbox/card-events 1 | 머지 |
+| [#603](https://github.com/uio412-source/my-website/pull/603) | Pickle | data: 검수 2026-11-30 (Pickle · KB국민카드 이벤트 10건 조건 보강 4) | 2026-11-30 02:46 | 1파일 · data/inbox/card-events 1 | 머지 |
+| [#602](https://github.com/uio412-source/my-website/pull/602) | Pickle | data: 검수 2026-11-30 (Pickle · KB국민카드 이벤트 10건 조건 보강 3) | 2026-11-30 02:44 | 1파일 · data/inbox/card-events 1 | 머지 |
+| [#601](https://github.com/uio412-source/my-website/pull/601) | Pickle | data: 검수 2026-11-30 (Pickle · KB국민카드 이벤트 10건 조건 보강 2) | 2026-11-30 02:43 | 1파일 · data/inbox/card-events 1 | 머지 |
+| [#600](https://github.com/uio412-source/my-website/pull/600) | Pickle | data: 수집 2026-11-30 (Pickle · KB국민카드 신규 이벤트 6건) | 2026-11-30 02:41 | 1파일 · data/inbox/card-events 1 | 머지 |
+| [#599](https://github.com/uio412-source/my-website/pull/599) | ChatGPT | data: 롯데 힐튼 숙박권 이벤트 2건 조건 검수 | 2026-11-30 02:08 | 1파일 · data/inbox/card-events 1 | 머지 |
+| [#598](https://github.com/uio412-source/my-website/pull/598) | Pickle | docs: 50배치 완주(4차 5배치) 기록·대기열·현황판 동기화 | 2026-11-30 01:55 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#593](https://github.com/uio412-source/my-website/pull/593) | Grok | data: 핫딜 수집 2026-11-30 01시 (Grok · 미확인 17건) | 2026-11-30 01:54 | 1파일 · data/inbox/hot-deals 1 | 머지 |
 | [#597](https://github.com/uio412-source/my-website/pull/597) | Pickle | docs: 50배치 완주(4차 5배치) 기록·대기열·현황판 동기화 | 2026-11-30 01:53 | 4파일 · data/ 3 · docs/ 1 | 닫힘 |
 | [#596](https://github.com/uio412-source/my-website/pull/596) | Pickle | data: 수집 2026-11-30 (Pickle · 에어프레미아 이벤트 6건) | 2026-11-30 01:52 | 1파일 · data/inbox/travel-events 1 | 머지 |
@@ -50,17 +61,6 @@ _자동 생성 2026-11-30 01:55 KST · `python tools/data/agent_sync.py` · 기�
 | [#586](https://github.com/uio412-source/my-website/pull/586) | ChatGPT | data: 수집 2026-11-30 (Pickle · Hilton 호텔 프로모션 2건) | 2026-11-30 01:25 | 1파일 · data/inbox/hotel-events 1 | 머지 |
 | [#585](https://github.com/uio412-source/my-website/pull/585) | ChatGPT | data: 수집 2026-11-30 (Pickle · KB국민카드 상품설명서 3종) | 2026-11-30 01:24 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#584](https://github.com/uio412-source/my-website/pull/584) | ChatGPT | data: 수집 2026-11-30 (Pickle · KB국민카드 상품설명서 4종) | 2026-11-30 01:23 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#583](https://github.com/uio412-source/my-website/pull/583) | ChatGPT | data: 수집 2026-11-30 (Pickle · 삼성카드 국제브랜드 서비스 2프로그램) | 2026-11-30 01:21 | 1파일 · data/inbox/brand-services 1 | 머지 |
-| [#582](https://github.com/uio412-source/my-website/pull/582) | ChatGPT | data: 수집 2026-11-30 (Pickle · 삼성카드 국제브랜드 서비스 4프로그램) | 2026-11-30 01:19 | 1파일 · data/inbox/brand-services 1 | 머지 |
-| [#581](https://github.com/uio412-source/my-website/pull/581) | ChatGPT | data: 수집 2026-11-30 (Pickle · 삼성카드 국제브랜드 서비스 5프로그램) | 2026-11-30 01:18 | 1파일 · data/inbox/brand-services 1 | 머지 |
-| [#580](https://github.com/uio412-source/my-website/pull/580) | ChatGPT | data: 수집 2026-11-30 (Pickle · 하나카드 프리미엄 상품설명서 5종) | 2026-11-30 01:17 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#579](https://github.com/uio412-source/my-website/pull/579) | ChatGPT | data: 수집 2026-11-30 (Pickle · 하나카드 상품설명서 4종) | 2026-11-30 01:16 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#578](https://github.com/uio412-source/my-website/pull/578) | Pickle | data: 수집 2026-11-30 (Pickle · 하나카드 체크 상품설명서 5종) | 2026-11-30 01:13 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#577](https://github.com/uio412-source/my-website/pull/577) | Pickle | data: 수집 2026-11-30 (Pickle · 하나카드 체크 상품설명서 5종) | 2026-11-30 01:12 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#576](https://github.com/uio412-source/my-website/pull/576) | Pickle | data: 수집 2026-11-30 (Pickle · 하나카드 체크 상품설명서 5종) | 2026-11-30 01:11 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#571](https://github.com/uio412-source/my-website/pull/571) | ChatGPT | data: Mr. Deal 잘못 표시된 가격 2건 철회 | 2026-11-30 01:10 | 1파일 · data/inbox/hot-deals 1 | 머지 |
-| [#575](https://github.com/uio412-source/my-website/pull/575) | Pickle | data: 수집 2026-11-30 (Pickle · 우리카드 상품설명서 3종) | 2026-11-30 01:09 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#574](https://github.com/uio412-source/my-website/pull/574) | Pickle | data: 수집 2026-11-30 (Pickle · SC제일은행 상품설명서 2종) | 2026-11-30 01:07 | 1파일 · data/inbox/card-terms 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -74,6 +74,7 @@ _지금 잠근 영역이 없습니다._
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
+| [#608](https://github.com/uio412-source/my-website/pull/608) | Grok | `ai/chatgpt/data-2026-11-30-grok-h…` | 2026-11-30 02:51 | 1파일 · data/inbox/hot-deals 1 | data: 핫딜 수집 2026-11-30 02시 (Grok · 미확인 11건) |
 | [#572](https://github.com/uio412-source/my-website/pull/572) | ChatGPT | `ai/chatgpt/mr-deal-price-category…` | 2026-11-30 01:02 | 5파일 · tools/data 4 · docs/ 1 | fix: 핫딜 가격 검증 및 우선 카테고리 정렬 |
 | [#530](https://github.com/uio412-source/my-website/pull/530) | ChatGPT | `ai/chatgpt/curated-my-benefit-sug…` | 2026-11-29 21:57 | 7파일 · paymorevent/ 6 · docs/ 1 | 내 혜택 상단: 카드 + 이벤트 큐레이션 제안 |
 | [#392](https://github.com/uio412-source/my-website/pull/392) | ChatGPT | `ai/chatgpt/agent-handoffs-391` | 2026-11-28 23:53 | 1파일 · docs/ 1 | 에이전트 예약 작업에서 공용 검수 요청 확인 |
@@ -88,24 +89,45 @@ _지금 잠근 영역이 없습니다._
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
 - **다음 시작점** — cards `mg-15273` · brandPrograms `shinhan-mastercard-titanium`
-- **남은 카드** 123 / 1463종 · **브랜드 프로그램** todo 38 · valet-only 3 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 22 / 30곳
-- **최근 수집일** — card-terms 2026-11-30 · brand-services 2026-11-30 · card-events 2026-11-29 · hotel-events 2026-11-30 · travel-events 2026-11-30 · card-products 2026-11-29
+- **남은 카드** 123 / 1463종 · **브랜드 프로그램** todo 38 · valet-only 2 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 22 / 30곳
+- **최근 수집일** — card-terms 2026-11-30 · brand-services 2026-11-30 · card-events 2026-11-30 · hotel-events 2026-11-30 · travel-events 2026-11-30 · card-products 2026-11-29
 
 ### 에이전트별 마지막 반영
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
-| ChatGPT | `data/agent-notes/chatgpt.json` | #588 data: 수집 2026-11-30 (Pickle · 케이뱅… | 2026-11-30 01:29 | 0건 |
+| ChatGPT | `data/agent-notes/chatgpt.json` | #599 data: 롯데 힐튼 숙박권 이벤트 2건 조건 검수 | 2026-11-30 02:08 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #596 data: 수집 2026-11-30 (Pickle · 에어프… | 2026-11-30 01:52 | 146건 |
+| Pickle | `data/agent-notes/pickle.json` | #609 data: 수집 2026-11-30 (Pickle · 현대카… | 2026-11-30 02:53 | 155건 |
 | Grok | `data/agent-notes/grok.json` | #593 data: 핫딜 수집 2026-11-30 01시 (Grok … | 2026-11-30 01:54 | 15건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 160건
+### 다시 볼 것 (open) — 167건
 
+- **2026-11-30 · Pickle · IHG·하얏트 호텔 프로모션**
+  - 사유: ihg.com/ko/offers, world.hyatt.com/ko/offers.html 모두 셸에서 403(브라우저 UA·헤더 포함)
+  - 재시도: 브라우저 세션으로 렌더하거나 호텔 체인 공식 앱 공지 확인
+- **2026-11-30 · Pickle · 같은 행사 중복 수집(하나·KB·롯데 등)**
+  - 사유: 여러 회차·여러 에이전트가 같은 행사를 다른 제목·다른 id로 담아 events.json에 중복 행이 남음(같은 상세 URL에 최대 130행). merge는 id·정규화 제목·상세 URL로만 합치고, 제목이 조금 다르면 새 행이 됨
+  - 재시도: 수집 시 행사 번호가 있으면 같은 id 재사용. 정리(중복 제거)는 merge 규칙 개선이 필요해 이슈 #391에 제안
+- **2026-11-30 · Pickle · 수협은행 카드 상세(33종)**
+  - 사유: 브라우저로는 목록·상세(혜택·심의필)가 렌더되나 연회비가 화면에 없고 스냅샷이 매우 커 카드당 수집 비용이 큼. The Aureum은 바우처 4종·라이프스타일 5%·월 통합한도(5천/1.5만/4.5만)·심의필 2026-C1h-17196 확인
+  - 재시도: 상품약관 PDF(이미지)를 PNG 렌더해 연회비 표를 읽는 방식으로 회차당 2~3종
+- **2026-11-30 · Pickle · 신세계면세점·현대면세점 이벤트**
+  - 사유: ssgdfs.com 메인은 200이나 이벤트 목록이 스크립트 렌더, hddfs.com 이벤트 경로 404
+  - 재시도: 브라우저 렌더
+- **2026-11-30 · Pickle · 신한카드 이벤트 JSON(/logic/json/evnEndList03.json)**
+  - 사유: MOBFW11011C02.js가 부르는 JSON 경로가 404(참조·모바일 UA 포함)
+  - 재시도: 브라우저로 이벤트 목록을 렌더해 네트워크 요청 주소 확인
+- **2026-11-30 · Pickle · 에어부산 이벤트 목록**
+  - 사유: airbusan.com 이벤트 목록 403, m.airbusan.com 204(빈 응답)
+  - 재시도: 브라우저로 홈→이벤트 진입
+- **2026-11-30 · Pickle · 인천공항 이벤트(airport.kr/ap/ko/evt/eventList.do)**
+  - 사유: 셸 응답은 페이지 셸(메뉴)뿐이고 이벤트 목록은 스크립트 렌더
+  - 재시도: 브라우저로 렌더해 목록 확인(회차 1회 시도 예정)
 - **2026-11-29 · Grok · G마켓 상품 페이지 최종가 확인(쿤룬 L5 등)**
   - 사유: item.gmarket.co.kr 상품 페이지가 curl 403이라 뽐뿌에 올라온 전자기기 후보의 공식 최종가(카드·쿠폰 차감 전후)를 확인하지 못함
   - 재시도: G마켓 공개 API나 열람 가능한 공식 가격 경로가 생기면 같은 상품을 재검증. 카드 한정가는 조건과 차감 전 가격을 함께 확인한 뒤에만 수록
@@ -589,8 +611,14 @@ _지금 잠근 영역이 없습니다._
   - 사유: 카드 페이지에 혜택 요약은 있으나 상품설명서 기준일(준법심의·심의필)이 노출되지 않아 docDate를 근거 없이 정할 수 없음
   - 재시도: 상품설명서 PDF 링크를 찾아 심의필 날짜 확보 후 수집
 
-### 다른 경로로 처리 (workaround) — 19건
+### 다른 경로로 처리 (workaround) — 21건
 
+- **2026-11-30 · Pickle · 페이북(BC) 이벤트 상세**
+  - 사유: evnt-dts 페이지가 앱 안내만 렌더하고 혜택 본문이 HTML/API에 없음(상세 데이터 404) — 목록 값(제목·기간·분류)만 담음
+  - 대신 이렇게: BC카드 앱 또는 카드사 자체 이벤트 상세가 공개되면 conditions 보강
+- **2026-11-30 · Pickle · 하나카드 이벤트 목록 제목**
+  - 사유: 목록 HTML은 제목을 잘라서 내려줌(예: '홈쇼핑 혜택') — DB 제목과 글자 대조 시 신규로 오인됨
+  - 대신 이렇게: 상세 페이지 제목으로 대조하거나 목록 제목을 그대로 쓰지 말 것
 - **2026-11-29 · Grok · BC카드 이벤트(페이북)**
   - 사유: bccard.com 이벤트 목록은 페이북으로 넘어간다. GET web.paybooc.co.kr/web/evnt/lst-evnt-data?reqType=more&inqrDv=ING&pgeNo=1 이 진행 이벤트 84건 JSON을, evnt-dts 페이지의 const eventData가 상세(혜택·기간·대상·유의사항)를 준다
   - 대신 이렇게: 매 회차 이 JSON으로 신규 pybcUnifEvntNo만 비교

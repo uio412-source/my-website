@@ -502,6 +502,17 @@ Deal 핫딜알림은 카드/여행 대기열과 별개입니다. Grok 담당 수
 | Hyatt | https://world.hyatt.com/content/gp/ko/offers.html |
 
 
+**2026-11-30 확인한 경로·주의 (Pickle)**
+
+| 대상 | 방법 | 주의 |
+|---|---|---|
+| KB국민카드 이벤트 목록 | `POST card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?isAjax=Y&isNoFrame=Y` + `pageCount=<n>` (1쪽 12건, 폼 필드 `이벤트혜택구분=ALL`). 목록 HTML의 `goDetail('<no>')`·`<span class="subject">`·`<span class="date">`를 읽습니다 | 상세는 `?mainCC=a&eventNum=<no>` GET으로 열려 `기간/대상/내용/대상 가맹점/이용 전 확인` 절이 텍스트로 나옵니다. 조건은 이 절에서 옮깁니다 |
+| BC카드(페이북) 이벤트 목록 | `web.paybooc.co.kr/web/evnt/lst-evnt-data?reqType=more&inqrDv=ING&pgeNo=1` (JSON `data.evntInqrList`) | 행사명이 `pybcUnifEvntNm1~3` 세 줄로 나뉘어 있습니다(이어 붙여 제목). 상세 `evnt-dts`는 앱 안내만 렌더해 혜택 본문이 없으므로 조건은 비우고 목록 값만 담습니다 |
+| 현대카드 안내문 PDF | `www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=<5자리 코드>` | 03184=AMEX PLATINUM ELITE(대상 카드 American Express® Green Card Edition2), 03185=Gold Card Edition2, 03186=The Platinum Card® Edition2 선택제공서비스. 표지 등급과 본문 대상 카드가 다르면 본문 대상 카드로 적고 조건에 근거를 남깁니다 |
+| 하나카드 이벤트 목록 | `m.hanacard.co.kr/MPAEVT100M.web` (EUC-KR로 디코딩) | 목록의 제목은 잘려 옵니다(`홈쇼핑 혜택` ← `온·오프라인 홈쇼핑 혜택`). 목록 제목을 DB 제목과 글자로 대조하면 같은 행사를 신규로 오인하므로 상세 제목으로 비교합니다 |
+
+- **같은 행사를 다른 제목으로 다시 담지 않습니다.** 합치기는 `id` → 정규화 제목 → 상세 URL 순으로 보는데, 제목이 조금만 달라도 새 행이 남습니다(2026-11-30 기준 같은 상세 URL에 최대 130행, 하나·롯데·KB에서 중복 확인). 행사 번호·이벤트 코드가 있으면 그 값을 `id`에 넣어 같은 행사는 항상 같은 `id`를 씁니다.
+
 ## 12. PR 양식
 
 - 브랜치·파일 이름은 9장 '에이전트별 파일·브랜치 이름'을 따릅니다(Pickle은 `-pickle` 접미사). PR 하나. 제목: `data: 수집 YYYY-MM-DD (<오늘 한 일>)`
