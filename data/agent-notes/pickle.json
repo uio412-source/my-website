@@ -1,9 +1,301 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-11-30T01:25:00+09:00",
+ "updatedAt": "2026-11-30T02:40:00+09:00",
  "lock": null,
  "runs": [
+  {
+   "at": "2026-11-30T00:10:00+09:00",
+   "kind": "collect",
+   "pr": 547,
+   "summary": "롯데카드 상품설명서 7종 — 디지로카 Las Vegas·London·Paris, LOCA PLATINUM 할인형·마일리지형, LOCA Biz, 카카오뱅크 롯데카드",
+   "queueKeys": [
+    "lotte-P15584-A15584",
+    "lotte-P14718-A14718",
+    "lotte-P14728-A14728",
+    "lotte-P13383-A13383",
+    "lotte-P13387-A13387",
+    "lotte-P15766-A15766",
+    "lotte-P13686-A13686"
+   ]
+  },
+  {
+   "at": "2026-11-30T00:13:00+09:00",
+   "kind": "collect",
+   "pr": 548,
+   "summary": "롯데카드 상품설명서 6종 — 햇살론·교통·포인트플러스 하이브리드·전자랜드·LIKIT on 체크·체크플러스",
+   "queueKeys": [
+    "lotte-P13933-A13933",
+    "lotte-P00646-B00294",
+    "lotte-P00276-B02573",
+    "lotte-P12247-A12247",
+    "lotte-C12833-A12833",
+    "lotte-C12846-A12846"
+   ]
+  },
+  {
+   "at": "2026-11-30T00:16:00+09:00",
+   "kind": "collect",
+   "pr": 549,
+   "summary": "롯데카드 상품설명서 8종 — SUPER PLUS·체크플러스·포인트플러스 체크·롯데체크·VISA·위클리·올마이쇼핑·국민행복",
+   "queueKeys": [
+    "lotte-C01278-A01278",
+    "lotte-C02860-A02860",
+    "lotte-C00284-A00284",
+    "lotte-C00041-A00041",
+    "lotte-C02577-A02577",
+    "lotte-C10343-A10343",
+    "lotte-P11024-A11024",
+    "lotte-P10989-A10989"
+   ]
+  },
+  {
+   "at": "2026-11-30T00:19:00+09:00",
+   "kind": "collect",
+   "pr": 550,
+   "summary": "롯데카드 상품설명서 7종 — 국민행복 체크·은련 2종·위클리 VISA·위클리 은련·LOCA MONEY 비즈니스·비즈니스 체크",
+   "queueKeys": [
+    "lotte-C10991-A10991",
+    "lotte-C00041-B10442",
+    "lotte-C00284-B10455",
+    "lotte-C10343-B10347",
+    "lotte-C10343-B10576",
+    "lotte-P13644-A13644",
+    "lotte-C01261-A01261"
+   ]
+  },
+  {
+   "at": "2026-11-30T00:22:00+09:00",
+   "kind": "collect",
+   "pr": 551,
+   "summary": "우리카드 상품설명서 7종 — Diners Club POINT·OPUS silver·D4카드의정석Ⅱ·E1·K-패스·KT 36 Plus·LG전자 Platinum",
+   "queueKeys": [
+    "woori-102033",
+    "woori-103500",
+    "woori-103305",
+    "woori-103564",
+    "woori-102864",
+    "woori-104168",
+    "woori-104169"
+   ]
+  },
+  {
+   "at": "2026-11-30T00:25:00+09:00",
+   "kind": "collect",
+   "pr": 552,
+   "summary": "우리카드 상품설명서 4종 — LG전자·LG헬로비전 2종·S-OIL 주유 400",
+   "queueKeys": [
+    "woori-102535",
+    "woori-500091",
+    "woori-104173",
+    "woori-500039"
+   ]
+  },
+  {
+   "at": "2026-11-30T00:28:00+09:00",
+   "kind": "collect",
+   "pr": 553,
+   "summary": "우리카드 상품설명서 5종 — SK 주유 400·SK인텔릭스·T라이트·U+ X 36·ZEROSE",
+   "queueKeys": [
+    "woori-104167",
+    "woori-102859",
+    "woori-103749",
+    "woori-500056",
+    "woori-500047"
+   ]
+  },
+  {
+   "at": "2026-11-30T00:31:00+09:00",
+   "kind": "collect",
+   "pr": 554,
+   "summary": "우리카드 상품설명서 5종 — 갤러리아 Platinum·교원웰스Ⅱ·국민연금증·나비엔 구독·넥센타이어Ⅱ",
+   "queueKeys": [
+    "woori-103483",
+    "woori-103737",
+    "woori-104140",
+    "woori-104176",
+    "woori-102724"
+   ]
+  },
+  {
+   "at": "2026-11-30T00:34:00+09:00",
+   "kind": "collect",
+   "pr": 555,
+   "summary": "우리카드 상품설명서 4종 — 삼성AI구독·수호천사 동양생명·바디프랜드Ⅱ·바디프랜드 Platinum",
+   "queueKeys": [
+    "woori-104123",
+    "woori-104137",
+    "woori-102858",
+    "woori-500095"
+   ]
+  },
+  {
+   "at": "2026-11-30T00:37:00+09:00",
+   "kind": "collect",
+   "pr": 556,
+   "summary": "우리카드 상품설명서 4종 — 스타트래블·아정당·아파트아이·예다함",
+   "queueKeys": [
+    "woori-104171",
+    "woori-500040",
+    "woori-104172",
+    "woori-103728"
+   ]
+  },
+  {
+   "at": "2026-11-30T01:40:00+09:00",
+   "kind": "collect",
+   "pr": 557,
+   "summary": "우리카드 상품설명서 4종 — 우리WON모바일·웅진프리드라이프·청호나이스Ⅱ·화물차유류구매(개인신용)",
+   "queueKeys": [
+    "woori-103457",
+    "woori-103458",
+    "woori-103725",
+    "woori-103443"
+   ]
+  },
+  {
+   "at": "2026-11-30T01:43:00+09:00",
+   "kind": "collect",
+   "pr": 558,
+   "summary": "우리카드 상품설명서 6종 — EVERY MILE SKYPASS·I&U+·TEN·후불하이패스+·코웨이 ICON·쿠쿠",
+   "queueKeys": [
+    "woori-102488",
+    "woori-102717",
+    "woori-103686",
+    "woori-103416",
+    "woori-500004",
+    "woori-102857"
+   ]
+  },
+  {
+   "at": "2026-11-30T01:46:00+09:00",
+   "kind": "collect",
+   "pr": 559,
+   "summary": "우리카드 상품설명서 7종 — 트래블월렛·하이마트·현대렌탈서비스·현대렌탈케어Ⅱ·TWO CHAIRS W·로얄블루1000·Dear Traveler",
+   "queueKeys": [
+    "woori-102722",
+    "woori-102734",
+    "woori-103263",
+    "woori-103738",
+    "woori-103726",
+    "woori-225501",
+    "woori-102486"
+   ]
+  },
+  {
+   "at": "2026-11-30T01:49:00+09:00",
+   "kind": "collect",
+   "pr": 560,
+   "summary": "우리카드 상품설명서 6종(체크) — FC EXPRESS·우리 모두의카드(체크)·QWERTY·국민행복 S2 신용·체크·OPUS silver Biz",
+   "queueKeys": [
+    "woori-835453",
+    "woori-102865",
+    "woori-500101",
+    "woori-100860",
+    "woori-100861",
+    "woori-500007"
+   ]
+  },
+  {
+   "at": "2026-11-30T01:52:00+09:00",
+   "kind": "collect",
+   "pr": 561,
+   "summary": "우리카드 상품설명서 6종(체크) — 트래블월렛 체크·위비트래블 J·위비트래블·K-LIFE CHECK·LCK·우리WON모바일 체크",
+   "queueKeys": [
+    "woori-500096",
+    "woori-103490",
+    "woori-103489",
+    "woori-102490",
+    "woori-103116",
+    "woori-103687"
+   ]
+  },
+  {
+   "at": "2026-11-30T01:55:00+09:00",
+   "kind": "collect",
+   "pr": 562,
+   "summary": "우리카드 상품설명서 8종 — 오하CHECK·국민연금증 체크·그랑블루·화물유가보조 4종·GS칼텍스 55",
+   "queueKeys": [
+    "woori-500054",
+    "woori-221287",
+    "woori-227977",
+    "woori-103444",
+    "woori-100930",
+    "woori-103757",
+    "woori-102862",
+    "woori-102863",
+    "woori-104146"
+   ]
+  },
+  {
+   "at": "2026-11-30T01:58:00+09:00",
+   "kind": "collect",
+   "pr": 563,
+   "summary": "BC카드 후불하이패스 2종 + IBK 국민행복(신용)·나라사랑 — bccard.com 상세 페이지",
+   "queueKeys": [
+    "bc-103132",
+    "bc-103183",
+    "ibk-755999",
+    "ibk-756053"
+   ]
+  },
+  {
+   "at": "2026-11-30T01:01:00+09:00",
+   "kind": "collect",
+   "pr": 564,
+   "summary": "IBK 국민행복 체크·iM 국민행복 2종 + 우리 NU Biz",
+   "queueKeys": [
+    "ibk-756008",
+    "im-311773",
+    "im-311786",
+    "woori-101655"
+   ]
+  },
+  {
+   "at": "2026-11-30T01:04:00+09:00",
+   "kind": "collect",
+   "pr": 565,
+   "summary": "NH농협카드 4종 — 글로벌위드·이응패스 여민전·공무원연금체크·충북 다자녀",
+   "queueKeys": [
+    "nh-90010576",
+    "nh-90010565",
+    "nh-90000081",
+    "nh-90010538"
+   ]
+  },
+  {
+   "at": "2026-11-30T01:07:00+09:00",
+   "kind": "collect",
+   "pr": 566,
+   "summary": "NH농협카드 4종 — 국민행복 신용·체크, 국민연금증 신용·체크",
+   "queueKeys": [
+    "nh-90000319",
+    "nh-90000320",
+    "nh-90000239",
+    "nh-90000240"
+   ]
+  },
+  {
+   "at": "2026-11-30T01:10:00+09:00",
+   "kind": "collect",
+   "pr": 567,
+   "summary": "삼성카드 국제브랜드 서비스 3프로그램 — VISA Platinum·VISA Signature·Mastercard Platinum(호텔 발렛 21~27곳)",
+   "queueKeys": [
+    "samsung-visa-platinum",
+    "samsung-visa-signature",
+    "samsung-mastercard-platinum"
+   ]
+  },
+  {
+   "at": "2026-11-30T01:13:00+09:00",
+   "kind": "collect",
+   "pr": 568,
+   "summary": "삼성카드 국제브랜드 서비스 2프로그램 — 아멕스 Platinum(호텔 21곳)·Mastercard World(호텔 25곳·라운지 연 6회)",
+   "queueKeys": [
+    "samsung-american-express-platinum",
+    "samsung-mastercard-world"
+   ]
+  },
   {
    "at": "2026-11-30T01:20:00+09:00",
    "kind": "collect",
@@ -2605,6 +2897,55 @@
   }
  ],
  "skipped": [
+  {
+   "target": "우리카드 상품설명서 PDF(pc.wooricard.com/upload/cardClause)",
+   "reason": "referer·세션 쿠키를 붙여도 error.html로 리다이렉트(WAF). 대신 카드 상세 화면이 쓰는 searchCrdDtl.pwkjson API가 카드혜택 탭 원문(WCMS)·연회비·심의필 날짜를 그대로 반환",
+   "retry": "다음부터 같은 API로 수집(헤더 Proworks-Body: Y, Proworks-Lang: ko). 브라우저 불필요",
+   "status": "workaround",
+   "ref": "PR #551~#562"
+  },
+  {
+   "target": "KB국민카드 상품설명서 PDF 7종(kb-04131·04918·04919·09084·04331·07998 등)",
+   "reason": "골든라이프올림(04451)만 텍스트 추출 가능. 나머지는 표가 이미지이거나 DRM(SCDSA002)으로 열리지 않고 OCR 도구가 없음",
+   "retry": "이미지 PDF는 OCR(Tesseract kor) 가능한 환경에서 처리하거나 브라우저에서 표를 직접 읽기",
+   "status": "open"
+  },
+  {
+   "target": "하나카드 카드 상세(m.hanacard.co.kr/MKCDCM1000M.web)",
+   "reason": "상세 화면이 JS 템플릿만 반환(EUC-KR)하고 카드서비스 내용은 /content/html/ip/cc/service/*.html include로 나뉘어 있어 카드별 매핑이 필요",
+   "retry": "카드별 서비스 include 파일 이름을 htmlElementArray에서 읽어 해당 HTML만 받아 파싱",
+   "status": "open"
+  },
+  {
+   "target": "수협은행·전북은행·부산은행·MG새마을금고 카드 상세",
+   "reason": "suhyup-bank.com 접속 불가, jbbank·busanbank·mbank는 SPA(Next.js·자체 프레임워크)로 상세 API 미확인",
+   "retry": "각 사이트의 상세 API(JSON) 탐색 또는 카드 상세 화면 브라우저 렌더",
+   "status": "open"
+  },
+  {
+   "target": "롯데카드 더케이 손해보험·현대해상하이카다이렉트 롯데카드",
+   "reason": "상세 페이지가 3KB 안내문만 반환(판매 중단 추정)",
+   "retry": "card-products(상품공시실)에서 판매중단 여부 확인 후 단종 처리",
+   "status": "open"
+  },
+  {
+   "target": "우리카드 KREAM·U&I 체크카드",
+   "reason": "cardId별 혜택 목록이 비어 있고 이미지 안내만 제공",
+   "retry": "카드 상세 화면을 브라우저로 열어 혜택 이미지·문구 확인",
+   "status": "open"
+  },
+  {
+   "target": "인터넷은행(카카오뱅크·케이뱅크·토스뱅크) 체크카드 12종",
+   "reason": "상품 페이지가 마케팅 요약만 제공하고 전월실적·한도 표가 없어 card-terms 정리본 품질이 낮음",
+   "retry": "상품설명서 PDF(각 사 상품공시)에서 표를 받아 정리",
+   "status": "open"
+  },
+  {
+   "target": "삼성카드 이벤트 목록(UHPPBE1403M0.jsp)",
+   "reason": "수집 시점에 '일시적으로 서비스가 지연되고 있습니다' 오류 페이지 반환",
+   "retry": "잠시 후 브라우저로 재시도",
+   "status": "open"
+  },
   {
    "target": "samsung",
    "reason": "삼성카드 카드 상세가 /home/card/cardinfo/PGHPPCCCardCardinfoDetails001로 302 리다이렉트되고 상품안내장 PDF 링크는 filedownload.do 토큰(grpNo)으로만 내려와 정적 수집 불가. 상품공시실 목록(UHPPCI0141M0·UHPPCI0261M0)도 스크립트로만 그려짐",
