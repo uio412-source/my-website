@@ -1,0 +1,126 @@
+{
+  "type": "card-terms",
+  "issuer": "우리카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "woori-104153",
+      "queueKey": "woori-104153",
+      "name": "우리카드 UniMile",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104153",
+      "termsUrl": null,
+      "docDate": "2026-10-27",
+      "annualFee": [
+        {"brand": "UnionPay", "amount": 33000},
+        {"brand": "국내전용", "amount": 33000}
+      ],
+      "brands": ["UnionPay", "국내전용"],
+      "minimumSpend": 500000,
+      "spendBasis": "전월 1일~말일 카드별 국내외 가맹점 이용실적(매출 승인일 기준)",
+      "spendExclusions": [
+        "무이자할부금액",
+        "정부지원금(보육료·유치원보조비·바우처)",
+        "아파트 관리비·공공임대료·부동산임대료",
+        "대학(대학원) 등록금, 국세·지방세·공공요금",
+        "상품권·선불카드·기프트카드 구매 및 충전",
+        "교통카드 구매·충전, 고속버스 요금",
+        "각종 수수료와 이자, 연회비, 매출취소"
+      ],
+      "benefitExclusions": [
+        "여행준비 영역 가맹점은 국내 0.7% 적립 대상에서 제외",
+        "여행사·구매대행·오픈마켓 결제(항공권)",
+        "네이버페이 등 간편결제 이용 건",
+        "NOL 오프라인 결제(숙소 예매만 적립)",
+        "국내 전자지급 결제대행사를 통한 해외 결제"
+      ],
+      "benefits": [
+        {
+          "group": "기본",
+          "label": "국내 적립",
+          "place": "국내 가맹점",
+          "value": "0.7%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "tiers": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "실적 조건 없음, 월 적립한도 없음",
+          "conditions": ["1 UniMile = 1원, 유효기간 5년", "여행준비 대상 가맹점 제외"]
+        },
+        {
+          "group": "해외",
+          "label": "해외 특화지역",
+          "place": "일본·베트남·태국·인도네시아·말레이시아·싱가포르·필리핀 온·오프라인",
+          "value": "6%",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": 30000,
+          "capScope": "월",
+          "shared": "UniMile 통합 적립한도",
+          "limits": "해외 영역 월 3만점, 통합 월 10만점",
+          "conditions": ["전월 국내외 50만원 이상"]
+        },
+        {
+          "group": "해외",
+          "label": "해외 기타지역",
+          "place": "그 외 해외 온·오프라인",
+          "value": "3%",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": 30000,
+          "capScope": "월",
+          "shared": "UniMile 통합 적립한도",
+          "limits": "해외 영역 월 3만점, 통합 월 10만점",
+          "conditions": ["전월 국내외 50만원 이상"]
+        },
+        {
+          "group": "여행준비",
+          "label": "항공권",
+          "place": "진에어·제주항공·트리니티항공·이스타항공·에어부산·에어서울",
+          "value": "3%",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": null,
+          "capScope": "월",
+          "shared": "UniMile 통합 적립한도",
+          "limits": "통합 월 10만점",
+          "conditions": ["공식 홈페이지·앱, 공항·고객센터 등 오프라인 결제만", "여행사·구매대행·오픈마켓 제외"]
+        },
+        {
+          "group": "여행준비",
+          "label": "여행 플랫폼",
+          "place": "마이리얼트립·클룩·NOL·여기어때",
+          "value": "2%",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": null,
+          "capScope": "월",
+          "shared": "UniMile 통합 적립한도",
+          "limits": "통합 월 10만점",
+          "conditions": ["공식 홈페이지·앱 결제만", "NOL은 숙소 예매만"]
+        },
+        {
+          "group": "여행준비",
+          "label": "면세점",
+          "place": "롯데·신세계·신라·현대·JDC면세점",
+          "value": "2%",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": null,
+          "capScope": "월",
+          "shared": "UniMile 통합 적립한도",
+          "limits": "통합 월 10만점",
+          "conditions": ["공식 국내 오프라인 매장 또는 공식 홈페이지·앱 결제만"]
+        }
+      ]
+    }
+  ]
+}
