@@ -1,0 +1,121 @@
+{
+  "type": "card-terms",
+  "issuer": "우리카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "woori-102492",
+      "queueKey": "woori-102492",
+      "name": "카드의정석2 SHOPPING+",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102492",
+      "termsUrl": null,
+      "docDate": "2026-08-12",
+      "annualFee": [
+        {"brand": "Mastercard", "amount": 12000},
+        {"brand": "Visa", "amount": 12000},
+        {"brand": "UnionPay", "amount": 10000}
+      ],
+      "brands": ["Mastercard", "Visa", "UnionPay"],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 카드별 국내 가맹점 이용실적(매출 승인일 기준)",
+      "grace": "카드 수령(사용)등록일과 사용개시일 중 빠른 날부터 다음 달 말일까지 최저 실적 구간(30만원 이상) 서비스",
+      "spendExclusions": [
+        "할인 받은 매출의 50%",
+        "해외 가맹점 이용금액",
+        "무이자할부금액",
+        "단기·장기카드대출, 각종 수수료와 이자, 연회비",
+        "대학(대학원) 등록금, 국세, 지방세",
+        "상품권·기프트카드·선불카드 구매 및 충전",
+        "매출취소금액"
+      ],
+      "benefitExclusions": [
+        "무이자할부금액·대학 등록금·아파트 관리비(임대료)",
+        "국세·지방세, 상품권·기프트카드·선불카드 구매·충전",
+        "커피 브랜드의 상품권·선불카드 구매·충전",
+        "백화점·대형할인점 내 매장, 미군부대 매장",
+        "LPG 주유"
+      ],
+      "benefits": [
+        {
+          "group": "쇼핑",
+          "label": "온라인 쇼핑",
+          "place": "인터넷 P/G·인터넷 상거래 등 온라인 업종",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {"spend": 300000, "cap": 4000},
+            {"spend": 700000, "cap": 8000},
+            {"spend": 1200000, "cap": 16000}
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "쇼핑 통합 할인한도",
+          "limits": "건당 5만원까지 결제금액에만 할인, 온라인 한도 적용",
+          "conditions": ["Two-in-One 체크매출은 0.3% 캐시백으로 대체"]
+        },
+        {
+          "group": "쇼핑",
+          "label": "오프라인 쇼핑",
+          "place": "백화점·대형마트·창고형 할인매장·슈퍼마켓·프리미엄 아울렛·편의점·잡화",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {"spend": 300000, "cap": 6000},
+            {"spend": 700000, "cap": 12000},
+            {"spend": 1200000, "cap": 24000}
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "쇼핑 통합 할인한도",
+          "limits": "건당 5만원까지 결제금액에만 할인, 오프라인 한도 적용",
+          "conditions": ["백화점(롯데·현대·신세계), 대형마트(이마트·홈플러스·롯데마트·메가마트·Y-MART)", "창고형(트레이더스·이케아·롯데마트맥스), 슈퍼(이마트 에브리데이·롯데슈퍼·GS더프레시·홈플러스 익스프레스)", "아울렛(롯데·현대·신세계사이먼), 편의점(CU·GS25·이마트24), 잡화(올리브영·LOHB's·시코르·다이소)"]
+        },
+        {
+          "group": "쇼핑",
+          "label": "4대 PAY 추가할인",
+          "place": "삼성페이·네이버페이·카카오페이·PAYCO로 결제한 온라인 업종",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": null,
+          "cap": null,
+          "capScope": "월",
+          "shared": "쇼핑 통합 할인한도",
+          "limits": "온라인 업종 통합 할인한도 내에서 추가 할인",
+          "conditions": ["4대 간편결제에 카드를 등록해 온라인에서 사용한 경우", "Two-in-One 체크매출은 추가 캐시백 없음"]
+        },
+        {
+          "group": "생활",
+          "label": "주말 주유",
+          "place": "SK주유소·GS칼텍스·S-OIL·HD현대오일뱅크",
+          "value": "리터당 60원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": null,
+          "cap": null,
+          "capScope": "월",
+          "limits": "건당 10만원·통합 월 30만원 한도, LPG 제외",
+          "conditions": ["주말 주유에 한함", "GS칼텍스 휘발유 공시가 기준 환산"]
+        },
+        {
+          "group": "생활",
+          "label": "커피",
+          "place": "스타벅스·폴바셋",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": null,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "매출 건당 1,000원, 통합 월 5,000원",
+          "conditions": ["상품권·선불카드 구매·충전 제외", "백화점·대형할인점 내 매장 제외"]
+        }
+      ]
+    }
+  ]
+}
