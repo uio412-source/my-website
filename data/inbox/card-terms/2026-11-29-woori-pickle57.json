@@ -1,0 +1,167 @@
+{
+  "type": "card-terms",
+  "issuer": "우리카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "woori-500001",
+      "queueKey": "woori-500001",
+      "name": "카드의정석2 원더라이프",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500001",
+      "termsUrl": null,
+      "docDate": "2026-03-11",
+      "annualFee": [
+        {"brand": "Mastercard", "amount": 25000},
+        {"brand": "국내전용", "amount": 25000}
+      ],
+      "brands": ["Mastercard", "국내전용"],
+      "minimumSpend": 500000,
+      "spendBasis": "전월 1일~말일 카드별 국내외 가맹점 이용실적(매출 승인일 기준)",
+      "spendExclusions": [
+        "무이자할부금액",
+        "정부지원금(보육료·유치원보조비·바우처)",
+        "아파트 관리비·공공임대료·부동산임대료",
+        "대학(대학원) 등록금, 국세·지방세·공공요금",
+        "상품권·선불카드·기프트카드 구매 및 충전",
+        "교통카드 구매·충전, 고속버스 요금",
+        "각종 수수료와 이자, 연회비, 매출취소"
+      ],
+      "benefitExclusions": [
+        "특별할인은 국내외 가맹점 이용금액 기준, 제외 업종 미적용",
+        "백화점·대형마트·면세점·공항 등 입점·임대 매장",
+        "상품권·선물하기, 가맹점 직접 결제·PG 전환 결제",
+        "해외 원화 결제·국내 전자지급 결제대행 결제"
+      ],
+      "benefits": [
+        {
+          "group": "기본",
+          "label": "국내외 1%",
+          "place": "국내외 가맹점",
+          "value": "1%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "tiers": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "실적 조건 없음, 할인한도 제한 없음",
+          "conditions": ["특별할인 우선 적용, 특별한도 잔여분에만 기본할인"]
+        },
+        {
+          "group": "특별할인 15%",
+          "label": "온라인쇼핑",
+          "place": "쿠팡·지마켓·옥션",
+          "value": "15%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": 15000,
+          "capScope": "월",
+          "shared": "특별할인 15% 통합 한도",
+          "limits": "통합 월 1만5천원(온라인쇼핑·TV홈쇼핑·생활/편의·건강/의료·보험)",
+          "conditions": ["전월 국내 가맹점 50만원 이상"]
+        },
+        {
+          "group": "특별할인 15%",
+          "label": "TV홈쇼핑",
+          "place": "CJ온스타일·GS SHOP·현대홈쇼핑·롯데홈쇼핑·신세계쇼핑",
+          "value": "15%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": 15000,
+          "capScope": "월",
+          "shared": "특별할인 15% 통합 한도",
+          "limits": "통합 월 1만5천원",
+          "conditions": ["전월 국내 가맹점 50만원 이상"]
+        },
+        {
+          "group": "특별할인 15%",
+          "label": "생활·편의",
+          "place": "편의점·슈퍼마켓·대형마트 업종",
+          "value": "15%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": 15000,
+          "capScope": "월",
+          "shared": "특별할인 15% 통합 한도",
+          "limits": "통합 월 1만5천원",
+          "conditions": ["전월 국내 가맹점 50만원 이상"]
+        },
+        {
+          "group": "특별할인 15%",
+          "label": "건강·의료",
+          "place": "병원·의원·한방병원·한의원·동물병원·약국 업종",
+          "value": "15%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": 15000,
+          "capScope": "월",
+          "shared": "특별할인 15% 통합 한도",
+          "limits": "통합 월 1만5천원",
+          "conditions": ["전월 국내 가맹점 50만원 이상"]
+        },
+        {
+          "group": "특별할인 15%",
+          "label": "보험",
+          "place": "동양생명 보험료",
+          "value": "15%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": 15000,
+          "capScope": "월",
+          "shared": "특별할인 15% 통합 한도",
+          "limits": "통합 월 1만5천원",
+          "conditions": ["전월 국내 가맹점 50만원 이상"]
+        },
+        {
+          "group": "특별할인 2.5%",
+          "label": "레저·여가",
+          "place": "골프장·헬스장·사우나·필라테스 업종",
+          "value": "2.5%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": 50000,
+          "capScope": "월",
+          "shared": "특별할인 2.5% 통합 한도",
+          "limits": "통합 월 5만원(레저·여가·주유·해외)",
+          "conditions": ["전월 국내 가맹점 50만원 이상"]
+        },
+        {
+          "group": "특별할인 2.5%",
+          "label": "주유",
+          "place": "주유소·LPG충전소 업종",
+          "value": "2.5%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": 50000,
+          "capScope": "월",
+          "shared": "특별할인 2.5% 통합 한도",
+          "limits": "통합 월 5만원",
+          "conditions": ["전월 국내 가맹점 50만원 이상"]
+        },
+        {
+          "group": "특별할인 2.5%",
+          "label": "해외",
+          "place": "해외 가맹점(온·오프라인)",
+          "value": "2.5%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": 50000,
+          "capScope": "월",
+          "shared": "특별할인 2.5% 통합 한도",
+          "limits": "통합 월 5만원",
+          "conditions": ["전월 국내 가맹점 50만원 이상", "해외 수수료 별도"]
+        }
+      ]
+    }
+  ]
+}
