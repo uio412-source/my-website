@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-11-29 13:58 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-11-29 14:54 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -35,31 +35,31 @@ _자동 생성 2026-11-29 13:58 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#508](https://github.com/uio412-source/my-website/pull/508) | Pickle | data: 수집 2026-11-29 (우리카드 세라젬 구독 우리카드 상품안내장) | 2026-11-29 14:53 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#507](https://github.com/uio412-source/my-website/pull/507) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 칼퇴 CHECK 상품설명서) | 2026-11-29 14:50 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#506](https://github.com/uio412-source/my-website/pull/506) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 SUPER 상품안내장) | 2026-11-29 14:48 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#505](https://github.com/uio412-source/my-website/pull/505) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 원더라이프 CHECK 상품안내장) | 2026-11-29 14:46 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#504](https://github.com/uio412-source/my-website/pull/504) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 원더라이프 상품안내장) | 2026-11-29 14:44 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#503](https://github.com/uio412-source/my-website/pull/503) | Pickle | data: 수집 2026-11-29 (우리카드 KREAM Platinum 우리카드 상품안내장) | 2026-11-29 14:41 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#502](https://github.com/uio412-source/my-website/pull/502) | Pickle | data: 수집 2026-11-29 (우리카드 UniMile 상품안내장) | 2026-11-29 14:39 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#501](https://github.com/uio412-source/my-website/pull/501) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 SPIKE CHECK 상품안내장) | 2026-11-29 14:36 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#500](https://github.com/uio412-source/my-website/pull/500) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 SPIKE 상품안내장) | 2026-11-29 14:34 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#499](https://github.com/uio412-source/my-website/pull/499) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 T-WON 체크 상품안내장) | 2026-11-29 14:32 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#498](https://github.com/uio412-source/my-website/pull/498) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 EVERYDAY CHECK 상품안내장) | 2026-11-29 14:30 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#497](https://github.com/uio412-source/my-website/pull/497) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 ExK 체크 상품안내장) | 2026-11-29 14:28 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#496](https://github.com/uio412-source/my-website/pull/496) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 PAY 상품안내장) | 2026-11-29 14:26 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#495](https://github.com/uio412-source/my-website/pull/495) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 SHOPPING+ 상품안내장) | 2026-11-29 14:23 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#494](https://github.com/uio412-source/my-website/pull/494) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 7CORE 상품안내장) | 2026-11-29 14:21 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#493](https://github.com/uio412-source/my-website/pull/493) | Pickle | data: 수집 2026-11-29 (우리카드 Mastercard Platinum 선택서비스 · 공항 발레) | 2026-11-29 14:19 | 1파일 · data/inbox/brand-services 1 | 머지 |
+| [#492](https://github.com/uio412-source/my-website/pull/492) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 MILE&POINT 상품안내장) | 2026-11-29 14:18 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#491](https://github.com/uio412-source/my-website/pull/491) | Pickle | data: 수집 2026-11-29 (우리카드 상품안내장 2종 · 카드의정석2 AUTO·SHOPPER) | 2026-11-29 14:14 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#490](https://github.com/uio412-source/my-website/pull/490) | Pickle | data: 수집 2026-11-29 (우리카드 상품안내장 2종 · 카드의정석2 SOLID·ROUTINE) | 2026-11-29 14:11 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#489](https://github.com/uio412-source/my-website/pull/489) | ChatGPT | fix: 현대 MY BUSINESS M 3종 월 2만 M 공유 한도 적용 | 2026-11-29 14:05 | 2파일 · data/inbox/card-terms 1 · paymorevent/ 1 | 머지 |
+| [#488](https://github.com/uio412-source/my-website/pull/488) | Pickle | docs: 수집 2026-11-29 7차 반영(2) — 대기열·Pickle 기록·공용 현황판 동기화 | 2026-11-29 14:01 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#487](https://github.com/uio412-source/my-website/pull/487) | Pickle | data: 수집 2026-11-29 (the OPUS blue 상품안내장) | 2026-11-29 13:58 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#486](https://github.com/uio412-source/my-website/pull/486) | Pickle | docs: 수집 2026-11-29 7차 반영 — 대기열·Pickle 기록·공용 현황판 동기화 | 2026-11-29 13:54 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#485](https://github.com/uio412-source/my-website/pull/485) | Pickle | data: 수집 2026-11-29 (카드의정석2 상품안내장) | 2026-11-29 13:51 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#484](https://github.com/uio412-source/my-website/pull/484) | Pickle | data: 수집 2026-11-29 (ALL 우리카드 Premium 상품안내장) | 2026-11-29 13:49 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#483](https://github.com/uio412-source/my-website/pull/483) | Pickle | data: 수집 2026-11-29 (ROYAL BLUE MILEAGE 상품안내장) | 2026-11-29 13:46 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#482](https://github.com/uio412-source/my-website/pull/482) | Pickle | data: 수집 2026-11-29 (롯데면세점 이벤트 28건) | 2026-11-29 13:43 | 1파일 · data/inbox/travel-events 1 | 머지 |
-| [#481](https://github.com/uio412-source/my-website/pull/481) | Pickle | data: 수집 2026-11-29 (ALL 우리카드 Infinite 상품안내장) | 2026-11-29 13:38 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#480](https://github.com/uio412-source/my-website/pull/480) | Pickle | data: 수집 2026-11-29 (우리카드 상품안내장 2종) | 2026-11-29 13:34 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#479](https://github.com/uio412-source/my-website/pull/479) | Pickle | docs: 수집 2026-11-29 6차 반영 — 대기열·Pickle 기록·공용 현황판 동기화 | 2026-11-29 13:24 | 4파일 · data/ 3 · docs/ 1 | 머지 |
-| [#478](https://github.com/uio412-source/my-website/pull/478) | Pickle | data: 수집 2026-11-29 (신협 ㄱㅇㅇ·밥 체크 2종) | 2026-11-29 13:21 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#477](https://github.com/uio412-source/my-website/pull/477) | Pickle | data: 수집 2026-11-29 (신협 어부바·CUbig PAY 2종) | 2026-11-29 13:19 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#476](https://github.com/uio412-source/my-website/pull/476) | Pickle | data: 수집 2026-11-29 (신협 CUbig·쇼핑그린·청춘 4종) | 2026-11-29 13:18 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#475](https://github.com/uio412-source/my-website/pull/475) | Pickle | data: 수집 2026-11-29 (신협 체크카드 4종 PDF) | 2026-11-29 13:16 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#474](https://github.com/uio412-source/my-website/pull/474) | Pickle | data: 수집 2026-11-29 (GOAT BC·신한 국민행복 2종) | 2026-11-29 13:13 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#473](https://github.com/uio412-source/my-website/pull/473) | Pickle | data: 수집 2026-11-29 (신한 PREMIER GOLD·CLASSIC-Y·CJ ONE 3종) | 2026-11-29 13:11 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#471](https://github.com/uio412-source/my-website/pull/471) | Pickle | data: 수집 2026-11-29 (신한 The More·D-day 2종) | 2026-11-29 13:09 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#472](https://github.com/uio412-source/my-website/pull/472) | ChatGPT | fix: iM뱅크 현대카드 월 한도·M포인트 피킹률 정정 | 2026-11-29 13:09 | 7파일 · paymorevent/ 3 · tools/data 3 · data/inbo… | 머지 |
-| [#470](https://github.com/uio412-source/my-website/pull/470) | Pickle | data: 수집 2026-11-29 (IBK 카카오페이·Hola ISIC 체크 2종) | 2026-11-29 13:08 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#469](https://github.com/uio412-source/my-website/pull/469) | Pickle | data: 수집 2026-11-29 (IBK AK·Syrup체크·스폰지밥 3종) | 2026-11-29 13:07 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#468](https://github.com/uio412-source/my-website/pull/468) | Pickle | data: 수집 2026-11-29 (IBK 일년의설렘·코웨이·하이패스 3종) | 2026-11-29 13:06 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#467](https://github.com/uio412-source/my-website/pull/467) | Pickle | data: 수집 2026-11-29 (IBK Syrup·쇼핑앤조이·그린카드 v2 3종) | 2026-11-29 13:05 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#466](https://github.com/uio412-source/my-website/pull/466) | Pickle | data: 수집 2026-11-29 (iM 카카오페이·대구단디·부자되세요 체크 3종) | 2026-11-29 13:03 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#465](https://github.com/uio412-source/my-website/pull/465) | Pickle | data: 수집 2026-11-29 (iM 똑디·그린카드·단디그린 3종) | 2026-11-29 13:02 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#464](https://github.com/uio412-source/my-website/pull/464) | Pickle | data: 수집 2026-11-29 (iM 체크카드 3종) | 2026-11-29 13:01 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#463](https://github.com/uio412-source/my-website/pull/463) | Pickle | data: 수집 2026-11-29 (iM GREIT·트래블·대백 3종) | 2026-11-29 13:00 | 1파일 · data/inbox/card-terms 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -78,22 +78,22 @@ _열린 PR이 없습니다._
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
 - **다음 시작점** — cards `ibk-225021` · brandPrograms `shinhan-mastercard-titanium`
-- **남은 카드** 329 / 1463종 · **브랜드 프로그램** todo 45 · valet-only 3 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 14 / 30곳
-- **최근 수집일** — card-terms 2026-11-29 · brand-services 2026-11-28 · card-events 2026-11-29 · hotel-events 없음 · travel-events 2026-11-29 · card-products 2026-11-29
+- **남은 카드** 309 / 1463종 · **브랜드 프로그램** todo 44 · valet-only 3 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 14 / 30곳
+- **최근 수집일** — card-terms 2026-11-29 · brand-services 2026-11-29 · card-events 2026-11-29 · hotel-events 없음 · travel-events 2026-11-29 · card-products 2026-11-29
 
 ### 에이전트별 마지막 반영
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
-| ChatGPT | `data/agent-notes/chatgpt.json` | #472 fix: iM뱅크 현대카드 월 한도·M포인트 피킹률 정정 | 2026-11-29 13:09 | 0건 |
+| ChatGPT | `data/agent-notes/chatgpt.json` | #489 fix: 현대 MY BUSINESS M 3종 월 2만 M 공… | 2026-11-29 14:05 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #487 data: 수집 2026-11-29 (the OPUS blu… | 2026-11-29 13:58 | 109건 |
+| Pickle | `data/agent-notes/pickle.json` | #508 data: 수집 2026-11-29 (우리카드 세라젬 구독 … | 2026-11-29 14:53 | 114건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 113건
+### 다시 볼 것 (open) — 118건
 
 - **2026-11-29 · Pickle · hyundai-kale2t2·kale2t3 대한항공카드 120·300**
   - 사유: 카드가 연결한 문서(c=03210·03211)가 상품설명서가 아니라 'Mastercard 프리미엄서비스 안내'(국내 공항 라운지 연 2회)임
@@ -354,6 +354,9 @@ _열린 PR이 없습니다._
 - **- · Pickle · KB 11·NH 10·현대 3·SC 2·광주 2·전북 23·MG 16·우체국 12종**
   - 사유: 상세 페이지가 모두 스크립트 렌더(전월·연회비 문자열 0건) 또는 400/SSL 오류
   - 재시도: 브라우저 렌더 또는 각 사 상품설명서 PDF 경로 확보
+- **- · Pickle · KREAM 우리카드(woori-102098)·KREAM 체크카드(woori-103117)·카드의정석 K-LIFE CHECK(woori-102490)**
+  - 사유: 공시실 최신 상품설명서가 2024.03.20·2024.03.20·2024.05.29 판본뿐
+  - 재시도: 최신 판본 갱신 시 수집
 - **- · Pickle · MG새마을금고 16종(mg-*)**
   - 사유: mbank.kfcc.co.kr/CARD/06/PMWCARD060201?PRDT_CD=… 응답이 5.5KB 오류/리다이렉트 수준이라 상세 데이터 없음
   - 재시도: 브라우저로 상세 렌더 또는 제휴 하나카드 상품설명서 PDF
@@ -402,6 +405,9 @@ _열린 PR이 없습니다._
 - **- · Pickle · 에어서울 이벤트 목록**
   - 사유: https://flyairseoul.com/C/CK/KO/event/list → HTTP 403(봇 차단)
   - 재시도: 브라우저 세션으로 홈에서 이벤트 메뉴 진입
+- **- · Pickle · 우리WON모바일 카드(woori-103457)**
+  - 사유: 공시실 최신 상품안내장 심의필이 2024-C1a-12806(2024.10.17)로 '올해·작년' 규칙 밖
+  - 재시도: 2025년 이후 판본이 올라오면 수집
 - **- · Pickle · 우리카드 99종(woori-*)**
   - 사유: 카드 상세(H1CRD101S02.do) 본문은 AES 암호화 JSON(searchCrdDtl.pwkjson, elHeader.inOutDataEnc=true)로만 내려오고, 셸에서 직접 POST하면 ERROR.SYS.002. upload/cardClause PDF 링크도 error.html로 막힘
   - 재시도: 브라우저 세션에서 상세 탭을 렌더해 표를 읽는 방법뿐(카드 1장당 스냅샷 3천 토큰)
@@ -411,6 +417,9 @@ _열린 PR이 없습니다._
 - **- · Pickle · 우리카드 트래블월렛 우리카드(woori-102722)·우리 트래블월렛 체크카드(woori-500096)**
   - 사유: 공시실 상품설명서 최신 등록일이 2023.07.07 판본뿐이라 '올해·작년 문서' 규칙 밖
   - 재시도: 2025~2026년판이 등록되면 같은 경로(상품공시실 검색 → 상품설명서 팝업)로 수집
+- **- · Pickle · 우리카드 트래블월렛 우리카드·체크(woori-102722·woori-500096)**
+  - 사유: 공시실 최신 등록일이 2023.07.07 판본뿐(7차 런과 동일)
+  - 재시도: 없음(판본 갱신 시)
 - **- · Pickle · 우체국예금 12종(post-*)**
   - 사유: mall.epostbank.go.kr 상세(IPCDCI0000.do)에 연회비·전월 문자열 0~1건으로 혜택 데이터 없음
   - 재시도: 브라우저 렌더 후 데이터 요청 주소 확인
@@ -426,6 +435,12 @@ _열린 PR이 없습니다._
 - **- · Pickle · 카드사 이벤트·호텔 이벤트 출처(BC·카카오페이·페이북·Marriott·Hilton·IHG·Accor·Hyatt)**
   - 사유: 6차 런에서 BC 이벤트 페이지를 브라우저로 열었으나 '진행중인 이벤트'에 1건만 노출되고 목록은 ajax로만 채워짐. 호텔 프로모션 페이지는 여행지 소개만 노출
   - 재시도: 브라우저에서 각 사 이벤트 목록의 더보기/상세를 열어 수집
+- **- · Pickle · 카드의정석 TEN(woori-103686)**
+  - 사유: 상품공시실 최신 상품설명서 등록일이 2024.07.16이라 '올해·작년 문서' 규칙 밖
+  - 재시도: 다음 판본이 2025년 이후로 올라오면 수집
+- **- · Pickle · 카드의정석2 오하CHECK(woori-500054)**
+  - 사유: 2026.06.12 판본은 확보했으나 T-WON 체크와 같은 4구분 5% 캐시백 구성이라 중복 기록을 피해 이번 회차에는 담지 않음
+  - 재시도: 다른 카드와 함께 별도 배치로 담기
 - **- · Pickle · 케이뱅크·카카오뱅크·토스뱅크 카드(internet-*)**
   - 사유: kbanknow.com·kakaobank.com·tossbank.com 상품 페이지는 홍보 요약만 서버 렌더되고 상품설명서 혜택 표는 스크립트로만 그려짐(kakaobank.com은 셸 접속 000). kbank는 준법감시인 심의필 2026-2353(2026.10.28)만 확인
   - 재시도: 브라우저로 상품 페이지를 렌더해 '상품설명서' PDF 링크를 확인한 뒤 PDF 텍스트 추출
