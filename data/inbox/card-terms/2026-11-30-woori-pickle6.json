@@ -1,0 +1,331 @@
+{
+ "type": "card-terms",
+ "issuer": "우리카드",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": null,
+   "queueKey": "woori-104171",
+   "name": "스타트래블 우리카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104171",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/3/25/b00e6ca6-f0c7-475b-806a-7330a477fd2f.pdf",
+   "docDate": "2026-01-27",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 28000
+    },
+    {
+     "brand": "Visa",
+     "amount": 28000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "포인트",
+     "label": "일상 적립",
+     "place": "국내 전 가맹점",
+     "value": "2%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "전월실적 30만원 이상"
+     ]
+    },
+    {
+     "group": "포인트",
+     "label": "여행·공연·도서",
+     "place": "여기어때·NOL야놀자·마이리얼트립·NOL인터파크투어, 멜론티켓·인터파크티켓·YES24티켓·티켓링크, 교보문고·영풍문고",
+     "value": "적립",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "전월실적 30만원 이상",
+      "상세 적립률은 상품설명서 기준"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-500040",
+   "name": "아정당 우리카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500040",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/4/22/01dd5dc9-f316-4c82-8a42-afe626386c09.pdf",
+   "docDate": "2026-04-03",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 23000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 23000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "구독·자동납부",
+     "label": "서비스 대상 가맹점",
+     "place": "아정당 서비스 대상 가맹점 자동납부",
+     "value": "1만~2만5천원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1600000,
+       "cap": 25000
+      }
+     ],
+     "cap": 25000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1만~2만5천원",
+     "conditions": [
+      "30만~70만 1만원, 70만~160만 1만5천원, 160만원 이상 2만5천원",
+      "자동납부 필수"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-104172",
+   "name": "아파트아이 우리카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104172",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/29/eb4506fa-d961-4419-880e-8cada33eee71.pdf",
+   "docDate": "2026-01-16",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "관리비",
+     "label": "아파트관리비",
+     "place": "아파트관리비 자동납부",
+     "value": "7천~1만2천원",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": [
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 1000000,
+       "cap": 12000
+      }
+     ],
+     "cap": 12000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 7천~1만2천원",
+     "conditions": [
+      "50만~100만 7,000원, 100만~160만 12,000원",
+      "자동납부 필수"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-103728",
+   "name": "예다함 우리카드+",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103728",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/9/24/6a32b455-a783-43c8-af07-993bca686796.pdf",
+   "docDate": "2024-09-10",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 10000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 12000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "상조",
+     "label": "예다함 상조",
+     "place": "예다함 상조요금 자동납부",
+     "value": "8천~1만4천원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 700000,
+       "cap": 14000
+      }
+     ],
+     "cap": 14000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 8천~1만4천원",
+     "conditions": [
+      "30만~70만 8,000원, 70만원 이상 14,000원",
+      "자동납부 필수"
+     ]
+    }
+   ]
+  }
+ ]
+}
