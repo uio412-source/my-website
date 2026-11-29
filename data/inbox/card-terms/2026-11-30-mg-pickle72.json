@@ -1,0 +1,599 @@
+{
+ "type": "card-terms",
+ "issuer": "MG새마을금고",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "mg-15066",
+   "queueKey": "mg-15066",
+   "name": "MG+ 신용카드 Primo 하나카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://mbank.kfcc.co.kr/CARD/06/PMWCARD060201?PRDT_CD=15066",
+   "termsUrl": "https://m.hanacard.co.kr/leaflet/15/15066_20260618.pdf",
+   "docDate": "2026-07-03",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 12000
+    },
+    {
+     "brand": "Visa",
+     "amount": 12000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 12000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa",
+    "Mastercard"
+   ],
+   "minimumSpend": 400000,
+   "spendBasis": "전월 1일~말일 일시불·할부 승인 기준",
+   "grace": "최초 카드 사용등록일부터 다음달 말일까지 실적 40만원 미만이어도 40만원 이상 80만원 미만 기준 적용",
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "수도·전기요금",
+    "공과금(우편요금·과태료·범칙금·벌금·부담금)",
+    "도시가스 요금",
+    "아파트관리비",
+    "국민연금·고용보험료·산재보험료·건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교납입금",
+    "대학·대학원 등록금",
+    "상품권·기프트카드 구매",
+    "선불카드·선불전자지급수단(하나머니 등) 충전",
+    "부동산임대료",
+    "할인 서비스 받은 전체 매출"
+   ],
+   "benefitExclusions": [
+    "국세",
+    "지방세",
+    "공과금(우편요금·과태료·범칙금·벌금·부담금)",
+    "국민연금·고용보험료·산재보험료·건강보험료",
+    "수도요금",
+    "스쿨뱅킹",
+    "초·중·고 학교납입금",
+    "대학·대학원 등록금",
+    "상품권·기프트카드 구매",
+    "선불카드·선불전자지급수단 충전",
+    "부동산임대료",
+    "무이자·부분무이자 할부 이용금액"
+   ],
+   "benefits": [
+    {
+     "label": "대중교통",
+     "place": "버스, 지하철",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 800000,
+       "cap": 12000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "limits": "월 7천·1만2천원(전월 40·80만원)",
+     "conditions": [
+      "시외버스·고속버스·철도(KTX/SRT/ITX) 제외"
+     ]
+    },
+    {
+     "label": "편의점",
+     "place": "CU, GS25, 세븐일레븐, 이마트24",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 800000,
+       "cap": 12000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "limits": "월 7천·1만2천원(전월 40·80만원)",
+     "conditions": [
+      "오프라인 결제만",
+      "대형시설물 입점 점포 제외"
+     ]
+    },
+    {
+     "label": "슈퍼마켓",
+     "place": "GS THE FRESH, 롯데슈퍼, 이마트 에브리데이, 홈플러스 익스프레스, 노브랜드",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 800000,
+       "cap": 12000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "limits": "월 7천·1만2천원(전월 40·80만원)",
+     "conditions": [
+      "오프라인 결제만"
+     ]
+    },
+    {
+     "label": "주유",
+     "place": "SK에너지, GS칼텍스, S-Oil, HD현대오일뱅크, 알뜰주유소",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 800000,
+       "cap": 10000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "limits": "월 5천·1만원(전월 40·80만원)",
+     "conditions": [
+      "LPG충전 포함",
+      "주유 임대매장 제외"
+     ]
+    },
+    {
+     "label": "생활요금",
+     "place": "아파트관리비, 전기요금, 가스요금",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 800000,
+       "cap": 10000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "limits": "월 5천·1만원(전월 40·80만원)",
+     "conditions": [
+      "자동납부 등록 가맹점만",
+      "전기·가스는 가정용(주택용)·일부 영업용",
+      "관리사무소 일괄 납부 제외"
+     ]
+    },
+    {
+     "label": "국내외 가맹점",
+     "place": "국내외 전 가맹점",
+     "value": "0.5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "한도 없음",
+     "conditions": [
+      "월 할인한도 초과 시 적용",
+      "할인 중복 시 금액 높은 서비스 하나만"
+     ]
+    },
+    {
+     "label": "무이자 할부",
+     "place": "국내 가맹점 2~3개월",
+     "value": "무이자",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "5만원 이상 결제",
+     "conditions": [
+      "지난달 실적 조건 없음"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "mg-15272",
+   "queueKey": "mg-15272",
+   "name": "MG+ Blue 하나카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://mbank.kfcc.co.kr/CARD/06/PMWCARD060201?PRDT_CD=15272",
+   "termsUrl": "https://m.hanacard.co.kr/leaflet/15/15272_20260618.pdf",
+   "docDate": "2026-07-03",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    },
+    {
+     "brand": "Visa",
+     "amount": 20000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불·할부 승인 기준",
+   "grace": "최초 카드 사용등록일부터 다음달 말일까지 실적 30만원 미만이어도 30만원 이상 80만원 미만 기준 적용",
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "수도·전기요금",
+    "공과금(우편요금·과태료·범칙금·벌금·부담금)",
+    "도시가스 요금",
+    "아파트관리비",
+    "국민연금·고용보험료·산재보험료·건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교납입금",
+    "대학·대학원 등록금",
+    "상품권·기프트카드 구매",
+    "선불카드·선불전자지급수단(하나머니 등) 충전",
+    "부동산임대료",
+    "할인 서비스 받은 전체 매출"
+   ],
+   "benefitExclusions": [
+    "국세",
+    "지방세",
+    "공과금(우편요금·과태료·범칙금·벌금·부담금)",
+    "국민연금·고용보험료·산재보험료·건강보험료",
+    "수도요금",
+    "스쿨뱅킹",
+    "초·중·고 학교납입금",
+    "대학·대학원 등록금",
+    "상품권·기프트카드 구매",
+    "선불카드·선불전자지급수단 충전",
+    "부동산임대료",
+    "무이자·부분무이자 할부 이용금액"
+   ],
+   "benefits": [
+    {
+     "label": "보험",
+     "place": "건강보험료, 국민연금, 고용보험료, 산재보험료",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "Blue 특화",
+     "limits": "월 1만·1만5천원(전월 30·80만원)",
+     "conditions": [
+      "자동납부 요금만"
+     ]
+    },
+    {
+     "label": "공과금",
+     "place": "도시가스요금, 전기요금(한국전력)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "Blue 특화",
+     "limits": "월 1만·1만5천원(전월 30·80만원)",
+     "conditions": [
+      "자동납부 등록 가맹점만",
+      "도시가스는 지역 사업자, 전기는 한국전력 자동납부 요금(아파트 등 일괄 납부 제외)"
+     ]
+    },
+    {
+     "label": "식자재",
+     "place": "배민상회, 식자재왕도매, 장보고식자재",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "Blue 특화",
+     "limits": "월 1만·1만5천원(전월 30·80만원)",
+     "conditions": [
+      "가맹점 결제 기준"
+     ]
+    },
+    {
+     "label": "통신요금",
+     "place": "SKT, KT, LGU+ 자동납부",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "자동납부",
+     "limits": "월 1만·1만5천원(전월 30·80만원)",
+     "conditions": [
+      "결합상품은 통신3사 자동납부 청구 시만",
+      "알뜰폰·지점 월납·약정금액 대납 제외"
+     ]
+    },
+    {
+     "label": "렌탈",
+     "place": "LG전자, 코웨이, SK매직, 자이글 자동납부",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "자동납부",
+     "limits": "월 1만·1만5천원(전월 30·80만원)",
+     "conditions": [
+      "자동납부 결제만, 일반제품 구매·대리점 결제 제외"
+     ]
+    },
+    {
+     "label": "보안",
+     "place": "에스원 자동납부",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "자동납부",
+     "limits": "월 1만·1만5천원(전월 30·80만원)",
+     "conditions": [
+      "자동납부 결제만"
+     ]
+    },
+    {
+     "label": "방역",
+     "place": "세스코 자동납부",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "자동납부",
+     "limits": "월 1만·1만5천원(전월 30·80만원)",
+     "conditions": [
+      "자동납부 결제만"
+     ]
+    },
+    {
+     "label": "아파트관리비",
+     "place": "아파트 관리비 자동납부",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "자동납부",
+     "limits": "월 1만·1만5천원(전월 30·80만원)",
+     "conditions": [
+      "자동납부 결제만"
+     ]
+    },
+    {
+     "label": "요식",
+     "place": "국내 일반음식점(한식·중식·일식·서양식·패스트푸드·간이음식·치킨·뷔페)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "일상생활",
+     "limits": "월 1만·1만5천원(전월 30·80만원)",
+     "conditions": [
+      "오프라인 결제만",
+      "배달앱·예약앱 주문 제외"
+     ]
+    },
+    {
+     "label": "커피",
+     "place": "스타벅스, 투썸플레이스, 폴바셋, 메가MGC커피, 커피빈, 이디야, 블루보틀",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "일상생활",
+     "limits": "월 1만·1만5천원(전월 30·80만원)",
+     "conditions": [
+      "온·오프라인",
+      "대형시설물 입점·임대매장 제외",
+      "상품권·선불충전 제외"
+     ]
+    },
+    {
+     "label": "주유",
+     "place": "SK에너지, GS칼텍스, S-Oil, HD현대오일뱅크, 알뜰주유소",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "일상생활",
+     "limits": "월 1만·1만5천원(전월 30·80만원)",
+     "conditions": [
+      "오프라인, LPG충전 포함"
+     ]
+    },
+    {
+     "label": "친환경 충전",
+     "place": "EV(전기차)충전, 수소충전",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "일상생활",
+     "limits": "월 1만·1만5천원(전월 30·80만원)",
+     "conditions": [
+      "멤버십 등록 후 결제 또는 충전기 현장 결제",
+      "아파트·오피스텔 관리비 합산분 제외"
+     ]
+    },
+    {
+     "label": "슈퍼마켓",
+     "place": "GS THE FRESH, 롯데슈퍼, 노브랜드, 이마트에브리데이, 홈플러스익스프레스",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "일상생활",
+     "limits": "월 1만·1만5천원(전월 30·80만원)",
+     "conditions": [
+      "오프라인 결제만"
+     ]
+    }
+   ]
+  }
+ ]
+}
