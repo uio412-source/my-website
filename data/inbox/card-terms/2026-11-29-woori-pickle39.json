@@ -1,0 +1,167 @@
+{
+  "type": "card-terms",
+  "issuer": "우리카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "woori-103187",
+      "queueKey": "woori-103187",
+      "name": "ALL 우리카드 Infinite",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103187",
+      "termsUrl": null,
+      "docDate": "2025-06-17",
+      "annualFee": [
+        {"brand": "국내전용", "amount": 500000},
+        {"brand": "Visa", "amount": 500000}
+      ],
+      "brands": ["국내전용", "Visa"],
+      "minimumSpend": 500000,
+      "spendBasis": "전월 국내외 가맹점 이용실적(특별적립 기준), 연간 실적은 최초 카드발급월 포함 12개월",
+      "grace": null,
+      "spendExclusions": [
+        "무이자할부금액",
+        "정부지원금·바우처 이용금액",
+        "아파트 관리비",
+        "공공임대료·부동산임대료",
+        "초·중·고 학교 납부금",
+        "대학(대학원) 등록금",
+        "국세·지방세·관세",
+        "공공요금(4대보험·전기·도시가스·상하수도 등)",
+        "상품권·선불카드·기프트카드 구매 및 충전",
+        "환금성 업종 이용금액",
+        "교통카드 구매·충전",
+        "신차구매금액",
+        "각종 수수료 및 이자",
+        "연회비",
+        "단기카드대출·장기카드대출",
+        "매출취소금액"
+      ],
+      "benefitExclusions": [
+        "무이자할부금액",
+        "상품권·선불카드·기프트카드 구매 및 충전",
+        "국세·지방세·공공요금",
+        "각종 수수료 및 이자·연회비",
+        "단기카드대출·장기카드대출",
+        "매출취소금액"
+      ],
+      "benefits": [
+        {
+          "group": "ALL 리워드 포인트 적립",
+          "label": "아코르 호텔",
+          "place": "국내외 아코르 호텔 숙박 및 식음 업장 (3,000원당)",
+          "value": "5포인트",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": null,
+          "limits": "통합 월 4,000포인트",
+          "shared": "특별적립 통합 한도"
+        },
+        {
+          "group": "ALL 리워드 포인트 적립",
+          "label": "해외 가맹점",
+          "place": "해외 가맹점 (3,000원당)",
+          "value": "3포인트",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": null,
+          "limits": "통합 월 4,000포인트",
+          "shared": "특별적립 통합 한도"
+        },
+        {
+          "group": "ALL 리워드 포인트 적립",
+          "label": "국내 가맹점",
+          "place": "아코르 호텔·해외 가맹점 외 국내 가맹점 (3,000원당)",
+          "value": "1.3포인트",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "limits": "한도 없음"
+        },
+        {
+          "group": "아코르 서비스",
+          "label": "포인트 기프트",
+          "place": "본인 ALL 회원 계정에 14,000 ALL 리워드 포인트 적립",
+          "value": "14,000포인트",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": "연",
+          "limits": "연 1회",
+          "conditions": [
+            "발급 초년도 연회비 납부 완료 7일 이내 자동 적립",
+            "2차년도부터 전년도 국내외 이용실적 1,000만원 이상(연회비 완납 필수)"
+          ]
+        },
+        {
+          "group": "아코르 서비스",
+          "label": "포인트 보너스",
+          "place": "본인 ALL 회원 계정에 5,000 ALL 리워드 포인트 적립",
+          "value": "5,000포인트",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": "연",
+          "limits": "연 1회",
+          "conditions": ["전년도 국내외 가맹점 이용실적 2,000만원 이상(연회비 완납 필수)"]
+        },
+        {
+          "group": "아코르 서비스",
+          "label": "회원 등급",
+          "place": "ALL 회원 GOLD 등급 자동 부여, PLATINUM 등급 업그레이드",
+          "value": "무료",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "conditions": ["PLATINUM은 전년도 국내외 이용실적 3,500만원 이상(2차년도부터)"]
+        },
+        {
+          "group": "아코르 서비스",
+          "label": "아코르 플러스",
+          "place": "ALL Plus Explorer 유료 멤버십 자동 가입(스테이 플러스 2매, 숙박·식음 최대 50% 할인)",
+          "value": "무료",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "conditions": ["발급 초년도 연회비 납부 시 다음날 자동 가입, 2차년도부터 연회비 납부 시 갱신"]
+        },
+        {
+          "group": "프리미엄 서비스",
+          "label": "공항 라운지",
+          "place": "국내외 공항 라운지 (동반 1인 포함)",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "limits": "월 2회·연 10회"
+        },
+        {
+          "group": "프리미엄 서비스",
+          "label": "리무진 버스",
+          "place": "KAL 리무진 버스",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "limits": "월 1회·연 4회"
+        },
+        {
+          "group": "프리미엄 서비스",
+          "label": "골프",
+          "place": "국내 지정 골프장 무료커피 또는 지정 골프연습장 무료타석권",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "limits": "통합 월 1회·연 4회"
+        },
+        {
+          "group": "프리미엄 서비스",
+          "label": "여행자 보험",
+          "place": "국내외 여행자 보험",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "limits": "연 1회"
+        }
+      ]
+    }
+  ]
+}
