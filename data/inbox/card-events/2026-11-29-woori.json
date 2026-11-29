@@ -1,0 +1,53 @@
+{
+  "type": "card-events",
+  "issuer": "우리카드",
+  "collectedAt": "2026-11-29",
+  "collector": "ChatGPT",
+  "listUrls": [
+    "https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/H1BNF202S00.do",
+    "https://pc.wooricard.com/dcpc/totSearch.do?gubn=01&mGubn=W&searchTerm=%EC%9D%B4%EC%9A%A9%EB%82%B4%EC%97%AD"
+  ],
+  "events": [
+    {
+      "id": "woori-202611-super-overseas-discount",
+      "kind": "card",
+      "title": "해외에서 SUPER 이용하고 최대 150만원 SUPER한 할인 혜택까지",
+      "summary": "해외 결제 1천·2천·3천·5천만원 이상 시 20·50·90·150만원 할인",
+      "category": "해외/여행",
+      "startsAt": "2026-11-01",
+      "endsAt": "2026-11-30",
+      "entryRequired": true,
+      "cards": ["카드의정석2 SUPER"],
+      "conditions": [
+        "본인 회원만 11월 30일까지 응모. 응모일과 무관하게 11월 이용분 산정",
+        "해외 온·오프라인 일시불, 한국시간 기준 행사기간 승인 및 정상 매입된 원화 청구액",
+        "취소·해외서비스수수료·해외 ATM 인출 제외, 할인 구간은 중복되지 않음",
+        "종료 익월 말 또는 결제일에 따라 익익월 말 청구 반영. 예산 소진 시 조기 종료"
+      ],
+      "url": "https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/movePrgEvntDtl.do?evntSrno=30006404",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "woori-202611-soil400-100k",
+      "kind": "cashback",
+      "title": "S-OIL 주유 400 우리카드 이벤트",
+      "summary": "대상 카드 20만원 이용 시 10만원 캐시백",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-11-01",
+      "endsAt": "2026-11-30",
+      "entryRequired": false,
+      "cards": ["S-OIL 주유 400 우리카드"],
+      "conditions": [
+        "우리카드 홈페이지·앱에서 발급한 본인 대상 카드. 가족카드·직원 추천·영업점 발급 제외",
+        "2026년 5~10월 모든 우리 신용카드 이용 이력이 없는 고객",
+        "12월 31일까지 대상 카드로 월 합산 20만원 이상 이용",
+        "2027년 1월 말까지 결제계좌로 입금. 대상 카드 유지 및 예산 소진 조기 종료 조건",
+        "행사 참여 월부터 12개월 이내 대상 카드 해지 시 받은 혜택 환수 가능"
+      ],
+      "url": "https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/movePrgEvntDtl.do?evntSrno=30006048",
+      "cashbackAmount": 100000,
+      "channel": "카드사 공식"
+    }
+  ]
+}
