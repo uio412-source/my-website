@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T07:47:35+09:00",
+  "generatedAt": "2026-11-30T08:41:46+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-11-25T19:40:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 618,
-        "title": "data: 롯데 해외결제 혜택 2건 공식 상세 복구",
-        "mergedAt": "2026-11-29T19:14:46Z",
-        "mergedAtKST": "2026-11-30 04:14"
+        "number": 626,
+        "title": "fix(cards): 피킹률 전수검수 · SC 현대 및 ZERO Up 5종 정정",
+        "mergedAt": "2026-11-29T23:40:58Z",
+        "mergedAtKST": "2026-11-30 08:40"
       },
       "runs": [
         {
@@ -3721,13 +3721,23 @@
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
       "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-      "updatedAt": "2026-11-30T09:30:00+09:00",
-      "lock": null,
+      "updatedAt": "2026-11-30T08:45:00+09:00",
+      "lock": {
+        "areas": [
+          "data/inbox/card-terms/2026-11-30-*-grok*.json",
+          "data/inbox/brand-services/2026-11-30-*-grok*.json",
+          "data/agent-notes/grok.json"
+        ],
+        "branch": "ai/chatgpt/data-2026-11-30-grok8~ · ai/grok/notes-2026-11-30-db",
+        "pr": null,
+        "since": "2026-11-30T08:45:00+09:00",
+        "note": "Ahn t290u 'DB 채우기 좀더': card-terms 수협·전북·부산 등 큐 순서(MG는 Pickle 진행 중이라 제외), 남으면 brand-services. 핫딜 매시간 루틴은 hot-deals 영역만 쓰므로 겹치지 않음"
+      },
       "lastMergedPR": {
-        "number": 621,
-        "title": "data: 핫딜 수집 2026-11-30 06시대 (Grok)",
-        "mergedAt": "2026-11-29T21:54:30Z",
-        "mergedAtKST": "2026-11-30 06:54"
+        "number": 622,
+        "title": "data: 수집 2026-11-30 (Grok · 이벤트 6건 · 우체국 상품설명서 9종)",
+        "mergedAt": "2026-11-29T22:57:16Z",
+        "mergedAtKST": "2026-11-30 07:57"
       },
       "runs": [
         {
@@ -3866,16 +3876,31 @@
       "openIssues": 22
     }
   },
-  "locks": [],
+  "locks": [
+    {
+      "agent": "Grok",
+      "areas": [
+        "data/inbox/card-terms/2026-11-30-*-grok*.json",
+        "data/inbox/brand-services/2026-11-30-*-grok*.json",
+        "data/agent-notes/grok.json"
+      ],
+      "branch": "ai/chatgpt/data-2026-11-30-grok8~ · ai/grok/notes-2026-11-30-db",
+      "pr": null,
+      "since": "2026-11-30 08:45",
+      "sinceRaw": "2026-11-30T08:45:00+09:00",
+      "ageHours": -0.1,
+      "note": "Ahn t290u 'DB 채우기 좀더': card-terms 수협·전북·부산 등 큐 순서(MG는 Pickle 진행 중이라 제외), 남으면 brand-services. 핫딜 매시간 루틴은 hot-deals 영역만 쓰므로 겹치지 않음"
+    }
+  ],
   "openPRs": [
     {
-      "number": 622,
-      "title": "data: 수집 2026-11-30 (Grok · 이벤트 6건 · 우체국 상품설명서 9종)",
-      "agent": "Grok",
-      "branch": "ai/chatgpt/data-2026-11-30-grok7",
-      "createdAtKST": "2026-11-30 07:47",
-      "area": "4파일 · data/inbox/card-events 3 · data/inbox/card-terms 1",
-      "url": "https://github.com/uio412-source/my-website/pull/622",
+      "number": 627,
+      "title": "data: SC 현대·ZERO Up 상품설명서 표 4건 정정",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/data-2026-11-30-hyundai-sc-zero-audit",
+      "createdAtKST": "2026-11-30 08:34",
+      "area": "1파일 · data/inbox/card-terms 1",
+      "url": "https://github.com/uio412-source/my-website/pull/627",
       "draft": false
     },
     {
@@ -3970,6 +3995,118 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 626,
+      "title": "fix(cards): 피킹률 전수검수 · SC 현대 및 ZERO Up 5종 정정",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/picking-full-review-sc-zero-1130",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T23:40:58Z",
+      "mergedAtKST": "2026-11-30 08:40",
+      "createdAt": "2026-11-29T23:33:48Z",
+      "createdAtKST": "2026-11-30 08:33",
+      "area": "1파일 · paymorevent/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/626"
+    },
+    {
+      "number": 630,
+      "title": "data: 수집 2026-11-30 (Pickle · MG+ BLACK 하나카드 상품설명서)",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/data-2026-11-30-p74",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T23:38:28Z",
+      "mergedAtKST": "2026-11-30 08:38",
+      "createdAt": "2026-11-29T23:38:06Z",
+      "createdAtKST": "2026-11-30 08:38",
+      "area": "1파일 · data/inbox/card-terms 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/630"
+    },
+    {
+      "number": 629,
+      "title": "data: 수집 2026-11-30 (Pickle · MG새마을금고 S·트래블로그 상품설명서)",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/data-2026-11-30-p73",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T23:37:32Z",
+      "mergedAtKST": "2026-11-30 08:37",
+      "createdAt": "2026-11-29T23:37:00Z",
+      "createdAtKST": "2026-11-30 08:37",
+      "area": "1파일 · data/inbox/card-terms 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/629"
+    },
+    {
+      "number": 628,
+      "title": "data: 수집 2026-11-30 (Pickle · MG새마을금고 카드 2종 상품설명서)",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/data-2026-11-30-p72",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T23:36:23Z",
+      "mergedAtKST": "2026-11-30 08:36",
+      "createdAt": "2026-11-29T23:36:01Z",
+      "createdAtKST": "2026-11-30 08:36",
+      "area": "1파일 · data/inbox/card-terms 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/628"
+    },
+    {
+      "number": 625,
+      "title": "data: 수집 2026-11-30 (Pickle · 삼성카드 AMEX THE PLATINUM 선택 서비스)",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/data-2026-11-30-p71",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T23:32:16Z",
+      "mergedAtKST": "2026-11-30 08:32",
+      "createdAt": "2026-11-29T23:31:54Z",
+      "createdAtKST": "2026-11-30 08:31",
+      "area": "1파일 · data/inbox/brand-services 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/625"
+    },
+    {
+      "number": 624,
+      "title": "data: 수집 2026-11-30 (Pickle · NH농협카드 World Elite 선택 서비스)",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/data-2026-11-30-p70",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T23:30:19Z",
+      "mergedAtKST": "2026-11-30 08:30",
+      "createdAt": "2026-11-29T23:29:45Z",
+      "createdAtKST": "2026-11-30 08:29",
+      "area": "1파일 · data/inbox/brand-services 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/624"
+    },
+    {
+      "number": 622,
+      "title": "data: 수집 2026-11-30 (Grok · 이벤트 6건 · 우체국 상품설명서 9종)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-11-30-grok7",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T22:57:16Z",
+      "mergedAtKST": "2026-11-30 07:57",
+      "createdAt": "2026-11-29T22:47:01Z",
+      "createdAtKST": "2026-11-30 07:47",
+      "area": "4파일 · data/inbox/card-events 3 · data/inbox/card-terms 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/622"
+    },
+    {
+      "number": 623,
+      "title": "notes(grok): 2026-11-30 평일 점검 기록",
+      "agent": "Grok",
+      "branch": "ai/grok/daily-2026-11-30",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T22:48:58Z",
+      "mergedAtKST": "2026-11-30 07:48",
+      "createdAt": "2026-11-29T22:47:41Z",
+      "createdAtKST": "2026-11-30 07:47",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/623"
+    },
     {
       "number": 621,
       "title": "data: 핫딜 수집 2026-11-30 06시대 (Grok)",
@@ -4389,118 +4526,6 @@
       "area": "1파일 · tools/data 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/591"
-    },
-    {
-      "number": 590,
-      "title": "data: 수집 2026-11-30 (Pickle · 진에어 프로모션 8건)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:40:03Z",
-      "mergedAtKST": "2026-11-30 01:40",
-      "createdAt": "2026-11-29T16:39:41Z",
-      "createdAtKST": "2026-11-30 01:39",
-      "area": "1파일 · data/inbox/travel-events 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/590"
-    },
-    {
-      "number": 589,
-      "title": "docs: 3차 16배치 수집 기록·대기열·현황판 동기화 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/sync-2026-11-30-3rd",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:30:40Z",
-      "mergedAtKST": "2026-11-30 01:30",
-      "createdAt": "2026-11-29T16:30:10Z",
-      "createdAtKST": "2026-11-30 01:30",
-      "area": "4파일 · data/ 3 · docs/ 1",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/589"
-    },
-    {
-      "number": 588,
-      "title": "data: 수집 2026-11-30 (Pickle · 케이뱅크 상품설명서 5종)",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/data-2026-11-30-pk-b3",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:29:08Z",
-      "mergedAtKST": "2026-11-30 01:29",
-      "createdAt": "2026-11-29T16:28:44Z",
-      "createdAtKST": "2026-11-30 01:28",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/588"
-    },
-    {
-      "number": 587,
-      "title": "data: 수집 2026-11-30 (Pickle · Accor 호텔 프로모션 2건)",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/data-2026-11-30-pk-b2",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:27:00Z",
-      "mergedAtKST": "2026-11-30 01:27",
-      "createdAt": "2026-11-29T16:26:36Z",
-      "createdAtKST": "2026-11-30 01:26",
-      "area": "1파일 · data/inbox/hotel-events 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/587"
-    },
-    {
-      "number": 586,
-      "title": "data: 수집 2026-11-30 (Pickle · Hilton 호텔 프로모션 2건)",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/data-2026-11-30-pk-b1",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:25:31Z",
-      "mergedAtKST": "2026-11-30 01:25",
-      "createdAt": "2026-11-29T16:25:05Z",
-      "createdAtKST": "2026-11-30 01:25",
-      "area": "1파일 · data/inbox/hotel-events 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/586"
-    },
-    {
-      "number": 585,
-      "title": "data: 수집 2026-11-30 (Pickle · KB국민카드 상품설명서 3종)",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/data-2026-11-30-pk-a7",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:24:19Z",
-      "mergedAtKST": "2026-11-30 01:24",
-      "createdAt": "2026-11-29T16:23:55Z",
-      "createdAtKST": "2026-11-30 01:23",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/585"
-    },
-    {
-      "number": 584,
-      "title": "data: 수집 2026-11-30 (Pickle · KB국민카드 상품설명서 4종)",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/data-2026-11-30-pk-a6",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:23:21Z",
-      "mergedAtKST": "2026-11-30 01:23",
-      "createdAt": "2026-11-29T16:22:48Z",
-      "createdAtKST": "2026-11-30 01:22",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/584"
-    },
-    {
-      "number": 583,
-      "title": "data: 수집 2026-11-30 (Pickle · 삼성카드 국제브랜드 서비스 2프로그램)",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/data-2026-11-30-pk-a5",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:21:04Z",
-      "mergedAtKST": "2026-11-30 01:21",
-      "createdAt": "2026-11-29T16:20:39Z",
-      "createdAtKST": "2026-11-30 01:20",
-      "area": "1파일 · data/inbox/brand-services 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/583"
     }
   ],
   "queue": {
