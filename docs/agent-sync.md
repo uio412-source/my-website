@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-11-29 15:20 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-11-29 16:02 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,9 @@ _자동 생성 2026-11-29 15:20 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#513](https://github.com/uio412-source/my-website/pull/513) | Grok | data: 수집 2026-11-29 (Grok · 상품설명서 30종 + BC 페이북 이벤트 14건) | 2026-11-29 16:01 | 5파일 · data/inbox/card-terms 4 · data/inbox/card… | 머지 |
+| [#512](https://github.com/uio412-source/my-website/pull/512) | Grok | fix: 현황판 '열린 PR'에 최근 40건 밖의 오래된 열린 PR 누락 수정 | 2026-11-29 15:50 | 2파일 · tools/data 2 | 머지 |
+| [#511](https://github.com/uio412-source/my-website/pull/511) | Grok | docs: Grok 이름표 추가 — 현황판·수집 규칙·agent-notes/grok.json | 2026-11-29 15:50 | 5파일 · data/ 2 · docs/ 2 · tools/data 1 | 머지 |
 | [#510](https://github.com/uio412-source/my-website/pull/510) | ChatGPT | 카드 DB 전수 점검: 목록 실적 필터·정액할인 검산·설명서 연결 정정 | 2026-11-29 15:06 | 7파일 · paymorevent/ 5 · tools/data 2 | 머지 |
 | [#509](https://github.com/uio412-source/my-website/pull/509) | Pickle | docs: 수집 2026-11-29 8차 마무리 반영 — 대기열·Pickle 기록·공용 현황판 동기화 | 2026-11-29 14:58 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#508](https://github.com/uio412-source/my-website/pull/508) | Pickle | data: 수집 2026-11-29 (우리카드 세라젬 구독 우리카드 상품안내장) | 2026-11-29 14:53 | 1파일 · data/inbox/card-terms 1 | 머지 |
@@ -58,9 +61,6 @@ _자동 생성 2026-11-29 15:20 KST · `python tools/data/agent_sync.py` · 기�
 | [#491](https://github.com/uio412-source/my-website/pull/491) | Pickle | data: 수집 2026-11-29 (우리카드 상품안내장 2종 · 카드의정석2 AUTO·SHOPPER) | 2026-11-29 14:14 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#490](https://github.com/uio412-source/my-website/pull/490) | Pickle | data: 수집 2026-11-29 (우리카드 상품안내장 2종 · 카드의정석2 SOLID·ROUTINE) | 2026-11-29 14:11 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#489](https://github.com/uio412-source/my-website/pull/489) | ChatGPT | fix: 현대 MY BUSINESS M 3종 월 2만 M 공유 한도 적용 | 2026-11-29 14:05 | 2파일 · data/inbox/card-terms 1 · paymorevent/ 1 | 머지 |
-| [#488](https://github.com/uio412-source/my-website/pull/488) | Pickle | docs: 수집 2026-11-29 7차 반영(2) — 대기열·Pickle 기록·공용 현황판 동기화 | 2026-11-29 14:01 | 4파일 · data/ 3 · docs/ 1 | 머지 |
-| [#487](https://github.com/uio412-source/my-website/pull/487) | Pickle | data: 수집 2026-11-29 (the OPUS blue 상품안내장) | 2026-11-29 13:58 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#486](https://github.com/uio412-source/my-website/pull/486) | Pickle | docs: 수집 2026-11-29 7차 반영 — 대기열·Pickle 기록·공용 현황판 동기화 | 2026-11-29 13:54 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -68,25 +68,25 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 ### 잠금 (작업 중인 영역 — 끝나면 `lock`을 `null`로 비웁니다)
 
-| 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
-|---|---|---|---|---|---|---|
-| Grok | `tools/data/agent_sync.py`, `docs/data-update.md`, `data/agent-notes/grok.json` | `ai/grok/agent-nametag` | #511 | 2026-11-29 15:18 | 1시간 안 | Grok 첫 합류 — 이름표 PR #511, 현황판 열린 PR 누락 수정 PR #512(… |
-
-_6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
+_지금 잠근 영역이 없습니다._
 
 ### 열린 PR
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#512](https://github.com/uio412-source/my-website/pull/512) | Grok | `ai/grok/agent-sync-open-prs` | 2026-11-29 15:19 | 2파일 · tools/data 2 | fix: 현황판 '열린 PR'에 최근 40건 밖의 오래된 열린 PR 누락 수정 |
-| [#511](https://github.com/uio412-source/my-website/pull/511) | Grok | `ai/grok/agent-nametag` | 2026-11-29 15:18 | 5파일 · data/ 2 · docs/ 2 · tools/data 1 | docs: Grok 이름표 추가 — 현황판·수집 규칙·agent-notes/grok.js… |
+| [#392](https://github.com/uio412-source/my-website/pull/392) | ChatGPT | `ai/chatgpt/agent-handoffs-391` | 2026-11-28 23:53 | 1파일 · docs/ 1 | 에이전트 예약 작업에서 공용 검수 요청 확인 |
+| [#322](https://github.com/uio412-source/my-website/pull/322) | ChatGPT | `ai/chatgpt/fix-issuance-eligibili…` | 2026-11-28 13:38 | 10파일 · paymorevent/ 6 · data/ 2 · docs/… | fix(issuance): 발급 지원금 판정의 기준일과 카드 범위 구분 |
+| [#312](https://github.com/uio412-source/my-website/pull/312) | ChatGPT | `ai/chatgpt/crash-trough-returns` | 2026-11-28 12:49 | 4파일 · assets/ 2 · data/ 1 · 루트 1 | fix(stocks): 주요 하락장 수익률을 기간 최저 종가로 계산 |
+| [#286](https://github.com/uio412-source/my-website/pull/286) | ChatGPT | `ai/chatgpt/fix-terms-reward-conve…` | 2026-11-28 11:39 | 4파일 · tools/data 3 · paymorevent/ 1 | fix(cards): 피킹률 자동 변환의 조건 누락과 오래된 요율 재사용 방지 |
+| [#277](https://github.com/uio412-source/my-website/pull/277) (초안) | Claude | `ai/claude/data-2026-11-28` | 2026-11-28 05:05 | 6파일 · data/ 3 · data/inbox/card-terms 2… | data: 수집 2026-11-28 (Claude · 상품설명서 7종) |
+| [#173](https://github.com/uio412-source/my-website/pull/173) | ChatGPT | `ai/chatgpt/fix-accor-meapac-booki…` | 2026-11-27 08:46 | 1파일 · hotels/ 1 | fix(hotels): 아코르 아태 세일 예약 마감 정정 |
 
 ### 수집 대기열 (`data/collect-queue.json`, built 2026-11-29)
 
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
-- **다음 시작점** — cards `ibk-225021` · brandPrograms `shinhan-mastercard-titanium`
-- **남은 카드** 309 / 1463종 · **브랜드 프로그램** todo 44 · valet-only 3 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 14 / 30곳
+- **다음 시작점** — cards `mg-15273` · brandPrograms `shinhan-mastercard-titanium`
+- **남은 카드** 279 / 1463종 · **브랜드 프로그램** todo 44 · valet-only 3 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 15 / 30곳
 - **최근 수집일** — card-terms 2026-11-29 · brand-services 2026-11-29 · card-events 2026-11-29 · hotel-events 없음 · travel-events 2026-11-29 · card-products 2026-11-29
 
 ### 에이전트별 마지막 반영
@@ -96,14 +96,29 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | ChatGPT | `data/agent-notes/chatgpt.json` | #510 카드 DB 전수 점검: 목록 실적 필터·정액할인 검산·설명서… | 2026-11-29 15:06 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
 | Pickle | `data/agent-notes/pickle.json` | #509 docs: 수집 2026-11-29 8차 마무리 반영 — 대… | 2026-11-29 14:58 | 114건 |
-| Grok | `data/agent-notes/grok.json` | - | - | 0건 |
+| Grok | `data/agent-notes/grok.json` | #513 data: 수집 2026-11-29 (Grok · 상품설명서… | 2026-11-29 16:01 | 7건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 118건
+### 다시 볼 것 (open) — 123건
 
+- **2026-11-29 · Grok · MG새마을금고 체크카드(mg-15822 등)**
+  - 사유: kfcc 상세 페이지가 빈 응답. mg-15273/15272/15486/15066은 Claude 열린 PR #277과 겹쳐 손대지 않음
+  - 재시도: 브라우저 렌더로 재시도, #277 처리 후 다시 확인
+- **2026-11-29 · Grok · busan 11종**
+  - 사유: 대기열 URL이 카드 목록 페이지라 카드별 상세를 특정할 수 없다
+  - 재시도: 부산은행 카드 상세 URL(카드 코드)을 찾아 대기열 url 교체
+- **2026-11-29 · Grok · kb-04131**
+  - 사유: 상품설명서 PDF가 DRM 암호화(헤더 SCDSA002)라 텍스트를 읽을 수 없다
+  - 재시도: KB 카드 상세 HTML 본문이나 다른 판본 PDF 찾기
+- **2026-11-29 · Grok · lotte-P14005-A14005 후불하이패스 Ⅱ**
+  - 사유: 카드사 부가서비스가 없다(통행료 할인은 한국도로공사 정책). benefits가 1개 이상이어야 해 card-terms로 만들 수 없다
+  - 재시도: 대기열에서 skip 처리 검토(사람 판단)
+- **2026-11-29 · Grok · 오래된 문서 카드**
+  - 사유: 상품설명서가 2024년 이전: nh-90000239·90000240, kj-CDR20180228001, 롯데 라스베이거스·파리·런던·햇살론·교통카드·포인트플러스 하이브리드·전자랜드·카카오뱅크 터치, bc-103132·103183, kb-04451·04918·09084, kb-04331(공통 약관만), sc-4420
+  - 재시도: 2025/2026 판본이 올라오면 수집. 단종 여부는 card-products로 확인
 - **2026-11-29 · Pickle · hyundai-kale2t2·kale2t3 대한항공카드 120·300**
   - 사유: 카드가 연결한 문서(c=03210·03211)가 상품설명서가 아니라 'Mastercard 프리미엄서비스 안내'(국내 공항 라운지 연 2회)임
   - 재시도: 대한항공카드 상품설명서(가이드북) 코드를 카드 상세 외 경로(상품공시실·고객센터)에서 확인
@@ -460,8 +475,14 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
   - 사유: m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=… 를 셸로 받으면 연회비·전월·심의필 문자열이 0건(스크립트 렌더)
   - 재시도: 브라우저 렌더 후 상품설명서 PDF(/ATTACH/WWW/pdf/provision/…) 확인
 
-### 다른 경로로 처리 (workaround) — 14건
+### 다른 경로로 처리 (workaround) — 16건
 
+- **2026-11-29 · Grok · BC카드 이벤트(페이북)**
+  - 사유: bccard.com 이벤트 목록은 페이북으로 넘어간다. GET web.paybooc.co.kr/web/evnt/lst-evnt-data?reqType=more&inqrDv=ING&pgeNo=1 이 진행 이벤트 84건 JSON을, evnt-dts 페이지의 const eventData가 상세(혜택·기간·대상·유의사항)를 준다
+  - 대신 이렇게: 매 회차 이 JSON으로 신규 pybcUnifEvntNo만 비교
+- **2026-11-29 · Grok · 롯데카드 '스크립트 페이지' 건너뜀 전반**
+  - 사유: 롯데 카드 상세(LPCDADB_V100.lc?vtCdKndC=)는 서버 렌더링이라 curl+브라우저 UA로 상품설명 본문·심의필·제외 대상이 그대로 읽힌다. 이벤트 목록도 POST /app/LPBNFDA_A100.lc(pageNo, evnCtgSeq=9999)로 받아진다
+  - 대신 이렇게: 롯데는 스크립트 사유로 건너뛰지 말고 이 경로로 수집
 - **2026-11-29 · Pickle · hyundai-ampte2·amgle2·amgre2 AMEX 3종 card-terms**
   - 사유: 연결 문서(c=03186·03185·03184)가 '2026년 선택제공서비스 안내서'로 혜택이 브랜드 서비스뿐이고 연회비 표가 없음
   - 대신 이렇게: 2026-11-28 판단 유지 — card-terms 대신 brand-services로 남김
