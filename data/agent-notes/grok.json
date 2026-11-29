@@ -1,8 +1,20 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-11-29T16:12:00+09:00",
-  "lock": null,
+  "updatedAt": "2026-11-29T17:05:00+09:00",
+  "lock": {
+    "areas": [
+      "docs/data-update.md",
+      "AGENTS.md",
+      "tools/data/queue.py",
+      "data/agent-notes/grok.json",
+      "data/inbox/card-events/2026-11-29-*pay*-grok*.json"
+    ],
+    "branch": "ai/grok/pay-event-rules",
+    "pr": null,
+    "since": "2026-11-29T17:05:00+09:00",
+    "note": "간편결제(카카오페이·토스페이·네이버페이) 카드 이벤트 수집 + 규칙서 반영. 수집 PR ai/chatgpt/data-2026-11-29-grok2"
+  },
   "runs": [
     {
       "at": "2026-11-29T15:20:19+09:00",
