@@ -1,0 +1,325 @@
+{
+ "type": "brand-services",
+ "issuer": "NH농협카드",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "programs": [
+  {
+   "id": "nh-mastercard-world-elite",
+   "queueKey": "nh-mastercard-world-elite",
+   "brand": "Mastercard",
+   "tier": "World Elite",
+   "provider": "issuer_selection",
+   "docTitle": "Mastercard Services 2026 World Elite (기본 서비스·선택 서비스)",
+   "url": "https://card.nonghyup.com/file/ebank/form/pdf/Mastercard_World_Elite.pdf",
+   "docDate": "2026-07-09",
+   "validThrough": "2026-12-31",
+   "cards": [
+    "NH농협카드 World Elite Mastercard 카드(비씨 제외)"
+   ],
+   "services": [
+    {
+     "category": "hotel_valet",
+     "title": "국내 호텔 발레파킹 무료 이용",
+     "minimumSpend": 300000,
+     "dailyLimit": 1,
+     "monthlyLimit": 5,
+     "annualLimit": 20,
+     "quotaScope": "hotel_shared",
+     "sharedWith": "호텔 통합 일 1회·월 5회·연 20회",
+     "freeHours": 3,
+     "holderOnly": true,
+     "useRequired": true,
+     "hotels": [
+      {
+       "name": "JW 메리어트 동대문 스퀘어 서울",
+       "city": "서울"
+      },
+      {
+       "name": "JW 메리어트 호텔 서울",
+       "city": "서울"
+      },
+      {
+       "name": "그랜드 머큐어 임피리얼 팰리스 서울 강남",
+       "city": "서울"
+      },
+      {
+       "name": "그랜드 워커힐 서울",
+       "city": "서울"
+      },
+      {
+       "name": "그랜드 하얏트 서울",
+       "city": "서울"
+      },
+      {
+       "name": "글래드 강남 코엑스 센터",
+       "city": "서울"
+      },
+      {
+       "name": "노보텔 앰배서더 서울 강남",
+       "city": "서울"
+      },
+      {
+       "name": "노보텔 앰배서더 서울 동대문 호텔 & 레지던스",
+       "city": "서울"
+      },
+      {
+       "name": "레스케이프 서울 명동, 럭셔리 컬렉션 호텔",
+       "city": "서울"
+      },
+      {
+       "name": "르메르디앙 & 목시 서울 명동",
+       "city": "서울"
+      },
+      {
+       "name": "메리어트 이그제큐티브 아파트먼트 서울",
+       "city": "서울"
+      },
+      {
+       "name": "메이필드 호텔",
+       "city": "서울"
+      },
+      {
+       "name": "몬드리안 서울 이태원",
+       "city": "서울"
+      },
+      {
+       "name": "반얀트리 클럽 앤 스파 서울",
+       "city": "서울"
+      },
+      {
+       "name": "비스타 워커힐 서울",
+       "city": "서울"
+      },
+      {
+       "name": "서울 드래곤시티",
+       "city": "서울"
+      },
+      {
+       "name": "서울가든호텔",
+       "city": "서울"
+      },
+      {
+       "name": "서울신라호텔",
+       "city": "서울"
+      },
+      {
+       "name": "소피텔 앰배서더 서울 & 서비스드 레지던스",
+       "city": "서울"
+      },
+      {
+       "name": "앰배서더 서울 풀만 호텔",
+       "city": "서울"
+      },
+      {
+       "name": "오크우드 프리미어 코엑스 센터",
+       "city": "서울"
+      },
+      {
+       "name": "코트야드 메리어트 서울 타임스퀘어",
+       "city": "서울"
+      },
+      {
+       "name": "콘래드 서울",
+       "city": "서울"
+      },
+      {
+       "name": "파크 하얏트 서울",
+       "city": "서울"
+      },
+      {
+       "name": "호텔 나루 서울 엠갤러리",
+       "city": "서울"
+      },
+      {
+       "name": "호텔 리베라 청담",
+       "city": "서울"
+      },
+      {
+       "name": "호텔 코리아나",
+       "city": "서울"
+      },
+      {
+       "name": "그랜드 하얏트 인천",
+       "city": "인천"
+      },
+      {
+       "name": "인스파이어 엔터테인먼트 리조트",
+       "city": "인천"
+      },
+      {
+       "name": "파라다이스시티",
+       "city": "인천"
+      },
+      {
+       "name": "하얏트 리젠시 인천 파라다이스시티",
+       "city": "인천"
+      },
+      {
+       "name": "더블트리 by 힐튼 서울 판교",
+       "city": "성남"
+      },
+      {
+       "name": "소노캄 고양",
+       "city": "고양"
+      },
+      {
+       "name": "호텔 오노마 대전",
+       "city": "대전"
+      },
+      {
+       "name": "대구 메리어트 호텔",
+       "city": "대구"
+      },
+      {
+       "name": "호텔 인터불고 대구",
+       "city": "대구"
+      },
+      {
+       "name": "그랜드 조선 부산",
+       "city": "부산"
+      },
+      {
+       "name": "윈덤 그랜드 부산",
+       "city": "부산"
+      },
+      {
+       "name": "파라다이스호텔 부산",
+       "city": "부산"
+      },
+      {
+       "name": "파크 하얏트 부산",
+       "city": "부산"
+      },
+      {
+       "name": "그랜드 머큐어 앰배서더 창원",
+       "city": "창원"
+      },
+      {
+       "name": "세인트존스 호텔",
+       "city": "강릉"
+      },
+      {
+       "name": "힐튼 경주",
+       "city": "경주"
+      },
+      {
+       "name": "소노캄 여수",
+       "city": "여수"
+      },
+      {
+       "name": "쏠비치 남해",
+       "city": "남해"
+      },
+      {
+       "name": "JW 메리어트 제주 리조트 & 스파",
+       "city": "제주"
+      }
+     ],
+     "hotelRules": [
+      {
+       "name": "JW 메리어트 호텔 서울",
+       "receiptMin": 50000,
+       "monthlyLimit": null,
+       "note": null
+      },
+      {
+       "name": "레스케이프 서울 명동, 럭셔리 컬렉션 호텔",
+       "receiptMin": 30000,
+       "monthlyLimit": null,
+       "note": null
+      },
+      {
+       "name": "몬드리안 서울 이태원",
+       "receiptMin": 25000,
+       "monthlyLimit": null,
+       "note": null
+      },
+      {
+       "name": "호텔 코리아나",
+       "receiptMin": 25000,
+       "monthlyLimit": null,
+       "note": null
+      },
+      {
+       "name": "파크 하얏트 서울",
+       "receiptMin": 20000,
+       "monthlyLimit": null,
+       "note": null
+      }
+     ],
+     "conditions": [
+      "객실·식음료 영업장(연회장 제외) 이용 본인 방문",
+      "당일 영수증 제시(미지참 시 요금 부과)",
+      "1일 1회 3시간 이내 주차 포함",
+      "파라다이스호텔 부산은 성수기·연말연시·국제행사 시 제외",
+      "오크우드 프리미어 코엑스 센터는 만차 시 3시간 무료 주차권 제공(1회 차감)"
+     ]
+    },
+    {
+     "category": "airport_valet",
+     "title": "국내 공항 발레파킹 무료 이용(인천·김포·청주)",
+     "minimumSpend": 300000,
+     "dailyLimit": 1,
+     "monthlyLimit": 5,
+     "annualLimit": 20,
+     "quotaScope": "shared_group",
+     "sharedWith": "인천·김포·청주공항 통합 일 1회·월 5회·연 20회",
+     "holderOnly": true,
+     "useRequired": false,
+     "conditions": [
+      "전월실적 30만원 이상",
+      "본인 차량에 한해",
+      "공식 주차대행 업체 예약사이트에서 사전예약 필수",
+      "주차 요금은 회원 별도 부담",
+      "김포 국내선 발레파킹 04:30~21:00(출차 24시간), 청주 06:00~23:00"
+     ]
+    },
+    {
+     "category": "hotel_benefit",
+     "title": "국내 특급호텔 식·음료 매장 5~15% 할인",
+     "minimumSpend": 0,
+     "conditions": [
+      "국내 특급호텔 42개 식·음료 매장",
+      "전월실적 조건 없음(Mastercard World Elite 서비스)"
+     ]
+    },
+    {
+     "category": "hotel_benefit",
+     "title": "국내 특급호텔 객실 5~50% 또는 1만~1만5천원 할인·무료 업그레이드",
+     "minimumSpend": 0,
+     "conditions": [
+      "국내 특급호텔 44개 객실",
+      "호텔별 제공 조건 상이"
+     ]
+    },
+    {
+     "category": "hotel_benefit",
+     "title": "국내 특급호텔 스파 10~20% 할인",
+     "minimumSpend": 0,
+     "conditions": [
+      "국내 특급호텔 16개 스파"
+     ]
+    },
+    {
+     "category": "airport_limousine",
+     "title": "인천·김포공항 프리미엄 이동 서비스 할인(LANE4)",
+     "minimumSpend": 0,
+     "conditions": [
+      "편도 3만원·왕복 6만원 할인",
+      "전용 홈페이지에서 예약·결제"
+     ]
+    },
+    {
+     "category": "travel_booking",
+     "title": "해외 호텔·료칸 20% 할인(Rakuten Travel)",
+     "minimumSpend": 0,
+     "conditions": [
+      "예약기간 2026-01-01~2026-12-30, 숙박기간 2026-01-01~2027-02-28",
+      "여행 짐 배송(짐캐리) 20% 할인"
+     ]
+    }
+   ]
+  }
+ ]
+}
