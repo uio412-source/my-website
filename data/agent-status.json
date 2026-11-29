@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T08:41:46+09:00",
+  "generatedAt": "2026-11-30T08:47:35+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-11-25T19:40:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 626,
-        "title": "fix(cards): 피킹률 전수검수 · SC 현대 및 ZERO Up 5종 정정",
-        "mergedAt": "2026-11-29T23:40:58Z",
-        "mergedAtKST": "2026-11-30 08:40"
+        "number": 627,
+        "title": "data: SC 현대·ZERO Up 상품설명서 표 4건 정정",
+        "mergedAt": "2026-11-29T23:45:04Z",
+        "mergedAtKST": "2026-11-30 08:45"
       },
       "runs": [
         {
@@ -476,10 +476,10 @@
       "updatedAt": "2026-11-30T05:05:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 616,
-        "title": "docs: 야간 KB 조건 보강 마지막 배치 기록·현황판 동기화 (Pickle 2026-11-30)",
-        "mergedAt": "2026-11-29T18:09:54Z",
-        "mergedAtKST": "2026-11-30 03:09"
+        "number": 634,
+        "title": "docs: 2026-11-30 피킹률 전수 검수 기록·수집 경로 주의 (Pickle)",
+        "mergedAt": "2026-11-29T23:47:14Z",
+        "mergedAtKST": "2026-11-30 08:47"
       },
       "runs": [
         {
@@ -3714,9 +3714,51 @@
           "queueKeys": [
             "card-events:KB국민카드"
           ]
+        },
+        {
+          "at": "2026-11-30T09:30:00+09:00",
+          "kind": "collect",
+          "summary": "NH농협 World Elite 선택 서비스(공항·호텔 발레 46곳)",
+          "pr": 624
+        },
+        {
+          "at": "2026-11-30T09:40:00+09:00",
+          "kind": "collect",
+          "summary": "삼성카드 AMEX THE PLATINUM 선택 서비스 1프로그램(2605_AMEX_T_001)",
+          "pr": 625
+        },
+        {
+          "at": "2026-11-30T10:20:00+09:00",
+          "kind": "collect",
+          "summary": "MG새마을금고 Primo·Blue 상품설명서(하나카드 leaflet/15 새 경로)",
+          "pr": 628
+        },
+        {
+          "at": "2026-11-30T10:35:00+09:00",
+          "kind": "collect",
+          "summary": "MG새마을금고 S·트래블로그 상품설명서",
+          "pr": 629
+        },
+        {
+          "at": "2026-11-30T10:50:00+09:00",
+          "kind": "collect",
+          "summary": "MG+ BLACK 하나카드 상품설명서(연회비 12만·바우처·라운지)",
+          "pr": 630
+        },
+        {
+          "at": "2026-11-30T11:10:00+09:00",
+          "kind": "collect",
+          "summary": "광주은행 국민행복카드·광주·전남愛사랑카드 상품설명",
+          "pr": 632
+        },
+        {
+          "at": "2026-11-30T11:40:00+09:00",
+          "kind": "audit",
+          "summary": "피킹률 전수 검수: A3 8건 한도 대조(오류 0), A1 6건 면제 합산 근거 확인. A4 51·C2 12·C1 1은 docs/picking-audit-findings.md에 남김",
+          "pr": null
         }
       ],
-      "openIssues": 155
+      "openIssues": 165
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -3888,19 +3930,19 @@
       "pr": null,
       "since": "2026-11-30 08:45",
       "sinceRaw": "2026-11-30T08:45:00+09:00",
-      "ageHours": -0.1,
+      "ageHours": 0.0,
       "note": "Ahn t290u 'DB 채우기 좀더': card-terms 수협·전북·부산 등 큐 순서(MG는 Pickle 진행 중이라 제외), 남으면 brand-services. 핫딜 매시간 루틴은 hot-deals 영역만 쓰므로 겹치지 않음"
     }
   ],
   "openPRs": [
     {
-      "number": 627,
-      "title": "data: SC 현대·ZERO Up 상품설명서 표 4건 정정",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/data-2026-11-30-hyundai-sc-zero-audit",
-      "createdAtKST": "2026-11-30 08:34",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "url": "https://github.com/uio412-source/my-website/pull/627",
+      "number": 631,
+      "title": "notes(grok): 잠금 — 2026-11-30 카드 DB 채우기",
+      "agent": "Grok",
+      "branch": "ai/grok/lock-2026-11-30-db",
+      "createdAtKST": "2026-11-30 08:41",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/631",
       "draft": false
     },
     {
@@ -3995,6 +4037,62 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 634,
+      "title": "docs: 2026-11-30 피킹률 전수 검수 기록·수집 경로 주의 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-2026-11-30",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T23:47:14Z",
+      "mergedAtKST": "2026-11-30 08:47",
+      "createdAt": "2026-11-29T23:46:02Z",
+      "createdAtKST": "2026-11-30 08:46",
+      "area": "6파일 · docs/ 4 · data/ 2",
+      "files": 6,
+      "url": "https://github.com/uio412-source/my-website/pull/634"
+    },
+    {
+      "number": 627,
+      "title": "data: SC 현대·ZERO Up 상품설명서 표 4건 정정",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/data-2026-11-30-hyundai-sc-zero-audit",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T23:45:04Z",
+      "mergedAtKST": "2026-11-30 08:45",
+      "createdAt": "2026-11-29T23:34:48Z",
+      "createdAtKST": "2026-11-30 08:34",
+      "area": "1파일 · data/inbox/card-terms 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/627"
+    },
+    {
+      "number": 633,
+      "title": "data(cards): 피킹률 미표시 3종 공식 원문 반영",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/picking-coverage-mg-hana-lotte-1130",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T23:43:40Z",
+      "mergedAtKST": "2026-11-30 08:43",
+      "createdAt": "2026-11-29T23:43:17Z",
+      "createdAtKST": "2026-11-30 08:43",
+      "area": "4파일 · data/inbox/card-terms 3 · paymorevent/ 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/633"
+    },
+    {
+      "number": 632,
+      "title": "data: 수집 2026-11-30 (Pickle · 광주은행 카드 2종 상품설명)",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/data-2026-11-30-p75",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T23:42:38Z",
+      "mergedAtKST": "2026-11-30 08:42",
+      "createdAt": "2026-11-29T23:42:15Z",
+      "createdAtKST": "2026-11-30 08:42",
+      "area": "1파일 · data/inbox/card-terms 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/632"
+    },
     {
       "number": 626,
       "title": "fix(cards): 피킹률 전수검수 · SC 현대 및 ZERO Up 5종 정정",
@@ -4430,20 +4528,6 @@
       "url": "https://github.com/uio412-source/my-website/pull/598"
     },
     {
-      "number": 593,
-      "title": "data: 핫딜 수집 2026-11-30 01시 (Grok · 미확인 17건)",
-      "agent": "Grok",
-      "branch": "ai/chatgpt/data-2026-11-30-grok-0142",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:54:38Z",
-      "mergedAtKST": "2026-11-30 01:54",
-      "createdAt": "2026-11-29T16:44:25Z",
-      "createdAtKST": "2026-11-30 01:44",
-      "area": "1파일 · data/inbox/hot-deals 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/593"
-    },
-    {
       "number": 597,
       "title": "docs: 50배치 완주(4차 5배치) 기록·대기열·현황판 동기화",
       "agent": "Pickle",
@@ -4484,48 +4568,6 @@
       "area": "1파일 · data/inbox/card-terms 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/595"
-    },
-    {
-      "number": 594,
-      "title": "data: 수집 2026-11-30 (Pickle · 에어서울 이벤트 4건)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle3",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:46:56Z",
-      "mergedAtKST": "2026-11-30 01:46",
-      "createdAt": "2026-11-29T16:46:34Z",
-      "createdAtKST": "2026-11-30 01:46",
-      "area": "1파일 · data/inbox/travel-events 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/594"
-    },
-    {
-      "number": 592,
-      "title": "data: 수집 2026-11-30 (Pickle · 트리니티항공(티웨이) 프로모션 8건)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle2",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:43:59Z",
-      "mergedAtKST": "2026-11-30 01:43",
-      "createdAt": "2026-11-29T16:43:37Z",
-      "createdAtKST": "2026-11-30 01:43",
-      "area": "1파일 · data/inbox/travel-events 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/592"
-    },
-    {
-      "number": 591,
-      "title": "fix(data): 트리니티항공(전 티웨이항공) 공식 도메인 추가",
-      "agent": "Pickle",
-      "branch": "ai/pickle/trinity-domain",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:43:11Z",
-      "mergedAtKST": "2026-11-30 01:43",
-      "createdAt": "2026-11-29T16:42:42Z",
-      "createdAtKST": "2026-11-30 01:42",
-      "area": "1파일 · tools/data 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/591"
     }
   ],
   "queue": {
@@ -5554,6 +5596,15 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "BC카드·신한카드·면세점·인천공항 이벤트",
+      "status": "open",
+      "reason": "목록이 스크립트 렌더(BC 200 셸, 신한 JSON 404)",
+      "retry": "브라우저로 목록 렌더 후 상세만 수집",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "Hyatt 호텔 프로모션(world.hyatt.com/offers)",
       "status": "open",
       "reason": "페이지가 빈 문서로만 로드(10초 대기 후에도 노드 0)",
@@ -5581,6 +5632,15 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "KB 보탬e(09084)·톡톡 my point(09206)",
+      "status": "open",
+      "reason": "상품설명서 PDF가 2023년판 이하",
+      "retry": "KB 상품공시실 개정 이력 확인",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "KB 톡톡 my point(09206)·보탬e(09084)",
       "status": "open",
       "reason": "상품설명서 PDF가 2023년판(20230901·20230630), 페이지 심의필도 2022-C1a-03251(2022.04.29)로 '올해·작년 문서' 기준 밖",
@@ -5603,6 +5663,15 @@
       "status": "open",
       "reason": "공시실 최신 상품설명서가 2024.03.20·2024.03.20·2024.05.29 판본뿐",
       "retry": "최신 판본 갱신 시 수집",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "MG 체크카드 9종(mg-104566 외)",
+      "status": "open",
+      "reason": "leaflet/15에 해당 제품 PDF 없음(체크카드는 경로 밖으로 보임)",
+      "retry": "mbank 카드 상세 '상품안내서' 링크를 브라우저로 열어 PDF 경로 확인",
       "ref": ""
     },
     {
@@ -5671,6 +5740,15 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "kb-04409 CHALLENGE BAG 상품설명서",
+      "status": "open",
+      "reason": "정리본 docDate 2023-03-23·원문 2022-06-17판",
+      "retry": "KB 상품공시실 최신판 확인 후 재수집",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "kb-09084 보탬e 전용카드",
       "status": "open",
       "reason": "지방보조금 전용 카드로 혜택 표가 없고 포인트·교통 기능도 없음(SMS 수수료 면제만)",
@@ -5702,6 +5780,15 @@
       "status": "open",
       "reason": "LPCDADB_V100.lc 상세 HTML에 상품설명서 링크 없음(브랜드 안내장만 image.lottecard.co.kr/webapp/file/ 경로)",
       "retry": "롯데카드 상품공시실(약관) 화면의 상품설명서 링크를 브라우저로 확인",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "mg-15486 MG+ W 하나카드 상품설명서",
+      "status": "open",
+      "reason": "leaflet/15/<PRDT_CD>_2025~2026 전 날짜 없음(파일 미게시)",
+      "retry": "하나카드 고객센터 문의 또는 카드 상세 약관 링크 재확인",
       "ref": ""
     },
     {
@@ -5747,6 +5834,15 @@
       "status": "open",
       "reason": "상품공시실(H1CCT211S09.do) 약관 목록이 pwkjson+암호화 응답이라 curl로 호출되지 않고, 팝업(H1CCT211P01.do)은 window.opener 값이 필요함. 브라우저에서 행 클릭→다운로드로만 받을 수 있음(1장당 브라우저 3회)",
       "retry": "브라우저로 상품공시실 검색→상품설명서 다운로드를 카드별로 반복(5~10장 단위 배치)",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "woori-102488 표시 5.3%",
+      "status": "open",
+      "reason": "해외 추가 1마일 월 1,000마일 한도 → 5.3%는 해외 월 100만원까지만 유효(초과 3.3%)",
+      "retry": "spendingPlans로 '해외 100만원' 시나리오 추가",
       "ref": ""
     },
     {
@@ -5815,10 +5911,28 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "부산은행 19종·전북은행 23종",
+      "status": "open",
+      "reason": "websquare(부산)·로그인 필요(전북)로 셸에서 표를 읽을 수 없음",
+      "retry": "브라우저 렌더 + 상품안내서 PDF 경로 확인",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "브랜드 서비스 프로그램 45종(카드사×브랜드×등급)",
       "status": "open",
       "reason": "안내문 PDF 주소가 목록 페이지에 정적으로 없고 파일명 규칙(예: hana /leaflet/VV/…_2026MMDD.pdf, samsung <YYMM>_<BRAND>_<…>.pdf)만 확인됨",
       "retry": "각 사 상품설명서 목록·다운로드 페이지에서 실제 파일 주소를 확인",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "삼성 AMEX THE PLATINUM 2604_AMEX_T_002",
+      "status": "open",
+      "reason": "같은 등급인데 라운지 O·호텔 28곳·전월 50만원 조건으로 2605판과 다르고 대상 카드 이름이 없음",
+      "retry": "삼성카드 카드 상세에서 어느 카드가 쓰는 안내문인지 대조해 -02로 분리",
       "ref": ""
     },
     {
@@ -5855,6 +5969,15 @@
       "status": "open",
       "reason": "지방/국고 보조금·국가바우처 전용 카드로 카드사 자체 혜택 표가 없음",
       "retry": "수집 대상에서 제외(대기열에 남겨 두되 혜택 표 확인 시에만 담기)",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "수협은행 33종",
+      "status": "open",
+      "reason": "브라우저 렌더는 되나 카드당 스냅숏이 매우 큼",
+      "retry": "상품설명서 PDF 경로를 먼저 찾아 PDF로 일괄 수집",
       "ref": ""
     },
     {
@@ -5990,6 +6113,15 @@
       "status": "open",
       "reason": "공시실 최신 등록일이 2023.07.07 판본뿐(7차 런과 동일)",
       "retry": "없음(판본 갱신 시)",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "우체국 드림플러스 아시아나(post-650103900101)",
+      "status": "open",
+      "reason": "상품안내서가 2023-06-02판",
+      "retry": "최신판 게시 여부 확인 후 수집",
       "ref": ""
     },
     {
