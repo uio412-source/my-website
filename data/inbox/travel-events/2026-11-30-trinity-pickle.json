@@ -1,0 +1,117 @@
+{
+  "type": "travel-events",
+  "vendorType": "airline",
+  "vendor": "트리니티항공",
+  "collectedAt": "2026-11-30",
+  "collector": "Pickle",
+  "listUrls": [
+    "https://www.trinityairways.com/app/promotion/event/being",
+    "https://www.twayair.com"
+  ],
+  "events": [
+    {
+      "id": "trinity-202611-nagoya-new-route",
+      "title": "인천-나고야 신규 취항 2만원 쿠폰+8% 즉시 할인",
+      "summary": "나고야 노선 8% 즉시할인, 왕복 40만원 이상 결제 시 2만원 쿠폰",
+      "startsAt": "2026-11-23",
+      "endsAt": "2026-12-06",
+      "conditions": [
+        "티웨이항공(2026년 트리니티항공으로 사명 변경) 홈페이지·앱에서만 예매",
+        "2026-12-18 인천-나고야 운항 시작(TW341 08:00, TW342 10:55, 매일)",
+        "왕복 40만원 이상 결제 시 2만원 할인 쿠폰 다운로드",
+        "쿠폰 오픈 2026-11-23 10시, 일부 운임 선착순 조기 마감"
+      ],
+      "url": "https://www.trinityairways.com/app/promotion/event/retrieve/SsKueR48aiicuKUbxj17Tg==/being/n"
+    },
+    {
+      "id": "trinity-202611-thailand-sale",
+      "title": "어메이징 타일랜드 X 트리니티항공 태국 특별 할인",
+      "summary": "방콕·치앙마이 최대 20% 할인, 3만원 중복 쿠폰",
+      "startsAt": "2026-11-16",
+      "endsAt": "2026-12-13",
+      "conditions": [
+        "할인코드 NOV26(사용 2026-11-16 ~ 12-13, 탑승 2026-11-16 ~ 2027-03-27)",
+        "인천-방콕 탑승 2026-12-24 ~ 2027-02-10 제외, 특가 쿠폰 2027-02-03 ~ 02-10 제외",
+        "인천-방콕 2만원(30만원 이상), 대구-방콕 3만원(30만원 이상), 인천-치앙마이 3만원(40만원 이상) 쿠폰",
+        "할인코드는 출발 공항을 인천으로 선택한 편도·왕복 예약에만 적용(유류할증료·공항시설사용료 제외 운임 할인)",
+        "홈페이지·모바일 웹·앱에서만 예매"
+      ],
+      "url": "https://www.trinityairways.com/app/promotion/event/retrieve/iSnVJAgiEvby977G0dx84A==/being/n",
+      "promoCode": "NOV26"
+    },
+    {
+      "id": "trinity-202611-shinhan-card",
+      "title": "신한카드 제휴 혜택 최대 19만원 + SOLpay 쿠폰",
+      "summary": "신한카드 19만원 결제 시 19만원, SOLpay 국제선 4만5천원 쿠폰",
+      "startsAt": "2026-11-01",
+      "endsAt": "2026-11-30",
+      "conditions": [
+        "혜택 1: 최근 6개월 신한 개인신용카드 이용·탈퇴 이력이 없는 회원, 대상 카드 신한카드 Point Plan+·Discount Plan+",
+        "혜택 1: 19만원 이상 결제 시 19만원 제공, 신한카드 이벤트 페이지에서 응모 필수",
+        "혜택 2: 신한 SOLpay 앱에서 국제선 4만5천원 쿠폰(ID당 1회), 사용 2026-11-01 ~ 11-30, 탑승 2026-11-01 ~ 2027-03-27",
+        "혜택 2: 순수 항공료에만 적용(공항시설이용료·유류할증료 제외), 간편결제 이용 시 사용 불가, 혜택 적용 항공권은 여정 변경·부분 환불 불가"
+      ],
+      "url": "https://www.trinityairways.com/app/promotion/event/retrieve/CUnC6vJnTJgnP89miDMyZw==/being/n"
+    },
+    {
+      "id": "trinity-202611-winter-season-sale",
+      "title": "국제선 겨울 시즌 특가",
+      "summary": "내년 1월까지 출발 국제선 최대 25% 즉시 할인",
+      "startsAt": "2026-11-20",
+      "endsAt": "2026-11-30",
+      "conditions": [
+        "티웨이항공(트리니티항공) 홈페이지·모바일 앱에서 예매",
+        "출발 기간과 대상 노선별 할인율은 이벤트 상세 확인"
+      ],
+      "url": "https://www.trinityairways.com/app/promotion/event/being"
+    },
+    {
+      "id": "trinity-202611-black-friday",
+      "title": "2026 블랙 프라이데이 항공권 오픈",
+      "summary": "2027년 10월까지 항공권 특가 오픈",
+      "startsAt": "2026-11-16",
+      "endsAt": "2026-11-30",
+      "conditions": [
+        "티웨이항공(트리니티항공) 홈페이지·모바일 앱에서 예매",
+        "대상 노선·운임은 이벤트 상세 확인, 선착순 조기 마감 가능"
+      ],
+      "url": "https://www.trinityairways.com/app/promotion/event/being"
+    },
+    {
+      "id": "trinity-202611-suneung-2027",
+      "title": "2027년 수능 수험생 최대 25% 할인",
+      "summary": "수험생 본인과 동반 1인까지 최대 25% 할인",
+      "startsAt": "2026-11-12",
+      "endsAt": "2027-01-31",
+      "conditions": [
+        "2027학년도 수능 수험생 본인 및 동반 1인 대상",
+        "대상 노선·운임과 증빙 제출 방법은 이벤트 상세 확인"
+      ],
+      "url": "https://www.trinityairways.com/app/promotion/event/being"
+    },
+    {
+      "id": "trinity-202611-millie-subscription",
+      "title": "밀리의서재 with TRINITY 탑승객 1개월 구독권",
+      "summary": "탑승객에게 밀리의서재 1개월 구독권 증정",
+      "startsAt": "2026-10-01",
+      "endsAt": "2027-04-01",
+      "conditions": [
+        "트리니티항공 탑승객 대상",
+        "신청 방법·대상 노선은 이벤트 상세 확인"
+      ],
+      "url": "https://www.trinityairways.com/app/promotion/event/being"
+    },
+    {
+      "id": "trinity-202611-premium-checkin",
+      "title": "프리미엄 체크인 부가서비스",
+      "summary": "프리미엄 체크인 미리 구매하고 전용 카운터 이용",
+      "startsAt": "2026-11-02",
+      "endsAt": "2026-12-31",
+      "conditions": [
+        "부가서비스 사전 구매 고객 대상, 전용 카운터 이용",
+        "판매 가격·이용 가능 공항은 이벤트 상세 확인"
+      ],
+      "url": "https://www.trinityairways.com/app/promotion/event/being"
+    }
+  ]
+}
