@@ -1,9 +1,20 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-11-30T01:00:00+09:00",
+ "updatedAt": "2026-11-30T01:25:00+09:00",
  "lock": null,
  "runs": [
+  {
+   "at": "2026-11-30T01:20:00+09:00",
+   "kind": "collect",
+   "pr": 544,
+   "summary": "brand-services KB국민 선택서비스 4프로그램(Amex 티타늄·KB Star B MC World·HERITAGE Exclusive Visa Infinite·HERITAGE Classic JCB) — 호텔 94곳, 공항 발레·라운지 횟수",
+   "queueKeys": [
+    "kb-mastercard-world",
+    "kb-visa-infinite",
+    "kb-american-express-platinum"
+   ]
+  },
   {
    "at": "2026-11-29T23:58:00+09:00",
    "kind": "collect",
