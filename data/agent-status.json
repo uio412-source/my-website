@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T01:55:19+09:00",
+  "generatedAt": "2026-11-30T02:54:42+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-11-25T19:40:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 588,
-        "title": "data: 수집 2026-11-30 (Pickle · 케이뱅크 상품설명서 5종)",
-        "mergedAt": "2026-11-29T16:29:08Z",
-        "mergedAtKST": "2026-11-30 01:29"
+        "number": 599,
+        "title": "data: 롯데 힐튼 숙박권 이벤트 2건 조건 검수",
+        "mergedAt": "2026-11-29T17:08:09Z",
+        "mergedAtKST": "2026-11-30 02:08"
       },
       "runs": [
         {
@@ -473,13 +473,13 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-11-30T02:35:00+09:00",
+      "updatedAt": "2026-11-30T04:10:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 596,
-        "title": "data: 수집 2026-11-30 (Pickle · 에어프레미아 이벤트 6건)",
-        "mergedAt": "2026-11-29T16:52:45Z",
-        "mergedAtKST": "2026-11-30 01:52"
+        "number": 609,
+        "title": "data: 수집 2026-11-30 (Pickle · 현대카드 AMEX 선택서비스 3프로그램)",
+        "mergedAt": "2026-11-29T17:53:06Z",
+        "mergedAtKST": "2026-11-30 02:53"
       },
       "runs": [
         {
@@ -3606,9 +3606,90 @@
             "internet-10",
             "internet-11"
           ]
+        },
+        {
+          "at": "2026-11-30T03:05:00+09:00",
+          "kind": "collect",
+          "pr": 600,
+          "summary": "card-events KB국민카드 신규 이벤트 6건 — 목록 11쪽 130건과 기존 inbox(116건) 대조로 신규 14건 중 광고성(대출·보험·알리) 8건 제외. 통신 3사 단말기 할부 추가할인 3·TMAP 8만원 캐시백·AI 구독 캐시백 2(Visa/Master)",
+          "queueKeys": [
+            "card-events:KB국민카드"
+          ]
+        },
+        {
+          "at": "2026-11-30T03:12:00+09:00",
+          "kind": "audit",
+          "pr": 601,
+          "summary": "card-events KB 기존 이벤트 10건 conditions 보강(목록·상세 대조)",
+          "queueKeys": [
+            "card-events:KB국민카드"
+          ]
+        },
+        {
+          "at": "2026-11-30T03:15:00+09:00",
+          "kind": "audit",
+          "pr": 602,
+          "summary": "card-events KB 기존 이벤트 10건 conditions 보강(2)",
+          "queueKeys": [
+            "card-events:KB국민카드"
+          ]
+        },
+        {
+          "at": "2026-11-30T03:18:00+09:00",
+          "kind": "audit",
+          "pr": 603,
+          "summary": "card-events KB 기존 이벤트 10건 conditions 보강(3)",
+          "queueKeys": [
+            "card-events:KB국민카드"
+          ]
+        },
+        {
+          "at": "2026-11-30T03:21:00+09:00",
+          "kind": "audit",
+          "pr": 604,
+          "summary": "card-events KB 기존 이벤트 10건 conditions 보강(4)",
+          "queueKeys": [
+            "card-events:KB국민카드"
+          ]
+        },
+        {
+          "at": "2026-11-30T03:30:00+09:00",
+          "kind": "collect",
+          "pr": 605,
+          "summary": "card-events BC카드(페이북) 자동납부·통신요금 자동납부 등 10건",
+          "queueKeys": [
+            "card-events:BC카드"
+          ]
+        },
+        {
+          "at": "2026-11-30T03:33:00+09:00",
+          "kind": "collect",
+          "pr": 606,
+          "summary": "card-events BC카드(페이북) 무이자할부·포인트 적립 등 10건",
+          "queueKeys": [
+            "card-events:BC카드"
+          ]
+        },
+        {
+          "at": "2026-11-30T03:36:00+09:00",
+          "kind": "collect",
+          "pr": 607,
+          "summary": "card-events BC카드(페이북) 수협×BC·KT카드 등 10건",
+          "queueKeys": [
+            "card-events:BC카드"
+          ]
+        },
+        {
+          "at": "2026-11-30T03:52:00+09:00",
+          "kind": "collect",
+          "pr": 609,
+          "summary": "brand-services 현대카드 AMEX 선택제공서비스 3프로그램(PLATINUM ELITE=Green Card Edition2, Gold, The Platinum) — 라운지·공항/호텔 발레파킹·리무진·Be My Guest, 호텔 36곳",
+          "queueKeys": [
+            "hyundai-american-express-platinum-elite"
+          ]
         }
       ],
-      "openIssues": 146
+      "openIssues": 155
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -3744,6 +3825,16 @@
   "locks": [],
   "openPRs": [
     {
+      "number": 608,
+      "title": "data: 핫딜 수집 2026-11-30 02시 (Grok · 미확인 11건)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-11-30-grok-h0250",
+      "createdAtKST": "2026-11-30 02:51",
+      "area": "1파일 · data/inbox/hot-deals 1",
+      "url": "https://github.com/uio412-source/my-website/pull/608",
+      "draft": false
+    },
+    {
       "number": 572,
       "title": "fix: 핫딜 가격 검증 및 우선 카테고리 정렬",
       "agent": "ChatGPT",
@@ -3825,6 +3916,160 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 609,
+      "title": "data: 수집 2026-11-30 (Pickle · 현대카드 AMEX 선택서비스 3프로그램)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-30-pickle11",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T17:53:06Z",
+      "mergedAtKST": "2026-11-30 02:53",
+      "createdAt": "2026-11-29T17:52:46Z",
+      "createdAtKST": "2026-11-30 02:52",
+      "area": "1파일 · data/inbox/brand-services 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/609"
+    },
+    {
+      "number": 607,
+      "title": "data: 수집 2026-11-30 (Pickle · BC카드 페이북 이벤트 10건·3)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-30-pickle10",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T17:49:45Z",
+      "mergedAtKST": "2026-11-30 02:49",
+      "createdAt": "2026-11-29T17:49:25Z",
+      "createdAtKST": "2026-11-30 02:49",
+      "area": "1파일 · data/inbox/card-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/607"
+    },
+    {
+      "number": 606,
+      "title": "data: 수집 2026-11-30 (Pickle · BC카드 페이북 이벤트 10건·2)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-30-pickle9",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T17:49:11Z",
+      "mergedAtKST": "2026-11-30 02:49",
+      "createdAt": "2026-11-29T17:48:51Z",
+      "createdAtKST": "2026-11-30 02:48",
+      "area": "1파일 · data/inbox/card-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/606"
+    },
+    {
+      "number": 605,
+      "title": "data: 수집 2026-11-30 (Pickle · BC카드 페이북 이벤트 10건)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-30-pickle8",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T17:48:38Z",
+      "mergedAtKST": "2026-11-30 02:48",
+      "createdAt": "2026-11-29T17:48:19Z",
+      "createdAtKST": "2026-11-30 02:48",
+      "area": "1파일 · data/inbox/card-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/605"
+    },
+    {
+      "number": 604,
+      "title": "data: 검수 2026-11-30 (Pickle · KB국민카드 이벤트 10건 조건 보강 5)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-30-pickle7",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T17:47:04Z",
+      "mergedAtKST": "2026-11-30 02:47",
+      "createdAt": "2026-11-29T17:46:44Z",
+      "createdAtKST": "2026-11-30 02:46",
+      "area": "1파일 · data/inbox/card-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/604"
+    },
+    {
+      "number": 603,
+      "title": "data: 검수 2026-11-30 (Pickle · KB국민카드 이벤트 10건 조건 보강 4)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-30-pickle6",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T17:46:22Z",
+      "mergedAtKST": "2026-11-30 02:46",
+      "createdAt": "2026-11-29T17:46:02Z",
+      "createdAtKST": "2026-11-30 02:46",
+      "area": "1파일 · data/inbox/card-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/603"
+    },
+    {
+      "number": 602,
+      "title": "data: 검수 2026-11-30 (Pickle · KB국민카드 이벤트 10건 조건 보강 3)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-30-pickle3",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T17:44:28Z",
+      "mergedAtKST": "2026-11-30 02:44",
+      "createdAt": "2026-11-29T17:44:01Z",
+      "createdAtKST": "2026-11-30 02:44",
+      "area": "1파일 · data/inbox/card-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/602"
+    },
+    {
+      "number": 601,
+      "title": "data: 검수 2026-11-30 (Pickle · KB국민카드 이벤트 10건 조건 보강 2)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-30-pickle2",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T17:43:43Z",
+      "mergedAtKST": "2026-11-30 02:43",
+      "createdAt": "2026-11-29T17:43:23Z",
+      "createdAtKST": "2026-11-30 02:43",
+      "area": "1파일 · data/inbox/card-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/601"
+    },
+    {
+      "number": 600,
+      "title": "data: 수집 2026-11-30 (Pickle · KB국민카드 신규 이벤트 6건)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-30-pickle1",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T17:41:55Z",
+      "mergedAtKST": "2026-11-30 02:41",
+      "createdAt": "2026-11-29T17:41:34Z",
+      "createdAtKST": "2026-11-30 02:41",
+      "area": "1파일 · data/inbox/card-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/600"
+    },
+    {
+      "number": 599,
+      "title": "data: 롯데 힐튼 숙박권 이벤트 2건 조건 검수",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/data-2026-11-30-lotte-hilton-audit",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T17:08:09Z",
+      "mergedAtKST": "2026-11-30 02:08",
+      "createdAt": "2026-11-29T16:57:53Z",
+      "createdAtKST": "2026-11-30 01:57",
+      "area": "1파일 · data/inbox/card-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/599"
+    },
+    {
+      "number": 598,
+      "title": "docs: 50배치 완주(4차 5배치) 기록·대기열·현황판 동기화",
+      "agent": "Pickle",
+      "branch": "ai/pickle/sync-2026-11-30b",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T16:55:50Z",
+      "mergedAtKST": "2026-11-30 01:55",
+      "createdAt": "2026-11-29T16:55:29Z",
+      "createdAtKST": "2026-11-30 01:55",
+      "area": "4파일 · data/ 3 · docs/ 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/598"
+    },
     {
       "number": 593,
       "title": "data: 핫딜 수집 2026-11-30 01시 (Grok · 미확인 17건)",
@@ -4190,20 +4435,6 @@
       "url": "https://github.com/uio412-source/my-website/pull/573"
     },
     {
-      "number": 569,
-      "title": "data: 핫딜 수집 2026-11-30 (Grok · 미확인 14건)",
-      "agent": "Grok",
-      "branch": "ai/chatgpt/data-2026-11-30-grok",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:58:36Z",
-      "mergedAtKST": "2026-11-30 00:58",
-      "createdAt": "2026-11-29T15:48:23Z",
-      "createdAtKST": "2026-11-30 00:48",
-      "area": "1파일 · data/inbox/hot-deals 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/569"
-    },
-    {
       "number": 570,
       "title": "docs: 50배치 2차 22개 수집 PR 기록·대기열·현황판 동기화",
       "agent": "Pickle",
@@ -4216,160 +4447,6 @@
       "area": "4파일 · data/ 3 · docs/ 1",
       "files": 4,
       "url": "https://github.com/uio412-source/my-website/pull/570"
-    },
-    {
-      "number": 568,
-      "title": "data: 수집 2026-11-30 (Pickle · 삼성카드 국제브랜드 서비스 2프로그램)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle23",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:48:39Z",
-      "mergedAtKST": "2026-11-30 00:48",
-      "createdAt": "2026-11-29T15:48:17Z",
-      "createdAtKST": "2026-11-30 00:48",
-      "area": "1파일 · data/inbox/brand-services 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/568"
-    },
-    {
-      "number": 567,
-      "title": "data: 수집 2026-11-30 (Pickle · 삼성카드 국제브랜드 서비스 3프로그램)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle22",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:47:27Z",
-      "mergedAtKST": "2026-11-30 00:47",
-      "createdAt": "2026-11-29T15:46:56Z",
-      "createdAtKST": "2026-11-30 00:46",
-      "area": "1파일 · data/inbox/brand-services 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/567"
-    },
-    {
-      "number": 566,
-      "title": "data: 수집 2026-11-30 (Pickle · NH농협카드 상품설명서 4종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle20",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:45:27Z",
-      "mergedAtKST": "2026-11-30 00:45",
-      "createdAt": "2026-11-29T15:44:38Z",
-      "createdAtKST": "2026-11-30 00:44",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/566"
-    },
-    {
-      "number": 565,
-      "title": "data: 수집 2026-11-30 (Pickle · NH농협카드 상품설명서 4종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle19",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:44:23Z",
-      "mergedAtKST": "2026-11-30 00:44",
-      "createdAt": "2026-11-29T15:44:01Z",
-      "createdAtKST": "2026-11-30 00:44",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/565"
-    },
-    {
-      "number": 564,
-      "title": "data: 수집 2026-11-30 (Pickle · IBK·iM·우리 상품설명서 4종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle18",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:42:22Z",
-      "mergedAtKST": "2026-11-30 00:42",
-      "createdAt": "2026-11-29T15:42:00Z",
-      "createdAtKST": "2026-11-30 00:42",
-      "area": "3파일 · data/inbox/card-terms 3",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/564"
-    },
-    {
-      "number": 563,
-      "title": "data: 수집 2026-11-30 (Pickle · BC카드·IBK 상품설명서 4종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle17",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:41:28Z",
-      "mergedAtKST": "2026-11-30 00:41",
-      "createdAt": "2026-11-29T15:41:05Z",
-      "createdAtKST": "2026-11-30 00:41",
-      "area": "2파일 · data/inbox/card-terms 2",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/563"
-    },
-    {
-      "number": 562,
-      "title": "data: 수집 2026-11-30 (Pickle · 우리카드 상품설명서 8종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle16",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:39:24Z",
-      "mergedAtKST": "2026-11-30 00:39",
-      "createdAt": "2026-11-29T15:39:01Z",
-      "createdAtKST": "2026-11-30 00:39",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/562"
-    },
-    {
-      "number": 561,
-      "title": "data: 수집 2026-11-30 (Pickle · 우리카드 상품설명서 6종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle15",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:38:24Z",
-      "mergedAtKST": "2026-11-30 00:38",
-      "createdAt": "2026-11-29T15:38:01Z",
-      "createdAtKST": "2026-11-30 00:38",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/561"
-    },
-    {
-      "number": 560,
-      "title": "data: 수집 2026-11-30 (Pickle · 우리카드 상품설명서 6종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle14",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:37:31Z",
-      "mergedAtKST": "2026-11-30 00:37",
-      "createdAt": "2026-11-29T15:37:09Z",
-      "createdAtKST": "2026-11-30 00:37",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/560"
-    },
-    {
-      "number": 559,
-      "title": "data: 수집 2026-11-30 (Pickle · 우리카드 상품설명서 7종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle13",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:36:30Z",
-      "mergedAtKST": "2026-11-30 00:36",
-      "createdAt": "2026-11-29T15:36:07Z",
-      "createdAtKST": "2026-11-30 00:36",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/559"
-    },
-    {
-      "number": 558,
-      "title": "data: 수집 2026-11-30 (Pickle · 우리카드 상품설명서 6종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle12",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:35:25Z",
-      "mergedAtKST": "2026-11-30 00:35",
-      "createdAt": "2026-11-29T15:35:01Z",
-      "createdAtKST": "2026-11-30 00:35",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/558"
     }
   ],
   "queue": {
@@ -4385,8 +4462,8 @@
         "total": 1463
       },
       "brandPrograms": {
-        "done": 53,
-        "valetOnly": 3,
+        "done": 54,
+        "valetOnly": 2,
         "todo": 38,
         "total": 94
       },
@@ -4398,13 +4475,76 @@
     "lastCollected": {
       "card-terms": "2026-11-30",
       "brand-services": "2026-11-30",
-      "card-events": "2026-11-29",
+      "card-events": "2026-11-30",
       "hotel-events": "2026-11-30",
       "travel-events": "2026-11-30",
       "card-products": "2026-11-29"
     }
   },
   "skipped": [
+    {
+      "date": "2026-11-30",
+      "agent": "Pickle",
+      "target": "IHG·하얏트 호텔 프로모션",
+      "status": "open",
+      "reason": "ihg.com/ko/offers, world.hyatt.com/ko/offers.html 모두 셸에서 403(브라우저 UA·헤더 포함)",
+      "retry": "브라우저 세션으로 렌더하거나 호텔 체인 공식 앱 공지 확인",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-30",
+      "agent": "Pickle",
+      "target": "같은 행사 중복 수집(하나·KB·롯데 등)",
+      "status": "open",
+      "reason": "여러 회차·여러 에이전트가 같은 행사를 다른 제목·다른 id로 담아 events.json에 중복 행이 남음(같은 상세 URL에 최대 130행). merge는 id·정규화 제목·상세 URL로만 합치고, 제목이 조금 다르면 새 행이 됨",
+      "retry": "수집 시 행사 번호가 있으면 같은 id 재사용. 정리(중복 제거)는 merge 규칙 개선이 필요해 이슈 #391에 제안",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-30",
+      "agent": "Pickle",
+      "target": "수협은행 카드 상세(33종)",
+      "status": "open",
+      "reason": "브라우저로는 목록·상세(혜택·심의필)가 렌더되나 연회비가 화면에 없고 스냅샷이 매우 커 카드당 수집 비용이 큼. The Aureum은 바우처 4종·라이프스타일 5%·월 통합한도(5천/1.5만/4.5만)·심의필 2026-C1h-17196 확인",
+      "retry": "상품약관 PDF(이미지)를 PNG 렌더해 연회비 표를 읽는 방식으로 회차당 2~3종",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-30",
+      "agent": "Pickle",
+      "target": "신세계면세점·현대면세점 이벤트",
+      "status": "open",
+      "reason": "ssgdfs.com 메인은 200이나 이벤트 목록이 스크립트 렌더, hddfs.com 이벤트 경로 404",
+      "retry": "브라우저 렌더",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-30",
+      "agent": "Pickle",
+      "target": "신한카드 이벤트 JSON(/logic/json/evnEndList03.json)",
+      "status": "open",
+      "reason": "MOBFW11011C02.js가 부르는 JSON 경로가 404(참조·모바일 UA 포함)",
+      "retry": "브라우저로 이벤트 목록을 렌더해 네트워크 요청 주소 확인",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-30",
+      "agent": "Pickle",
+      "target": "에어부산 이벤트 목록",
+      "status": "open",
+      "reason": "airbusan.com 이벤트 목록 403, m.airbusan.com 204(빈 응답)",
+      "retry": "브라우저로 홈→이벤트 진입",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-30",
+      "agent": "Pickle",
+      "target": "인천공항 이벤트(airport.kr/ap/ko/evt/eventList.do)",
+      "status": "open",
+      "reason": "셸 응답은 페이지 셸(메뉴)뿐이고 이벤트 목록은 스크립트 렌더",
+      "retry": "브라우저로 렌더해 목록 확인(회차 1회 시도 예정)",
+      "ref": ""
+    },
     {
       "date": "2026-11-29",
       "agent": "Grok",
@@ -5843,6 +5983,24 @@
       "status": "open",
       "reason": "카드 페이지에 혜택 요약은 있으나 상품설명서 기준일(준법심의·심의필)이 노출되지 않아 docDate를 근거 없이 정할 수 없음",
       "retry": "상품설명서 PDF 링크를 찾아 심의필 날짜 확보 후 수집",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-30",
+      "agent": "Pickle",
+      "target": "페이북(BC) 이벤트 상세",
+      "status": "workaround",
+      "reason": "evnt-dts 페이지가 앱 안내만 렌더하고 혜택 본문이 HTML/API에 없음(상세 데이터 404) — 목록 값(제목·기간·분류)만 담음",
+      "retry": "BC카드 앱 또는 카드사 자체 이벤트 상세가 공개되면 conditions 보강",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-30",
+      "agent": "Pickle",
+      "target": "하나카드 이벤트 목록 제목",
+      "status": "workaround",
+      "reason": "목록 HTML은 제목을 잘라서 내려줌(예: '홈쇼핑 혜택') — DB 제목과 글자 대조 시 신규로 오인됨",
+      "retry": "상세 페이지 제목으로 대조하거나 목록 제목을 그대로 쓰지 말 것",
       "ref": ""
     },
     {
