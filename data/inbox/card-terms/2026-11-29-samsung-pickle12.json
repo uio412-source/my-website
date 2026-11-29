@@ -1,0 +1,176 @@
+{
+ "type": "card-terms",
+ "issuer": "삼성카드",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "samsung-aap1752",
+   "queueKey": "samsung-aap1752",
+   "name": "T나는혜택 삼성카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1752",
+   "termsUrl": null,
+   "docDate": "2023-01-02",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 30만원 미만이어도 30만~70만원 구간 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "통신요금",
+     "place": "통신(SKT·SK브로드밴드·SK 세븐모바일) 1만 5천원 이상 정기결제",
+     "value": "7,000~16,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 16000,
+     "capScope": "월",
+     "limits": "생활요금 정기결제 건수·실적 구간별, 통합 월 1회",
+     "conditions": [
+      "생활요금 대상: 아파트 관리비, 4대 사회보험, 생명·손해보험료(일반 결제 포함), 코웨이·SK매직 렌탈, 웨이브·FLO"
+     ]
+    },
+    {
+     "label": "라이트할부",
+     "place": "SKT 대상 단말기",
+     "value": "24개월",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "10만원 이상, 월 2회·연 5회",
+     "conditions": [
+      "할부수수료 연 5.9%"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-aap1893",
+   "queueKey": "samsung-aap1893",
+   "name": "U+ 라이트 삼성카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1893",
+   "termsUrl": null,
+   "docDate": "2025-11-04",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 25000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 25000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "JCB",
+    "국내전용"
+   ],
+   "minimumSpend": 400000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 40만원 미만이어도 40만~80만원 구간 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "라이트할부",
+     "place": "LG U+ 대상 단말기",
+     "value": "24/36개월",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "10만원 이상, 월 2회·연 5회",
+     "conditions": [
+      "할부수수료 24개월 5.9%·36개월 7.0%"
+     ]
+    },
+    {
+     "group": "라이트할부 이용 시",
+     "label": "결제대금 차감",
+     "place": "LG U+ 라이트할부 이용건",
+     "value": "10,000~20,000원",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      },
+      {
+       "spend": 1200000,
+       "cap": 20000
+      }
+     ],
+     "limits": "월 1회"
+    },
+    {
+     "group": "라이트할부 미이용 시",
+     "label": "LG U+ 통신요금",
+     "place": "LG U+ 통신요금 정기결제",
+     "value": "3,000~8,000원",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 3000
+      },
+      {
+       "spend": 800000,
+       "cap": 5000
+      },
+      {
+       "spend": 1200000,
+       "cap": 8000
+      }
+     ],
+     "limits": "통합 월 할인한도"
+    }
+   ]
+  }
+ ]
+}
