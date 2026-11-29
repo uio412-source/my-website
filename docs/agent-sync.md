@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-11-29 14:54 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-11-29 15:20 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -13,10 +13,11 @@ _자동 생성 2026-11-29 14:54 KST · `python tools/data/agent_sync.py` · 기�
 | **ChatGPT** (예약 작업·Dot) | `data/agent-notes/chatgpt.json` | `ai/chatgpt/data-YYYY-MM-DD` | `YYYY-MM-DD-<출처>.json` (접미사 없음) | 됨(마지막 커밋 10분 뒤) |
 | **Claude** | `data/agent-notes/claude.json` | `ai/claude/<작업내용>` | `YYYY-MM-DD-<출처>-claude.json` | 안 됨(사람·에이전트가 확인 후 머지) |
 | **Pickle** | `data/agent-notes/pickle.json` | 수집 `ai/chatgpt/data-YYYY-MM-DD-pickle*` · 코드·문서 `ai/pickle/<작업내용>` | `YYYY-MM-DD-<출처>-pickle.json`, 같은 날 두 번째부터 `-pickle2`·`-pickle3` | 수집 PR만 됨 |
+| **Grok** (대안 탐색·반례 검토·수집/검수) | `data/agent-notes/grok.json` | 수집 `ai/chatgpt/data-YYYY-MM-DD-grok*` · 코드·문서·검수 `ai/grok/<작업내용>` | `YYYY-MM-DD-<출처>-grok.json`, 같은 날 두 번째부터 `-grok2`·`-grok3` | 수집 PR만 됨 |
 
-- **`-pickle`은 Pickle만, `-claude`는 Claude만 씁니다.** 접미사 없는 수집 파일은 ChatGPT 것입니다.
+- **`-pickle`은 Pickle만, `-claude`는 Claude만, `-grok`은 Grok만 씁니다.** 접미사 없는 수집 파일은 ChatGPT 것입니다.
 - 접미사는 영문 소문자·숫자·하이픈만. 같은 날 같은 출처를 둘이 모아도 파일 이름이 달라 겹치지 않습니다.
-- Pickle의 수집 브랜치는 `ai/chatgpt/data-`로 시작해야 자동 머지 대상이 됩니다. 커밋을 다 올린 뒤 PR을 엽니다.
+- Pickle·Grok의 수집 브랜치는 `ai/chatgpt/data-`로 시작해야 자동 머지 대상이 됩니다. 커밋을 다 올린 뒤 PR을 엽니다.
 - 새 에이전트가 들어오면 `ai/<이름>/…` 브랜치와 `data/agent-notes/<이름>.json`을 씁니다(표에 줄을 더하세요).
 
 ### 영역 (같은 파일을 둘이 동시에 고치지 않기)
@@ -35,6 +36,8 @@ _자동 생성 2026-11-29 14:54 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#510](https://github.com/uio412-source/my-website/pull/510) | ChatGPT | 카드 DB 전수 점검: 목록 실적 필터·정액할인 검산·설명서 연결 정정 | 2026-11-29 15:06 | 7파일 · paymorevent/ 5 · tools/data 2 | 머지 |
+| [#509](https://github.com/uio412-source/my-website/pull/509) | Pickle | docs: 수집 2026-11-29 8차 마무리 반영 — 대기열·Pickle 기록·공용 현황판 동기화 | 2026-11-29 14:58 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#508](https://github.com/uio412-source/my-website/pull/508) | Pickle | data: 수집 2026-11-29 (우리카드 세라젬 구독 우리카드 상품안내장) | 2026-11-29 14:53 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#507](https://github.com/uio412-source/my-website/pull/507) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 칼퇴 CHECK 상품설명서) | 2026-11-29 14:50 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#506](https://github.com/uio412-source/my-website/pull/506) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 SUPER 상품안내장) | 2026-11-29 14:48 | 1파일 · data/inbox/card-terms 1 | 머지 |
@@ -58,8 +61,6 @@ _자동 생성 2026-11-29 14:54 KST · `python tools/data/agent_sync.py` · 기�
 | [#488](https://github.com/uio412-source/my-website/pull/488) | Pickle | docs: 수집 2026-11-29 7차 반영(2) — 대기열·Pickle 기록·공용 현황판 동기화 | 2026-11-29 14:01 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#487](https://github.com/uio412-source/my-website/pull/487) | Pickle | data: 수집 2026-11-29 (the OPUS blue 상품안내장) | 2026-11-29 13:58 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#486](https://github.com/uio412-source/my-website/pull/486) | Pickle | docs: 수집 2026-11-29 7차 반영 — 대기열·Pickle 기록·공용 현황판 동기화 | 2026-11-29 13:54 | 4파일 · data/ 3 · docs/ 1 | 머지 |
-| [#485](https://github.com/uio412-source/my-website/pull/485) | Pickle | data: 수집 2026-11-29 (카드의정석2 상품안내장) | 2026-11-29 13:51 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#484](https://github.com/uio412-source/my-website/pull/484) | Pickle | data: 수집 2026-11-29 (ALL 우리카드 Premium 상품안내장) | 2026-11-29 13:49 | 1파일 · data/inbox/card-terms 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -67,11 +68,18 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 ### 잠금 (작업 중인 영역 — 끝나면 `lock`을 `null`로 비웁니다)
 
-_지금 잠근 영역이 없습니다._
+| 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
+|---|---|---|---|---|---|---|
+| Grok | `tools/data/agent_sync.py`, `docs/data-update.md`, `data/agent-notes/grok.json` | `ai/grok/agent-nametag` | #511 | 2026-11-29 15:18 | 1시간 안 | Grok 첫 합류 — 이름표 PR #511, 현황판 열린 PR 누락 수정 PR #512(… |
+
+_6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
 ### 열린 PR
 
-_열린 PR이 없습니다._
+| PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
+|---|---|---|---|---|---|
+| [#512](https://github.com/uio412-source/my-website/pull/512) | Grok | `ai/grok/agent-sync-open-prs` | 2026-11-29 15:19 | 2파일 · tools/data 2 | fix: 현황판 '열린 PR'에 최근 40건 밖의 오래된 열린 PR 누락 수정 |
+| [#511](https://github.com/uio412-source/my-website/pull/511) | Grok | `ai/grok/agent-nametag` | 2026-11-29 15:18 | 5파일 · data/ 2 · docs/ 2 · tools/data 1 | docs: Grok 이름표 추가 — 현황판·수집 규칙·agent-notes/grok.js… |
 
 ### 수집 대기열 (`data/collect-queue.json`, built 2026-11-29)
 
@@ -85,9 +93,10 @@ _열린 PR이 없습니다._
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
-| ChatGPT | `data/agent-notes/chatgpt.json` | #489 fix: 현대 MY BUSINESS M 3종 월 2만 M 공… | 2026-11-29 14:05 | 0건 |
+| ChatGPT | `data/agent-notes/chatgpt.json` | #510 카드 DB 전수 점검: 목록 실적 필터·정액할인 검산·설명서… | 2026-11-29 15:06 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #508 data: 수집 2026-11-29 (우리카드 세라젬 구독 … | 2026-11-29 14:53 | 114건 |
+| Pickle | `data/agent-notes/pickle.json` | #509 docs: 수집 2026-11-29 8차 마무리 반영 — 대… | 2026-11-29 14:58 | 114건 |
+| Grok | `data/agent-notes/grok.json` | - | - | 0건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
