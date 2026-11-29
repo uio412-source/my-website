@@ -15,14 +15,14 @@
  },
  "counts": {
   "cards": {
-   "done": 1184,
-   "todo": 279,
+   "done": 1185,
+   "todo": 278,
    "total": 1463
   },
   "brandPrograms": {
-   "done": 47,
+   "done": 49,
    "valetOnly": 3,
-   "todo": 44,
+   "todo": 42,
    "total": 94
   },
   "eventSources": {
@@ -71,14 +71,14 @@
    "type": "card-events",
    "name": "하나카드",
    "url": "https://m.hanacard.co.kr/MPAEVT100M.web",
-   "lastCollected": "2026-11-28"
+   "lastCollected": "2026-11-29"
   },
   {
    "key": "card-events:롯데카드",
    "type": "card-events",
    "name": "롯데카드",
    "url": "https://www.lottecard.co.kr/app/LPBNFDA_V100.lc",
-   "lastCollected": "2026-11-28"
+   "lastCollected": "2026-11-29"
   },
   {
    "key": "card-events:NH농협카드",
@@ -873,7 +873,7 @@
    "brand": "Visa",
    "tier": "Platinum",
    "where": "card.nonghyup.com 카드 상세 > 채움특별서비스(해외브랜드) · 상품설명서",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-visa-signature",
@@ -881,7 +881,7 @@
    "brand": "Visa",
    "tier": "Signature",
    "where": "card.nonghyup.com 카드 상세 > 채움특별서비스(해외브랜드) · 상품설명서",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-visa-infinite",
@@ -16538,7 +16538,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/02065__prdctOpmn_20260401.pdf",
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-00996",
