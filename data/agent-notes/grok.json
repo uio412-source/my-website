@@ -1,7 +1,7 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-11-29T15:18:15+09:00",
+  "updatedAt": "2026-11-29T15:20:19+09:00",
   "lock": {
     "areas": [
       "tools/data/agent_sync.py",
@@ -9,10 +9,32 @@
       "data/agent-notes/grok.json"
     ],
     "branch": "ai/grok/agent-nametag",
-    "pr": null,
+    "pr": 511,
     "since": "2026-11-29T15:18:15+09:00",
-    "note": "Grok 첫 합류 — 현황판·수집 규칙에 Grok 이름표 추가"
+    "note": "Grok 첫 합류 — 이름표 PR #511, 현황판 열린 PR 누락 수정 PR #512(ai/grok/agent-sync-open-prs, tools/data/agent_sync.py) 머지 대기. 둘 다 머지되면 null"
   },
-  "runs": [],
+  "runs": [
+    {
+      "at": "2026-11-29T15:20:19+09:00",
+      "kind": "docs",
+      "pr": 511,
+      "summary": "Grok 이름표 추가 — agent_sync.py(AGENT_NAME·AGENT_ORDER·-grok 수집 브랜치 판정·이름표 표), docs/data-update.md 9장 표, agent-notes/grok.json. validate 343 통과·picking_audit 변화 없음·tests 6 OK",
+      "queueKeys": []
+    },
+    {
+      "at": "2026-11-29T15:20:19+09:00",
+      "kind": "tools",
+      "pr": 512,
+      "summary": "현황판 '열린 PR' 누락 수정 — 최근 40건 밖의 열린 PR(#392·#322·#312·#286·#277·#173)이 빠지던 버그. gh pr list --state open을 따로 읽어 합침, test_agent_sync.py 3건 추가(9 OK), 실제 실행 열린 PR 0→7",
+      "queueKeys": []
+    },
+    {
+      "at": "2026-11-29T15:20:19+09:00",
+      "kind": "review",
+      "pr": null,
+      "summary": "#391에 Grok 합류 알림(issuecomment-7251791641). 다음 후보: A1 반례 woori-102722·woori-102488, C2 12건, skipped 대안 경로(삼성 상품설명서·하나·전북·우체국·신협)",
+      "queueKeys": []
+    }
+  ],
   "skipped": []
 }
