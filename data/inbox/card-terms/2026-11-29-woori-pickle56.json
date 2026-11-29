@@ -1,0 +1,94 @@
+{
+  "type": "card-terms",
+  "issuer": "우리카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "woori-104156",
+      "queueKey": "woori-104156",
+      "name": "KREAM Platinum 우리카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104156",
+      "termsUrl": null,
+      "docDate": "2025-12-12",
+      "annualFee": [
+        {"brand": "Visa", "amount": 22000},
+        {"brand": "국내전용", "amount": 22000}
+      ],
+      "brands": ["Visa", "국내전용"],
+      "minimumSpend": 500000,
+      "spendBasis": "전월 1일~말일 카드별 국내외 가맹점 이용실적(매출 승인일 기준)",
+      "spendExclusions": [
+        "무이자할부금액",
+        "정부지원금(보육료·유치원보조비·바우처)",
+        "LH·SH 등 공공임대료·부동산임대료",
+        "대학(대학원) 등록금, 국세·지방세·공공요금",
+        "상품권·선불카드·기프트카드 구매 및 충전",
+        "교통카드 구매·충전, 고속버스 요금",
+        "각종 수수료와 이자, 연회비, 단기·장기카드대출, 매출취소"
+      ],
+      "benefitExclusions": [
+        "KREAM 배송비·반품·취소 등 일부 결제",
+        "PG·간편결제(pay) 가맹점으로 분류된 KREAM 결제",
+        "국내 가맹점 1~2% 할인에서 KREAM·해외 가맹점 이용금액",
+        "상품권·선불카드 구매, 국세·지방세·공과금"
+      ],
+      "benefits": [
+        {
+          "group": "KREAM",
+          "label": "KREAM 10%",
+          "place": "KREAM 앱·사이트 결제",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {"spend": 500000, "cap": 20000},
+            {"spend": 1000000, "cap": 30000},
+            {"spend": 2000000, "cap": 50000}
+          ],
+          "cap": null,
+          "capScope": "일",
+          "shared": "통합 일 할인한도",
+          "limits": "통합 일 한도 2만/3만/5만원",
+          "conditions": ["전월 국내 가맹점 50만원 이상", "배송비 등 일부 결제 제외"]
+        },
+        {
+          "group": "해외",
+          "label": "해외 3%",
+          "place": "해외 온·오프라인 가맹점",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {"spend": 500000, "cap": 20000},
+            {"spend": 1000000, "cap": 30000},
+            {"spend": 2000000, "cap": 50000}
+          ],
+          "cap": null,
+          "capScope": "일",
+          "shared": "통합 일 할인한도",
+          "limits": "통합 일 한도 2만/3만/5만원",
+          "conditions": ["전월 국내 가맹점 50만원 이상", "해외 결제 수수료 별도"]
+        },
+        {
+          "group": "국내",
+          "label": "국내 가맹점 1~2%",
+          "place": "국내 가맹점",
+          "value": "1~2%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {"spend": 500000, "cap": 30000},
+            {"spend": 1000000, "cap": 30000}
+          ],
+          "cap": null,
+          "capScope": "월",
+          "limits": "월 할인한도 3만원(50~100만 1%, 100만원 이상 2%)",
+          "conditions": ["전월 KREAM·해외 가맹점 이용실적 50만원 이상 시 제공", "KREAM·해외 가맹점 이용금액은 할인 제외"]
+        }
+      ]
+    }
+  ]
+}
