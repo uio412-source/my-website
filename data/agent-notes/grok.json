@@ -6,12 +6,16 @@
     "areas": [
       "tools/data/agent_sync.py",
       "docs/data-update.md",
-      "data/agent-notes/grok.json"
+      "data/agent-notes/grok.json",
+      "data/inbox/card-terms/2026-11-29-*-grok.json",
+      "data/inbox/card-events/2026-11-29-*-grok*.json",
+      "data/inbox/card-products/2026-11-29-*-grok*.json",
+      "data/inbox/hotel-events/2026-11-29-*-grok*.json"
     ],
     "branch": "ai/grok/agent-nametag",
     "pr": 511,
-    "since": "2026-11-29T15:18:15+09:00",
-    "note": "Grok 첫 합류 — 이름표 PR #511, 현황판 열린 PR 누락 수정 PR #512(ai/grok/agent-sync-open-prs, tools/data/agent_sync.py) 머지 대기. 둘 다 머지되면 null"
+    "since": "2026-11-29T16:40:00+09:00",
+    "note": "첫 수집 회차(이벤트 갱신 + 카드 30종) 진행 중 — 수집 PR 브랜치 ai/chatgpt/data-2026-11-29-grok. #511·#512 머지 대기."
   },
   "runs": [
     {
