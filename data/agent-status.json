@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T03:09:40+09:00",
+  "generatedAt": "2026-11-30T07:47:35+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-11-25T19:40:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 612,
-        "title": "data: 롯데 Claude 구독료 행사 공식 상세 조건 복구",
-        "mergedAt": "2026-11-29T18:08:44Z",
-        "mergedAtKST": "2026-11-30 03:08"
+        "number": 618,
+        "title": "data: 롯데 해외결제 혜택 2건 공식 상세 복구",
+        "mergedAt": "2026-11-29T19:14:46Z",
+        "mergedAtKST": "2026-11-30 04:14"
       },
       "runs": [
         {
@@ -476,9 +476,9 @@
       "updatedAt": "2026-11-30T05:05:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 615,
-        "title": "data: 검수 2026-11-30 (Pickle · KB국민카드 이벤트 10건 조건 보강 8)",
-        "mergedAt": "2026-11-29T18:09:28Z",
+        "number": 616,
+        "title": "docs: 야간 KB 조건 보강 마지막 배치 기록·현황판 동기화 (Pickle 2026-11-30)",
+        "mergedAt": "2026-11-29T18:09:54Z",
         "mergedAtKST": "2026-11-30 03:09"
       },
       "runs": [
@@ -3721,13 +3721,13 @@
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
       "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-      "updatedAt": "2026-11-29T22:03:10+09:00",
+      "updatedAt": "2026-11-30T09:30:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 608,
-        "title": "data: 핫딜 수집 2026-11-30 02시 (Grok · 미확인 11건)",
-        "mergedAt": "2026-11-29T18:01:30Z",
-        "mergedAtKST": "2026-11-30 03:01"
+        "number": 621,
+        "title": "data: 핫딜 수집 2026-11-30 06시대 (Grok)",
+        "mergedAt": "2026-11-29T21:54:30Z",
+        "mergedAtKST": "2026-11-30 06:54"
       },
       "runs": [
         {
@@ -3844,13 +3844,50 @@
           "pr": 533,
           "summary": "Ahn t289u 후속 수집. Steam 게임 딜 11건 expired 철회, 국내 커뮤니티 게시가 25건을 priceVerified:false로 제출. #391 규칙 변경 공지 댓글 7256250174.",
           "queueKeys": []
+        },
+        {
+          "at": "2026-11-30T09:30:00+09:00",
+          "kind": "collect",
+          "pr": 622,
+          "summary": "평일 7시 점검. 카드 이벤트 6건(네이버페이 1·하나 3·IBK 2), 카카오페이·페이북 신규 0. 우체국 상품설명서 9종. #391 Grok·모두 대상 미답 요청 없음.",
+          "queueKeys": [
+            "post-650110242401",
+            "post-myallday",
+            "post-mytype-t",
+            "post-650103500101",
+            "post-660109442101",
+            "post-allpass",
+            "post-650108600101",
+            "post-anywhere-plus",
+            "post-660110350801"
+          ]
         }
       ],
-      "openIssues": 15
+      "openIssues": 22
     }
   },
   "locks": [],
   "openPRs": [
+    {
+      "number": 622,
+      "title": "data: 수집 2026-11-30 (Grok · 이벤트 6건 · 우체국 상품설명서 9종)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-11-30-grok7",
+      "createdAtKST": "2026-11-30 07:47",
+      "area": "4파일 · data/inbox/card-events 3 · data/inbox/card-terms 1",
+      "url": "https://github.com/uio412-source/my-website/pull/622",
+      "draft": false
+    },
+    {
+      "number": 619,
+      "title": "fix: 목록 재수집이 카드 행사 상세를 덮지 않게 보호",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/card-event-list-detail-guard",
+      "createdAtKST": "2026-11-30 04:05",
+      "area": "2파일 · tools/data 2",
+      "url": "https://github.com/uio412-source/my-website/pull/619",
+      "draft": false
+    },
     {
       "number": 572,
       "title": "fix: 핫딜 가격 검증 및 우선 카테고리 정렬",
@@ -3933,6 +3970,76 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 621,
+      "title": "data: 핫딜 수집 2026-11-30 06시대 (Grok)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-11-30-grok-h0643",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T21:54:30Z",
+      "mergedAtKST": "2026-11-30 06:54",
+      "createdAt": "2026-11-29T21:44:17Z",
+      "createdAtKST": "2026-11-30 06:44",
+      "area": "1파일 · data/inbox/hot-deals 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/621"
+    },
+    {
+      "number": 620,
+      "title": "data: 핫딜 수집 2026-11-30 04시 (Grok · 미확인 8건)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-11-30-grok6",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T19:53:20Z",
+      "mergedAtKST": "2026-11-30 04:53",
+      "createdAt": "2026-11-29T19:43:06Z",
+      "createdAtKST": "2026-11-30 04:43",
+      "area": "1파일 · data/inbox/hot-deals 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/620"
+    },
+    {
+      "number": 618,
+      "title": "data: 롯데 해외결제 혜택 2건 공식 상세 복구",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/data-2026-11-30-lotte-overseas-detail-audit",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T19:14:46Z",
+      "mergedAtKST": "2026-11-30 04:14",
+      "createdAt": "2026-11-29T19:04:21Z",
+      "createdAtKST": "2026-11-30 04:04",
+      "area": "1파일 · data/inbox/card-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/618"
+    },
+    {
+      "number": 617,
+      "title": "data: 핫딜 수집 2026-11-30 03시 (Grok · 미확인 7건)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-11-30-grok-h0346",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T18:57:48Z",
+      "mergedAtKST": "2026-11-30 03:57",
+      "createdAt": "2026-11-29T18:47:33Z",
+      "createdAtKST": "2026-11-30 03:47",
+      "area": "1파일 · data/inbox/hot-deals 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/617"
+    },
+    {
+      "number": 616,
+      "title": "docs: 야간 KB 조건 보강 마지막 배치 기록·현황판 동기화 (Pickle 2026-11-30)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/night-sync3-2026-11-30",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T18:09:54Z",
+      "mergedAtKST": "2026-11-30 03:09",
+      "createdAt": "2026-11-29T18:09:45Z",
+      "createdAtKST": "2026-11-30 03:09",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/616"
+    },
     {
       "number": 615,
       "title": "data: 검수 2026-11-30 (Pickle · KB국민카드 이벤트 10건 조건 보강 8)",
@@ -4394,104 +4501,6 @@
       "area": "1파일 · data/inbox/brand-services 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/583"
-    },
-    {
-      "number": 582,
-      "title": "data: 수집 2026-11-30 (Pickle · 삼성카드 국제브랜드 서비스 4프로그램)",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/data-2026-11-30-pk-a4",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:19:56Z",
-      "mergedAtKST": "2026-11-30 01:19",
-      "createdAt": "2026-11-29T16:19:31Z",
-      "createdAtKST": "2026-11-30 01:19",
-      "area": "1파일 · data/inbox/brand-services 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/582"
-    },
-    {
-      "number": 581,
-      "title": "data: 수집 2026-11-30 (Pickle · 삼성카드 국제브랜드 서비스 5프로그램)",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/data-2026-11-30-pk-a3",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:18:58Z",
-      "mergedAtKST": "2026-11-30 01:18",
-      "createdAt": "2026-11-29T16:18:34Z",
-      "createdAtKST": "2026-11-30 01:18",
-      "area": "1파일 · data/inbox/brand-services 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/581"
-    },
-    {
-      "number": 580,
-      "title": "data: 수집 2026-11-30 (Pickle · 하나카드 프리미엄 상품설명서 5종)",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/data-2026-11-30-pk-a2",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:17:35Z",
-      "mergedAtKST": "2026-11-30 01:17",
-      "createdAt": "2026-11-29T16:17:08Z",
-      "createdAtKST": "2026-11-30 01:17",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/580"
-    },
-    {
-      "number": 579,
-      "title": "data: 수집 2026-11-30 (Pickle · 하나카드 상품설명서 4종)",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/data-2026-11-30-pk-a1",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:16:19Z",
-      "mergedAtKST": "2026-11-30 01:16",
-      "createdAt": "2026-11-29T16:15:55Z",
-      "createdAtKST": "2026-11-30 01:15",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/579"
-    },
-    {
-      "number": 578,
-      "title": "data: 수집 2026-11-30 (Pickle · 하나카드 체크 상품설명서 5종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle19",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:13:18Z",
-      "mergedAtKST": "2026-11-30 01:13",
-      "createdAt": "2026-11-29T16:12:56Z",
-      "createdAtKST": "2026-11-30 01:12",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/578"
-    },
-    {
-      "number": 577,
-      "title": "data: 수집 2026-11-30 (Pickle · 하나카드 체크 상품설명서 5종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle18",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:12:16Z",
-      "mergedAtKST": "2026-11-30 01:12",
-      "createdAt": "2026-11-29T16:11:54Z",
-      "createdAtKST": "2026-11-30 01:11",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/577"
-    },
-    {
-      "number": 576,
-      "title": "data: 수집 2026-11-30 (Pickle · 하나카드 체크 상품설명서 5종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle17",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:11:09Z",
-      "mergedAtKST": "2026-11-30 01:11",
-      "createdAt": "2026-11-29T16:10:47Z",
-      "createdAtKST": "2026-11-30 01:10",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/576"
     }
   ],
   "queue": {
@@ -4527,6 +4536,69 @@
     }
   },
   "skipped": [
+    {
+      "date": "2026-11-30",
+      "agent": "Grok",
+      "target": "kakaobank internet-0~2 상품설명서",
+      "status": "open",
+      "reason": "시간 안에 '상품설명서 및 이용약관' 영역 PDF를 받지 못함",
+      "retry": "kakaobank.com/Help/Documents/ProductManuals 또는 카드 페이지 아코디언에서 PDF 받기",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-30",
+      "agent": "Grok",
+      "target": "post-anywhere-plus·post-660110350801 심사필",
+      "status": "open",
+      "reason": "게시된 상품설명서 심사필 기간이 2026-10-13에 끝남(새 판 없음). 현재 게시본으로 수집",
+      "retry": "새 판 게시 시 다시 확인",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-30",
+      "agent": "Grok",
+      "target": "post-everrich(우체국 에버리치 삼성체크)",
+      "status": "open",
+      "reason": "우체국 상품몰 검색에서 gds_cd를 찾지 못함",
+      "retry": "상품몰 체크카드 전체 목록에서 이름으로 다시 찾기",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-30",
+      "agent": "Grok",
+      "target": "post-namwon·post-dreamplus-asiana(우체국 남원사랑·드림플러스 아시아나)",
+      "status": "open",
+      "reason": "상품몰에 2023년 상품설명서뿐이고 유효한 심사필 없음",
+      "retry": "새 판 상품설명서 게시 시 수집",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-30",
+      "agent": "Grok",
+      "target": "tossbank internet-3~6 상품설명서",
+      "status": "open",
+      "reason": "토스뱅크 체크카드 페이지 '상품안내서' 버튼이 href 없이 동작하며 헤드리스 클릭으로 파일·요청이 나오지 않음",
+      "retry": "실제(헤드 있는) 브라우저로 클릭해 PDF 받기",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-30",
+      "agent": "Grok",
+      "target": "삼성카드 이벤트 목록",
+      "status": "open",
+      "reason": "삼성카드 이벤트 목록이 curl·브라우저 모두 500 오류 페이지",
+      "retry": "다음 점검 때 같은 목록 주소 재시도",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-30",
+      "agent": "Grok",
+      "target": "신한·현대·우리·농협 이벤트 목록",
+      "status": "open",
+      "reason": "신한 목록 JSON 404, 현대 목록 렌더 안 됨, 우리는 IPinside 보안 페이지·농협은 보안프로그램 설치 화면(IpCoB014S)으로 리다이렉트. 우회하지 않음",
+      "retry": "카드사 공식 앱 외 공개 목록 경로가 생기거나 실제 브라우저에서 열리면 재시도",
+      "ref": ""
+    },
     {
       "date": "2026-11-30",
       "agent": "Pickle",

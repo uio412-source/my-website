@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-11-30 03:09 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-11-30 07:47 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,11 @@ _자동 생성 2026-11-30 03:09 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#621](https://github.com/uio412-source/my-website/pull/621) | Grok | data: 핫딜 수집 2026-11-30 06시대 (Grok) | 2026-11-30 06:54 | 1파일 · data/inbox/hot-deals 1 | 머지 |
+| [#620](https://github.com/uio412-source/my-website/pull/620) | Grok | data: 핫딜 수집 2026-11-30 04시 (Grok · 미확인 8건) | 2026-11-30 04:53 | 1파일 · data/inbox/hot-deals 1 | 머지 |
+| [#618](https://github.com/uio412-source/my-website/pull/618) | ChatGPT | data: 롯데 해외결제 혜택 2건 공식 상세 복구 | 2026-11-30 04:14 | 1파일 · data/inbox/card-events 1 | 머지 |
+| [#617](https://github.com/uio412-source/my-website/pull/617) | Grok | data: 핫딜 수집 2026-11-30 03시 (Grok · 미확인 7건) | 2026-11-30 03:57 | 1파일 · data/inbox/hot-deals 1 | 머지 |
+| [#616](https://github.com/uio412-source/my-website/pull/616) | Pickle | docs: 야간 KB 조건 보강 마지막 배치 기록·현황판 동기화 (Pickle 2026-11-30) | 2026-11-30 03:09 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#615](https://github.com/uio412-source/my-website/pull/615) | Pickle | data: 검수 2026-11-30 (Pickle · KB국민카드 이벤트 10건 조건 보강 8) | 2026-11-30 03:09 | 1파일 · data/inbox/card-events 1 | 머지 |
 | [#612](https://github.com/uio412-source/my-website/pull/612) | ChatGPT | data: 롯데 Claude 구독료 행사 공식 상세 조건 복구 | 2026-11-30 03:08 | 1파일 · data/inbox/card-events 1 | 머지 |
 | [#608](https://github.com/uio412-source/my-website/pull/608) | Grok | data: 핫딜 수집 2026-11-30 02시 (Grok · 미확인 11건) | 2026-11-30 03:01 | 1파일 · data/inbox/hot-deals 1 | 머지 |
@@ -56,11 +61,6 @@ _자동 생성 2026-11-30 03:09 KST · `python tools/data/agent_sync.py` · 기�
 | [#598](https://github.com/uio412-source/my-website/pull/598) | Pickle | docs: 50배치 완주(4차 5배치) 기록·대기열·현황판 동기화 | 2026-11-30 01:55 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#593](https://github.com/uio412-source/my-website/pull/593) | Grok | data: 핫딜 수집 2026-11-30 01시 (Grok · 미확인 17건) | 2026-11-30 01:54 | 1파일 · data/inbox/hot-deals 1 | 머지 |
 | [#597](https://github.com/uio412-source/my-website/pull/597) | Pickle | docs: 50배치 완주(4차 5배치) 기록·대기열·현황판 동기화 | 2026-11-30 01:53 | 4파일 · data/ 3 · docs/ 1 | 닫힘 |
-| [#596](https://github.com/uio412-source/my-website/pull/596) | Pickle | data: 수집 2026-11-30 (Pickle · 에어프레미아 이벤트 6건) | 2026-11-30 01:52 | 1파일 · data/inbox/travel-events 1 | 머지 |
-| [#595](https://github.com/uio412-source/my-website/pull/595) | Pickle | data: 수집 2026-11-30 (Pickle · 현대카드 상품설명서 3종) | 2026-11-30 01:50 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#594](https://github.com/uio412-source/my-website/pull/594) | Pickle | data: 수집 2026-11-30 (Pickle · 에어서울 이벤트 4건) | 2026-11-30 01:46 | 1파일 · data/inbox/travel-events 1 | 머지 |
-| [#592](https://github.com/uio412-source/my-website/pull/592) | Pickle | data: 수집 2026-11-30 (Pickle · 트리니티항공(티웨이) 프로모션 8건) | 2026-11-30 01:43 | 1파일 · data/inbox/travel-events 1 | 머지 |
-| [#591](https://github.com/uio412-source/my-website/pull/591) | Pickle | fix(data): 트리니티항공(전 티웨이항공) 공식 도메인 추가 | 2026-11-30 01:43 | 1파일 · tools/data 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -74,6 +74,8 @@ _지금 잠근 영역이 없습니다._
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
+| [#622](https://github.com/uio412-source/my-website/pull/622) | Grok | `ai/chatgpt/data-2026-11-30-grok7` | 2026-11-30 07:47 | 4파일 · data/inbox/card-events 3 · data/i… | data: 수집 2026-11-30 (Grok · 이벤트 6건 · 우체국 상품설명서 9종) |
+| [#619](https://github.com/uio412-source/my-website/pull/619) | ChatGPT | `ai/chatgpt/card-event-list-detail…` | 2026-11-30 04:05 | 2파일 · tools/data 2 | fix: 목록 재수집이 카드 행사 상세를 덮지 않게 보호 |
 | [#572](https://github.com/uio412-source/my-website/pull/572) | ChatGPT | `ai/chatgpt/mr-deal-price-category…` | 2026-11-30 01:02 | 5파일 · tools/data 4 · docs/ 1 | fix: 핫딜 가격 검증 및 우선 카테고리 정렬 |
 | [#530](https://github.com/uio412-source/my-website/pull/530) | ChatGPT | `ai/chatgpt/curated-my-benefit-sug…` | 2026-11-29 21:57 | 7파일 · paymorevent/ 6 · docs/ 1 | 내 혜택 상단: 카드 + 이벤트 큐레이션 제안 |
 | [#392](https://github.com/uio412-source/my-website/pull/392) | ChatGPT | `ai/chatgpt/agent-handoffs-391` | 2026-11-28 23:53 | 1파일 · docs/ 1 | 에이전트 예약 작업에서 공용 검수 요청 확인 |
@@ -95,17 +97,38 @@ _지금 잠근 영역이 없습니다._
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
-| ChatGPT | `data/agent-notes/chatgpt.json` | #612 data: 롯데 Claude 구독료 행사 공식 상세 조건 복구 | 2026-11-30 03:08 | 0건 |
+| ChatGPT | `data/agent-notes/chatgpt.json` | #618 data: 롯데 해외결제 혜택 2건 공식 상세 복구 | 2026-11-30 04:14 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #615 data: 검수 2026-11-30 (Pickle · KB국… | 2026-11-30 03:09 | 155건 |
-| Grok | `data/agent-notes/grok.json` | #608 data: 핫딜 수집 2026-11-30 02시 (Grok … | 2026-11-30 03:01 | 15건 |
+| Pickle | `data/agent-notes/pickle.json` | #616 docs: 야간 KB 조건 보강 마지막 배치 기록·현황판 동… | 2026-11-30 03:09 | 155건 |
+| Grok | `data/agent-notes/grok.json` | #621 data: 핫딜 수집 2026-11-30 06시대 (Grok) | 2026-11-30 06:54 | 22건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 167건
+### 다시 볼 것 (open) — 174건
 
+- **2026-11-30 · Grok · kakaobank internet-0~2 상품설명서**
+  - 사유: 시간 안에 '상품설명서 및 이용약관' 영역 PDF를 받지 못함
+  - 재시도: kakaobank.com/Help/Documents/ProductManuals 또는 카드 페이지 아코디언에서 PDF 받기
+- **2026-11-30 · Grok · post-anywhere-plus·post-660110350801 심사필**
+  - 사유: 게시된 상품설명서 심사필 기간이 2026-10-13에 끝남(새 판 없음). 현재 게시본으로 수집
+  - 재시도: 새 판 게시 시 다시 확인
+- **2026-11-30 · Grok · post-everrich(우체국 에버리치 삼성체크)**
+  - 사유: 우체국 상품몰 검색에서 gds_cd를 찾지 못함
+  - 재시도: 상품몰 체크카드 전체 목록에서 이름으로 다시 찾기
+- **2026-11-30 · Grok · post-namwon·post-dreamplus-asiana(우체국 남원사랑·드림플러스 아시아나)**
+  - 사유: 상품몰에 2023년 상품설명서뿐이고 유효한 심사필 없음
+  - 재시도: 새 판 상품설명서 게시 시 수집
+- **2026-11-30 · Grok · tossbank internet-3~6 상품설명서**
+  - 사유: 토스뱅크 체크카드 페이지 '상품안내서' 버튼이 href 없이 동작하며 헤드리스 클릭으로 파일·요청이 나오지 않음
+  - 재시도: 실제(헤드 있는) 브라우저로 클릭해 PDF 받기
+- **2026-11-30 · Grok · 삼성카드 이벤트 목록**
+  - 사유: 삼성카드 이벤트 목록이 curl·브라우저 모두 500 오류 페이지
+  - 재시도: 다음 점검 때 같은 목록 주소 재시도
+- **2026-11-30 · Grok · 신한·현대·우리·농협 이벤트 목록**
+  - 사유: 신한 목록 JSON 404, 현대 목록 렌더 안 됨, 우리는 IPinside 보안 페이지·농협은 보안프로그램 설치 화면(IpCoB014S)으로 리다이렉트. 우회하지 않음
+  - 재시도: 카드사 공식 앱 외 공개 목록 경로가 생기거나 실제 브라우저에서 열리면 재시도
 - **2026-11-30 · Pickle · IHG·하얏트 호텔 프로모션**
   - 사유: ihg.com/ko/offers, world.hyatt.com/ko/offers.html 모두 셸에서 403(브라우저 UA·헤더 포함)
   - 재시도: 브라우저 세션으로 렌더하거나 호텔 체인 공식 앱 공지 확인
