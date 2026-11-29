@@ -1,0 +1,42 @@
+{
+  "type": "card-events",
+  "issuer": "롯데카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Grok",
+  "listUrls": [
+    "https://card.pay.naver.com/home/promotion"
+  ],
+  "events": [
+    {
+      "id": "lotte-202611-naverpay-437092",
+      "kind": "cashback",
+      "title": "네이버페이 롯데카드 발급 이벤트 최대 95만원",
+      "summary": "30만원 쓰고 21만원 받기",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-11-01",
+      "endsAt": "2026-11-30",
+      "entryRequired": true,
+      "cards": [
+        "[롯데카드] LOCA LIKIT카드",
+        "[롯데카드] LOCA LIKIT 1.5",
+        "[롯데카드] LOCA LIKIT 2.0",
+        "[롯데카드] 디지로카 Las Vegas",
+        "[롯데카드] 디지로카 London",
+        "[롯데카드] 디지로카 Paris",
+        "[롯데카드] LOCA 365카드"
+      ],
+      "conditions": [
+        "30만원 쓰고 21만원 받기 (네이버페이포인트) · 결제기간 : 2026.11.01 ~ 2026.12.10",
+        "참여대상 응모 참여일 기준 직전 6개월간 롯데 개인 신용카드 결제 이력이 없는 회원 2026년 5월 이후 롯데카드 개인 신용카드 탈회 이력이 없는 고객 단, 직전 12개월 내…",
+        "기간 내 이벤트 응모 필수(네이버페이 이벤트 페이지)",
+        "지급: 2026.12.31 네이버페이포인트쿠폰 LMS로 지급",
+        "추가: 대상카드로 해외 온·오프라인 가맹점에서 300/1000/3000만원 이상 결제 시 3/10/60만원 지급",
+        "추가: 대상 멤버십 상품 중 원하는 멤버십을 대상카드로 할인 기간 동안 정기결제 시 연 최대 3만원 할인(최대 월 5천원씩, 6개월 제공)"
+      ],
+      "url": "https://card.pay.naver.com/home/promotion?cardCompanyId=CCLO&cardIssuerCode=CCLO&promotionId=20261021002770437092",
+      "cashbackAmount": 950000,
+      "cashbackIsMaximum": true,
+      "channel": "네이버페이"
+    }
+  ]
+}

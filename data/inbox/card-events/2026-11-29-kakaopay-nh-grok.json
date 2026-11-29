@@ -1,0 +1,40 @@
+{
+  "type": "card-events",
+  "issuer": "NH농협카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Grok",
+  "listUrls": [
+    "https://card-hub.kakaopay.com/events/current/credit"
+  ],
+  "events": [
+    {
+      "id": "nh-202611-kakaopay-96f8c6",
+      "kind": "cashback",
+      "title": "카카오페이 NH농협카드 쓰고 최대 17.5만원 받기",
+      "summary": "12만원 이용 시 11만원 캐시백",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-11-01",
+      "endsAt": "2026-11-30",
+      "entryRequired": true,
+      "cards": [
+        "NH농협 올바른 FLEX 카드",
+        "zgm.play 카드",
+        "zgm.streaming 카드",
+        "zgm. 할인카드",
+        "NH농협 K-패스 카드",
+        "별다줄 카드"
+      ],
+      "conditions": [
+        "12만원 이용 시 11만원 캐시백 · 대상카드로 이용기간 내 합산 12만원 이상 이용 시, 11만원 캐시백(본인 1회) 이용 기간 : 26. 11. 1.(일) ~ 26. 11.…",
+        "이벤트 응모 필수(카카오페이 카드연구소 이벤트 페이지)",
+        "추가: 5만원 추가 이용 시 1만원 캐시백",
+        "추가: 마케팅 선택 동의 시 5천원 추가 캐시백",
+        "추가: 정기결제 이용 시 최대 5만원 캐시백"
+      ],
+      "url": "https://card-hub.kakaopay.com/events/6ae1c935772af32b2496f8c6",
+      "cashbackAmount": 175000,
+      "cashbackIsMaximum": false,
+      "channel": "카카오페이"
+    }
+  ]
+}

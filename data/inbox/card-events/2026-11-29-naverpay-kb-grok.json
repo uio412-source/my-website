@@ -1,0 +1,40 @@
+{
+  "type": "card-events",
+  "issuer": "KB국민카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Grok",
+  "listUrls": [
+    "https://card.pay.naver.com/home/promotion"
+  ],
+  "events": [
+    {
+      "id": "kb-202611-naverpay-865285",
+      "kind": "cashback",
+      "title": "네이버페이 KB국민카드 발급 이벤트 최대 104만원",
+      "summary": "25만원 쓰고 17만원 받기",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-11-01",
+      "endsAt": "2026-11-30",
+      "entryRequired": true,
+      "cards": [
+        "KB국민 굿데이카드",
+        "청춘대로 톡톡카드",
+        "톡톡 Pay카드",
+        "NEED Pay 카드",
+        "KB YOU Prime 카드"
+      ],
+      "conditions": [
+        "25만원 쓰고 17만원 받기 (네이버페이포인트) · 결제기간 : 2026.11.01 ~ 2026.12.15",
+        "이벤트 시작일 기준 직전 6개월 간 KB신용 이용실적(하이패스, 후불교통카드, BC카드, 보험료, 가족카드, 바우처 이용 등을 포함한 매입기준)이 있으면 제외",
+        "기간 내 이벤트 응모 필수(네이버페이 이벤트 페이지)",
+        "지급: 2027.01.31 이내 네이버포인트 지급",
+        "추가: 마케팅 동의하고 3만원 받기",
+        "추가: 대상카드로 구간별 이용금액 달성 시 최대 30만원 캐시백"
+      ],
+      "url": "https://card.pay.naver.com/home/promotion?cardCompanyId=CCKM&cardIssuerCode=100&promotionId=20261027002805865285",
+      "cashbackAmount": 1040000,
+      "cashbackIsMaximum": true,
+      "channel": "네이버페이"
+    }
+  ]
+}

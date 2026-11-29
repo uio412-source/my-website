@@ -1,0 +1,94 @@
+{
+  "type": "card-events",
+  "issuer": "신한카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Grok",
+  "listUrls": [
+    "https://card.pay.naver.com/home/promotion"
+  ],
+  "events": [
+    {
+      "id": "shinhan-202611-naverpay-865287",
+      "kind": "cashback",
+      "title": "네이버페이 네이버페이 라인프렌즈 신한카드 발급 이벤트 최대 31만원",
+      "summary": "25만원 쓰고 19만원 받기",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-11-01",
+      "endsAt": "2026-11-30",
+      "entryRequired": true,
+      "cards": [
+        "네이버페이 라인프렌즈 신한카드"
+      ],
+      "conditions": [
+        "25만원 쓰고 19만원 받기 (네이버페이포인트) · 결제 기간 : 2026.11.01~2026.12.31",
+        "기간 내 이벤트 응모 필수(네이버페이 이벤트 페이지)",
+        "지급: 2027.01.29 네이버페이포인트 지급",
+        "추가: VISA 브랜드로 결제하고 3만원 받기",
+        "추가: 해외 온/오프라인 결제 시 3만/7만P 지급",
+        "추가: 생활요금 정기결제 신청 및 납부하면 최대 2만P 지급"
+      ],
+      "url": "https://card.pay.naver.com/home/promotion?cardCompanyId=CCLG&cardIssuerCode=CCLG&promotionId=20261027002805865287",
+      "cashbackAmount": 310000,
+      "cashbackIsMaximum": true,
+      "channel": "네이버페이"
+    },
+    {
+      "id": "shinhan-202611-naverpay-865289",
+      "kind": "cashback",
+      "title": "네이버페이 신한카드 발급 이벤트 최대 68만원",
+      "summary": "18만원 쓰고 14만원 받기",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-11-01",
+      "endsAt": "2026-11-30",
+      "entryRequired": true,
+      "cards": [
+        "신한카드 Mr.Life",
+        "신한카드 Deep Oil",
+        "신한카드 Point Plan",
+        "신한카드 Deep Store",
+        "신한카드 Deep Once",
+        "신한카드 처음(ANNIVERSE)"
+      ],
+      "conditions": [
+        "18만원 쓰고 14만원 받기 (네이버페이포인트) · 결제 기간 : 2026.11.01~2026.12.31",
+        "기간 내 이벤트 응모 필수(네이버페이 이벤트 페이지)",
+        "지급: 2027.1.31 네이버페이포인트 지급",
+        "추가: 생활요금 정기 결제 신청 및 납부하면 최대 4만원 지급",
+        "추가: 해외 오프라인 100만원/500만원/1000만원 이상 추가 결제 시 2만원/30만원/50만원 지급"
+      ],
+      "url": "https://card.pay.naver.com/home/promotion?cardCompanyId=CCLG&cardIssuerCode=CCLG&promotionId=20261027002805865289",
+      "cashbackAmount": 680000,
+      "cashbackIsMaximum": true,
+      "channel": "네이버페이"
+    },
+    {
+      "id": "shinhan-202611-naverpay-865291",
+      "kind": "cashback",
+      "title": "네이버페이 신한카드 발급 이벤트 최대 70만원",
+      "summary": "20만원 쓰고 16만원 받기",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-11-01",
+      "endsAt": "2026-11-30",
+      "entryRequired": true,
+      "cards": [
+        "신한카드 RPM+ Platinum#",
+        "신한카드 Hi-Point Plan+",
+        "신한카드 Discount Plan+",
+        "신한카드 Simple Plan+",
+        "신한카드 Air One",
+        "신한카드 Edu Plan+"
+      ],
+      "conditions": [
+        "20만원 쓰고 16만원 받기 (네이버페이포인트) · 결제 기간 : 2026.11.01~2026.12.31",
+        "기간 내 이벤트 응모 필수(네이버페이 이벤트 페이지)",
+        "지급: 2027.1.31 네이버페이포인트 지급",
+        "추가: 생활요금 정기 결제 신청 및 납부하면 최대 4만원 지급",
+        "추가: 해외 오프라인 100만원/500만원/1000만원 이상 추가 결제 시 2만원/30만원/50만원 지급"
+      ],
+      "url": "https://card.pay.naver.com/home/promotion?cardCompanyId=CCLG&cardIssuerCode=CCLG&promotionId=20261027002805865291",
+      "cashbackAmount": 700000,
+      "cashbackIsMaximum": true,
+      "channel": "네이버페이"
+    }
+  ]
+}
