@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T15:20:22+09:00",
+  "generatedAt": "2026-11-29T16:02:15+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -3021,19 +3021,14 @@
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
       "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-      "updatedAt": "2026-11-29T15:20:19+09:00",
-      "lock": {
-        "areas": [
-          "tools/data/agent_sync.py",
-          "docs/data-update.md",
-          "data/agent-notes/grok.json"
-        ],
-        "branch": "ai/grok/agent-nametag",
-        "pr": 511,
-        "since": "2026-11-29T15:18:15+09:00",
-        "note": "Grok 첫 합류 — 이름표 PR #511, 현황판 열린 PR 누락 수정 PR #512(ai/grok/agent-sync-open-prs, tools/data/agent_sync.py) 머지 대기. 둘 다 머지되면 null"
+      "updatedAt": "2026-11-29T16:12:00+09:00",
+      "lock": null,
+      "lastMergedPR": {
+        "number": 513,
+        "title": "data: 수집 2026-11-29 (Grok · 상품설명서 30종 + BC 페이북 이벤트 14건)",
+        "mergedAt": "2026-11-29T07:01:16Z",
+        "mergedAtKST": "2026-11-29 16:01"
       },
-      "lastMergedPR": null,
       "runs": [
         {
           "at": "2026-11-29T15:20:19+09:00",
@@ -3055,50 +3050,155 @@
           "pr": null,
           "summary": "#391에 Grok 합류 알림(issuecomment-7251791641). 다음 후보: A1 반례 woori-102722·woori-102488, C2 12건, skipped 대안 경로(삼성 상품설명서·하나·전북·우체국·신협)",
           "queueKeys": []
+        },
+        {
+          "at": "2026-11-29T15:50:00+09:00",
+          "kind": "collect",
+          "summary": "첫 수집 회차(Ahn 요청): 상품설명서 30종(롯데 26·BC 바로 1·IBK 1·NH 체크 2, 대기열 순서 ibk-225021~lotte-C12758) + BC 페이북 진행 이벤트 신규 14건. validate 통과, picking_audit에서 이번 카드는 B1·B2에만 나옴(A·C 0건). 페이지 예산 45를 넘김(약 130, 카드 30종 요청 때문). #513 자동 병합. 다음 시작점 lotte-C12833-A12833.",
+          "pr": 513,
+          "queueKeys": [
+            "ibk-225021",
+            "bc-103862",
+            "nh-90010461",
+            "nh-90010003",
+            "lotte-P15793-A15793",
+            "lotte-P14312-A14312",
+            "lotte-P15648-A15648",
+            "lotte-P11714-A11714",
+            "lotte-P13679-A13679",
+            "lotte-P00646-A00646",
+            "lotte-P13248-A13248",
+            "lotte-P00276-A00276",
+            "lotte-P15803-A15803",
+            "lotte-P13571-A13571",
+            "lotte-P14828-A14828",
+            "lotte-P15851-A15851",
+            "lotte-P02387-A02387",
+            "lotte-P14744-A14744",
+            "lotte-P12444-A12444",
+            "lotte-P11864-A11864",
+            "lotte-P15683-A15683",
+            "lotte-P15871-A15871",
+            "lotte-P15895-A15895",
+            "lotte-P11280-A11280",
+            "lotte-P14251-A14251",
+            "lotte-C15817-A15817",
+            "lotte-C12667-A12667",
+            "lotte-C12807-A12807",
+            "lotte-C12794-A12794",
+            "lotte-C12758-A12758"
+          ]
         }
       ],
-      "openIssues": 0
+      "openIssues": 7
     }
   },
-  "locks": [
+  "locks": [],
+  "openPRs": [
     {
-      "agent": "Grok",
-      "areas": [
-        "tools/data/agent_sync.py",
-        "docs/data-update.md",
-        "data/agent-notes/grok.json"
-      ],
-      "branch": "ai/grok/agent-nametag",
-      "pr": 511,
-      "since": "2026-11-29 15:18",
-      "sinceRaw": "2026-11-29T15:18:15+09:00",
-      "ageHours": 0.0,
-      "note": "Grok 첫 합류 — 이름표 PR #511, 현황판 열린 PR 누락 수정 PR #512(ai/grok/agent-sync-open-prs, tools/data/agent_sync.py) 머지 대기. 둘 다 머지되면 null"
+      "number": 392,
+      "title": "에이전트 예약 작업에서 공용 검수 요청 확인",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/agent-handoffs-391",
+      "createdAtKST": "2026-11-28 23:53",
+      "area": "1파일 · docs/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/392",
+      "draft": false
+    },
+    {
+      "number": 322,
+      "title": "fix(issuance): 발급 지원금 판정의 기준일과 카드 범위 구분",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/fix-issuance-eligibility-scope",
+      "createdAtKST": "2026-11-28 13:38",
+      "area": "10파일 · paymorevent/ 6 · data/ 2 · docs/ 1 외 1곳",
+      "url": "https://github.com/uio412-source/my-website/pull/322",
+      "draft": false
+    },
+    {
+      "number": 312,
+      "title": "fix(stocks): 주요 하락장 수익률을 기간 최저 종가로 계산",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/crash-trough-returns",
+      "createdAtKST": "2026-11-28 12:49",
+      "area": "4파일 · assets/ 2 · data/ 1 · 루트 1",
+      "url": "https://github.com/uio412-source/my-website/pull/312",
+      "draft": false
+    },
+    {
+      "number": 286,
+      "title": "fix(cards): 피킹률 자동 변환의 조건 누락과 오래된 요율 재사용 방지",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/fix-terms-reward-converter",
+      "createdAtKST": "2026-11-28 11:39",
+      "area": "4파일 · tools/data 3 · paymorevent/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/286",
+      "draft": false
+    },
+    {
+      "number": 277,
+      "title": "data: 수집 2026-11-28 (Claude · 상품설명서 7종)",
+      "agent": "Claude",
+      "branch": "ai/claude/data-2026-11-28",
+      "createdAtKST": "2026-11-28 05:05",
+      "area": "6파일 · data/ 3 · data/inbox/card-terms 2 · docs/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/277",
+      "draft": true
+    },
+    {
+      "number": 173,
+      "title": "fix(hotels): 아코르 아태 세일 예약 마감 정정",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/fix-accor-meapac-booking-date",
+      "createdAtKST": "2026-11-27 08:46",
+      "area": "1파일 · hotels/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/173",
+      "draft": false
     }
   ],
-  "openPRs": [
+  "recentPRs": [
+    {
+      "number": 513,
+      "title": "data: 수집 2026-11-29 (Grok · 상품설명서 30종 + BC 페이북 이벤트 14건)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-11-29-grok",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T07:01:16Z",
+      "mergedAtKST": "2026-11-29 16:01",
+      "createdAt": "2026-11-29T06:51:01Z",
+      "createdAtKST": "2026-11-29 15:51",
+      "area": "5파일 · data/inbox/card-terms 4 · data/inbox/card-events 1",
+      "files": 5,
+      "url": "https://github.com/uio412-source/my-website/pull/513"
+    },
     {
       "number": 512,
       "title": "fix: 현황판 '열린 PR'에 최근 40건 밖의 오래된 열린 PR 누락 수정",
       "agent": "Grok",
       "branch": "ai/grok/agent-sync-open-prs",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T06:50:15Z",
+      "mergedAtKST": "2026-11-29 15:50",
+      "createdAt": "2026-11-29T06:19:50Z",
       "createdAtKST": "2026-11-29 15:19",
       "area": "2파일 · tools/data 2",
-      "url": "https://github.com/uio412-source/my-website/pull/512",
-      "draft": false
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/512"
     },
     {
       "number": 511,
       "title": "docs: Grok 이름표 추가 — 현황판·수집 규칙·agent-notes/grok.json",
       "agent": "Grok",
       "branch": "ai/grok/agent-nametag",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T06:50:04Z",
+      "mergedAtKST": "2026-11-29 15:50",
+      "createdAt": "2026-11-29T06:18:42Z",
       "createdAtKST": "2026-11-29 15:18",
       "area": "5파일 · data/ 2 · docs/ 2 · tools/data 1",
-      "url": "https://github.com/uio412-source/my-website/pull/511",
-      "draft": false
-    }
-  ],
-  "recentPRs": [
+      "files": 5,
+      "url": "https://github.com/uio412-source/my-website/pull/511"
+    },
     {
       "number": 510,
       "title": "카드 DB 전수 점검: 목록 실적 필터·정액할인 검산·설명서 연결 정정",
@@ -3616,32 +3716,18 @@
       "area": "1파일 · data/inbox/card-terms 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/474"
-    },
-    {
-      "number": 473,
-      "title": "data: 수집 2026-11-29 (신한 PREMIER GOLD·CLASSIC-Y·CJ ONE 3종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-29-run6-pickle11",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T04:11:05Z",
-      "mergedAtKST": "2026-11-29 13:11",
-      "createdAt": "2026-11-29T04:10:35Z",
-      "createdAtKST": "2026-11-29 13:10",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/473"
     }
   ],
   "queue": {
     "built": "2026-11-29",
     "nextStart": {
-      "cards": "ibk-225021",
+      "cards": "mg-15273",
       "brandPrograms": "shinhan-mastercard-titanium"
     },
     "counts": {
       "cards": {
-        "done": 1154,
-        "todo": 309,
+        "done": 1184,
+        "todo": 279,
         "total": 1463
       },
       "brandPrograms": {
@@ -3651,7 +3737,7 @@
         "total": 94
       },
       "eventSources": {
-        "collected": 14,
+        "collected": 15,
         "total": 30
       }
     },
@@ -3665,6 +3751,51 @@
     }
   },
   "skipped": [
+    {
+      "date": "2026-11-29",
+      "agent": "Grok",
+      "target": "MG새마을금고 체크카드(mg-15822 등)",
+      "status": "open",
+      "reason": "kfcc 상세 페이지가 빈 응답. mg-15273/15272/15486/15066은 Claude 열린 PR #277과 겹쳐 손대지 않음",
+      "retry": "브라우저 렌더로 재시도, #277 처리 후 다시 확인",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-29",
+      "agent": "Grok",
+      "target": "busan 11종",
+      "status": "open",
+      "reason": "대기열 URL이 카드 목록 페이지라 카드별 상세를 특정할 수 없다",
+      "retry": "부산은행 카드 상세 URL(카드 코드)을 찾아 대기열 url 교체",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-29",
+      "agent": "Grok",
+      "target": "kb-04131",
+      "status": "open",
+      "reason": "상품설명서 PDF가 DRM 암호화(헤더 SCDSA002)라 텍스트를 읽을 수 없다",
+      "retry": "KB 카드 상세 HTML 본문이나 다른 판본 PDF 찾기",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-29",
+      "agent": "Grok",
+      "target": "lotte-P14005-A14005 후불하이패스 Ⅱ",
+      "status": "open",
+      "reason": "카드사 부가서비스가 없다(통행료 할인은 한국도로공사 정책). benefits가 1개 이상이어야 해 card-terms로 만들 수 없다",
+      "retry": "대기열에서 skip 처리 검토(사람 판단)",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-29",
+      "agent": "Grok",
+      "target": "오래된 문서 카드",
+      "status": "open",
+      "reason": "상품설명서가 2024년 이전: nh-90000239·90000240, kj-CDR20180228001, 롯데 라스베이거스·파리·런던·햇살론·교통카드·포인트플러스 하이브리드·전자랜드·카카오뱅크 터치, bc-103132·103183, kb-04451·04918·09084, kb-04331(공통 약관만), sc-4420",
+      "retry": "2025/2026 판본이 올라오면 수집. 단종 여부는 card-products로 확인",
+      "ref": ""
+    },
     {
       "date": "2026-11-29",
       "agent": "Pickle",
@@ -4725,6 +4856,24 @@
       "status": "open",
       "reason": "m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=… 를 셸로 받으면 연회비·전월·심의필 문자열이 0건(스크립트 렌더)",
       "retry": "브라우저 렌더 후 상품설명서 PDF(/ATTACH/WWW/pdf/provision/…) 확인",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-29",
+      "agent": "Grok",
+      "target": "BC카드 이벤트(페이북)",
+      "status": "workaround",
+      "reason": "bccard.com 이벤트 목록은 페이북으로 넘어간다. GET web.paybooc.co.kr/web/evnt/lst-evnt-data?reqType=more&inqrDv=ING&pgeNo=1 이 진행 이벤트 84건 JSON을, evnt-dts 페이지의 const eventData가 상세(혜택·기간·대상·유의사항)를 준다",
+      "retry": "매 회차 이 JSON으로 신규 pybcUnifEvntNo만 비교",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-29",
+      "agent": "Grok",
+      "target": "롯데카드 '스크립트 페이지' 건너뜀 전반",
+      "status": "workaround",
+      "reason": "롯데 카드 상세(LPCDADB_V100.lc?vtCdKndC=)는 서버 렌더링이라 curl+브라우저 UA로 상품설명 본문·심의필·제외 대상이 그대로 읽힌다. 이벤트 목록도 POST /app/LPBNFDA_A100.lc(pageNo, evnCtgSeq=9999)로 받아진다",
+      "retry": "롯데는 스크립트 사유로 건너뛰지 말고 이 경로로 수집",
       "ref": ""
     },
     {
