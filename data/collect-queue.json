@@ -4,10 +4,10 @@
  "lastCollected": {
   "card-terms": "2026-11-29",
   "brand-services": "2026-11-28",
-  "card-events": "2026-11-28",
+  "card-events": "2026-11-29",
   "hotel-events": null,
-  "travel-events": "2026-11-28",
-  "card-products": "2026-11-26"
+  "travel-events": "2026-11-29",
+  "card-products": "2026-11-29"
  },
  "nextStart": {
   "cards": "samsung-aap1483",
@@ -15,8 +15,8 @@
  },
  "counts": {
   "cards": {
-   "done": 894,
-   "todo": 569,
+   "done": 895,
+   "todo": 568,
    "total": 1463
   },
   "brandPrograms": {
@@ -26,7 +26,7 @@
    "total": 94
   },
   "eventSources": {
-   "collected": 11,
+   "collected": 13,
    "total": 30
   }
  },
@@ -57,7 +57,7 @@
    "type": "card-events",
    "name": "현대카드",
    "url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc",
-   "lastCollected": "2026-11-28"
+   "lastCollected": "2026-11-29"
   },
   {
    "key": "card-events:우리카드",
@@ -162,14 +162,14 @@
    "type": "travel-events",
    "name": "아시아나항공",
    "url": "https://flyasiana.com",
-   "lastCollected": null
+   "lastCollected": "2026-11-29"
   },
   {
    "key": "travel-events:제주항공",
    "type": "travel-events",
    "name": "제주항공",
    "url": "https://www.jejuair.net",
-   "lastCollected": null
+   "lastCollected": "2026-11-29"
   },
   {
    "key": "travel-events:진에어",
@@ -13546,7 +13546,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-234",

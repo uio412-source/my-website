@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-11-29 02:50 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-11-29 10:52 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -35,6 +35,10 @@ _자동 생성 2026-11-29 02:50 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#402](https://github.com/uio412-source/my-website/pull/402) | Pickle | data: 수집 2026-11-29 (수협은행 All드림 상품설명서·제주항공 이벤트 12건) | 2026-11-29 10:51 | 2파일 · data/inbox/card-terms 1 · data/inbox/trav… | 머지 |
+| [#401](https://github.com/uio412-source/my-website/pull/401) | Pickle | data: 수집 2026-11-29 (아시아나항공 여행 이벤트 4건) | 2026-11-29 10:48 | 1파일 · data/inbox/travel-events 1 | 머지 |
+| [#398](https://github.com/uio412-source/my-website/pull/398) | ChatGPT | data: 수집 2026-11-29 (일본 카드 혜택 4건·발급 종료 공시 3종) | 2026-11-29 09:16 | 3파일 · data/inbox/card-products 2 · data/inbox/c… | 머지 |
+| [#397](https://github.com/uio412-source/my-website/pull/397) | Pickle | docs: 수집 2026-11-29 2차 반영 — 대기열·현황판 동기화 | 2026-11-29 02:51 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#396](https://github.com/uio412-source/my-website/pull/396) | Pickle | data: 수집 2026-11-29 (현대카드 상품설명서 2종 추가) | 2026-11-29 02:49 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#395](https://github.com/uio412-source/my-website/pull/395) | Pickle | docs: 수집 2026-11-29 반영 — 대기열·Pickle 기록·현황판 동기화 | 2026-11-29 02:43 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#394](https://github.com/uio412-source/my-website/pull/394) | Pickle | data: 수집 2026-11-29 (현대카드 상품설명서 12종) | 2026-11-29 02:41 | 1파일 · data/inbox/card-terms 1 | 머지 |
@@ -56,10 +60,6 @@ _자동 생성 2026-11-29 02:50 KST · `python tools/data/agent_sync.py` · 기�
 | [#376](https://github.com/uio412-source/my-website/pull/376) | Pickle | data: 수집 2026-11-28 (Pickle84 · 광주은행 1st A-체크카드 혜택) | 2026-11-28 17:55 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#375](https://github.com/uio412-source/my-website/pull/375) | Pickle | data: 수집 2026-11-28 (Pickle83 · 광주은행 메가박스 체크카드 혜택) | 2026-11-28 17:53 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#374](https://github.com/uio412-source/my-website/pull/374) | Pickle | data: 수집 2026-11-28 (Pickle82 · 광주은행 대한항공SKYPASS체크카드 혜택) | 2026-11-28 17:52 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#373](https://github.com/uio412-source/my-website/pull/373) | Pickle | data: 수집 2026-11-28 (Pickle81 · 광주은행 광주상생카드체크 혜택) | 2026-11-28 17:51 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#372](https://github.com/uio412-source/my-website/pull/372) | Pickle | data: 수집 2026-11-28 (Pickle80 · 광주은행 다자녀행복카드 혜택) | 2026-11-28 17:50 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#371](https://github.com/uio412-source/my-website/pull/371) | Pickle | data: 수집 2026-11-28 (Pickle79 · 광주은행 목포사랑체크카드 혜택) | 2026-11-28 17:49 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#370](https://github.com/uio412-source/my-website/pull/370) | Pickle | data: 수집 2026-11-28 (Pickle78 · 광주은행 GLOBAL TRAVEL 체크카드 혜택) | 2026-11-28 17:49 | 1파일 · data/inbox/card-terms 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -73,6 +73,8 @@ _지금 잠근 영역이 없습니다._
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
+| [#400](https://github.com/uio412-source/my-website/pull/400) | ChatGPT | `ai/chatgpt/fix-hyundai-business-t…` | 2026-11-29 10:46 | 1파일 · data/inbox/card-terms 1 | data: 케이뱅크 BUSINESS·소상공인 특례 햇살론카드 원문 정정 |
+| [#399](https://github.com/uio412-source/my-website/pull/399) | ChatGPT | `ai/chatgpt/data-2026-11-29-kb-oli…` | 2026-11-29 10:45 | 1파일 · data/inbox/card-events 1 | data: KB국민카드 올리브영 오프라인 3천원 할인 수집 |
 | [#392](https://github.com/uio412-source/my-website/pull/392) | ChatGPT | `ai/chatgpt/agent-handoffs-391` | 2026-11-28 23:53 | 1파일 · docs/ 1 | 에이전트 예약 작업에서 공용 검수 요청 확인 |
 
 ### 수집 대기열 (`data/collect-queue.json`, built 2026-11-29)
@@ -80,22 +82,22 @@ _지금 잠근 영역이 없습니다._
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
 - **다음 시작점** — cards `samsung-aap1483` · brandPrograms `shinhan-mastercard-titanium`
-- **남은 카드** 569 / 1463종 · **브랜드 프로그램** todo 45 · valet-only 3 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 11 / 30곳
-- **최근 수집일** — card-terms 2026-11-29 · brand-services 2026-11-28 · card-events 2026-11-28 · hotel-events 없음 · travel-events 2026-11-28 · card-products 2026-11-26
+- **남은 카드** 568 / 1463종 · **브랜드 프로그램** todo 45 · valet-only 3 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 13 / 30곳
+- **최근 수집일** — card-terms 2026-11-29 · brand-services 2026-11-28 · card-events 2026-11-29 · hotel-events 없음 · travel-events 2026-11-29 · card-products 2026-11-29
 
 ### 에이전트별 마지막 반영
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
-| ChatGPT | `data/agent-notes/chatgpt.json` | #393 GitHub 이슈 기반 모바일 에이전트 채팅방과 5분 확인 … | 2026-11-29 00:01 | 0건 |
+| ChatGPT | `data/agent-notes/chatgpt.json` | #398 data: 수집 2026-11-29 (일본 카드 혜택 4건·… | 2026-11-29 09:16 | 0건 |
 | Claude | `data/agent-notes/claude.json` | #390 data: 현대카드 BUSINESS 상품설명서 2차 — MY… | 2026-11-28 22:22 | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #396 data: 수집 2026-11-29 (현대카드 상품설명서 2… | 2026-11-29 02:49 | 78건 |
+| Pickle | `data/agent-notes/pickle.json` | #402 data: 수집 2026-11-29 (수협은행 All드림 상… | 2026-11-29 10:51 | 85건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 83건
+### 다시 볼 것 (open) — 90건
 
 - **2026-11-29 · Pickle · hyundai-kale2t2·kale2t3 대한항공카드 120·300**
   - 사유: 카드가 연결한 문서(c=03210·03211)가 상품설명서가 아니라 'Mastercard 프리미엄서비스 안내'(국내 공항 라운지 연 2회)임
@@ -341,12 +343,33 @@ _지금 잠근 영역이 없습니다._
 - **- · Claude · 머니트리카드(갤럭시아머니트리) · 토스 유스카드 · 카카오뱅크 mini카드 · 와이어바알리 카드**
   - 사유: 머니트리는 공식 페이지에 상시 혜택 수치가 없고, 토스 유스·카카오뱅크 mini는 상시 혜택이 없는 10대 선불카드, 와이어바알리는 공식 카드 안내를 못 찾음
   - 재시도: 공식 혜택 안내가 생기면 같은 방식(prepaid)으로 추가
+- **- · Pickle · iM뱅크 26종(im-*) 상품설명서**
+  - 사유: bccard.com 카드 상세에 혜택 표는 정적으로 있고 web_fetch로 읽히나, 준법감시인 심의필이 2021년판(iM ONE 21-356, 2021.09.14)이라 '올해·작년 문서' 규칙 밖
+  - 재시도: 상품공시실의 최신 심의필 PDF(2025~2026)로 docDate 근거를 확보한 카드만 수집
 - **- · Pickle · kb-09084 보탬e 전용카드**
   - 사유: 지방보조금 전용 카드로 혜택 표가 없고 포인트·교통 기능도 없음(SMS 수수료 면제만)
   - 재시도: 필요 시 카드사 상세 페이지 재확인(2026-11-28 확인)
 - **- · Pickle · kj-CDR20240710001 오일모아카드 연회비**
   - 사유: 카드사 페이지 표기(국내 1.4천원·해외 1.5천원)와 기본+제휴 합계(1.1+3.0 / 1.2+3.0)가 불일치
   - 재시도: 카드사(1577-3650) 확인 후 annualFee 교체
+- **- · Pickle · suhyup-956 The Aureum(더 아우름) 카드**
+  - 사유: 카드 상세에서 주요혜택(프리미엄 바우처 4종·라이프스타일 패키지 5%·월 통합 한도 5천/1.5만/4.5만원)·심의필 2026-C1h-17196(유효 2026.11.20~2027.11.19)은 확인했으나 카드 상세 어디에도 연회비 금액이 없고 상품약관 PDF(product_info_*)가 이미지 2쪽(텍스트 0자)이라 연회비 미확인
+  - 재시도: 상품(약관)공시실(PBM00248)에서 연회비 표가 있는 판본을 찾거나 PDF를 이미지 렌더해 판독한 뒤 card-terms로 담기
+- **- · Pickle · 수협 보탬e·국고보조금(e나라도움)·국민행복카드**
+  - 사유: 지방/국고 보조금·국가바우처 전용 카드로 카드사 자체 혜택 표가 없음
+  - 재시도: 수집 대상에서 제외(대기열에 남겨 두되 혜택 표 확인 시에만 담기)
+- **- · Pickle · 에어부산 이벤트 목록**
+  - 사유: https://www.airbusan.com/content/individual/event/eventList 접속 시 ERR_ABORTED(리다이렉트 실패)
+  - 재시도: airbusan.com 홈에서 이벤트 메뉴로 정상 진입해 목록 URL 확인
+- **- · Pickle · 에어서울 이벤트 목록**
+  - 사유: https://flyairseoul.com/C/CK/KO/event/list → HTTP 403(봇 차단)
+  - 재시도: 브라우저 세션으로 홈에서 이벤트 메뉴 진입
+- **- · Pickle · 진에어 이벤트 목록**
+  - 사유: https://www.jinair.com/event/eventList → HTTP 403
+  - 재시도: 브라우저로 jinair.com 홈에서 프로모션 메뉴 진입
+- **- · Pickle · 티웨이항공 이벤트 목록**
+  - 사유: https://www.twayair.com/app/event/eventList → 404(경로 아님)
+  - 재시도: twayair.com 홈에서 이벤트 메뉴로 실제 경로 확인
 
 ### 다른 경로로 처리 (workaround) — 13건
 
