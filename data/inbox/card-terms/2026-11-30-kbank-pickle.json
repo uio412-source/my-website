@@ -1,0 +1,441 @@
+{
+ "type": "card-terms",
+ "issuer": "케이뱅크",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": null,
+   "queueKey": "internet-7",
+   "name": "모임 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.kbanknow.com/web/product/card/moim-card",
+   "termsUrl": null,
+   "docDate": "2026-04-22",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 이용금액(승인시점 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·선불카드 구매·충전",
+    "아파트관리비",
+    "대학 등록금",
+    "단기·장기카드대출",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "캐시백",
+     "label": "0.3% 캐시백",
+     "place": "국내·외 모든 가맹점",
+     "value": "0.3%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "매출 접수일별 합산해 1일 1회 결제계좌 입금",
+      "전월실적 조건 없음"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "internet-8",
+   "name": "ONE 체크카드(K-패스)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.kbanknow.com/web/product/card/one-card",
+   "termsUrl": null,
+   "docDate": "2026-04-28",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 이용금액(승인시점 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·선불카드 구매·충전",
+    "아파트관리비",
+    "대학 등록금",
+    "단기·장기카드대출",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "캐시백",
+     "label": "369 캐시백",
+     "place": "국내 오프라인 가맹점",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "3의 배수 결제마다 1,000원",
+     "conditions": [
+      "건당 1만원 이상 결제",
+      "일부 업종 제외"
+     ]
+    },
+    {
+     "group": "캐시백",
+     "label": "모두 다 캐시백",
+     "place": "국내 모든 오프라인·온라인 가맹점",
+     "value": "0.5~1%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "오프라인 0.5%·온라인 1% 즉시 캐시백"
+     ]
+    },
+    {
+     "group": "캐시백",
+     "label": "여기서 더 캐시백",
+     "place": "커피(스타벅스·커피빈), 편의점(CU·GS25·이마트24), OTT, 배달, 영화, 통신료",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 700,
+     "capScope": "일",
+     "shared": null,
+     "limits": "1일 700원 한도",
+     "conditions": [
+      "건당 1만원 이상 결제"
+     ]
+    },
+    {
+     "group": "캐시백",
+     "label": "체크인 캐시백",
+     "place": "오프라인 가맹점",
+     "value": "5~10%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "구간별 2,000원·5,000원",
+     "conditions": [
+      "전월 출석·이체일수 15일 이상 5%, 20일 이상 10%"
+     ]
+    },
+    {
+     "group": "캐시백",
+     "label": "찐친 캐시백",
+     "place": "웰페어클럽 제휴 200여 가맹점",
+     "value": "캐시백",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "여수신 상품·서비스 가입(전월 기준) 및 카드 보유 시"
+     ]
+    },
+    {
+     "group": "교통",
+     "label": "K-패스",
+     "place": "대중교통",
+     "value": "환급",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "후불교통 기능 제공"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "internet-9",
+   "name": "플러스 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.kbanknow.com/web/product/card/plus-card",
+   "termsUrl": null,
+   "docDate": "2026-04-22",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 이용금액(승인시점 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·선불카드 구매·충전",
+    "아파트관리비",
+    "대학 등록금",
+    "단기·장기카드대출",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "캐시백",
+     "label": "무제한 0.3% 캐시백",
+     "place": "국내외 모든 가맹점",
+     "value": "0.3%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "전월실적·한도 없음",
+     "conditions": []
+    },
+    {
+     "group": "캐시백",
+     "label": "생활 필수 영역 캐시백",
+     "place": "장보기(쿠팡·마켓컬리·이마트·홈플러스·롯데마트), 배달, 여행·골프, 주유, 백화점·아울렛",
+     "value": "최대 1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 최대 3만원",
+     "conditions": [
+      "건당 캐시백 최대 1,000원",
+      "브랜드별 1일 1회"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "internet-10",
+   "name": "KT멤버십 더블혜택 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.kbanknow.com/web/product/card/kt-membership-card",
+   "termsUrl": null,
+   "docDate": "2026-04-22",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 이용금액(승인시점 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·선불카드 구매·충전",
+    "아파트관리비",
+    "대학 등록금",
+    "단기·장기카드대출",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "캐시백",
+     "label": "영화·외식·편의점 캐시백",
+     "place": "영화·외식 영역, 편의점·쇼핑 영역",
+     "value": "5~20%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 15000
+      },
+      {
+       "spend": 500000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 60000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "20만원 1.5만·50만원 3만·100만원 6만원",
+     "conditions": []
+    },
+    {
+     "group": "캐시백",
+     "label": "KT멤버십 할인 현금 캐시백",
+     "place": "KT멤버십 할인 가맹점",
+     "value": "최대 4만원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "최대 4만원",
+     "conditions": [
+      "KT멤버십 할인 적용 후 나머지 금액을 카드로 결제"
+     ]
+    },
+    {
+     "group": "통신",
+     "label": "KT 통신요금 캐시백",
+     "place": "KT 유무선 통신요금 자동결제",
+     "value": "최대 20%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "최대 2만원",
+     "conditions": [
+      "다음 달 3일 지급"
+     ]
+    },
+    {
+     "group": "해외",
+     "label": "해외 이용·ATM 인출 무료",
+     "place": "해외 가맹점, 해외 ATM",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "수수료 무료",
+     "conditions": []
+    },
+    {
+     "group": "쇼핑",
+     "label": "POP CARD·GS ALL 포인트",
+     "place": "GS25·GS수퍼마켓·GS fresh, GS리테일·GS SHOP",
+     "value": "할인·적립",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": []
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "internet-11",
+   "name": "알파카드 (ALPHA카드)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.kbanknow.com/web/product/card/alpha-card",
+   "termsUrl": null,
+   "docDate": "2026-04-22",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 이용금액(승인시점 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·선불카드 구매·충전",
+    "아파트관리비",
+    "대학 등록금",
+    "단기·장기카드대출",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "캐시백",
+     "label": "별모아캐시백",
+     "place": "매달 선정 가맹점(온·오프라인)",
+     "value": "최대 1만원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 최대 1만원",
+     "conditions": [
+      "3천원 이상 결제 3번마다 별 1개, 별 1개로 쿠폰 1개 교환"
+     ]
+    }
+   ]
+  }
+ ]
+}
