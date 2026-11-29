@@ -1,7 +1,7 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-11-29T22:03:10+09:00",
+  "updatedAt": "2026-11-30T09:30:00+09:00",
   "lock": null,
   "runs": [
     {
@@ -118,6 +118,23 @@
       "pr": 533,
       "summary": "Ahn t289u 후속 수집. Steam 게임 딜 11건 expired 철회, 국내 커뮤니티 게시가 25건을 priceVerified:false로 제출. #391 규칙 변경 공지 댓글 7256250174.",
       "queueKeys": []
+    },
+    {
+      "at": "2026-11-30T09:30:00+09:00",
+      "kind": "collect",
+      "pr": 622,
+      "summary": "평일 7시 점검. 카드 이벤트 6건(네이버페이 1·하나 3·IBK 2), 카카오페이·페이북 신규 0. 우체국 상품설명서 9종. #391 Grok·모두 대상 미답 요청 없음.",
+      "queueKeys": [
+        "post-650110242401",
+        "post-myallday",
+        "post-mytype-t",
+        "post-650103500101",
+        "post-660109442101",
+        "post-allpass",
+        "post-650108600101",
+        "post-anywhere-plus",
+        "post-660110350801"
+      ]
     }
   ],
   "skipped": [
@@ -225,6 +242,55 @@
       "status": "workaround",
       "reason": "두 페이지 모두 서버 렌더링 데이터로 상세가 읽힌다. 네이버: 상세 페이지 __NEXT_DATA__의 promotionDetail. 카카오: card-hub 상세 페이지의 self.__next_f 데이터 안 rewardGroup(events[]·targetCardProducts[])",
       "retry": "docs/data-update.md 3장 '간편결제사 카드 이벤트' 표대로 매일 확인"
+    },
+    {
+      "at": "2026-11-30",
+      "target": "삼성카드 이벤트 목록",
+      "status": "open",
+      "reason": "삼성카드 이벤트 목록이 curl·브라우저 모두 500 오류 페이지",
+      "retry": "다음 점검 때 같은 목록 주소 재시도"
+    },
+    {
+      "at": "2026-11-30",
+      "target": "신한·현대·우리·농협 이벤트 목록",
+      "status": "open",
+      "reason": "신한 목록 JSON 404, 현대 목록 렌더 안 됨, 우리는 IPinside 보안 페이지·농협은 보안프로그램 설치 화면(IpCoB014S)으로 리다이렉트. 우회하지 않음",
+      "retry": "카드사 공식 앱 외 공개 목록 경로가 생기거나 실제 브라우저에서 열리면 재시도"
+    },
+    {
+      "at": "2026-11-30",
+      "target": "post-namwon·post-dreamplus-asiana(우체국 남원사랑·드림플러스 아시아나)",
+      "status": "open",
+      "reason": "상품몰에 2023년 상품설명서뿐이고 유효한 심사필 없음",
+      "retry": "새 판 상품설명서 게시 시 수집"
+    },
+    {
+      "at": "2026-11-30",
+      "target": "post-everrich(우체국 에버리치 삼성체크)",
+      "status": "open",
+      "reason": "우체국 상품몰 검색에서 gds_cd를 찾지 못함",
+      "retry": "상품몰 체크카드 전체 목록에서 이름으로 다시 찾기"
+    },
+    {
+      "at": "2026-11-30",
+      "target": "tossbank internet-3~6 상품설명서",
+      "status": "open",
+      "reason": "토스뱅크 체크카드 페이지 '상품안내서' 버튼이 href 없이 동작하며 헤드리스 클릭으로 파일·요청이 나오지 않음",
+      "retry": "실제(헤드 있는) 브라우저로 클릭해 PDF 받기"
+    },
+    {
+      "at": "2026-11-30",
+      "target": "kakaobank internet-0~2 상품설명서",
+      "status": "open",
+      "reason": "시간 안에 '상품설명서 및 이용약관' 영역 PDF를 받지 못함",
+      "retry": "kakaobank.com/Help/Documents/ProductManuals 또는 카드 페이지 아코디언에서 PDF 받기"
+    },
+    {
+      "at": "2026-11-30",
+      "target": "post-anywhere-plus·post-660110350801 심사필",
+      "status": "open",
+      "reason": "게시된 상품설명서 심사필 기간이 2026-10-13에 끝남(새 판 없음). 현재 게시본으로 수집",
+      "retry": "새 판 게시 시 다시 확인"
     }
   ]
 }
