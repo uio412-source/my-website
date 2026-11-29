@@ -1,0 +1,63 @@
+{
+  "type": "card-events",
+  "issuer": "롯데카드",
+  "collectedAt": "2026-11-30",
+  "collector": "Dot",
+  "listUrls": [
+    "https://www.lottecard.co.kr/app/LPBNFDA_V100.lc",
+    "https://m.lottecard.co.kr/app/LPBNFDA_V100.lc",
+    "https://www.lottecard.co.kr/app/LPSCHBA_P200.lc?prevSearchText=&searchType=event"
+  ],
+  "events": [
+    {
+      "id": "lotte-202611-hilton-second-anniversary",
+      "kind": "card",
+      "title": "힐튼 아너스 아멕스 카드 외 1종 출시 2주년 무료숙박권 혜택",
+      "summary": "국내외 힐튼·더블트리 주중·주말 숙박권 1매",
+      "category": "해외/여행",
+      "startsAt": "2026-11-01",
+      "endsAt": "2026-11-30",
+      "entryRequired": true,
+      "cards": [
+        "힐튼 아너스 아멕스 프리미엄",
+        "힐튼 아너스 아멕스"
+      ],
+      "conditions": [
+        "롯데 온라인 채널 본인 AMEX만, 2025.1.1~2026.10.31 대상 카드 이용 이력 없는 회원. 제휴사이트·오프라인 발급 제외",
+        "2026.11.30까지 응모, 2026.11.1~2027.1.31 일반 300만원·프리미엄 600만원 이용 및 기간 내 연회비 납부",
+        "가족·재발급(교체·추가) 카드 결제, 상품권·선불카드·온라인 쿠폰·금액권 등 제외. 이용기간 종료 후 7일 내 전표 매입",
+        "2027.2.28까지 유효한 힐튼 아너스 계정의 이메일로 힐튼·더블트리 한정 1박 지급. 지급 시까지 카드 유지",
+        "첫해 주말 숙박권·등급 행사(10849) 중복 가능. 두 행사 실적과 연회비 요건은 각각 충족해야 함",
+        "같은 달 다른 행사에 다시 응모하면 이 행사 제외. 공식 명시 예외 외에 타 롯데 행사 중복 적용을 전제하지 않음"
+      ],
+      "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11367",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "lotte-202609-hilton-first-year",
+      "kind": "card",
+      "title": "힐튼 아너스 아멕스 카드 주말 숙박권 & 등급 업그레이드",
+      "summary": "첫해 힐튼 주말 숙박권 및 골드·다이아몬드 등급 혜택",
+      "category": "해외/여행",
+      "startsAt": "2026-09-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": false,
+      "cards": [
+        "힐튼 아너스 아멕스 프리미엄",
+        "힐튼 아너스 아멕스"
+      ],
+      "conditions": [
+        "참여기간에 정상 보유한 본인 AMEX 회원 1회. 가족카드 단독 참여 불가, 가족카드 이용액은 본인 실적에 합산",
+        "프리미엄: 첫해 600만원 이용 시 주말 숙박권 2매, 1,200만원 이용 시 다이아몬드",
+        "일반: 첫해 300만원 이용 시 주말 숙박권 1매, 600만원 이용 시 골드",
+        "주말 숙박권은 참여기간 내 첫해 연회비 납부 필요. 조건 충족 후 최대 12주 이내, 유효한 힐튼 아너스 계정 필요",
+        "무이자할부·세금·공과금·관리비·상품권·선불카드·포인트 충전·교통 등 실적 제외. 원문 전체 확인",
+        "숙박권 수령 후 발급월부터 12개월 내 해지·탈회 시 환수. 2주년 행사(11367)와는 각 조건 충족 시 중복 가능"
+      ],
+      "url": "https://m.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=10849",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    }
+  ]
+}
