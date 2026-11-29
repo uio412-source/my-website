@@ -17,6 +17,7 @@ Node 없이 돌릴 수 있게 두었으니, 배포 전 검수나 에이전트 �
      A3 계산된 피킹률이 5%를 넘는 카드
      A4 rewardRates 일부만 있고 rewardModelComplete가 없어 피킹률이 비는 카드
      A5 혜택·실적 표기와 요율 모델이 어긋난 카드(요율 없음·요율 1건)
+     A6 동일 혜택의 한도 누락, M포인트 1:1 원화 환산, 포인트 사용의 적립 오인 후보
   B. 누락된 혜택·피킹률
      B1 상품설명서 정리본(card-terms.json)은 있는데 카드 DB 요율 모델이 없는 카드
      B2 카드 DB 혜택 표와 정리본 혜택 표의 줄 수가 크게 다른 카드(정리본이 더 자세함)
@@ -108,7 +109,8 @@ def apply_verified_rules(cards: list[dict]) -> list[dict]:
         terms = load("terms-rules.json.gz").get("patches", {})
     except FileNotFoundError:
         terms = {}
-    out = [{**card, **terms[card["id"]]} if card["id"] in terms and not card.get("rewardRates") else card
+    out = [{**card, **terms[card["id"]]} if card["id"] in terms and not card.get("rewardRates")
+           and not any(p.get("verified") for p in card.get("spendingPlans") or []) else card
            for card in out]
     review = load("picking-review.json")
     by_id = {card["id"]: i for i, card in enumerate(out)}
@@ -414,7 +416,7 @@ def best(options):
 # --- 검수 -------------------------------------------------------------------------
 def audit(cards: list[dict], terms: dict, detail: bool):
     term_by_id = {c.get("cardId"): c for c in terms.get("cards", [])}
-    findings = {k: [] for k in ("A1", "A2", "A3", "A4", "A5", "B1", "B2", "C1", "C2")}
+    findings = {k: [] for k in ("A1", "A2", "A3", "A4", "A5", "A6", "B1", "B2", "C1", "C2")}
     stats = {"cards": len(cards), "withPicking": 0, "withRates": 0, "withTerms": 0, "pending": 0}
 
     for card in cards:
@@ -489,6 +491,34 @@ def audit(cards: list[dict], terms: dict, detail: bool):
                                        "rateMinSpend": min(rate_min), "rates": 1,
                                        "benefitLines": len([b for b in benefits if b.get("rate")])})
 
+        # A6 exact matching benefit labels only. Candidates are evidence for review, not automatic rate changes.
+        terms_row = term_by_id.get(cid, {})
+        source_benefits = [*benefits, *(terms_row.get("benefits") or [])]
+        def norm_label(v):
+            return re.sub(r"[^a-z0-9가-힣]", "", str(v or "").lower())
+        for r in rates:
+            if not any(o.get("label") == r.get("label") for o in options):
+                continue
+            rate_label = norm_label(r.get("label"))
+            matched = [b for b in source_benefits if rate_label and
+                       (rate_label == norm_label(b.get("label") or b.get("title")) or
+                        (len(rate_label) >= 5 and norm_label(b.get("title")).startswith(rate_label)))]
+            content = " ".join(str(b.get(k) or "") for b in matched
+                               for k in ("label", "title", "detail", "place", "value", "limits", "cap", "shared", "conditions"))
+            content += " " + str(r.get("note") or "")
+            reasons = []
+            if r.get("unitValue") == 1 and (re.search(r"(?<![A-Za-z])M\s*포인트", content, re.I) or
+                  re.search(r"^M\s*포인트$", str(r.get("rewardUnit") or ""), re.I)):
+                reasons.append("M포인트 1:1 원화 환산 여부 확인")
+            if rate_cap(r) is None and (any(isinstance(b.get("cap"), (int, float)) or b.get("tiers") or b.get("shared") for b in matched)
+                  or re.search(r"(?:월|통합)\s*(?:최대\s*)?[0-9][0-9,.만천백 ]*\s*(?:M포인트|포인트|원).*한도", content, re.I)):
+                reasons.append("공식 혜택 쪽 한도와 요율 월 한도 대조")
+            if re.search(r"(?:M\s*)?포인트\s*(?:자동\s*)?(?:사용|차감)", content) and not re.search(r"포인트\s*적립", content):
+                reasons.append("포인트 사용이 적립으로 들어갔는지 확인")
+            if reasons:
+                findings["A6"].append({"id": cid, "name": card["name"], "label": r.get("label"),
+                                       "note": " / ".join(reasons)})
+
         # B1 정리본은 있는데 요율 모델 없음
         if cid in term_by_id and not options:
             t = term_by_id[cid]
@@ -543,6 +573,7 @@ def summarize(findings, stats, detail: bool) -> str:
         "A3": "A3 피킹률 5% 초과(한도·근거 확인)",
         "A4": "A4 요율 일부만 있고 모델 완성 표시가 없는 카드",
         "A5": "A5 (참고) 혜택별 실적이 달라 요율 모델이 일부 영역만 덮는 카드",
+        "A6": "A6 (검토 후보) 적립 한도 누락·M포인트 환산·포인트 사용 오인",
         "B1": "B1 상품설명서 정리본은 있는데 피킹률이 비는 카드",
         "B2": "B2 정리본 혜택 표가 카드 DB보다 자세한 카드",
         "C1": "C1 혜택 줄이 추상 문구만 있는 카드(대상 업종·가맹점 없음)",

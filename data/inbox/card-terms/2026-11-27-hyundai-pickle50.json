@@ -517,8 +517,8 @@
    "cardType": "credit",
    "status": "active",
    "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MIMB",
-   "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03385",
-   "docDate": "2026-03-11",
+   "termsUrl": "https://www.hyundaicard.com/upload/card/260420_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EC%95%84%EC%9D%B4%EC%97%A0%EB%B1%85%ED%81%AC%20%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9C.pdf",
+   "docDate": "2026-01-30",
    "annualFee": [
     {
      "brand": "국내전용",
@@ -534,28 +534,57 @@
     "국내외겸용"
    ],
    "minimumSpend": 500000,
-   "spendBasis": null,
-   "grace": null,
-   "spendExclusions": [],
-   "benefitExclusions": [],
+   "spendBasis": "전월 1일~말일 본인·가족 일시불·할부",
+   "grace": "신규 수령 등록월과 다음 달 실적 유예",
+   "spendExclusions": [
+    "카드론·현금서비스",
+    "연회비·제수수료·이자",
+    "국제브랜드·해외서비스 수수료",
+    "국세·관세·지방세·공과금",
+    "상품권 구매·선불 구매 및 충전",
+    "다른 카드 이용 금액"
+   ],
+   "benefitExclusions": [
+    "카드론·현금서비스",
+    "연회비·제수수료·이자",
+    "국제브랜드·해외서비스 수수료",
+    "국세·관세·지방세·공과금",
+    "상품권 구매·선불 구매 및 충전",
+    "전기·도시가스·관리비·임대료·자동납부 수수료",
+    "교육비·등록금·4대보험·장애인 고용 부담금",
+    "통행료·후불하이패스·고속버스",
+    "별도 현대카드 할인 및 무이자할부 적용 결제 전액"
+   ],
    "benefits": [
     {
      "label": "국내외 가맹점",
      "place": "국내외 가맹점",
-     "value": "1.5%",
+     "value": "1.5% M포인트",
      "valueType": "적립",
      "minimumSpend": 500000,
      "cap": null,
-     "capScope": null
+     "capScope": null,
+     "limits": "적립 한도 없음",
+     "conditions": [
+      "특별 적립과 중복 없음",
+      "특별 한도 초과분은 기본률"
+     ]
     },
     {
      "label": "온라인·외식·해외",
      "place": "온라인몰, 일반음식점, 해외 가맹점",
-     "value": "5%",
+     "value": "5% M포인트",
      "valueType": "적립",
      "minimumSpend": 1000000,
      "cap": null,
-     "capScope": null
+     "capScope": null,
+     "shared": "지정점·본인과 가족 합산 월 1만 M포인트",
+     "limits": "공유 월 1만 M포인트, 초과 기본 1.5%",
+     "conditions": [
+      "지정몰 공식 홈페이지·앱 직접 결제",
+      "네이버 naver.com 등록 가맹점만",
+      "쿠팡이츠·별도 PG·간편결제·키오스크 제외"
+     ]
     }
    ]
   }

@@ -14,6 +14,7 @@
   · 카드 DB(catalog-snapshot.json)에 있는 카드이고 아직 요율 모델(rewardRates)이 없다
   · 혜택 줄이 모두 금전 혜택(할인·적립·캐시백)이고 값이 `12%`처럼 단순한 비율이다
     (`최대 2만원`·`0.5~1.0%`·`1.5마일`·`리터당 60원` 같은 혼합 표기는 건너뜀)
+  · M포인트나 잔여 포인트 사용·차감을 원화 적립으로 변환하지 않는다
   · 통합 한도(shared)·건당/횟수 제한(limits)이 없다 — 영역별 한도를 따로 더하면 부풀려지기 때문
   · 한도 주기가 월(또는 없음)이다 (연·일·건 한도는 이 모델로 표현할 수 없음)
   · 실적 구간(tiers)이 있으면 **최저 구간 한도**를 씀 (화면의 '최저 실적 기준'과 같음)
@@ -68,6 +69,12 @@ def conversion_rates(card: dict):
             return None, "구분 없는 혜택 줄"
         if benefit.get("valueType") not in MONEY_TYPES:
             return None, f"금전 혜택 아님({benefit.get('valueType')})"
+        proof_text = " ".join(str(benefit.get(key) or "") for key in (
+            "group", "label", "place", "value", "limits", "conditions", "shared"))
+        if re.search(r"(?<![A-Za-z])M\s*포인트", proof_text, re.I):
+            return None, "M포인트 원화 환산 검수 필요"
+        if benefit.get("valueType") == "적립" and re.search(r"포인트\s*(?:자동\s*)?(?:사용|차감)", proof_text):
+            return None, "포인트 사용 혜택은 신규 적립이 아님"
         if benefit.get("shared"):
             return None, "통합 한도"
         if benefit.get("limits"):
@@ -147,7 +154,7 @@ def build(dry_run: bool, limit: int | None):
         if not cid or cid not in built:
             continue
         db_card = built[cid]
-        if db_card.get("rewardRates"):
+        if db_card.get("rewardRates") or any(p.get("verified") for p in db_card.get("spendingPlans") or []):
             continue  # 이미 손으로 검수한 요율 모델이 있음
         if not same_card(card, db_card):
             rejected[cid] = "카드 이름·신용/체크 불일치"

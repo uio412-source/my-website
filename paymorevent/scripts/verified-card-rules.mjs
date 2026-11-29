@@ -21,7 +21,7 @@ export function applyTermsRules(cards, {patches}) {
   if (!patches || !Object.keys(patches).length) return cards;
   return cards.map(card => {
     const patch = patches[card.id];
-    if (!patch || card.rewardRates?.length) return card;
+    if (!patch || card.rewardRates?.length || card.spendingPlans?.some(plan => plan.verified)) return card;
     return {...card, ...patch};
   });
 }
