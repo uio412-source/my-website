@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-11-29 13:51 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-11-29 13:58 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -35,6 +35,8 @@ _자동 생성 2026-11-29 13:51 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#487](https://github.com/uio412-source/my-website/pull/487) | Pickle | data: 수집 2026-11-29 (the OPUS blue 상품안내장) | 2026-11-29 13:58 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#486](https://github.com/uio412-source/my-website/pull/486) | Pickle | docs: 수집 2026-11-29 7차 반영 — 대기열·Pickle 기록·공용 현황판 동기화 | 2026-11-29 13:54 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#485](https://github.com/uio412-source/my-website/pull/485) | Pickle | data: 수집 2026-11-29 (카드의정석2 상품안내장) | 2026-11-29 13:51 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#484](https://github.com/uio412-source/my-website/pull/484) | Pickle | data: 수집 2026-11-29 (ALL 우리카드 Premium 상품안내장) | 2026-11-29 13:49 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#483](https://github.com/uio412-source/my-website/pull/483) | Pickle | data: 수집 2026-11-29 (ROYAL BLUE MILEAGE 상품안내장) | 2026-11-29 13:46 | 1파일 · data/inbox/card-terms 1 | 머지 |
@@ -58,8 +60,6 @@ _자동 생성 2026-11-29 13:51 KST · `python tools/data/agent_sync.py` · 기�
 | [#465](https://github.com/uio412-source/my-website/pull/465) | Pickle | data: 수집 2026-11-29 (iM 똑디·그린카드·단디그린 3종) | 2026-11-29 13:02 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#464](https://github.com/uio412-source/my-website/pull/464) | Pickle | data: 수집 2026-11-29 (iM 체크카드 3종) | 2026-11-29 13:01 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#463](https://github.com/uio412-source/my-website/pull/463) | Pickle | data: 수집 2026-11-29 (iM GREIT·트래블·대백 3종) | 2026-11-29 13:00 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#462](https://github.com/uio412-source/my-website/pull/462) | Pickle | data: 수집 2026-11-29 (경남은행 잔여 상품설명서 5종) | 2026-11-29 12:58 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#461](https://github.com/uio412-source/my-website/pull/461) | Pickle | docs: 수집 2026-11-29 5차 반영 — 대기열·Pickle 기록·공용 현황판 동기화 | 2026-11-29 12:54 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -78,7 +78,7 @@ _열린 PR이 없습니다._
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
 - **다음 시작점** — cards `ibk-225021` · brandPrograms `shinhan-mastercard-titanium`
-- **남은 카드** 330 / 1463종 · **브랜드 프로그램** todo 45 · valet-only 3 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 14 / 30곳
+- **남은 카드** 329 / 1463종 · **브랜드 프로그램** todo 45 · valet-only 3 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 14 / 30곳
 - **최근 수집일** — card-terms 2026-11-29 · brand-services 2026-11-28 · card-events 2026-11-29 · hotel-events 없음 · travel-events 2026-11-29 · card-products 2026-11-29
 
 ### 에이전트별 마지막 반영
@@ -87,13 +87,13 @@ _열린 PR이 없습니다._
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #472 fix: iM뱅크 현대카드 월 한도·M포인트 피킹률 정정 | 2026-11-29 13:09 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #485 data: 수집 2026-11-29 (카드의정석2 상품안내장) | 2026-11-29 13:51 | 110건 |
+| Pickle | `data/agent-notes/pickle.json` | #487 data: 수집 2026-11-29 (the OPUS blu… | 2026-11-29 13:58 | 109건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 114건
+### 다시 볼 것 (open) — 113건
 
 - **2026-11-29 · Pickle · hyundai-kale2t2·kale2t3 대한항공카드 120·300**
   - 사유: 카드가 연결한 문서(c=03210·03211)가 상품설명서가 아니라 'Mastercard 프리미엄서비스 안내'(국내 공항 라운지 연 2회)임
@@ -369,9 +369,6 @@ _열린 PR이 없습니다._
 - **- · Pickle · suhyup-956 The Aureum(더 아우름) 카드**
   - 사유: 카드 상세에서 주요혜택(프리미엄 바우처 4종·라이프스타일 패키지 5%·월 통합 한도 5천/1.5만/4.5만원)·심의필 2026-C1h-17196(유효 2026.11.20~2027.11.19)은 확인했으나 카드 상세 어디에도 연회비 금액이 없고 상품약관 PDF(product_info_*)가 이미지 2쪽(텍스트 0자)이라 연회비 미확인
   - 재시도: 상품(약관)공시실(PBM00248)에서 연회비 표가 있는 판본을 찾거나 PDF를 이미지 렌더해 판독한 뒤 card-terms로 담기
-- **- · Pickle · the OPUS blue(woori-500049) 상품설명서(2026.10.30)**
-  - 사유: RAONKUPLOAD 전송 창(38%)까지만 뜨고 downloads/에 파일이 저장되지 않음(카드의정석2는 1~2분 뒤 저장됨)
-  - 재시도: 다운로드 클릭 후 전송이 끝날 때까지 기다렸다가(다른 카드 팝업을 열어 페이지 이벤트를 발생시키면 저장됨) 파일 확인, 안 되면 다시 클릭
 - **- · Pickle · 롯데카드 59종(lotte-*)**
   - 사유: LPCDADB_V100.lc 정적 HTML에는 카드 요약만 있고 '카드혜택' 탭 내용(혜택표·실적·제외)은 탭 클릭 시 JS로 붙는다(전월·제외 문자열 0건, m.lottecard도 동일)
   - 재시도: 브라우저로 혜택 탭을 열어 읽거나, 탭 ajax 주소를 네트워크 응답에서 확보
@@ -486,7 +483,7 @@ _열린 PR이 없습니다._
   - 사유: 같은 표기 불일치(1.4·1.5천원 vs 기본+제휴 합계)
   - 대신 이렇게: 합계 기준(4,100·4,200원)으로 기재, 카드사 확인 필요
 
-### 해결됨 (resolved) — 8건
+### 해결됨 (resolved) — 9건
 
 - **2026-11-26 · Pickle · 발레파킹 서울 호텔 이름 표기 불일치 3곳(노보텔 앰배서더 서울 용산·노보텔 스위트 앰배서더 서울 용산·이비스 스타일 앰배서더 서울 용산)**
   - 사유: #128 배포 로그에서 hotels/valet.json에 없는 표기로 나와 호텔 연결 실패
@@ -519,6 +516,10 @@ _열린 PR이 없습니다._
   - 사유: Claude 세션에서 shinhancard.com은 Bash curl 프록시 403, WebFetch는 권한 요청 시간 초과. 신한 프리미엄 카드 상세에는 상품설명서 PDF 링크가 없고 브랜드 가이드 PDF(pconts/download/card/MO_26_*)만 있음
   - 해결 방법: 브라우저가 있는 에이전트(Pickle)가 상세 페이지 본문(심의필 날짜)으로 옮기거나, 상품공시실에서 상품설명서 PDF 확인
   - 참고: 2026-11-27 Claude 2차 — shinhancard.com 상세 페이지 WebFetch로 읽힘(심의필 2026.09.17·2026.08.21)
+- **- · Pickle · the OPUS blue(woori-500049) 상품설명서(2026.10.30)**
+  - 사유: RAONKUPLOAD 전송 창(38%)까지만 뜨고 downloads/에 파일이 저장되지 않음(카드의정석2는 1~2분 뒤 저장됨)
+  - 해결 방법: 다운로드 클릭 후 전송이 끝날 때까지 기다렸다가(다른 카드 팝업을 열어 페이지 이벤트를 발생시키면 저장됨) 파일 확인, 안 되면 다시 클릭
+  - 참고: PR #487
 
 ## 5. 기록하는 법 — `data/agent-notes/<내 파일>.json`
 
