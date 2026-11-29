@@ -1,0 +1,319 @@
+{
+ "type": "card-terms",
+ "issuer": "SC제일은행",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": null,
+   "queueKey": "sc-4420",
+   "name": "신세계이마트 SC제일은행 삼성카드 2",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.standardchartered.co.kr/np/kr/pl/cd/CardDetail.jsp?cardKind=1&id=4420",
+   "termsUrl": "https://www.standardchartered.co.kr/hp/file/ap/pd/1218273_S_ShinsegaeEmart.pdf",
+   "docDate": "2016-07-19",
+   "annualFee": [
+    {
+     "brand": "해외겸용",
+     "amount": 20000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 18000
+    }
+   ],
+   "brands": [
+    "해외겸용",
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월(1일~말일) 일시불·할부 이용금액(대중교통·자동결제 이동통신요금 제외)",
+   "grace": "발급월+1개월까지 전월 이용금액 관계없이 제공",
+   "spendExclusions": [
+    "대중교통요금",
+    "자동결제 이동통신요금",
+    "법인공용카드",
+    "국세·지방세·공과금",
+    "대학 등록금",
+    "선불카드 충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "삼성카드 다른 할인과 중복 불가(할인 큰 금액만 적용)"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "쇼핑",
+     "label": "신세계백화점",
+     "place": "신세계백화점",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "이용실적에 따라 전자할인쿠폰 월 2~5매",
+     "conditions": [
+      "정상가 상품만, 식품관·일부 매장 제외"
+     ]
+    },
+    {
+     "group": "마트",
+     "label": "이마트",
+     "place": "이마트 전점",
+     "value": "6,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 6000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1회",
+     "conditions": [
+      "건별 10만원 이상 결제",
+      "전월 이마트 일시불·할부 20만원 이상"
+     ]
+    },
+    {
+     "group": "포인트",
+     "label": "신세계·이마트 포인트",
+     "place": "신세계백화점 1,000원당 5P, 신세계몰 7P, 이마트 1P, 이마트몰 7P",
+     "value": "0.1~0.7%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "1,000원 단위 적립",
+      "일부 임대매장·일부 상품 제외"
+     ]
+    },
+    {
+     "group": "주차",
+     "label": "신세계백화점 무료주차권",
+     "place": "신세계백화점",
+     "value": "월 2매",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "월 2매",
+     "conditions": [
+      "명세서 동봉, 이메일 명세서는 출력 이용"
+     ]
+    },
+    {
+     "group": "교통·통신",
+     "label": "대중교통·이동통신요금",
+     "place": "택시·버스(시외·고속 제외)·지하철, SKT·KT·LG U+ 자동결제",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 4000
+      },
+      {
+       "spend": 600000,
+       "cap": 8000
+      },
+      {
+       "spend": 900000,
+       "cap": 12000
+      }
+     ],
+     "cap": null,
+     "capScope": null,
+     "shared": "교통·통신 통합 한도",
+     "limits": null,
+     "conditions": [
+      "교통 6천원·통신 6천원 각각 한도(구간별 합계 4천/8천/1만2천원)"
+     ]
+    },
+    {
+     "group": "적립",
+     "label": "패션·커피·레스토랑 등 빅포인트",
+     "place": "8SECONDS·유니클로·자라·망고 5%, 커피·제과·편의점 3%, 음식점·백화점·온라인쇼핑·해외·주유 1%",
+     "value": "1~5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "적립한도 없음",
+     "conditions": [
+      "스타벅스 상품권 구매·선불카드 충전 제외"
+     ]
+    },
+    {
+     "group": "문화",
+     "label": "웰컴 기프트 롯데시네마",
+     "place": "롯데시네마 현장결제·홈페이지·앱 예매",
+     "value": "9,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 9000,
+     "capScope": "건",
+     "shared": null,
+     "limits": "연 2회",
+     "conditions": [
+      "발급 첫 해 누적 50만원 도달 이후, 이후 직전 1년 300만원 이상"
+     ]
+    },
+    {
+     "group": "문화",
+     "label": "롯데시네마 동반 1인",
+     "place": "롯데시네마",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "일 1회·월 5회·연 12회",
+     "conditions": [
+      "직전 3개월 월평균 30만원 이상",
+      "티켓 1매 6,000원 이상, 2매 이상 결제",
+      "스페셜 상영관은 할인한도 4,500원"
+     ]
+    },
+    {
+     "group": "생활",
+     "label": "삼성전자서비스센터 A/S",
+     "place": "삼성전자서비스센터",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1회",
+     "conditions": []
+    },
+    {
+     "group": "레저",
+     "label": "놀이공원·워터파크",
+     "place": "에버랜드·롯데월드·서울랜드 등 자유이용권",
+     "value": "30~50%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "현장 매표소 정상가 결제"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "sc-4753",
+   "name": "SC제일은행 글로벌 삼성체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.standardchartered.co.kr/np/kr/pl/cd/CardDetail.jsp?cardKind=2&id=4753",
+   "termsUrl": "https://www.standardchartered.co.kr/hp/file/ap/pd/1218278_S_ch_Global.pdf",
+   "docDate": "2018-02-21",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    },
+    {
+     "brand": "UnionPay",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "UnionPay"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월(1일~말일) 이용금액(승인일 기준, 일부 해외·무승인 결제는 매출전표 접수일 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국내외 CD/ATM 인출금액",
+    "국민연금·건강보험·고용보험·산재보험료",
+    "국세·지방세·공과금",
+    "대학 등록금",
+    "대중교통·택시·고속버스",
+    "고속도로 통행료",
+    "선불카드 충전"
+   ],
+   "benefitExclusions": [
+    "삼성카드 다른 캐시백과 중복 불가(큰 금액만 적용)"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "캐시백",
+     "label": "해외 가맹점",
+     "place": "해외 국제브랜드(Mastercard·UnionPay) 가맹점",
+     "value": "2%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 50000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "1회당 1만원·월 5만원",
+     "conditions": [
+      "전월 이용금액 30만원 이상",
+      "캐시백은 매월 15일(영업일) 결제계좌 입금",
+      "호텔·렌터카·셀프주유소 등 일부 업종 제한"
+     ]
+    },
+    {
+     "group": "캐시백",
+     "label": "해외 CD/ATM 인출수수료",
+     "place": "해외 Mastercard·UnionPay CD/ATM",
+     "value": "US$3",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "월 3회·연 12회",
+     "conditions": [
+      "건별 인출수수료 US$3 캐시백",
+      "본인 명의 SC제일은행 계좌 연결 시"
+     ]
+    },
+    {
+     "group": "캐시백",
+     "label": "국내 가맹점",
+     "place": "국내 가맹점",
+     "value": "0.2%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "캐시백 한도 없음",
+     "conditions": [
+      "전월 이용금액 관계없이",
+      "국민연금·보험료·국세·공과금·대학 등록금·대중교통·선불카드 충전 제외"
+     ]
+    }
+   ]
+  }
+ ]
+}
