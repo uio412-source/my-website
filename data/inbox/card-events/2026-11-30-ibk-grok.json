@@ -1,0 +1,52 @@
+{
+  "type": "card-events",
+  "issuer": "IBK기업은행",
+  "collectedAt": "2026-11-30",
+  "collector": "Grok",
+  "listUrls": [
+    "https://www.ibk.co.kr/event/ingListEvent.ibk?pageId=CM01060100"
+  ],
+  "events": [
+    {
+      "id": "ibk-202607-direct-auto-cashback",
+      "kind": "card",
+      "title": "IBK카드 다이렉트 오토캐시백",
+      "summary": "신차·중고차 카드 구매 시 최대 1.9% 캐시백",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-07-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": true,
+      "cards": [],
+      "conditions": [
+        "IBK 개인 신용카드로 신차·중고차 구매(법인·가족카드 제외), 카드 승인일 기준",
+        "1천만원 이상 1.6%, 4천만원 이상 1.8%, 7천만원 이상 1.9%",
+        "오토캐시백 신청→가상계좌 선입금→자동차 카드결제, 5영업일 이내 결제계좌로 입금",
+        "신청: i-ONE뱅크·IBK카드앱·인터넷뱅킹·영업점·고객센터 1566-2566",
+        "예산 소진 시 조기 종료"
+      ],
+      "url": "https://www.ibk.co.kr/event/ingDetailEvent.ibk?evnt_srno=103617&evnt_dscd=H&pageId=CM01060100",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "ibk-202601-narasarang-socar-50",
+      "kind": "card",
+      "title": "IBK나라사랑카드 X SOCAR 50% 할인",
+      "summary": "쏘카 4시간 이상 대여 50% 할인 쿠폰",
+      "category": "기타",
+      "startsAt": "2026-01-05",
+      "endsAt": "2026-12-31",
+      "entryRequired": false,
+      "cards": [
+        "IBK나라사랑카드"
+      ],
+      "conditions": [
+        "IBK나라사랑카드 보유자(신규·재발급·갱신발급 포함)",
+        "SOCAR 4시간 이상 차량 대여 시 50% 할인 쿠폰 지급"
+      ],
+      "url": "https://www.ibk.co.kr/event/ingDetailEvent.ibk?evnt_srno=103560&evnt_dscd=H&pageId=CM01060100",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    }
+  ]
+}

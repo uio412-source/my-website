@@ -1,0 +1,1216 @@
+{
+ "type": "card-terms",
+ "issuer": "우체국예금",
+ "collectedAt": "2026-11-30",
+ "collector": "Grok",
+ "cards": [
+  {
+   "cardId": "post-650110242401",
+   "queueKey": "post-650110242401",
+   "name": "우체국 LUCK-KEY 체크카드(기본형)(비교통)(MASTER)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=650110242401",
+   "termsUrl": null,
+   "docDate": "2025-06-18",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": null
+    }
+   ],
+   "brands": [
+    "Mastercard"
+   ],
+   "minimumSpend": 100000,
+   "spendBasis": "전월 1일~말일 국내 이용금액",
+   "grace": "발급월 포함 다음 달 말일까지 실적 미달이어도 혜택(최대 5천원)",
+   "spendExclusions": [
+    "상품권(기프트카드) 구매",
+    "선불카드·선불교통·포인트 구매·충전",
+    "제세공과금",
+    "대학등록금",
+    "현금카드",
+    "해외 이용액",
+    "아파트관리비",
+    "도시가스",
+    "전기요금",
+    "4대 보험",
+    "초중고 학교납입금",
+    "사립유치원 교육경비",
+    "할인(캐시백) 적용 원매출"
+   ],
+   "benefitExclusions": [
+    "상품권(기프트카드)·선불카드·선불교통·포인트 구매·충전",
+    "해외 이용액"
+   ],
+   "benefits": [
+    {
+     "label": "편의점",
+     "place": "CU·GS25·세븐일레븐·이마트24",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 100000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 5천·1만·1.5만원(전월 10·30·50만원)",
+     "conditions": [
+      "건당 5천원 이상",
+      "현장 결제만"
+     ]
+    },
+    {
+     "label": "간편결제",
+     "place": "삼성페이·네이버페이·카카오페이·토스페이",
+     "value": "7%",
+     "valueType": "캐시백",
+     "minimumSpend": 100000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 5천·1만·1.5만원(전월 10·30·50만원)",
+     "conditions": [
+      "건당 7천원 이상",
+      "편의점·간편식·커피·힐링·열공 영역도 간편결제로 내면 간편결제로 분류"
+     ]
+    },
+    {
+     "label": "간편식",
+     "place": "맥도날드·롯데리아·버거킹·써브웨이",
+     "value": "7%",
+     "valueType": "캐시백",
+     "minimumSpend": 100000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 5천·1만·1.5만원(전월 10·30·50만원)",
+     "conditions": [
+      "건당 7천원 이상",
+      "현장 결제·브랜드 공식앱 결제"
+     ]
+    },
+    {
+     "label": "커피",
+     "place": "메가MGC·컴포즈·빽다방·이디야·공차",
+     "value": "7%",
+     "valueType": "캐시백",
+     "minimumSpend": 100000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 5천·1만·1.5만원(전월 10·30·50만원)",
+     "conditions": [
+      "건당 7천원 이상",
+      "현장 결제·브랜드 공식앱 결제(공차는 현장만)"
+     ]
+    },
+    {
+     "label": "힐링",
+     "place": "카카오톡 선물하기(배송상품)·철도승차권(KORAIL·SR)·인생네컷·포토이즘·포토시그니처·하루필름",
+     "value": "7%",
+     "valueType": "캐시백",
+     "minimumSpend": 100000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 5천·1만·1.5만원(전월 10·30·50만원)",
+     "conditions": [
+      "건당 1만원 이상",
+      "상품권·교환권 제외, 셀프스튜디오는 현장 결제만"
+     ]
+    },
+    {
+     "label": "열공",
+     "place": "학원(예체능·외국어·보습)·문구용품 업종",
+     "value": "7%",
+     "valueType": "캐시백",
+     "minimumSpend": 100000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 5천·1만·1.5만원(전월 10·30·50만원)",
+     "conditions": [
+      "건당 1만원 이상",
+      "현장 결제만"
+     ]
+    },
+    {
+     "label": "보험",
+     "place": "우체국예금 제휴보험 3종(청년우대형) 1년",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "고객당 최초 1회",
+     "conditions": [
+      "신규 발급 고객(보험나이 20~34세)이 우체국에 가입동의서 제출"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "post-myallday",
+   "queueKey": "post-myallday",
+   "name": "우체국 MY ALL DAY 체크카드(MASTER)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=650110700101",
+   "termsUrl": null,
+   "docDate": "2026-08-12",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": null
+    }
+   ],
+   "brands": [
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 국내 이용금액",
+   "grace": "예금실적 2개 충족 시 전월 30만원 미만이어도 1.5만원 한도",
+   "spendExclusions": [
+    "상품권(기프트카드) 구매",
+    "선불카드·선불교통·포인트 구매·충전",
+    "제세공과금",
+    "대학등록금",
+    "현금카드",
+    "해외 이용액",
+    "아파트관리비",
+    "도시가스",
+    "전기요금",
+    "4대 보험",
+    "초중고 학교납입금",
+    "사립유치원 교육경비",
+    "할인(캐시백) 적용 원매출"
+   ],
+   "benefitExclusions": [
+    "상품권(기프트카드)·선불카드·선불교통·포인트 구매·충전",
+    "해외 이용액"
+   ],
+   "benefits": [
+    {
+     "label": "외식",
+     "place": "음식점(11~14시 승인)·카페·베이커리(메가커피·컴포즈·빽다방·이디야·투썸·폴바셋·스타벅스·파리바게뜨·뚜레쥬르 등)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1만·1.5만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "건당 1만5천원 이상, 통합 월 3회",
+      "주점 업종 제외"
+     ]
+    },
+    {
+     "label": "건강",
+     "place": "병원·의원·치과·한의원·약국·한약방·안경점 업종",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1만·1.5만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "건당 2만원 이상, 통합 월 3회",
+      "산후조리원·동물병원 등 제외"
+     ]
+    },
+    {
+     "label": "운동",
+     "place": "헬스클럽·골프장·수영장·당구장·테니스장·볼링장·스포츠레저용품 업종",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1만·1.5만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "건당 3만원 이상, 통합 월 3회"
+     ]
+    },
+    {
+     "label": "여가",
+     "place": "NOL티켓·티켓링크·미용실·피부미용실·사우나 업종",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1만·1.5만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "건당 3만원 이상, 통합 월 3회"
+     ]
+    },
+    {
+     "label": "여행",
+     "place": "관광여행·국내숙박·여객선·렌터카·항공사 업종",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1만·1.5만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "건당 3만원 이상, 통합 월 3회",
+      "예약대행·PG 결제 제외"
+     ]
+    },
+    {
+     "label": "쇼핑",
+     "place": "이마트·롯데마트·하나로마트·GS더프레시·롯데슈퍼·이마트에브리데이·CU·GS25·이마트24·세븐일레븐·다이소·올리브영",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1만·1.5만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "건당 3만원 이상, 통합 월 3회",
+      "현장 결제만"
+     ]
+    },
+    {
+     "label": "우체국",
+     "place": "우체국쇼핑·인터넷우체국·우편요금·EMS",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1만·1.5만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "건당 5천원 이상, 통합 월 3회"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "post-mytype-t",
+   "queueKey": "post-mytype-t",
+   "name": "우체국 MY-TYPE 체크카드_T(VISA)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=660110651201",
+   "termsUrl": null,
+   "docDate": "2026-04-20",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 국내 이용금액",
+   "grace": "발급월 포함 다음 달 말일까지 실적 미달이어도 혜택(최대 1만8천원)",
+   "spendExclusions": [
+    "상품권(기프트카드) 구매",
+    "선불카드·선불교통·포인트 구매·충전",
+    "제세공과금",
+    "대학등록금",
+    "현금카드",
+    "해외 이용액",
+    "아파트관리비",
+    "도시가스",
+    "전기요금",
+    "4대 보험",
+    "초중고 학교납입금",
+    "사립유치원 교육경비",
+    "할인(캐시백) 적용 원매출"
+   ],
+   "benefitExclusions": [
+    "상품권(기프트카드)·선불카드·선불교통·포인트 구매·충전",
+    "해외 이용액"
+   ],
+   "benefits": [
+    {
+     "label": "통신",
+     "place": "SKT·KT·LGU+ 이동통신요금 자동납부",
+     "value": "3,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "기본 6천·1만원(30·50만원)",
+     "conditions": [
+      "건당 5만원 이상 정기결제, 통합 월 1회"
+     ],
+     "group": "기본"
+    },
+    {
+     "label": "약국·보험",
+     "place": "약국·우체국보험·생명보험·손해보험 업종",
+     "value": "7%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 4000,
+     "capScope": "월",
+     "shared": "기본 6천·1만원(30·50만원)",
+     "conditions": [
+      "건당 1만원 이상"
+     ],
+     "group": "기본"
+    },
+    {
+     "label": "공과금",
+     "place": "아파트관리비·도시가스·전기요금 자동납부",
+     "value": "3,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "기본 6천·1만원(30·50만원)",
+     "conditions": [
+      "건당 5만원 이상 자동납부, 통합 월 1회"
+     ],
+     "group": "기본"
+    },
+    {
+     "label": "외식(활동형)",
+     "place": "음식점(11~14시)·아웃백·VIPS·애슐리·온더보더·매드포갈릭",
+     "value": "7%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "선택Ⅰ 활동형 1만원",
+     "conditions": [
+      "선택Ⅰ 활동형/일상형 중 택1",
+      "건당 1만원 이상, 주점 제외"
+     ],
+     "group": "선택Ⅰ"
+    },
+    {
+     "label": "문화(활동형)",
+     "place": "골프장·볼링장·CGV·메가박스·롯데시네마·NOL티켓·티켓링크",
+     "value": "7%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "선택Ⅰ 활동형 1만원",
+     "conditions": [
+      "건당 1만원 이상",
+      "대행업체 영화 예매 제외"
+     ],
+     "group": "선택Ⅰ"
+    },
+    {
+     "label": "배달(일상형)",
+     "place": "배달의민족·요기요·쿠팡이츠(공식 홈페이지·앱)",
+     "value": "7%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "선택Ⅰ 일상형 1만원",
+     "conditions": [
+      "건당 1만원 이상"
+     ],
+     "group": "선택Ⅰ"
+    },
+    {
+     "label": "편의점·커피(일상형)",
+     "place": "CU·GS25·이마트24·세븐일레븐·스타벅스·투썸플레이스·파스쿠찌·메가MGC",
+     "value": "7%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "선택Ⅰ 일상형 1만원",
+     "conditions": [
+      "건당 1만원 이상",
+      "편의점 현장, 커피 현장·자체앱"
+     ],
+     "group": "선택Ⅰ"
+    },
+    {
+     "label": "멤버십·OTT(계획형)",
+     "place": "네이버플러스·쿠팡와우·컬리 멤버십·유튜브프리미엄·넷플릭스·디즈니플러스·웨이브·티빙",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "선택Ⅱ 계획형 1만원",
+     "conditions": [
+      "선택Ⅱ 계획형/힐링형 중 택1",
+      "OTT는 PC 웹 건당 7천원 이상 정기결제, 인앱 제외"
+     ],
+     "group": "선택Ⅱ"
+    },
+    {
+     "label": "운동·교육(계획형)",
+     "place": "헬스클럽·수영장·테니스장·어학시험 응시료·외국어학원·교보문고·알라딘",
+     "value": "7%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "선택Ⅱ 계획형 1만원",
+     "conditions": [
+      "건당 3만원 이상"
+     ],
+     "group": "선택Ⅱ"
+    },
+    {
+     "label": "여행(힐링형)",
+     "place": "관광여행·국내숙박·면세점 업종",
+     "value": "7%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "선택Ⅱ 힐링형 1만원",
+     "conditions": [
+      "건당 5만원 이상",
+      "예약대행·PG 결제 제외"
+     ],
+     "group": "선택Ⅱ"
+    },
+    {
+     "label": "미용·쇼핑(힐링형)",
+     "place": "미용·이용 업종·올리브영(온라인)·네이버플러스스토어·오늘의집·에이블리·지그재그",
+     "value": "7%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "선택Ⅱ 힐링형 1만원",
+     "conditions": [
+      "건당 3만원 이상"
+     ],
+     "group": "선택Ⅱ"
+    }
+   ]
+  },
+  {
+   "cardId": "post-650103500101",
+   "queueKey": "post-650103500101",
+   "name": "우체국 多Dream 체크카드(MASTER)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=650103500101",
+   "termsUrl": null,
+   "docDate": "2026-05-11",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 국내 이용금액(알뜰폰 통신료 혜택에만 적용)",
+   "grace": null,
+   "spendExclusions": [
+    "교통·현금카드 이용액",
+    "해외 이용액",
+    "후불교통 등 신용카드 결제액",
+    "알뜰폰 통신료"
+   ],
+   "benefitExclusions": [
+    "교통·현금카드 이용액",
+    "제세공과금",
+    "후불교통 등 신용카드 이용액",
+    "해외 이용액"
+   ],
+   "benefits": [
+    {
+     "label": "기본 적립",
+     "place": "국내 전 가맹점",
+     "value": "0.3%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "전월실적·한도 없음",
+     "conditions": [
+      "제세공과금·알뜰폰 통신사·우체국창구·인터넷우체국·우체국쇼핑 제외"
+     ]
+    },
+    {
+     "label": "통신",
+     "place": "알뜰폰 통신사(우체국알뜰폰·알뜰폰허브 입점사) 자동이체",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "카드 실적 월 7천P",
+     "conditions": [
+      "전월실적 10만원 이상(알뜰폰 통신료 제외)"
+     ]
+    },
+    {
+     "label": "우체국",
+     "place": "우체국창구·인터넷우체국·우체국쇼핑",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "카드 실적 월 7천P",
+     "conditions": [
+      "전월실적 조건 없음"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "post-660109442101",
+   "queueKey": "post-660109442101",
+   "name": "우체국 개이득 체크카드(교통)(VISA)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://mall.epostbank.go.kr/SPCDCI0000.do?gds_cd=660109442101",
+   "termsUrl": null,
+   "docDate": "2026-05-11",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 국내 이용금액(OTT·패션·멤버십 캐시백에만 적용)",
+   "grace": "발급월 포함 다음 달 말일까지 실적 미달이어도 특정업종 캐시백",
+   "spendExclusions": [
+    "선불교통 구매·충전",
+    "대학등록금",
+    "상품권 구입·충전",
+    "현금카드",
+    "해외 이용액",
+    "OTT·패션·멤버십 할인적용 원매출",
+    "제세공과금(온라인·모바일 납부는 포함될 수 있음)"
+   ],
+   "benefitExclusions": [
+    "선불교통 구매·충전",
+    "제세공과금",
+    "대학등록금",
+    "상품권 구입·충전",
+    "현금카드",
+    "해외 이용액"
+   ],
+   "benefits": [
+    {
+     "label": "기본 캐시백",
+     "place": "국내 전 가맹점",
+     "value": "0.3%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "전월실적·한도 없음",
+     "conditions": [
+      "OTT·패션·멤버십 이용금액 제외(30% 캐시백과 중복 불가)"
+     ]
+    },
+    {
+     "label": "OTT",
+     "place": "유튜브프리미엄·넷플릭스·웨이브·티빙·디즈니플러스",
+     "value": "30%",
+     "valueType": "캐시백",
+     "minimumSpend": 100000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "OTT·패션·멤버십 월 1만원",
+     "conditions": [
+      "건당 7천원 이상 공식 홈페이지 정기결제",
+      "모바일 앱·앱마켓·통신요금 합산·간편결제 제외"
+     ]
+    },
+    {
+     "label": "패션",
+     "place": "무신사·지그재그·W컨셉·브랜디",
+     "value": "30%",
+     "valueType": "캐시백",
+     "minimumSpend": 100000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "OTT·패션·멤버십 월 1만원",
+     "conditions": [
+      "건당 3만원 이상 공식 홈페이지(앱) 결제",
+      "간편결제 제외, 무신사는 오프라인 매장 포함"
+     ]
+    },
+    {
+     "label": "멤버십",
+     "place": "네이버플러스·쿠팡로켓와우",
+     "value": "30%",
+     "valueType": "캐시백",
+     "minimumSpend": 100000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "OTT·패션·멤버십 월 1만원",
+     "conditions": [
+      "공식 홈페이지(앱) 정기결제"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "post-allpass",
+   "queueKey": "post-allpass",
+   "name": "우체국 건설올패스 전자카드(비교통)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=600108242401",
+   "termsUrl": null,
+   "docDate": "2026-05-11",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": null
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 국내 이용금액",
+   "grace": "발급월 포함 다음 달 말일까지 최소 구간 혜택",
+   "spendExclusions": [
+    "제세공과금",
+    "대학등록금",
+    "상품권·선불카드·기프트카드 구매·충전",
+    "현금카드",
+    "해외 이용액"
+   ],
+   "benefitExclusions": [
+    "제세공과금",
+    "대학등록금",
+    "상품권·선불카드·기프트카드 구매·충전",
+    "현금카드",
+    "해외 이용액"
+   ],
+   "benefits": [
+    {
+     "label": "병원·약국",
+     "place": "종합병원·병원·한방병원·치과병원·의원·한의원·치과의원·약국",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": null,
+     "shared": "월 캐시백 한도",
+     "limits": "통합 5천·1만·1.5만원(전월 20·50·80만원)",
+     "conditions": [
+      "건당 2만원 이상, 병의원·약국 합산 월 1회",
+      "조산원·산후조리원·동물병원·건강진단·한약방 제외"
+     ]
+    },
+    {
+     "label": "통신",
+     "place": "SKT·KT·LGU+ 통신료",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": null,
+     "shared": "월 캐시백 한도",
+     "limits": "통합 5천·1만·1.5만원(전월 20·50·80만원)",
+     "conditions": [
+      "월 1회"
+     ]
+    },
+    {
+     "label": "요식",
+     "place": "모든 음식점(한식·일식·중식·양식·스낵·위탁급식)",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": null,
+     "shared": "월 캐시백 한도",
+     "limits": "통합 5천·1만·1.5만원(전월 20·50·80만원)",
+     "conditions": [
+      "건당 3만원 이상, 월 2회",
+      "주점·칵테일바 제외"
+     ]
+    },
+    {
+     "label": "편의점",
+     "place": "GS25·CU·이마트24",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": null,
+     "shared": "월 캐시백 한도",
+     "limits": "통합 5천·1만·1.5만원(전월 20·50·80만원)",
+     "conditions": [
+      "건당 1만원 이상, 월 3회"
+     ]
+    },
+    {
+     "label": "숙박",
+     "place": "호텔·콘도·기타 숙박업 업종",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": null,
+     "shared": "월 캐시백 한도",
+     "limits": "통합 5천·1만·1.5만원(전월 20·50·80만원)",
+     "conditions": [
+      "건당 5만원 이상, 월 1회",
+      "예약대행·PG 결제 제외"
+     ]
+    },
+    {
+     "label": "우체국",
+     "place": "우체국요금·인터넷우체국·우체국쇼핑·EMS",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": null,
+     "shared": "월 캐시백 한도",
+     "limits": "통합 5천·1만·1.5만원(전월 20·50·80만원)",
+     "conditions": []
+    },
+    {
+     "label": "해외 ATM",
+     "place": "해외 CD/ATM 현금인출 수수료($3)",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 3회",
+     "conditions": [
+      "선지급 후 다음 달 계좌로 환급"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "post-650108600101",
+   "queueKey": "post-650108600101",
+   "name": "우체국 행福한 체크카드(MASTER)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=650108600101",
+   "termsUrl": null,
+   "docDate": "2026-05-11",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 국내 이용금액",
+   "grace": "발급월 포함 다음 달 말일까지 일반 5천원·우체국 1만2천원",
+   "spendExclusions": [
+    "교통카드·현금카드 이용액",
+    "후불교통 등 신용카드 이용액",
+    "해외 이용액",
+    "우편서비스 이용액(우체국 서비스 실적에서만)"
+   ],
+   "benefitExclusions": [
+    "상품권·기프트카드·선불카드 구매·충전",
+    "해외 이용액",
+    "후불교통 등 신용카드 이용액"
+   ],
+   "benefits": [
+    {
+     "label": "병원·약국",
+     "place": "종합병원·병원·한방병원·치과병원·의원·한의원·치과의원·약국",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "shared": "일반서비스 한도",
+     "limits": "통합 5천·1만·2만원(전월 30·50·100만원)",
+     "conditions": [
+      "병·의원·약국 합산 월 4회",
+      "조산원·산후조리원·동물병원·건강진단·한약방 제외"
+     ]
+    },
+    {
+     "label": "학원",
+     "place": "예체능학원·외국어학원·보습학원",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "shared": "일반서비스 한도",
+     "limits": "통합 5천·1만·2만원(전월 30·50·100만원)",
+     "conditions": [
+      "온라인 결제 제외"
+     ]
+    },
+    {
+     "label": "대형마트",
+     "place": "이마트·홈플러스·롯데마트",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "shared": "일반서비스 한도",
+     "limits": "통합 5천·1만·2만원(전월 30·50·100만원)",
+     "conditions": [
+      "월 2회",
+      "온라인·상품권·SSM 제외"
+     ]
+    },
+    {
+     "label": "문화",
+     "place": "인터파크·YES24 온라인 공연 예매",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "shared": "일반서비스 한도",
+     "limits": "통합 5천·1만·2만원(전월 30·50·100만원)",
+     "conditions": []
+    },
+    {
+     "label": "우편",
+     "place": "우편·소포·EMS·우표 구매 등 우편서비스",
+     "value": "12%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "shared": "우체국서비스 한도",
+     "limits": "월 1만2천원(전월 30만원 이상)",
+     "conditions": []
+    },
+    {
+     "label": "우체국쇼핑",
+     "place": "우체국쇼핑",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "shared": "우체국서비스 한도",
+     "limits": "월 1만2천원(전월 30만원 이상)",
+     "conditions": []
+    }
+   ]
+  },
+  {
+   "cardId": "post-anywhere-plus",
+   "queueKey": "post-anywhere-plus",
+   "name": "우체국 어디서나plus 체크카드(비교통)(VISA)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=660110342401",
+   "termsUrl": null,
+   "docDate": "2025-10-14",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 국내 이용금액",
+   "grace": "발급월 포함 다음 달 말일까지 실적 미달이어도 혜택(최대 1만2천원)",
+   "spendExclusions": [
+    "상품권(기프트카드) 구매",
+    "선불카드·선불교통·포인트 구매·충전",
+    "제세공과금",
+    "대학등록금",
+    "현금카드",
+    "해외 이용액",
+    "아파트관리비",
+    "도시가스",
+    "전기요금",
+    "4대 보험",
+    "초중고 학교납입금",
+    "사립유치원 교육경비",
+    "할인(캐시백) 적용 원매출",
+    "후불교통 등 신용카드 이용액"
+   ],
+   "benefitExclusions": [
+    "상품권(기프트카드)·선불카드·선불교통·포인트 구매·충전",
+    "해외 이용액"
+   ],
+   "benefits": [
+    {
+     "label": "친환경차 충전",
+     "place": "전기차·수소차 충전요금",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 7000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1.2만·1.8만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "건당 1만원 이상, 통합 월 3회",
+      "충전소 멤버십 결제카드 등록 또는 현장결제, 관리비 합산 제외"
+     ]
+    },
+    {
+     "label": "구독",
+     "place": "쿠팡와우·네이버플러스·컬리 멤버십",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 7000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1.2만·1.8만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "공식 홈페이지(앱) 정기결제"
+     ]
+    },
+    {
+     "label": "쇼핑",
+     "place": "11번가·옥션·G마켓·쿠팡·컬리·전통시장·대형마트·다이소·올리브영·한살림·자연드림·오아시스",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 7000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1.2만·1.8만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "건당 3만원 이상, 통합 월 3회",
+      "전통시장·대형마트·다이소·올리브영은 오프라인, SSM 제외"
+     ]
+    },
+    {
+     "label": "식음료",
+     "place": "음식점(11~14시)·파리바게뜨·뚜레쥬르·스타벅스·이디야·폴바셋·배스킨라빈스·던킨·요거트아이스크림의정석",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 7000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1.2만·1.8만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "건당 1만원 이상, 통합 월 3회",
+      "주점 제외"
+     ]
+    },
+    {
+     "label": "생활비",
+     "place": "이동통신요금(SKT·KT·LGU+·알뜰폰)·아파트관리비 자동납부",
+     "value": "3,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1.2만·1.8만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "건당 5만원 이상 정기결제, 통합 월 1회(매월 최초 자동납부)"
+     ]
+    },
+    {
+     "label": "주유",
+     "place": "SK에너지·알뜰주유소(NH-OIL 포함, EX-OIL 제외)",
+     "value": "리터당 40원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1.2만·1.8만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "1일 1회·1회 10만원까지, 통합 월 3회",
+      "LPG 제외, SK에너지 휘발유 고시단가 기준"
+     ]
+    },
+    {
+     "label": "우체국",
+     "place": "우체국쇼핑·우편요금·EMS·인터넷우체국",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 7000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1.2만·1.8만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "건당 1만원 이상, 월 3회",
+      "소포박스·상품권 제외"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "post-660110350801",
+   "queueKey": "post-660110350801",
+   "name": "우체국 어디서나plus 하이브리드카드(VISA)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=660110350801",
+   "termsUrl": null,
+   "docDate": "2025-10-14",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 국내 이용금액",
+   "grace": "발급월 포함 다음 달 말일까지 실적 미달이어도 혜택(최대 1만2천원)",
+   "spendExclusions": [
+    "상품권(기프트카드) 구매",
+    "선불카드·선불교통·포인트 구매·충전",
+    "제세공과금",
+    "대학등록금",
+    "현금카드",
+    "해외 이용액",
+    "아파트관리비",
+    "도시가스",
+    "전기요금",
+    "4대 보험",
+    "초중고 학교납입금",
+    "사립유치원 교육경비",
+    "할인(캐시백) 적용 원매출",
+    "후불교통 등 신용카드 이용액"
+   ],
+   "benefitExclusions": [
+    "상품권(기프트카드)·선불카드·선불교통·포인트 구매·충전",
+    "해외 이용액"
+   ],
+   "benefits": [
+    {
+     "label": "친환경차 충전",
+     "place": "전기차·수소차 충전요금",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 7000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1.2만·1.8만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "건당 1만원 이상, 통합 월 3회",
+      "충전소 멤버십 결제카드 등록 또는 현장결제, 관리비 합산 제외"
+     ]
+    },
+    {
+     "label": "구독",
+     "place": "쿠팡와우·네이버플러스·컬리 멤버십",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 7000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1.2만·1.8만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "공식 홈페이지(앱) 정기결제"
+     ]
+    },
+    {
+     "label": "쇼핑",
+     "place": "11번가·옥션·G마켓·쿠팡·컬리·전통시장·대형마트·다이소·올리브영·한살림·자연드림·오아시스",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 7000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1.2만·1.8만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "건당 3만원 이상, 통합 월 3회",
+      "전통시장·대형마트·다이소·올리브영은 오프라인, SSM 제외"
+     ]
+    },
+    {
+     "label": "식음료",
+     "place": "음식점(11~14시)·파리바게뜨·뚜레쥬르·스타벅스·이디야·폴바셋·배스킨라빈스·던킨·요거트아이스크림의정석",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 7000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1.2만·1.8만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "건당 1만원 이상, 통합 월 3회",
+      "주점 제외"
+     ]
+    },
+    {
+     "label": "생활비",
+     "place": "이동통신요금(SKT·KT·LGU+·알뜰폰)·아파트관리비 자동납부",
+     "value": "3,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1.2만·1.8만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "건당 5만원 이상 정기결제, 통합 월 1회(매월 최초 자동납부)"
+     ]
+    },
+    {
+     "label": "주유",
+     "place": "SK에너지·알뜰주유소(NH-OIL 포함, EX-OIL 제외)",
+     "value": "리터당 40원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1.2만·1.8만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "1일 1회·1회 10만원까지, 통합 월 3회",
+      "LPG 제외, SK에너지 휘발유 고시단가 기준"
+     ]
+    },
+    {
+     "label": "우체국",
+     "place": "우체국쇼핑·우편요금·EMS·인터넷우체국",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 7000,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "limits": "통합 1.2만·1.8만·2.5만원(전월 30·50·100만원)",
+     "conditions": [
+      "건당 1만원 이상, 월 3회",
+      "소포박스·상품권 제외"
+     ]
+    }
+   ]
+  }
+ ]
+}
