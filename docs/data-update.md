@@ -510,6 +510,10 @@ Deal 핫딜알림은 카드/여행 대기열과 별개입니다. Grok 담당 수
 | BC카드(페이북) 이벤트 목록 | `web.paybooc.co.kr/web/evnt/lst-evnt-data?reqType=more&inqrDv=ING&pgeNo=1` (JSON `data.evntInqrList`) | 행사명이 `pybcUnifEvntNm1~3` 세 줄로 나뉘어 있습니다(이어 붙여 제목). 상세 `evnt-dts`는 앱 안내만 렌더해 혜택 본문이 없으므로 조건은 비우고 목록 값만 담습니다 |
 | 현대카드 안내문 PDF | `www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=<5자리 코드>` | 03184=AMEX PLATINUM ELITE(대상 카드 American Express® Green Card Edition2), 03185=Gold Card Edition2, 03186=The Platinum Card® Edition2 선택제공서비스. 표지 등급과 본문 대상 카드가 다르면 본문 대상 카드로 적고 조건에 근거를 남깁니다 |
 | 하나카드 이벤트 목록 | `m.hanacard.co.kr/MPAEVT100M.web` (EUC-KR로 디코딩) | 목록의 제목은 잘려 옵니다(`홈쇼핑 혜택` ← `온·오프라인 홈쇼핑 혜택`). 목록 제목을 DB 제목과 글자로 대조하면 같은 행사를 신규로 오인하므로 상세 제목으로 비교합니다 |
+| MG새마을금고(MG+ 하나카드) 상품설명서 | `m.hanacard.co.kr/leaflet/15/<PRDT_CD>_<YYYYMMDD>.pdf` (예: `15272_20260618.pdf`). PDF 텍스트 추출 가능 | 카드 상세(`mbank.kfcc.co.kr/CARD/06/PMWCARD060201?PRDT_CD=…`)는 SPA라 혜택 상세가 '더보기'를 눌러야 나옵니다. leaflet 파일은 제품별로 1~2판만 있고 없는 제품(15486 등)도 있습니다 |
+| 광주은행 카드 상세 | `www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=<코드>` | 브라우저에서 혜택 표·실적 제외·심의필까지 한 페이지에 렌더됩니다(가장 빠른 지방은행 경로). 카드 id에 대문자가 있어 `cardId`는 null, `queueKey`로 연결합니다 |
+| NH농협 국제브랜드 안내 PDF | `card.nonghyup.com/file/ebank/form/pdf/<등급>.pdf` (예: `Mastercard_World_Elite.pdf`) | **파일명과 내용이 다를 수 있습니다** — `Mastercard_Platinum_250910.pdf`의 내용은 2025년 Mastercard **World** 안내문이었습니다. 파일명이 아니라 본문 등급 표기를 확인해 담습니다 |
+| 우체국 상품안내서 | 카드 상세 `mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=<코드>` → `약관/설명서` 탭 → `(카드)상품안내서 보기` | PDF 뷰어가 `pdfviewer.do?fileName=…`로 열리고 파일명에 문서 날짜가 들어 있습니다(예: `…-20230602.pdf`). 본문 표는 `상품안내` 탭에서 렌더됩니다 |
 
 - **같은 행사를 다른 제목으로 다시 담지 않습니다.** 합치기는 `id` → 정규화 제목 → 상세 URL 순으로 보는데, 제목이 조금만 달라도 새 행이 남습니다(2026-11-30 기준 같은 상세 URL에 최대 130행, 하나·롯데·KB에서 중복 확인). 행사 번호·이벤트 코드가 있으면 그 값을 `id`에 넣어 같은 행사는 항상 같은 `id`를 씁니다.
 

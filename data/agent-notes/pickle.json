@@ -3236,6 +3236,48 @@
    "queueKeys": [
     "card-events:KB국민카드"
    ]
+  },
+  {
+   "at": "2026-11-30T09:30:00+09:00",
+   "kind": "collect",
+   "summary": "NH농협 World Elite 선택 서비스(공항·호텔 발레 46곳)",
+   "pr": 624
+  },
+  {
+   "at": "2026-11-30T09:40:00+09:00",
+   "kind": "collect",
+   "summary": "삼성카드 AMEX THE PLATINUM 선택 서비스 1프로그램(2605_AMEX_T_001)",
+   "pr": 625
+  },
+  {
+   "at": "2026-11-30T10:20:00+09:00",
+   "kind": "collect",
+   "summary": "MG새마을금고 Primo·Blue 상품설명서(하나카드 leaflet/15 새 경로)",
+   "pr": 628
+  },
+  {
+   "at": "2026-11-30T10:35:00+09:00",
+   "kind": "collect",
+   "summary": "MG새마을금고 S·트래블로그 상품설명서",
+   "pr": 629
+  },
+  {
+   "at": "2026-11-30T10:50:00+09:00",
+   "kind": "collect",
+   "summary": "MG+ BLACK 하나카드 상품설명서(연회비 12만·바우처·라운지)",
+   "pr": 630
+  },
+  {
+   "at": "2026-11-30T11:10:00+09:00",
+   "kind": "collect",
+   "summary": "광주은행 국민행복카드·광주·전남愛사랑카드 상품설명",
+   "pr": 632
+  },
+  {
+   "at": "2026-11-30T11:40:00+09:00",
+   "kind": "audit",
+   "summary": "피킹률 전수 검수: A3 8건 한도 대조(오류 0), A1 6건 면제 합산 근거 확인. A4 51·C2 12·C1 1은 docs/picking-audit-findings.md에 남김",
+   "pr": null
   }
  ],
  "skipped": [
@@ -4307,6 +4349,66 @@
    "target": "같은 행사 중복 수집(하나·KB·롯데 등)",
    "reason": "여러 회차·여러 에이전트가 같은 행사를 다른 제목·다른 id로 담아 events.json에 중복 행이 남음(같은 상세 URL에 최대 130행). merge는 id·정규화 제목·상세 URL로만 합치고, 제목이 조금 다르면 새 행이 됨",
    "retry": "수집 시 행사 번호가 있으면 같은 id 재사용. 정리(중복 제거)는 merge 규칙 개선이 필요해 이슈 #391에 제안",
+   "status": "open"
+  },
+  {
+   "target": "mg-15486 MG+ W 하나카드 상품설명서",
+   "reason": "leaflet/15/<PRDT_CD>_2025~2026 전 날짜 없음(파일 미게시)",
+   "retry": "하나카드 고객센터 문의 또는 카드 상세 약관 링크 재확인",
+   "status": "open"
+  },
+  {
+   "target": "MG 체크카드 9종(mg-104566 외)",
+   "reason": "leaflet/15에 해당 제품 PDF 없음(체크카드는 경로 밖으로 보임)",
+   "retry": "mbank 카드 상세 '상품안내서' 링크를 브라우저로 열어 PDF 경로 확인",
+   "status": "open"
+  },
+  {
+   "target": "KB 보탬e(09084)·톡톡 my point(09206)",
+   "reason": "상품설명서 PDF가 2023년판 이하",
+   "retry": "KB 상품공시실 개정 이력 확인",
+   "status": "open"
+  },
+  {
+   "target": "삼성 AMEX THE PLATINUM 2604_AMEX_T_002",
+   "reason": "같은 등급인데 라운지 O·호텔 28곳·전월 50만원 조건으로 2605판과 다르고 대상 카드 이름이 없음",
+   "retry": "삼성카드 카드 상세에서 어느 카드가 쓰는 안내문인지 대조해 -02로 분리",
+   "status": "open"
+  },
+  {
+   "target": "kb-04409 CHALLENGE BAG 상품설명서",
+   "reason": "정리본 docDate 2023-03-23·원문 2022-06-17판",
+   "retry": "KB 상품공시실 최신판 확인 후 재수집",
+   "status": "open"
+  },
+  {
+   "target": "woori-102488 표시 5.3%",
+   "reason": "해외 추가 1마일 월 1,000마일 한도 → 5.3%는 해외 월 100만원까지만 유효(초과 3.3%)",
+   "retry": "spendingPlans로 '해외 100만원' 시나리오 추가",
+   "status": "open"
+  },
+  {
+   "target": "부산은행 19종·전북은행 23종",
+   "reason": "websquare(부산)·로그인 필요(전북)로 셸에서 표를 읽을 수 없음",
+   "retry": "브라우저 렌더 + 상품안내서 PDF 경로 확인",
+   "status": "open"
+  },
+  {
+   "target": "수협은행 33종",
+   "reason": "브라우저 렌더는 되나 카드당 스냅숏이 매우 큼",
+   "retry": "상품설명서 PDF 경로를 먼저 찾아 PDF로 일괄 수집",
+   "status": "open"
+  },
+  {
+   "target": "우체국 드림플러스 아시아나(post-650103900101)",
+   "reason": "상품안내서가 2023-06-02판",
+   "retry": "최신판 게시 여부 확인 후 수집",
+   "status": "open"
+  },
+  {
+   "target": "BC카드·신한카드·면세점·인천공항 이벤트",
+   "reason": "목록이 스크립트 렌더(BC 200 셸, 신한 JSON 404)",
+   "retry": "브라우저로 목록 렌더 후 상세만 수집",
    "status": "open"
   }
  ]
