@@ -36,6 +36,7 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
+import math
 import re
 import sys
 from datetime import datetime, timedelta, timezone
@@ -302,7 +303,11 @@ def picking(scenario: dict):
         or scenario["monthlyBenefit"] < 0
     ):
         return None
-    return scenario["monthlyBenefit"] / scenario["minimumEligibleSpend"] * 100
+    minimum = scenario["minimumEligibleSpend"]
+    total = scenario.get("totalSpend")
+    if total is None:
+        total = minimum
+    return scenario["monthlyBenefit"] / total * 100 if isinstance(total, (int, float)) and math.isfinite(total) and total >= minimum else None
 
 
 def picking_options(card: dict):
@@ -323,8 +328,16 @@ def picking_options(card: dict):
             continue
         value = picking(s)
         if value is not None:
+            total = s.get("totalSpend")
+            minimum = s.get("minimumEligibleSpend")
+            benefit = s.get("monthlyBenefit")
+            if total is None:
+                total = minimum
+                if s.get("calculation") == "tier-cap" and card.get("benefitSpendExcluded") and "정액" in s.get("label", "") and benefit and minimum:
+                    total += benefit
+                    value = benefit / total * 100
             options.append({"value": value, "label": s.get("label"), "calculation": s.get("calculation"),
-                            "spend": s.get("totalSpend") or s.get("minimumEligibleSpend"), "kind": "scenario"})
+                            "spend": total, "kind": "scenario"})
 
     for plan in card.get("spendingPlans") or []:
         rules = [dict(r, spendExcluded=r.get("spendExcluded", card.get("benefitSpendExcluded")),
