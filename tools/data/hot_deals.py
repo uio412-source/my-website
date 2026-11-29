@@ -168,7 +168,8 @@ GAME_TEXT_RE = re.compile(
     r"스팀\s*월렛|steam\s*wallet|스팀\s*기프트|steam\s*(?:gift|wallet)|"
     r"게임\s*(?:아이템|머니|캐시|재화|포인트|쿠폰|타이틀|코드|내역)|"
     r"로블록스|\broblox\b|마인크래프트\s*(?:코인|레알무|마인코인)|"
-    r"\bdlc\b|인게임\s*(?:재화|아이템)|콘솔\s*타이틀)",
+    r"\bdlc\b|인게임\s*(?:재화|아이템)|콘솔\s*타이틀|"
+    r"다이렉트\s*게임즈|directgames|픽셀드림즈|nintendo\s*eshop)",
     re.I,
 )
 HARDWARE_RE = re.compile(
@@ -183,9 +184,15 @@ def is_game_deal(title="", summary="", url="", category=None):
     blob = " ".join(part for part in (title, summary, url or "") if part)
     if url and GAME_URL_RE.search(url):
         return True
+    # 본체·스위치2 같은 하드웨어는 허용. '스위치 + 타이틀'은 게임.
+    if re.search(r"닌텐도\s*스위치\s*2|스위치\s*(?:올레드|oled|본체)", blob, re.I) and not re.search(
+            r"게임\s*(?:아이템|타이틀|소프트웨어|구독)|game\s*pass|게임\s*패스|\bdlc\b", blob, re.I):
+        return False
     if HARDWARE_RE.search(blob) and not re.search(
             r"게임\s*(?:아이템|타이틀|소프트웨어|구독)|game\s*pass|게임\s*패스|\bdlc\b", blob, re.I):
         return False
+    if re.search(r"(?:^|\[)\s*스위치\s*(?:\]|\s+\S)", title or "", re.I):
+        return True
     return bool(GAME_TEXT_RE.search(blob))
 
 
