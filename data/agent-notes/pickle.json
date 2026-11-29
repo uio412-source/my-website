@@ -1,9 +1,56 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-11-30T09:30:00+09:00",
+ "updatedAt": "2026-11-30T02:25:00+09:00",
  "lock": null,
  "runs": [
+  {
+   "at": "2026-11-30T01:50:00+09:00",
+   "kind": "collect",
+   "pr": 590,
+   "summary": "travel-events 진에어 프로모션 8건 — 진행중 목록 23건 중 상세 확인분(제철코어 국내선, 부산 15노선 15% FROMBUSAN, 괌 산타 20달러 바우처, 수능끝 신규가입 쿠폰팩, 11월 네이버페이 더블 복, 호찌민 신규취항 15%, 태국 골프 10%, 유니온페이 12월 더블 페이데이)",
+   "queueKeys": [
+    "travel-events:진에어"
+   ]
+  },
+  {
+   "at": "2026-11-30T02:00:00+09:00",
+   "kind": "collect",
+   "pr": 592,
+   "summary": "travel-events 티웨이항공(현 트리니티항공) 8건 — trinityairways.com 이벤트 목록, 나고야 신규취항·태국 NOV26·신한카드 제휴 19만원+SOCpay 쿠폰 상세 확인. 같은 런에서 tools/data/inbox.py TRAVEL_DOMAINS에 trinityairways.com 추가(PR #591)",
+   "queueKeys": [
+    "travel-events:티웨이항공"
+   ]
+  },
+  {
+   "at": "2026-11-30T02:05:00+09:00",
+   "kind": "collect",
+   "pr": 594,
+   "summary": "travel-events 에어서울 4건 — flyairseoul.com/CW/ko/ingEvent.do 진행중 이벤트 전체, 본문이 이미지라 텍스트 유의사항만 조건으로",
+   "queueKeys": [
+    "travel-events:에어서울"
+   ]
+  },
+  {
+   "at": "2026-11-30T02:12:00+09:00",
+   "kind": "collect",
+   "pr": 595,
+   "summary": "card-terms 현대카드 3종(대한항공카드 120·300, Kia Members 경차전용) — 카드 상세 페이지 표에서 연회비·마일리지·라운지·발레파킹·심의필 날짜 확인",
+   "queueKeys": [
+    "hyundai-kale2t2",
+    "hyundai-kale2t3",
+    "hyundai-mrdsc"
+   ]
+  },
+  {
+   "at": "2026-11-30T02:22:00+09:00",
+   "kind": "collect",
+   "pr": 596,
+   "summary": "travel-events 에어프레미아 6건 — airpremia.com/us/ko/event/promotionList 진행중 전체, 상세가 이미지라 제목 기준 요약",
+   "queueKeys": [
+    "travel-events:에어프레미아"
+   ]
+  },
   {
    "at": "2026-11-30T00:10:00+09:00",
    "kind": "collect",
@@ -4039,6 +4086,55 @@
    "target": "hotel-events: IHG·Hyatt·Marriott",
    "reason": "IHG·Hyatt 오퍼 페이지는 상시 프로모션(사이버 세일·가입 보너스)만 있고 기간이 표기된 프로모션이 없으며, Marriott은 목록에 마감일이 없어 상세를 하나씩 열어야 함",
    "retry": "상세 페이지를 열어 stay/booking 기간이 있는 프로모션만 골라 수집",
+   "status": "open",
+   "ref": null
+  },
+  {
+   "target": "인천공항 이벤트 목록(airport.kr)",
+   "reason": "ap/ko/evt/list.do는 140바이트 빈 응답, 홈은 인트로 팝업 레이어가 덮고 고객소통 메뉴에는 이벤트 항목이 없음 — 실제 이벤트 경로를 찾지 못함",
+   "retry": "airport.kr 고객소통 > 이벤트 메뉴로 직접 진입해 목록 URL 확인(브라우저)",
+   "status": "open",
+   "ref": null
+  },
+  {
+   "target": "신세계면세점 이벤트 목록(ssgdfs.com)",
+   "reason": "ssgdfs.com/kr/main/event·wkr.ssgdfs.com/kr/main 모두 '페이지를 찾을 수 없어요' 404",
+   "retry": "홈에서 이벤트 메뉴로 진입해 실제 경로 확인",
+   "status": "open",
+   "ref": null
+  },
+  {
+   "target": "Hyatt 호텔 프로모션(world.hyatt.com/offers)",
+   "reason": "페이지가 빈 문서로만 로드(10초 대기 후에도 노드 0)",
+   "retry": "다른 로케일(hyatt.com/en-US/offers) 또는 브라우저 재시도",
+   "status": "open",
+   "ref": null
+  },
+  {
+   "target": "삼성카드 이벤트 목록(UHPPBE1403M0.jsp)",
+   "reason": "'일시적으로 서비스가 지연되고 있습니다' 에러 페이지",
+   "retry": "삼성카드 홈 > 이벤트 메뉴에서 새 경로 확인",
+   "status": "open",
+   "ref": null
+  },
+  {
+   "target": "KB 톡톡 my point(09206)·보탬e(09084)",
+   "reason": "상품설명서 PDF가 2023년판(20230901·20230630), 페이지 심의필도 2022-C1a-03251(2022.04.29)로 '올해·작년 문서' 기준 밖",
+   "retry": "2025년 이후 판본·심의필이 올라오면 수집",
+   "status": "open",
+   "ref": null
+  },
+  {
+   "target": "롯데카드 남은 5종(카카오뱅크 롯데 터치·후불하이패스Ⅱ·더케이손보·현대해상하이카·개인택시)",
+   "reason": "혜택 탭이 캐러셀로만 그려져 브라우저 스냅숏에 표가 펼쳐지지 않음",
+   "retry": "'혜택 모아보기' 탭을 열어 각 혜택 카드를 눌러 확인",
+   "status": "open",
+   "ref": null
+  },
+  {
+   "target": "에어프레미아·에어서울 이벤트 상세 본문",
+   "reason": "상세 페이지 본문이 이미지로만 올라와 숫자형 조건(17만원 구성, 할인 운임)을 읽을 수 없음",
+   "retry": "이미지에 적힌 표를 눈으로 읽어 옮기거나 카드사 공식 페이지의 같은 행사 확인",
    "status": "open",
    "ref": null
   }
