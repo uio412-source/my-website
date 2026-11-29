@@ -21,7 +21,7 @@
 | | `/travel/places.html` | 세계지도 나라별 성수기·항공권·호텔 시세 | `travel/places.json`, `travel/world.json` |
 | | `/travel/prep.html` | 여행준비 5단계(항공권·호텔·이동·면세점·라운지) | `travel/prep.json` (배포 때 `tools/travel/prep.py`) |
 | **Mr. Deal** | `/pay/` | 상품권 판매 일정·할인율, 온누리 가맹점 검색, 토스페이스결제·네이버페이스사인 후보 조회 | `pay/data/onnuri/*.json` (배포 때 `tools/pay/build.py`, 원본 새 판은 매월 초 확인) |
-| | `/pay/hot-deals.html` | 핫딜알림: 상품명·최종가·구매 링크·요약 | `pay/hot-deals.json` ([Grok 운영 규칙](docs/hot-deals.md)) |
+| | `/pay/hot-deals.html` | 핫딜알림: 상품명·가격(미확인 표시 포함)·원문/구매 링크·요약 | `pay/hot-deals.json` ([Grok 운영 규칙](docs/hot-deals.md)) |
 | | `/pay/brands.html` | 온누리 화면에서 이어지는 브랜드·장소 상세 | `pay/brands.json` |
 
 ## 데이터 수집·생성
