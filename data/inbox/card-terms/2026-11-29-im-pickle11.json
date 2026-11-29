@@ -1,0 +1,410 @@
+{
+  "type": "card-terms",
+  "issuer": "iM뱅크",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "im-312031",
+      "queueKey": "im-312031",
+      "name": "똑디체크카드(비교통)",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=312031&mbkNo=031",
+      "termsUrl": null,
+      "docDate": "2021-09-14",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 이용금액",
+      "grace": "카드 사용등록일부터 다음 달 말일까지 실적 조건 없이 7,000원 또는 실적 구간 중 유리한 한도 적용",
+      "spendExclusions": [
+        "상품권·기프트카드 구매금액",
+        "제세공과금",
+        "대학등록금",
+        "후불교통 이용금액(지하철·버스·고속도로 통행료)",
+        "아파트 관리비",
+        "각종 수수료·이자(할부·SMS·발급수수료·연체료)",
+        "매출 취소금액"
+      ],
+      "benefitExclusions": [
+        "백화점·마트 등 입점매장",
+        "상품권·기프트카드 구매",
+        "선불카드 충전금액",
+        "편의점·올리브영/다이소 온라인 거래",
+        "알뜰폰 통신사",
+        "예매 대행 사이트 영화 예매"
+      ],
+      "benefits": [
+        {
+          "group": "카페",
+          "label": "커피",
+          "place": "스타벅스·이디야(건당 5천원 이상)",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 7000
+            },
+            {
+              "spend": 500000,
+              "cap": 12000
+            }
+          ],
+          "cap": 3000,
+          "capScope": "월",
+          "shared": "통합할인",
+          "limits": "일 1회·월 3,000원까지"
+        },
+        {
+          "group": "문화",
+          "label": "영화",
+          "place": "CGV·롯데시네마·메가박스(건당 1만2천원 이상, 홈페이지·앱·현장)",
+          "value": "3,000원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 3000,
+          "capScope": "월",
+          "shared": "통합할인",
+          "limits": "월 1회"
+        },
+        {
+          "group": "생활",
+          "label": "편의점",
+          "place": "CU·GS25(건당 1만원 이상, 오프라인)",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "cap": 3000,
+          "capScope": "월",
+          "shared": "통합할인",
+          "limits": "일 1회·월 3,000원까지"
+        },
+        {
+          "group": "생활",
+          "label": "이동통신",
+          "place": "SKT·KT·LG U+ 휴대폰 자동이체(건당 5만원 이상)",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "cap": 3000,
+          "capScope": "월",
+          "shared": "통합할인",
+          "limits": "월 1회"
+        },
+        {
+          "group": "생활",
+          "label": "올리브영·다이소",
+          "place": "올리브영·다이소(건당 5천원 이상, 오프라인)",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "cap": 3000,
+          "capScope": "월",
+          "shared": "통합할인",
+          "limits": "일 1회·월 3,000원까지"
+        }
+      ]
+    },
+    {
+      "cardId": "im-310253",
+      "queueKey": "im-310253",
+      "name": "그린카드(전국)",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=310253&mbkNo=031",
+      "termsUrl": null,
+      "docDate": "2021-09-14",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 0
+        },
+        {
+          "brand": "UnionPay",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard",
+        "UnionPay"
+      ],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 이용금액(후불교통·제세공과금·대학등록금 제외)",
+      "grace": null,
+      "spendExclusions": [
+        "후불교통 이용금액",
+        "제세공과금",
+        "대학등록금"
+      ],
+      "benefitExclusions": [
+        "후불교통",
+        "제세공과금",
+        "대학등록금",
+        "무이자할부 매출(대형할인점·백화점·학원·병의원)"
+      ],
+      "benefits": [
+        {
+          "group": "기본",
+          "label": "국내 전 가맹점",
+          "place": "국내 가맹점 이용금액(에코머니 포인트 적립)",
+          "value": "0.2~0.8%",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "conditions": [
+            "20만~50만 0.2%",
+            "50만~100만 0.4%",
+            "100만~150만 0.6%",
+            "150만원 이상 0.8%"
+          ]
+        },
+        {
+          "group": "쇼핑",
+          "label": "5대 업종 추가 적립",
+          "place": "가장 많이 쓴 5대 업종 중 2개 업종(대형할인점·백화점·학원·병의원·주유소)",
+          "value": "1~4%",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "cap": 10000,
+          "capScope": "월",
+          "shared": "5대 업종 통합",
+          "limits": "업종별 월 5천점·통합 월 1만점",
+          "conditions": [
+            "20만~50만 1%",
+            "50만~100만 2%",
+            "100만~150만 3%",
+            "150만원 이상 4%"
+          ]
+        },
+        {
+          "group": "교통",
+          "label": "대중교통",
+          "place": "버스·지하철(월 1만원 이상 이용)",
+          "value": "10~20%",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "shared": "대중교통 통합",
+          "limits": "20만~100만 10%·100만원↑ 20%"
+        },
+        {
+          "group": "교통",
+          "label": "KTX·고속버스",
+          "place": "KTX·고속버스(일 1회·월 2회)",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "shared": "대중교통 통합",
+          "limits": "20만~100만 5,000점·100만원↑ 10,000점"
+        },
+        {
+          "group": "쇼핑",
+          "label": "무이자 할부",
+          "place": "대형할인점·백화점·학원·병의원 5만원 이상",
+          "value": "2~3개월 무이자",
+          "valueType": "제공",
+          "minimumSpend": 0
+        },
+        {
+          "group": "카페",
+          "label": "슬립리스인시애틀",
+          "place": "Sleepless In Seattle 전국 체인점",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "limits": "전월실적·이용횟수·한도 제한 없음"
+        },
+        {
+          "group": "레저",
+          "label": "공공시설",
+          "place": "국립공원 직영 야영장 32곳 50%·주차장 40곳 10%, 국립자연휴양림 36곳 입장료 면제, 지자체 공공시설 600여곳",
+          "value": "최대 50%",
+          "valueType": "할인",
+          "minimumSpend": 0
+        },
+        {
+          "group": "포인트",
+          "label": "탄소포인트제",
+          "place": "가정 에너지 절약 시 환경부 탄소포인트제·서울시 에코마일리지",
+          "value": "5,000~100,000점",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": 100000,
+          "capScope": "연"
+        },
+        {
+          "group": "생활",
+          "label": "친환경 제품",
+          "place": "녹색매장(이마트·롯데마트·홈플러스 등) 친환경 제품",
+          "value": "1~17%",
+          "valueType": "적립",
+          "minimumSpend": 0
+        },
+        {
+          "group": "생활",
+          "label": "에코머니 가맹점",
+          "place": "1300K·1200M·오피스넥스·롯데시네마 등 720여곳",
+          "value": "1~5%",
+          "valueType": "적립",
+          "minimumSpend": 0
+        }
+      ]
+    },
+    {
+      "cardId": "im-310402",
+      "queueKey": "im-310402",
+      "name": "DGB 단디 그린체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=310402&mbkNo=031",
+      "termsUrl": null,
+      "docDate": "2021-09-15",
+      "annualFee": [
+        {
+          "brand": "UnionPay",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "UnionPay"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "카드별 실적 조건 없음(시간외 현금인출 수수료 면제만 전월 20만원)",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [
+        "대형마트·백화점 입점 점포(패밀리레스토랑)"
+      ],
+      "benefits": [
+        {
+          "group": "레저",
+          "label": "놀이공원",
+          "place": "주요 놀이공원 무료입장 또는 자유이용권 50% 현장할인",
+          "value": "최대 50%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "limits": "통합 월 1회·연 4회"
+        },
+        {
+          "group": "외식",
+          "label": "패밀리레스토랑",
+          "place": "아웃백·TGIF·VIPS(건당 최대 1만원)",
+          "value": "10%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": 10000,
+          "capScope": "건",
+          "limits": "통합 월 1회·연 4회"
+        },
+        {
+          "group": "문화",
+          "label": "영화",
+          "place": "전국 주요 영화관 현장할인",
+          "value": "1,500원",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": 1500,
+          "capScope": "월",
+          "limits": "통합 월 1회·연 6회"
+        },
+        {
+          "group": "카페",
+          "label": "커피",
+          "place": "슬립리스인시애틀",
+          "value": "10%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "limits": "이용횟수·전월실적 제한 없음"
+        },
+        {
+          "group": "레저",
+          "label": "프로스포츠",
+          "place": "프로야구·프로축구·프로농구 티켓링크 인터넷 예매",
+          "value": "1,500원",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": 1500,
+          "capScope": "월",
+          "limits": "통합 월 1회·연 6회"
+        },
+        {
+          "group": "도서",
+          "label": "서적",
+          "place": "교보문고·YES24·영풍문고 온라인(건당 3만원 이상)",
+          "value": "2,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": 2000,
+          "capScope": "월",
+          "limits": "통합 월 1회·연 6회"
+        },
+        {
+          "group": "수수료",
+          "label": "시간외 현금인출",
+          "place": "시간외 현금인출수수료(전월 이용실적 20만원 이상, 후불교통 제외)",
+          "value": "월 10회 면제",
+          "valueType": "면제",
+          "minimumSpend": 200000
+        },
+        {
+          "group": "수수료",
+          "label": "외화환전·송금",
+          "place": "USD·JPY·EUR 환전수수료, 외화송금 수수료",
+          "value": "30% 할인",
+          "valueType": "할인",
+          "minimumSpend": 0
+        },
+        {
+          "group": "레저",
+          "label": "공공시설",
+          "place": "국립공원 야영장 32곳 50%·주차장 40곳 10%, 국립자연휴양림 36곳 면제, 지자체 문화·레저시설 150여곳",
+          "value": "최대 50%",
+          "valueType": "할인",
+          "minimumSpend": 0
+        },
+        {
+          "group": "포인트",
+          "label": "에코머니 가맹점",
+          "place": "에코머니 16개 가맹점(할리스커피 1%·1300K 2%·골프19 3%·플라워365 5% 등)",
+          "value": "1~5%",
+          "valueType": "적립",
+          "minimumSpend": 0
+        },
+        {
+          "group": "생활",
+          "label": "친환경 제품",
+          "place": "이마트·롯데마트·홈플러스·롯데백화점·갤러리아백화점 등 녹색매장 친환경 제품",
+          "value": "1~5%",
+          "valueType": "적립",
+          "minimumSpend": 0
+        },
+        {
+          "group": "여행",
+          "label": "국내 면세점",
+          "place": "비씨카드 홈페이지 할인쿠폰",
+          "value": "5~15%",
+          "valueType": "할인",
+          "minimumSpend": 0
+        }
+      ]
+    }
+  ]
+}
