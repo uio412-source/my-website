@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T17:17:45+09:00",
+  "generatedAt": "2026-11-29T17:25:36+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -3021,13 +3021,13 @@
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
       "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-      "updatedAt": "2026-11-29T17:40:00+09:00",
+      "updatedAt": "2026-11-29T17:35:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 519,
-        "title": "data: 수집 2026-11-29 (Grok · 네이버페이 19건·카카오페이 15건 카드 발급 이벤트)",
-        "mergedAt": "2026-11-29T08:17:01Z",
-        "mergedAtKST": "2026-11-29 17:17"
+        "number": 520,
+        "title": "docs: 간편결제사(네이버페이·카카오페이·토스페이) 카드 이벤트 수집 규칙 + 대기열·현황판 동기화",
+        "mergedAt": "2026-11-29T08:18:51Z",
+        "mergedAtKST": "2026-11-29 17:18"
       },
       "runs": [
         {
@@ -3102,6 +3102,13 @@
           "summary": "규칙서 반영: docs/data-update.md 3장 '간편결제사 카드 이벤트'(출처·읽는 법·파일 이름·id·범위·공식 원문·중복 처리), 2장 예외 도메인 문구, 10장 하루 순서 1번에 간편결제 3곳, 11장 목록 표. AGENTS.md 데이터 수집 요약 한 줄. tools/data/queue.py eventSources 이름을 '간편결제(…)'로, 카카오 목록 주소를 /events/current/credit으로.",
           "pr": null,
           "queueKeys": []
+        },
+        {
+          "at": "2026-11-29T17:35:00+09:00",
+          "kind": "fix",
+          "summary": "Ahn 지시로 #513의 광고성 BC 이벤트 3건(bc-202611-hanatour-europe-9·yellowballoon-package·unionpay-aliexpress)을 data/inbox/card-events/2026-11-29-bc-grok.json에서 빼는 수정 PR. 삭제 절차가 문서에 없고, 같은 id 재수집은 값만 덮고 지우지 못하며(끝난 날짜는 validate가 거부), 병합 DB는 직접 고칠 수 없어 원본 inbox 파일에서 항목만 빼는 방식(자동 머지 아님, 사람/Grok 병합) 선택. 로컬 merge로 3건 빠짐 확인, validate·picking_audit 변동 없음.",
+          "pr": null,
+          "queueKeys": []
         }
       ],
       "openIssues": 9
@@ -3171,6 +3178,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 520,
+      "title": "docs: 간편결제사(네이버페이·카카오페이·토스페이) 카드 이벤트 수집 규칙 + 대기열·현황판 동기화",
+      "agent": "Grok",
+      "branch": "ai/grok/pay-event-rules",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T08:18:51Z",
+      "mergedAtKST": "2026-11-29 17:18",
+      "createdAt": "2026-11-29T08:18:12Z",
+      "createdAtKST": "2026-11-29 17:18",
+      "area": "7파일 · data/ 3 · docs/ 2 · tools/data 1 외 1곳",
+      "files": 7,
+      "url": "https://github.com/uio412-source/my-website/pull/520"
+    },
     {
       "number": 519,
       "title": "data: 수집 2026-11-29 (Grok · 네이버페이 19건·카카오페이 15건 카드 발급 이벤트)",
@@ -3716,20 +3737,6 @@
       "area": "1파일 · data/inbox/card-terms 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/481"
-    },
-    {
-      "number": 480,
-      "title": "data: 수집 2026-11-29 (우리카드 상품안내장 2종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-29-run7-pickle1",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T04:34:45Z",
-      "mergedAtKST": "2026-11-29 13:34",
-      "createdAt": "2026-11-29T04:34:25Z",
-      "createdAtKST": "2026-11-29 13:34",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/480"
     }
   ],
   "queue": {

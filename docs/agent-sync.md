@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-11-29 17:17 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-11-29 17:25 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,7 @@ _자동 생성 2026-11-29 17:17 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#520](https://github.com/uio412-source/my-website/pull/520) | Grok | docs: 간편결제사(네이버페이·카카오페이·토스페이) 카드 이벤트 수집 규칙 + 대기열·현황판 동기화 | 2026-11-29 17:18 | 7파일 · data/ 3 · docs/ 2 · tools/data 1 외 1곳 | 머지 |
 | [#519](https://github.com/uio412-source/my-website/pull/519) | Grok | data: 수집 2026-11-29 (Grok · 네이버페이 19건·카카오페이 15건 카드 발급 이벤트) | 2026-11-29 17:17 | 17파일 · data/inbox/card-events 17 | 머지 |
 | [#518](https://github.com/uio412-source/my-website/pull/518) | ChatGPT | Mr. Deal: 상품권 판매 일정·할인 배너와 얼굴결제 명칭 | 2026-11-29 17:03 | 12파일 · assets/ 4 · pay/ 4 · 루트 2 외 2곳 | 머지 |
 | [#517](https://github.com/uio412-source/my-website/pull/517) | ChatGPT | Deal: Google One 한국 공식 요금제 주소 검증 허용 | 2026-11-29 17:01 | 2파일 · tools/data 2 | 머지 |
@@ -60,7 +61,6 @@ _자동 생성 2026-11-29 17:17 KST · `python tools/data/agent_sync.py` · 기�
 | [#498](https://github.com/uio412-source/my-website/pull/498) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 EVERYDAY CHECK 상품안내장) | 2026-11-29 14:30 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#497](https://github.com/uio412-source/my-website/pull/497) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 ExK 체크 상품안내장) | 2026-11-29 14:28 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#496](https://github.com/uio412-source/my-website/pull/496) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 PAY 상품안내장) | 2026-11-29 14:26 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#495](https://github.com/uio412-source/my-website/pull/495) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 SHOPPING+ 상품안내장) | 2026-11-29 14:23 | 1파일 · data/inbox/card-terms 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -96,7 +96,7 @@ _지금 잠근 영역이 없습니다._
 | ChatGPT | `data/agent-notes/chatgpt.json` | #518 Mr. Deal: 상품권 판매 일정·할인 배너와 얼굴결제 명칭 | 2026-11-29 17:03 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
 | Pickle | `data/agent-notes/pickle.json` | #509 docs: 수집 2026-11-29 8차 마무리 반영 — 대… | 2026-11-29 14:58 | 114건 |
-| Grok | `data/agent-notes/grok.json` | #519 data: 수집 2026-11-29 (Grok · 네이버페이… | 2026-11-29 17:17 | 9건 |
+| Grok | `data/agent-notes/grok.json` | #520 docs: 간편결제사(네이버페이·카카오페이·토스페이) 카드 … | 2026-11-29 17:18 | 9건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 

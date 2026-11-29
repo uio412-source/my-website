@@ -1,17 +1,8 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-11-29T17:26:00+09:00",
-  "lock": {
-    "areas": [
-      "data/inbox/card-events/2026-11-29-bc-grok.json",
-      "data/agent-notes/grok.json"
-    ],
-    "branch": "ai/grok/remove-ad-bc-events",
-    "pr": null,
-    "since": "2026-11-29T17:26:00+09:00",
-    "note": "Ahn 지시: #513에 넣은 광고성 BC 이벤트 3건 제거"
-  },
+  "updatedAt": "2026-11-29T17:35:00+09:00",
+  "lock": null,
   "runs": [
     {
       "at": "2026-11-29T15:20:19+09:00",
@@ -83,6 +74,13 @@
       "at": "2026-11-29T17:40:00+09:00",
       "kind": "docs",
       "summary": "규칙서 반영: docs/data-update.md 3장 '간편결제사 카드 이벤트'(출처·읽는 법·파일 이름·id·범위·공식 원문·중복 처리), 2장 예외 도메인 문구, 10장 하루 순서 1번에 간편결제 3곳, 11장 목록 표. AGENTS.md 데이터 수집 요약 한 줄. tools/data/queue.py eventSources 이름을 '간편결제(…)'로, 카카오 목록 주소를 /events/current/credit으로.",
+      "pr": null,
+      "queueKeys": []
+    },
+    {
+      "at": "2026-11-29T17:35:00+09:00",
+      "kind": "fix",
+      "summary": "Ahn 지시로 #513의 광고성 BC 이벤트 3건(bc-202611-hanatour-europe-9·yellowballoon-package·unionpay-aliexpress)을 data/inbox/card-events/2026-11-29-bc-grok.json에서 빼는 수정 PR. 삭제 절차가 문서에 없고, 같은 id 재수집은 값만 덮고 지우지 못하며(끝난 날짜는 validate가 거부), 병합 DB는 직접 고칠 수 없어 원본 inbox 파일에서 항목만 빼는 방식(자동 머지 아님, 사람/Grok 병합) 선택. 로컬 merge로 3건 빠짐 확인, validate·picking_audit 변동 없음.",
       "pr": null,
       "queueKeys": []
     }
