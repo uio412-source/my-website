@@ -1,0 +1,100 @@
+{
+  "type": "card-events",
+  "issuer": "하나카드",
+  "collectedAt": "2026-11-30",
+  "collector": "Grok",
+  "listUrls": [
+    "https://m.hanacard.co.kr/MKEVT1000M.web"
+  ],
+  "events": [
+    {
+      "id": "hana-202611-vn-lottemart-60607",
+      "kind": "card",
+      "title": "롯데마트 베트남 최대 10% 즉시할인",
+      "summary": "VND 2,000,000 이상 결제 시 VND 200,000 즉시할인",
+      "category": "해외/여행",
+      "startsAt": "2026-11-03",
+      "endsAt": "2027-01-31",
+      "entryRequired": false,
+      "cards": [
+        "트래블GO 체크카드",
+        "하나 트래블GO 체크카드",
+        "G-DRAGON Check by Hana Travlgo",
+        "신세계 트래블GO 하나카드",
+        "JADE Classic",
+        "JADE Prime",
+        "JADE First",
+        "JADE First Centum",
+        "하나 나라사랑카드(체크)"
+      ],
+      "conditions": [
+        "베트남 롯데마트 계산대에서 'Hana Card Discount' 요청 후 카드번호 앞 6자리 입력, 실물카드 결제",
+        "Visa 브랜드 카드(418236·493455·461980·428696으로 시작) 대상",
+        "예산 소진 시 조기 종료"
+      ],
+      "url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=60607",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "hana-202611-vn-greensm-60617",
+      "kind": "card",
+      "title": "GREEN SM(Xanh SM) 택시 5천 하나머니 적립",
+      "summary": "베트남 GREEN SM 1만원 이상 결제 시 5천 하나머니",
+      "category": "해외/여행",
+      "startsAt": "2026-11-03",
+      "endsAt": "2027-01-31",
+      "entryRequired": true,
+      "cards": [
+        "트래블GO 체크카드",
+        "하나 트래블GO 체크카드",
+        "G-DRAGON Check by Hana Travlgo",
+        "신세계 트래블GO 하나카드",
+        "JADE Classic",
+        "JADE Prime",
+        "JADE First",
+        "JADE First Centum",
+        "하나 나라사랑카드(체크)"
+      ],
+      "conditions": [
+        "응모 필수(응모 전 이용금액 제외)",
+        "기간 중 베트남 GREEN SM(Xanh SM) 1만원 이상 결제",
+        "2월 10일까지 접수된 이용금액만 인정, 2027-02-28 이내 적립",
+        "예산 소진 시 조기 종료, 지급 전 탈회·해지 시 제외"
+      ],
+      "url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=60617",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "hana-202611-vn-congcaphe-60619",
+      "kind": "card",
+      "title": "콩카페(CONG CAPHE) 5천 하나머니 적립",
+      "summary": "베트남 콩카페 1만원 이상 결제 시 5천 하나머니",
+      "category": "해외/여행",
+      "startsAt": "2026-11-03",
+      "endsAt": "2027-01-31",
+      "entryRequired": true,
+      "cards": [
+        "트래블GO 체크카드",
+        "하나 트래블GO 체크카드",
+        "G-DRAGON Check by Hana Travlgo",
+        "신세계 트래블GO 하나카드",
+        "JADE Classic",
+        "JADE Prime",
+        "JADE First",
+        "JADE First Centum",
+        "하나 나라사랑카드(체크)"
+      ],
+      "conditions": [
+        "응모 필수(응모 전 이용금액 제외)",
+        "기간 중 베트남 콩카페 1만원 이상 결제",
+        "2월 10일까지 접수된 이용금액만 인정, 2027-02-28 이내 적립",
+        "예산 소진 시 조기 종료, 지급 전 탈회·해지 시 제외"
+      ],
+      "url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=60619",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    }
+  ]
+}
