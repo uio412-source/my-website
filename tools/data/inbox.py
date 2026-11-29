@@ -80,7 +80,7 @@ OFFICIAL_CARD = tuple(d for d in CARD_DOMAINS if d not in AGGREGATORS)
 BRAND_DOMAINS = ("mastercard.com", "mastercard.co.kr", "visa.co.kr", "visa.com", "americanexpress.com", "unionpayintl.com", "jcb.co.kr", "jcbcard.co.kr")
 # 항공사·면세점·여행사·공항 공식
 TRAVEL_DOMAINS = (
-    "koreanair.com", "flyasiana.com", "jejuair.net", "jinair.com", "twayair.com", "airbusan.com", "flyairseoul.com", "airpremia.com",
+    "koreanair.com", "flyasiana.com", "jejuair.net", "jinair.com", "twayair.com", "trinityairways.com", "airbusan.com", "flyairseoul.com", "airpremia.com",
     "eastarjet.com", "lottedfs.com", "shilladfs.com", "ssgdfs.com", "hddfs.com", "airport.kr", "airport.co.kr",
     "trip.com", "agoda.com", "hotels.com", "expedia.co.kr", "booking.com", "skyscanner.co.kr", "interpark.com", "hanatour.com", "modetour.com", "yanolja.com", "goodchoice.kr",
 )
