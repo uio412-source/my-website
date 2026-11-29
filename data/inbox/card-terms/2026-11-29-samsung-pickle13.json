@@ -1,0 +1,211 @@
+{
+ "type": "card-terms",
+ "issuer": "삼성카드",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "samsung-aap1812",
+   "queueKey": "samsung-aap1812",
+   "name": "W컨셉 삼성카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1812",
+   "termsUrl": null,
+   "docDate": "2023-10-30",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 10000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 30만원 미만이어도 30만~60만원 구간 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "W컨셉",
+     "place": "W컨셉",
+     "value": "7%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 15000
+      },
+      {
+       "spend": 900000,
+       "cap": 30000
+      }
+     ],
+     "limits": "실적 구간별 월 적립한도",
+     "conditions": [
+      "W POINT 적립"
+     ]
+    },
+    {
+     "group": "생활 7%",
+     "label": "커피·헬스뷰티·온라인몰·통신",
+     "place": "커피전문점(스타벅스·이디야·투썸·커피빈·블루보틀), 올리브영, 컬리, 이동통신(SKT·KT·LG U+·알뜰폰) 정기결제",
+     "value": "7%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 7000
+      },
+      {
+       "spend": 900000,
+       "cap": 10000
+      }
+     ],
+     "shared": "통합 월 적립한도"
+    },
+    {
+     "label": "디지털콘텐츠",
+     "place": "디지털콘텐츠 정기결제",
+     "value": "20%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "통합 월 5,000P"
+    },
+    {
+     "label": "해외",
+     "place": "해외 가맹점",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "적립한도 없음"
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-aap1653",
+   "queueKey": "samsung-aap1653",
+   "name": "다이소 삼성카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1653",
+   "termsUrl": null,
+   "docDate": "2026-10-02",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 8000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 8000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 30만원 미만이어도 30만~60만원 구간 혜택 제공",
+   "spendExclusions": [
+    "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "초·중·고 학교납입금",
+    "대학 등록금",
+    "대중교통·택시",
+    "아파트 관리비",
+    "부동산 임대료",
+    "기프트·선불카드 구매·충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "다이소 포인트",
+     "place": "다이소",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "적립한도 없음",
+     "conditions": [
+      "다이소 멤버십 포인트"
+     ]
+    },
+    {
+     "label": "다이소 매장",
+     "place": "다이소 매장",
+     "value": "2,000~4,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 3000
+      },
+      {
+       "spend": 600000,
+       "cap": 4000
+      }
+     ],
+     "limits": "건별 1만원 이상, 일 1회·월 5회"
+    },
+    {
+     "label": "다이소몰",
+     "place": "다이소몰",
+     "value": "2,000~4,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 3000
+      },
+      {
+       "spend": 600000,
+       "cap": 4000
+      }
+     ],
+     "limits": "건별 1만원 이상"
+    }
+   ]
+  }
+ ]
+}
