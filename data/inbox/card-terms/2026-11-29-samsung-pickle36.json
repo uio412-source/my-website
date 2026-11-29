@@ -1,0 +1,88 @@
+{
+ "type": "card-terms",
+ "issuer": "삼성카드",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "samsung-abp1517",
+   "queueKey": "samsung-abp1517",
+   "name": "화물복지 삼성체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=ABP1517",
+   "termsUrl": null,
+   "docDate": "2026-10-26",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "초·중·고 학교납입금",
+    "대학 등록금",
+    "대중교통",
+    "택시",
+    "고속버스(차내 단말기·앱)",
+    "고속도로 통행요금",
+    "부동산 임대료",
+    "기프트·선불카드 구매·충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "S-OIL 화물차 주유",
+     "place": "S-OIL 화물차 우대 주유소(경유)",
+     "value": "리터당 35~70원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "현장할인 35원 + 실적별 추가 캐시백, 월 5,000ℓ까지",
+     "conditions": [
+      "전월 50만 45원, 70만 50원, 100만 60원, 150만원 이상 70원"
+     ]
+    },
+    {
+     "label": "GS칼텍스 화물특화 주유",
+     "place": "GS칼텍스 화물특화 주유소(경유)",
+     "value": "리터당 29~70원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "현장할인 15원+캐시백 9원+GS&POINT 5P, 월 5,000ℓ까지",
+     "conditions": [
+      "전월 50만 45원, 70만 50원, 100만 60원, 150만원 이상 70원"
+     ]
+    },
+    {
+     "label": "유가보조금",
+     "place": "주유소·LPG충전소(사업용 화물차)",
+     "value": "유가보조금",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "국토교통부 유가보조금 지급지침 기준"
+    }
+   ]
+  }
+ ]
+}
