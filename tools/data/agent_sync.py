@@ -141,12 +141,18 @@ def load_previous() -> dict:
         return {}
 
 
-def fetch_prs(limit: int, use_gh: bool) -> list[dict] | None:
-    """gh pr list. 실패하면 None(지난 현황판의 PR 부분을 그대로 씁니다)."""
-    if not use_gh:
-        return None
+def merge_open_prs(prs: list[dict], open_prs: list[dict] | None) -> list[dict]:
+    """최근 PR 목록에 열린 PR을 더합니다(번호로 중복 제거). 최근 N건 밖의 오래된 열린 PR이 현황판에서 빠지지 않게."""
+    if not open_prs:
+        return prs
+    seen = {p.get("number") for p in prs}
+    return prs + [p for p in open_prs if p.get("number") not in seen]
+
+
+def _gh_pr_list(state: str, limit: int) -> list[dict] | None:
+    """gh pr list --state <state>. 실패하면 REST(gh api)로, 그것도 안 되면 None."""
     cmd = [
-        "gh", "pr", "list", "-R", REPO, "--state", "all", "--limit", str(limit),
+        "gh", "pr", "list", "-R", REPO, "--state", state, "--limit", str(limit),
         "--json", "number,title,state,headRefName,createdAt,mergedAt,url,isDraft,files,author",
     ]
     try:
@@ -156,10 +162,10 @@ def fetch_prs(limit: int, use_gh: bool) -> list[dict] | None:
         return None
     if out.returncode != 0:
         # Claude 세션처럼 GraphQL(gh pr list)이 막힌 곳에서는 REST(gh api)로 같은 모양을 만들어 씁니다.
-        rest = fetch_prs_rest(limit)
+        rest = fetch_prs_rest(limit, state)
         if rest is not None:
             return rest
-        print("경고: gh pr list 실패 — 지난 PR 이력을 그대로 씁니다.\n" + out.stderr.strip()[:400], file=sys.stderr)
+        print(f"경고: gh pr list --state {state} 실패 — 지난 PR 이력을 그대로 씁니다.\n" + out.stderr.strip()[:400], file=sys.stderr)
         return None
     try:
         data = json.loads(out.stdout)
@@ -169,7 +175,21 @@ def fetch_prs(limit: int, use_gh: bool) -> list[dict] | None:
     return data if isinstance(data, list) else None
 
 
-def fetch_prs_rest(limit: int) -> list[dict] | None:
+def fetch_prs(limit: int, use_gh: bool) -> list[dict] | None:
+    """최근 PR(--state all, limit건) + 열린 PR 전부(--state open). 최근 목록을 못 읽으면 None(지난 현황판의 PR 부분을 그대로 씁니다)."""
+    if not use_gh:
+        return None
+    prs = _gh_pr_list("all", limit)
+    if prs is None:
+        return None
+    # 최근 limit건 안에 없는 오래된 열린 PR도 '열린 PR'에 나오게 따로 읽습니다.
+    open_prs = _gh_pr_list("open", 100)
+    if open_prs is None:
+        print("경고: 열린 PR 목록을 따로 읽지 못했습니다 — 최근 PR 안의 열린 PR만 씁니다.", file=sys.stderr)
+    return merge_open_prs(prs, open_prs)
+
+
+def fetch_prs_rest(limit: int, state: str = "all") -> list[dict] | None:
     """gh api(REST)로 PR 목록·파일을 읽어 gh pr list --json 과 같은 모양으로. 실패하면 None."""
     def api(path: str):
         out = subprocess.run(["gh", "api", path], capture_output=True, text=True, timeout=60)
@@ -177,7 +197,7 @@ def fetch_prs_rest(limit: int) -> list[dict] | None:
             raise RuntimeError(out.stderr.strip()[:200])
         return json.loads(out.stdout)
     try:
-        pulls = api(f"repos/{REPO}/pulls?state=all&sort=created&direction=desc&per_page={min(max(limit, 1), 100)}")[:limit]
+        pulls = api(f"repos/{REPO}/pulls?state={state}&sort=created&direction=desc&per_page={min(max(limit, 1), 100)}")[:limit]
         # 스레드는 쓰지 않음: 같은 폴더의 tools/data/queue.py가 표준 queue 모듈을 가려 ThreadPoolExecutor가 깨짐
         files = [api(f"repos/{REPO}/pulls/{pr['number']}/files?per_page=100") for pr in pulls]
     except (OSError, subprocess.TimeoutExpired, RuntimeError, json.JSONDecodeError, KeyError, TypeError) as e:
