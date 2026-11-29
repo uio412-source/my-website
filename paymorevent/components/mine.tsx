@@ -7,6 +7,9 @@ import {CardArt, Empty, SearchBox, cardImage} from '@/components/mc-ui';
 import {cardFamilyKey, eventPath, groupCards, issuerGroup} from '@/lib/catalog-model';
 import {viewOf, type Field} from '@/lib/event-view';
 import {myEvents} from '@/lib/my-benefits';
+import {kstToday, mineSuggestions} from '@/lib/benefit-suggestions';
+import {BenefitSuggestions} from '@/components/benefit-suggestions';
+import suggestionData from '@/data/benefit-suggestions.json';
 import {MINE_KEY, MINE_MAX, toggleMine, useStoredIds} from '@/lib/my-cards';
 import {cardPath} from '@/lib/card-presentation';
 import {valetHotelResults, valetMapPath, valetRules} from '@/lib/hotel-valet';
@@ -59,10 +62,19 @@ export function MineView({cards, events, ready}: {cards: Card[]; events: Offer[]
     });
   }, [mine, cards, events]);
 
+  const [suggestionDay, setSuggestionDay] = useState(kstToday);
+  useEffect(() => {
+    const update = () => setSuggestionDay(kstToday());
+    const timer = window.setInterval(update, 30_000);
+    window.addEventListener('focus', update);
+    return () => { window.clearInterval(timer); window.removeEventListener('focus', update); };
+  }, []);
+  const suggestions = useMemo(() => mineSuggestions(suggestionData, mine, events, suggestionDay), [mine, events, suggestionDay]);
   const added = (id: string) => setOpen(o => { const n = [...new Set([...o, id])]; writeOpen(n); return n; });
 
   if (!ready && ids.length && !mine.length) return <Empty title="내 카드를 불러오고 있어요…"/>;
   return <>
+    <BenefitSuggestions items={suggestions} registered={mine.length > 0}/>
     {!mine.length && <div className="my-intro">
       <div className="my-intro-art" aria-hidden="true"><span/><span/><span/></div>
       <p>가진 카드를 등록하면<br/><b>받을 수 있는 이벤트를 카드별로</b> 모아 드려요</p>
