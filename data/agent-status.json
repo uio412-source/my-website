@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T01:29:58+09:00",
+  "generatedAt": "2026-11-30T01:55:19+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -473,15 +473,62 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-11-30T09:30:00+09:00",
+      "updatedAt": "2026-11-30T02:35:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 578,
-        "title": "data: 수집 2026-11-30 (Pickle · 하나카드 체크 상품설명서 5종)",
-        "mergedAt": "2026-11-29T16:13:18Z",
-        "mergedAtKST": "2026-11-30 01:13"
+        "number": 596,
+        "title": "data: 수집 2026-11-30 (Pickle · 에어프레미아 이벤트 6건)",
+        "mergedAt": "2026-11-29T16:52:45Z",
+        "mergedAtKST": "2026-11-30 01:52"
       },
       "runs": [
+        {
+          "at": "2026-11-30T01:50:00+09:00",
+          "kind": "collect",
+          "pr": 590,
+          "summary": "travel-events 진에어 프로모션 8건 — 진행중 목록 23건 중 상세 확인분(제철코어 국내선, 부산 15노선 15% FROMBUSAN, 괌 산타 20달러 바우처, 수능끝 신규가입 쿠폰팩, 11월 네이버페이 더블 복, 호찌민 신규취항 15%, 태국 골프 10%, 유니온페이 12월 더블 페이데이)",
+          "queueKeys": [
+            "travel-events:진에어"
+          ]
+        },
+        {
+          "at": "2026-11-30T02:00:00+09:00",
+          "kind": "collect",
+          "pr": 592,
+          "summary": "travel-events 티웨이항공(현 트리니티항공) 8건 — trinityairways.com 이벤트 목록, 나고야 신규취항·태국 NOV26·신한카드 제휴 상세 확인. 같은 런에서 tools/data/inbox.py TRAVEL_DOMAINS에 trinityairways.com 추가(PR #591)",
+          "queueKeys": [
+            "travel-events:티웨이항공"
+          ]
+        },
+        {
+          "at": "2026-11-30T02:05:00+09:00",
+          "kind": "collect",
+          "pr": 594,
+          "summary": "travel-events 에어서울 4건 — flyairseoul.com/CW/ko/ingEvent.do 진행중 이벤트 전체, 본문이 이미지라 텍스트 유의사항만 조건으로",
+          "queueKeys": [
+            "travel-events:에어서울"
+          ]
+        },
+        {
+          "at": "2026-11-30T02:12:00+09:00",
+          "kind": "collect",
+          "pr": 595,
+          "summary": "card-terms 현대카드 3종(대한항공카드 120·300, Kia Members 경차전용) — 카드 상세 페이지 표에서 연회비·마일리지·라운지·발레파킹·심의필 날짜 확인",
+          "queueKeys": [
+            "hyundai-kale2t2",
+            "hyundai-kale2t3",
+            "hyundai-mrdsc"
+          ]
+        },
+        {
+          "at": "2026-11-30T02:22:00+09:00",
+          "kind": "collect",
+          "pr": 596,
+          "summary": "travel-events 에어프레미아 6건 — airpremia.com/us/ko/event/promotionList 진행중 전체, 상세가 이미지라 제목 기준 요약",
+          "queueKeys": [
+            "travel-events:에어프레미아"
+          ]
+        },
         {
           "at": "2026-11-30T00:10:00+09:00",
           "kind": "collect",
@@ -3561,7 +3608,7 @@
           ]
         }
       ],
-      "openIssues": 139
+      "openIssues": 146
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -3569,10 +3616,10 @@
       "updatedAt": "2026-11-29T22:03:10+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 569,
-        "title": "data: 핫딜 수집 2026-11-30 (Grok · 미확인 14건)",
-        "mergedAt": "2026-11-29T15:58:36Z",
-        "mergedAtKST": "2026-11-30 00:58"
+        "number": 593,
+        "title": "data: 핫딜 수집 2026-11-30 01시 (Grok · 미확인 17건)",
+        "mergedAt": "2026-11-29T16:54:38Z",
+        "mergedAtKST": "2026-11-30 01:54"
       },
       "runs": [
         {
@@ -3778,6 +3825,132 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 593,
+      "title": "data: 핫딜 수집 2026-11-30 01시 (Grok · 미확인 17건)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-11-30-grok-0142",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T16:54:38Z",
+      "mergedAtKST": "2026-11-30 01:54",
+      "createdAt": "2026-11-29T16:44:25Z",
+      "createdAtKST": "2026-11-30 01:44",
+      "area": "1파일 · data/inbox/hot-deals 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/593"
+    },
+    {
+      "number": 597,
+      "title": "docs: 50배치 완주(4차 5배치) 기록·대기열·현황판 동기화",
+      "agent": "Pickle",
+      "branch": "ai/pickle/sync-2026-11-30",
+      "state": "CLOSED",
+      "mergedAt": null,
+      "mergedAtKST": "-",
+      "createdAt": "2026-11-29T16:53:33Z",
+      "createdAtKST": "2026-11-30 01:53",
+      "area": "4파일 · data/ 3 · docs/ 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/597"
+    },
+    {
+      "number": 596,
+      "title": "data: 수집 2026-11-30 (Pickle · 에어프레미아 이벤트 6건)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-30-pickle5",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T16:52:45Z",
+      "mergedAtKST": "2026-11-30 01:52",
+      "createdAt": "2026-11-29T16:52:23Z",
+      "createdAtKST": "2026-11-30 01:52",
+      "area": "1파일 · data/inbox/travel-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/596"
+    },
+    {
+      "number": 595,
+      "title": "data: 수집 2026-11-30 (Pickle · 현대카드 상품설명서 3종)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-30-pickle4",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T16:50:03Z",
+      "mergedAtKST": "2026-11-30 01:50",
+      "createdAt": "2026-11-29T16:49:41Z",
+      "createdAtKST": "2026-11-30 01:49",
+      "area": "1파일 · data/inbox/card-terms 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/595"
+    },
+    {
+      "number": 594,
+      "title": "data: 수집 2026-11-30 (Pickle · 에어서울 이벤트 4건)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-30-pickle3",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T16:46:56Z",
+      "mergedAtKST": "2026-11-30 01:46",
+      "createdAt": "2026-11-29T16:46:34Z",
+      "createdAtKST": "2026-11-30 01:46",
+      "area": "1파일 · data/inbox/travel-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/594"
+    },
+    {
+      "number": 592,
+      "title": "data: 수집 2026-11-30 (Pickle · 트리니티항공(티웨이) 프로모션 8건)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-30-pickle2",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T16:43:59Z",
+      "mergedAtKST": "2026-11-30 01:43",
+      "createdAt": "2026-11-29T16:43:37Z",
+      "createdAtKST": "2026-11-30 01:43",
+      "area": "1파일 · data/inbox/travel-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/592"
+    },
+    {
+      "number": 591,
+      "title": "fix(data): 트리니티항공(전 티웨이항공) 공식 도메인 추가",
+      "agent": "Pickle",
+      "branch": "ai/pickle/trinity-domain",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T16:43:11Z",
+      "mergedAtKST": "2026-11-30 01:43",
+      "createdAt": "2026-11-29T16:42:42Z",
+      "createdAtKST": "2026-11-30 01:42",
+      "area": "1파일 · tools/data 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/591"
+    },
+    {
+      "number": 590,
+      "title": "data: 수집 2026-11-30 (Pickle · 진에어 프로모션 8건)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-30-pickle",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T16:40:03Z",
+      "mergedAtKST": "2026-11-30 01:40",
+      "createdAt": "2026-11-29T16:39:41Z",
+      "createdAtKST": "2026-11-30 01:39",
+      "area": "1파일 · data/inbox/travel-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/590"
+    },
+    {
+      "number": 589,
+      "title": "docs: 3차 16배치 수집 기록·대기열·현황판 동기화 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/sync-2026-11-30-3rd",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T16:30:40Z",
+      "mergedAtKST": "2026-11-30 01:30",
+      "createdAt": "2026-11-29T16:30:10Z",
+      "createdAtKST": "2026-11-30 01:30",
+      "area": "4파일 · data/ 3 · docs/ 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/589"
+    },
     {
       "number": 588,
       "title": "data: 수집 2026-11-30 (Pickle · 케이뱅크 상품설명서 5종)",
@@ -4197,132 +4370,6 @@
       "area": "1파일 · data/inbox/card-terms 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/558"
-    },
-    {
-      "number": 557,
-      "title": "data: 수집 2026-11-30 (Pickle · 우리카드 상품설명서 4종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle11",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:34:09Z",
-      "mergedAtKST": "2026-11-30 00:34",
-      "createdAt": "2026-11-29T15:33:47Z",
-      "createdAtKST": "2026-11-30 00:33",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/557"
-    },
-    {
-      "number": 556,
-      "title": "data: 수집 2026-11-30 (Pickle · 우리카드 상품설명서 4종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle10",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:32:37Z",
-      "mergedAtKST": "2026-11-30 00:32",
-      "createdAt": "2026-11-29T15:32:14Z",
-      "createdAtKST": "2026-11-30 00:32",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/556"
-    },
-    {
-      "number": 555,
-      "title": "data: 수집 2026-11-30 (Pickle · 우리카드 상품설명서 4종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle9",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:31:47Z",
-      "mergedAtKST": "2026-11-30 00:31",
-      "createdAt": "2026-11-29T15:31:25Z",
-      "createdAtKST": "2026-11-30 00:31",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/555"
-    },
-    {
-      "number": 554,
-      "title": "data: 수집 2026-11-30 (Pickle · 우리카드 상품설명서 5종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle8",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:30:52Z",
-      "mergedAtKST": "2026-11-30 00:30",
-      "createdAt": "2026-11-29T15:30:30Z",
-      "createdAtKST": "2026-11-30 00:30",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/554"
-    },
-    {
-      "number": 553,
-      "title": "data: 수집 2026-11-30 (Pickle · 우리카드 상품설명서 5종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle7",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:29:58Z",
-      "mergedAtKST": "2026-11-30 00:29",
-      "createdAt": "2026-11-29T15:29:36Z",
-      "createdAtKST": "2026-11-30 00:29",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/553"
-    },
-    {
-      "number": 552,
-      "title": "data: 수집 2026-11-30 (Pickle · 우리카드 상품설명서 4종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle6",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:28:43Z",
-      "mergedAtKST": "2026-11-30 00:28",
-      "createdAt": "2026-11-29T15:28:21Z",
-      "createdAtKST": "2026-11-30 00:28",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/552"
-    },
-    {
-      "number": 551,
-      "title": "data: 수집 2026-11-30 (Pickle · 우리카드 상품설명서 7종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle5",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:27:47Z",
-      "mergedAtKST": "2026-11-30 00:27",
-      "createdAt": "2026-11-29T15:27:25Z",
-      "createdAtKST": "2026-11-30 00:27",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/551"
-    },
-    {
-      "number": 550,
-      "title": "data: 수집 2026-11-30 (Pickle · 롯데카드 상품설명서 7종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle4",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:23:18Z",
-      "mergedAtKST": "2026-11-30 00:23",
-      "createdAt": "2026-11-29T15:22:55Z",
-      "createdAtKST": "2026-11-30 00:22",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/550"
-    },
-    {
-      "number": 549,
-      "title": "data: 수집 2026-11-30 (Pickle · 롯데카드 상품설명서 8종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle3",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T15:22:08Z",
-      "mergedAtKST": "2026-11-30 00:22",
-      "createdAt": "2026-11-29T15:21:37Z",
-      "createdAtKST": "2026-11-30 00:21",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/549"
     }
   ],
   "queue": {
@@ -4333,8 +4380,8 @@
     },
     "counts": {
       "cards": {
-        "done": 1337,
-        "todo": 126,
+        "done": 1340,
+        "todo": 123,
         "total": 1463
       },
       "brandPrograms": {
@@ -4344,7 +4391,7 @@
         "total": 94
       },
       "eventSources": {
-        "collected": 18,
+        "collected": 22,
         "total": 30
       }
     },
@@ -4353,7 +4400,7 @@
       "brand-services": "2026-11-30",
       "card-events": "2026-11-29",
       "hotel-events": "2026-11-30",
-      "travel-events": "2026-11-29",
+      "travel-events": "2026-11-30",
       "card-products": "2026-11-29"
     }
   },
@@ -5225,6 +5272,15 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "Hyatt 호텔 프로모션(world.hyatt.com/offers)",
+      "status": "open",
+      "reason": "페이지가 빈 문서로만 로드(10초 대기 후에도 노드 0)",
+      "retry": "다른 로케일(hyatt.com/en-US/offers) 또는 브라우저 재시도",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "IBK 인피니트 아시아나클럽(ibk-225021)",
       "status": "open",
       "reason": "BC카드 상세가 [BC공통]으로 나오고 '상세혜택은 고객센터(1588-4000)·발급은행 확인' 안내만 있어 혜택 표 없음",
@@ -5238,6 +5294,15 @@
       "status": "open",
       "reason": "상세 페이지가 모두 스크립트 렌더(전월·연회비 문자열 0건) 또는 400/SSL 오류",
       "retry": "브라우저 렌더 또는 각 사 상품설명서 PDF 경로 확보",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "KB 톡톡 my point(09206)·보탬e(09084)",
+      "status": "open",
+      "reason": "상품설명서 PDF가 2023년판(20230901·20230630), 페이지 심의필도 2022-C1a-03251(2022.04.29)로 '올해·작년 문서' 기준 밖",
+      "retry": "2025년 이후 판본·심의필이 올라오면 수집",
       "ref": ""
     },
     {
@@ -5423,6 +5488,15 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "롯데카드 남은 5종(카카오뱅크 롯데 터치·후불하이패스Ⅱ·더케이손보·현대해상하이카·개인택시)",
+      "status": "open",
+      "reason": "혜택 탭이 캐러셀로만 그려져 브라우저 스냅숏에 표가 펼쳐지지 않음",
+      "retry": "'혜택 모아보기' 탭을 열어 각 혜택 카드를 눌러 확인",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "롯데카드 더케이 손해보험·현대해상하이카다이렉트 롯데카드",
       "status": "open",
       "reason": "상세 페이지가 3KB 안내문만 반환(판매 중단 추정)",
@@ -5486,6 +5560,15 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "삼성카드 이벤트 목록(UHPPBE1403M0.jsp)",
+      "status": "open",
+      "reason": "'일시적으로 서비스가 지연되고 있습니다' 에러 페이지",
+      "retry": "삼성카드 홈 > 이벤트 메뉴에서 새 경로 확인",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "수협 보탬e·국고보조금(e나라도움)·국민행복카드",
       "status": "open",
       "reason": "지방/국고 보조금·국가바우처 전용 카드로 카드사 자체 혜택 표가 없음",
@@ -5522,6 +5605,15 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "신세계면세점 이벤트 목록(ssgdfs.com)",
+      "status": "open",
+      "reason": "ssgdfs.com/kr/main/event·wkr.ssgdfs.com/kr/main 모두 '페이지를 찾을 수 없어요' 404",
+      "retry": "홈에서 이벤트 메뉴로 진입해 실제 경로 확인",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "신세계면세점·현대면세점·인천공항·진에어·티웨이·에어서울 여행 이벤트",
       "status": "open",
       "reason": "이벤트 목록이 정적 HTML에 없음(ssgdfs 406·hddfs 목록 404·airport.kr 140바이트 셸·jinair/flyairseoul 403·twayair 404)",
@@ -5553,6 +5645,15 @@
       "status": "open",
       "reason": "https://flyairseoul.com/C/CK/KO/event/list → HTTP 403(봇 차단)",
       "retry": "브라우저 세션으로 홈에서 이벤트 메뉴 진입",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "에어프레미아·에어서울 이벤트 상세 본문",
+      "status": "open",
+      "reason": "상세 페이지 본문이 이미지로만 올라와 숫자형 조건(17만원 구성, 할인 운임)을 읽을 수 없음",
+      "retry": "이미지에 적힌 표를 눈으로 읽어 옮기거나 카드사 공식 페이지의 같은 행사 확인",
       "ref": ""
     },
     {
@@ -5634,6 +5735,15 @@
       "status": "open",
       "reason": "상품 상세(mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=…)가 서버에서 빈 템플릿만 내려주고 혜택·연회비는 화면 스크립트가 별도 요청으로 채움 — 그 요청 주소가 페이지 JS(IPCDCI0000.js)에 없음",
       "retry": "브라우저로 상세를 렌더한 뒤 네트워크 응답에서 데이터 요청 주소를 찾아 직접 호출하거나, 렌더된 표를 읽어 수집",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "인천공항 이벤트 목록(airport.kr)",
+      "status": "open",
+      "reason": "ap/ko/evt/list.do는 140바이트 빈 응답, 홈은 인트로 팝업 레이어가 덮고 고객소통 메뉴에는 이벤트 항목이 없음 — 실제 이벤트 경로를 찾지 못함",
+      "retry": "airport.kr 고객소통 > 이벤트 메뉴로 직접 진입해 목록 URL 확인(브라우저)",
       "ref": ""
     },
     {

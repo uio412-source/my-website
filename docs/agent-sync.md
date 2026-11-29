@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-11-30 01:29 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-11-30 01:55 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,15 @@ _자동 생성 2026-11-30 01:29 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#593](https://github.com/uio412-source/my-website/pull/593) | Grok | data: 핫딜 수집 2026-11-30 01시 (Grok · 미확인 17건) | 2026-11-30 01:54 | 1파일 · data/inbox/hot-deals 1 | 머지 |
+| [#597](https://github.com/uio412-source/my-website/pull/597) | Pickle | docs: 50배치 완주(4차 5배치) 기록·대기열·현황판 동기화 | 2026-11-30 01:53 | 4파일 · data/ 3 · docs/ 1 | 닫힘 |
+| [#596](https://github.com/uio412-source/my-website/pull/596) | Pickle | data: 수집 2026-11-30 (Pickle · 에어프레미아 이벤트 6건) | 2026-11-30 01:52 | 1파일 · data/inbox/travel-events 1 | 머지 |
+| [#595](https://github.com/uio412-source/my-website/pull/595) | Pickle | data: 수집 2026-11-30 (Pickle · 현대카드 상품설명서 3종) | 2026-11-30 01:50 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#594](https://github.com/uio412-source/my-website/pull/594) | Pickle | data: 수집 2026-11-30 (Pickle · 에어서울 이벤트 4건) | 2026-11-30 01:46 | 1파일 · data/inbox/travel-events 1 | 머지 |
+| [#592](https://github.com/uio412-source/my-website/pull/592) | Pickle | data: 수집 2026-11-30 (Pickle · 트리니티항공(티웨이) 프로모션 8건) | 2026-11-30 01:43 | 1파일 · data/inbox/travel-events 1 | 머지 |
+| [#591](https://github.com/uio412-source/my-website/pull/591) | Pickle | fix(data): 트리니티항공(전 티웨이항공) 공식 도메인 추가 | 2026-11-30 01:43 | 1파일 · tools/data 1 | 머지 |
+| [#590](https://github.com/uio412-source/my-website/pull/590) | Pickle | data: 수집 2026-11-30 (Pickle · 진에어 프로모션 8건) | 2026-11-30 01:40 | 1파일 · data/inbox/travel-events 1 | 머지 |
+| [#589](https://github.com/uio412-source/my-website/pull/589) | Pickle | docs: 3차 16배치 수집 기록·대기열·현황판 동기화 (Pickle) | 2026-11-30 01:30 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#588](https://github.com/uio412-source/my-website/pull/588) | ChatGPT | data: 수집 2026-11-30 (Pickle · 케이뱅크 상품설명서 5종) | 2026-11-30 01:29 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#587](https://github.com/uio412-source/my-website/pull/587) | ChatGPT | data: 수집 2026-11-30 (Pickle · Accor 호텔 프로모션 2건) | 2026-11-30 01:27 | 1파일 · data/inbox/hotel-events 1 | 머지 |
 | [#586](https://github.com/uio412-source/my-website/pull/586) | ChatGPT | data: 수집 2026-11-30 (Pickle · Hilton 호텔 프로모션 2건) | 2026-11-30 01:25 | 1파일 · data/inbox/hotel-events 1 | 머지 |
@@ -52,15 +61,6 @@ _자동 생성 2026-11-30 01:29 KST · `python tools/data/agent_sync.py` · 기�
 | [#571](https://github.com/uio412-source/my-website/pull/571) | ChatGPT | data: Mr. Deal 잘못 표시된 가격 2건 철회 | 2026-11-30 01:10 | 1파일 · data/inbox/hot-deals 1 | 머지 |
 | [#575](https://github.com/uio412-source/my-website/pull/575) | Pickle | data: 수집 2026-11-30 (Pickle · 우리카드 상품설명서 3종) | 2026-11-30 01:09 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#574](https://github.com/uio412-source/my-website/pull/574) | Pickle | data: 수집 2026-11-30 (Pickle · SC제일은행 상품설명서 2종) | 2026-11-30 01:07 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#573](https://github.com/uio412-source/my-website/pull/573) | Pickle | data: 수집 2026-11-30 (Pickle · 하나카드 Mastercard/AMEX 선택서비스 5프… | 2026-11-30 01:06 | 1파일 · data/inbox/brand-services 1 | 머지 |
-| [#569](https://github.com/uio412-source/my-website/pull/569) | Grok | data: 핫딜 수집 2026-11-30 (Grok · 미확인 14건) | 2026-11-30 00:58 | 1파일 · data/inbox/hot-deals 1 | 머지 |
-| [#570](https://github.com/uio412-source/my-website/pull/570) | Pickle | docs: 50배치 2차 22개 수집 PR 기록·대기열·현황판 동기화 | 2026-11-30 00:54 | 4파일 · data/ 3 · docs/ 1 | 머지 |
-| [#568](https://github.com/uio412-source/my-website/pull/568) | Pickle | data: 수집 2026-11-30 (Pickle · 삼성카드 국제브랜드 서비스 2프로그램) | 2026-11-30 00:48 | 1파일 · data/inbox/brand-services 1 | 머지 |
-| [#567](https://github.com/uio412-source/my-website/pull/567) | Pickle | data: 수집 2026-11-30 (Pickle · 삼성카드 국제브랜드 서비스 3프로그램) | 2026-11-30 00:47 | 1파일 · data/inbox/brand-services 1 | 머지 |
-| [#566](https://github.com/uio412-source/my-website/pull/566) | Pickle | data: 수집 2026-11-30 (Pickle · NH농협카드 상품설명서 4종) | 2026-11-30 00:45 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#565](https://github.com/uio412-source/my-website/pull/565) | Pickle | data: 수집 2026-11-30 (Pickle · NH농협카드 상품설명서 4종) | 2026-11-30 00:44 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#564](https://github.com/uio412-source/my-website/pull/564) | Pickle | data: 수집 2026-11-30 (Pickle · IBK·iM·우리 상품설명서 4종) | 2026-11-30 00:42 | 3파일 · data/inbox/card-terms 3 | 머지 |
-| [#563](https://github.com/uio412-source/my-website/pull/563) | Pickle | data: 수집 2026-11-30 (Pickle · BC카드·IBK 상품설명서 4종) | 2026-11-30 00:41 | 2파일 · data/inbox/card-terms 2 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -88,8 +88,8 @@ _지금 잠근 영역이 없습니다._
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
 - **다음 시작점** — cards `mg-15273` · brandPrograms `shinhan-mastercard-titanium`
-- **남은 카드** 126 / 1463종 · **브랜드 프로그램** todo 38 · valet-only 3 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 18 / 30곳
-- **최근 수집일** — card-terms 2026-11-30 · brand-services 2026-11-30 · card-events 2026-11-29 · hotel-events 2026-11-30 · travel-events 2026-11-29 · card-products 2026-11-29
+- **남은 카드** 123 / 1463종 · **브랜드 프로그램** todo 38 · valet-only 3 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 22 / 30곳
+- **최근 수집일** — card-terms 2026-11-30 · brand-services 2026-11-30 · card-events 2026-11-29 · hotel-events 2026-11-30 · travel-events 2026-11-30 · card-products 2026-11-29
 
 ### 에이전트별 마지막 반영
 
@@ -97,14 +97,14 @@ _지금 잠근 영역이 없습니다._
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #588 data: 수집 2026-11-30 (Pickle · 케이뱅… | 2026-11-30 01:29 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #578 data: 수집 2026-11-30 (Pickle · 하나카… | 2026-11-30 01:13 | 139건 |
-| Grok | `data/agent-notes/grok.json` | #569 data: 핫딜 수집 2026-11-30 (Grok · 미확… | 2026-11-30 00:58 | 15건 |
+| Pickle | `data/agent-notes/pickle.json` | #596 data: 수집 2026-11-30 (Pickle · 에어프… | 2026-11-30 01:52 | 146건 |
+| Grok | `data/agent-notes/grok.json` | #593 data: 핫딜 수집 2026-11-30 01시 (Grok … | 2026-11-30 01:54 | 15건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 153건
+### 다시 볼 것 (open) — 160건
 
 - **2026-11-29 · Grok · G마켓 상품 페이지 최종가 확인(쿤룬 L5 등)**
   - 사유: item.gmarket.co.kr 상품 페이지가 curl 403이라 뽐뿌에 올라온 전자기기 후보의 공식 최종가(카드·쿠폰 차감 전후)를 확인하지 못함
@@ -395,12 +395,18 @@ _지금 잠근 영역이 없습니다._
 - **- · Pickle · BC카드 카드-events 출처**
   - 사유: bccard.com 이벤트 화면이 '페이북에서 더 많은 혜택' 안내만 남고 목록은 페이북 앱 전용(RNowEventList.do 404)
   - 재시도: 페이북 앱·웹 이벤트 목록의 실제 주소를 확보하면 수집
+- **- · Pickle · Hyatt 호텔 프로모션(world.hyatt.com/offers)**
+  - 사유: 페이지가 빈 문서로만 로드(10초 대기 후에도 노드 0)
+  - 재시도: 다른 로케일(hyatt.com/en-US/offers) 또는 브라우저 재시도
 - **- · Pickle · IBK 인피니트 아시아나클럽(ibk-225021)**
   - 사유: BC카드 상세가 [BC공통]으로 나오고 '상세혜택은 고객센터(1588-4000)·발급은행 확인' 안내만 있어 혜택 표 없음
   - 재시도: IBK기업은행 홈페이지 카드 상품설명서 PDF 직접 확인
 - **- · Pickle · KB 11·NH 10·현대 3·SC 2·광주 2·전북 23·MG 16·우체국 12종**
   - 사유: 상세 페이지가 모두 스크립트 렌더(전월·연회비 문자열 0건) 또는 400/SSL 오류
   - 재시도: 브라우저 렌더 또는 각 사 상품설명서 PDF 경로 확보
+- **- · Pickle · KB 톡톡 my point(09206)·보탬e(09084)**
+  - 사유: 상품설명서 PDF가 2023년판(20230901·20230630), 페이지 심의필도 2022-C1a-03251(2022.04.29)로 '올해·작년 문서' 기준 밖
+  - 재시도: 2025년 이후 판본·심의필이 올라오면 수집
 - **- · Pickle · KB국민카드 상품설명서 PDF 7종(kb-04131·04918·04919·09084·04331·07998 등)**
   - 사유: 골든라이프올림(04451)만 텍스트 추출 가능. 나머지는 표가 이미지이거나 DRM(SCDSA002)으로 열리지 않고 OCR 도구가 없음
   - 재시도: 이미지 PDF는 OCR(Tesseract kor) 가능한 환경에서 처리하거나 브라우저에서 표를 직접 읽기
@@ -462,6 +468,9 @@ _지금 잠근 영역이 없습니다._
 - **- · Pickle · 롯데카드 5종(카카오뱅크 롯데 터치·후불하이패스Ⅱ·더케이손보·현대해상하이카·개인택시)**
   - 사유: 카드 상세의 혜택 영역이 탭·캐러셀로 그려져 정적 HTML에 없고, 브라우저에서도 탭 내용이 스냅숏에 펼쳐지지 않아 표를 확보하지 못함
   - 재시도: 브라우저에서 '혜택 모아보기' 탭을 열고 각 혜택 카드를 눌러 원문 확인
+- **- · Pickle · 롯데카드 남은 5종(카카오뱅크 롯데 터치·후불하이패스Ⅱ·더케이손보·현대해상하이카·개인택시)**
+  - 사유: 혜택 탭이 캐러셀로만 그려져 브라우저 스냅숏에 표가 펼쳐지지 않음
+  - 재시도: '혜택 모아보기' 탭을 열어 각 혜택 카드를 눌러 확인
 - **- · Pickle · 롯데카드 더케이 손해보험·현대해상하이카다이렉트 롯데카드**
   - 사유: 상세 페이지가 3KB 안내문만 반환(판매 중단 추정)
   - 재시도: card-products(상품공시실)에서 판매중단 여부 확인 후 단종 처리
@@ -483,6 +492,9 @@ _지금 잠근 영역이 없습니다._
 - **- · Pickle · 삼성카드 이벤트 목록(UHPPBE1403M0.jsp)**
   - 사유: 수집 시점에 '일시적으로 서비스가 지연되고 있습니다' 오류 페이지 반환
   - 재시도: 잠시 후 브라우저로 재시도
+- **- · Pickle · 삼성카드 이벤트 목록(UHPPBE1403M0.jsp)**
+  - 사유: '일시적으로 서비스가 지연되고 있습니다' 에러 페이지
+  - 재시도: 삼성카드 홈 > 이벤트 메뉴에서 새 경로 확인
 - **- · Pickle · 수협 보탬e·국고보조금(e나라도움)·국민행복카드**
   - 사유: 지방/국고 보조금·국가바우처 전용 카드로 카드사 자체 혜택 표가 없음
   - 재시도: 수집 대상에서 제외(대기열에 남겨 두되 혜택 표 확인 시에만 담기)
@@ -495,6 +507,9 @@ _지금 잠근 영역이 없습니다._
 - **- · Pickle · 수협은행·전북은행·부산은행·MG새마을금고 카드 상세**
   - 사유: suhyup-bank.com 접속 불가, jbbank·busanbank·mbank는 SPA(Next.js·자체 프레임워크)로 상세 API 미확인
   - 재시도: 각 사이트의 상세 API(JSON) 탐색 또는 카드 상세 화면 브라우저 렌더
+- **- · Pickle · 신세계면세점 이벤트 목록(ssgdfs.com)**
+  - 사유: ssgdfs.com/kr/main/event·wkr.ssgdfs.com/kr/main 모두 '페이지를 찾을 수 없어요' 404
+  - 재시도: 홈에서 이벤트 메뉴로 진입해 실제 경로 확인
 - **- · Pickle · 신세계면세점·현대면세점·인천공항·진에어·티웨이·에어서울 여행 이벤트**
   - 사유: 이벤트 목록이 정적 HTML에 없음(ssgdfs 406·hddfs 목록 404·airport.kr 140바이트 셸·jinair/flyairseoul 403·twayair 404)
   - 재시도: 브라우저로 각 사 홈에서 이벤트 메뉴로 진입해 목록을 렌더한 뒤 수집(현대면세점 상세 페이지는 날짜가 없어 목록 화면 필요)
@@ -507,6 +522,9 @@ _지금 잠근 영역이 없습니다._
 - **- · Pickle · 에어서울 이벤트 목록**
   - 사유: https://flyairseoul.com/C/CK/KO/event/list → HTTP 403(봇 차단)
   - 재시도: 브라우저 세션으로 홈에서 이벤트 메뉴 진입
+- **- · Pickle · 에어프레미아·에어서울 이벤트 상세 본문**
+  - 사유: 상세 페이지 본문이 이미지로만 올라와 숫자형 조건(17만원 구성, 할인 운임)을 읽을 수 없음
+  - 재시도: 이미지에 적힌 표를 눈으로 읽어 옮기거나 카드사 공식 페이지의 같은 행사 확인
 - **- · Pickle · 우리WON모바일 카드(woori-103457)**
   - 사유: 공시실 최신 상품안내장 심의필이 2024-C1a-12806(2024.10.17)로 '올해·작년' 규칙 밖
   - 재시도: 2025년 이후 판본이 올라오면 수집
@@ -534,6 +552,9 @@ _지금 잠근 영역이 없습니다._
 - **- · Pickle · 우체국예금 체크카드 12종(post-*)**
   - 사유: 상품 상세(mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=…)가 서버에서 빈 템플릿만 내려주고 혜택·연회비는 화면 스크립트가 별도 요청으로 채움 — 그 요청 주소가 페이지 JS(IPCDCI0000.js)에 없음
   - 재시도: 브라우저로 상세를 렌더한 뒤 네트워크 응답에서 데이터 요청 주소를 찾아 직접 호출하거나, 렌더된 표를 읽어 수집
+- **- · Pickle · 인천공항 이벤트 목록(airport.kr)**
+  - 사유: ap/ko/evt/list.do는 140바이트 빈 응답, 홈은 인트로 팝업 레이어가 덮고 고객소통 메뉴에는 이벤트 항목이 없음 — 실제 이벤트 경로를 찾지 못함
+  - 재시도: airport.kr 고객소통 > 이벤트 메뉴로 직접 진입해 목록 URL 확인(브라우저)
 - **- · Pickle · 인터넷은행(카카오뱅크·케이뱅크·토스뱅크) 체크카드 12종**
   - 사유: 상품 페이지가 마케팅 요약만 제공하고 전월실적·한도 표가 없어 card-terms 정리본 품질이 낮음
   - 재시도: 상품설명서 PDF(각 사 상품공시)에서 표를 받아 정리
