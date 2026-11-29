@@ -1,0 +1,136 @@
+{
+ "type": "card-terms",
+ "issuer": "BC카드",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": null,
+   "queueKey": "bc-103132",
+   "name": "BC 후불하이패스카드_SIM타입",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=103132&mbkNo=050",
+   "termsUrl": "https://www.bccard.com/down/individual/customer/103132.pdf",
+   "docDate": "2023-08-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 2000
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 이용실적(매출 승인일 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "해외가맹점 이용금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "백화점·대형마트 입점 점포"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "통행료",
+     "label": "후불 하이패스",
+     "place": "고속도로 하이패스 차로·일반차로",
+     "value": "후불결제",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "하이패스 단말기 장착 후 무정차 통과",
+      "SIM타입은 일반 가맹점 이용 불가",
+      "1일~말일 이용분 다음 달 2영업일 접수"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "bc-103183",
+   "name": "BC 후불하이패스카드_카드형",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=103183&mbkNo=050",
+   "termsUrl": "https://www.bccard.com/down/individual/customer/103183.pdf",
+   "docDate": "2023-08-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 2000
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 이용실적(매출 승인일 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "해외가맹점 이용금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "백화점·대형마트 입점 점포"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "통행료",
+     "label": "후불 하이패스",
+     "place": "고속도로 하이패스 차로·일반차로",
+     "value": "후불결제",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "하이패스 단말기 장착 후 무정차 통과",
+      "SIM타입은 일반 가맹점 이용 불가",
+      "1일~말일 이용분 다음 달 2영업일 접수"
+     ]
+    }
+   ]
+  }
+ ]
+}
