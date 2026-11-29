@@ -1,9 +1,9 @@
 {
- "built": "2026-11-29",
+ "built": "2026-11-30",
  "how": "status가 todo인 것부터 위에서 아래로. 시작 전에 이 파일·data/inbox/·열린 PR(gh pr list --state open)을 함께 보고 겹치지 않는 항목만 고릅니다(docs/data-update.md 9장 조율 규칙). 수집 파일에 queueKey로 key를 적으면 다음에 done이 됩니다(이 파일은 python tools/data/queue.py로 다시 만듦).",
  "lastCollected": {
-  "card-terms": "2026-11-29",
-  "brand-services": "2026-11-29",
+  "card-terms": "2026-11-30",
+  "brand-services": "2026-11-30",
   "card-events": "2026-11-29",
   "hotel-events": null,
   "travel-events": "2026-11-29",
@@ -15,14 +15,14 @@
  },
  "counts": {
   "cards": {
-   "done": 1185,
-   "todo": 278,
+   "done": 1296,
+   "todo": 167,
    "total": 1463
   },
   "brandPrograms": {
-   "done": 49,
+   "done": 53,
    "valetOnly": 3,
-   "todo": 42,
+   "todo": 38,
    "total": 94
   },
   "eventSources": {
@@ -441,7 +441,7 @@
    "brand": "Visa",
    "tier": "Platinum",
    "where": "static11.samsungcard.com/wcms/personal/files/ 의 *_MASTER_*·*_AMEX_*·*_VISA_* PDF (2026년 파일명 우선)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-visa-signature",
@@ -449,7 +449,7 @@
    "brand": "Visa",
    "tier": "Signature",
    "where": "static11.samsungcard.com/wcms/personal/files/ 의 *_MASTER_*·*_AMEX_*·*_VISA_* PDF (2026년 파일명 우선)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-visa-infinite",
@@ -465,7 +465,7 @@
    "brand": "Mastercard",
    "tier": "Platinum",
    "where": "static11.samsungcard.com/wcms/personal/files/ 의 *_MASTER_*·*_AMEX_*·*_VISA_* PDF (2026년 파일명 우선)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-mastercard-titanium",
@@ -505,7 +505,7 @@
    "brand": "American Express",
    "tier": "Platinum",
    "where": "static11.samsungcard.com/wcms/personal/files/ 의 *_MASTER_*·*_AMEX_*·*_VISA_* PDF (2026년 파일명 우선)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-american-express-platinum-elite",
@@ -1600,7 +1600,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/12/13/5ee20992-36c2-47a7-9bc8-13350538b67c.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-833841",
@@ -1633,7 +1633,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/9/22/af51bde2-a0cd-40f4-9d11-cedc129e3ee7.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-9894",
@@ -2777,7 +2777,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010166",
@@ -4097,7 +4097,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P15787-A15787",
@@ -4119,7 +4119,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P14728-A14728",
@@ -4130,7 +4130,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P15596-A15596",
@@ -4207,7 +4207,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P00646-B00294",
@@ -4218,7 +4218,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P14312-A14312",
@@ -4372,7 +4372,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P15803-A15803",
@@ -4482,7 +4482,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P15683-A15683",
@@ -7364,7 +7364,7 @@
    "termsUrl": "https://www.bccard.com/down/individual/customer/103132.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "bc-103183",
@@ -7375,7 +7375,7 @@
    "termsUrl": "https://www.bccard.com/down/individual/customer/103183.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "bc-104063",
@@ -9157,7 +9157,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010029",
@@ -9685,7 +9685,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C12846-A12846",
@@ -9696,7 +9696,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P13387-A13387",
@@ -9707,7 +9707,7 @@
    "termsUrl": "https://image.lottecard.co.kr/webapp/pc/html/card/loca/ex/pc/file/18_6.Master_PLATINUM_01_260514OL.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P13383-A13383",
@@ -9718,7 +9718,7 @@
    "termsUrl": "https://image.lottecard.co.kr/webapp/pc/html/card/loca/ex/pc/file/18_6.Master_PLATINUM_01_260514OL.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C01278-A01278",
@@ -9729,7 +9729,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C00041-B10442",
@@ -9740,7 +9740,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C02860-A02860",
@@ -9751,7 +9751,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C00284-A00284",
@@ -9762,7 +9762,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C00284-B10455",
@@ -9773,7 +9773,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C00041-A00041",
@@ -9784,7 +9784,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C02577-A02577",
@@ -9795,7 +9795,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C10343-B10347",
@@ -9806,7 +9806,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C10343-A10343",
@@ -9817,7 +9817,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C10343-B10576",
@@ -9828,7 +9828,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P13686-A13686",
@@ -9839,7 +9839,7 @@
    "termsUrl": "https://image.lottecard.co.kr/webapp/file/5_VISA_PLATINUM_02_230421_00.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000115",
@@ -10972,7 +10972,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/2/29/e7f32ba4-5b50-4f45-8bcb-0ac29a5f68b9.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103564",
@@ -10983,7 +10983,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/7/18/1fa469f9-09cd-449c-9efb-1bd48d7b18c6.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102864",
@@ -10994,7 +10994,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/12/23/f6e9ce88-89a5-4e46-8c17-ae46090887e4.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104156",
@@ -11027,7 +11027,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/29/932d64b8-ad36-4c0a-bafd-8c59df912c08.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104169",
@@ -11038,7 +11038,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/2/332befbe-f34a-4839-ac51-2046088374f8.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102535",
@@ -11049,7 +11049,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2023/12/29/7f867ecd-dd24-47a8-9809-517ec1f13981.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500091",
@@ -11060,7 +11060,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/4/27/3dd3838b-41fe-4f9b-b33c-b78b247e5655.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104173",
@@ -11071,7 +11071,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/2/4e05024b-c23c-438f-ba77-317724555257.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500039",
@@ -11082,7 +11082,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/4/22/2d7603a1-46c0-4a38-ae94-e6c21c27ee58.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104167",
@@ -11093,7 +11093,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/12/8/b6933550-272c-4234-bef0-c0e8a5c36c97.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102859",
@@ -11104,7 +11104,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/10/24/cea71def-4e35-40db-9c96-75f84aec5fa8.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103749",
@@ -11115,7 +11115,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/9/24/7c68fb17-91e0-47b3-9e86-89bea941bf2a.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500056",
@@ -11126,7 +11126,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/4/27/21c3093a-ed86-4faa-99d9-1be85bc89704.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500047",
@@ -11137,7 +11137,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/6/4/d1790b9b-aa93-4940-a0ec-0eb45bd28603.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103483",
@@ -11148,7 +11148,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/7/21/c40cdfc1-ed74-427e-b127-5e8076850601.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103737",
@@ -11159,7 +11159,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/10/2/8eb89ca9-716a-4136-bb95-48663a72618b.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104140",
@@ -11170,7 +11170,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/2/3/24625f40-8bb0-490b-9b9c-9d4b6ccfa2e8.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104176",
@@ -11181,7 +11181,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/29/b1871964-8950-451d-a735-b3cde460ce58.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102724",
@@ -11192,7 +11192,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2023/12/29/428644be-7888-4cb2-bbea-de7360334bdd.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500095",
@@ -11203,7 +11203,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/8/28/d6272721-ff86-447a-895f-17880b12b58f.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102858",
@@ -11214,7 +11214,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2023/12/29/73e974ed-78ac-48d2-942d-e1c521f51a3c.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104123",
@@ -11225,7 +11225,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/8/18/d7c3fd05-e050-4f00-971b-fcf37816e836.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104147",
@@ -11247,7 +11247,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/3/13/8b4189fc-2751-4a21-806e-02eba1ea0528.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104171",
@@ -11258,7 +11258,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/3/25/b00e6ca6-f0c7-475b-806a-7330a477fd2f.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500040",
@@ -11269,7 +11269,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/4/22/01dd5dc9-f316-4c82-8a42-afe626386c09.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104172",
@@ -11280,7 +11280,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/29/eb4506fa-d961-4419-880e-8cada33eee71.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103728",
@@ -11291,7 +11291,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/9/24/6a32b455-a783-43c8-af07-993bca686796.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103443",
@@ -11302,7 +11302,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/8/6/07f06437-a90b-4906-947a-f245a8cf57e7.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103457",
@@ -11313,7 +11313,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/3/31/7fdc7334-d589-433c-92a9-1e4f8dd7aabd.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104153",
@@ -11335,7 +11335,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/9/26/70d3d1bf-745c-4523-b841-46f4ab814aa7.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103725",
@@ -11346,7 +11346,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/8/1/514c636a-4527-49fc-81b0-76add625bd87.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102488",
@@ -11357,7 +11357,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/6/12/dbbcdc41-04b8-4aeb-b3f0-3fe8635e9802.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102717",
@@ -11368,7 +11368,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/2/20/223b35a1-40fa-4cee-bd6c-74fb0b4ece95.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103686",
@@ -11379,7 +11379,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/7/16/df0f6a7c-a16c-4804-98e5-f1030506b3b5.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102997",
@@ -11522,7 +11522,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/5/15/419d4300-7e33-42d3-85d5-0435de2d0fcb.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500004",
@@ -11533,7 +11533,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/29/90c8ae77-1767-416b-9aa4-5204e7da26a9.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102857",
@@ -11544,7 +11544,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2023/12/29/fdf0c6fb-d014-436f-8200-1d4bdb2e182b.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102722",
@@ -11555,7 +11555,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2023/8/9/28aa990f-9387-4343-ac6f-810c8b181848.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102734",
@@ -11566,7 +11566,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/4/3/1cfee553-0966-4cb0-b93d-be03a4cd9f4d.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103263",
@@ -11577,7 +11577,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/6/27/ef50e100-ef5b-413a-8b96-f9ad8d53832a.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103738",
@@ -11588,7 +11588,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/10/2/4b426277-1b63-456f-84af-7dd898873b34.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "internet-1",
@@ -12996,7 +12996,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/6/12/7b816e51-208a-446c-ac08-f4d1dcd693c1.pdf",
    "lastVerified": "2026-10-05",
    "priority": 55,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-225501",
@@ -13007,7 +13007,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/4/30/0c158a5c-eb2e-498e-9aee-10480345d467.pdf",
    "lastVerified": "2026-10-05",
    "priority": 55,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-dear-shopper",
@@ -13029,7 +13029,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-28",
    "priority": 55,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-17767",
@@ -13953,7 +13953,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2023/11/29/23183e1a-9a4c-4e5d-a925-687164fdaa60.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102865",
@@ -13964,7 +13964,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/12/23/8d856cff-d0a2-4aa9-bab8-b592e6059dc1.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103117",
@@ -13986,7 +13986,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/7/10/c47bb218-7350-46ac-85e3-4791210acd74.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102861",
@@ -14008,7 +14008,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/7/1/6370efd3-a62d-4689-ab20-3b778c249ec7.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-221287",
@@ -14019,7 +14019,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/clause/2023/12/21/eca36c3a-e60d-4754-9343-04410b20fcf1.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500096",
@@ -14030,7 +14030,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/8/12/747f5257-181e-489d-9687-199a26034ff3.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103444",
@@ -14041,7 +14041,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/8/6/64a64880-8f71-4b69-9de6-cd52878319d1.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103687",
@@ -14052,7 +14052,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/3/31/f9a96b74-afbc-48bc-8ae3-ebc0c3893b63.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103490",
@@ -14063,7 +14063,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/10/13/57d376d8-fa7c-4ea7-8a77-afa630536414.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103489",
@@ -14074,7 +14074,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/12/12/3acfde70-fa11-45e7-8e61-04b472c70fec.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102490",
@@ -14085,7 +14085,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/20/67f7a61a-ca0e-46a1-af55-ba87fd7e25c3.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103116",
@@ -14096,7 +14096,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/6/20/bb2a595f-4da1-45de-973c-d4a1f85c54c3.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500055",
@@ -14151,7 +14151,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/6/12/a5c2c306-31bf-4c06-b924-c816311c1e03.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500002",
@@ -14745,7 +14745,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010599",
@@ -14822,7 +14822,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010044",
@@ -14943,7 +14943,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-28",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-806",
@@ -15834,7 +15834,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/3/10/6bbd43a7-b625-4a57-8fc3-42a4c71b6330.pdf",
    "lastVerified": "2026-10-05",
    "priority": 15,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-755999",
@@ -15845,7 +15845,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010172",
@@ -15878,7 +15878,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010570",
@@ -15900,7 +15900,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20240111001",
@@ -15922,7 +15922,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P13644-A13644",
@@ -15933,7 +15933,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P11198-A11198",
@@ -15955,7 +15955,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000062",
@@ -16505,7 +16505,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-756008",
@@ -16516,7 +16516,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09176",
@@ -16604,7 +16604,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90000320",
@@ -16615,7 +16615,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010569",
@@ -16637,7 +16637,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C10991-A10991",
@@ -16648,7 +16648,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C01261-A01261",
@@ -16659,7 +16659,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000128",
@@ -16769,7 +16769,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/6/18/274ccd6c-6baf-4cef-8867-d860d4c8f5b8.pdf",
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-101655",
@@ -16780,7 +16780,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/9/9/b115cb0a-0edb-4fa2-8cd8-8c177ac925dc.pdf",
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103757",
@@ -16791,7 +16791,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/7/31/2be29cf6-2ea0-4484-b374-823066b0143e.pdf",
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-100860",
@@ -16802,7 +16802,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/9/9/8e39a972-2a99-40de-81e8-7d4e92592d6b.pdf",
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104146",
@@ -16813,7 +16813,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/11/17/73c48415-286c-4250-bd6d-8e6a7a38db7d.pdf",
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102862",
@@ -16824,7 +16824,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/7/31/4f3dd137-4538-4799-8478-a11fc198938c.pdf",
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "internet-6",
@@ -16945,7 +16945,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/9/9/30e1183d-7658-448b-bc8a-cf228cad7dfc.pdf",
    "lastVerified": "2026-10-05",
    "priority": -10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102863",
@@ -16956,7 +16956,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/7/31/2722fde9-6cca-44ae-b879-091a2d43d98e.pdf",
    "lastVerified": "2026-10-05",
    "priority": -10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-5545",
@@ -17033,7 +17033,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": -20,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-841",
