@@ -1,0 +1,1530 @@
+{
+ "type": "card-terms",
+ "issuer": "신협",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "cu-1",
+   "queueKey": "cu-1",
+   "name": "어부바 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.cu.co.kr/product/ad/card/selectCard.do?cardSn=1&mi=100253",
+   "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82885",
+   "docDate": "2025-06-23",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 사용실적(승인시점 기준)",
+   "grace": "신규발급 후 익월 말일까지 전월 이용실적과 관계없이 최소 1만원 한도까지 캐시백 보장",
+   "spendExclusions": [
+    "제세공과금",
+    "공공요금",
+    "상품권·선불카드 구입·충전·이용금액",
+    "대학등록금",
+    "아파트 관리비",
+    "가맹점수수료 면제 가맹점",
+    "코레일 승차권 예매취소 수수료",
+    "택시",
+    "대중교통(버스·철도)",
+    "자동차 판매"
+   ],
+   "benefitExclusions": [
+    "제세공과금",
+    "공공요금",
+    "상품권·선불카드 구입·충전·이용금액",
+    "대학등록금",
+    "아파트 관리비",
+    "가맹점수수료 면제 가맹점",
+    "코레일 승차권 예매취소 수수료",
+    "택시",
+    "대중교통(버스·철도)",
+    "자동차 판매"
+   ],
+   "benefits": [
+    {
+     "group": "화요일 더블캐시백",
+     "label": "편의점",
+     "place": "GS25·CU·세븐일레븐·미니스탑·위드미",
+     "value": "화요일 10%, 타요일 5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "건당 5천원 이상, 일 1회·월 4회",
+     "shared": "월 통합 캐시백 한도"
+    },
+    {
+     "group": "화요일 더블캐시백",
+     "label": "커피전문점",
+     "place": "스타벅스·투썸플레이스·커피빈·탐앤탐스·카페베네·엔제리너스",
+     "value": "화요일 10%, 타요일 5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "건당 8천원 이상, 일 1회·월 4회",
+     "shared": "월 통합 캐시백 한도"
+    },
+    {
+     "group": "화요일 더블캐시백",
+     "label": "패스트푸드",
+     "place": "미스터피자·맥도날드·KFC",
+     "value": "화요일 10%, 타요일 5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "건당 8천원 이상, 일 1회·월 4회",
+     "shared": "월 통합 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "도서",
+     "place": "교보문고·영풍문고·반디앤루니스",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "건당 2만원 이상",
+     "shared": "월 통합 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "로드샵",
+     "place": "CJ올리브영·다이소",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "건당 2만원 이상",
+     "shared": "월 통합 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "렌터카",
+     "place": "그린카",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "건당 2만원 이상",
+     "shared": "월 통합 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "영화",
+     "place": "CGV·메가박스·롯데시네마",
+     "value": "3,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 월 1회·연 6회",
+     "shared": "월 통합 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "응시료",
+     "place": "토익·TEPS",
+     "value": "3,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "월 1회·연 3회",
+     "shared": "월 통합 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "통신요금",
+     "place": "SKT·KT·LG U+",
+     "value": "3,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "월 5만원 이상 자동이체, 월 1회",
+     "shared": "월 통합 캐시백 한도",
+     "conditions": [
+      "전월실적 구간별 월 통합 한도 20만~30만 미만 1만원·30만~50만 미만 2만원·50만원 이상 3만원"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "cu-2",
+   "queueKey": "cu-2",
+   "name": "쇼핑그린",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.cu.co.kr/product/ad/card/selectCard.do?cardSn=2&mi=100253",
+   "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82881",
+   "docDate": "2025-06-23",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 이용실적(승인시점 기준)",
+   "grace": "발급 당월 및 익월은 전월실적과 무관하게 캐시백 혜택 제공",
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "대학등록금",
+    "아파트 관리비",
+    "상품권·선불카드 구입 및 충전금액",
+    "가맹점수수료 면제 가맹점",
+    "코레일 승차권 예매취소 수수료"
+   ],
+   "benefitExclusions": [
+    "백화점 내 매장·일부 임대매장"
+   ],
+   "benefits": [
+    {
+     "group": "주요서비스",
+     "label": "전통시장",
+     "place": "전국 전통시장(시장경영진흥원 지정 전통시장 가맹점)",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "1일 1회, 월 최대 1만원 할인"
+    },
+    {
+     "group": "주요서비스",
+     "label": "대형마트",
+     "place": "이마트·롯데마트·홈플러스",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "건당 3만원 이상, 1일 1회·월 2회, 월 최대 1만원"
+    },
+    {
+     "group": "주요서비스",
+     "label": "레스토랑",
+     "place": "아웃백·VIPS·온더보더",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "1일 1회·월 2회, 결제 건당 최대 1만원"
+    },
+    {
+     "group": "주요서비스",
+     "label": "영화",
+     "place": "CGV·메가박스·롯데시네마",
+     "value": "3,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 5천원 이상, 월 1회·연 12회"
+    },
+    {
+     "group": "그린서비스",
+     "label": "친환경 포인트",
+     "place": "에너지 절감(전기·수도·가스 과거 2년 대비 10% 이상 절감)·친환경 제품 구매·에코머니 제휴 가맹점·전국 381개 명소·문화·체육시설 할인",
+     "value": "7~10만 포인트",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "전월실적·이용금액과 무관하게 제공, 결제금액의 1~5% 적립"
+    }
+   ]
+  },
+  {
+   "cardId": "cu-3",
+   "queueKey": "cu-3",
+   "name": "CUbig SIMPLE (일반형)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.cu.co.kr/product/ad/card/selectCard.do?cardSn=3&mi=100253",
+   "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82884",
+   "docDate": "2025-06-23",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 이용실적",
+   "grace": "신규 발급 월 및 익월까지 전월 실적과 관계없이 기본 1만원 캐시백 제공",
+   "spendExclusions": [
+    "제세공과금",
+    "대학등록금",
+    "상품권·선불카드·포인트 구입 및 충전금액",
+    "가맹점수수료 면제 가맹점",
+    "코레일(SRT 포함) 승차권 예매취소 수수료"
+   ],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "group": "기본서비스",
+     "label": "전가맹점",
+     "place": "1만원 이상 결제",
+     "value": "0.3%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "서비스 적용 횟수 제한 없음, 전월실적 구간별 한도",
+     "shared": "월 캐시백 한도"
+    },
+    {
+     "group": "기본서비스",
+     "label": "전가맹점",
+     "place": "5만원 이상 결제",
+     "value": "0.5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "서비스 적용 횟수 제한 없음, 전월실적 구간별 한도",
+     "shared": "월 캐시백 한도"
+    },
+    {
+     "group": "기본서비스",
+     "label": "주말·공휴일",
+     "place": "주말·공휴일 결제 건",
+     "value": "0.1% 추가(최대 0.6%)",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건별 캐시백 금액에 0.1% 추가",
+     "shared": "월 캐시백 한도",
+     "conditions": [
+      "전월 30만원 미만 0원·30만~50만 미만 1만원·50만~100만 미만 1만5천원·100만~150만 미만 2만원·150만~300만 미만 2만5천원·300만원 이상 3만원"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "cu-4",
+   "queueKey": "cu-4",
+   "name": "CUbig PAY",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.cu.co.kr/product/ad/card/selectCard.do?cardSn=4&mi=100253",
+   "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82886",
+   "docDate": "2025-06-23",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 이용실적",
+   "grace": "신규 발급 월 및 익월까지 전월 실적과 관계없이 기본 5천원 캐시백 제공",
+   "spendExclusions": [
+    "제세공과금",
+    "대학등록금",
+    "아파트 관리비",
+    "상품권 및 선불카드",
+    "코레일 승차권 예매취소 이용금액"
+   ],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "group": "기본서비스",
+     "label": "간편결제",
+     "place": "카카오페이·네이버페이·스마일페이·SSG페이·구글플레이·PAYCO·L-PAY",
+     "value": "3,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 2만원 이상, 간편결제별 각각 월 2회",
+     "shared": "월 통합 캐시백 한도"
+    },
+    {
+     "group": "기본서비스",
+     "label": "통신료",
+     "place": "SKT·KT·LG U+ 자동이체",
+     "value": "3,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 5만원 이상 자동이체, 월 1회",
+     "shared": "월 통합 캐시백 한도"
+    },
+    {
+     "group": "기본서비스",
+     "label": "음악",
+     "place": "멜론·지니·벅스뮤직·엠넷",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 5천원 이상 자동이체, 월 1회",
+     "shared": "월 통합 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "숙박",
+     "place": "야놀자·여기어때",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 업종별 월 2회",
+     "shared": "월 통합 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "배달",
+     "place": "배달의민족·요기요·배달통",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 업종별 월 2회",
+     "shared": "월 통합 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "영화",
+     "place": "CGV·메가박스·롯데시네마",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 업종별 월 2회",
+     "shared": "월 통합 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "도서",
+     "place": "교보·반디앤루이스·알라딘·yes24",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 업종별 월 2회",
+     "shared": "월 통합 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "편의점",
+     "place": "GS25·CU·세븐일레븐·미니스탑",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 업종별 월 2회",
+     "shared": "월 통합 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "카페",
+     "place": "스타벅스·커피빈·폴바셋·투썸플레이스·탐앤탐스",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 업종별 월 2회",
+     "shared": "월 통합 캐시백 한도",
+     "conditions": [
+      "전월 20만~50만 미만 5천원·50만~100만 미만 1만원·100만원 이상 1만5천원"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "cu-5",
+   "queueKey": "cu-5",
+   "name": "CUbig CLASSIC",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.cu.co.kr/product/ad/card/selectCard.do?cardSn=5&mi=100253",
+   "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82883",
+   "docDate": "2025-06-23",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 실적(승인시점 기준)",
+   "grace": "신규발급 후 발급월 포함 익월 말일까지 전월 실적 30만원 미만이어도 5천원까지 캐시백 한도 부여",
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "대학등록금",
+    "아파트 관리비",
+    "상품권·선불카드 구입 및 충전금액",
+    "가맹점수수료 면제 가맹점",
+    "코레일 승차권 예매취소 수수료"
+   ],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "group": "특화서비스(실적 무관)",
+     "label": "주유",
+     "place": "SK·GS칼텍스·S-Oil·현대오일뱅크(LPG 제외)",
+     "value": "리터당 40원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 3만원 이상, 업종별 월 1회",
+     "conditions": [
+      "전월 실적과 관계없이 적용"
+     ]
+    },
+    {
+     "group": "특화서비스(실적 무관)",
+     "label": "의료기관",
+     "place": "병원·약국",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 업종별 월 1회",
+     "conditions": [
+      "전월 실적과 관계없이 적용"
+     ]
+    },
+    {
+     "group": "특화서비스(실적 무관)",
+     "label": "이·미용실",
+     "place": "미용실",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 업종별 월 1회",
+     "conditions": [
+      "전월 실적과 관계없이 적용"
+     ]
+    },
+    {
+     "group": "주요서비스",
+     "label": "헬스",
+     "place": "헬스클럽",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 3만원 이상, 업종별 월 2회",
+     "shared": "월 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "학원",
+     "place": "학원",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 3만원 이상, 업종별 월 2회",
+     "shared": "월 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "골프",
+     "place": "골프장 및 스크린 골프장",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 3만원 이상, 업종별 월 2회",
+     "shared": "월 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "보험",
+     "place": "신협 보험료(공제)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 3만원 이상, 업종별 월 2회",
+     "shared": "월 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "쇼핑",
+     "place": "이마트·홈플러스·롯데마트",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 3만원 이상, 업종별 월 2회",
+     "shared": "월 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "영화",
+     "place": "CGV·롯데시네마·메가박스(온라인 매출 포함)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 업종별 월 2회",
+     "shared": "월 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "카페",
+     "place": "스타벅스·폴바셋·이디야·투썸플레이스·탐앤탐스",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 업종별 월 2회",
+     "shared": "월 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "도서",
+     "place": "교보문고·영풍문고·반디앤루이스(온라인 포함)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 업종별 월 2회",
+     "shared": "월 캐시백 한도",
+     "conditions": [
+      "전월 30만~50만 미만 5천원·50만~100만 미만 1만원·100만~150만 미만 1만5천원·150만~300만 미만 2만원·300만원 이상 3만원"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "cu-6",
+   "queueKey": "cu-6",
+   "name": "CUbig 청춘",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.cu.co.kr/product/ad/card/selectCard.do?cardSn=6&mi=100253",
+   "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82882",
+   "docDate": "2025-06-23",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 사용실적(승인시점 기준)",
+   "grace": "신규발급 후 익월 말일까지 전월 이용실적과 관계없이 최소 1만원 한도까지 캐시백 보장",
+   "spendExclusions": [
+    "제세공과금",
+    "공공요금",
+    "상품권·선불카드 구입·충전·이용금액",
+    "대학등록금",
+    "아파트 관리비",
+    "가맹점수수료 면제 가맹점",
+    "코레일 승차권 예매취소 수수료",
+    "택시",
+    "대중교통(버스·철도)",
+    "자동차 판매"
+   ],
+   "benefitExclusions": [
+    "제세공과금",
+    "공공요금",
+    "상품권·선불카드 구입·충전·이용금액",
+    "대학등록금",
+    "아파트 관리비",
+    "가맹점수수료 면제 가맹점",
+    "코레일 승차권 예매취소 수수료",
+    "택시",
+    "대중교통(버스·철도)",
+    "자동차 판매"
+   ],
+   "benefits": [
+    {
+     "group": "특화서비스(화요일 더블캐시백)",
+     "label": "편의점",
+     "place": "GS25·CU·세븐일레븐·이마트24",
+     "value": "화요일 10%, 타요일 5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "건당 5천원 이상, 일 1회·월 4회",
+     "shared": "주요서비스 캐시백 한도"
+    },
+    {
+     "group": "특화서비스(화요일 더블캐시백)",
+     "label": "커피전문점",
+     "place": "커피빈·스타벅스·카페베네·엔제리너스·탐앤탐스·투썸플레이스",
+     "value": "화요일 10%, 타요일 5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "건당 8천원 이상, 일 1회·월 4회",
+     "shared": "주요서비스 캐시백 한도"
+    },
+    {
+     "group": "특화서비스(화요일 더블캐시백)",
+     "label": "패스트푸드",
+     "place": "미스터피자·맥도날드·KFC",
+     "value": "화요일 10%, 타요일 5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "건당 8천원 이상, 일 1회·월 4회",
+     "shared": "주요서비스 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "도서",
+     "place": "교보·영풍·반디앤루니스",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "건당 2만원 이상",
+     "shared": "주요서비스 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "로드샵",
+     "place": "CJ올리브영·다이소",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "건당 2만원 이상",
+     "shared": "주요서비스 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "렌터카",
+     "place": "그린카",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "건당 2만원 이상",
+     "shared": "주요서비스 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "영화",
+     "place": "CGV·메가박스·롯데시네마",
+     "value": "3,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 월 1회·연 6회",
+     "shared": "주요서비스 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "응시료",
+     "place": "토익·TEPS",
+     "value": "3,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "월 1회·연 3회",
+     "shared": "주요서비스 캐시백 한도"
+    },
+    {
+     "group": "주요서비스",
+     "label": "통신요금",
+     "place": "SKT·KT·LG U+",
+     "value": "3,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "월 5만원 이상 자동이체, 월 1회",
+     "shared": "주요서비스 캐시백 한도",
+     "conditions": [
+      "발급월·익월은 20만원 미만이어도 1만원, 발급 익익월 이후 20만~30만 미만 1만원·30만~50만 미만 2만원·50만원 이상 3만원"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "cu-1000",
+   "queueKey": "cu-1000",
+   "name": "장보고",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.cu.co.kr/product/ad/card/selectCard.do?cardSn=1000&mi=100253",
+   "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82887",
+   "docDate": "2025-06-23",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 이용실적",
+   "grace": "신규 발급 월 및 익월까지 전월 실적과 관계없이 기본 6천원 캐시백 제공",
+   "spendExclusions": [
+    "제세공과금",
+    "대학등록금",
+    "상품권·선불카드·포인트 구입 및 충전금액",
+    "가맹점수수료 면제 가맹점",
+    "코레일(SRT 포함) 승차권 예매취소 수수료"
+   ],
+   "benefitExclusions": [
+    "이마트24·이마트에브리데이·홈플러스 익스프레스(대형마트 캐시백)"
+   ],
+   "benefits": [
+    {
+     "group": "장바구니",
+     "label": "전통시장",
+     "place": "온누리상품권 전자 가맹점",
+     "value": "2,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 일 1회",
+     "shared": "월 캐시백 한도"
+    },
+    {
+     "group": "장바구니",
+     "label": "대형마트",
+     "place": "이마트·홈플러스·롯데마트",
+     "value": "2,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 2만원 이상, 일 1회",
+     "shared": "월 캐시백 한도"
+    },
+    {
+     "group": "장바구니",
+     "label": "생협",
+     "place": "ICOOP자연드림·두레·한살림·행복중심",
+     "value": "2,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 일 1회",
+     "shared": "월 캐시백 한도"
+    },
+    {
+     "group": "장바구니",
+     "label": "농협",
+     "place": "하나로마트·하나로클럽",
+     "value": "2,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 일 1회",
+     "shared": "월 캐시백 한도"
+    },
+    {
+     "group": "장바구니",
+     "label": "나들가게",
+     "place": "전국 나들가게",
+     "value": "2,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 일 1회",
+     "shared": "월 캐시백 한도"
+    },
+    {
+     "group": "생활편의",
+     "label": "스포츠",
+     "place": "스키장·볼링장·수영장·테니스장·헬스장",
+     "value": "3,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 2만원 이상, 월 1회",
+     "shared": "월 캐시백 한도"
+    },
+    {
+     "group": "생활편의",
+     "label": "커피",
+     "place": "스타벅스·투썸플레이스·탐앤탐스·폴바셋·이디야·커피빈",
+     "value": "3,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 월 1회",
+     "shared": "월 캐시백 한도"
+    },
+    {
+     "group": "생활편의",
+     "label": "통신비",
+     "place": "SKT·LG·KT(알뜰폰 포함)",
+     "value": "3,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 5만원 이상, 월 1회",
+     "shared": "월 캐시백 한도"
+    },
+    {
+     "group": "생활편의",
+     "label": "영화관",
+     "place": "CGV·롯데시네마·메가박스",
+     "value": "3,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 월 1회",
+     "shared": "월 캐시백 한도",
+     "conditions": [
+      "전월 30만~50만 미만 6천원·50만~100만 미만 1만원·100만~200만 미만 1만5천원·200만원 이상 2만원"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "cu-1040",
+   "queueKey": "cu-1040",
+   "name": "Air Money",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.cu.co.kr/product/ad/card/selectCard.do?cardSn=1040&mi=100253",
+   "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82888",
+   "docDate": "2025-06-23",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "적립한도 및 전월실적 조건 없음",
+   "grace": null,
+   "spendExclusions": [
+    "제세공과금",
+    "대학등록금",
+    "아파트 관리비",
+    "상품권·선불카드·포인트 구입 및 충전금액",
+    "코레일(SRT 포함) 승차권 예매취소 수수료"
+   ],
+   "benefitExclusions": [
+    "제세공과금",
+    "대학등록금",
+    "아파트 관리비",
+    "상품권·선불카드·포인트 구입 및 충전금액",
+    "코레일(SRT 포함) 승차권 예매취소 수수료"
+   ],
+   "benefits": [
+    {
+     "group": "기본서비스",
+     "label": "Air Money 적립",
+     "place": "국내·해외 가맹점",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 3만원 이상, 적립한도·전월실적 조건 없음"
+    },
+    {
+     "group": "해외이용",
+     "label": "해외 결제",
+     "place": "해외 가맹점 이용(결제)",
+     "value": "0.25%",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 결제금액의 0.25% 해외서비스 수수료 면제"
+    },
+    {
+     "group": "해외이용",
+     "label": "해외 현금인출",
+     "place": "해외 현금(예금) 인출",
+     "value": "건당 $3",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 3달러 수수료 면제"
+    },
+    {
+     "group": "해외이용",
+     "label": "해외 잔액조회",
+     "place": "해외 예금(잔액) 조회",
+     "value": "건당 $0.5",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 0.5달러 수수료 면제"
+    }
+   ]
+  },
+  {
+   "cardId": "cu-1060",
+   "queueKey": "cu-1060",
+   "name": "세로움 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.cu.co.kr/product/ad/card/selectCard.do?cardSn=1060&mi=100253",
+   "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82889",
+   "docDate": "2025-06-23",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 이용실적(국세·지방세 납부액 포함, 해외이용금액 제외)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세를 제외한 공과금",
+    "대학등록금",
+    "아파트 관리비",
+    "사립유치원 교육경비 자동납부",
+    "상품권·선불카드·포인트 구입 및 충전금액",
+    "코레일(SRT 포함) 승차권 예매취소 수수료",
+    "해외이용금액"
+   ],
+   "benefitExclusions": [
+    "해외이용금액",
+    "국세·지방세를 제외한 공과금"
+   ],
+   "benefits": [
+    {
+     "group": "기본서비스",
+     "label": "전가맹점",
+     "place": "국내·해외 전가맹점 1만원 이상 결제",
+     "value": "0.2%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "전월실적 구간별 한도",
+     "shared": "월 캐시백 한도"
+    },
+    {
+     "group": "기본서비스",
+     "label": "전가맹점",
+     "place": "국내·해외 전가맹점 5만원 이상 결제",
+     "value": "0.5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "전월실적 구간별 한도",
+     "shared": "월 캐시백 한도"
+    },
+    {
+     "group": "특화서비스",
+     "label": "세금",
+     "place": "국내 온라인·오프라인 국세·지방세 가맹점 전체",
+     "value": "0.2%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "국세·지방세 각각 월 1회",
+     "shared": "월 캐시백 한도",
+     "conditions": [
+      "기본서비스와 특화서비스는 중복 적용되지 않음",
+      "전월 30만~50만 미만 1만원·50만~100만 미만 2만원·100만~200만 미만 3만원·200만원 이상 5만원"
+     ]
+    },
+    {
+     "group": "해외이용",
+     "label": "해외 결제",
+     "place": "해외 가맹점 이용",
+     "value": "0.25%",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "결제금액의 0.25% 수수료 면제"
+    },
+    {
+     "group": "해외이용",
+     "label": "해외 현금인출",
+     "place": "해외 현금인출",
+     "value": "건당 $3",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 3달러 수수료 면제"
+    },
+    {
+     "group": "해외이용",
+     "label": "해외 잔액조회",
+     "place": "해외 잔액조회",
+     "value": "건당 $0.5",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 0.5달러 수수료 면제"
+    }
+   ]
+  },
+  {
+   "cardId": "cu-1080",
+   "queueKey": "cu-1080",
+   "name": "신협 ㄱㅇㅇ",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.cu.co.kr/product/ad/card/selectCard.do?cardSn=1080&mi=100253",
+   "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82890",
+   "docDate": "2026-06-05",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 100000,
+   "spendBasis": "전월 이용실적",
+   "grace": "신규 카드 발급 회원은 발급월 포함 익월까지 전월 실적 10만원 미만이어도 서비스별 최대 7회 캐시백 한도 부여",
+   "spendExclusions": [
+    "제세공과금",
+    "대학등록금",
+    "아파트 관리비",
+    "사립유치원 교육경비 자동납부",
+    "상품권·선불카드·포인트 구입 및 충전금액",
+    "코레일(SRT 포함) 승차권 예매취소 수수료",
+    "해외이용금액"
+   ],
+   "benefitExclusions": [
+    "해외이용금액"
+   ],
+   "benefits": [
+    {
+     "group": "기본서비스",
+     "label": "편의점",
+     "place": "GS25·CU·세븐일레븐·이마트24",
+     "value": "70원/700원",
+     "valueType": "캐시백",
+     "minimumSpend": 100000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 700원 이상 70원·7,000원 이상 700원, 월 각 7회"
+    },
+    {
+     "group": "기본서비스",
+     "label": "커피",
+     "place": "스타벅스·투썸플레이스·메가커피·빽다방·컴포즈커피·이디야",
+     "value": "70원/700원",
+     "valueType": "캐시백",
+     "minimumSpend": 100000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 700원 이상 70원·7,000원 이상 700원, 월 각 7회"
+    },
+    {
+     "group": "기본서비스",
+     "label": "쇼핑",
+     "place": "쿠팡·무신사·지그재그·다이소·올리브영",
+     "value": "70원/700원",
+     "valueType": "캐시백",
+     "minimumSpend": 100000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 700원 이상 70원·7,000원 이상 700원, 월 각 7회"
+    },
+    {
+     "group": "기본서비스",
+     "label": "간편결제",
+     "place": "삼성페이·네이버페이·카카오페이",
+     "value": "70원/700원",
+     "valueType": "캐시백",
+     "minimumSpend": 100000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 700원 이상 70원·7,000원 이상 700원, 월 각 7회"
+    },
+    {
+     "group": "기본서비스",
+     "label": "정기구독",
+     "place": "넷플릭스·유튜브프리미엄·디즈니플러스·티빙",
+     "value": "70원/700원",
+     "valueType": "캐시백",
+     "minimumSpend": 100000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 700원 이상 70원·7,000원 이상 700원, 월 각 7회"
+    },
+    {
+     "group": "기본서비스",
+     "label": "선물하기",
+     "place": "카카오톡 선물하기",
+     "value": "70원/700원",
+     "valueType": "캐시백",
+     "minimumSpend": 100000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "건당 700원 이상 70원·7,000원 이상 700원, 월 각 7회"
+    },
+    {
+     "group": "해외이용",
+     "label": "해외 결제·인출·조회",
+     "place": "해외 가맹점 이용, 해외 현금인출, 해외 잔액조회",
+     "value": "0.25%·$3·$0.5",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "결제 0.25%·인출 $3·잔액조회 $0.5 면제"
+    }
+   ]
+  },
+  {
+   "cardId": "cu-1120",
+   "queueKey": "cu-1120",
+   "name": "신협 K-패스 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.cu.co.kr/product/ad/card/selectCard.do?cardSn=1120&mi=100253",
+   "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82602",
+   "docDate": "2026-01-19",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 이용실적(해외이용금액·후불교통금액·소액신용 매출 제외)",
+   "grace": "신규 카드 발급 회원은 발급월 포함 익월까지 전월 실적 30만원 미만이어도 영역별 최저 캐시백 한도 부여",
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "수도·전기요금 및 공과금",
+    "도시가스요금",
+    "아파트 관리비",
+    "국민연금·고용보험료·산재보험료·건강보험료",
+    "스쿨뱅킹·초중고 학교납입금·대학(원) 등록금",
+    "상품권·기프트카드 구매",
+    "선불카드·선불전자지급수단 충전금액",
+    "부동산 임대료",
+    "해외이용금액",
+    "후불교통금액",
+    "소액신용 매출"
+   ],
+   "benefitExclusions": [
+    "고속버스·공항버스·시외버스·공항철도",
+    "티머니·캐시비 등 교통카드 충전금액"
+   ],
+   "benefits": [
+    {
+     "group": "상품서비스",
+     "label": "대중교통",
+     "place": "버스·지하철",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 3000,
+     "capScope": "월",
+     "limits": "전월 30만~60만 미만 월 3천원, 60만원 이상 월 6천원"
+    },
+    {
+     "group": "상품서비스",
+     "label": "편의점",
+     "place": "GS25·CU·세븐일레븐·이마트24(오프라인)",
+     "value": "1%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월"
+    },
+    {
+     "group": "상품서비스",
+     "label": "카페",
+     "place": "스타벅스·투썸플레이스·메가커피·빽다방·컴포즈·이디야",
+     "value": "1%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "오프라인 및 커피 브랜드 공식앱 온라인 결제"
+    },
+    {
+     "group": "상품서비스",
+     "label": "쇼핑",
+     "place": "올리브영·다이소·쿠팡",
+     "value": "1%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월"
+    },
+    {
+     "group": "특화서비스",
+     "label": "해외이용",
+     "place": "해외 가맹점 이용, 해외 현금인출, 해외 잔액조회",
+     "value": "0.25%·$3·$0.5",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "결제 0.25%·인출 $3·조회 $0.5 면제"
+    },
+    {
+     "group": "특화서비스",
+     "label": "소액신용결제·후불교통",
+     "place": "잔액 부족 시 BC 신용카드 자동 전환 결제",
+     "value": "30만원 한도",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "소액신용 이용한도 30만원 내, 일시불만 가능"
+    }
+   ]
+  },
+  {
+   "cardId": "cu-1140",
+   "queueKey": "cu-1140",
+   "name": "신협 밥 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.cu.co.kr/product/ad/card/selectCard.do?cardSn=1140&mi=100253",
+   "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82902",
+   "docDate": "2026-09-08",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 100000,
+   "spendBasis": "전월 이용실적(해외이용금액 제외)",
+   "grace": null,
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "수도·전기요금 및 공과금",
+    "도시가스요금",
+    "아파트 관리비",
+    "국민연금·고용보험료·산재보험료·건강보험료",
+    "스쿨뱅킹·초중고 학교납입금·대학(원) 등록금",
+    "상품권·기프트카드 구매",
+    "선불카드·선불전자지급수단 충전금액",
+    "부동산 임대료",
+    "코레일(SRT 포함) 승차권 예매취소 수수료",
+    "해외이용금액"
+   ],
+   "benefitExclusions": [
+    "백화점·대형할인점·아울렛 입점매장",
+    "커피 브랜드 상품권·선불카드 구입·충전",
+    "일반 휴게음식 위탁급식업"
+   ],
+   "benefits": [
+    {
+     "group": "기본",
+     "label": "전가맹점",
+     "place": "1만원 이상 결제",
+     "value": "1%",
+     "valueType": "캐시백",
+     "minimumSpend": 100000,
+     "cap": 3000,
+     "capScope": "월",
+     "limits": "전월 10만원 이상, 통합할인한도 3천원"
+    },
+    {
+     "group": "특화",
+     "label": "점심·저녁 식사",
+     "place": "일반 휴게음식 및 제과점(일반한식·갈비전문점·한정식·일식회집·중국식·서양음식·칵테일바·주점·스넥·제과점)",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 7000,
+     "capScope": "월",
+     "limits": "11~14·17~20시, 건당 1만원, 업종별 4천원",
+     "conditions": [
+      "전월 30만원 이상이면 통합할인한도 1만원"
+     ]
+    },
+    {
+     "group": "특화",
+     "label": "편의점",
+     "place": "GS25·CU·세븐일레븐·이마트24(오프라인)",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 7000,
+     "capScope": "월",
+     "limits": "11~14·17~20시, 건당 1만원, 업종별 3천원",
+     "conditions": [
+      "전월 30만원 이상이면 통합할인한도 1만원"
+     ]
+    },
+    {
+     "group": "특화",
+     "label": "배달",
+     "place": "배달의민족·요기요·쿠팡이츠(공식 홈페이지·앱 결제)",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 7000,
+     "capScope": "월",
+     "limits": "11~14·17~20시, 건당 1만원, 업종별 3천원",
+     "conditions": [
+      "전월 30만원 이상이면 통합할인한도 1만원"
+     ]
+    },
+    {
+     "group": "추가서비스",
+     "label": "해외이용",
+     "place": "해외 가맹점 이용, 해외 현금인출, 해외 잔액조회",
+     "value": "0.25%·$3·$0.5",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "결제 0.25%·인출 $3·조회 $0.5 면제"
+    }
+   ]
+  }
+ ]
+}
