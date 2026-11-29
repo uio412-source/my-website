@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T13:22:45+09:00",
+  "generatedAt": "2026-11-29T13:51:45+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -476,10 +476,10 @@
       "updatedAt": "2026-11-29T13:22:41+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 478,
-        "title": "data: 수집 2026-11-29 (신협 ㄱㅇㅇ·밥 체크 2종)",
-        "mergedAt": "2026-11-29T04:21:06Z",
-        "mergedAtKST": "2026-11-29 13:21"
+        "number": 485,
+        "title": "data: 수집 2026-11-29 (카드의정석2 상품안내장)",
+        "mergedAt": "2026-11-29T04:51:25Z",
+        "mergedAtKST": "2026-11-29 13:51"
       },
       "runs": [
         {
@@ -2947,14 +2947,134 @@
             "newIssues": 0,
             "note": "새 정리본 45종은 카드 DB 혜택을 대체하지 않고 terms로 붙는 자료라 picking_audit 전수 검사는 돌리지 않았다. 다만 6차 런 중 picking_audit.py를 한 번 실행해 현재 지적(A1 6·A2 0·A3 8·A4 51·C1 1·C2 12)을 확인했고, 작업트리에는 card-terms.json이 없어 '정리본 0장'으로 계산되므로 docs/picking-audit.md는 재생성하지 않았다."
           }
+        },
+        {
+          "at": "2026-11-29T15:40:00+09:00",
+          "kind": "collect",
+          "pr": "480~485",
+          "summary": "7차 런: 우리카드 상품안내장 5종(THE SHOPPER·카드의정석2 DAILY·ALL 우리카드 Infinite·ROYAL BLUE MILEAGE·ALL 우리카드 Premium)·카드의정석2 1종과 롯데면세점 이벤트 28건을 6개 PR로 연속 머지(card-terms 6종·travel-events 1출처). 핵심 발견: 우리카드 상품공시실(pc.wooricard.com/dcpc/yh1/cct/cct11/prdntc/H1CCT211S09.do, 947개 상품)이 브라우저에서 열리고 상품설명서 팝업의 '다운로드'가 RAONKUPLOAD로 PDF를 실제 저장한다(저장까지 1~2분). PDF에 혜택 표·전월실적·제외·심의필이 텍스트로 있어 pymupdf로 뽑힌다. 롯데면세점 오프라인 이벤트 목록(kor.lottedfs.com/kr/eventmain/addFvrView?addFvrMgmtNo=12)은 정적 HTML(43건, data-evtdispno)이다.",
+          "queueKeys": [
+            "woori-500102",
+            "woori-500058",
+            "woori-103187",
+            "woori-833841",
+            "woori-103188",
+            "woori-102997",
+            "travel-events:롯데면세점"
+          ]
+        },
+        {
+          "at": "2026-11-29T15:40:00+09:00",
+          "kind": "audit",
+          "summary": "피킹률 전수 검사는 작업트리에 card-terms.json이 없으면 0장으로 계산되므로 docs/picking-audit.md를 덮지 않았고, 신규 6종은 통합·분기 한도 때문에 자동 변환 대상이 아니어서 rewardCoveragePending으로 남는다(새 A1/A2/A3 없음).",
+          "pr": null,
+          "queueKeys": []
         }
       ],
-      "openIssues": 105
+      "openIssues": 110
     }
   },
   "locks": [],
   "openPRs": [],
   "recentPRs": [
+    {
+      "number": 485,
+      "title": "data: 수집 2026-11-29 (카드의정석2 상품안내장)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-29-run7-pickle6",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T04:51:25Z",
+      "mergedAtKST": "2026-11-29 13:51",
+      "createdAt": "2026-11-29T04:50:57Z",
+      "createdAtKST": "2026-11-29 13:50",
+      "area": "1파일 · data/inbox/card-terms 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/485"
+    },
+    {
+      "number": 484,
+      "title": "data: 수집 2026-11-29 (ALL 우리카드 Premium 상품안내장)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-29-run7-pickle5",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T04:49:13Z",
+      "mergedAtKST": "2026-11-29 13:49",
+      "createdAt": "2026-11-29T04:48:45Z",
+      "createdAtKST": "2026-11-29 13:48",
+      "area": "1파일 · data/inbox/card-terms 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/484"
+    },
+    {
+      "number": 483,
+      "title": "data: 수집 2026-11-29 (ROYAL BLUE MILEAGE 상품안내장)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-29-run7-pickle4",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T04:46:55Z",
+      "mergedAtKST": "2026-11-29 13:46",
+      "createdAt": "2026-11-29T04:46:38Z",
+      "createdAtKST": "2026-11-29 13:46",
+      "area": "1파일 · data/inbox/card-terms 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/483"
+    },
+    {
+      "number": 482,
+      "title": "data: 수집 2026-11-29 (롯데면세점 이벤트 28건)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-29-run7-pickle3",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T04:43:59Z",
+      "mergedAtKST": "2026-11-29 13:43",
+      "createdAt": "2026-11-29T04:39:00Z",
+      "createdAtKST": "2026-11-29 13:39",
+      "area": "1파일 · data/inbox/travel-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/482"
+    },
+    {
+      "number": 481,
+      "title": "data: 수집 2026-11-29 (ALL 우리카드 Infinite 상품안내장)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-29-run7-pickle2",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T04:38:23Z",
+      "mergedAtKST": "2026-11-29 13:38",
+      "createdAt": "2026-11-29T04:37:12Z",
+      "createdAtKST": "2026-11-29 13:37",
+      "area": "1파일 · data/inbox/card-terms 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/481"
+    },
+    {
+      "number": 480,
+      "title": "data: 수집 2026-11-29 (우리카드 상품안내장 2종)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-29-run7-pickle1",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T04:34:45Z",
+      "mergedAtKST": "2026-11-29 13:34",
+      "createdAt": "2026-11-29T04:34:25Z",
+      "createdAtKST": "2026-11-29 13:34",
+      "area": "1파일 · data/inbox/card-terms 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/480"
+    },
+    {
+      "number": 479,
+      "title": "docs: 수집 2026-11-29 6차 반영 — 대기열·Pickle 기록·공용 현황판 동기화",
+      "agent": "Pickle",
+      "branch": "ai/pickle/sync-2026-11-29-run6",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T04:24:05Z",
+      "mergedAtKST": "2026-11-29 13:24",
+      "createdAt": "2026-11-29T04:22:56Z",
+      "createdAtKST": "2026-11-29 13:22",
+      "area": "4파일 · data/ 3 · docs/ 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/479"
+    },
     {
       "number": 478,
       "title": "data: 수집 2026-11-29 (신협 ㄱㅇㅇ·밥 체크 2종)",
@@ -3416,104 +3536,6 @@
       "area": "1파일 · data/inbox/card-terms 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/446"
-    },
-    {
-      "number": 445,
-      "title": "data: 수집 2026-11-29 (삼성카드 상품설명서 5종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-29-run4-pickle19",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T03:12:24Z",
-      "mergedAtKST": "2026-11-29 12:12",
-      "createdAt": "2026-11-29T03:12:04Z",
-      "createdAtKST": "2026-11-29 12:12",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/445"
-    },
-    {
-      "number": 444,
-      "title": "data: 수집 2026-11-29 (삼성카드 상품설명서 5종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-29-run4-pickle18",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T03:11:16Z",
-      "mergedAtKST": "2026-11-29 12:11",
-      "createdAt": "2026-11-29T03:10:48Z",
-      "createdAtKST": "2026-11-29 12:10",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/444"
-    },
-    {
-      "number": 443,
-      "title": "data: 수집 2026-11-29 (삼성카드 상품설명서 5종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-29-run4-pickle17",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T03:10:03Z",
-      "mergedAtKST": "2026-11-29 12:10",
-      "createdAt": "2026-11-29T03:09:43Z",
-      "createdAtKST": "2026-11-29 12:09",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/443"
-    },
-    {
-      "number": 442,
-      "title": "data: 수집 2026-11-29 (삼성카드 상품설명서 5종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-29-run4-pickle16",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T03:09:02Z",
-      "mergedAtKST": "2026-11-29 12:09",
-      "createdAt": "2026-11-29T03:08:41Z",
-      "createdAtKST": "2026-11-29 12:08",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/442"
-    },
-    {
-      "number": 441,
-      "title": "data: 수집 2026-11-29 (삼성카드 상품설명서 5종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-29-run4-pickle15",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T03:08:00Z",
-      "mergedAtKST": "2026-11-29 12:08",
-      "createdAt": "2026-11-29T03:07:40Z",
-      "createdAtKST": "2026-11-29 12:07",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/441"
-    },
-    {
-      "number": 440,
-      "title": "data: 수집 2026-11-29 (삼성카드 상품설명서 5종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-29-run4-pickle14",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T03:07:06Z",
-      "mergedAtKST": "2026-11-29 12:07",
-      "createdAt": "2026-11-29T03:06:45Z",
-      "createdAtKST": "2026-11-29 12:06",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/440"
-    },
-    {
-      "number": 439,
-      "title": "data: 수집 2026-11-29 (삼성카드 상품설명서 5종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-29-run4-pickle13",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T03:06:02Z",
-      "mergedAtKST": "2026-11-29 12:06",
-      "createdAt": "2026-11-29T03:05:42Z",
-      "createdAtKST": "2026-11-29 12:05",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/439"
     }
   ],
   "queue": {
@@ -3524,8 +3546,8 @@
     },
     "counts": {
       "cards": {
-        "done": 1127,
-        "todo": 336,
+        "done": 1133,
+        "todo": 330,
         "total": 1463
       },
       "brandPrograms": {
@@ -3535,7 +3557,7 @@
         "total": 94
       },
       "eventSources": {
-        "collected": 13,
+        "collected": 14,
         "total": 30
       }
     },
@@ -4299,6 +4321,15 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "BC카드 카드-events 출처",
+      "status": "open",
+      "reason": "bccard.com 이벤트 화면이 '페이북에서 더 많은 혜택' 안내만 남고 목록은 페이북 앱 전용(RNowEventList.do 404)",
+      "retry": "페이북 앱·웹 이벤트 목록의 실제 주소를 확보하면 수집",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "IBK 인피니트 아시아나클럽(ibk-225021)",
       "status": "open",
       "reason": "BC카드 상세가 [BC공통]으로 나오고 '상세혜택은 고객센터(1588-4000)·발급은행 확인' 안내만 있어 혜택 표 없음",
@@ -4357,6 +4388,15 @@
       "status": "open",
       "reason": "카드 상세에서 주요혜택(프리미엄 바우처 4종·라이프스타일 패키지 5%·월 통합 한도 5천/1.5만/4.5만원)·심의필 2026-C1h-17196(유효 2026.11.20~2027.11.19)은 확인했으나 카드 상세 어디에도 연회비 금액이 없고 상품약관 PDF(product_info_*)가 이미지 2쪽(텍스트 0자)이라 연회비 미확인",
       "retry": "상품(약관)공시실(PBM00248)에서 연회비 표가 있는 판본을 찾거나 PDF를 이미지 렌더해 판독한 뒤 card-terms로 담기",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "the OPUS blue(woori-500049) 상품설명서(2026.10.30)",
+      "status": "open",
+      "reason": "RAONKUPLOAD 전송 창(38%)까지만 뜨고 downloads/에 파일이 저장되지 않음(카드의정석2는 1~2분 뒤 저장됨)",
+      "retry": "다운로드 클릭 후 전송이 끝날 때까지 기다렸다가(다른 카드 팝업을 열어 페이지 이벤트를 발생시키면 저장됨) 파일 확인, 안 되면 다시 클릭",
       "ref": ""
     },
     {
@@ -4425,6 +4465,15 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "신세계면세점·현대면세점·인천공항·진에어·티웨이·에어서울 여행 이벤트",
+      "status": "open",
+      "reason": "이벤트 목록이 정적 HTML에 없음(ssgdfs 406·hddfs 목록 404·airport.kr 140바이트 셸·jinair/flyairseoul 403·twayair 404)",
+      "retry": "브라우저로 각 사 홈에서 이벤트 메뉴로 진입해 목록을 렌더한 뒤 수집(현대면세점 상세 페이지는 날짜가 없어 목록 화면 필요)",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "신협-신한카드 제휴 신용카드 7종(cu-credit-1~7)",
       "status": "open",
       "reason": "cu.co.kr 신용카드 목록이 카드별 주소(cardSn)를 HTML에 싣지 않고 클릭 핸들러도 비어 있어 상세 URL을 확인하지 못함(추천 카드 7개 이름만 노출). 신용 목록은 ajax로 그려짐",
@@ -4456,6 +4505,24 @@
       "status": "open",
       "reason": "카드 상세(H1CRD101S02.do) 본문은 AES 암호화 JSON(searchCrdDtl.pwkjson, elHeader.inOutDataEnc=true)로만 내려오고, 셸에서 직접 POST하면 ERROR.SYS.002. upload/cardClause PDF 링크도 error.html로 막힘",
       "retry": "브라우저 세션에서 상세 탭을 렌더해 표를 읽는 방법뿐(카드 1장당 스냅샷 3천 토큰)",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "우리카드 상품공시실 데이터 API(getMainDataList.pwkjson)",
+      "status": "open",
+      "reason": "셸 POST 시 ERROR.SYS.002(요청 암호화 필요, inOutDataEnc true) — 상품 목록을 한 번에 받아올 수 없음",
+      "retry": "브라우저에서 상품명 검색 → 상품설명서 팝업 → 다운로드 클릭 경로만 사용(카드 1종당 4~5회 클릭)",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "우리카드 트래블월렛 우리카드(woori-102722)·우리 트래블월렛 체크카드(woori-500096)",
+      "status": "open",
+      "reason": "공시실 상품설명서 최신 등록일이 2023.07.07 판본뿐이라 '올해·작년 문서' 규칙 밖",
+      "retry": "2025~2026년판이 등록되면 같은 경로(상품공시실 검색 → 상품설명서 팝업)로 수집",
       "ref": ""
     },
     {
