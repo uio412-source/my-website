@@ -1,0 +1,209 @@
+{
+ "type": "card-terms",
+ "issuer": "삼성카드",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "samsung-aap1792",
+   "queueKey": "samsung-aap1792",
+   "name": "MY S-OIL 삼성카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1792",
+   "termsUrl": null,
+   "docDate": "2026-04-16",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 20000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 30만원 미만이어도 30만~70만원 구간 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "S-OIL 주유",
+     "place": "S-OIL 주유소",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 15000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      }
+     ],
+     "limits": "일 1회, 1회 10만원까지"
+    },
+    {
+     "label": "스타벅스 DT",
+     "place": "스타벅스 드라이브 스루 매장(My DT Pass)",
+     "value": "30%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "월 5,000원"
+    },
+    {
+     "label": "고속도로 통행료",
+     "place": "고속도로 통행료",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": null
+    },
+    {
+     "group": "주차·대리운전",
+     "label": "주차장·대리운전",
+     "place": "주차장, 대리운전",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "통합 월 5,000원"
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-aap1748",
+   "queueKey": "samsung-aap1748",
+   "name": "NS홈쇼핑 삼성카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1748",
+   "termsUrl": null,
+   "docDate": "2021-11-17",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 10000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 400000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 40만원 미만이어도 40만~80만원 구간 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "장애인 고용부담금",
+    "국세·지방세·공과금",
+    "초·중·고 학교납입금",
+    "대학 등록금",
+    "대중교통",
+    "택시",
+    "고속버스(차내 단말기·앱)",
+    "고속도로 통행요금",
+    "부동산 임대료",
+    "기프트·선불카드 구매·충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "NS홈쇼핑",
+     "place": "NS홈쇼핑(공식 홈페이지·앱·ARS 결제)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 12000
+      },
+      {
+       "spend": 800000,
+       "cap": 18000
+      },
+      {
+       "spend": 1200000,
+       "cap": 25000
+      }
+     ],
+     "limits": "실적 구간별 월 할인한도"
+    },
+    {
+     "label": "주유",
+     "place": "SK에너지, GS칼텍스, S-OIL",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": null,
+     "limits": null
+    },
+    {
+     "label": "커피전문점",
+     "place": "스타벅스·이디야·투썸플레이스·카페베네·탐앤탐스·커피빈·엔제리너스·할리스커피·파스쿠찌·아티제·폴 바셋·블루보틀",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": null,
+     "limits": null
+    },
+    {
+     "label": "제과점",
+     "place": "파리바게뜨, 뚜레쥬르, 던킨",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": null,
+     "limits": null
+    },
+    {
+     "label": "편의점·생활잡화",
+     "place": "편의점(CU·GS25·세븐일레븐·미니스톱·이마트24), 생활잡화",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": null,
+     "limits": null
+    }
+   ]
+  }
+ ]
+}
