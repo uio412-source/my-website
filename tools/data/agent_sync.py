@@ -41,10 +41,11 @@ AGENT_NAME = {
     "pickle": "Pickle",
     "dot": "ChatGPT Dot",
     "gemini": "Gemini",
+    "grok": "Grok",
 }
 
 # 순서는 현황판 표에 그대로 씁니다.
-AGENT_ORDER = ["ChatGPT", "ChatGPT Dot", "Claude", "Pickle"]
+AGENT_ORDER = ["ChatGPT", "ChatGPT Dot", "Claude", "Pickle", "Grok"]
 
 
 def now_kst() -> datetime:
@@ -65,7 +66,7 @@ def fmt_kst(iso: str | None) -> str:
 
 
 def agent_of(branch: str | None) -> str:
-    """브랜치 이름에서 에이전트를 알아냅니다. Pickle의 수집 브랜치는 ai/chatgpt/data-*-pickle*."""
+    """브랜치 이름에서 에이전트를 알아냅니다. Pickle·Grok의 수집 브랜치는 ai/chatgpt/data-*-pickle*·ai/chatgpt/data-*-grok*."""
     branch = branch or ""
     parts = branch.split("/")
     if len(parts) >= 2 and parts[0] == "ai":
@@ -73,6 +74,8 @@ def agent_of(branch: str | None) -> str:
         agent = AGENT_NAME.get(name, name.capitalize() or "기타")
         if agent == "ChatGPT" and "-pickle" in branch:
             return "Pickle"
+        if agent == "ChatGPT" and "-grok" in branch:
+            return "Grok"
         return agent
     return "기타"
 
@@ -343,10 +346,11 @@ def render_md(status: dict, notes: dict) -> str:
     add("| **ChatGPT** (예약 작업·Dot) | `data/agent-notes/chatgpt.json` | `ai/chatgpt/data-YYYY-MM-DD` | `YYYY-MM-DD-<출처>.json` (접미사 없음) | 됨(마지막 커밋 10분 뒤) |")
     add("| **Claude** | `data/agent-notes/claude.json` | `ai/claude/<작업내용>` | `YYYY-MM-DD-<출처>-claude.json` | 안 됨(사람·에이전트가 확인 후 머지) |")
     add("| **Pickle** | `data/agent-notes/pickle.json` | 수집 `ai/chatgpt/data-YYYY-MM-DD-pickle*` · 코드·문서 `ai/pickle/<작업내용>` | `YYYY-MM-DD-<출처>-pickle.json`, 같은 날 두 번째부터 `-pickle2`·`-pickle3` | 수집 PR만 됨 |")
+    add("| **Grok** (대안 탐색·반례 검토·수집/검수) | `data/agent-notes/grok.json` | 수집 `ai/chatgpt/data-YYYY-MM-DD-grok*` · 코드·문서·검수 `ai/grok/<작업내용>` | `YYYY-MM-DD-<출처>-grok.json`, 같은 날 두 번째부터 `-grok2`·`-grok3` | 수집 PR만 됨 |")
     add("")
-    add("- **`-pickle`은 Pickle만, `-claude`는 Claude만 씁니다.** 접미사 없는 수집 파일은 ChatGPT 것입니다.")
+    add("- **`-pickle`은 Pickle만, `-claude`는 Claude만, `-grok`은 Grok만 씁니다.** 접미사 없는 수집 파일은 ChatGPT 것입니다.")
     add("- 접미사는 영문 소문자·숫자·하이픈만. 같은 날 같은 출처를 둘이 모아도 파일 이름이 달라 겹치지 않습니다.")
-    add("- Pickle의 수집 브랜치는 `ai/chatgpt/data-`로 시작해야 자동 머지 대상이 됩니다. 커밋을 다 올린 뒤 PR을 엽니다.")
+    add("- Pickle·Grok의 수집 브랜치는 `ai/chatgpt/data-`로 시작해야 자동 머지 대상이 됩니다. 커밋을 다 올린 뒤 PR을 엽니다.")
     add("- 새 에이전트가 들어오면 `ai/<이름>/…` 브랜치와 `data/agent-notes/<이름>.json`을 씁니다(표에 줄을 더하세요).")
     add("")
     add("### 영역 (같은 파일을 둘이 동시에 고치지 않기)")

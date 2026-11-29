@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-29T14:54:19+09:00",
+  "generatedAt": "2026-11-29T15:12:30+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
-  "prFresh": true,
+  "prFresh": false,
   "agents": {
     "ChatGPT": {
       "noteFile": "data/agent-notes/chatgpt.json",
@@ -3017,6 +3017,15 @@
         }
       ],
       "openIssues": 114
+    },
+    "Grok": {
+      "noteFile": "data/agent-notes/grok.json",
+      "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
+      "updatedAt": "2026-11-29T15:30:00+09:00",
+      "lock": null,
+      "lastMergedPR": null,
+      "runs": [],
+      "openIssues": 0
     }
   },
   "locks": [],
