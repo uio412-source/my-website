@@ -1,0 +1,163 @@
+{
+  "type": "card-terms",
+  "issuer": "BC 바로카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Grok",
+  "cards": [
+    {
+      "cardId": "bc-103862",
+      "queueKey": "bc-103862",
+      "name": "KaPick",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=103862&mbkNo=050",
+      "termsUrl": null,
+      "docDate": "2026-08-07",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 15000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 15000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 150000,
+      "spendBasis": "전월 1일~말일 국내외 일시불·할부",
+      "grace": "최초 사용등록일~다음 달 말일 15만원 구간 한도 제공",
+      "spendExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "연체료",
+        "제수수료·이자",
+        "각종 세금",
+        "4대 보험",
+        "상하수도·전기·도시가스 요금",
+        "범칙금·벌과금·과태료"
+      ],
+      "benefitExclusions": [
+        "무이자할부(Light 할부·부분 무이자할부 포함) 이용금액"
+      ],
+      "benefits": [
+        {
+          "label": "쇼픽",
+          "place": "쿠팡·G마켓·올리브영·오늘의집, 스타필드·다이소(오프라인), 자라·무신사·에이블리·29CM",
+          "value": "7%",
+          "valueType": "적립",
+          "minimumSpend": 150000,
+          "cap": null,
+          "capScope": "월",
+          "group": "바로카드 Pick!",
+          "tiers": [
+            {
+              "spend": 150000,
+              "cap": 1500
+            },
+            {
+              "spend": 300000,
+              "cap": 4000
+            },
+            {
+              "spend": 600000,
+              "cap": 8000
+            },
+            {
+              "spend": 1000000,
+              "cap": 15000
+            }
+          ],
+          "conditions": [
+            "PG·간편결제 가맹점명 결제 제외",
+            "스타필드 임대매장 제외"
+          ]
+        },
+        {
+          "label": "먹픽",
+          "place": "스타벅스·이디야·메가MGC·빽다방·컴포즈·매머드, CU·GS25·이마트24·세븐일레븐, 배달의민족·쿠팡이츠·요기요",
+          "value": "7%",
+          "valueType": "적립",
+          "minimumSpend": 150000,
+          "cap": null,
+          "capScope": "월",
+          "group": "바로카드 Pick!",
+          "tiers": [
+            {
+              "spend": 150000,
+              "cap": 1500
+            },
+            {
+              "spend": 300000,
+              "cap": 4000
+            },
+            {
+              "spend": 600000,
+              "cap": 8000
+            },
+            {
+              "spend": 1000000,
+              "cap": 15000
+            }
+          ],
+          "conditions": [
+            "편의점은 오프라인, 배달은 공식 앱·홈페이지 결제"
+          ]
+        },
+        {
+          "label": "생픽",
+          "place": "SKT·KT·LGU+ 휴대폰요금 자동이체, 시내버스·지하철·카카오T(앱 자동결제), CGV·롯데시네마·메가박스",
+          "value": "7%",
+          "valueType": "적립",
+          "minimumSpend": 150000,
+          "cap": null,
+          "capScope": "월",
+          "group": "바로카드 Pick!",
+          "limits": "월 3천~6천P(실적 구간별)",
+          "conditions": [
+            "시외·고속·공항버스 제외"
+          ]
+        },
+        {
+          "label": "카카오페이",
+          "place": "국내 카카오페이 결제(Pick! 가맹점 제외)",
+          "value": "1%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "실적·한도 없음"
+        },
+        {
+          "label": "해외",
+          "place": "해외 온·오프라인 가맹점",
+          "value": "2%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "실적·한도 없음",
+          "conditions": [
+            "국제브랜드 수수료 1%·해외서비스 수수료 0.2% 별도"
+          ]
+        },
+        {
+          "label": "무이자할부",
+          "place": "전국 모든 가맹점 5만원 이상",
+          "value": "2~3개월",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "무이자할부는 포인트 적립 제외"
+          ]
+        }
+      ]
+    }
+  ]
+}
