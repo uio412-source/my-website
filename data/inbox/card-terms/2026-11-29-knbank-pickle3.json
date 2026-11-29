@@ -1,0 +1,68 @@
+{
+  "type": "card-terms",
+  "issuer": "경남은행",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "kn-0000209313",
+      "queueKey": "kn-0000209313",
+      "name": "어디로든 그린카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.knbank.co.kr/ib20/mnu/FPMCRD060101000?FNC_PRD_DIS_CD=05&FNC_PRD_NO=0000209313&ib20_wc=FPMCRD210LSTV00M%3AFPMCRD220DETV00M",
+      "termsUrl": null,
+      "docDate": "2026-06-19",
+      "annualFee": [
+        {"brand": "국내전용", "amount": 15000},
+        {"brand": "Mastercard", "amount": 17000}
+      ],
+      "brands": ["국내전용", "Mastercard"],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 이용금액",
+      "grace": null,
+      "spendExclusions": ["후불교통", "초·중·고교 납입금", "대학등록금", "제세공과금", "4대보험", "상품권(기프트카드) 구매·충전", "LH임대료", "취소금액", "해외이용금액", "단기카드대출", "장기카드대출"],
+      "benefitExclusions": ["아파트 관리비 등에 포함된 전기차 충전요금", "공항리무진·공항버스·고속버스·시외버스·통행료(버스·지하철)", "백화점·대형할인점·아울렛 입점매장(커피)", "커피 브랜드 상품권·선불카드 구입·충전"],
+      "benefits": [
+        {"group": "친환경", "label": "전기차·수소차", "place": "에코머니 포인트 적립 대상 충전소", "value": "20%", "valueType": "적립", "minimumSpend": 300000, "cap": 20000, "capScope": "월", "shared": "에코머니 통합", "limits": "전월 60만원 이상 40%", "conditions": ["충전소 멤버십 가입 후 결제카드 등록·현장결제"]},
+        {"group": "모빌리티", "label": "공유 모빌리티", "place": "쏘카·투루카·카카오T바이크·따릉이·누비자·어울링", "value": "10%", "valueType": "적립", "minimumSpend": 300000, "cap": 5000, "capScope": "월", "shared": "에코머니 통합"},
+        {"group": "교통", "label": "버스·지하철", "place": "전국 버스·지하철 후불교통", "value": "10%", "valueType": "적립", "minimumSpend": 300000, "cap": 5000, "capScope": "월", "shared": "에코머니 통합"},
+        {"group": "교통", "label": "고속버스", "place": "고속버스터미널 매표소·온라인·티머니 앱 예매", "value": "10%", "valueType": "적립", "minimumSpend": 300000, "cap": 5000, "capScope": "월", "shared": "에코머니 통합"},
+        {"group": "생활", "label": "커피", "place": "스타벅스·폴바셋·이디야", "value": "10%", "valueType": "적립", "minimumSpend": 300000, "cap": 5000, "capScope": "월", "shared": "에코머니 통합", "conditions": ["현장결제·브랜드 공식앱 결제만"]},
+        {"group": "기본", "label": "국내", "place": "국내 전 가맹점", "value": "0.2%", "valueType": "적립", "minimumSpend": 300000, "cap": 30000, "capScope": "월", "shared": "에코머니 통합", "limits": "30만~60만 3만P, 60만원 이상 4만P"}
+      ]
+    },
+    {
+      "cardId": "kn-0000203120",
+      "queueKey": "kn-0000203120",
+      "name": "요즘쇼핑카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.knbank.co.kr/ib20/mnu/FPMCRD060101000?FNC_PRD_DIS_CD=05&FNC_PRD_NO=0000203120&ib20_wc=FPMCRD210LSTV00M%3AFPMCRD220DETV00M",
+      "termsUrl": null,
+      "docDate": "2026-06-19",
+      "annualFee": [
+        {"brand": "BC Global", "amount": 10000},
+        {"brand": "Mastercard", "amount": 12000},
+        {"brand": "American Express", "amount": 12000}
+      ],
+      "brands": ["BC Global", "Mastercard", "American Express"],
+      "minimumSpend": 400000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 이용금액",
+      "grace": "카드 수령월은 실적 조건 없이 월간 통합 1만원까지 제공",
+      "spendExclusions": ["제세공과금", "초·중·고교 납입금", "대학등록금", "무이자할부", "아파트관리비", "도시가스요금", "전기요금", "통신요금", "LH임대료", "장·단기카드대출", "후불교통", "수수료", "이자", "상품권(기프트카드)", "연회비", "취소금액", "해외매출"],
+      "benefitExclusions": ["상품권 구입·충전", "백화점 온라인몰", "대형마트 온라인몰", "올리브영·다이소 입점매장", "온라인 업종 택시", "고속·시외버스"],
+      "benefits": [
+        {"group": "쇼핑", "label": "오픈마켓", "place": "G마켓·11번가·옥션", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": 10000, "capScope": "월", "shared": "쇼핑 통합(온라인)", "limits": "건당 1만원 이상"},
+        {"group": "쇼핑", "label": "소셜커머스", "place": "쿠팡·위메프·티몬", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": 10000, "capScope": "월", "shared": "쇼핑 통합(온라인)"},
+        {"group": "쇼핑", "label": "홈쇼핑", "place": "GS·롯데·CJ·현대·NS·홈앤쇼핑", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": 10000, "capScope": "월", "shared": "쇼핑 통합(온라인)"},
+        {"group": "쇼핑", "label": "백화점", "place": "롯데·신세계·현대·갤러리아 백화점", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": 10000, "capScope": "월", "shared": "쇼핑 통합(오프라인)"},
+        {"group": "쇼핑", "label": "대형마트", "place": "이마트·홈플러스·롯데마트·메가마트·농협하나로마트·TOP마트", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": 10000, "capScope": "월", "shared": "쇼핑 통합(오프라인)"},
+        {"group": "쇼핑", "label": "생활", "place": "올리브영·다이소", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": 10000, "capScope": "월", "shared": "쇼핑 통합(오프라인)"},
+        {"group": "간편결제", "label": "간편결제", "place": "네이버페이·카카오페이·페이코", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": 10000, "capScope": "월", "limits": "건당 1만원 이상"},
+        {"group": "생활", "label": "이동통신", "place": "SKT·KT·LG U+ 자동이체", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": 10000, "capScope": "월", "shared": "생활할인 통합", "limits": "최초 청구서 1회"},
+        {"group": "생활", "label": "대중교통·택시", "place": "버스·지하철·택시", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": 10000, "capScope": "월", "shared": "생활할인 통합", "conditions": ["모바일티머니 등 후불결제 제외"]}
+      ]
+    }
+  ]
+}
