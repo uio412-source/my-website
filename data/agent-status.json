@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T02:59:25+09:00",
+  "generatedAt": "2026-11-30T03:09:40+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-11-25T19:40:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 599,
-        "title": "data: 롯데 힐튼 숙박권 이벤트 2건 조건 검수",
-        "mergedAt": "2026-11-29T17:08:09Z",
-        "mergedAtKST": "2026-11-30 02:08"
+        "number": 612,
+        "title": "data: 롯데 Claude 구독료 행사 공식 상세 조건 복구",
+        "mergedAt": "2026-11-29T18:08:44Z",
+        "mergedAtKST": "2026-11-30 03:08"
       },
       "runs": [
         {
@@ -473,13 +473,13 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-11-30T04:40:00+09:00",
+      "updatedAt": "2026-11-30T05:05:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 613,
-        "title": "data: 검수 2026-11-30 (Pickle · KB국민카드 이벤트 10건 조건 보강 7)",
-        "mergedAt": "2026-11-29T17:59:03Z",
-        "mergedAtKST": "2026-11-30 02:59"
+        "number": 615,
+        "title": "data: 검수 2026-11-30 (Pickle · KB국민카드 이벤트 10건 조건 보강 8)",
+        "mergedAt": "2026-11-29T18:09:28Z",
+        "mergedAtKST": "2026-11-30 03:09"
       },
       "runs": [
         {
@@ -3705,6 +3705,15 @@
           "queueKeys": [
             "card-events:KB국민카드"
           ]
+        },
+        {
+          "at": "2026-11-30T04:58:00+09:00",
+          "kind": "audit",
+          "pr": 615,
+          "summary": "card-events KB 남은 미조건 이벤트 6건 conditions 보강(마지막) — 오늘 KB 조건 보강 누적 66건",
+          "queueKeys": [
+            "card-events:KB국민카드"
+          ]
         }
       ],
       "openIssues": 155
@@ -3715,10 +3724,10 @@
       "updatedAt": "2026-11-29T22:03:10+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 593,
-        "title": "data: 핫딜 수집 2026-11-30 01시 (Grok · 미확인 17건)",
-        "mergedAt": "2026-11-29T16:54:38Z",
-        "mergedAtKST": "2026-11-30 01:54"
+        "number": 608,
+        "title": "data: 핫딜 수집 2026-11-30 02시 (Grok · 미확인 11건)",
+        "mergedAt": "2026-11-29T18:01:30Z",
+        "mergedAtKST": "2026-11-30 03:01"
       },
       "runs": [
         {
@@ -3843,26 +3852,6 @@
   "locks": [],
   "openPRs": [
     {
-      "number": 612,
-      "title": "data: 롯데 Claude 구독료 행사 공식 상세 조건 복구",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/data-2026-11-30-lotte-claude-detail-audit",
-      "createdAtKST": "2026-11-30 02:58",
-      "area": "1파일 · data/inbox/card-events 1",
-      "url": "https://github.com/uio412-source/my-website/pull/612",
-      "draft": false
-    },
-    {
-      "number": 608,
-      "title": "data: 핫딜 수집 2026-11-30 02시 (Grok · 미확인 11건)",
-      "agent": "Grok",
-      "branch": "ai/chatgpt/data-2026-11-30-grok-h0250",
-      "createdAtKST": "2026-11-30 02:51",
-      "area": "1파일 · data/inbox/hot-deals 1",
-      "url": "https://github.com/uio412-source/my-website/pull/608",
-      "draft": false
-    },
-    {
       "number": 572,
       "title": "fix: 핫딜 가격 검증 및 우선 카테고리 정렬",
       "agent": "ChatGPT",
@@ -3944,6 +3933,62 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 615,
+      "title": "data: 검수 2026-11-30 (Pickle · KB국민카드 이벤트 10건 조건 보강 8)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-30-pickle15",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T18:09:28Z",
+      "mergedAtKST": "2026-11-30 03:09",
+      "createdAt": "2026-11-29T18:09:08Z",
+      "createdAtKST": "2026-11-30 03:09",
+      "area": "1파일 · data/inbox/card-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/615"
+    },
+    {
+      "number": 612,
+      "title": "data: 롯데 Claude 구독료 행사 공식 상세 조건 복구",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/data-2026-11-30-lotte-claude-detail-audit",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T18:08:44Z",
+      "mergedAtKST": "2026-11-30 03:08",
+      "createdAt": "2026-11-29T17:58:29Z",
+      "createdAtKST": "2026-11-30 02:58",
+      "area": "1파일 · data/inbox/card-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/612"
+    },
+    {
+      "number": 608,
+      "title": "data: 핫딜 수집 2026-11-30 02시 (Grok · 미확인 11건)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-11-30-grok-h0250",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T18:01:30Z",
+      "mergedAtKST": "2026-11-30 03:01",
+      "createdAt": "2026-11-29T17:51:15Z",
+      "createdAtKST": "2026-11-30 02:51",
+      "area": "1파일 · data/inbox/hot-deals 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/608"
+    },
+    {
+      "number": 614,
+      "title": "docs: 야간 검수 2배치 추가 기록·현황판 동기화 (Pickle 2026-11-30)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/night-sync2-2026-11-30",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T17:59:45Z",
+      "mergedAtKST": "2026-11-30 02:59",
+      "createdAt": "2026-11-29T17:59:32Z",
+      "createdAtKST": "2026-11-30 02:59",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/614"
+    },
     {
       "number": 613,
       "title": "data: 검수 2026-11-30 (Pickle · KB국민카드 이벤트 10건 조건 보강 7)",
@@ -4447,34 +4492,6 @@
       "area": "1파일 · data/inbox/card-terms 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/576"
-    },
-    {
-      "number": 575,
-      "title": "data: 수집 2026-11-30 (Pickle · 우리카드 상품설명서 3종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle16",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:09:09Z",
-      "mergedAtKST": "2026-11-30 01:09",
-      "createdAt": "2026-11-29T16:08:47Z",
-      "createdAtKST": "2026-11-30 01:08",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/575"
-    },
-    {
-      "number": 574,
-      "title": "data: 수집 2026-11-30 (Pickle · SC제일은행 상품설명서 2종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle15",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T16:07:27Z",
-      "mergedAtKST": "2026-11-30 01:07",
-      "createdAt": "2026-11-29T16:07:05Z",
-      "createdAtKST": "2026-11-30 01:07",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/574"
     }
   ],
   "queue": {
