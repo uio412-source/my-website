@@ -26,7 +26,7 @@ MERCHANT_PATHS = {
     "www.adobe.com": r"/(?:kr/)?(?:creativecloud/plans|products/[A-Za-z0-9_-]+)\.html",
     "www.netflix.com": r"/(?:kr/)?plans/?",
     "www.disneyplus.com": r"/(?:ko-kr/)?(?:plans|subscription)/?",
-    "one.google.com": r"/about/(?:google-ai-plans|plans)/?",
+    "one.google.com": r"/(?:about/(?:google-ai-plans|plans)|intl/ko_kr/about/google-ai-plans)/?",
     "www.youtube.com": r"/premium/?",
     "www.spotify.com": r"/(?:kr-ko/|us/)?premium/?",
     "store.steampowered.com": r"/app/[1-9][0-9]*(?:/[^/]+)?/?",
