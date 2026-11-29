@@ -1,0 +1,404 @@
+{
+ "type": "card-terms",
+ "issuer": "우리카드",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": null,
+   "queueKey": "woori-102535",
+   "name": "LG전자 우리카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102535",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2023/12/29/7f867ecd-dd24-47a8-9809-517ec1f13981.pdf",
+   "docDate": "2023-11-22",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 15000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "할인",
+     "label": "국내외 가맹점",
+     "place": "국내외 전 가맹점",
+     "value": "1%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1200000,
+       "cap": 20000
+      }
+     ],
+     "cap": 20000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1만~2만원",
+     "conditions": [
+      "30만~70만 1만원, 70만~120만 1만5천원, 120만원 이상 2만원",
+      "LG전자 구독요금 자동납부 또는 제품구매 장기할부 필수"
+     ]
+    },
+    {
+     "group": "할부",
+     "label": "LG전자 장기할부",
+     "place": "LG베스트샵 제품 구매",
+     "value": "연 6.0%",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "10만원 이상",
+     "conditions": [
+      "24·36개월 원금균등상환"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-500091",
+   "name": "LG헬로비전 언제나 우리카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500091",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/4/27/3dd3838b-41fe-4f9b-b33c-b78b247e5655.pdf",
+   "docDate": "2026-04-24",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "통신",
+     "label": "LG헬로비전 자동납부",
+     "place": "LG헬로비전 홈상품·렌탈 요금 자동납부",
+     "value": "8천~2만원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1200000,
+       "cap": 20000
+      }
+     ],
+     "cap": 20000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 8천~2만원",
+     "conditions": [
+      "30만~70만 8,000원, 70만~120만 15,000원, 120만원 이상 20,000원",
+      "자동납부 필수"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-104173",
+   "name": "LG헬로비전 우리집엔 우리카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104173",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/2/4e05024b-c23c-438f-ba77-317724555257.pdf",
+   "docDate": "2025-12-17",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "통신",
+     "label": "LG헬로비전 자동납부",
+     "place": "LG헬로비전 홈상품·렌탈 요금 자동납부",
+     "value": "8천~2만원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1200000,
+       "cap": 20000
+      }
+     ],
+     "cap": 20000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 8천~2만원",
+     "conditions": [
+      "30만~70만 8,000원, 70만~120만 15,000원, 120만원 이상 20,000원",
+      "자동납부 필수"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-500039",
+   "name": "S-OIL 주유 400 우리카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500039",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/4/22/2d7603a1-46c0-4a38-ae94-e6c21c27ee58.pdf",
+   "docDate": "2026-03-31",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 25000
+    },
+    {
+     "brand": "Visa",
+     "amount": 25000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 400000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "주유",
+     "label": "S-OIL 주유",
+     "place": "S-OIL 주유소",
+     "value": "ℓ당 120~400원",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 15000
+      },
+      {
+       "spend": 800000,
+       "cap": 25000
+      },
+      {
+       "spend": 1200000,
+       "cap": 35000
+      },
+      {
+       "spend": 2000000,
+       "cap": 45000
+      }
+     ],
+     "cap": 45000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "통합 월 4회·1만5천~4만5천원",
+     "conditions": [
+      "40만~80만 ℓ당 120원, 80만~120만 150원, 120만~200만 250원, 200만원 이상 400원",
+      "LPG 충전 할인 제외"
+     ]
+    },
+    {
+     "group": "생활",
+     "label": "편의점",
+     "place": "CU, GS25, 세븐일레븐",
+     "value": "7%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": null,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 5,000원",
+     "conditions": [
+      "전월 국내외 40만원 이상"
+     ]
+    },
+    {
+     "group": "생활",
+     "label": "커피",
+     "place": "스타벅스, 투썸플레이스, 폴바셋",
+     "value": "7%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": null,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 5,000원",
+     "conditions": [
+      "전월 국내외 40만원 이상"
+     ]
+    },
+    {
+     "group": "구독",
+     "label": "OTT 자동납부",
+     "place": "넷플릭스, 쿠팡 와우멤버십, 유튜브 프리미엄",
+     "value": "7%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": null,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 5,000원",
+     "conditions": [
+      "전월 국내외 40만원 이상"
+     ]
+    }
+   ]
+  }
+ ]
+}
