@@ -1,0 +1,331 @@
+{
+ "type": "card-terms",
+ "issuer": "IBK기업은행",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": null,
+   "queueKey": "ibk-755999",
+   "name": "국민행복카드(신용)",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+   "termsUrl": null,
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 이용실적(매출 승인일 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "해외가맹점 이용금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "백화점·대형마트 입점 점포"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "BABY",
+     "label": "의료",
+     "place": "병·의원, 조산원, 산후조리원",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 2회·최대 2만원",
+     "conditions": [
+      "정부지원금 제외"
+     ]
+    },
+    {
+     "group": "BABY",
+     "label": "온라인 쇼핑",
+     "place": "G마켓, 옥션, 11번가, 쿠팡, 티몬, 위메프, 보리보리",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 2회",
+     "conditions": [
+      "3만원 이상 승인 건",
+      "상품권 구매 제외"
+     ]
+    },
+    {
+     "group": "BABY",
+     "label": "커피·외식",
+     "place": "스타벅스·커피빈·카페베네, 아웃백·온더보더·VIPS",
+     "value": "10~20%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "커피 월 4회·레스토랑 월 1회",
+     "conditions": [
+      "1만원 이상 승인 건",
+      "백화점·대형마트 입점 점포 제외"
+     ]
+    },
+    {
+     "group": "BABY",
+     "label": "이동통신",
+     "place": "이동통신요금 자동이체",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 1000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1,000원",
+     "conditions": [
+      "자동이체 신청 건"
+     ]
+    },
+    {
+     "group": "GREEN",
+     "label": "에코머니 적립",
+     "place": "국내 전 가맹점",
+     "value": "0.2~0.8%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "서비스 타입(green life) 선택 시"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "ibk-756053",
+   "name": "IBK 나라사랑카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=756053&mbkNo=003",
+   "termsUrl": null,
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 250000,
+   "spendBasis": "전월 1일~말일 이용실적(매출 승인일 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "해외가맹점 이용금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "백화점·대형마트 입점 점포"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "All in One",
+     "label": "대중교통",
+     "place": "전국 시내버스·지하철",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 250000,
+     "tiers": [
+      {
+       "spend": 250000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 25000
+      },
+      {
+       "spend": 1000000,
+       "cap": 45000
+      }
+     ],
+     "cap": 45000,
+     "capScope": "월",
+     "shared": "월 통합할인",
+     "limits": "횟수·금액 제한 없음",
+     "conditions": [
+      "25만/50만/100만원 구간 통합 1만·2만5천·4만5천원",
+      "후불IC카드 이용 건만"
+     ]
+    },
+    {
+     "group": "All in One",
+     "label": "편의점",
+     "place": "GS25, 이마트24, CU",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 250000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": "월 통합할인",
+     "limits": "월 10회",
+     "conditions": [
+      "건당 최대 1,000원",
+      "일 1회"
+     ]
+    },
+    {
+     "group": "All in One",
+     "label": "택시",
+     "place": "카카오T",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 250000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": "월 통합할인",
+     "limits": "월 2회",
+     "conditions": [
+      "건당 최대 1,000원",
+      "일 1회"
+     ]
+    },
+    {
+     "group": "All in One",
+     "label": "병원·약국",
+     "place": "전국 병원·약국",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 250000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": "월 통합할인",
+     "limits": "월 2회",
+     "conditions": [
+      "건당 최대 1,000원",
+      "일 1회"
+     ]
+    },
+    {
+     "group": "All in One",
+     "label": "카페",
+     "place": "스타벅스, 메가MGC커피",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 250000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": "월 통합할인",
+     "limits": "월 2회",
+     "conditions": [
+      "건당 최대 1,000원",
+      "일 1회"
+     ]
+    },
+    {
+     "group": "All in One",
+     "label": "쇼핑·배달",
+     "place": "네이버플러스스토어, 쿠팡, 무신사, G마켓, 배달의민족",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 250000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": "월 통합할인",
+     "limits": "월 2회",
+     "conditions": [
+      "건당 최대 1,000원",
+      "일 1회"
+     ]
+    },
+    {
+     "group": "All in One",
+     "label": "구독·게임",
+     "place": "유튜브 프리미엄, 넷플릭스, 티빙, 넥슨, 네이버웹툰, 라이엇게임즈, 앱스토어",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 250000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": "월 통합할인",
+     "limits": "월 2회",
+     "conditions": [
+      "건당 최대 1,000원",
+      "일 1회"
+     ]
+    },
+    {
+     "group": "All in One",
+     "label": "여행·레저",
+     "place": "야놀자, 쏘카, PC방",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 250000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": "월 통합할인",
+     "limits": "월 2회",
+     "conditions": [
+      "건당 최대 1,000원",
+      "일 1회"
+     ]
+    }
+   ]
+  }
+ ]
+}
