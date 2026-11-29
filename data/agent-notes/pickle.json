@@ -1,7 +1,7 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-11-29T02:52:00+09:00",
+ "updatedAt": "2026-11-29T11:15:00+09:00",
  "lock": null,
  "runs": [
   {
@@ -2157,6 +2157,43 @@
    "summary": "피킹률 전수 검사: A1 6건·A2 0건·A3 8건 모두 기존 카드, 이번 수집분에서 새 A1/A2/A3 없음",
    "pr": 402,
    "queueKeys": []
+  },
+  {
+   "at": "2026-11-29T11:02:00+09:00",
+   "kind": "card-terms",
+   "summary": "신협 체크카드 12종(어부바·쇼핑그린·CUbig SIMPLE/PAY/CLASSIC/청춘·장보고·Air Money·세로움·ㄱㅇㅇ·K-패스·밥) 상품설명서 정리 — cu.co.kr 카드 상세가 정적 HTML로 혜택 표·전월실적 구간·심의필까지 내려와 카드당 비용이 낮은 경로. 혜택 83줄",
+   "pr": 405,
+   "queueKeys": [
+    "cu-1",
+    "cu-2",
+    "cu-3",
+    "cu-4",
+    "cu-5",
+    "cu-6",
+    "cu-1000",
+    "cu-1040",
+    "cu-1060",
+    "cu-1080",
+    "cu-1120",
+    "cu-1140"
+   ]
+  },
+  {
+   "at": "2026-11-29T11:12:00+09:00",
+   "kind": "card-terms",
+   "summary": "현대카드M-경차전용카드 Edition2(가이드북 2026년 6월 기준 PDF로 대체, 2022년 약관 문제 해소)·KB국민 트래블러스 체크카드(2026-10-01 판본 PDF) 2종 수집",
+   "pr": 406,
+   "queueKeys": [
+    "hyundai-msce2",
+    "kb-09563"
+   ]
+  },
+  {
+   "at": "2026-11-29T11:13:00+09:00",
+   "kind": "audit",
+   "summary": "피킹률 전수 검사(카드 1,579장): A1 6건·A2 0건·A3 8건 모두 기존 카드, C1 1건·C2 12건도 기존 카드 — 이번 수집분 신규 문제 없음. inbox.py merge로 card-terms 912장 반영 확인(신규 14장 포함)",
+   "pr": 406,
+   "queueKeys": []
   }
  ],
  "skipped": [
@@ -2774,6 +2811,36 @@
    "target": "수협 보탬e·국고보조금(e나라도움)·국민행복카드",
    "reason": "지방/국고 보조금·국가바우처 전용 카드로 카드사 자체 혜택 표가 없음",
    "retry": "수집 대상에서 제외(대기열에 남겨 두되 혜택 표 확인 시에만 담기)",
+   "status": "open"
+  },
+  {
+   "target": "신협-신한카드 제휴 신용카드 7종(cu-credit-1~7)",
+   "reason": "cu.co.kr 신용카드 목록이 카드별 주소(cardSn)를 HTML에 싣지 않고 클릭 핸들러도 비어 있어 상세 URL을 확인하지 못함(추천 카드 7개 이름만 노출). 신용 목록은 ajax로 그려짐",
+   "retry": "브라우저로 https://www.cu.co.kr/product/ad/card/selectCardList.do?mi=100512&searchCardTyCode=credit 를 렌더해 카드 클릭 시 이동하는 cardSn을 확인한 뒤 selectCard.do?cardSn=… 로 수집",
+   "status": "open"
+  },
+  {
+   "target": "수협은행 33종(suhyup-* 상세)",
+   "reason": "상세 페이지가 브라우저 해시 라우트로만 열리고(셸 curl은 호스트 접속 자체가 000) 카드 상세 어디에도 연회비 금액이 없음. 연회비는 상품약관 PDF에만 있는데 그 PDF가 이미지 2쪽(텍스트 0자)이라 annualFee를 채울 수 없음",
+   "retry": "상품약관 PDF를 PNG로 렌더해 연회비 표를 판독하는 방식으로 회차당 3~4종씩. The Aureum(suhyup-956)은 혜택·심의필(2026-C1h-17196)까지 확인됨, 연회비만 남음",
+   "status": "open"
+  },
+  {
+   "target": "우체국예금 체크카드 12종(post-*)",
+   "reason": "상품 상세(mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=…)가 서버에서 빈 템플릿만 내려주고 혜택·연회비는 화면 스크립트가 별도 요청으로 채움 — 그 요청 주소가 페이지 JS(IPCDCI0000.js)에 없음",
+   "retry": "브라우저로 상세를 렌더한 뒤 네트워크 응답에서 데이터 요청 주소를 찾아 직접 호출하거나, 렌더된 표를 읽어 수집",
+   "status": "open"
+  },
+  {
+   "target": "케이뱅크·카카오뱅크·토스뱅크 카드(internet-*)",
+   "reason": "kbanknow.com·kakaobank.com·tossbank.com 상품 페이지는 홍보 요약만 서버 렌더되고 상품설명서 혜택 표는 스크립트로만 그려짐(kakaobank.com은 셸 접속 000). kbank는 준법감시인 심의필 2026-2353(2026.10.28)만 확인",
+   "retry": "브라우저로 상품 페이지를 렌더해 '상품설명서' PDF 링크를 확인한 뒤 PDF 텍스트 추출",
+   "status": "open"
+  },
+  {
+   "target": "삼성카드 상품설명서 138종(samsung-*)",
+   "reason": "카드 상세(PGHPPCCCardCardinfoDetails001?code=…)가 SPA 껍데기만 내려주고 상품설명서 PDF 링크·API 경로가 HTML에 없음(apis.samsungcard.com 호스트만 노출). static11 파일명 추측은 계속 404",
+   "retry": "브라우저로 카드 상세를 렌더한 뒤 네트워크 응답에서 PDF 주소를 찾거나, 상품공시실 목록에서 카드명으로 검색",
    "status": "open"
   }
  ]

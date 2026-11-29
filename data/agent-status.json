@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T10:52:16+09:00",
+  "generatedAt": "2026-11-29T11:12:57+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-11-25T19:40:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 398,
-        "title": "data: 수집 2026-11-29 (일본 카드 혜택 4건·발급 종료 공시 3종)",
-        "mergedAt": "2026-11-29T00:16:06Z",
-        "mergedAtKST": "2026-11-29 09:16"
+        "number": 404,
+        "title": "케이뱅크 BUSINESS 11월 응모 마감과 캐시백 조건 정정",
+        "mergedAt": "2026-11-29T02:09:59Z",
+        "mergedAtKST": "2026-11-29 11:09"
       },
       "runs": [
         {
@@ -478,13 +478,13 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-11-29T02:52:00+09:00",
+      "updatedAt": "2026-11-29T11:15:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 402,
-        "title": "data: 수집 2026-11-29 (수협은행 All드림 상품설명서·제주항공 이벤트 12건)",
-        "mergedAt": "2026-11-29T01:51:37Z",
-        "mergedAtKST": "2026-11-29 10:51"
+        "number": 406,
+        "title": "data: 수집 2026-11-29 (현대 경차전용·KB 트래블러스 체크 상품설명서)",
+        "mergedAt": "2026-11-29T02:11:29Z",
+        "mergedAtKST": "2026-11-29 11:11"
       },
       "runs": [
         {
@@ -2640,9 +2640,46 @@
           "summary": "피킹률 전수 검사: A1 6건·A2 0건·A3 8건 모두 기존 카드, 이번 수집분에서 새 A1/A2/A3 없음",
           "pr": 402,
           "queueKeys": []
+        },
+        {
+          "at": "2026-11-29T11:02:00+09:00",
+          "kind": "card-terms",
+          "summary": "신협 체크카드 12종(어부바·쇼핑그린·CUbig SIMPLE/PAY/CLASSIC/청춘·장보고·Air Money·세로움·ㄱㅇㅇ·K-패스·밥) 상품설명서 정리 — cu.co.kr 카드 상세가 정적 HTML로 혜택 표·전월실적 구간·심의필까지 내려와 카드당 비용이 낮은 경로. 혜택 83줄",
+          "pr": 405,
+          "queueKeys": [
+            "cu-1",
+            "cu-2",
+            "cu-3",
+            "cu-4",
+            "cu-5",
+            "cu-6",
+            "cu-1000",
+            "cu-1040",
+            "cu-1060",
+            "cu-1080",
+            "cu-1120",
+            "cu-1140"
+          ]
+        },
+        {
+          "at": "2026-11-29T11:12:00+09:00",
+          "kind": "card-terms",
+          "summary": "현대카드M-경차전용카드 Edition2(가이드북 2026년 6월 기준 PDF로 대체, 2022년 약관 문제 해소)·KB국민 트래블러스 체크카드(2026-10-01 판본 PDF) 2종 수집",
+          "pr": 406,
+          "queueKeys": [
+            "hyundai-msce2",
+            "kb-09563"
+          ]
+        },
+        {
+          "at": "2026-11-29T11:13:00+09:00",
+          "kind": "audit",
+          "summary": "피킹률 전수 검사(카드 1,579장): A1 6건·A2 0건·A3 8건 모두 기존 카드, C1 1건·C2 12건도 기존 카드 — 이번 수집분 신규 문제 없음. inbox.py merge로 card-terms 912장 반영 확인(신규 14장 포함)",
+          "pr": 406,
+          "queueKeys": []
         }
       ],
-      "openIssues": 85
+      "openIssues": 90
     }
   },
   "locks": [],
@@ -2658,16 +2695,6 @@
       "draft": false
     },
     {
-      "number": 399,
-      "title": "data: KB국민카드 올리브영 오프라인 3천원 할인 수집",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/data-2026-11-29-kb-oliveyoung",
-      "createdAtKST": "2026-11-29 10:45",
-      "area": "1파일 · data/inbox/card-events 1",
-      "url": "https://github.com/uio412-source/my-website/pull/399",
-      "draft": false
-    },
-    {
       "number": 392,
       "title": "에이전트 예약 작업에서 공용 검수 요청 확인",
       "agent": "ChatGPT",
@@ -2679,6 +2706,76 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 406,
+      "title": "data: 수집 2026-11-29 (현대 경차전용·KB 트래블러스 체크 상품설명서)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-29-pickle5",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T02:11:29Z",
+      "mergedAtKST": "2026-11-29 11:11",
+      "createdAt": "2026-11-29T02:11:05Z",
+      "createdAtKST": "2026-11-29 11:11",
+      "area": "2파일 · data/inbox/card-terms 2",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/406"
+    },
+    {
+      "number": 404,
+      "title": "케이뱅크 BUSINESS 11월 응모 마감과 캐시백 조건 정정",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/fix-kbank-business-november-deadline",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T02:09:59Z",
+      "mergedAtKST": "2026-11-29 11:09",
+      "createdAt": "2026-11-29T02:03:42Z",
+      "createdAtKST": "2026-11-29 11:03",
+      "area": "1파일 · data/inbox/card-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/404"
+    },
+    {
+      "number": 405,
+      "title": "data: 수집 2026-11-29 (신협 체크카드 상품설명서 12종)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-29-pickle4",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T02:08:01Z",
+      "mergedAtKST": "2026-11-29 11:08",
+      "createdAt": "2026-11-29T02:07:37Z",
+      "createdAtKST": "2026-11-29 11:07",
+      "area": "1파일 · data/inbox/card-terms 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/405"
+    },
+    {
+      "number": 399,
+      "title": "data: KB국민카드 올리브영 오프라인 3천원 할인 수집",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/data-2026-11-29-kb-oliveyoung",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T01:55:40Z",
+      "mergedAtKST": "2026-11-29 10:55",
+      "createdAt": "2026-11-29T01:45:27Z",
+      "createdAtKST": "2026-11-29 10:45",
+      "area": "1파일 · data/inbox/card-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/399"
+    },
+    {
+      "number": 403,
+      "title": "docs: 수집 2026-11-29 3차 반영 — 대기열·Pickle 기록·공용 현황판 동기화",
+      "agent": "Pickle",
+      "branch": "ai/pickle/sync-2026-11-29",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T01:53:27Z",
+      "mergedAtKST": "2026-11-29 10:53",
+      "createdAt": "2026-11-29T01:52:31Z",
+      "createdAtKST": "2026-11-29 10:52",
+      "area": "4파일 · data/ 3 · docs/ 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/403"
+    },
     {
       "number": 402,
       "title": "data: 수집 2026-11-29 (수협은행 All드림 상품설명서·제주항공 이벤트 12건)",
@@ -3140,62 +3237,6 @@
       "area": "1파일 · data/inbox/card-terms 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/366"
-    },
-    {
-      "number": 365,
-      "title": "data: 수집 2026-11-28 (Pickle73 · 광주은행 메가박스 신용카드 혜택)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-28-pickle73",
-      "state": "MERGED",
-      "mergedAt": "2026-11-28T08:43:18Z",
-      "mergedAtKST": "2026-11-28 17:43",
-      "createdAt": "2026-11-28T08:42:57Z",
-      "createdAtKST": "2026-11-28 17:42",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/365"
-    },
-    {
-      "number": 364,
-      "title": "data: 수집 2026-11-28 (Pickle72 · 광주은행 롯데하이마트 하트러브카드 혜택)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-28-pickle72",
-      "state": "MERGED",
-      "mergedAt": "2026-11-28T08:42:20Z",
-      "mergedAtKST": "2026-11-28 17:42",
-      "createdAt": "2026-11-28T08:41:58Z",
-      "createdAtKST": "2026-11-28 17:41",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/364"
-    },
-    {
-      "number": 363,
-      "title": "data: 수집 2026-11-28 (Pickle71 · 광주은행 SK인텔릭스+ 카드 혜택)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-28-pickle71",
-      "state": "MERGED",
-      "mergedAt": "2026-11-28T08:41:27Z",
-      "mergedAtKST": "2026-11-28 17:41",
-      "createdAt": "2026-11-28T08:41:05Z",
-      "createdAtKST": "2026-11-28 17:41",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/363"
-    },
-    {
-      "number": 362,
-      "title": "data: 수집 2026-11-28 (Pickle70 · 광주은행 오일모아카드 + S-OIL 카드 구간 정정)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-28-pickle70",
-      "state": "MERGED",
-      "mergedAt": "2026-11-28T08:40:18Z",
-      "mergedAtKST": "2026-11-28 17:40",
-      "createdAt": "2026-11-28T08:39:57Z",
-      "createdAtKST": "2026-11-28 17:39",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/362"
     }
   ],
   "queue": {
@@ -3206,8 +3247,8 @@
     },
     "counts": {
       "cards": {
-        "done": 895,
-        "todo": 568,
+        "done": 909,
+        "todo": 554,
         "total": 1463
       },
       "brandPrograms": {
@@ -3999,10 +4040,37 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "삼성카드 상품설명서 138종(samsung-*)",
+      "status": "open",
+      "reason": "카드 상세(PGHPPCCCardCardinfoDetails001?code=…)가 SPA 껍데기만 내려주고 상품설명서 PDF 링크·API 경로가 HTML에 없음(apis.samsungcard.com 호스트만 노출). static11 파일명 추측은 계속 404",
+      "retry": "브라우저로 카드 상세를 렌더한 뒤 네트워크 응답에서 PDF 주소를 찾거나, 상품공시실 목록에서 카드명으로 검색",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "수협 보탬e·국고보조금(e나라도움)·국민행복카드",
       "status": "open",
       "reason": "지방/국고 보조금·국가바우처 전용 카드로 카드사 자체 혜택 표가 없음",
       "retry": "수집 대상에서 제외(대기열에 남겨 두되 혜택 표 확인 시에만 담기)",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "수협은행 33종(suhyup-* 상세)",
+      "status": "open",
+      "reason": "상세 페이지가 브라우저 해시 라우트로만 열리고(셸 curl은 호스트 접속 자체가 000) 카드 상세 어디에도 연회비 금액이 없음. 연회비는 상품약관 PDF에만 있는데 그 PDF가 이미지 2쪽(텍스트 0자)이라 annualFee를 채울 수 없음",
+      "retry": "상품약관 PDF를 PNG로 렌더해 연회비 표를 판독하는 방식으로 회차당 3~4종씩. The Aureum(suhyup-956)은 혜택·심의필(2026-C1h-17196)까지 확인됨, 연회비만 남음",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "신협-신한카드 제휴 신용카드 7종(cu-credit-1~7)",
+      "status": "open",
+      "reason": "cu.co.kr 신용카드 목록이 카드별 주소(cardSn)를 HTML에 싣지 않고 클릭 핸들러도 비어 있어 상세 URL을 확인하지 못함(추천 카드 7개 이름만 노출). 신용 목록은 ajax로 그려짐",
+      "retry": "브라우저로 https://www.cu.co.kr/product/ad/card/selectCardList.do?mi=100512&searchCardTyCode=credit 를 렌더해 카드 클릭 시 이동하는 cardSn을 확인한 뒤 selectCard.do?cardSn=… 로 수집",
       "ref": ""
     },
     {
@@ -4026,10 +4094,28 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "우체국예금 체크카드 12종(post-*)",
+      "status": "open",
+      "reason": "상품 상세(mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=…)가 서버에서 빈 템플릿만 내려주고 혜택·연회비는 화면 스크립트가 별도 요청으로 채움 — 그 요청 주소가 페이지 JS(IPCDCI0000.js)에 없음",
+      "retry": "브라우저로 상세를 렌더한 뒤 네트워크 응답에서 데이터 요청 주소를 찾아 직접 호출하거나, 렌더된 표를 읽어 수집",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "진에어 이벤트 목록",
       "status": "open",
       "reason": "https://www.jinair.com/event/eventList → HTTP 403",
       "retry": "브라우저로 jinair.com 홈에서 프로모션 메뉴 진입",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "케이뱅크·카카오뱅크·토스뱅크 카드(internet-*)",
+      "status": "open",
+      "reason": "kbanknow.com·kakaobank.com·tossbank.com 상품 페이지는 홍보 요약만 서버 렌더되고 상품설명서 혜택 표는 스크립트로만 그려짐(kakaobank.com은 셸 접속 000). kbank는 준법감시인 심의필 2026-2353(2026.10.28)만 확인",
+      "retry": "브라우저로 상품 페이지를 렌더해 '상품설명서' PDF 링크를 확인한 뒤 PDF 텍스트 추출",
       "ref": ""
     },
     {
