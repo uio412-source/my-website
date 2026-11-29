@@ -17,7 +17,8 @@ export function picking(s:PickingScenario){
  if(!s.verified||!s.maximumVerified)return null;
  if(s.calculation==='unit-rate')return typeof s.grossBenefitRate==='number'&&Number.isFinite(s.grossBenefitRate)&&s.grossBenefitRate>=0?s.grossBenefitRate:null;
  if(s.calculation!=='tier-cap'||s.basis!=='minimum-tier'||!s.minimumEligibleSpend||s.monthlyBenefit===null||s.monthlyBenefit<0)return null;
- return s.monthlyBenefit/s.minimumEligibleSpend*100;
+ const total=s.totalSpend??s.minimumEligibleSpend;
+ return Number.isFinite(total)&&total>=s.minimumEligibleSpend?s.monthlyBenefit/total*100:null;
 }
 /** 놀이공원·스포츠 경기·골프처럼 흔하지 않고 이용률이 낮은 혜택. 피킹률 계산에서 뺍니다. */
 export const NICHE_PICKING=/놀이공원|테마파크|에버랜드|롯데월드|서울랜드|워터파크|캐리비안|아쿠아리움|동물원|입장권|경기\s*관람|야구|축구|농구|배구|구단|(?<![A-Z])FC(?![A-Z])|메가스토어|골프|스키장|리프트|공연|뮤지컬|박물관|미술관|아카데미|문화센터|호텔스닷컴|익스피디아|아고다|심야|동시\s*충족/i;
@@ -41,10 +42,15 @@ export function pickingOptions(c:Card){
  // An unresolved purchase fee component can change the maximum. Do not publish an understated total.
  if(c.feeWaivers?.some(f=>!f.verified)||(c.feeWaivers===undefined&&c.rewardComponentsPending)||c.rewardRates?.some(r=>r.feeWaiver&&!r.feeWaiver.verified))return [];
  const legacy=(c.pickingScenarios??[]).filter(s=>!isNiche(s.label)).map(s=>{
-  // A fixed monthly discount whose bill does not count toward the requirement:
-  // the bill is paid on top of the prior-month spend.
-  if(c.benefitSpendExcluded&&/정액/.test(s.label)&&s.monthlyBenefit&&s.minimumEligibleSpend){const total=s.minimumEligibleSpend+s.monthlyBenefit;return {scenario:{...s,totalSpend:total,assumptions:[`할인받는 요금 ${wonText(s.monthlyBenefit)}은 전월실적에 안 들어가서, 실적 ${wonText(s.minimumEligibleSpend)} + ${wonText(s.monthlyBenefit)} = ${wonText(total)} 기준으로 계산했어요.`,...s.assumptions]},value:s.monthlyBenefit/total*100};}
-  return {scenario:s,value:picking(s)};
+  const value=picking(s);
+  // Older reviewed flat discounts model the best case: eligible auto-pay
+  // matches the discount exactly. Never apply this assumption over an explicit
+  // total or to an unverified scenario, and distinguish it from the actual bill.
+  if(value!==null&&s.calculation==='tier-cap'&&s.totalSpend==null&&c.benefitSpendExcluded&&/정액/.test(s.label)&&s.monthlyBenefit&&s.minimumEligibleSpend){
+   const total=s.minimumEligibleSpend+s.monthlyBenefit;
+   return {scenario:{...s,totalSpend:total,monthlySpend:total,assumptions:[`할인받은 결제는 실적에 안 들어갑니다. 자동납부 청구액이 할인액과 같은 ${wonText(s.monthlyBenefit)}일 때의 최고치이며, 청구액이 더 크면 피킹률은 낮아집니다. 별도 인정실적을 더한 총 결제는 ${wonText(total)}입니다.`,...s.assumptions]},value:s.monthlyBenefit/total*100};
+  }
+  return {scenario:s,value};
  }).filter((x):x is {scenario:PickingScenario;value:number}=>x.value!==null);
  for(const plan of c.spendingPlans??[]){
   const dropped=plan.rules.filter(r=>isNiche(r.label)).map(r=>r.label);

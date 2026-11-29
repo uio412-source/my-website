@@ -39,6 +39,14 @@ function verdict(entry, where) {
 
 export function listCard(card, cachedImages) {
   const slim = pick(card, LIST_FIELDS);
+  // Same accepted terms used by the detail page; don't copy unbound terms or
+  // infer a zero from a missing threshold. Compare and filter on the first tier.
+  const termSpend = card.terms?.minimumSpend;
+  if (termSpend != null) {
+    const positive = [termSpend, ...card.terms.benefits.map(benefit => benefit.minimumSpend)]
+      .filter(spend => typeof spend === 'number' && Number.isFinite(spend) && spend > 0);
+    slim.minimumSpend = positive.length ? Math.min(...positive) : termSpend;
+  }
   // CardArtwork prefers data/card-images.json; imageUrl only matters for cards it does not cover.
   if (!Object.hasOwn(cachedImages, card.id)) slim.imageUrl = card.imageUrl ?? null;
   slim.benefits = card.benefits.map(benefit => pick(benefit, BENEFIT_FIELDS));
