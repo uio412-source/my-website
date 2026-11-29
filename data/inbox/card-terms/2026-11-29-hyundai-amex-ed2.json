@@ -1,0 +1,619 @@
+{
+  "type": "card-terms",
+  "issuer": "현대카드",
+  "collectedAt": "2026-11-29",
+  "collector": "ChatGPT",
+  "cards": [
+    {
+      "cardId": "hyundai-ampte2",
+      "queueKey": "hyundai-ampte2",
+      "name": "American Express The Platinum Card® Edition2",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=AMPTE2",
+      "termsUrl": "https://www.hyundaicard.com/upload/card/AMEX_Ed2_The%20Platinum_2603.pdf",
+      "docDate": "2025-11-06",
+      "annualFee": [
+        {
+          "brand": "Amex The Platinum",
+          "amount": 1000000
+        }
+      ],
+      "brands": [
+        "Amex The Platinum"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": "전월 1일~말일 본인·가족 일시불·할부 합산",
+      "grace": "최초 신규 발급 시 발급월의 다음 달 이용분까지 실적 무관",
+      "spendExclusions": [
+        "장기카드대출(카드론)",
+        "단기카드대출(현금서비스)",
+        "연회비·제수수료·이자",
+        "국세·관세·지방세·지방세외수입",
+        "상하수도 요금·벌과금·과태료·인지세·송달료·민원 수수료 등 공과금",
+        "상품권 등 현금성 유가증권 구매",
+        "선불카드 충전",
+        "국제브랜드·해외서비스 수수료"
+      ],
+      "benefitExclusions": [
+        "장기카드대출(카드론)",
+        "단기카드대출(현금서비스)",
+        "연회비·제수수료·이자",
+        "국세·관세·지방세·지방세외수입",
+        "상하수도 요금·벌과금·과태료·인지세·송달료·민원 수수료 등 공과금",
+        "상품권 등 현금성 유가증권 구매",
+        "선불카드 충전",
+        "국제브랜드·해외서비스 수수료",
+        "전기요금",
+        "도시가스요금",
+        "아파트 관리비",
+        "사립유치원·초중고·대학(원) 등록금",
+        "자동납부 서비스 수수료",
+        "건강보험·국민연금·고용보험·산재보험",
+        "장애인 고용 부담금",
+        "고속도로 통행료·후불하이패스·고속버스",
+        "현대카드 할인 및 무이자할부 이용금액"
+      ],
+      "brandPrograms": [],
+      "benefits": [
+        {
+          "group": "기본 적립",
+          "label": "국내외 기본",
+          "place": "추가 혜택 외 국내외 가맹점",
+          "value": "1,000원당 1 MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "적립 한도 없음",
+          "conditions": [
+            "해외 원화·간편결제는 적격 시 기본 적립"
+          ]
+        },
+        {
+          "group": "추가 적립",
+          "label": "해외",
+          "place": "해외 가맹점·해외 온라인",
+          "value": "1,000원당 5 MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "이 영역 월 15,000 MR",
+          "conditions": [
+            "현지통화 결제 기준, 원화 결제는 기본 적립",
+            "본인·가족 합산, 타 영역과 한도 별도",
+            "초과분 1 MR, 기본 혜택과 중복 없음",
+            "간편결제 가맹점 분류 시 기본 적립"
+          ]
+        },
+        {
+          "group": "추가 적립",
+          "label": "국내 특급호텔",
+          "place": "국내 특급호텔 업종",
+          "value": "1,000원당 5 MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "이 영역 월 15,000 MR",
+          "conditions": [
+            "국내 가맹점 원화 결제 기준",
+            "본인·가족 합산, 타 영역과 한도 별도",
+            "초과분 1 MR, 기본 혜택과 중복 없음",
+            "간편결제 가맹점 분류 시 기본 적립"
+          ]
+        },
+        {
+          "group": "추가 적립",
+          "label": "여행·항공",
+          "place": "국내 여행사·항공사 업종",
+          "value": "1,000원당 5 MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "이 영역 월 15,000 MR",
+          "conditions": [
+            "국내 가맹점 원화 결제 기준",
+            "본인·가족 합산, 타 영역과 한도 별도",
+            "초과분 1 MR, 기본 혜택과 중복 없음",
+            "간편결제 가맹점 분류 시 기본 적립"
+          ]
+        },
+        {
+          "group": "추가 적립",
+          "label": "골프",
+          "place": "국내 골프장·골프연습장 업종",
+          "value": "1,000원당 5 MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "이 영역 월 15,000 MR",
+          "conditions": [
+            "국내 가맹점 원화 결제 기준",
+            "본인·가족 합산, 타 영역과 한도 별도",
+            "초과분 1 MR, 기본 혜택과 중복 없음",
+            "간편결제 가맹점 분류 시 기본 적립"
+          ]
+        },
+        {
+          "group": "추가 적립",
+          "label": "면세점",
+          "place": "국내 면세점 업종",
+          "value": "1,000원당 5 MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "이 영역 월 15,000 MR",
+          "conditions": [
+            "국내 가맹점 원화 결제 기준",
+            "본인·가족 합산, 타 영역과 한도 별도",
+            "초과분 1 MR, 기본 혜택과 중복 없음",
+            "간편결제 가맹점 분류 시 기본 적립"
+          ]
+        },
+        {
+          "group": "연간 바우처",
+          "label": "호텔·면세점·여행사",
+          "place": "JW 메리어트 서울·그랜드 인터컨티넨탈·그랜드하얏트 서울·포시즌스 서울·그랜드 조선 부산·신라면세점·더현대트래블",
+          "value": "20만원권 3매 + 10만원권 1매",
+          "valueType": "제공",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "조건 충족 시 연 1회",
+          "conditions": [
+            "첫해 누적 400만원, 이후 연 3,600만원",
+            "유효기간 발급 확정월 포함 12개월",
+            "본인카드·건당 1매·권면가 이상",
+            "최초 발급 첫해 실적 달성 2영업일 뒤, 이후 연간 실적 시작월부터 13개월차"
+          ]
+        },
+        {
+          "group": "연간 바우처",
+          "label": "한섬 쇼핑",
+          "place": "무이·톰그레이하운드·더한섬닷컴",
+          "value": "5만원권 3매",
+          "valueType": "제공",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "조건 충족 시 연 1회",
+          "conditions": [
+            "첫해 누적 400만원, 이후 연 3,600만원",
+            "유효기간 발급 확정월 포함 12개월",
+            "본인카드·건당 1매·권면가 이상",
+            "최초 발급 첫해 실적 달성 2영업일 뒤, 이후 연간 실적 시작월부터 13개월차"
+          ]
+        },
+        {
+          "group": "우대 서비스",
+          "label": "메탈 플레이트",
+          "place": "본인 카드 최초 발급",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "본인 최초 발급 무료, 재발급·가족 메탈 10만원",
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "cardId": "hyundai-amgle2",
+      "queueKey": "hyundai-amgle2",
+      "name": "American Express® Gold Card Edition2",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=AMGLE2",
+      "termsUrl": "https://www.hyundaicard.com/upload/card/AMEX_Ed2_Gold_2603.pdf",
+      "docDate": "2025-11-06",
+      "annualFee": [
+        {
+          "brand": "Amex Platinum Elite",
+          "amount": 300000
+        }
+      ],
+      "brands": [
+        "Amex Platinum Elite"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": "전월 1일~말일 본인·가족 일시불·할부 합산",
+      "grace": "최초 신규 발급 시 발급월의 다음 달 이용분까지 실적 무관",
+      "spendExclusions": [
+        "장기카드대출(카드론)",
+        "단기카드대출(현금서비스)",
+        "연회비·제수수료·이자",
+        "국세·관세·지방세·지방세외수입",
+        "상하수도 요금·벌과금·과태료·인지세·송달료·민원 수수료 등 공과금",
+        "상품권 등 현금성 유가증권 구매",
+        "선불카드 충전",
+        "국제브랜드·해외서비스 수수료"
+      ],
+      "benefitExclusions": [
+        "장기카드대출(카드론)",
+        "단기카드대출(현금서비스)",
+        "연회비·제수수료·이자",
+        "국세·관세·지방세·지방세외수입",
+        "상하수도 요금·벌과금·과태료·인지세·송달료·민원 수수료 등 공과금",
+        "상품권 등 현금성 유가증권 구매",
+        "선불카드 충전",
+        "국제브랜드·해외서비스 수수료",
+        "전기요금",
+        "도시가스요금",
+        "아파트 관리비",
+        "사립유치원·초중고·대학(원) 등록금",
+        "자동납부 서비스 수수료",
+        "건강보험·국민연금·고용보험·산재보험",
+        "장애인 고용 부담금",
+        "고속도로 통행료·후불하이패스·고속버스",
+        "현대카드 할인 및 무이자할부 이용금액"
+      ],
+      "brandPrograms": [],
+      "benefits": [
+        {
+          "group": "기본 적립",
+          "label": "국내외 기본",
+          "place": "추가 혜택 외 국내외 가맹점",
+          "value": "1,000원당 1 MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "적립 한도 없음",
+          "conditions": [
+            "해외 원화·간편결제는 적격 시 기본 적립"
+          ]
+        },
+        {
+          "group": "추가 적립",
+          "label": "해외",
+          "place": "해외 가맹점·해외 온라인",
+          "value": "1,000원당 3 MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "이 영역 월 4,500 MR",
+          "conditions": [
+            "현지통화 결제 기준, 원화 결제는 기본 적립",
+            "본인·가족 합산, 타 영역과 한도 별도",
+            "초과분 1 MR, 기본 혜택과 중복 없음",
+            "간편결제 가맹점 분류 시 기본 적립"
+          ]
+        },
+        {
+          "group": "추가 적립",
+          "label": "국내 특급호텔",
+          "place": "국내 특급호텔 업종",
+          "value": "1,000원당 3 MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "이 영역 월 4,500 MR",
+          "conditions": [
+            "국내 가맹점 원화 결제 기준",
+            "본인·가족 합산, 타 영역과 한도 별도",
+            "초과분 1 MR, 기본 혜택과 중복 없음",
+            "간편결제 가맹점 분류 시 기본 적립"
+          ]
+        },
+        {
+          "group": "추가 적립",
+          "label": "여행·항공",
+          "place": "국내 여행사·항공사 업종",
+          "value": "1,000원당 3 MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "이 영역 월 4,500 MR",
+          "conditions": [
+            "국내 가맹점 원화 결제 기준",
+            "본인·가족 합산, 타 영역과 한도 별도",
+            "초과분 1 MR, 기본 혜택과 중복 없음",
+            "간편결제 가맹점 분류 시 기본 적립"
+          ]
+        },
+        {
+          "group": "추가 적립",
+          "label": "골프",
+          "place": "국내 골프장·골프연습장 업종",
+          "value": "1,000원당 3 MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "이 영역 월 4,500 MR",
+          "conditions": [
+            "국내 가맹점 원화 결제 기준",
+            "본인·가족 합산, 타 영역과 한도 별도",
+            "초과분 1 MR, 기본 혜택과 중복 없음",
+            "간편결제 가맹점 분류 시 기본 적립"
+          ]
+        },
+        {
+          "group": "추가 적립",
+          "label": "면세점",
+          "place": "국내 면세점 업종",
+          "value": "1,000원당 3 MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "이 영역 월 4,500 MR",
+          "conditions": [
+            "국내 가맹점 원화 결제 기준",
+            "본인·가족 합산, 타 영역과 한도 별도",
+            "초과분 1 MR, 기본 혜택과 중복 없음",
+            "간편결제 가맹점 분류 시 기본 적립"
+          ]
+        },
+        {
+          "group": "연간 바우처",
+          "label": "호텔·면세점·여행사",
+          "place": "JW 메리어트 서울·그랜드 인터컨티넨탈·그랜드하얏트 서울·포시즌스 서울·그랜드 조선 부산·신라면세점·더현대트래블",
+          "value": "20만원권 1매",
+          "valueType": "제공",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "조건 충족 시 연 1회",
+          "conditions": [
+            "첫해 누적 250만원, 이후 연 2,400만원",
+            "유효기간 발급 확정월 포함 12개월",
+            "본인카드·건당 1매·권면가 이상",
+            "최초 발급 첫해 실적 달성 2영업일 뒤, 이후 연간 실적 시작월부터 13개월차"
+          ]
+        },
+        {
+          "group": "연간 바우처",
+          "label": "한섬 쇼핑",
+          "place": "무이·톰그레이하운드·더한섬닷컴",
+          "value": "5만원권 1매",
+          "valueType": "제공",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "조건 충족 시 연 1회",
+          "conditions": [
+            "첫해 누적 250만원, 이후 연 2,400만원",
+            "유효기간 발급 확정월 포함 12개월",
+            "본인카드·건당 1매·권면가 이상",
+            "최초 발급 첫해 실적 달성 2영업일 뒤, 이후 연간 실적 시작월부터 13개월차"
+          ]
+        },
+        {
+          "group": "우대 서비스",
+          "label": "메탈 플레이트",
+          "place": "본인 카드 최초 발급",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "본인 최초 발급 무료, 재발급·가족 메탈 10만원",
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "cardId": "hyundai-amgre2",
+      "queueKey": "hyundai-amgre2",
+      "name": "American Express® Green Card Edition2",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=AMGRE2",
+      "termsUrl": "https://www.hyundaicard.com/upload/card/AMEX_Ed2_Green_2603.pdf",
+      "docDate": "2025-11-06",
+      "annualFee": [
+        {
+          "brand": "Amex Platinum Elite",
+          "amount": 150000
+        }
+      ],
+      "brands": [
+        "Amex Platinum Elite"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": "전월 1일~말일 본인·가족 일시불·할부 합산",
+      "grace": "최초 신규 발급 시 발급월의 다음 달 이용분까지 실적 무관",
+      "spendExclusions": [
+        "장기카드대출(카드론)",
+        "단기카드대출(현금서비스)",
+        "연회비·제수수료·이자",
+        "국세·관세·지방세·지방세외수입",
+        "상하수도 요금·벌과금·과태료·인지세·송달료·민원 수수료 등 공과금",
+        "상품권 등 현금성 유가증권 구매",
+        "선불카드 충전",
+        "국제브랜드·해외서비스 수수료"
+      ],
+      "benefitExclusions": [
+        "장기카드대출(카드론)",
+        "단기카드대출(현금서비스)",
+        "연회비·제수수료·이자",
+        "국세·관세·지방세·지방세외수입",
+        "상하수도 요금·벌과금·과태료·인지세·송달료·민원 수수료 등 공과금",
+        "상품권 등 현금성 유가증권 구매",
+        "선불카드 충전",
+        "국제브랜드·해외서비스 수수료",
+        "전기요금",
+        "도시가스요금",
+        "아파트 관리비",
+        "사립유치원·초중고·대학(원) 등록금",
+        "자동납부 서비스 수수료",
+        "건강보험·국민연금·고용보험·산재보험",
+        "장애인 고용 부담금",
+        "고속도로 통행료·후불하이패스·고속버스",
+        "현대카드 할인 및 무이자할부 이용금액"
+      ],
+      "brandPrograms": [],
+      "benefits": [
+        {
+          "group": "기본 적립",
+          "label": "국내외 기본",
+          "place": "추가 혜택 외 국내외 가맹점",
+          "value": "1,000원당 1 MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "적립 한도 없음",
+          "conditions": [
+            "해외 원화·간편결제는 적격 시 기본 적립"
+          ]
+        },
+        {
+          "group": "추가 적립",
+          "label": "해외",
+          "place": "해외 가맹점·해외 온라인",
+          "value": "1,000원당 2 MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "이 영역 월 2,000 MR",
+          "conditions": [
+            "현지통화 결제 기준, 원화 결제는 기본 적립",
+            "본인·가족 합산, 타 영역과 한도 별도",
+            "초과분 1 MR, 기본 혜택과 중복 없음",
+            "간편결제 가맹점 분류 시 기본 적립"
+          ]
+        },
+        {
+          "group": "추가 적립",
+          "label": "국내 특급호텔",
+          "place": "국내 특급호텔 업종",
+          "value": "1,000원당 2 MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "이 영역 월 2,000 MR",
+          "conditions": [
+            "국내 가맹점 원화 결제 기준",
+            "본인·가족 합산, 타 영역과 한도 별도",
+            "초과분 1 MR, 기본 혜택과 중복 없음",
+            "간편결제 가맹점 분류 시 기본 적립"
+          ]
+        },
+        {
+          "group": "추가 적립",
+          "label": "여행·항공",
+          "place": "국내 여행사·항공사 업종",
+          "value": "1,000원당 2 MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "이 영역 월 2,000 MR",
+          "conditions": [
+            "국내 가맹점 원화 결제 기준",
+            "본인·가족 합산, 타 영역과 한도 별도",
+            "초과분 1 MR, 기본 혜택과 중복 없음",
+            "간편결제 가맹점 분류 시 기본 적립"
+          ]
+        },
+        {
+          "group": "추가 적립",
+          "label": "골프",
+          "place": "국내 골프장·골프연습장 업종",
+          "value": "1,000원당 2 MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "이 영역 월 2,000 MR",
+          "conditions": [
+            "국내 가맹점 원화 결제 기준",
+            "본인·가족 합산, 타 영역과 한도 별도",
+            "초과분 1 MR, 기본 혜택과 중복 없음",
+            "간편결제 가맹점 분류 시 기본 적립"
+          ]
+        },
+        {
+          "group": "추가 적립",
+          "label": "면세점",
+          "place": "국내 면세점 업종",
+          "value": "1,000원당 2 MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "이 영역 월 2,000 MR",
+          "conditions": [
+            "국내 가맹점 원화 결제 기준",
+            "본인·가족 합산, 타 영역과 한도 별도",
+            "초과분 1 MR, 기본 혜택과 중복 없음",
+            "간편결제 가맹점 분류 시 기본 적립"
+          ]
+        },
+        {
+          "group": "연간 바우처",
+          "label": "호텔·면세점·여행사",
+          "place": "JW 메리어트 서울·그랜드 인터컨티넨탈·그랜드하얏트 서울·포시즌스 서울·그랜드 조선 부산·신라면세점·더현대트래블",
+          "value": "10만원권 1매",
+          "valueType": "제공",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "조건 충족 시 연 1회",
+          "conditions": [
+            "첫해 누적 100만원, 이후 연 1,200만원",
+            "유효기간 발급 확정월 포함 12개월",
+            "본인카드·건당 1매·권면가 이상",
+            "최초 발급 첫해 실적 달성 2영업일 뒤, 이후 연간 실적 시작월부터 13개월차"
+          ]
+        },
+        {
+          "group": "연간 바우처",
+          "label": "한섬 쇼핑",
+          "place": "무이·톰그레이하운드·더한섬닷컴",
+          "value": "2만원권 1매",
+          "valueType": "제공",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "조건 충족 시 연 1회",
+          "conditions": [
+            "첫해 누적 100만원, 이후 연 1,200만원",
+            "유효기간 발급 확정월 포함 12개월",
+            "본인카드·건당 1매·권면가 이상",
+            "최초 발급 첫해 실적 달성 2영업일 뒤, 이후 연간 실적 시작월부터 13개월차"
+          ]
+        }
+      ]
+    }
+  ]
+}
