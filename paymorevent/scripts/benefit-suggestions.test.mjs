@@ -15,7 +15,7 @@ const supportEvent = {
   ...sourceEvent, id:'lotte-trip-to-loca-2026', startsAt:'2026-01-01',
   sourceUrl:'https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=8011'
 };
-const day = '2026-11-29';
+const day = feed.suggestions[0].verifiedAt;
 const events = [sourceEvent,supportEvent];
 const card = id => catalog.find(c => c.id === id);
 const [first, second] = feed.suggestions;
@@ -51,7 +51,7 @@ test('expired, upcoming, stale-source, non-detailed and mismatched source record
   assert.equal(resolve([ams],events,'2026-11-28').length,0);
   for (const e of [
     {...sourceEvent,status:'ended'},
-    {...sourceEvent,verifiedAt:'2026-11-30'},
+    {...sourceEvent,verifiedAt:'2026-12-01'},
     {...sourceEvent,verificationLevel:'official_list'},
     {...sourceEvent,sourceUrl:'https://www.lottecard.co.kr/fake'},
   ]) assert.equal(resolve([ams],[e],'2026-11-30').length,0);
