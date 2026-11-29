@@ -1,0 +1,646 @@
+{
+ "type": "card-terms",
+ "issuer": "롯데카드",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": null,
+   "queueKey": "lotte-C10991-A10991",
+   "name": "롯데 국민행복 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=C10991-A10991",
+   "termsUrl": null,
+   "docDate": "2025-09-09",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 롯데카드에 접수된 이용금액(본인·가족카드 합산)",
+   "grace": null,
+   "spendExclusions": [
+    "모든 무이자할부 이용금액",
+    "국세·지방세",
+    "건강보험·국민연금·고용보험·산재보험",
+    "초·중·고교 납입금·대학(대학원) 등록금",
+    "LH·SH 공사 공공임대료·부동산 임대료",
+    "아파트관리비·도시가스·전기·수도요금·공과금",
+    "기프트·선불카드 충전 및 구매·포인트 충전",
+    "상품권(모바일 상품권 포함) 구매",
+    "단기카드대출(현금서비스)·장기카드대출(카드론)",
+    "연회비·이자·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "해당 카드가 아닌 롯데카드 이용금액",
+    "모든 무이자할부 이용금액",
+    "취소·정정 매출",
+    "국세·지방세",
+    "건강보험·국민연금·고용보험·산재보험",
+    "공과금·아파트관리비·TV 수신료",
+    "기프트·선불카드 충전 및 구매·포인트 충전",
+    "상품권(모바일 상품권 포함) 구매",
+    "택시·고속버스·고속도로 통행료·대중교통",
+    "무승인전표·관세·벌금·과태료",
+    "단기카드대출·장기카드대출·연회비·이자·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "바우처",
+     "label": "임신·출산 진료비",
+     "place": "건강보험 임신·출산 진료비 지정 의료기관",
+     "value": "100만원",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "건",
+     "shared": null,
+     "limits": "임신 1회당",
+     "conditions": [
+      "건강보험 가입자·피부양자 임신부",
+      "다태아 140만원"
+     ]
+    },
+    {
+     "group": "캐시백",
+     "label": "육아·교육·헬스",
+     "place": "보육료·유치원·학원, 병원·약국 등 체크 할인 대상 업종",
+     "value": "5천~1만원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 15000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "업종별 2,500~10,000원",
+     "conditions": [
+      "정부 지원금액은 캐시백 제외",
+      "신규 회원 2개월간 월 1만 5천원 한도"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "lotte-C00041-B10442",
+   "name": "롯데 체크카드 은련(UPI)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=C00041-B10442",
+   "termsUrl": null,
+   "docDate": "2025-06-20",
+   "annualFee": [
+    {
+     "brand": "UnionPay",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "UnionPay"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 롯데카드에 접수된 이용금액(본인·가족카드 합산)",
+   "grace": null,
+   "spendExclusions": [
+    "모든 무이자할부 이용금액",
+    "국세·지방세",
+    "건강보험·국민연금·고용보험·산재보험",
+    "초·중·고교 납입금·대학(대학원) 등록금",
+    "LH·SH 공사 공공임대료·부동산 임대료",
+    "아파트관리비·도시가스·전기·수도요금·공과금",
+    "기프트·선불카드 충전 및 구매·포인트 충전",
+    "상품권(모바일 상품권 포함) 구매",
+    "단기카드대출(현금서비스)·장기카드대출(카드론)",
+    "연회비·이자·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "해당 카드가 아닌 롯데카드 이용금액",
+    "모든 무이자할부 이용금액",
+    "취소·정정 매출",
+    "국세·지방세",
+    "건강보험·국민연금·고용보험·산재보험",
+    "공과금·아파트관리비·TV 수신료",
+    "기프트·선불카드 충전 및 구매·포인트 충전",
+    "상품권(모바일 상품권 포함) 구매",
+    "택시·고속버스·고속도로 통행료·대중교통",
+    "무승인전표·관세·벌금·과태료",
+    "단기카드대출·장기카드대출·연회비·이자·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "적립",
+     "label": "L.POINT",
+     "place": "전국 가맹점",
+     "value": "0.2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "L.POINT 회원 동의 필요"
+     ]
+    },
+    {
+     "group": "적립",
+     "label": "SK주유포인트",
+     "place": "SK주유소(LPG 제외)",
+     "value": "리터당 50P",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "1포인트=1원"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "lotte-C00284-B10455",
+   "name": "롯데 포인트플러스 체크카드 은련 (UPI)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=C00284-B10455",
+   "termsUrl": null,
+   "docDate": "2025-08-25",
+   "annualFee": [
+    {
+     "brand": "UnionPay",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "UnionPay"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 롯데카드에 접수된 이용금액(본인·가족카드 합산)",
+   "grace": null,
+   "spendExclusions": [
+    "모든 무이자할부 이용금액",
+    "국세·지방세",
+    "건강보험·국민연금·고용보험·산재보험",
+    "초·중·고교 납입금·대학(대학원) 등록금",
+    "LH·SH 공사 공공임대료·부동산 임대료",
+    "아파트관리비·도시가스·전기·수도요금·공과금",
+    "기프트·선불카드 충전 및 구매·포인트 충전",
+    "상품권(모바일 상품권 포함) 구매",
+    "단기카드대출(현금서비스)·장기카드대출(카드론)",
+    "연회비·이자·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "해당 카드가 아닌 롯데카드 이용금액",
+    "모든 무이자할부 이용금액",
+    "취소·정정 매출",
+    "국세·지방세",
+    "건강보험·국민연금·고용보험·산재보험",
+    "공과금·아파트관리비·TV 수신료",
+    "기프트·선불카드 충전 및 구매·포인트 충전",
+    "상품권(모바일 상품권 포함) 구매",
+    "택시·고속버스·고속도로 통행료·대중교통",
+    "무승인전표·관세·벌금·과태료",
+    "단기카드대출·장기카드대출·연회비·이자·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "적립",
+     "label": "L.POINT 더블적립",
+     "place": "L.POINT 제휴사 현장 적립 가맹점",
+     "value": "2배",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "현장 적립분만큼 1회 추가",
+     "conditions": [
+      "L.POINT 외 가맹점 번호를 쓰는 임대매장은 제외"
+     ]
+    },
+    {
+     "group": "쇼핑",
+     "label": "롯데백화점",
+     "place": "롯데백화점 전점",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 2매 e-쿠폰",
+     "conditions": [
+      "직전 6개월 롯데백화점 30만원 이상 이용 회원"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "lotte-C10343-B10347",
+   "name": "위클리 VISA 롯데체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=C10343-B10347",
+   "termsUrl": null,
+   "docDate": "2026-10-01",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 50000,
+   "spendBasis": "매주 평일(월~금) 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "모든 무이자할부 이용금액",
+    "국세·지방세",
+    "건강보험·국민연금·고용보험·산재보험",
+    "초·중·고교 납입금·대학(대학원) 등록금",
+    "LH·SH 공사 공공임대료·부동산 임대료",
+    "아파트관리비·도시가스·전기·수도요금·공과금",
+    "기프트·선불카드 충전 및 구매·포인트 충전",
+    "상품권(모바일 상품권 포함) 구매",
+    "단기카드대출(현금서비스)·장기카드대출(카드론)",
+    "연회비·이자·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "해당 카드가 아닌 롯데카드 이용금액",
+    "모든 무이자할부 이용금액",
+    "취소·정정 매출",
+    "국세·지방세",
+    "건강보험·국민연금·고용보험·산재보험",
+    "공과금·아파트관리비·TV 수신료",
+    "기프트·선불카드 충전 및 구매·포인트 충전",
+    "상품권(모바일 상품권 포함) 구매",
+    "택시·고속버스·고속도로 통행료·대중교통",
+    "무승인전표·관세·벌금·과태료",
+    "단기카드대출·장기카드대출·연회비·이자·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "캐시백",
+     "label": "주말 캐시백",
+     "place": "주말(토·일) 전 가맹점 이용금액",
+     "value": "0.5~2.0%",
+     "valueType": "캐시백",
+     "minimumSpend": 50000,
+     "tiers": [
+      {
+       "spend": 50000,
+       "cap": 20000
+      },
+      {
+       "spend": 100000,
+       "cap": 20000
+      },
+      {
+       "spend": 200000,
+       "cap": 20000
+      }
+     ],
+     "cap": 20000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 2만원",
+     "conditions": [
+      "평일(월~금) 실적 5만~10만 0.5%, 10만~20만 1.0%, 20만원 이상 2.0%",
+      "주 1회 지급"
+     ]
+    },
+    {
+     "group": "쇼핑",
+     "label": "롯데백화점",
+     "place": "롯데백화점 전점",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 2매 e-쿠폰",
+     "conditions": [
+      "직전 6개월 롯데백화점 30만원 이상 이용 회원"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "lotte-C10343-B10576",
+   "name": "위클리 체크카드 은련",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=C10343-B10576",
+   "termsUrl": null,
+   "docDate": "2026-10-01",
+   "annualFee": [
+    {
+     "brand": "UnionPay",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "UnionPay"
+   ],
+   "minimumSpend": 50000,
+   "spendBasis": "매주 평일(월~금) 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "모든 무이자할부 이용금액",
+    "국세·지방세",
+    "건강보험·국민연금·고용보험·산재보험",
+    "초·중·고교 납입금·대학(대학원) 등록금",
+    "LH·SH 공사 공공임대료·부동산 임대료",
+    "아파트관리비·도시가스·전기·수도요금·공과금",
+    "기프트·선불카드 충전 및 구매·포인트 충전",
+    "상품권(모바일 상품권 포함) 구매",
+    "단기카드대출(현금서비스)·장기카드대출(카드론)",
+    "연회비·이자·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "해당 카드가 아닌 롯데카드 이용금액",
+    "모든 무이자할부 이용금액",
+    "취소·정정 매출",
+    "국세·지방세",
+    "건강보험·국민연금·고용보험·산재보험",
+    "공과금·아파트관리비·TV 수신료",
+    "기프트·선불카드 충전 및 구매·포인트 충전",
+    "상품권(모바일 상품권 포함) 구매",
+    "택시·고속버스·고속도로 통행료·대중교통",
+    "무승인전표·관세·벌금·과태료",
+    "단기카드대출·장기카드대출·연회비·이자·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "캐시백",
+     "label": "주말 캐시백",
+     "place": "주말(토·일) 전 가맹점 이용금액",
+     "value": "0.5~2.0%",
+     "valueType": "캐시백",
+     "minimumSpend": 50000,
+     "tiers": [
+      {
+       "spend": 50000,
+       "cap": 20000
+      },
+      {
+       "spend": 100000,
+       "cap": 20000
+      },
+      {
+       "spend": 200000,
+       "cap": 20000
+      }
+     ],
+     "cap": 20000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 2만원",
+     "conditions": [
+      "평일(월~금) 실적 5만~10만 0.5%, 10만~20만 1.0%, 20만원 이상 2.0%",
+      "주 1회 지급"
+     ]
+    },
+    {
+     "group": "쇼핑",
+     "label": "롯데백화점",
+     "place": "롯데백화점 전점",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 2매 e-쿠폰",
+     "conditions": [
+      "직전 6개월 롯데백화점 30만원 이상 이용 회원"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "lotte-P13644-A13644",
+   "name": "LOCA MONEY 비즈니스 카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13644-A13644",
+   "termsUrl": null,
+   "docDate": "2022-11-24",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 롯데카드에 접수된 이용금액(본인·가족카드 합산)",
+   "grace": null,
+   "spendExclusions": [
+    "모든 무이자할부 이용금액",
+    "국세·지방세",
+    "건강보험·국민연금·고용보험·산재보험",
+    "초·중·고교 납입금·대학(대학원) 등록금",
+    "LH·SH 공사 공공임대료·부동산 임대료",
+    "아파트관리비·도시가스·전기·수도요금·공과금",
+    "기프트·선불카드 충전 및 구매·포인트 충전",
+    "상품권(모바일 상품권 포함) 구매",
+    "단기카드대출(현금서비스)·장기카드대출(카드론)",
+    "연회비·이자·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "해당 카드가 아닌 롯데카드 이용금액",
+    "모든 무이자할부 이용금액",
+    "취소·정정 매출",
+    "국세·지방세",
+    "건강보험·국민연금·고용보험·산재보험",
+    "공과금·아파트관리비·TV 수신료",
+    "기프트·선불카드 충전 및 구매·포인트 충전",
+    "상품권(모바일 상품권 포함) 구매",
+    "택시·고속버스·고속도로 통행료·대중교통",
+    "무승인전표·관세·벌금·과태료",
+    "단기카드대출·장기카드대출·연회비·이자·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "적립",
+     "label": "로카코인 기본",
+     "place": "국내외 전 가맹점",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "지난달 실적 조건 없이 제공",
+      "로카코인 10P 단위 사용, 유효기간 5년"
+     ]
+    },
+    {
+     "group": "적립",
+     "label": "로카코인 특별",
+     "place": "국내외 전 가맹점",
+     "value": "2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "지난달 월평균 단기·장기카드대출 이용잔액 300만원 이상",
+      "기본 적립과 중복 불가"
+     ]
+    },
+    {
+     "group": "세무지원",
+     "label": "전자세금계산서",
+     "place": "롯데카드 세무지원 서비스",
+     "value": "월 250건",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "무료",
+     "conditions": [
+      "실적 조건 없이 제공",
+      "부가세 환급 지원·세무주치의 상담 포함"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "lotte-C01261-A01261",
+   "name": "롯데 비즈니스 체크 카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=C01261-A01261",
+   "termsUrl": null,
+   "docDate": "2025-07-03",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 5000
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 청구서상 카드 이용금액(할인 대상 매출 제외)",
+   "grace": null,
+   "spendExclusions": [
+    "모든 무이자할부 이용금액",
+    "국세·지방세",
+    "건강보험·국민연금·고용보험·산재보험",
+    "초·중·고교 납입금·대학(대학원) 등록금",
+    "LH·SH 공사 공공임대료·부동산 임대료",
+    "아파트관리비·도시가스·전기·수도요금·공과금",
+    "기프트·선불카드 충전 및 구매·포인트 충전",
+    "상품권(모바일 상품권 포함) 구매",
+    "단기카드대출(현금서비스)·장기카드대출(카드론)",
+    "연회비·이자·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "해당 카드가 아닌 롯데카드 이용금액",
+    "모든 무이자할부 이용금액",
+    "취소·정정 매출",
+    "국세·지방세",
+    "건강보험·국민연금·고용보험·산재보험",
+    "공과금·아파트관리비·TV 수신료",
+    "기프트·선불카드 충전 및 구매·포인트 충전",
+    "상품권(모바일 상품권 포함) 구매",
+    "택시·고속버스·고속도로 통행료·대중교통",
+    "무승인전표·관세·벌금·과태료",
+    "단기카드대출·장기카드대출·연회비·이자·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "할인",
+     "label": "비용절감·복지지원",
+     "place": "문구·사무용품·렌터카·컴퓨터·통신비·자동차정비·서점·조경·화원·우체국, 스포츠센터·편의점·병원·보험·택시·철도",
+     "value": "7~10%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": [
+      {
+       "spend": 500000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 80000
+      }
+     ],
+     "cap": 80000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "50만원 4만원·80만원 8만원",
+     "conditions": [
+      "오프라인 매장 2만원 이상 매출 건",
+      "업종별 한도(비용절감 3만원·복지지원 4만원)"
+     ]
+    },
+    {
+     "group": "할인",
+     "label": "주유",
+     "place": "주유소(가스충전소 포함)",
+     "value": "4%",
+     "valueType": "할인",
+     "minimumSpend": 800000,
+     "tiers": null,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1만원",
+     "conditions": [
+      "지난달 청구서상 이용금액 80만원 이상"
+     ]
+    }
+   ]
+  }
+ ]
+}
