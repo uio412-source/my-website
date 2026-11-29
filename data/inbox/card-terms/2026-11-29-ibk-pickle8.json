@@ -1,0 +1,195 @@
+{
+  "type": "card-terms",
+  "issuer": "IBK기업은행",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "ibk-756066",
+      "queueKey": "ibk-756066",
+      "name": "카카오페이 체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=756066&mbkNo=003",
+      "termsUrl": null,
+      "docDate": "2024-05-16",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용"
+      ],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일 이용금액",
+      "grace": null,
+      "spendExclusions": [
+        "상품권 구매금액"
+      ],
+      "benefitExclusions": [
+        "상품권 구매금액"
+      ],
+      "benefits": [
+        {
+          "group": "페이",
+          "label": "카카오페이",
+          "place": "카카오페이 결제수단 이용(모바일·PC·현장결제)",
+          "value": "15%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 1000000,
+              "cap": 20000
+            }
+          ],
+          "capScope": "월",
+          "shared": "월간 통합",
+          "limits": "월 2회"
+        },
+        {
+          "group": "쇼핑",
+          "label": "온라인 쇼핑",
+          "place": "지마켓·옥션·11번가·쿠팡·위메프·티몬(모바일·PC)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "shared": "월간 통합",
+          "limits": "월 2회"
+        },
+        {
+          "group": "쇼핑",
+          "label": "오프라인 쇼핑",
+          "place": "편의점(CU·GS25·세븐일레븐·미니스톱)·올리브영·다이소(현장결제)",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "shared": "월간 통합",
+          "limits": "월 2회"
+        }
+      ]
+    },
+    {
+      "cardId": "ibk-756151",
+      "queueKey": "ibk-756151",
+      "name": "Hola ISIC 국제학생증 체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=756151&mbkNo=003",
+      "termsUrl": null,
+      "docDate": "2023-01-02",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Mastercard"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "카드 전체 실적 조건 없음(각 서비스별 조건은 원문 참고)",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [
+        "해외이용제한 가맹점(호텔·주유소·도박·렌터카·통신)",
+        "백화점·할인(아울렛)점 입점 매장(커피)",
+        "특정 제휴사이트 링크 영화 예매"
+      ],
+      "benefits": [
+        {
+          "group": "해외",
+          "label": "해외 가맹점 캐시백",
+          "place": "해외 가맹점 이용금액(1회 승인금액 USD 50 이상)",
+          "value": "1%",
+          "valueType": "캐시백",
+          "minimumSpend": 0
+        },
+        {
+          "group": "해외",
+          "label": "해외 ATM",
+          "place": "해외 ATM 예금인출 수수료 USD 3(월 1회·연 12회)",
+          "value": "면제",
+          "valueType": "면제",
+          "minimumSpend": 0
+        },
+        {
+          "group": "교육",
+          "label": "어학·서적",
+          "place": "인터넷 토익 응시료·온라인 서적(교보문고·영풍문고·YES24, 2만원 이상)",
+          "value": "4,000원",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": 4000,
+          "capScope": "월",
+          "limits": "통합 월 1회·연 6회"
+        },
+        {
+          "group": "카페",
+          "label": "커피",
+          "place": "스타벅스·커피빈·카페베네·탐앤탐스·할리스·엔제리너스·투썸플레이스(1회 2만원 한도)",
+          "value": "20%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": 20000,
+          "capScope": "건",
+          "limits": "통합 1일 1회·월 3회"
+        },
+        {
+          "group": "문화",
+          "label": "영화",
+          "place": "CGV·롯데시네마·메가박스(1만원 이상, 현장·홈페이지/앱)",
+          "value": "4,000원",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": 4000,
+          "capScope": "월",
+          "limits": "통합 월 1회·연 6회"
+        },
+        {
+          "group": "레저",
+          "label": "놀이공원",
+          "place": "서울랜드·에버랜드·롯데월드·한국민속촌·이월드 50%, 통도환타지아 무료/50%, 경주월드 50%·캘리포니아비치 30%, 전주동물원 무료, 패밀리랜드 6천원",
+          "value": "최대 50%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "limits": "통합 월 1회·연 2회"
+        },
+        {
+          "group": "수수료",
+          "label": "환전·송금",
+          "place": "IBK 환전·송금 환율 우대(USD·JPY·EUR 60%, 기타 통화 40%), 유학생 외국환거래은행 지정 시 송금수수료 첫 회 면제",
+          "value": "60% 우대",
+          "valueType": "할인",
+          "minimumSpend": 0
+        },
+        {
+          "group": "여행",
+          "label": "여행자 보험",
+          "place": "해외여행 90일 보장(항공권 전액 결제 시) · 상해후유장해 3억원·배상책임 1천만원·여행불편 3백만원",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 0
+        },
+        {
+          "group": "여행",
+          "label": "ISIC 학생 할인",
+          "place": "전 세계 130여개국 항공권·숙소·교통·렌트·박물관·유적지 학생 할인",
+          "value": "제공",
+          "valueType": "할인",
+          "minimumSpend": 0
+        }
+      ]
+    }
+  ]
+}
