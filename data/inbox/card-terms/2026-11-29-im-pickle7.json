@@ -1,0 +1,33 @@
+{
+  "type": "card-terms",
+  "issuer": "iM뱅크",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "im-310839",
+      "queueKey": "im-310839",
+      "name": "Y+체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=310839&mbkNo=031",
+      "termsUrl": null,
+      "docDate": "2021-09-14",
+      "annualFee": [
+        {"brand": "BC Global", "amount": 0}
+      ],
+      "brands": ["BC Global"],
+      "minimumSpend": 0,
+      "spendBasis": "체크카드(발급수수료 2천원, 연회비 없음)",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": ["대형마트·백화점 입점 점포"],
+      "benefits": [
+        {"group": "외식", "label": "패밀리레스토랑", "place": "블랙스미스·아웃백", "value": "20%", "valueType": "캐시백", "minimumSpend": 0, "cap": 10000, "capScope": "월", "limits": "건당 3만원 이상·5만원까지 · 통합 월 1회 · 1회 1만원"},
+        {"group": "디저트", "label": "베이커리", "place": "배스킨라빈스·던킨도너츠", "value": "5%", "valueType": "캐시백", "minimumSpend": 0, "cap": 1000, "capScope": "월", "limits": "건당 1만원 이상·2만원까지 · 통합 월 3회 · 1회 1천원"},
+        {"group": "커피", "label": "스타벅스", "place": "스타벅스", "value": "20%", "valueType": "캐시백", "minimumSpend": 0, "cap": null},
+        {"group": "커피", "label": "커피", "place": "시애틀·다빈치", "value": "10%", "valueType": "캐시백", "minimumSpend": 0, "cap": null, "limits": "상시"}
+      ]
+    }
+  ]
+}
