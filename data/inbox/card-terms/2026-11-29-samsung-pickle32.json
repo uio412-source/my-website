@@ -1,0 +1,473 @@
+{
+ "type": "card-terms",
+ "issuer": "삼성카드",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "samsung-aap1528",
+   "queueKey": "samsung-aap1528",
+   "name": "삼성카드 taptap I",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1528",
+   "termsUrl": null,
+   "docDate": "2019-12-24",
+   "annualFee": [
+    {
+     "brand": "해외겸용",
+     "amount": 49000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 49000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "초·중·고 학교납입금",
+    "대학 등록금",
+    "대중교통",
+    "택시",
+    "고속버스(차내 단말기·앱)",
+    "고속도로 통행요금",
+    "부동산 임대료",
+    "기프트·선불카드 구매·충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "해외 공항 라운지",
+     "place": "해외 공항 라운지(Priority Pass)",
+     "value": "무료",
+     "valueType": "제공",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "limits": "통합 연 3회 · 본인"
+    },
+    {
+     "label": "철도",
+     "place": "KTX·SRT 등 철도",
+     "value": "5,000원",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "limits": "건별 3만원 이상 · 월 2회"
+    },
+    {
+     "label": "해외·여행",
+     "place": "해외 가맹점·해외 직구, 숙박·교통·여행사",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월"
+    },
+    {
+     "label": "슈퍼마켓·아울렛·온라인몰·백화점",
+     "place": "이마트 에브리데이·롯데슈퍼·GS수퍼, 신세계사이먼·현대프리미엄아울렛, 온라인쇼핑몰, 백화점, 세탁소, 프리미엄 가구",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월",
+     "conditions": [
+      "프리미엄 가구는 한도 없이 제공"
+     ]
+    },
+    {
+     "label": "커피·제과",
+     "place": "스타벅스·투썸플레이스·카페베네·탐앤탐스·커피빈·엔제리너스·할리스커피·파스쿠찌·아티제·폴 바셋, 파리크라상",
+     "value": "30%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월"
+    },
+    {
+     "label": "마켓컬리·식당",
+     "place": "마켓컬리, 생어거스틴, 발재반점",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월"
+    },
+    {
+     "label": "영화",
+     "place": "모든 영화관",
+     "value": "6,000원",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "limits": "건별 6,000원 이상 · 월 1회, 연 6회"
+    },
+    {
+     "label": "서점·인터파크 티켓·동물병원",
+     "place": "서점, 인터파크 티켓, 동물병원",
+     "value": "10,000원",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "limits": "건별 5만원 이상 · 월 1회, 연 6회"
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-aap1484",
+   "queueKey": "samsung-aap1484",
+   "name": "삼성카드 스페셜마일리지 (스카이패스)",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1484",
+   "termsUrl": null,
+   "docDate": "2025-01-15",
+   "annualFee": [
+    {
+     "brand": "해외겸용",
+     "amount": 99000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 97000
+    }
+   ],
+   "brands": [
+    "American Express",
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "초·중·고 학교납입금",
+    "대학 등록금",
+    "대중교통",
+    "택시",
+    "고속버스(차내 단말기·앱)",
+    "고속도로 통행요금",
+    "부동산 임대료",
+    "기프트·선불카드 구매·충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "해외형 추가 적립",
+     "place": "해외 가맹점·해외 직접구매",
+     "value": "1,000원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": 2000,
+     "capScope": "월",
+     "limits": "통합 월 2,000마일",
+     "group": "옵션 택1"
+    },
+    {
+     "label": "국내형 추가 적립",
+     "place": "이마트(에브리데이·트레이더스 포함), 홈플러스, 롯데마트·맥스, 주유, 커피",
+     "value": "1,000원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": 1000,
+     "capScope": "월",
+     "limits": "할인점·주유·커피 각 통합 월 1,000마일",
+     "group": "옵션 택1"
+    },
+    {
+     "label": "아웃백",
+     "place": "아웃백스테이크하우스",
+     "value": "30,000원",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "limits": "6만원 이상 결제 · 월 1회, 연 2회"
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-abp1159",
+   "queueKey": "samsung-abp1159",
+   "name": "새마을금고 삼성애니패스포인트체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=ABP1159",
+   "termsUrl": null,
+   "docDate": "2026-10-26",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    },
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "초·중·고 학교납입금",
+    "대학 등록금",
+    "대중교통",
+    "택시",
+    "고속버스(차내 단말기·앱)",
+    "고속도로 통행요금",
+    "부동산 임대료",
+    "기프트·선불카드 구매·충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "일반 가맹점",
+     "place": "일반 가맹점",
+     "value": "0.2%~0.4%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "연간 이용금액 300만원 미만 0.2%, 300만원 이상 0.4%"
+     ]
+    },
+    {
+     "label": "음식점",
+     "place": "음식점·커피전문점·주점·노래방 등",
+     "value": "0.4%~0.8%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "연간 이용금액 300만원 미만 0.4%, 300만원 이상 0.8%"
+     ]
+    },
+    {
+     "label": "S-OIL 주유",
+     "place": "S-OIL",
+     "value": "리터당 40P",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "일 2회·회당 10만원·월 40만원까지",
+     "conditions": [
+      "S-OIL 제외 직전 3개월 월평균 30만원 이상"
+     ]
+    },
+    {
+     "label": "스타벅스",
+     "place": "스타벅스",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "1만원 이상 결제 · 월 1회, 연 5회"
+    },
+    {
+     "label": "아웃백",
+     "place": "아웃백스테이크하우스",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": 20000,
+     "capScope": "월",
+     "limits": "회당 2만원"
+    },
+    {
+     "label": "메가박스",
+     "place": "메가박스 예매",
+     "value": "1,500~3,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "8,500원 초과 결제 시 3,000원"
+     ]
+    },
+    {
+     "label": "놀이공원",
+     "place": "에버랜드, 롯데월드",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "자유이용권 현장할인"
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-abp1285",
+   "queueKey": "samsung-abp1285",
+   "name": "새마을금고 삼성체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=ABP1285",
+   "termsUrl": null,
+   "docDate": "2026-10-26",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "초·중·고 학교납입금",
+    "대학 등록금",
+    "대중교통",
+    "택시",
+    "고속버스(차내 단말기·앱)",
+    "고속도로 통행요금",
+    "부동산 임대료",
+    "기프트·선불카드 구매·충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "빅포인트 적립",
+     "place": "모든 제휴점(해외 포함)",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null
+    },
+    {
+     "label": "S-OIL 주유",
+     "place": "S-OIL",
+     "value": "리터당 40P",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "일 2회·회당 10만원·월 40만원까지",
+     "conditions": [
+      "S-OIL 제외 직전 3개월 월평균 30만원 이상"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-abp1871",
+   "queueKey": "samsung-abp1871",
+   "name": "스타벅스 삼성체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=ABP1871",
+   "termsUrl": null,
+   "docDate": "2026-10-26",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "초·중·고 학교납입금",
+    "대학 등록금",
+    "대중교통",
+    "택시",
+    "고속버스(차내 단말기·앱)",
+    "고속도로 통행요금",
+    "부동산 임대료",
+    "기프트·선불카드 구매·충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "스타벅스 별 리워드",
+     "place": "스타벅스",
+     "value": "1만원당 별 2개",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 10,
+     "capScope": "월"
+    },
+    {
+     "label": "주요 생활 영역 별 리워드",
+     "place": "온라인쇼핑몰, 이동통신, 올리브영·다이소, 백화점",
+     "value": "2만원당 별 1개",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 4,
+     "capScope": "월"
+    }
+   ]
+  }
+ ]
+}
