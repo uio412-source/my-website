@@ -1,0 +1,255 @@
+{
+  "type": "card-terms",
+  "issuer": "IBK기업은행",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "ibk-756118",
+      "queueKey": "ibk-756118",
+      "name": "AK IBK 체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=756118&mbkNo=003",
+      "termsUrl": null,
+      "docDate": "2025-11-14",
+      "annualFee": [
+        {
+          "brand": "UnionPay",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "UnionPay"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 일시불·할부 이용실적",
+      "grace": "카드 수령일부터 다음 달 말까지 실적과 관계없이 통합할인한도 1만원 제공",
+      "spendExclusions": [
+        "주유(유류·LPG)",
+        "제세공과금",
+        "등록금",
+        "상품권 구매금액",
+        "교통카드 이용실적",
+        "승인취소 금액"
+      ],
+      "benefitExclusions": [
+        "백화점·할인(아울렛)점 입점 매장",
+        "상품권 구매금액",
+        "특정 제휴사이트(인터파크·네이버영화 등) 링크 영화 예매",
+        "놀이공원 할인 카드 수령월"
+      ],
+      "benefits": [
+        {
+          "group": "백화점",
+          "label": "AK플라자",
+          "place": "AK플라자 매장(건당 3만원 이상, AK멤버스 가입 무관)",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "limits": "즉시할인"
+        },
+        {
+          "group": "백화점",
+          "label": "AK플라자·AK몰",
+          "place": "AK플라자·AK몰(건당 3만원 이상, 통합 1일 1회)",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 1000000,
+              "cap": 20000
+            }
+          ],
+          "capScope": "월",
+          "shared": "AK쇼핑 통합"
+        },
+        {
+          "group": "포인트",
+          "label": "AK멤버스",
+          "place": "AK플라자 매장(회원 가입·연계 시)",
+          "value": "0.5%",
+          "valueType": "적립",
+          "minimumSpend": 0
+        },
+        {
+          "group": "카페",
+          "label": "베이커리",
+          "place": "파리바게뜨·뚜레쥬르·던킨도너츠·배스킨라빈스(통합 1일 1회·월 2회·1회 2만원 한도)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 20000,
+          "capScope": "건",
+          "limits": "월 2회"
+        },
+        {
+          "group": "카페",
+          "label": "커피",
+          "place": "스타벅스·커피빈·카페베네·탐앤탐스·할리스·엔제리너스·투썸플레이스(통합 1일 1회·월 2회·1회 2만원 한도)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 20000,
+          "capScope": "건",
+          "limits": "월 2회"
+        },
+        {
+          "group": "문화",
+          "label": "영화",
+          "place": "CGV·롯데시네마·메가박스(1만원 이상, 현장·홈페이지/앱 예매)",
+          "value": "2,000원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 2000,
+          "capScope": "월",
+          "limits": "월 1회·연 6회"
+        },
+        {
+          "group": "레저",
+          "label": "놀이공원",
+          "place": "서울랜드·롯데월드·에버랜드·한국민속촌·이월드 50%, 통도환타지아 무료입장/50%, 경주월드 50%·캘리포니아비치 30%, 전주동물원 무료, 패밀리랜드 6천원",
+          "value": "최대 50%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "limits": "본인·카드 수령월 미제공"
+        }
+      ]
+    },
+    {
+      "cardId": "ibk-038357",
+      "queueKey": "ibk-038357",
+      "name": "IBK-Syrup카드(체크)",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=038357&mbkNo=003",
+      "termsUrl": null,
+      "docDate": "2025-10-31",
+      "annualFee": [
+        {
+          "brand": "UnionPay",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "UnionPay"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내·해외 가맹점 이용실적(모바일 쿠폰 기준)",
+      "grace": "카드 수령 첫 달은 모바일 쿠폰 미제공, 첫 달 30만원 이상 시 다음 달부터 제공",
+      "spendExclusions": [
+        "제세공과금 납부금액",
+        "상품권 구입금액",
+        "교통카드 사용금액",
+        "승인취소 금액"
+      ],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "group": "포인트",
+          "label": "통합 멤버십",
+          "place": "Syrup 앱 연계 포인트(OK캐쉬백·GS&POINT·홈플러스·아모레퍼시픽·CU멤버십·SK엔크린·S-oil·메가박스·교보문고·하나투어·LF·두타몰) 적립·사용",
+          "value": "제공",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "limits": "이용실적과 관계 없이 제공"
+        },
+        {
+          "group": "쿠폰",
+          "label": "모바일 쿠폰",
+          "place": "Syrup 앱 발송 제휴 포인트사 쿠폰(OK캐쉬백·GS&POINT·홈플러스·아모레퍼시픽·CU·SK엔크린·S-oil·메가박스·교보문고·하나투어·LF·스시로·서울랜드)",
+          "value": "최대 2만원",
+          "valueType": "제공",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "capScope": "월"
+        }
+      ]
+    },
+    {
+      "cardId": "ibk-103828",
+      "queueKey": "ibk-103828",
+      "name": "스폰지밥 체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=103828&mbkNo=003",
+      "termsUrl": null,
+      "docDate": "2024-05-13",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        },
+        {
+          "brand": "Visa",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Visa"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 이용금액(타임캐시백·금융우대 기준)",
+      "grace": null,
+      "spendExclusions": [
+        "제세공과금",
+        "상품권 구입액",
+        "교통카드 이용실적"
+      ],
+      "benefitExclusions": [
+        "타임캐시백과 기본캐시백 중복 불가"
+      ],
+      "benefits": [
+        {
+          "group": "기본",
+          "label": "국내외 전 가맹점",
+          "place": "국내외 전 가맹점 이용금액(전월실적·한도 제한 없음)",
+          "value": "0.2%",
+          "valueType": "캐시백",
+          "minimumSpend": 0
+        },
+        {
+          "group": "기본",
+          "label": "타임 캐시백",
+          "place": "점심 12~14시·저녁 18~20시(한국시간) 국내 전 가맹점 이용금액",
+          "value": "0.6%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "limits": "전월 30만원 이상·한도 제한 없음·기본캐시백과 중복 불가"
+        },
+        {
+          "group": "수수료",
+          "label": "금융우대",
+          "place": "전자금융(인터넷·스마트뱅킹·폰뱅킹) 타행 이체, ATM/CD 타행 이체, 국내 전 은행 ATM 출금(월 10회), 환전 환율 70% 우대(USD·JPY·EUR)",
+          "value": "면제",
+          "valueType": "면제",
+          "minimumSpend": 300000,
+          "limits": "IBK 입출식 결제계좌"
+        }
+      ]
+    }
+  ]
+}
