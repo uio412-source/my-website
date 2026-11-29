@@ -330,17 +330,25 @@
    "id": "hyundai-202611-kbank-biz-48",
    "kind": "card",
    "title": "케이뱅크 BUSINESS 현대카드 최대 30% 적립 + 최대 48만원 캐시백",
-   "summary": "최대 30% 적립 + 48만원 캐시백",
+   "summary": "최대 48만원 캐시백 · 15만원 추가분은 11/30까지 응모",
    "category": "포인트/캐시백",
    "startsAt": "2026-11-01",
    "endsAt": "2026-11-30",
-   "entryRequired": false,
+   "entryRequired": true,
    "cards": [
     "케이뱅크 BUSINESS 현대카드"
    ],
-   "conditions": [],
-   "url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_01.hc",
-   "cashbackAmount": null,
+   "conditions": [
+    "추가 15만원·해외 추가분은 11/30까지 응모. 캐시백 이용·매출전표 접수는 12/31까지, 지급은 2027년 1월 말 예정.",
+    "① 3만원 이용 시 3만원. 대상 카드 다른 이벤트 혜택을 지급월 포함 12개월 내 받은 경우 제외.",
+    "② ① 충족 후 30만원 더 이용 시 15만원. 5~10월 현대카드 무결제, 지급월 포함 12개월 타 이벤트 혜택 이력 제한, 응모 전화번호 일치.",
+    "③ ② 충족 후 해외 50만원·500만원 추가 이용 시 각각 2만원·30만원. ②·③ 지급까지 마케팅 동의 유지.",
+    "케이뱅크 사장님통장 결제계좌 및 카드 정상 상태 유지. 상품권·선불 충전·수수료 등 제외, 캐시백 수령 뒤 12개월 내 탈회 시 환수.",
+    "별도 포인트 이벤트: 사장님 신용대출 신청 이력 없는 기소지 회원이 11/30까지 지정 가맹점 첫 결제. 전월 50만원, 1년간 20%p 추가(통합 월 4만 M포인트)."
+   ],
+   "url": "https://gwww.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=XW1001&searchWord=",
+   "cashbackAmount": 480000,
+   "cashbackIsMaximum": true,
    "channel": "카드사 공식"
   },
   {
