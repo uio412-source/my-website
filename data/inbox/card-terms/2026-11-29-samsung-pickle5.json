@@ -1,0 +1,246 @@
+{
+ "type": "card-terms",
+ "issuer": "삼성카드",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "samsung-aap1501",
+   "queueKey": "samsung-aap1501",
+   "name": "CU·배달의민족 삼성카드 taptap",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1501",
+   "termsUrl": null,
+   "docDate": "2019-10-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 10000
+    },
+    {
+     "brand": "Visa",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 이용금액과 관계없이 제공",
+   "spendExclusions": [
+    "무이자할부·다이어트할부",
+    "고속도로 통행요금",
+    "모바일 티머니",
+    "선불카드 충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부·다이어트할부",
+    "고속도로 통행요금",
+    "모바일 티머니",
+    "선불카드 충전"
+   ],
+   "benefits": [
+    {
+     "label": "대중교통",
+     "place": "버스(시외·고속·공항버스 제외), 지하철",
+     "value": "1,000원당 100원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 6000,
+     "capScope": "월",
+     "limits": "월 6,000원 한도"
+    },
+    {
+     "label": "음식점·주점",
+     "place": "음식점(한식·양식·일식·중식·뷔페·패밀리레스토랑·간이음식점·패스트푸드), 주점(일반주점·유흥주점·노래방·단란주점·주류판매점)",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 4000,
+     "capScope": "월",
+     "limits": "1만원 이상 결제 시, 월 4회·월 4,000원"
+    },
+    {
+     "label": "편의점",
+     "place": "CU",
+     "value": "1,500원당 200원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 4000,
+     "capScope": "월",
+     "limits": "월 4,000원 한도"
+    },
+    {
+     "label": "배달앱",
+     "place": "배달의민족",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 6000,
+     "capScope": "월",
+     "limits": "1만 5천원 이상 결제 시, 월 3회·월 6,000원"
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-aap1889",
+   "queueKey": "samsung-aap1889",
+   "name": "G마켓 삼성카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1889",
+   "termsUrl": null,
+   "docDate": "2025-09-01",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 15000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 400000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 40만원 미만이어도 40만~80만원 구간 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "G마켓·옥션",
+     "place": "G마켓, 옥션",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 20000
+      },
+      {
+       "spend": 800000,
+       "cap": 40000
+      }
+     ],
+     "shared": "통합 월 적립한도"
+    },
+    {
+     "label": "편의점·배달앱·교통",
+     "place": "편의점(CU·GS25·세븐일레븐·이마트24), 배달앱(배달의민족·쿠팡이츠·요기요), 대중교통, 택시, 주유",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": null,
+     "limits": null
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-aap1830",
+   "queueKey": "samsung-aap1830",
+   "name": "K-패스 삼성카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1830",
+   "termsUrl": null,
+   "docDate": "2026-11-02",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 10000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 400000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 40만원 미만이어도 40만~80만원 구간 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "대중교통",
+     "place": "버스, 지하철",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 800000,
+       "cap": 10000
+      }
+     ],
+     "shared": "통합 월 할인한도"
+    },
+    {
+     "label": "커피전문점",
+     "place": "커피전문점",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": null,
+     "limits": null
+    },
+    {
+     "label": "디지털콘텐츠·멤버십",
+     "place": "디지털콘텐츠·멤버십 정기결제",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": null,
+     "limits": "정기결제만"
+    },
+    {
+     "label": "온라인쇼핑",
+     "place": "온라인쇼핑몰",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": null,
+     "limits": null
+    }
+   ]
+  }
+ ]
+}
