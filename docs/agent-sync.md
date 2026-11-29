@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-11-29 21:57 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-11-29 22:03 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,9 @@ _자동 생성 2026-11-29 21:57 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#533](https://github.com/uio412-source/my-website/pull/533) | Grok | data: 수집 2026-11-29 (Grok · 게임 딜 11건 철회, 미확인 국내 핫딜 25건) | 2026-11-29 22:02 | 2파일 · data/inbox/hot-deals 2 | 머지 |
+| [#532](https://github.com/uio412-source/my-website/pull/532) | Grok | fix: 핫딜 게임 판별과 게시가 파싱을 보강 | 2026-11-29 22:01 | 4파일 · tools/data 4 | 머지 |
+| [#531](https://github.com/uio412-source/my-website/pull/531) | Grok | feat: 핫딜에서 게임을 빼고 미확인 게시가를 허용 | 2026-11-29 21:58 | 14파일 · tools/data 5 · assets/ 2 · data/ 2 외 3곳 | 머지 |
 | [#529](https://github.com/uio412-source/my-website/pull/529) | ChatGPT | 네이버페이 11월 행사 4건 재검수: 대출 동의와 포인트 분리 | 2026-11-29 21:05 | 5파일 · data/inbox/card-events 4 · docs/ 1 | 머지 |
 | [#528](https://github.com/uio412-source/my-website/pull/528) | ChatGPT | 11월 간편결제 카드 행사 원문 링크 15건·혜택 조건 정정 | 2026-11-29 20:04 | 12파일 · data/inbox/card-events 11 · docs/ 1 | 머지 |
 | [#522](https://github.com/uio412-source/my-website/pull/522) | Grok | data: 수집 2026-11-29 (Grok · Slickdeals Steam 한국 스토어 핫딜 9건) | 2026-11-29 19:14 | 1파일 · data/inbox/hot-deals 1 | 머지 |
@@ -58,9 +61,6 @@ _자동 생성 2026-11-29 21:57 KST · `python tools/data/agent_sync.py` · 기�
 | [#510](https://github.com/uio412-source/my-website/pull/510) | ChatGPT | 카드 DB 전수 점검: 목록 실적 필터·정액할인 검산·설명서 연결 정정 | 2026-11-29 15:06 | 7파일 · paymorevent/ 5 · tools/data 2 | 머지 |
 | [#509](https://github.com/uio412-source/my-website/pull/509) | Pickle | docs: 수집 2026-11-29 8차 마무리 반영 — 대기열·Pickle 기록·공용 현황판 동기화 | 2026-11-29 14:58 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#508](https://github.com/uio412-source/my-website/pull/508) | Pickle | data: 수집 2026-11-29 (우리카드 세라젬 구독 우리카드 상품안내장) | 2026-11-29 14:53 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#507](https://github.com/uio412-source/my-website/pull/507) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 칼퇴 CHECK 상품설명서) | 2026-11-29 14:50 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#506](https://github.com/uio412-source/my-website/pull/506) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 SUPER 상품안내장) | 2026-11-29 14:48 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#505](https://github.com/uio412-source/my-website/pull/505) | Pickle | data: 수집 2026-11-29 (우리카드 카드의정석2 원더라이프 CHECK 상품안내장) | 2026-11-29 14:46 | 1파일 · data/inbox/card-terms 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -97,7 +97,7 @@ _지금 잠근 영역이 없습니다._
 | ChatGPT | `data/agent-notes/chatgpt.json` | #529 네이버페이 11월 행사 4건 재검수: 대출 동의와 포인트 분리 | 2026-11-29 21:05 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
 | Pickle | `data/agent-notes/pickle.json` | #509 docs: 수집 2026-11-29 8차 마무리 반영 — 대… | 2026-11-29 14:58 | 114건 |
-| Grok | `data/agent-notes/grok.json` | #522 data: 수집 2026-11-29 (Grok · Slick… | 2026-11-29 19:14 | 15건 |
+| Grok | `data/agent-notes/grok.json` | #533 data: 수집 2026-11-29 (Grok · 게임 딜 … | 2026-11-29 22:02 | 15건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
