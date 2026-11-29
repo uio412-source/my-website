@@ -1,8 +1,18 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-11-30T09:30:00+09:00",
-  "lock": null,
+  "updatedAt": "2026-11-30T08:45:00+09:00",
+  "lock": {
+    "areas": [
+      "data/inbox/card-terms/2026-11-30-*-grok*.json",
+      "data/inbox/brand-services/2026-11-30-*-grok*.json",
+      "data/agent-notes/grok.json"
+    ],
+    "branch": "ai/chatgpt/data-2026-11-30-grok8~ · ai/grok/notes-2026-11-30-db",
+    "pr": null,
+    "since": "2026-11-30T08:45:00+09:00",
+    "note": "Ahn t290u 'DB 채우기 좀더': card-terms 수협·전북·부산 등 큐 순서(MG는 Pickle 진행 중이라 제외), 남으면 brand-services. 핫딜 매시간 루틴은 hot-deals 영역만 쓰므로 겹치지 않음"
+  },
   "runs": [
     {
       "at": "2026-11-29T15:20:19+09:00",

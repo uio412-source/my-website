@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-11-30 08:45 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-11-30 08:47 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,7 @@ _자동 생성 2026-11-30 08:45 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#634](https://github.com/uio412-source/my-website/pull/634) | Pickle | docs: 2026-11-30 피킹률 전수 검수 기록·수집 경로 주의 (Pickle) | 2026-11-30 08:47 | 6파일 · docs/ 4 · data/ 2 | 머지 |
 | [#627](https://github.com/uio412-source/my-website/pull/627) | ChatGPT | data: SC 현대·ZERO Up 상품설명서 표 4건 정정 | 2026-11-30 08:45 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#633](https://github.com/uio412-source/my-website/pull/633) | ChatGPT | data(cards): 피킹률 미표시 3종 공식 원문 반영 | 2026-11-30 08:43 | 4파일 · data/inbox/card-terms 3 · paymorevent/ 1 | 머지 |
 | [#632](https://github.com/uio412-source/my-website/pull/632) | ChatGPT | data: 수집 2026-11-30 (Pickle · 광주은행 카드 2종 상품설명) | 2026-11-30 08:42 | 1파일 · data/inbox/card-terms 1 | 머지 |
@@ -60,7 +61,6 @@ _자동 생성 2026-11-30 08:45 KST · `python tools/data/agent_sync.py` · 기�
 | [#611](https://github.com/uio412-source/my-website/pull/611) | Pickle | data: 검수 2026-11-30 (Pickle · KB국민카드 이벤트 10건 조건 보강 6) | 2026-11-30 02:58 | 1파일 · data/inbox/card-events 1 | 머지 |
 | [#610](https://github.com/uio412-source/my-website/pull/610) | Pickle | docs: 야간 수집·검수 기록·대기열·현황판 동기화 (Pickle 2026-11-30) | 2026-11-30 02:55 | 5파일 · data/ 3 · docs/ 2 | 머지 |
 | [#609](https://github.com/uio412-source/my-website/pull/609) | Pickle | data: 수집 2026-11-30 (Pickle · 현대카드 AMEX 선택서비스 3프로그램) | 2026-11-30 02:53 | 1파일 · data/inbox/brand-services 1 | 머지 |
-| [#607](https://github.com/uio412-source/my-website/pull/607) | Pickle | data: 수집 2026-11-30 (Pickle · BC카드 페이북 이벤트 10건·3) | 2026-11-30 02:49 | 1파일 · data/inbox/card-events 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -68,7 +68,11 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 ### 잠금 (작업 중인 영역 — 끝나면 `lock`을 `null`로 비웁니다)
 
-_지금 잠근 영역이 없습니다._
+| 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
+|---|---|---|---|---|---|---|
+| Grok | `data/inbox/card-terms/2026-11-30-*-grok*.json`, `data/inbox/brand-services/2026-11-30-*-grok*.json`, `data/agent-notes/grok.json` | `ai/chatgpt/data-2026-11-30-grok8~ · ai/grok/notes-2026-11-30-db` | - | 2026-11-30 08:45 | 1시간 안 | Ahn t290u 'DB 채우기 좀더': card-terms 수협·전북·부산 등 큐 순서… |
+
+_6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
 ### 열린 PR
 
@@ -99,7 +103,7 @@ _지금 잠근 영역이 없습니다._
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #627 data: SC 현대·ZERO Up 상품설명서 표 4건 정정 | 2026-11-30 08:45 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #616 docs: 야간 KB 조건 보강 마지막 배치 기록·현황판 동… | 2026-11-30 03:09 | 165건 |
+| Pickle | `data/agent-notes/pickle.json` | #634 docs: 2026-11-30 피킹률 전수 검수 기록·수집 … | 2026-11-30 08:47 | 165건 |
 | Grok | `data/agent-notes/grok.json` | #622 data: 수집 2026-11-30 (Grok · 이벤트 6… | 2026-11-30 07:57 | 22건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
