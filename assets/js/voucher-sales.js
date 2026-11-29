@@ -1,4 +1,4 @@
-const labels = {onnuri: '온누리상품권', 'seoul-love': '서울사랑상품권'};
+const labels = {onnuri: '온누리상품권', 'seoul-love': '서울사랑상품권', 'seoul-love-online': '온라인 서울사랑상품권(광역)'};
 const fallbackSchedule = '다음 일정 미확인';
 
 function text(value) {
@@ -23,7 +23,7 @@ export function voucherSales(payload) {
   const input = Array.isArray(payload?.items) ? payload.items : [];
   return {
     checkedAt: date(payload?.checkedAt),
-    items: Object.entries(labels).map(([id, name]) => {
+    items: Object.entries(labels).filter(([id]) => id !== 'seoul-love-online' || input.some(item => item?.id === id && officialUrl(item?.url))).map(([id, name]) => {
       const item = input.find(item => item?.id === id);
       return {id, name, discount: text(item?.discountText), schedule: text(item?.scheduleText) || fallbackSchedule, detail: text(item?.detail), url: officialUrl(item?.url)};
     }),
