@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T23:54:45+09:00",
+  "generatedAt": "2026-11-30T00:01:06+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -473,15 +473,26 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-11-30T01:00:00+09:00",
+      "updatedAt": "2026-11-30T01:25:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 542,
-        "title": "data: 수집 2026-11-29 (Pickle · 우리카드 이벤트 14건)",
-        "mergedAt": "2026-11-29T14:52:39Z",
-        "mergedAtKST": "2026-11-29 23:52"
+        "number": 544,
+        "title": "data: 수집 2026-11-29 (Pickle · KB국민 선택서비스 4프로그램 호텔 94곳)",
+        "mergedAt": "2026-11-29T15:00:21Z",
+        "mergedAtKST": "2026-11-30 00:00"
       },
       "runs": [
+        {
+          "at": "2026-11-30T01:20:00+09:00",
+          "kind": "collect",
+          "pr": 544,
+          "summary": "brand-services KB국민 선택서비스 4프로그램(Amex 티타늄·KB Star B MC World·HERITAGE Exclusive Visa Infinite·HERITAGE Classic JCB) — 호텔 94곳, 공항 발레·라운지 횟수",
+          "queueKeys": [
+            "kb-mastercard-world",
+            "kb-visa-infinite",
+            "kb-american-express-platinum"
+          ]
+        },
         {
           "at": "2026-11-29T23:58:00+09:00",
           "kind": "collect",
@@ -3079,10 +3090,10 @@
       "updatedAt": "2026-11-29T22:03:10+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 535,
-        "title": "data: 수집 2026-11-29 (Grok · 핫딜 미확인 36건)",
-        "mergedAt": "2026-11-29T13:55:42Z",
-        "mergedAtKST": "2026-11-29 22:55"
+        "number": 539,
+        "title": "data: 핫딜 수집 2026-11-29 (Grok · 신규 7건)",
+        "mergedAt": "2026-11-29T14:56:34Z",
+        "mergedAtKST": "2026-11-29 23:56"
       },
       "runs": [
         {
@@ -3207,16 +3218,6 @@
   "locks": [],
   "openPRs": [
     {
-      "number": 539,
-      "title": "data: 핫딜 수집 2026-11-29 (Grok · 신규 7건)",
-      "agent": "Grok",
-      "branch": "ai/chatgpt/data-2026-11-29-grok-h2345",
-      "createdAtKST": "2026-11-29 23:46",
-      "area": "1파일 · data/inbox/hot-deals 1",
-      "url": "https://github.com/uio412-source/my-website/pull/539",
-      "draft": false
-    },
-    {
       "number": 530,
       "title": "내 혜택 상단: 카드 + 이벤트 큐레이션 제안",
       "agent": "ChatGPT",
@@ -3288,6 +3289,48 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 544,
+      "title": "data: 수집 2026-11-29 (Pickle · KB국민 선택서비스 4프로그램 호텔 94곳)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-29-pickle-a7",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T15:00:21Z",
+      "mergedAtKST": "2026-11-30 00:00",
+      "createdAt": "2026-11-29T14:59:58Z",
+      "createdAtKST": "2026-11-29 23:59",
+      "area": "1파일 · data/inbox/brand-services 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/544"
+    },
+    {
+      "number": 539,
+      "title": "data: 핫딜 수집 2026-11-29 (Grok · 신규 7건)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-11-29-grok-h2345",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T14:56:34Z",
+      "mergedAtKST": "2026-11-29 23:56",
+      "createdAt": "2026-11-29T14:46:14Z",
+      "createdAtKST": "2026-11-29 23:46",
+      "area": "1파일 · data/inbox/hot-deals 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/539"
+    },
+    {
+      "number": 543,
+      "title": "docs: 수집 2026-11-29 50배치 1차 반영 — 대기열·Pickle 기록·현황판 동기화",
+      "agent": "Pickle",
+      "branch": "ai/pickle/w50-sync",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T14:55:59Z",
+      "mergedAtKST": "2026-11-29 23:55",
+      "createdAt": "2026-11-29T14:55:04Z",
+      "createdAtKST": "2026-11-29 23:55",
+      "area": "5파일 · data/ 3 · data/inbox/card-events 1 · docs/ 1",
+      "files": 5,
+      "url": "https://github.com/uio412-source/my-website/pull/543"
+    },
     {
       "number": 542,
       "title": "data: 수집 2026-11-29 (Pickle · 우리카드 이벤트 14건)",
@@ -3791,34 +3834,6 @@
       "area": "1파일 · data/inbox/card-terms 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/505"
-    },
-    {
-      "number": 504,
-      "title": "data: 수집 2026-11-29 (우리카드 카드의정석2 원더라이프 상품안내장)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/b8-15",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T05:44:48Z",
-      "mergedAtKST": "2026-11-29 14:44",
-      "createdAt": "2026-11-29T05:44:21Z",
-      "createdAtKST": "2026-11-29 14:44",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/504"
-    },
-    {
-      "number": 503,
-      "title": "data: 수집 2026-11-29 (우리카드 KREAM Platinum 우리카드 상품안내장)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/b8-14",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T05:41:15Z",
-      "mergedAtKST": "2026-11-29 14:41",
-      "createdAt": "2026-11-29T05:40:49Z",
-      "createdAtKST": "2026-11-29 14:40",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/503"
     }
   ],
   "queue": {
