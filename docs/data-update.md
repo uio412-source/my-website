@@ -34,7 +34,7 @@ Deal 핫딜알림은 카드/여행 대기열과 별개입니다. Grok 담당 수
 - `collectedAt`: 수집한 날, `collector`: 도구 이름(`ChatGPT`·`Pickle`·`Claude`).
 - 금액은 **원 단위 정수**: 3천원 → `3000`, 1.5만원 → `15000`, 30만원 이상 → `300000`. 비율·마일 같은 혜택 크기는 문자열(`"10%"`, `"1.5마일"`).
 - 날짜는 `YYYY-MM-DD`. 모르면 `null`, 목록이 없으면 `[]`. **추측·계산해서 채우지 않습니다.**
-- 출처 주소는 **공식 도메인**만(카드사·국제브랜드·호텔 체인·항공사·면세점). 블로그·커뮤니티·비교 사이트 금지(발급 캐시백 모음 3곳만 예외).
+- 출처 주소는 **공식 도메인**만(카드사·국제브랜드·호텔 체인·항공사·면세점). 블로그·커뮤니티·비교 사이트 금지(간편결제사·발급 캐시백 공식 페이지만 예외: 네이버페이·카카오페이·토스페이·페이북, 3장 '간편결제사 카드 이벤트').
 - 문장은 안내문 표기를 살리되 광고 문구(이모지, "놓치지 마세요")는 뺍니다.
 - `id`: 영문 소문자·숫자·하이픈, 64자 이내. 같은 대상이면 다음 수집 때도 **같은 id**를 씁니다.
 
@@ -90,6 +90,25 @@ Deal 핫딜알림은 카드/여행 대기열과 별개입니다. Grok 담당 수
 **광고성 이벤트는 모으지 않음**: 카드를 써서 받는 혜택이 아니라 제휴사 상품 가입·조회·상담을 권하는 이벤트(보험 가입·보험료 조회·보장분석 상담, 대출·리볼빙·분할납부·투자·연금·노란우산 같은 금융상품, 통신·인터넷·멤버십·구독 가입, 여행사 패키지(하나투어·모두투어·노랑풍선·참좋은여행·롯데관광), 해외직구 쿠폰(알리익스프레스·테무), 가전 구독·구매, 토익·YBM 등 교육)는 Mr. Cards·Mr. Travel 화면에 아예 보이지 않습니다(`paymorevent/lib/ad-events.ts` · `tools/travel/ads.py`). 기부·운세·마케팅 수신 동의·MD 추천·라이브커머스 같은 홍보·정보성 글도 같습니다. 수집할 때는 카드 사용 혜택(캐시백·할인·적립·무이자·응모·자동납부)부터 담고, 광고성 이벤트는 **모으지 않아도 됩니다**(모아도 화면에 안 나옴). 이미 내는 보험료·요금을 카드로 **자동납부·자동이체**하는 이벤트는 광고가 아니라 생활 혜택이니 그대로 담습니다.
 
 인정 도메인: shinhancard.com kbcard.com samsungcard.com hyundaicard.com wooricard.com hanacard.co.kr lottecard.co.kr nonghyup.com bccard.com paybooc.co.kr ibk.co.kr pay.naver.com kakaopay.com card-gorilla.com toss.im tossbank.com banksalad.com
+
+### 간편결제사 카드 이벤트 (네이버페이·카카오페이·토스페이) — 매일 수집
+
+카드사 홈페이지에 없는 **간편결제사 단독 카드 이벤트**(그 간편결제사를 통해 카드를 새로 발급하면 주는 포인트·캐시백, 간편결제사에 등록한 특정 카드로 결제 시 즉시할인·청구할인·적립)도 `card-events`에 담습니다. 카드사 9곳과 같은 날 함께 모읍니다(10장 1번).
+
+| 간편결제사 | `channel` | 공식 목록(`listUrls`) | 상세 `url` | 읽는 법 |
+|---|---|---|---|---|
+| 네이버페이 | `네이버페이` | https://card.pay.naver.com/home/promotion | `card.pay.naver.com/home/promotion?cardCompanyId=…&cardIssuerCode=…&promotionId=…` | 목록 페이지 `__NEXT_DATA__`의 `cardList` → 카드별 `promotionId`. 상세 페이지 `__NEXT_DATA__`의 `promotionDetail`에 `eventStart`·`eventEnd`·`benefits[]`(혜택·지급일)·`note`(대상·제외)·`products[]`(대상 카드) |
+| 카카오페이 | `카카오페이` | https://card-hub.kakaopay.com/events/current/credit | `card-hub.kakaopay.com/events/<rewardGroupId>` | 목록 페이지 데이터의 `rewardGroupId` 목록 → 상세 페이지 데이터의 `rewardFrom`·`rewardTo`·`events[]`(혜택1~4, 대상·이용기간·지급일)·`targetCardProducts[]` |
+| 토스페이 | `토스페이` | 카드사 공식 이벤트 목록(11장 표) | 카드사 이벤트 상세 | toss.im·pay.toss.im에는 카드 이벤트 공개 목록이 없고 토스 앱 안에서만 보입니다. 카드사 공식 이벤트 목록·상세에서 '토스페이' 결제 행사를 찾아 담습니다. 가맹점(쇼핑몰·여행사) 페이지에만 있는 행사는 인정 도메인이 아니라 담지 않습니다 |
+
+- **파일 이름**: `card-events`는 파일 하나에 카드사(`issuer`) 하나라서 간편결제사×카드사로 나눕니다. `YYYY-MM-DD-<naverpay|kakaopay|tosspay>-<카드사 영문>.json`(예: `2026-11-29-naverpay-kb.json`), 에이전트 접미사는 9장대로(`…-naverpay-kb-grok.json`). 토스페이 행사를 카드사 목록에서 찾았으면 `…-tosspay-<카드사 영문>.json`.
+- **`id`**: `<카드사 영문>-<YYYYMM>-<naverpay|kakaopay|tosspay>-<원문 id 끝 6자리>`(네이버 `promotionId`, 카카오 `rewardGroupId`). 다음 수집 때 같은 행사면 같은 id.
+- **`kind`·`category`**: 새로 발급해야 받는 혜택은 `cashback`·`포인트/캐시백`, 이미 가진 카드를 간편결제에 등록해 결제하는 행사는 `card`(해외면 `해외/여행`).
+- **`cashbackAmount`**: 간편결제사가 내건 최대 금액(원). '최대'면 `cashbackIsMaximum: true`. 연회비 캐시백처럼 금액이 카드마다 다르면 원문 숫자만, 없으면 `null`.
+- **수집 범위(카드 관련만)**: 카드 발급·카드 결제·카드 등록 조건이 붙은 행사만. 간편결제 머니·포인트 충전, 계좌 결제, 송금, 대출·보험·투자 비교, 추천·인기 카드 목록, 카드 성향 테스트, 한도 조회는 넣지 않습니다. 한 행사 안의 **리볼빙 신청·유료 부가서비스(휴대폰 알림 등)·카드론 동의 보상**은 3장 광고성 기준대로 `conditions`에 넣지 않습니다(자동납부 신청 보상은 담음).
+- **공식 원문만**: 표의 공식 페이지에서 읽은 값만 씁니다. 블로그·커뮤니티·가맹점 홍보 글, 비교 사이트 요약은 근거로 쓰지 않습니다. 모르면 `null`.
+- **중복 처리**: 같은 카드사 행사가 카드사 공식 목록에도 있으면 **카드사 공식 것만** 남기고 간편결제사 쪽은 뺍니다(채널 전용 금액·조건이 다르면 둘 다 담고 `channel`로 구분). 네이버페이·카카오페이에 같은 카드사 행사가 따로 걸려 있으면 금액·조건이 달라도 별개 행사로 각각 담습니다. 이미 inbox·DB에 같은 id가 있고 기간·조건·금액이 그대로면 담지 않습니다.
+- 간편결제사 행사는 대부분 매월 1일 바뀝니다. 월초 첫 실행에서 새 `promotionId`·`rewardGroupId`를 확인합니다.
 
 ## 4. 호텔 체인 프로모션 `hotel-events`
 
@@ -404,7 +423,7 @@ Deal 핫딜알림은 카드/여행 대기열과 별개입니다. Grok 담당 수
 
 | 순서 | 언제 | 할 일 | 대기열 |
 |---|---|---|---|
-| 1 | 매일 | `card-events`: 카드사 9곳 + 발급 캐시백 3곳 **전부**. 새로 올라온 이벤트와 기간·조건·금액이 바뀐 것만 담음(이미 inbox에 같은 내용이 있으면 뺌) | `eventSources` (card-events) |
+| 1 | 매일 | `card-events`: 카드사 9곳 + 간편결제사 3곳(네이버페이·카카오페이·토스페이, 3장 '간편결제사 카드 이벤트') + 페이북 **전부**. 새로 올라온 이벤트와 기간·조건·금액이 바뀐 것만 담음(이미 inbox에 같은 내용이 있으면 뺌) | `eventSources` (card-events) |
 | 2 | 매일 | `card-products`: 카드사 9곳 **상품공시실**에서 신상품·판매 중단·혜택/연회비 변경만(8장). 바뀐 게 없으면 파일을 만들지 않음 | 아래 '상품공시실' |
 | 3 | 매일 | `card-terms`: status가 `todo`인 카드를 위에서부터 **10종**(같은 카드사끼리 한 파일) | `cards` |
 | 4 | 토요일만 | `travel-events`: 항공사 8곳·면세점 4곳·인천공항 | `eventSources` (travel-events) |
@@ -470,7 +489,9 @@ Deal 핫딜알림은 카드/여행 대기열과 별개입니다. Grok 담당 수
 | 롯데카드 | https://www.lottecard.co.kr/app/LPBNFDA_V100.lc |
 | NH농협카드 | https://card.nonghyup.com/servlet/IpCb0005M.act |
 | BC카드 | https://bccard.com/app/card/EvntBnftSubMainActn.do |
-| 발급 캐시백 모음 | https://card.pay.naver.com/home/promotion · https://card-hub.kakaopay.com · https://web.paybooc.co.kr |
+| 간편결제사(네이버페이·카카오페이) | https://card.pay.naver.com/home/promotion · https://card-hub.kakaopay.com/events/current/credit |
+| 토스페이 | 공개 목록 없음 → 카드사 공식 이벤트 목록에서 '토스페이' 행사 |
+| 페이북(BC 발급·결제 이벤트) | https://web.paybooc.co.kr/web/evnt/main (목록 JSON `web/evnt/lst-evnt-data?reqType=more&inqrDv=ING&pgeNo=1`) |
 
 | 호텔 | 공식 프로모션 |
 |---|---|

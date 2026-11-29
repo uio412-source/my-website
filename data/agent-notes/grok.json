@@ -1,7 +1,7 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-11-29T16:12:00+09:00",
+  "updatedAt": "2026-11-29T17:40:00+09:00",
   "lock": null,
   "runs": [
     {
@@ -62,6 +62,20 @@
         "lotte-C12794-A12794",
         "lotte-C12758-A12758"
       ]
+    },
+    {
+      "at": "2026-11-29T17:30:00+09:00",
+      "kind": "collect",
+      "summary": "간편결제사 카드 이벤트 첫 수집(Ahn 요청): 네이버페이 19건·카카오페이 15건(전부 신규 발급 이벤트, channel로 구분), 토스페이 0건(공개 목록 없음). 광고성 추가 혜택(리볼빙·유료 알림서비스) 9줄 제외. validate 통과.",
+      "pr": 519,
+      "queueKeys": []
+    },
+    {
+      "at": "2026-11-29T17:40:00+09:00",
+      "kind": "docs",
+      "summary": "규칙서 반영: docs/data-update.md 3장 '간편결제사 카드 이벤트'(출처·읽는 법·파일 이름·id·범위·공식 원문·중복 처리), 2장 예외 도메인 문구, 10장 하루 순서 1번에 간편결제 3곳, 11장 목록 표. AGENTS.md 데이터 수집 요약 한 줄. tools/data/queue.py eventSources 이름을 '간편결제(…)'로, 카카오 목록 주소를 /events/current/credit으로.",
+      "pr": null,
+      "queueKeys": []
     }
   ],
   "skipped": [
@@ -113,6 +127,20 @@
       "status": "open",
       "reason": "상품설명서가 2024년 이전: nh-90000239·90000240, kj-CDR20180228001, 롯데 라스베이거스·파리·런던·햇살론·교통카드·포인트플러스 하이브리드·전자랜드·카카오뱅크 터치, bc-103132·103183, kb-04451·04918·09084, kb-04331(공통 약관만), sc-4420",
       "retry": "2025/2026 판본이 올라오면 수집. 단종 여부는 card-products로 확인"
+    },
+    {
+      "at": "2026-11-29",
+      "target": "토스페이 카드 이벤트",
+      "status": "open",
+      "reason": "toss.im·pay.toss.im에 카드 이벤트 공개 목록이 없다(토스 앱 안에서만 보임). 공개된 '토스페이×카드사' 행사는 가맹점 페이지(온라인투어·Hmall·알라딘)에만 있어 인정 도메인이 아니다",
+      "retry": "카드사 공식 이벤트 목록·상세에서 '토스페이' 행사(예: NH농협카드 홈쇼핑 프로모션 표의 'NH농협카드 X 토스페이')를 찾아 channel 토스페이로 담기"
+    },
+    {
+      "at": "2026-11-29",
+      "target": "네이버페이·카카오페이 이벤트 데이터 경로",
+      "status": "workaround",
+      "reason": "두 페이지 모두 서버 렌더링 데이터로 상세가 읽힌다. 네이버: 상세 페이지 __NEXT_DATA__의 promotionDetail. 카카오: card-hub 상세 페이지의 self.__next_f 데이터 안 rewardGroup(events[]·targetCardProducts[])",
+      "retry": "docs/data-update.md 3장 '간편결제사 카드 이벤트' 표대로 매일 확인"
     }
   ]
 }
