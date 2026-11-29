@@ -1,0 +1,475 @@
+{
+ "type": "card-terms",
+ "issuer": "하나카드",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": null,
+   "queueKey": "hana-17767",
+   "name": "JADE First",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17767",
+   "termsUrl": null,
+   "docDate": "2024-06-05",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 600000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 595000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 이용금액(※ 프리미엄 바우처는 연간 누적 이용금액 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·기프트카드 구매·충전",
+    "선불카드 충전",
+    "해외 단기카드대출·현금인출",
+    "아파트관리비",
+    "대학 등록금",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "바우처",
+     "label": "프리미엄 바우처(여행)",
+     "place": "해외·항공·면세·여행 가맹점",
+     "value": "30만원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 300000,
+     "capScope": "연",
+     "shared": null,
+     "limits": "연 30만원 한도",
+     "conditions": [
+      "1차년도 카드 발급 후 100만원 이상, 2차년도 이후 직전 1년 1,200만원 이상",
+      "매입 확정일 기준 다음다음달 첫 결제일 청구할인",
+      "100% 청구할인 방식"
+     ]
+    },
+    {
+     "group": "바우처",
+     "label": "다이닝 바우처",
+     "place": "제휴 특급호텔 다이닝 가맹점",
+     "value": "20만원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 200000,
+     "capScope": "연",
+     "shared": null,
+     "limits": "연 1회",
+     "conditions": [
+      "20만원 이상 결제 시 20만원 현장할인",
+      "본인 회원 한정(가족카드 불가)"
+     ]
+    },
+    {
+     "group": "바우처",
+     "label": "보너스 바우처(골프/프리미엄 아울렛)",
+     "place": "골프·프리미엄 아울렛",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 100000,
+     "capScope": "연",
+     "shared": null,
+     "limits": "연 누적 2,400만원 이상 시 10만원 한도",
+     "conditions": [
+      "연 누적 3,600만원 이상도 10만원 한도"
+     ]
+    },
+    {
+     "group": "여행",
+     "label": "Priority Pass",
+     "place": "공항 라운지·호텔 등",
+     "value": "제공",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "세부 조건은 상품설명서 기준",
+     "conditions": [
+      "JADE 컨시어지 운영"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "hana-17768",
+   "name": "JADE First Centum",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17768",
+   "termsUrl": null,
+   "docDate": "2024-06-05",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 1000000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 995000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 이용금액(※ 프리미엄 바우처는 연간 누적 이용금액 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·기프트카드 구매·충전",
+    "선불카드 충전",
+    "해외 단기카드대출·현금인출",
+    "아파트관리비",
+    "대학 등록금",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "바우처",
+     "label": "3택1 바우처",
+     "place": "특급호텔 숙박 또는 해외·항공·면세·여행 가맹점",
+     "value": "60만원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 600000,
+     "capScope": "연",
+     "shared": null,
+     "limits": "연 1회 선택",
+     "conditions": [
+      "1차년도 카드 발급 후 200만원 이상, 2차년도 이후 직전 1년 2,400만원 이상",
+      "호텔 숙박 바우처는 JADE 컨시어지(02-3789-3911) 사전 예약",
+      "No-show 시 바우처 사용 완료 처리"
+     ]
+    },
+    {
+     "group": "여행",
+     "label": "항공 마일리지 등 프리미엄 서비스",
+     "place": "항공·호텔·컨시어지",
+     "value": "제공",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "세부 조건은 상품설명서 기준",
+     "conditions": []
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "hana-17766",
+   "name": "JADE Prime",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17766",
+   "termsUrl": null,
+   "docDate": "2024-06-10",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 300000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 295000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 이용금액(※ 프리미엄 바우처는 연간 누적 이용금액 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·기프트카드 구매·충전",
+    "선불카드 충전",
+    "해외 단기카드대출·현금인출",
+    "아파트관리비",
+    "대학 등록금",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "바우처",
+     "label": "프리미엄 바우처 4택1",
+     "place": "해외·항공·면세·여행, 제휴 호텔 다이닝, 신세계 상품권, 하나머니",
+     "value": "20만원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 200000,
+     "capScope": "연",
+     "shared": null,
+     "limits": "연 1회 선택",
+     "conditions": [
+      "1차년도 카드 발급 후 100만원 이상, 2차년도 이후 직전 1년 1,200만원 이상",
+      "신세계 상품권은 이마트 매장에서 교환"
+     ]
+    },
+    {
+     "group": "바우처",
+     "label": "보너스 바우처",
+     "place": "하나머니",
+     "value": "10만 하나머니",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 100000,
+     "capScope": "연",
+     "shared": null,
+     "limits": "연 누적 2,400만원 이상 시",
+     "conditions": [
+      "달성 다음다음달 10영업일 이내 적립"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "hana-19217",
+   "name": "JADE Prime 골드클럽멤버스",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=19217",
+   "termsUrl": null,
+   "docDate": "2024-06-10",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 300000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 295000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 이용금액(※ 프리미엄 바우처는 연간 누적 이용금액 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·기프트카드 구매·충전",
+    "선불카드 충전",
+    "해외 단기카드대출·현금인출",
+    "아파트관리비",
+    "대학 등록금",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "바우처",
+     "label": "프리미엄 바우처 4택1",
+     "place": "해외·항공·면세·여행, 제휴 호텔 다이닝, 신세계 상품권, 하나머니",
+     "value": "20만원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 200000,
+     "capScope": "연",
+     "shared": null,
+     "limits": "연 1회 선택",
+     "conditions": [
+      "1차년도 카드 발급 후 100만원 이상, 2차년도 이후 직전 1년 1,200만원 이상"
+     ]
+    },
+    {
+     "group": "바우처",
+     "label": "보너스 바우처",
+     "place": "하나머니",
+     "value": "10만 하나머니",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 100000,
+     "capScope": "연",
+     "shared": null,
+     "limits": "연 누적 2,400만원 이상 시",
+     "conditions": []
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "hana-10764",
+   "name": "CLUB1카드 200",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=10764",
+   "termsUrl": null,
+   "docDate": "2022-01-03",
+   "annualFee": [
+    {
+     "brand": "국내외겸용",
+     "amount": 2000000
+    },
+    {
+     "brand": "국내외겸용(가족)",
+     "amount": 500000
+    }
+   ],
+   "brands": [
+    "국내외겸용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 이용금액(※ 프리미엄 바우처는 연간 누적 이용금액 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·기프트카드 구매·충전",
+    "선불카드 충전",
+    "해외 단기카드대출·현금인출",
+    "아파트관리비",
+    "대학 등록금",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "여행",
+     "label": "항공 마일리지 적립",
+     "place": "대한항공·아시아나항공",
+     "value": "마일리지 적립",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "세부 적립률은 상품설명서 기준",
+     "conditions": []
+    },
+    {
+     "group": "여행",
+     "label": "좌석 승급·동반 무료",
+     "place": "대한항공·아시아나항공",
+     "value": "택 1",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "연 1회",
+     "conditions": [
+      "비즈니스→퍼스트 또는 비즈니스 스위트 승급"
+     ]
+    },
+    {
+     "group": "여행",
+     "label": "Priority Pass",
+     "place": "전 세계 PP 라운지",
+     "value": "무료",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "세부 횟수는 상품설명서 기준",
+     "conditions": []
+    },
+    {
+     "group": "여행",
+     "label": "국내외 여행자보험·글로벌 컨시어지",
+     "place": "여행자보험·컨시어지",
+     "value": "무료",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "호텔",
+     "label": "국내 특급호텔 혜택",
+     "place": "국내 특급호텔 발레파킹·식음료·객실",
+     "value": "할인",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "세부 조건은 상품설명서 기준",
+     "conditions": []
+    },
+    {
+     "group": "면세",
+     "label": "대한항공 기내면세점",
+     "place": "대한항공 기내면세점",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": []
+    }
+   ]
+  }
+ ]
+}
