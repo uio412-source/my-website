@@ -1,0 +1,139 @@
+{
+  "type": "card-terms",
+  "issuer": "우리카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "woori-104154",
+      "queueKey": "woori-104154",
+      "name": "카드의정석2 MILE&POINT",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104154",
+      "termsUrl": null,
+      "docDate": "2026-08-26",
+      "annualFee": [
+        {"brand": "Mastercard", "amount": 75000},
+        {"brand": "국내전용", "amount": 75000}
+      ],
+      "brands": ["Mastercard", "국내전용"],
+      "minimumSpend": 500000,
+      "spendBasis": "전월 1일~말일 카드별 국내외 가맹점 이용실적(매출 승인일 기준)",
+      "grace": "카드 수령(사용)등록일과 사용개시일 중 빠른 날부터 다음 달 말일까지 실적 조건 미충족 시에도 적립 서비스 제공",
+      "spendExclusions": [
+        "무이자할부금액",
+        "정부지원금(보육료·유치원보조비·바우처)",
+        "아파트 관리비",
+        "LH·SH·전북개발공사 등 공공임대료·부동산임대료",
+        "대학(대학원) 등록금",
+        "국세·지방세·관세·공공요금",
+        "상품권·선불카드·기프트카드 구매 및 충전",
+        "교통카드 구매·충전, 고속버스 요금",
+        "각종 수수료와 이자, 연회비, 단기·장기카드대출, 매출취소",
+        "신차구매금액·의약품 전용몰"
+      ],
+      "benefitExclusions": [
+        "무이자할부금액",
+        "정부지원금·아파트 관리비·공공임대료",
+        "대학 등록금, 국세·지방세·공공요금",
+        "상품권·선불카드·기프트카드 구매·충전",
+        "교통카드 충전, 고속버스 요금, 신차구매금액",
+        "다른 프로모션이 적용된 매출"
+      ],
+      "benefits": [
+        {
+          "group": "마일리지",
+          "label": "국내 기본적립",
+          "place": "국내 가맹점",
+          "value": "1,500원당 1마일",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "tiers": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "월 적립한도 없음, 전월 실적 조건 없음",
+          "conditions": ["SKYPASS 마일리지로 적립", "결제일 D+3 영업일 이내 적립"]
+        },
+        {
+          "group": "마일리지",
+          "label": "해외 기본적립",
+          "place": "해외 가맹점",
+          "value": "1,500원당 1마일",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "월 적립한도 없음",
+          "conditions": ["전월 국내외 가맹점 이용금액 50만원 이상"]
+        },
+        {
+          "group": "마일리지",
+          "label": "해외 추가적립",
+          "place": "해외 가맹점",
+          "value": "1,500원당 1마일",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": null,
+          "capScope": "월",
+          "limits": "월 추가 2,000마일(본인+가족 합산), 초과분은 기본 적립만",
+          "conditions": ["전월 국내외 가맹점 이용금액 50만원 이상"]
+        },
+        {
+          "group": "포인트",
+          "label": "포인트 동시적립",
+          "place": "당월 적립 마일리지 전체",
+          "value": "5배",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": 30000,
+          "capScope": "월",
+          "limits": "월 3만 포인트",
+          "conditions": ["우리WON멤버스 회원은 우리WON꿀머니, 비회원은 모아포인트로 적립", "1포인트=1원"]
+        },
+        {
+          "group": "공항",
+          "label": "공항 라운지",
+          "place": "국내외 1,000여개 공항라운지(더라운지)",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": null,
+          "capScope": "연",
+          "limits": "연 2회, 본인+동반 1인(입장 인원 1인당 1회 차감)",
+          "conditions": ["본인카드만 제공", "Mastercard 브랜드만 제공", "더라운지 앱에서 이용권 발급"]
+        },
+        {
+          "group": "공항",
+          "label": "인천공항 주차",
+          "place": "인천국제공항공사 단기·장기 주차장",
+          "value": "10,000원",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": null,
+          "capScope": "월",
+          "limits": "주차요금 5만원 이상 결제 시, 월 1회·연 2회",
+          "conditions": ["오프라인 결제만, 발레파킹·주차대행 요금 제외"]
+        },
+        {
+          "group": "공항",
+          "label": "인천공항 발레파킹",
+          "place": "인천공항 무료 발레파킹(주차비 별도)",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": null,
+          "capScope": "월",
+          "limits": "월 1회·연 2회",
+          "conditions": ["Mastercard 브랜드 선택 서비스로 제공"]
+        }
+      ]
+    }
+  ]
+}
