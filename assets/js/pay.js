@@ -19,7 +19,10 @@
   // 상호 비교용: (주)·띄어쓰기·기호 빼고 소문자 (tools/pay/build.py의 nname과 같은 규칙)
   const norm = (s) => String(s || '').replace(/\(주\)|㈜|주식회사|\(유\)|유한회사/g, '').replace(/[\s\-_·.,'"()[\]{}&/+~!@#*]+/g, '').toLowerCase();
   const STATUS = { '됨': 'ok', '일부': 'part', '예정': 'plan' };
-  const SHORT = { toss: '토스페이', naver: '네이버' };
+  const SHORT = { toss: '토스페이스결제', naver: '네이버페이스사인' };
+  // A QR/barcode listing must not become a face-payment result after renaming.
+  const faceEntry = (b) => b.program !== 'toss' || /페이스페이|페이스결제|얼굴\s*결제/.test(b.method || '');
+  const searchableFace = (b) => faceEntry(b) && b.status !== '예정';
 
   const loadBrands = () => MS.getJSON('brands.json').catch(() => ({ programs: [], brands: [] }));
   const loadMeta = () => MS.getJSON('data/onnuri/meta.json').catch(() => null);
@@ -75,7 +78,7 @@
   async function storesPage() {
     const [meta, bdata] = await Promise.all([loadMeta(), loadBrands()]);
     const programs = bdata.programs || [];
-    const hitsOf = makeMatcher(bdata.brands || []);
+    const hitsOf = makeMatcher((bdata.brands || []).filter(searchableFace));
     if (!meta || !meta.sidos || !meta.sidos.length) {
       $('sub').textContent = '온누리 가맹점';
       $('list').innerHTML = '<div class="wl-rows"><p class="wl-empty" role="status">가맹점 DB 준비 중이에요. 다음 배포 때 채워져요.</p></div>';
@@ -85,7 +88,7 @@
     const checked = (meta.sources.find((s) => s.id === 'onnuri') || {}).checked || meta.built;
     const onv = (meta.sources.find((s) => s.id === 'onnuri') || {}).fileDate;
     $('sub').textContent = `온누리 가맹점 ${num(meta.total)}곳${onv ? ` · 원본 ${ymd(onv)}판` : ''} · ${ymd(checked)} 확인`;
-    $('foot').innerHTML = sourcesLine(meta) + ` · <a href="brands.html">토스·네이버 브랜드 출처</a>`;
+    $('foot').innerHTML = sourcesLine(meta) + ` · <a href="brands.html">토스페이스결제·네이버페이스사인 출처</a>`;
 
     const sidoIds = meta.sidos.map((s) => s.id);
     const hashCombo = () => (['toss', 'naver'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'all');
@@ -145,11 +148,11 @@
       const comboN = count('combo', (s) => 'all');
       const progN = {};
       for (const s of rows) if (pass(s, 'combo')) for (const p of new Set(s.brands.map((h) => h.b.program))) progN[p] = (progN[p] || 0) + 1;
-      $('combo').innerHTML = [['all', '온누리 전체', comboN.all || 0], ...programs.map((p) => [p.id, `+ ${p.short || p.name}`, progN[p.id] || 0])]
+      $('combo').innerHTML = [['all', '온누리 전체', comboN.all || 0], ...programs.map((p) => [p.id, SHORT[p.id] || p.short || p.name, progN[p.id] || 0])]
         .map(([id, label, n]) => `<button type="button" role="tab" data-id="${id}" aria-selected="${id === state.combo}">${esc(label)}<span>${num(n)}</span></button>`).join('');
       const prog = programs.find((p) => p.id === state.combo);
       $('note').hidden = !prog;
-      if (prog) $('note').innerHTML = `매장·시장은 공개 글·보도로 확인한 곳, 브랜드는 상호에 이름이 든 곳 · 매장마다 다를 수 있어 지도에서 확인 · <a href="brands.html#${prog.id}">목록</a>`;
+      if (prog) $('note').innerHTML = `얼굴결제 확인 매장과 동일 브랜드 후보예요. 매장별 지원 여부는 앱이나 지도에서 확인 · <a href="brands.html#${prog.id}">목록</a>`;
 
       // 필터 (지역은 시도 고르기 + 시군구, 업종, 상품권 종류)
       const sggN = count('sgg', (s) => s.sgg);
@@ -169,7 +172,7 @@
       if (prog) list.sort((a, b) => (statusRank(a, prog.id) - statusRank(b, prog.id)));
       const shown = list.slice(0, state.limit);
       const head = `<div class="wl-block-head">${esc(sido ? sido.name : '')}${state.sgg !== 'all' ? ' ' + esc(state.sgg) : ''}${state.cat !== 'all' ? ' · ' + esc(state.cat === '미확인' ? '업종 미확인' : state.cat) : ''}<span>${num(list.length)}곳</span></div>`;
-      const empty = prog ? `이 조건에서 ${esc(prog.name)} 되는 곳은 아직 못 찾았어요. <a href="brands.html#${prog.id}">목록 보기</a>` : '조건에 맞는 가맹점이 없어요.';
+      const empty = prog ? `이 조건에서 ${esc(SHORT[prog.id] || prog.name)} 되는 곳은 아직 못 찾았어요. <a href="brands.html#${prog.id}">목록 보기</a>` : '조건에 맞는 가맹점이 없어요.';
       $('list').innerHTML = head + (list.length ? `<div class="wl-rows">${shown.map(row).join('')}</div>` +
         (list.length > shown.length ? `<button type="button" class="py-more" data-more="1">${num(Math.min(50, list.length - shown.length))}곳 더 보기 <span>(남은 ${num(list.length - shown.length)}곳)</span></button>` : '')
         : `<div class="wl-rows"><p class="wl-empty">${empty}</p></div>`);
@@ -184,8 +187,8 @@
       if (s.digital) tags.push('<span>디지털</span>');
       for (const h of s.brands) {
         const b = h.b, who = SHORT[b.program] || b.program;
-        const label = h.kind === 'store' ? `${who} 매장 확인` : h.kind === 'market' ? `${who} 시장` : `${who} ${b.status}`;
-        tags.push(`<span class="py-b ${h.kind === 'brand' ? STATUS[b.status] || '' : 'ok'}" title="${esc(b.name)} · ${esc(b.scope || '')}">${esc(label)}</span>`);
+        const label = h.kind === 'store' ? `${who} 매장 확인` : h.kind === 'market' ? `${who} 시장` : `${who} 브랜드 후보`;
+        tags.push(`<span class="py-b ${h.kind === 'brand' ? 'part' : 'ok'}" title="${esc(b.name)} · ${esc(b.scope || '')}">${esc(label)}</span>`);
       }
       return `<article class="wl-row py-row">
         ${catTile(s)}
@@ -235,7 +238,7 @@
   // ======================= 브랜드 =======================
   async function brandsPage() {
     const [meta, bdata] = await Promise.all([loadMeta(), loadBrands()]);
-    const programs = bdata.programs || [], brands = bdata.brands || [];
+    const programs = bdata.programs || [], brands = (bdata.brands || []).filter(faceEntry);
     const KIND = [['store', '매장'], ['market', '시장'], ['brand', '브랜드'], ['place', '장소']];
     const cnt = (k) => brands.filter((b) => (b.kind || 'brand') === k).length;
     $('sub').textContent = KIND.map(([k, n]) => (cnt(k) ? `${n} ${cnt(k)}` : '')).filter(Boolean).join(' · ') + (bdata.checked ? ` · ${ymd(bdata.checked)} 확인` : '');
@@ -245,6 +248,7 @@
       const kind = b.kind || 'brand';
       const tile = kind === 'store' ? '매장' : kind === 'market' ? '시장' : kind === 'place' ? '장소' : b.name.slice(0, 2);
       const where = [b.sido, b.sgg, b.market !== b.name ? b.market : ''].filter(Boolean).join(' ');
+      const status = p.id === 'toss' && b.status === '됨' && /바코드|QR/.test(b.method || '') ? '일부' : b.status;
       return `<article class="wl-row py-brow">
           <span class="tile" data-tone="${kind === 'brand' ? (p.id === 'toss' ? 1 : 3) : kind === 'place' ? 3 : 2}" data-len="${Math.min(4, tile.length)}" aria-hidden="true">${esc(tile)}</span>
           <div class="py-body">
@@ -253,7 +257,7 @@
             <div class="py-addr">${[b.method, b.scope, b.date].filter(Boolean).map(esc).join(' · ')}</div>
           </div>
           <div class="py-side">
-            <span class="py-st ${STATUS[b.status] || ''}">${esc(b.status)}</span>
+            <span class="py-st ${STATUS[status] || ''}">${esc(status)}</span>
             ${b.onnuri ? `<span class="py-st ${ON[b.onnuri] || ''}">온누리 ${esc(b.onnuri)}</span>` : ''}
             ${b.src ? `<a href="${esc(b.src)}" target="_blank" rel="noopener" title="${esc(b.srcTitle || '출처')}">출처 ↗</a>` : ''}
           </div>
@@ -263,9 +267,9 @@
       const mine = brands.filter((b) => b.program === p.id);
       const groups = KIND.map(([k, n]) => [n, mine.filter((b) => (b.kind || 'brand') === k).sort((a, b) => (ORDER[a.status] ?? 3) - (ORDER[b.status] ?? 3))]).filter(([, l]) => l.length);
       return `<section class="py-prog" id="${esc(p.id)}">
-        <h2>${esc(p.name)}</h2>
+        <h2>${esc(SHORT[p.id] || p.name)}</h2>
         <dl class="py-facts">
-          <div><dt>결제</dt><dd>${esc(p.how)}${p.howSrc ? ` · <a href="${esc(p.howSrc)}" target="_blank" rel="noopener">근거 ↗</a>` : ''}</dd></div>
+          <div><dt>결제</dt><dd>${esc(p.id === 'toss' ? '토스 프론트 단말기에서 얼굴 인식으로 결제해요. 토스페이 QR·바코드와 별개예요.' : p.how)}${p.howSrc ? ` · <a href="${esc(p.howSrc)}" target="_blank" rel="noopener">근거 ↗</a>` : ''}</dd></div>
           <div><dt>매장 찾기</dt><dd>${esc(p.find)}${p.url ? ` · <a href="${esc(p.url)}" target="_blank" rel="noopener">공식 안내 ↗</a>` : ''}</dd></div>
         </dl>
         ${groups.length ? groups.map(([n, l]) => `<h3 class="py-kind">${esc(n)} <span>${l.length}</span></h3><div class="wl-rows">${l.map((b) => item(b, p)).join('')}</div>`).join('')
@@ -287,17 +291,18 @@
     const kst = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
     const items = ((d && d.items) || []).filter((x) => (!x.until || x.until >= kst) && (!x.from || x.from <= kst));
     if (!items.length) { box.hidden = true; return; }
-    const LABEL = { onnuri: '온누리', naver: '네이버페이', toss: '토스페이', combo: '같이 쓰기' };
+    const LABEL = { onnuri: '온누리', ...SHORT, combo: '같이 쓰기' };
     const dday = (x) => {
       if (!x.until) return x.untilText || '';
       const n = Math.round((Date.parse(x.until) - Date.parse(kst)) / 864e5);
       const left = n <= 0 ? '오늘까지' : `D-${n}`;
       return `${x.untilText || ymd(x.until) + '까지'} · ${left}`;
     };
+    const promoTitle = (text) => String(text ?? '').replace(/네이버(?:페이)?\s*페이스사인/g, SHORT.naver).replace(/토스\s*페이스페이/g, SHORT.toss);
     box.innerHTML = items.map((x, k) => `<div class="py-promo-item" data-p="${esc(x.program)}" aria-hidden="${k ? 'true' : 'false'}">
         <span class="py-promo-rate">${esc(x.rate)}</span>
         <div class="py-promo-body">
-          <div class="py-promo-t"><small>${esc(LABEL[x.program] || '')}</small>${x.link ? `<a href="${esc(x.link)}">${esc(x.title)}</a>` : `<b>${esc(x.title)}</b>`}</div>
+          <div class="py-promo-t"><small>${esc(LABEL[x.program] || '')}</small>${x.link ? `<a href="${esc(x.link)}">${esc(promoTitle(x.title))}</a>` : `<b>${esc(promoTitle(x.title))}</b>`}</div>
           <div class="py-promo-d">${esc(x.detail)}</div>
           <div class="py-promo-m">${[dday(x) && esc(dday(x)), x.src && `<a href="${esc(x.src)}" target="_blank" rel="noopener" title="${esc(x.srcTitle || '출처')}">출처 ↗</a>`].filter(Boolean).join(' · ')}</div>
         </div>

@@ -1,4 +1,4 @@
-# my-website — Mr. Stocks · Mr.Cards & Pay · Mr. Hotels · Mr. Travel · Deal
+# my-website — Mr. Stocks · Mr.Cards & Pay · Mr. Hotels · Mr. Travel · Mr. Deal
 
 카드·주식·호텔·여행 정보를 한 저장소에서 만드는 정적 웹사이트입니다(HTML/CSS/JS + Mr.Cards & Pay만 React/Vite). `main` 브랜치에 merge되면 **GitHub Pages로 자동 배포**됩니다.
 
@@ -20,7 +20,7 @@
 | **Mr. Travel** | `/travel/index.html` | 카드사 해외·여행 혜택(공통·나라별·트래블카드) | `travel/benefits.json` (배포 때 `tools/travel/benefits.py`) |
 | | `/travel/places.html` | 세계지도 나라별 성수기·항공권·호텔 시세 | `travel/places.json`, `travel/world.json` |
 | | `/travel/prep.html` | 여행준비 5단계(항공권·호텔·이동·면세점·라운지) | `travel/prep.json` (배포 때 `tools/travel/prep.py`) |
-| **Deal** | `/pay/` | 온누리 가맹점(지역·업종·품목 검색) + 토스페이·네이버페이 페이스사인 브랜드 겹쳐 보기 | `pay/data/onnuri/*.json` (배포 때 `tools/pay/build.py`, 원본 새 판은 매월 초 확인) |
+| **Mr. Deal** | `/pay/` | 상품권 판매 일정·할인율, 온누리 가맹점 검색, 토스페이스결제·네이버페이스사인 후보 조회 | `pay/data/onnuri/*.json` (배포 때 `tools/pay/build.py`, 원본 새 판은 매월 초 확인) |
 | | `/pay/hot-deals.html` | 핫딜알림: 상품명·최종가·구매 링크·요약 | `pay/hot-deals.json` ([Grok 운영 규칙](docs/hot-deals.md)) |
 | | `/pay/brands.html` | 온누리 화면에서 이어지는 브랜드·장소 상세 | `pay/brands.json` |
 

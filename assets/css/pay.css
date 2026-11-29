@@ -165,3 +165,21 @@
   .py-hot-buy a { grid-column: 2; grid-row: 1; margin-top: 0; }
   .py-hot-buy p { grid-column: 1 / -1; }
 }
+
+/* 온누리·서울사랑 상품권 공식 판매 안내 */
+.py .py-vouchers { margin: 12px 0 14px; }
+.py-voucher-head { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; margin: 0 2px 6px; }
+.py-voucher-head h2 { margin: 0; font-size: .88rem; }
+.py-voucher-head span { color: var(--color-muted); font-size: .72rem; }
+.py-voucher-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; list-style: none; padding: 0; margin: 0; }
+.py-voucher-card { min-width: 0; padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-bg-alt); }
+.py-voucher-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 7px; }
+.py-voucher-card h3 { margin: 0; font-size: .83rem; }
+.py-voucher-card p { margin: 4px 0 0; overflow-wrap: anywhere; color: var(--color-muted); font-size: .75rem; }
+.py-voucher-card .py-voucher-schedule { color: var(--color-text); font-weight: 700; }
+.py-voucher-discount { display: inline-flex; background: color-mix(in srgb, var(--color-primary) 9%, var(--color-bg)); color: var(--color-primary); border-radius: 5px; padding: 1px 5px; font-size: .69rem; font-weight: 750; }
+.py-voucher-source { display: inline-flex; align-items: center; min-height: 30px; margin-top: 2px; color: var(--color-primary); font-size: .72rem; font-weight: 700; text-underline-offset: 3px; }
+@media (max-width: 540px) {
+  .py-voucher-list { grid-template-columns: 1fr; gap: 6px; }
+  .py-voucher-card { padding: 8px 10px; }
+}

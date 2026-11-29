@@ -11,7 +11,7 @@ MS.getJSON = (url) => {
 };
 
 (() => {
-// Mr. Hotels·Mr. Travel·Deal 같은 하위 사이트는 <html data-site="hotels|travel|pay">이고 폴더 한 단계 아래에 있음
+// Mr. Hotels·Mr. Travel·Mr. Deal 같은 하위 사이트는 <html data-site="hotels|travel|pay">이고 폴더 한 단계 아래에 있음
 const subSite = document.documentElement.dataset.site || "";
 const isHotels = subSite !== ""; // 종목 데이터 배지·새로고침 버튼은 Mr. Stocks에서만
 const siteRoot = subSite ? "../" : "";
@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `<a href="${siteRoot}paymorevent/"><b>Mr.<span>Cards &amp; Pay</span></b><small>카드상품 · 이벤트 · 내 혜택</small></a>` +
     `<a href="${siteRoot}hotels/"${subSite === "hotels" ? ' aria-current="true"' : ""}><b>Mr. <span>Hotels</span></b><small>호텔 지도 · 등급표 · 이벤트 · 발레파킹</small></a>` +
     `<a href="${siteRoot}travel/"${subSite === "travel" ? ' aria-current="true"' : ""}><b>Mr. <span>Travel</span></b><small>해외여행 혜택 · 여행지 · 여행준비</small></a>` +
-    `<a href="${siteRoot}pay/"${subSite === "pay" ? ' aria-current="true"' : ""}><b><span>Deal</span></b><small>온누리 · 핫딜알림</small></a>` +
+    `<a href="${siteRoot}pay/"${subSite === "pay" ? ' aria-current="true"' : ""}><b>Mr. <span>Deal</span></b><small>온누리 · 핫딜알림</small></a>` +
     "</div>";
   box.prepend(logo);
   const btn = box.querySelector(".site-switch-btn");

@@ -56,7 +56,7 @@ function SiteSwitch() {
     </button>
     {open && <div className="site-switch-menu">
       {SITES.map(site => <a key={site.id} href={site.href()} aria-current={site.id === 'cards' ? 'true' : undefined}>
-        <b>{site.id === 'pay' ? '' : site.id === 'cards' ? 'Mr.' : 'Mr. '}<span>{site.name}</span></b><small>{site.desc}</small>
+        <b>{site.id === 'cards' ? 'Mr.' : 'Mr. '}<span>{site.name}</span></b><small>{site.desc}</small>
       </a>)}
     </div>}
   </div>;

@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#11151c" media="(prefers-color-scheme: dark)">
-  <title>온누리 가맹점 찾기 | Deal</title>
-  <meta name="description" content="내 동네 온누리상품권 가맹점을 업종·시장·품목으로 찾고, 토스페이·네이버페이 얼굴결제도 되는 브랜드 매장을 함께 보세요.">
+  <title>온누리 가맹점 찾기 | Mr. Deal</title>
+  <meta name="description" content="내 동네 온누리상품권 가맹점을 업종·시장·품목으로 찾고, 토스페이스결제·네이버페이스사인도 되는 브랜드 매장을 함께 보세요.">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Deal">
-  <meta property="og:title" content="온누리 가맹점 찾기 | Deal">
-  <meta property="og:description" content="내 동네 온누리상품권 가맹점을 업종·시장·품목으로 찾고, 토스페이·네이버페이 얼굴결제도 되는 브랜드 매장을 함께 보세요.">
+  <meta property="og:site_name" content="Mr. Deal">
+  <meta property="og:title" content="온누리 가맹점 찾기 | Mr. Deal">
+  <meta property="og:description" content="내 동네 온누리상품권 가맹점을 업종·시장·품목으로 찾고, 토스페이스결제·네이버페이스사인도 되는 브랜드 매장을 함께 보세요.">
   <meta property="og:url" content="https://uio412-source.github.io/my-website/pay/">
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/portfolio.css">
@@ -21,7 +21,7 @@
 <body data-page="stores">
   <header class="site-header">
     <div class="container">
-      <a class="logo" href="./"><span>Deal</span></a>
+      <a class="logo" href="./">Mr. <span>Deal</span></a>
       <div class="head-right">
       <nav class="nav" aria-label="메인 메뉴">
         <ul>
@@ -46,6 +46,16 @@
         </div>
       </div>
       <div class="py-promo" id="py-promo" role="region" aria-roledescription="혜택 배너" aria-label="할인·적립 혜택 · 누르면 다음" tabindex="0" hidden></div>
+      <section class="py-vouchers" aria-labelledby="py-voucher-heading" aria-live="polite">
+        <div class="py-voucher-head">
+          <h2 id="py-voucher-heading">상품권 판매 일정</h2>
+          <span id="py-voucher-checked"></span>
+        </div>
+        <ul id="py-voucher-list" class="py-voucher-list">
+          <li class="py-voucher-card"><h3>온누리상품권</h3><p>다음 일정 미확인</p></li>
+          <li class="py-voucher-card"><h3>서울사랑상품권</h3><p>다음 일정 미확인</p></li>
+        </ul>
+      </section>
       <div class="wl-tabs py-combo" id="py-combo" role="tablist" aria-label="같이 되는 결제"></div>
       <p class="py-note" id="py-note" hidden></p>
       <label class="py-search">
@@ -55,7 +65,7 @@
       <div class="py-filters" id="py-filters"></div>
       <div id="py-list"><div class="wl-rows"><p class="wl-empty" role="status">불러오는 중…</p></div></div>
       <p class="py-foot" id="py-foot"></p>
-      <p class="py-foot"><a href="brands.html">토스페이·네이버페이 결제 브랜드 안내</a></p>
+      <p class="py-foot"><a href="brands.html">토스페이스결제·네이버페이스사인 브랜드 안내</a></p>
     </div>
   </main>
 
@@ -65,5 +75,6 @@
   </nav>
   <script src="../assets/js/main.js"></script>
   <script src="../assets/js/pay.js"></script>
+  <script type="module" src="../assets/js/voucher-sales.js"></script>
 </body>
 </html>
