@@ -1,0 +1,117 @@
+{
+  "type": "card-terms",
+  "issuer": "우리카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "woori-500053",
+      "queueKey": "woori-500053",
+      "name": "카드의정석2 T-WON 체크",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500053",
+      "termsUrl": null,
+      "docDate": "2026-08-13",
+      "annualFee": [
+        {"brand": "Mastercard", "amount": 0}
+      ],
+      "brands": ["Mastercard", "국내전용"],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일 카드별 국내외 가맹점 이용실적(매출 승인일 기준)",
+      "grace": "카드 수령(사용)등록일과 사용개시일 중 빠른 날부터 다음 달 말일까지 20만원 이상~50만원 미만 구간 서비스",
+      "spendExclusions": [
+        "무이자할부금액",
+        "정부지원금(보육료·유치원보조비·바우처)",
+        "아파트 관리비, 공공임대료·부동산임대료",
+        "초·중·고 학교 납부금, 대학(대학원) 등록금",
+        "국세·지방세·관세·공공요금",
+        "상품권·선불카드·기프트카드 구매 및 충전, 환금성 업종",
+        "교통카드 구매·충전, 시외·고속버스 요금",
+        "각종 수수료와 이자, 매출취소",
+        "신차구매금액·의약품 전용몰"
+      ],
+      "benefitExclusions": [
+        "백화점·대형마트·할인점·면세점·공항·리조트·기차역 입점·임대 매장",
+        "우리WON페이·네이버페이를 제외한 간편결제로 분류된 결제",
+        "쿠팡 와우 멤버십 및 기타 간편결제(온라인 쇼핑)",
+        "스타벅스카드 구매·충전",
+        "고속·시외·공항버스, 공항철도 직통열차(대중교통)"
+      ],
+      "benefits": [
+        {
+          "group": "SHOPPING",
+          "label": "온라인 쇼핑·간편결제·안경",
+          "place": "쿠팡·무신사·지그재그, 네이버페이·우리WON페이, 안경점 업종",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "tiers": [
+            {"spend": 200000, "cap": 2000},
+            {"spend": 500000, "cap": 4000},
+            {"spend": 700000, "cap": 6000}
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "통합 월 캐시백 한도",
+          "limits": "서비스 구분별 월 한도, 건당 최대 1,000원",
+          "conditions": ["쿠팡은 일반결제·쿠페이 결제만", "무신사·지그재그는 공식 앱·홈페이지 결제만", "간편결제는 온라인 업종에서 사용한 경우"]
+        },
+        {
+          "group": "EAT",
+          "label": "커피·배달",
+          "place": "스타벅스 사이렌오더, 배달의민족·쿠팡이츠·B마트·마켓컬리(컬리패스)",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "tiers": [
+            {"spend": 200000, "cap": 2000},
+            {"spend": 500000, "cap": 4000},
+            {"spend": 700000, "cap": 6000}
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "통합 월 캐시백 한도",
+          "limits": "서비스 구분별 월 한도, 건당 최대 1,000원",
+          "conditions": ["스타벅스는 공식 앱 사이렌오더 결제만", "컬리패스는 멤버십 자동납부 건 월 1회"]
+        },
+        {
+          "group": "PLAY",
+          "label": "OTT·공연티켓·어학시험",
+          "place": "넷플릭스·멜론, NOL인터파크티켓·YES24티켓·티켓링크·멜론티켓, TOEIC·OPIc·HSK·TEPS·TOEFL",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "tiers": [
+            {"spend": 200000, "cap": 3000},
+            {"spend": 500000, "cap": 6000},
+            {"spend": 700000, "cap": 9000}
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "통합 월 캐시백 한도",
+          "limits": "서비스 구분별 월 한도, 건당 최대 1,000원",
+          "conditions": ["넷플릭스는 Basic·Standard·Premium 요금제만(광고형 제외)", "공연티켓은 공식 앱·홈페이지 예매만"]
+        },
+        {
+          "group": "LIFE",
+          "label": "대중교통·이동통신·해외",
+          "place": "시내버스·지하철 후불교통, SKT·KT·LG U+·헬로모바일·KTM모바일·U+유모바일, 해외 온·오프라인 가맹점",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "tiers": [
+            {"spend": 200000, "cap": 3000},
+            {"spend": 500000, "cap": 6000},
+            {"spend": 700000, "cap": 9000}
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "통합 월 캐시백 한도",
+          "limits": "서비스 구분별 월 한도, 건당 최대 1,000원",
+          "conditions": ["이동통신은 자동납부 신청 후 결제한 휴대전화 요금만(결합상품 제외)", "해외는 Mastercard 브랜드만"]
+        }
+      ]
+    }
+  ]
+}
