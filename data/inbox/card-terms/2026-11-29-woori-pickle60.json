@@ -1,0 +1,96 @@
+{
+  "type": "card-terms",
+  "issuer": "우리카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "woori-102482",
+      "queueKey": "woori-102482",
+      "name": "카드의정석2 칼퇴 CHECK",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102482",
+      "termsUrl": null,
+      "docDate": "2026-03-13",
+      "annualFee": [
+        {"brand": "Visa", "amount": 0},
+        {"brand": "Mastercard", "amount": 0}
+      ],
+      "brands": ["Visa", "Mastercard", "국내전용"],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 카드별 국내 가맹점 이용실적(매출 승인일 기준)",
+      "spendExclusions": [
+        "무이자할부금액",
+        "정부지원금(보육료·유치원보조비·바우처)",
+        "아파트 관리비·공공임대료·부동산임대료",
+        "대학(대학원) 등록금, 국세·지방세·공공요금",
+        "상품권·선불카드·기프트카드 구매 및 충전",
+        "교통카드 구매·충전(교통 혜택 이용분), 고속버스 요금",
+        "각종 수수료와 이자, 매출취소"
+      ],
+      "benefitExclusions": [
+        "백화점·대형마트·면세점·공항·미군부대·리조트 입점·임대 매장",
+        "상품권·선불카드 구매·충전",
+        "무이자할부금액, 국세·지방세·공과금",
+        "고속·시외·공항버스, 공항철도(대중교통)"
+      ],
+      "benefits": [
+        {
+          "group": "칼퇴(저녁 6~11시)",
+          "label": "음식점·카페·편의점",
+          "place": "음식점·주점 업종, 스타벅스·투썸플레이스·폴바셋·메가MGC커피·컴포즈커피, CU·GS25 등 편의점",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "tiers": [
+            {"spend": 300000, "cap": 10000},
+            {"spend": 600000, "cap": 20000},
+            {"spend": 1200000, "cap": 40000}
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "통합 캐시백 한도",
+          "limits": "칼퇴·갓생·교통 합산 월 한도",
+          "conditions": ["저녁 6~11시 결제 건만", "통합 일 1회, 월 3회/일 3회 제한 있음", "건당 3천원 이상 결제"]
+        },
+        {
+          "group": "갓생",
+          "label": "헬스·뷰티·전자책",
+          "place": "헬스클럽 업종, 올리브영, 밀리의 서재",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "tiers": [
+            {"spend": 300000, "cap": 6000},
+            {"spend": 600000, "cap": 12000},
+            {"spend": 1200000, "cap": 25000}
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "통합 캐시백 한도",
+          "limits": "칼퇴·갓생·교통 합산 월 한도",
+          "conditions": ["헬스 10만원 이상·뷰티 1만원 이상 결제, 전자책 금액 조건 없음", "통합 일 1회·월 1회"]
+        },
+        {
+          "group": "교통",
+          "label": "대중교통·택시·쏘카",
+          "place": "시내버스·지하철, 택시 업종·카카오T(택시), 쏘카(SOCAR)",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "tiers": [
+            {"spend": 300000, "cap": 4000},
+            {"spend": 600000, "cap": 8000},
+            {"spend": 1200000, "cap": 15000}
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "통합 캐시백 한도",
+          "limits": "칼퇴·갓생·교통 합산 월 한도",
+          "conditions": ["통합 일 1회·월 3회", "건당 5,000원 이상 결제"]
+        }
+      ]
+    }
+  ]
+}
