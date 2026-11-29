@@ -167,6 +167,10 @@ class CollectorTests(unittest.TestCase):
 
     def test_parse_posted_price_and_emit_inbox(self):
         self.assertEqual(collect.parse_posted_price("햇반 12개 (9,900원/무료)"), (9900, "KRW"))
+        self.assertEqual(collect.parse_posted_price(
+            "교동식 차돌짬뽕 400g 3팩 (11,900원/네멤무배)",
+            "쿠폰 적용 시 3팩 11,900원, 4팩 구매 기준 팩당 3,725원입니다",
+        ), (11900, "KRW"))
         self.assertEqual(collect.parse_posted_price("월렛 10,000원 (9,600원)"), (9600, "KRW"))
         self.assertEqual(collect.parse_posted_price("1.2만원 특가"), (12000, "KRW"))
         self.assertEqual(collect.parse_posted_price("AirPods $14.99"), (14.99, "USD"))

@@ -375,22 +375,26 @@ POST_ID_RE = re.compile(r"(?:[?&]no=|/read/|/economy/|/f/)([1-9][0-9]*)")
 INBOX_DIR = Path(__file__).resolve().parents[2] / "data" / "inbox" / "hot-deals"
 
 
-def parse_posted_price(title: str, summary: str = "") -> tuple[int | float, str] | None:
-    """Best-effort posted price from a community title. Last explicit amount wins."""
-    blob = f"{title} {summary}"
+def _amounts(text: str) -> list[tuple[int | float, str]]:
     found: list[tuple[int | float, str]] = []
-    for match in MAN_RE.finditer(blob):
+    for match in MAN_RE.finditer(text or ""):
         found.append((int(round(float(match.group(1)) * 10_000)), "KRW"))
-    for match in WON_RE.finditer(blob):
+    for match in WON_RE.finditer(text or ""):
         found.append((int(match.group(1).replace(",", "")), "KRW"))
-    for match in USD_RE.finditer(blob):
+    for match in USD_RE.finditer(text or ""):
         raw = (match.group(1) or match.group(2) or "").replace(",", "")
         amount = float(raw) if "." in raw else int(raw)
         found.append((amount, "USD"))
-    for match in EUR_RE.finditer(blob):
+    for match in EUR_RE.finditer(text or ""):
         raw = (match.group(1) or match.group(2) or "").replace(",", "")
         amount = float(raw) if "." in raw else int(raw)
         found.append((amount, "EUR"))
+    return found
+
+
+def parse_posted_price(title: str, summary: str = "") -> tuple[int | float, str] | None:
+    """Best-effort posted price. Amounts in the title win over the body."""
+    found = _amounts(title) or _amounts(summary)
     if not found:
         return None
     price, currency = found[-1]
@@ -505,6 +509,10 @@ def emit_inbox(doc: dict, *, inbox_dir: Path | None = None, prefer_domestic: boo
             skipped_overseas += 1
             continue
         title = candidate.get("title") or ""
+        blob = f"{title} {candidate.get('summary') or ''}"
+        if prefer_domestic and re.search(r"아마존|amazon\s*us|amazonus|해외\s*직구", blob, re.I):
+            skipped_overseas += 1
+            continue
         if hot_deals.is_game_deal(title, candidate.get("summary") or "", " ".join(candidate.get("merchantUrls") or [])):
             skipped_game += 1
             continue
