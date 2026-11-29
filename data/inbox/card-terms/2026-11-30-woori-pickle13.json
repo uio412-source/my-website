@@ -1,0 +1,128 @@
+{
+ "type": "card-terms",
+ "issuer": "우리카드",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": null,
+   "queueKey": "woori-101655",
+   "name": "NU Biz",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=101655",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/9/9/b115cb0a-0edb-4fa2-8cd8-8c177ac925dc.pdf",
+   "docDate": "2026-08-12",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    },
+    {
+     "brand": "Visa",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard",
+    "Visa"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 이용실적(매출 승인일 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "백화점·대형마트 입점 점포"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "백화점·대형마트 입점 점포"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "BASIC KIT",
+     "label": "기본 적립",
+     "place": "국내외 전 가맹점",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "개인사업자 대상 카드"
+     ]
+    },
+    {
+     "group": "OWNER",
+     "label": "해외·외식·온라인쇼핑·대형마트",
+     "place": "해외 온·오프라인, 배민·쿠팡이츠, 쿠팡·11번가·G마켓·옥션·롯데홈쇼핑·티몬·SSG.COM·인터파크, 이마트·롯데마트·홈플러스·트레이더스",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "OWNER 영역"
+     ]
+    },
+    {
+     "group": "OPERATION",
+     "label": "렌탈·정기결제",
+     "place": "렌탈·정기결제 가맹점",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "OPERATION 영역"
+     ]
+    },
+    {
+     "group": "PREMIUM",
+     "label": "캐시노트·공항라운지·Win-Tax",
+     "place": "캐시노트 고급형, 국내외 공항라운지, Win-Tax 세무 서비스",
+     "value": "20%·무료",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1회",
+     "conditions": [
+      "캐시노트 고급형 정기결제 20%(월 1회)",
+      "공항라운지 무료"
+     ]
+    }
+   ]
+  }
+ ]
+}
