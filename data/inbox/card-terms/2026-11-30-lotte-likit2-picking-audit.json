@@ -1,0 +1,93 @@
+{
+  "type": "card-terms",
+  "issuer": "롯데카드",
+  "collectedAt": "2026-11-30",
+  "collector": "Dot",
+  "cards": [
+    {
+      "cardId": null,
+      "queueKey": "lotte-P15835-A15835",
+      "name": "LOCA LIKIT 2.0",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15835-A15835",
+      "termsUrl": null,
+      "docDate": "2026-04-15",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "Amex",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard",
+        "Amex"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "국내외 적격 결제 할인에 전월실적 조건 없음",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [
+        "국세",
+        "지방세",
+        "건강보험",
+        "국민연금",
+        "고용보험",
+        "산재보험",
+        "공과금",
+        "아파트관리비",
+        "상품권 구매",
+        "선불카드 구매·충전",
+        "포인트 충전",
+        "무이자할부 결제",
+        "대중교통"
+      ],
+      "benefits": [
+        {
+          "label": "국내 할인",
+          "place": "국내 가맹점",
+          "value": "1.2%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "실적·한도 조건 없음"
+          ]
+        },
+        {
+          "label": "해외 할인",
+          "place": "해외 가맹점",
+          "value": "2.0%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "전월실적·할인한도 없음",
+            "국내외 겸용 카드의 해외 가맹점 승인만, 해외 이용 수수료 별도",
+            "국내 가맹점 번호로 승인되면 국내 1.2% 적용"
+          ]
+        },
+        {
+          "label": "무이자 할부",
+          "place": "국내 가맹점",
+          "value": "2~3개월 무이자",
+          "valueType": "면제",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        }
+      ]
+    }
+  ]
+}

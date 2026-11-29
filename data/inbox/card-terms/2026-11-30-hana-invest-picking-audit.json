@@ -1,0 +1,137 @@
+{
+  "type": "card-terms",
+  "issuer": "하나카드",
+  "collectedAt": "2026-11-30",
+  "collector": "Dot",
+  "cards": [
+    {
+      "cardId": "hana-16937",
+      "queueKey": "hana-16937",
+      "name": "하나증권 캐시백 투자 카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16937",
+      "termsUrl": "https://m.hanacard.co.kr/leaflet/14/14430_20251224.pdf",
+      "docDate": "2025-12-24",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 15000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 15000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일(승인 시점) 국내외 일시불·할부",
+      "grace": "최초 카드 사용등록일부터 다음 달 말일까지 30만원 기준 적용",
+      "spendExclusions": [
+        "국세",
+        "지방세",
+        "공과금(인터넷·모바일 납부 포함)",
+        "수도·전기요금",
+        "도시가스",
+        "아파트관리비",
+        "4대보험료",
+        "스쿨뱅킹·학교 납입금",
+        "대학(원) 등록금",
+        "상품권·기프트카드 구매",
+        "선불카드·하나머니 등 선불 충전",
+        "부동산 임대료"
+      ],
+      "benefitExclusions": [
+        "국세",
+        "지방세",
+        "공과금(인터넷·모바일 납부 포함)",
+        "수도·전기요금",
+        "도시가스",
+        "아파트관리비",
+        "4대보험료",
+        "스쿨뱅킹·학교 납입금",
+        "대학(원) 등록금",
+        "상품권·기프트카드 구매",
+        "선불카드·하나머니 등 선불 충전",
+        "부동산 임대료",
+        "무이자·부분무이자 할부 이용금액",
+        "대형시설 입점·임대매장(베이커리·커피)",
+        "상설·임대매장(백화점)"
+      ],
+      "benefits": [
+        {
+          "group": null,
+          "label": "기본 캐시백",
+          "place": "국내외 가맹점(아래 캐시백 받은 매출 제외)",
+          "value": "1%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "cap": 100000,
+          "capScope": "월",
+          "shared": null,
+          "limits": null,
+          "conditions": [
+            "결제계좌 하나증권, 다음 달 5일 이내 입금"
+          ]
+        },
+        {
+          "group": null,
+          "label": "백화점",
+          "place": "롯데·현대·신세계백화점(오프라인)",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "cap": 10000,
+          "capScope": "월",
+          "shared": null,
+          "limits": null,
+          "conditions": [
+            "한도 초과분은 1%"
+          ]
+        },
+        {
+          "group": null,
+          "label": "베이커리",
+          "place": "파리바게뜨·뚜레쥬르(오프라인)",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "cap": 10000,
+          "capScope": "월",
+          "shared": null,
+          "limits": null,
+          "conditions": []
+        },
+        {
+          "group": null,
+          "label": "커피",
+          "place": "스타벅스",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "cap": 10000,
+          "capScope": "월",
+          "shared": null,
+          "limits": null,
+          "conditions": []
+        },
+        {
+          "group": null,
+          "label": "대중교통",
+          "place": "버스·지하철(후불교통, 시외·고속버스 제외)",
+          "value": "10%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "cap": 10000,
+          "capScope": "월",
+          "shared": null,
+          "limits": null,
+          "conditions": []
+        }
+      ]
+    }
+  ]
+}
