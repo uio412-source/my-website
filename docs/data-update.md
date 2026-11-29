@@ -1,5 +1,7 @@
 # 데이터 수집 표준 작업 (Mr. Cards · Mr. Hotels · Mr. Travel)
 
+Deal 핫딜알림은 카드/여행 대기열과 별개입니다. Grok 담당 수집 규칙과 `data/inbox/hot-deals/` 양식은 [핫딜알림 수집 규칙](hot-deals.md)을 따릅니다.
+
 외부 AI(ChatGPT 예약 작업, Codex 등)나 사람이 카드·호텔·여행 데이터를 모아 올 때 따르는 **유일한** 방법입니다.
 
 - 큰 DB 파일(`paymorevent/data/*.json`, `cards.json.gz`, `hotels/*.json`, `travel/*.json`)은 **절대 직접 고치지 않습니다.**

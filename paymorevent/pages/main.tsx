@@ -29,7 +29,7 @@ function Status({message}: {message: string}) {
     <SiteHeader />
     <main className="mc-main mc-detail">
       <p className="mc-empty" role="status">{message}</p>
-      <a className="mc-back" href={sitePath()}>← Mr. Cards 홈으로</a>
+      <a className="mc-back" href={sitePath()}>← Mr.Cards &amp; Pay 홈으로</a>
     </main>
     <SiteFooter />
   </div>;
@@ -47,7 +47,7 @@ function Detail({kind, id}: {kind: 'cards' | 'events'; id: string}) {
         if (!mounted) return;
         setData({cards, card, events});
         const name = card?.name ?? events.find(event => event.id === id)?.title;
-        if (name) document.title = `${name} | Mr. Cards`;
+        if (name) document.title = `${name} | Mr.Cards & Pay`;
       })
       .catch(() => { if (mounted) setFailed(true); });
     return () => { mounted = false; };

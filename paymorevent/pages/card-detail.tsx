@@ -104,7 +104,7 @@ function CardShare({title, id}: {title: string; id: string}) {
     setManual('');
     if (typeof navigator.share !== 'function') return copy(true);
     try {
-      await navigator.share({title: title + ' | Mr. Cards', url: cardUrl()});
+      await navigator.share({title: title + ' | Mr.Cards & Pay', url: cardUrl()});
     } catch (error) {
       if (!(error instanceof DOMException && error.name === 'AbortError')) await copy(true);
     }
