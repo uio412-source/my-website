@@ -66,7 +66,7 @@
    "cardType": "credit",
    "status": "active",
    "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MMBES",
-   "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03227",
+   "termsUrl": "https://www.hyundaicard.com/upload/card/T_A3W-20260319-1715-01_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_MB_M%20E-seller_V2_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf",
    "docDate": "2025-07-23",
    "annualFee": [
     {
@@ -91,20 +91,26 @@
     {
      "label": "국내외 가맹점",
      "place": "국내외 가맹점",
-     "value": "1.5%",
-     "valueType": "할인",
+     "value": "1.5% M포인트",
+     "valueType": "적립",
      "minimumSpend": 500000,
      "cap": null,
-     "capScope": null
+     "capScope": null,
+     "limits": "적립 한도 없음"
     },
     {
      "label": "사업성 경비",
-     "place": "사업성 경비 영역",
-     "value": "5%",
+     "place": "지정 온라인몰·해외 가맹점·네이버 비즈머니, 전기·도시가스, 4대보험",
+     "value": "5% M포인트",
      "valueType": "적립",
      "minimumSpend": 1000000,
      "cap": null,
-     "capScope": null
+     "capScope": null,
+     "shared": "지정점·본인과 가족 합산 월 2만 M포인트",
+     "limits": "공유 월 2만 M포인트, 초과 기본 1.5%",
+     "conditions": [
+      "추가 적립과 기본 적립은 중복되지 않음"
+     ]
     }
    ]
   },
@@ -115,7 +121,7 @@
    "cardType": "credit",
    "status": "active",
    "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MMBFB",
-   "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03221",
+   "termsUrl": "https://www.hyundaicard.com/upload/card/T_A3W-20260319-1715-01_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_MB_M%20FNB_V2_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf",
    "docDate": "2025-07-23",
    "annualFee": [
     {
@@ -140,20 +146,26 @@
     {
      "label": "국내외 가맹점",
      "place": "국내외 가맹점",
-     "value": "1.5%",
-     "valueType": "할인",
+     "value": "1.5% M포인트",
+     "valueType": "적립",
      "minimumSpend": 500000,
      "cap": null,
-     "capScope": null
+     "capScope": null,
+     "limits": "적립 한도 없음"
     },
     {
      "label": "사업성 경비",
-     "place": "사업성 경비 영역",
-     "value": "5%",
+     "place": "지정 오프라인 대형마트·슈퍼마켓, 전기·도시가스, 4대보험",
+     "value": "5% M포인트",
      "valueType": "적립",
      "minimumSpend": 1000000,
      "cap": null,
-     "capScope": null
+     "capScope": null,
+     "shared": "지정점·본인과 가족 합산 월 2만 M포인트",
+     "limits": "공유 월 2만 M포인트, 초과 기본 1.5%",
+     "conditions": [
+      "추가 적립과 기본 적립은 중복되지 않음"
+     ]
     }
    ]
   },
