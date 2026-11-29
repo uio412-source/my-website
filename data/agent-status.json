@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-29T15:12:30+09:00",
+  "generatedAt": "2026-11-29T15:18:17+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
-  "prFresh": false,
+  "prFresh": true,
   "agents": {
     "ChatGPT": {
       "noteFile": "data/agent-notes/chatgpt.json",
@@ -10,10 +10,10 @@
       "updatedAt": "2026-11-25T19:40:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 489,
-        "title": "fix: 현대 MY BUSINESS M 3종 월 2만 M 공유 한도 적용",
-        "mergedAt": "2026-11-29T05:05:49Z",
-        "mergedAtKST": "2026-11-29 14:05"
+        "number": 510,
+        "title": "카드 DB 전수 점검: 목록 실적 필터·정액할인 검산·설명서 연결 정정",
+        "mergedAt": "2026-11-29T06:06:46Z",
+        "mergedAtKST": "2026-11-29 15:06"
       },
       "runs": [
         {
@@ -476,10 +476,10 @@
       "updatedAt": "2026-11-29T17:10:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 508,
-        "title": "data: 수집 2026-11-29 (우리카드 세라젬 구독 우리카드 상품안내장)",
-        "mergedAt": "2026-11-29T05:53:50Z",
-        "mergedAtKST": "2026-11-29 14:53"
+        "number": 509,
+        "title": "docs: 수집 2026-11-29 8차 마무리 반영 — 대기열·Pickle 기록·공용 현황판 동기화",
+        "mergedAt": "2026-11-29T05:58:25Z",
+        "mergedAtKST": "2026-11-29 14:58"
       },
       "runs": [
         {
@@ -3021,16 +3021,69 @@
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
       "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-      "updatedAt": "2026-11-29T15:30:00+09:00",
-      "lock": null,
+      "updatedAt": "2026-11-29T15:18:15+09:00",
+      "lock": {
+        "areas": [
+          "tools/data/agent_sync.py",
+          "docs/data-update.md",
+          "data/agent-notes/grok.json"
+        ],
+        "branch": "ai/grok/agent-nametag",
+        "pr": null,
+        "since": "2026-11-29T15:18:15+09:00",
+        "note": "Grok 첫 합류 — 현황판·수집 규칙에 Grok 이름표 추가"
+      },
       "lastMergedPR": null,
       "runs": [],
       "openIssues": 0
     }
   },
-  "locks": [],
+  "locks": [
+    {
+      "agent": "Grok",
+      "areas": [
+        "tools/data/agent_sync.py",
+        "docs/data-update.md",
+        "data/agent-notes/grok.json"
+      ],
+      "branch": "ai/grok/agent-nametag",
+      "pr": null,
+      "since": "2026-11-29 15:18",
+      "sinceRaw": "2026-11-29T15:18:15+09:00",
+      "ageHours": 0.0,
+      "note": "Grok 첫 합류 — 현황판·수집 규칙에 Grok 이름표 추가"
+    }
+  ],
   "openPRs": [],
   "recentPRs": [
+    {
+      "number": 510,
+      "title": "카드 DB 전수 점검: 목록 실적 필터·정액할인 검산·설명서 연결 정정",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/fix-card-catalog-audit-2026-11-29",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T06:06:46Z",
+      "mergedAtKST": "2026-11-29 15:06",
+      "createdAt": "2026-11-29T06:06:04Z",
+      "createdAtKST": "2026-11-29 15:06",
+      "area": "7파일 · paymorevent/ 5 · tools/data 2",
+      "files": 7,
+      "url": "https://github.com/uio412-source/my-website/pull/510"
+    },
+    {
+      "number": 509,
+      "title": "docs: 수집 2026-11-29 8차 마무리 반영 — 대기열·Pickle 기록·공용 현황판 동기화",
+      "agent": "Pickle",
+      "branch": "ai/pickle/b8-sync19",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T05:58:25Z",
+      "mergedAtKST": "2026-11-29 14:58",
+      "createdAt": "2026-11-29T05:54:37Z",
+      "createdAtKST": "2026-11-29 14:54",
+      "area": "4파일 · data/ 3 · docs/ 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/509"
+    },
     {
       "number": 508,
       "title": "data: 수집 2026-11-29 (우리카드 세라젬 구독 우리카드 상품안내장)",
@@ -3562,34 +3615,6 @@
       "area": "7파일 · paymorevent/ 3 · tools/data 3 · data/inbox/card-terms 1",
       "files": 7,
       "url": "https://github.com/uio412-source/my-website/pull/472"
-    },
-    {
-      "number": 470,
-      "title": "data: 수집 2026-11-29 (IBK 카카오페이·Hola ISIC 체크 2종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-29-run6-pickle9",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T04:08:24Z",
-      "mergedAtKST": "2026-11-29 13:08",
-      "createdAt": "2026-11-29T04:08:04Z",
-      "createdAtKST": "2026-11-29 13:08",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/470"
-    },
-    {
-      "number": 469,
-      "title": "data: 수집 2026-11-29 (IBK AK·Syrup체크·스폰지밥 3종)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-29-run6-pickle8",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T04:07:21Z",
-      "mergedAtKST": "2026-11-29 13:07",
-      "createdAt": "2026-11-29T04:07:02Z",
-      "createdAtKST": "2026-11-29 13:07",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/469"
     }
   ],
   "queue": {
