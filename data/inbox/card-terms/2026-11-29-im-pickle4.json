@@ -1,0 +1,57 @@
+{
+  "type": "card-terms",
+  "issuer": "iM뱅크",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "im-311948",
+      "queueKey": "im-311948",
+      "name": "세븐캐쉬백카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=311948&mbkNo=031",
+      "termsUrl": null,
+      "docDate": "2021-09-14",
+      "annualFee": [
+        {"brand": "국내전용", "amount": 10000},
+        {"brand": "Mastercard", "amount": 12000}
+      ],
+      "brands": ["국내전용", "Mastercard"],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내외 가맹점 일시불 이용실적(승인시점 기준)",
+      "grace": "카드사용등록일부터 다음 달 말일까지 실적 미달 시 30만원으로 간주",
+      "spendExclusions": ["후불교통", "제세공과금", "상품권", "대학등록금", "아파트관리비·임대료", "할부 이용금액", "단·장기카드대출", "수수료", "이자", "연회비"],
+      "benefitExclusions": ["할부 이용금액", "후불교통", "제세공과금", "상품권"],
+      "benefits": [
+        {"group": "심플 캐쉬백", "label": "국내외", "place": "국내 및 해외(Master) 온·오프라인 가맹점 일시불", "value": "7%", "valueType": "캐시백", "minimumSpend": 300000, "cap": 10000, "capScope": "월", "limits": "건당 3만원 이상·일 1회·건당 최대 5천원", "conditions": ["60만원 이상 월 2만원, 120만원 이상 월 4만원"]}
+      ]
+    },
+    {
+      "cardId": "im-311472",
+      "queueKey": "im-311472",
+      "name": "olleh Super DC카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=311472&mbkNo=031",
+      "termsUrl": null,
+      "docDate": "2021-09-14",
+      "annualFee": [
+        {"brand": "UnionPay", "amount": 8000},
+        {"brand": "Visa", "amount": 13000}
+      ],
+      "brands": ["UnionPay", "Visa"],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내외 가맹점 승인금액(상품권·제세공과금 제외)",
+      "grace": "카드 수령월의 다음 달 말일까지 월 7천원 할인 서비스 제공",
+      "spendExclusions": ["상품권", "제세공과금"],
+      "benefitExclusions": ["상품권 구매", "백화점·마트 등 입점 점포"],
+      "benefits": [
+        {"group": "통신", "label": "KT 통신요금", "place": "KT 이동통신·인터넷·IPTV·와이브로·인터넷전화·집전화 자동이체", "value": "7,000원", "valueType": "할인", "minimumSpend": 300000, "cap": 7000, "capScope": "월", "limits": "70만원 이상 월 1만5천원", "conditions": ["청구된 통신료를 초과하지 않음"]},
+        {"group": "커피", "label": "커피", "place": "슬립리스 인 시애틀", "value": "10%", "valueType": "할인", "minimumSpend": 300000, "cap": null},
+        {"group": "연간 캐시백", "label": "연간사용", "place": "발급일부터 1년간 1,500만원 이상 사용", "value": "30,000원", "valueType": "캐시백", "minimumSpend": 0, "cap": 30000, "capScope": "연", "limits": "연 1회", "conditions": ["발급일부터 1년 이상 사용한 고객"]},
+        {"group": "적립", "label": "후불교통", "place": "후불교통카드 이용금액", "value": "0.5%", "valueType": "적립", "minimumSpend": 0, "cap": null, "limits": "TOP포인트 적립"}
+      ]
+    }
+  ]
+}

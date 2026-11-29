@@ -1,0 +1,32 @@
+{
+  "type": "card-terms",
+  "issuer": "IBK기업은행",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "ibk-929505",
+      "queueKey": "ibk-929505",
+      "name": "IBK 하이브리드(Hybrid)카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=929505&mbkNo=003",
+      "termsUrl": null,
+      "docDate": "2025-07-25",
+      "annualFee": [
+        {"brand": "UnionPay", "amount": 10000},
+        {"brand": "Mastercard", "amount": 12000}
+      ],
+      "brands": ["UnionPay", "Mastercard"],
+      "minimumSpend": 0,
+      "spendBasis": "전월 이용실적 조건 없음",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": ["제세공과금(국세·지방세·도시가스·사회보험·공공요금)", "아파트 관리비", "대학등록금", "상품권(선불카드 포함) 구입·충전", "교통요금", "무이자할부", "단기카드대출"],
+      "benefits": [
+        {"group": "캐시백", "label": "신용결제", "place": "국내외 가맹점(지정금액 초과 건은 신용결제)", "value": "0.6%", "valueType": "캐시백", "minimumSpend": 0, "cap": null, "limits": "전월 실적 조건 없음"},
+        {"group": "캐시백", "label": "체크결제", "place": "국내외 가맹점(지정금액 이하 건은 계좌 즉시출금)", "value": "0.3%", "valueType": "캐시백", "minimumSpend": 0, "cap": null, "limits": "전월 실적 조건 없음"}
+      ]
+    }
+  ]
+}
