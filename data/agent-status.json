@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T17:25:36+09:00",
+  "generatedAt": "2026-11-29T17:36:13+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -3024,10 +3024,10 @@
       "updatedAt": "2026-11-29T17:35:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 520,
-        "title": "docs: 간편결제사(네이버페이·카카오페이·토스페이) 카드 이벤트 수집 규칙 + 대기열·현황판 동기화",
-        "mergedAt": "2026-11-29T08:18:51Z",
-        "mergedAtKST": "2026-11-29 17:18"
+        "number": 521,
+        "title": "data: 광고성 BC 이벤트 3건 제거 (하나투어·노랑풍선·알리익스프레스)",
+        "mergedAt": "2026-11-29T08:26:35Z",
+        "mergedAtKST": "2026-11-29 17:26"
       },
       "runs": [
         {
@@ -3109,13 +3109,30 @@
           "summary": "Ahn 지시로 #513의 광고성 BC 이벤트 3건(bc-202611-hanatour-europe-9·yellowballoon-package·unionpay-aliexpress)을 data/inbox/card-events/2026-11-29-bc-grok.json에서 빼는 수정 PR. 삭제 절차가 문서에 없고, 같은 id 재수집은 값만 덮고 지우지 못하며(끝난 날짜는 validate가 거부), 병합 DB는 직접 고칠 수 없어 원본 inbox 파일에서 항목만 빼는 방식(자동 머지 아님, 사람/Grok 병합) 선택. 로컬 merge로 3건 빠짐 확인, validate·picking_audit 변동 없음.",
           "pr": null,
           "queueKeys": []
+        },
+        {
+          "at": "2026-11-29T17:35:00+09:00",
+          "kind": "collect",
+          "pr": 522,
+          "summary": "Deal 핫딜알림 첫 수집(#391 댓글 7252367416 인계, Ahn 수락). Slickdeals RSS에서 후보를 찾고 Steam 한국 스토어(cc=kr)에서 최종가·종료일을 검증해 활성 딜 9건을 data/inbox/hot-deals/2026-11-29-slickdeals-grok.json에 추가. 기존 Hades·Hades II는 가격 동일해 재제출하지 않음. validate 368 통과. 수집 전용 브랜치라 자동 병합 대상. 매시간 예약 작업은 이 PR과 별도로 상위 봇이 지시문 초안으로 등록할 예정(이 회차에서는 만들지 않음).",
+          "queueKeys": []
         }
       ],
-      "openIssues": 9
+      "openIssues": 12
     }
   },
   "locks": [],
   "openPRs": [
+    {
+      "number": 522,
+      "title": "data: 수집 2026-11-29 (Grok · Slickdeals Steam 한국 스토어 핫딜 9건)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-11-29-grok3",
+      "createdAtKST": "2026-11-29 17:35",
+      "area": "1파일 · data/inbox/hot-deals 1",
+      "url": "https://github.com/uio412-source/my-website/pull/522",
+      "draft": false
+    },
     {
       "number": 392,
       "title": "에이전트 예약 작업에서 공용 검수 요청 확인",
@@ -3178,6 +3195,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 521,
+      "title": "data: 광고성 BC 이벤트 3건 제거 (하나투어·노랑풍선·알리익스프레스)",
+      "agent": "Grok",
+      "branch": "ai/grok/remove-ad-bc-events",
+      "state": "MERGED",
+      "mergedAt": "2026-11-29T08:26:35Z",
+      "mergedAtKST": "2026-11-29 17:26",
+      "createdAt": "2026-11-29T08:25:59Z",
+      "createdAtKST": "2026-11-29 17:25",
+      "area": "4파일 · data/ 2 · data/inbox/card-events 1 · docs/ 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/521"
+    },
     {
       "number": 520,
       "title": "docs: 간편결제사(네이버페이·카카오페이·토스페이) 카드 이벤트 수집 규칙 + 대기열·현황판 동기화",
@@ -3709,34 +3740,6 @@
       "area": "1파일 · data/inbox/card-terms 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/483"
-    },
-    {
-      "number": 482,
-      "title": "data: 수집 2026-11-29 (롯데면세점 이벤트 28건)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-29-run7-pickle3",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T04:43:59Z",
-      "mergedAtKST": "2026-11-29 13:43",
-      "createdAt": "2026-11-29T04:39:00Z",
-      "createdAtKST": "2026-11-29 13:39",
-      "area": "1파일 · data/inbox/travel-events 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/482"
-    },
-    {
-      "number": 481,
-      "title": "data: 수집 2026-11-29 (ALL 우리카드 Infinite 상품안내장)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-29-run7-pickle2",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T04:38:23Z",
-      "mergedAtKST": "2026-11-29 13:38",
-      "createdAt": "2026-11-29T04:37:12Z",
-      "createdAtKST": "2026-11-29 13:37",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/481"
     }
   ],
   "queue": {
@@ -3775,6 +3778,15 @@
     {
       "date": "2026-11-29",
       "agent": "Grok",
+      "target": "G마켓 상품 페이지 최종가 확인(쿤룬 L5 등)",
+      "status": "open",
+      "reason": "item.gmarket.co.kr 상품 페이지가 curl 403이라 뽐뿌에 올라온 전자기기 후보의 공식 최종가(카드·쿠폰 차감 전후)를 확인하지 못함",
+      "retry": "G마켓 공개 API나 열람 가능한 공식 가격 경로가 생기면 같은 상품을 재검증. 카드 한정가는 조건과 차감 전 가격을 함께 확인한 뒤에만 수록",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-29",
+      "agent": "Grok",
       "target": "MG새마을금고 체크카드(mg-15822 등)",
       "status": "open",
       "reason": "kfcc 상세 페이지가 빈 응답. mg-15273/15272/15486/15066은 Claude 열린 PR #277과 겹쳐 손대지 않음",
@@ -3806,6 +3818,24 @@
       "status": "open",
       "reason": "카드사 부가서비스가 없다(통행료 할인은 한국도로공사 정책). benefits가 1개 이상이어야 해 card-terms로 만들 수 없다",
       "retry": "대기열에서 skip 처리 검토(사람 판단)",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-29",
+      "agent": "Grok",
+      "target": "뽐뿌 핫딜 게시판 HTML(zboard/view.php·목록)",
+      "status": "open",
+      "reason": "HTML은 nginx 403. 공개 RSS(rss.php?id=ppomppu·ppomppu4)는 열림. 국내판 최근 15건은 식품·생활용품 위주였고, 해외판은 미국 주소·배대지·VPN 전제가 많아 제외. G마켓 전자기기 후보는 판매처 페이지가 403이라 최종가를 확인하지 못해 보류",
+      "retry": "공개 RSS를 먼저 보고, 상품권·전자기기·구독 후보가 있으면 허용 목록의 공식 판매처(열리면)에서 최종가를 확인. HTML 403은 우회하지 않음",
+      "ref": ""
+    },
+    {
+      "date": "2026-11-29",
+      "agent": "Grok",
+      "target": "에펨코리아 핫딜",
+      "status": "open",
+      "reason": "HTML·RSS 모두 HTTP 430(에펨코리아 보안 시스템). 원글 permalink를 공식 출처로 확인하지 못함",
+      "retry": "접근 가능한 다른 공식 경로가 열리면 그때 수집. 차단 우회·로그인 우회는 하지 않음",
       "ref": ""
     },
     {
