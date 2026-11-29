@@ -1,0 +1,56 @@
+{
+  "type": "card-events",
+  "issuer": "롯데카드",
+  "listUrls": [
+    "https://www.lottecard.co.kr/app/LPBNFDA_V100.lc"
+  ],
+  "events": [
+    {
+      "id": "lotte-202611-overseas-11man",
+      "kind": "card",
+      "title": "해외 결제 시 최대 11만 네이버페이 포인트드려요!",
+      "summary": "해외 외화결제 20만·40만·80만원 이상 시 3만·5만·11만 네이버페이 포인트",
+      "category": "해외/여행",
+      "startsAt": "2026-11-06",
+      "endsAt": "2026-12-31",
+      "entryRequired": true,
+      "cards": [],
+      "conditions": [
+        "롯데 Mastercard 개인 신용 회원 대상. 응모 필수, 가족 이용 합산, 본인 기준 1회",
+        "12월 31일까지 응모. 응모 시점과 무관하게 행사 기간 적격 해외 온·오프라인 외화 승인을 합산",
+        "원화·국내 PG·국내로 분류된 간편결제·현금서비스·ATM·가상화폐·사행성 거래 제외",
+        "수수료·연체료·전표 미접수·취소 제외. 최고 구간 1개만 지급하며 지급 시 카드 유지",
+        "2027-01-31 이내 등록 휴대폰으로 문자 발송. 발송일 포함 60일 이내 포인트 쿠폰 등록",
+        "환산액은 롯데 매출 접수일 우리은행 최초 고시 전신환 매도율 기준. 롯데 타 행사의 별도 중복 제한은 해당 행사 조건 확인"
+      ],
+      "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11390",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "lotte-trip-to-loca-2026",
+      "kind": "card",
+      "title": "Trip to 로카 해외 결제하면 한도 없는 최대 4.5% 할인",
+      "summary": "Trip to 로카 해외결제 아멕스 4.5%·마스터 3% 할인",
+      "category": "해외/여행",
+      "startsAt": "2026-01-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": false,
+      "cards": [
+        "Trip to 로카"
+      ],
+      "conditions": [
+        "행사 상세 안내상 전월 실적 조건·할인 한도 없음. 해외 AMEX 4.5%, Mastercard 3%, 상품 기본 할인 2% 포함",
+        "빠니보틀 디자인은 Mastercard만 가능. 국내 PG로 처리된 해외직구는 국내율 1.2% 적용",
+        "해외 가맹점 이용은 수수료 포함 원화 청구금액을 할인 기준으로 계산. Mastercard 브랜드 1%와 해외서비스 0.2% 부과",
+        "무이자 할부·상품권·선불·포인트 충전·세금·공과금 등 제외. 상세 원문 확인",
+        "다른 롯데 행사 결제일 할인과 겹치면 더 큰 할인 하나만 적용"
+      ],
+      "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=8011",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    }
+  ],
+  "collectedAt": "2026-11-30",
+  "collector": "Dot"
+}
