@@ -1,10 +1,11 @@
 """Discover hot-deal candidates from official public RSS feeds.
 
-This module does not write verified inbox prices. Community posts are discovery
-only; final prices still have to be checked on an allow-listed merchant page.
-Network failures are isolated per source. 403/430/401 responses are not retried
-or bypassed. Coolenjoy, FMKorea, and similar sources that block generic bots or
-return 403/430 are not requested.
+Community RSS items are discovery sources. Games (Steam, console titles, in-game
+items, game subscriptions) are dropped. `--emit-inbox` can write inbox-schema
+deals with the community posted price and priceVerified=false; merchant final
+prices are not required. Network failures are isolated per source. 403/430/401
+responses are not retried or bypassed. Coolenjoy, FMKorea, and similar sources
+that block generic bots or return 403/430 are not requested.
 """
 from __future__ import annotations
 
@@ -365,11 +366,187 @@ def format_probe(doc: dict) -> str:
     return "\n".join(lines) + "\n"
 
 
+DOMESTIC_SOURCES = {"ppomppu", "ruliweb", "damoang"}
+WON_RE = re.compile(r"(?<!\d)(\d{1,3}(?:,\d{3})+|\d{4,8})\s*원")
+MAN_RE = re.compile(r"(?<!\d)(\d+(?:\.\d+)?)\s*만\s*원")
+USD_RE = re.compile(r"\$\s*(\d{1,6}(?:,\d{3})*(?:\.\d{1,2})?)|(\d{1,6}(?:,\d{3})*(?:\.\d{1,2})?)\s*(?:달러|불|USD)\b", re.I)
+EUR_RE = re.compile(r"€\s*(\d{1,6}(?:,\d{3})*(?:\.\d{1,2})?)|(\d{1,6}(?:,\d{3})*(?:\.\d{1,2})?)\s*(?:유로|EUR)\b", re.I)
+POST_ID_RE = re.compile(r"(?:[?&]no=|/read/|/economy/|/f/)([1-9][0-9]*)")
+INBOX_DIR = Path(__file__).resolve().parents[2] / "data" / "inbox" / "hot-deals"
+
+
+def parse_posted_price(title: str, summary: str = "") -> tuple[int | float, str] | None:
+    """Best-effort posted price from a community title. Last explicit amount wins."""
+    blob = f"{title} {summary}"
+    found: list[tuple[int | float, str]] = []
+    for match in MAN_RE.finditer(blob):
+        found.append((int(round(float(match.group(1)) * 10_000)), "KRW"))
+    for match in WON_RE.finditer(blob):
+        found.append((int(match.group(1).replace(",", "")), "KRW"))
+    for match in USD_RE.finditer(blob):
+        raw = (match.group(1) or match.group(2) or "").replace(",", "")
+        amount = float(raw) if "." in raw else int(raw)
+        found.append((amount, "USD"))
+    for match in EUR_RE.finditer(blob):
+        raw = (match.group(1) or match.group(2) or "").replace(",", "")
+        amount = float(raw) if "." in raw else int(raw)
+        found.append((amount, "EUR"))
+    if not found:
+        return None
+    price, currency = found[-1]
+    if not hot_deals.valid_price(price, currency):
+        return None
+    return price, currency
+
+
+def deal_id(candidate: dict) -> str | None:
+    source = candidate.get("source") or candidate.get("community") or "deal"
+    url = candidate.get("communityUrl") or ""
+    match = POST_ID_RE.search(url)
+    raw = f"{source}-{match.group(1)}" if match else None
+    if raw and hot_deals.ID.fullmatch(raw) and len(raw) <= 64:
+        return raw
+    return None
+
+
+def is_domestic(candidate: dict) -> bool:
+    return candidate.get("source") in DOMESTIC_SOURCES
+
+
+def existing_inbox_keys(inbox_dir: Path | None = None) -> tuple[set[str], set[str]]:
+    folder = inbox_dir or INBOX_DIR
+    ids, posts = set(), set()
+    if not folder.exists():
+        return ids, posts
+    for path in sorted(folder.glob("*.json")):
+        try:
+            doc = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        if doc.get("type") != "hot-deals":
+            continue
+        for row in doc.get("deals") or []:
+            if isinstance(row.get("id"), str):
+                ids.add(row["id"])
+            if isinstance(row.get("communityUrl"), str):
+                posts.add(row["communityUrl"])
+    return ids, posts
+
+
+def _region_note(candidate: dict, currency: str) -> str:
+    if is_domestic(candidate) and currency == "KRW":
+        return "한국 커뮤니티 게시가. 판매처 최종가와 재고는 원문·구매 페이지에서 확인하세요."
+    return (
+        f"해외 직구 후보, 표시 통화 {currency}. 구매 가능 지역·배송·세금은 판매처에서 확인하세요. "
+        "지역 변경이나 우회 계정은 안내하지 않습니다."
+    )
+
+
+def candidate_to_deal(candidate: dict, today: str, *, existing_ids=None, existing_posts=None) -> dict | None:
+    title = _plain(candidate.get("title") or "", 100)
+    if not hot_deals.plain(title, 2, 100):
+        return None
+    if hot_deals.is_game_deal(title, candidate.get("summary") or "", " ".join(candidate.get("merchantUrls") or [])):
+        return None
+    posted = parse_posted_price(title, candidate.get("summary") or "")
+    if not posted:
+        return None
+    price, currency = posted
+    community = candidate.get("community")
+    community_url = candidate.get("communityUrl")
+    if not hot_deals.community_permalink(community, community_url):
+        return None
+    key = deal_id(candidate)
+    if not key or (existing_ids and key in existing_ids) or (existing_posts and community_url in existing_posts):
+        return None
+    merchant = None
+    for url in candidate.get("merchantUrls") or []:
+        if hot_deals.merchant_key(url) and not hot_deals.is_game_deal(title, candidate.get("summary") or "", url):
+            merchant = url
+            break
+    target = merchant or community_url
+    note = _region_note(candidate, currency)
+    snippet = _plain(candidate.get("summary") or "", 160)
+    summary = _plain(f"{note} {snippet}".strip(), 350)
+    if not hot_deals.plain(summary, 2, 350):
+        summary = note
+    category = candidate.get("categoryGuess") or "other"
+    if category not in hot_deals.CATEGORIES:
+        category = "other"
+    return {
+        "id": key,
+        "title": title,
+        "category": category,
+        "price": price,
+        "currency": currency,
+        "summary": summary,
+        "url": target,
+        "community": community,
+        "communityUrl": community_url,
+        "verifiedAt": today,
+        "endsAt": None,
+        "status": "active",
+        "priceVerified": False,
+        "priceNote": "커뮤니티 게시가, 판매처 최종가 미확인",
+    }
+
+
+def emit_inbox(doc: dict, *, inbox_dir: Path | None = None, prefer_domestic: bool = True,
+               today: str | None = None, limit: int = 50) -> tuple[dict, dict]:
+    today = today or datetime.now(KST).date().isoformat()
+    existing_ids, existing_posts = existing_inbox_keys(inbox_dir)
+    chosen: list[dict] = []
+    skipped_game = skipped_price = skipped_dup = skipped_overseas = 0
+    rows = list(doc.get("candidates") or [])
+    if prefer_domestic:
+        rows = [row for row in rows if is_domestic(row)] + [row for row in rows if not is_domestic(row)]
+    for candidate in rows:
+        if prefer_domestic and not is_domestic(candidate):
+            skipped_overseas += 1
+            continue
+        title = candidate.get("title") or ""
+        if hot_deals.is_game_deal(title, candidate.get("summary") or "", " ".join(candidate.get("merchantUrls") or [])):
+            skipped_game += 1
+            continue
+        if (existing_posts and candidate.get("communityUrl") in existing_posts) or (
+                deal_id(candidate) in existing_ids if deal_id(candidate) else False):
+            skipped_dup += 1
+            continue
+        deal = candidate_to_deal(candidate, today, existing_ids=existing_ids, existing_posts=existing_posts)
+        if not deal:
+            skipped_price += 1
+            continue
+        existing_ids.add(deal["id"])
+        existing_posts.add(deal["communityUrl"])
+        chosen.append(deal)
+        if len(chosen) >= limit:
+            break
+    payload = {
+        "type": "hot-deals",
+        "collectedAt": today,
+        "collector": "Grok",
+        "deals": chosen,
+    }
+    stats = {
+        "kept": len(chosen),
+        "skippedGame": skipped_game,
+        "skippedNoPriceOrInvalid": skipped_price,
+        "skippedDuplicate": skipped_dup,
+        "skippedOverseas": skipped_overseas,
+    }
+    return payload, stats
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Collect hot-deal candidates from official public RSS feeds.")
     parser.add_argument("--source", default="", help="comma-separated source ids (default: official enabled set)")
     parser.add_argument("--out", default="", help="write candidates JSON to this path")
     parser.add_argument("--probe", action="store_true", help="print a source status table")
+    parser.add_argument("--emit-inbox", default="", dest="emit_inbox_path",
+                        help="write inbox-schema unverified deals to this path")
+    parser.add_argument("--inbox-dir", default="", help="existing inbox directory used for dedupe")
+    parser.add_argument("--include-overseas", action="store_true",
+                        help="do not prefer domestic sources when emitting inbox deals")
     args = parser.parse_args(argv)
     ids = [part.strip() for part in args.source.split(",") if part.strip()] or None
     doc = collect(ids)
@@ -378,7 +555,18 @@ def main(argv: list[str] | None = None) -> int:
     if args.out:
         path = Path(args.out)
         path.write_text(json.dumps(doc, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    elif not args.probe:
+    if args.emit_inbox_path:
+        inbox_dir = Path(args.inbox_dir) if args.inbox_dir else INBOX_DIR
+        payload, stats = emit_inbox(doc, inbox_dir=inbox_dir, prefer_domestic=not args.include_overseas)
+        out = Path(args.emit_inbox_path)
+        if payload["deals"]:
+            out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        sys.stdout.write(
+            f"inbox\t{stats['kept']}\tgame\t{stats['skippedGame']}\t"
+            f"no-price\t{stats['skippedNoPriceOrInvalid']}\tdupe\t{stats['skippedDuplicate']}\t"
+            f"overseas\t{stats['skippedOverseas']}\n"
+        )
+    elif not args.probe and not args.out:
         json.dump(doc, sys.stdout, ensure_ascii=False, indent=2)
         sys.stdout.write("\n")
     # Partial success is still exit 0; only fail if every requested source failed.

@@ -1,11 +1,15 @@
 """Run from repo root: python -m unittest tools.data.test_hot_deals_collect"""
+from datetime import date
+from pathlib import Path
+import json
+import tempfile
 import unittest
 
 if __package__:
-    from . import hot_deals_collect as collect
+    from . import hot_deals, hot_deals_collect as collect, inbox
     from .hot_deals_collect import FetchResult, Fetcher
 else:
-    import hot_deals_collect as collect
+    import hot_deals, hot_deals_collect as collect, inbox
     from hot_deals_collect import FetchResult, Fetcher
 
 
@@ -160,6 +164,35 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(collect.guess_category("유튜브 프리미엄 할인"), "subscription")
         self.assertEqual(collect.guess_category("에어팟 프로"), "electronics")
         self.assertIsNone(collect.guess_category("햇반 12개"))
+
+    def test_parse_posted_price_and_emit_inbox(self):
+        self.assertEqual(collect.parse_posted_price("햇반 12개 (9,900원/무료)"), (9900, "KRW"))
+        self.assertEqual(collect.parse_posted_price("월렛 10,000원 (9,600원)"), (9600, "KRW"))
+        self.assertEqual(collect.parse_posted_price("1.2만원 특가"), (12000, "KRW"))
+        self.assertEqual(collect.parse_posted_price("AirPods $14.99"), (14.99, "USD"))
+        self.assertIsNone(collect.parse_posted_price("가격 없음"))
+        doc = collect.collect(["ppomppu"], fetcher=Fetcher(opener=FakeOpen({
+            collect.SOURCES[0]["url"]: FetchResult(200, PPOMPPU_RSS, "application/rss+xml"),
+        })))
+        payload, stats = collect.emit_inbox(doc, inbox_dir=Path("/tmp/empty-hot-deals-inbox"), today="2026-11-29")
+        self.assertEqual([d["id"] for d in payload["deals"]], ["ppomppu-752002"])
+        deal = payload["deals"][0]
+        self.assertEqual(deal["price"], 9900)
+        self.assertEqual(deal["currency"], "KRW")
+        self.assertIs(deal["priceVerified"], False)
+        self.assertEqual(deal["url"], deal["communityUrl"])
+        self.assertIn("한국 커뮤니티 게시가", deal["summary"])
+        self.assertEqual(stats["skippedGame"], 1)
+        problems = inbox.Problems()
+        hot_deals.check(payload, "data/inbox/hot-deals/2026-11-29-ppomppu-grok.json", problems, today=date(2026, 11, 29))
+        self.assertEqual(problems, [])
+        # existing inbox id is skipped
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "2026-11-29-ppomppu-grok.json").write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+            again, stats2 = collect.emit_inbox(doc, inbox_dir=folder, today="2026-11-29")
+            self.assertEqual(again["deals"], [])
+            self.assertEqual(stats2["skippedDuplicate"], 1)
 
 
 if __name__ == "__main__":

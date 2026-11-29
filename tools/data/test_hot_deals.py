@@ -14,25 +14,43 @@ TODAY = date(2026, 11, 29)
 SAMPLE = {
     "type": "hot-deals", "collectedAt": "2026-11-29", "collector": "Grok",
     "deals": [{
-        "id": "steam-hades-1145360", "title": "Hades", "category": "other",
-        "price": 6750, "currency": "KRW", "summary": "한국 Steam에서 할인.",
-        "url": "https://store.steampowered.com/app/1145360/Hades/?cc=kr&l=koreana",
-        "community": "slickdeals",
-        "communityUrl": "https://slickdeals.net/f/20397075-hades-steam",
+        "id": "coupang-buds-5", "title": "갤럭시 버즈 예제", "category": "electronics",
+        "price": 15900, "currency": "KRW", "summary": "쿠팡에서 확인한 예제 가격.",
+        "url": "https://www.coupang.com/vp/products/5?itemId=2",
+        "community": "ppomppu",
+        "communityUrl": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=123",
         "verifiedAt": "2026-11-29", "endsAt": "2026-12-01", "status": "active",
     }],
 }
+STEAM = {
+    "id": "steam-hades-1145360", "title": "Hades", "category": "other",
+    "price": 6750, "currency": "KRW", "summary": "한국 Steam에서 할인.",
+    "url": "https://store.steampowered.com/app/1145360/Hades/?cc=kr&l=koreana",
+    "community": "slickdeals",
+    "communityUrl": "https://slickdeals.net/f/20397075-hades-steam",
+    "verifiedAt": "2026-11-29", "endsAt": "2026-12-01", "status": "active",
+}
 
 
-def validate(doc, day=None):
+def validate(doc, day=None, collector="coupang"):
     problems = inbox.Problems()
-    hot_deals.check(doc, f"data/inbox/hot-deals/{day or doc['collectedAt']}-steam-grok.json",
+    hot_deals.check(doc, f"data/inbox/hot-deals/{day or doc['collectedAt']}-{collector}-grok.json",
                     problems, today=TODAY)
     return problems
 
 
+def as_doc(row=None):
+    if row is None:
+        return copy.deepcopy(SAMPLE)
+    if "deals" in row:
+        return copy.deepcopy(row)
+    doc = copy.deepcopy(SAMPLE)
+    doc["deals"] = [copy.deepcopy(row)]
+    return doc
+
+
 def prepare(row=None, **overrides):
-    result = copy.deepcopy(row or SAMPLE)
+    result = as_doc(row)
     result["deals"][0].update(overrides)
     return result
 
@@ -86,7 +104,7 @@ class HotDealValidationTests(unittest.TestCase):
         self.assertTrue(validate(prepare(url="https://one.google.com/about/google-ai-plans/?itemId=x")))
         self.assertTrue(validate(prepare(communityUrl="https://slickdeals.net/go/123")))
         self.assertTrue(validate(prepare(communityUrl="https://evil.slickdeals.net/f/123")))
-        self.assertTrue(validate(prepare(community="ppomppu")))
+        self.assertTrue(validate(prepare(community="slickdeals")))
         self.assertEqual(validate(prepare(community="ppomppu", communityUrl="https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=123")), [])
         self.assertEqual(validate(prepare(community="fmkorea", communityUrl="https://www.fmkorea.com/123")), [])
         self.assertEqual(validate(prepare(community="ruliweb", communityUrl="https://bbs.ruliweb.com/market/board/1020/read/109462")), [])
@@ -98,7 +116,7 @@ class HotDealValidationTests(unittest.TestCase):
         self.assertEqual(len(publish(SAMPLE, when=date(2026, 11, 30))), 1)
         self.assertEqual(publish(SAMPLE, when=date(2026, 12, 1)), [])
         self.assertEqual(publish(prepare(endsAt="2026-11-29"), when=date(2026, 11, 30)), [])
-        dupe = prepare(id="hades-alias", url="https://store.steampowered.com/app/1145360/new-slug?l=koreana&cc=kr")
+        dupe = prepare(id="buds-alias", url="https://www.coupang.com/vp/products/5?itemId=2")
         self.assertEqual(len(publish(SAMPLE, dupe)), 1)
         self.assertEqual(publish(SAMPLE, prepare(dupe, status="expired")), [])
         appended = copy.deepcopy(SAMPLE)
@@ -106,11 +124,47 @@ class HotDealValidationTests(unittest.TestCase):
         self.assertTrue(validate(appended))
         newer = prepare(dupe, price=10000)
         self.assertEqual(publish(SAMPLE, newer)[0]["price"], 10000)
-        # Replacing the alias at a different URL must not resurrect its earlier
-        # canonical identity through other copies still in the inbox.
-        moved = prepare(dupe, status="expired", url="https://store.steampowered.com/app/1145361/new-slug")
+        moved = prepare(dupe, status="expired", url="https://www.coupang.com/vp/products/6?itemId=2")
         self.assertEqual(publish(SAMPLE, dupe, moved), [])
         self.assertEqual(publish(), [])
+
+    def test_unverified_and_games(self):
+        self.assertTrue(hot_deals.is_game_deal("Hades", "한국 Steam에서 할인.", STEAM["url"]))
+        self.assertTrue(hot_deals.is_game_deal("스팀 월렛 기프트카드 9,600원"))
+        self.assertTrue(hot_deals.is_game_deal("Xbox Game Pass 3개월"))
+        self.assertFalse(hot_deals.is_game_deal("닌텐도 스위치 본체"))
+        self.assertFalse(hot_deals.is_game_deal("스팀덱 OLED"))
+        self.assertFalse(hot_deals.is_game_deal("갤럭시 버즈 예제"))
+        self.assertEqual(validate(prepare(STEAM), collector="steam"), [])
+        self.assertEqual(publish(prepare(STEAM)), [])
+        expired = prepare(STEAM, status="expired", price=None, currency=None, priceNote="게임 제외로 철회")
+        self.assertEqual(validate(expired, collector="steam"), [])
+        self.assertEqual(publish(prepare(STEAM), expired), [])
+        community = "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&no=752002"
+        unverified = prepare(
+            id="ppomppu-752002", title="햇반 12개", price=9900, currency="KRW",
+            summary="뽐뿌 게시가. 판매처 최종가는 확인하지 않았습니다.",
+            url=community, community="ppomppu", communityUrl=community,
+            priceVerified=False, priceNote="커뮤니티 게시가, 판매처 최종가 미확인",
+            endsAt=None, category="other",
+        )
+        self.assertEqual(validate(unverified), [])
+        live = publish(unverified)
+        self.assertEqual(len(live), 1)
+        self.assertEqual(live[0]["priceVerified"], False)
+        self.assertEqual(live[0]["url"], community)
+        self.assertTrue(validate(prepare(unverified, priceVerified=False, priceNote="")))
+        self.assertTrue(validate(prepare(
+            unverified, url="https://link.coupang.com/a/TRACK", priceVerified=False,
+            priceNote="커뮤니티 게시가, 판매처 최종가 미확인",
+        )))
+        game = prepare(
+            STEAM, priceVerified=False, url=STEAM["communityUrl"],
+            communityUrl=STEAM["communityUrl"],
+            priceNote="커뮤니티 게시가, 판매처 최종가 미확인",
+        )
+        self.assertTrue(validate(game, collector="steam"))
+        self.assertEqual(publish(unverified, game), live)
 
 
 if __name__ == "__main__":

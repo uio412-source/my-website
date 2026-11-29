@@ -14,6 +14,14 @@ function isoDate(value) {
   const date = new Date(value + 'T00:00:00Z');
   return Number.isFinite(+date) && date.toISOString().slice(0, 10) === value;
 }
+function isGameDeal(deal) {
+  const blob = [deal.title, deal.summary, deal.url].filter(Boolean).join(' ');
+  if (/store\.steampowered\.com\/(?:app|sub|bundle)\//i.test(deal.url || '')) return true;
+  if (/스팀\s*덱|steam\s*deck|본체|콘솔|조이콘|컨트롤러/i.test(blob)
+    && !/게임\s*(?:아이템|타이틀|구독)|game\s*pass|게임\s*패스/i.test(blob)) return false;
+  return /(?:\bsteam\b|스팀|에픽\s*게임즈|epic\s*games|플레이스테이션|\bplaystation\b|game\s*pass|게임\s*패스|스팀\s*월렛|steam\s*wallet|게임\s*(?:아이템|머니|타이틀)|로블록스|\broblox\b)/i.test(blob);
+}
+
 export function activeDeals(payload, today = kstDate()) {
   if (!payload || !Array.isArray(payload.deals)) throw new Error('Invalid hot deals data');
   const yesterday = new Date(Date.parse(today + 'T00:00:00Z') - 86_400_000).toISOString().slice(0, 10);
@@ -23,7 +31,8 @@ export function activeDeals(payload, today = kstDate()) {
       || typeof d.title !== 'string' || !d.title.trim() || !https(d.url)
       || !validPrice(d.price, d.currency)
       || !isoDate(d.verifiedAt) || d.verifiedAt < yesterday || d.verifiedAt > today
-      || (d.endsAt != null && (!isoDate(d.endsAt) || d.endsAt < today))) return false;
+      || (d.endsAt != null && (!isoDate(d.endsAt) || d.endsAt < today))
+      || isGameDeal(d)) return false;
     seen.add(d.id);
     return true;
   });
@@ -62,7 +71,7 @@ export function draw(root, deals) {
     return element;
   };
   if (!deals.length) {
-    root.replaceChildren(state('현재 확인된 핫딜이 없어요.'));
+    root.replaceChildren(state('현재 올라온 핫딜이 없어요.'));
     return;
   }
   const list = node('ul', null, 'py-hot-list');
@@ -70,20 +79,27 @@ export function draw(root, deals) {
   for (const deal of deals) {
     const item = node('li', null, 'py-hot-card');
     const copy = node('div', null, 'py-hot-copy');
-    copy.append(node('span', Object.hasOwn(categories, deal.category) ? categories[deal.category] : categories.other, 'py-hot-category'), node('h2', deal.title));
+    const unverified = deal.priceVerified === false;
+    const head = node('div');
+    head.append(node('span', Object.hasOwn(categories, deal.category) ? categories[deal.category] : categories.other, 'py-hot-category'));
+    if (unverified) head.append(node('span', '가격 미확인', 'py-hot-flag'));
+    copy.append(head, node('h2', deal.title));
     if (typeof deal.summary === 'string' && deal.summary) copy.append(node('p', deal.summary));
     const meta = node('div', null, 'py-hot-meta');
     const source = https(deal.communityUrl);
     if (source) meta.append(link(source, '출처 · ' + (Object.hasOwn(communities, deal.community) ? communities[deal.community] : '원글')));
-    meta.append(dateText(deal.verifiedAt, '확인'));
+    meta.append(dateText(deal.verifiedAt, unverified ? '수집' : '확인'));
     if (deal.endsAt) meta.append(dateText(deal.endsAt, '마감'));
     copy.append(meta);
     const buy = node('div', null, 'py-hot-buy');
     const price = node('div');
-    price.append(node('small', '최종가'), node('strong', finalPrice(deal.price, deal.currency)));
+    price.append(node('small', unverified ? '가격 미확인' : '최종가'), node('strong', finalPrice(deal.price, deal.currency)));
     buy.append(price);
-    const purchase = link(https(deal.url), '구매처 보기 ↗');
-    purchase.setAttribute('aria-label', deal.title + ' 구매처 보기');
+    const href = https(deal.url);
+    const sourceHref = https(deal.communityUrl);
+    const toSource = unverified && (!href || href === sourceHref);
+    const purchase = link(href || sourceHref, toSource ? '원문 확인 ↗' : '구매처 보기 ↗');
+    purchase.setAttribute('aria-label', deal.title + (toSource ? ' 원문 확인' : ' 구매처 보기'));
     buy.append(purchase);
     if (typeof deal.priceNote === 'string' && deal.priceNote) buy.append(node('p', deal.priceNote));
     item.append(copy, buy);

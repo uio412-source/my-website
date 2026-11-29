@@ -1,7 +1,7 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-11-29T18:53:48+09:00",
+  "updatedAt": "2026-11-29T21:57:46+09:00",
   "lock": null,
   "runs": [
     {
@@ -94,8 +94,15 @@
     {
       "at": "2026-11-29T18:53:48+09:00",
       "kind": "tools",
-      "pr": null,
+      "pr": 526,
       "summary": "핫딜 공식 RSS 후보 수집기 구축(Ahn t288u). tools/data/hot_deals_collect.py와 테스트, 루리웹·다모앙 permalink 허용, docs/hot-deals.md 출처 표. 기본 5곳 RSS 실측 모두 HTTP 200, 후보 103건(우선 13). 에펨 430·쿨앤조이 robots 전면 금지·퀘이사존 403·딜바다 RSS 금지·알구몬 /api 금지는 수집기에서 빼 둠. inbox 가격은 쓰지 않음.",
+      "queueKeys": []
+    },
+    {
+      "at": "2026-11-29T21:57:46+09:00",
+      "kind": "tools",
+      "pr": null,
+      "summary": "핫딜 규칙 변경(Ahn t289u). 게임(Steam·콘솔 타이틀·게임 아이템·게임 구독)은 피드·수집에서 제외. 커뮤니티 게시가는 priceVerified:false와 priceNote로 올려도 되며 화면은 '가격 미확인'·'원문 확인' 라벨. 수집기 --emit-inbox 추가. 기존 확인 게임 기록은 이후 철회 파일로 내림.",
       "queueKeys": []
     }
   ],
