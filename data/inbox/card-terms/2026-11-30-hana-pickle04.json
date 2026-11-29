@@ -1,0 +1,446 @@
+{
+ "type": "card-terms",
+ "issuer": "하나카드",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": null,
+   "queueKey": "hana-18242",
+   "name": "카카오페이 트래블로그 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=18242",
+   "termsUrl": null,
+   "docDate": "2024-11-22",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    },
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 사용금액(승인시점 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·기프트카드 구매·충전",
+    "선불카드 충전",
+    "아파트관리비",
+    "대학 등록금",
+    "초·중·고 납입금",
+    "도시가스·전기·수도요금",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "포인트",
+     "label": "국내 전 가맹점 적립",
+     "place": "국내 전 가맹점",
+     "value": "0.2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "월 적립한도 없음",
+     "conditions": [
+      "전월 실적 조건 없음"
+     ]
+    },
+    {
+     "group": "포인트",
+     "label": "카카오페이 적립",
+     "place": "카카오페이에 카드 등록 후 결제",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "특화 적립 통합 한도",
+     "limits": "특화 적립 월 1만원",
+     "conditions": []
+    },
+    {
+     "group": "카페",
+     "label": "커피 적립",
+     "place": "커피업종",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "tiers": null,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "특화 적립 통합 한도",
+     "limits": "월 3회·3천원",
+     "conditions": [
+      "건당 1만원 이상 결제"
+     ]
+    },
+    {
+     "group": "편의점",
+     "label": "편의점 적립",
+     "place": "CU·GS25·세븐일레븐·이마트24",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "tiers": null,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "특화 적립 통합 한도",
+     "limits": "월 3회·3천원",
+     "conditions": [
+      "건당 1만원 이상 결제"
+     ]
+    },
+    {
+     "group": "생활",
+     "label": "생활비 적립",
+     "place": "SKT·KT·LG U+, 전기·가스요금",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "tiers": null,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "특화 적립 통합 한도",
+     "limits": "월 1회·3천원",
+     "conditions": [
+      "건당 5만원 이상 결제"
+     ]
+    },
+    {
+     "group": "쇼핑",
+     "label": "쇼핑 적립",
+     "place": "무신사·지그재그·더블유컨셉·29cm",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "tiers": null,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "특화 적립 통합 한도",
+     "limits": "월 1회·3천원",
+     "conditions": [
+      "건당 3만원 이상 결제"
+     ]
+    },
+    {
+     "group": "구독",
+     "label": "구독 적립",
+     "place": "유튜브 프리미엄·넷플릭스·쿠팡와우멤버십",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "tiers": null,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "특화 적립 통합 한도",
+     "limits": "월 1회·3천원",
+     "conditions": [
+      "건당 5천원 이상 결제"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "hana-5545",
+   "name": "Young Hana 체크카드 OK캐쉬백 국제학생증 ISIC",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=5545",
+   "termsUrl": null,
+   "docDate": "2020-04-16",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 사용금액(승인시점 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·기프트카드 구매·충전",
+    "선불카드 충전",
+    "아파트관리비",
+    "대학 등록금",
+    "초·중·고 납입금",
+    "도시가스·전기·수도요금",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "포인트",
+     "label": "하나머니 적립",
+     "place": "커피·영화·편의점",
+     "value": "10~20%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "업종별 한도 안내(상품설명서 기준)",
+     "conditions": [
+      "OK캐쉬백 연동 상품"
+     ]
+    },
+    {
+     "group": "포인트",
+     "label": "하나머니 적립",
+     "place": "버스·지하철·통신 자동이체",
+     "value": "1,000 하나머니",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "월 한도 안내(상품설명서 기준)",
+     "conditions": []
+    },
+    {
+     "group": "포인트",
+     "label": "하나머니 적립",
+     "place": "외식·온라인쇼핑·어학시험·외국어학원",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "월 한도 안내(상품설명서 기준)",
+     "conditions": []
+    },
+    {
+     "group": "포인트",
+     "label": "OK캐쉬백 적립",
+     "place": "OK캐쉬백 가맹점에서 OK캐쉬백 결제",
+     "value": "30%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "OK캐쉬백 사용금액의 30%를 하나머니로 적립"
+     ]
+    },
+    {
+     "group": "레저",
+     "label": "놀이공원 할인",
+     "place": "롯데월드·에버랜드 자유이용권",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "월 1회·연 6회",
+     "conditions": []
+    },
+    {
+     "group": "해외",
+     "label": "해외 ATM 인출수수료 우대",
+     "place": "해외 ATM 현금 인출",
+     "value": "$3 면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "이용원금의 1.0% 수수료는 부과"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "hana-12796",
+   "name": "국민행복 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=12796",
+   "termsUrl": null,
+   "docDate": "2020-10-30",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    },
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 250000,
+   "spendBasis": "전월 1일~말일 사용금액(승인시점 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·기프트카드 구매·충전",
+    "선불카드 충전",
+    "아파트관리비",
+    "대학 등록금",
+    "초·중·고 납입금",
+    "도시가스·전기·수도요금",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "캐시백",
+     "label": "국내 생활 업종 캐쉬백",
+     "place": "요식·대형마트·백화점·병원·약국·인터넷쇼핑몰",
+     "value": "0.5%",
+     "valueType": "캐시백",
+     "minimumSpend": 250000,
+     "tiers": null,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "생활·통신 통합 한도",
+     "limits": "월 최대 1만원",
+     "conditions": [
+      "건당 1만원 이상 이용",
+      "상품권·대형마트·백화점 입점 임대매장, 정부지원금·바우처 제외"
+     ]
+    },
+    {
+     "group": "통신",
+     "label": "휴대폰요금 자동이체 캐쉬백",
+     "place": "SKT·KT·LG U+ 휴대폰 요금 자동이체",
+     "value": "3,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 250000,
+     "tiers": null,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "생활·통신 통합 한도",
+     "limits": "월 1회·5만원 이상 자동이체 시",
+     "conditions": [
+      "알뜰폰·자동이체 아닌 납부 제외",
+      "매출표 접수 후 3영업일 이내 계좌 입금"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "hana-17668",
+   "name": "토스(Toss)하나카드 Ver 2.0",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17668",
+   "termsUrl": null,
+   "docDate": "2023-06-27",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 사용금액(승인시점 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·기프트카드 구매·충전",
+    "선불카드 충전",
+    "아파트관리비",
+    "대학 등록금",
+    "초·중·고 납입금",
+    "도시가스·전기·수도요금",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "포인트",
+     "label": "해외 가맹점 적립",
+     "place": "해외 모든 가맹점",
+     "value": "2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1만 토스 포인트",
+     "conditions": [
+      "최종 원화 청구금액(국제브랜드·해외서비스 수수료 포함) 기준",
+      "해외 현금인출·단기카드대출 제외",
+      "익월 15일 적립, 토스 회원만 적립"
+     ]
+    },
+    {
+     "group": "해외",
+     "label": "해외 ATM 인출수수료 우대",
+     "place": "해외 ATM 현금 인출",
+     "value": "건당 $3 면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "국제브랜드 수수료 1.1% 부과"
+     ]
+    }
+   ]
+  }
+ ]
+}
