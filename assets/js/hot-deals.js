@@ -1,5 +1,5 @@
 const categories = {'gift-card': '상품권', electronics: '전자기기', subscription: '구독', other: '기타'};
-const communities = {ppomppu: '뽐뿌', fmkorea: '에펨코리아', slickdeals: 'Slickdeals'};
+const communities = {ppomppu: '뽐뿌', fmkorea: '에펨코리아', slickdeals: 'Slickdeals', ruliweb: '루리웹', damoang: '다모앙'};
 
 const kstDate = () => new Date(Date.now() + 9 * 3_600_000).toISOString().slice(0, 10);
 function https(value) {
