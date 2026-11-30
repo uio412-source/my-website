@@ -95,3 +95,15 @@ class FlatBenefitExclusionTest(unittest.TestCase):
         for name in ("NICHE_PICKING", "FLAT_PLACE", "GENERIC_AREA", "FLAT_FORM_LABEL", "FLAT_FORM_NOTE", "RECURRING", "RATE_WORDS"):
             self.assertEqual(ts_regex(name).replace("\\/", "/"), getattr(pa, name).pattern, name)
         self.assertIn(f"FLAT_COUPON_PERCENT={pa.FLAT_COUPON_PERCENT};", ts)
+
+    def test_terms_place_marks_rule(self):
+        """라벨은 '외식'이어도 정리본 적용처가 아웃백·빕스뿐이면 변환기가 pickingExclude를 답니다."""
+        from terms_to_plans import place_exclusion
+        self.assertTrue(place_exclusion({"label": "외식", "place": "아웃백·빕스·온더보더"}))
+        self.assertTrue(place_exclusion({"label": "키즈할인", "place": "딸기가 좋아 키즈파크"}))
+        self.assertIsNone(place_exclusion({"label": "외식", "place": "일반음식점·패스트푸드"}))
+        self.assertIsNone(place_exclusion({"label": "영화", "place": "CGV"}))  # 라벨로 이미 빠짐
+        rule = {"id": "외식-0", "label": "외식 10%", "ratePercent": 10, "monthlyCap": 10_000,
+                "pickingExclude": place_exclusion({"label": "외식", "place": "아웃백·빕스"})}
+        plan = {"budget": 300_000, "verified": True, "rules": [rule]}
+        self.assertEqual(picking_options({"spendingPlans": [plan]}), [])

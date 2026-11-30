@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "paymorevent" / "data"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from picking_audit import apply_verified_rules, best, picking_options  # noqa: E402
+from picking_audit import apply_verified_rules, best, flat_place, picking_exclusion, picking_options  # noqa: E402
 from terms_to_rules import load_terms, same_card  # noqa: E402
 
 MONEY_TYPES = {"할인", "적립", "캐시백"}
@@ -233,6 +233,8 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
                     + (f" · 월 한도 {cap:,}원" if cap is not None else " · 한도 없음"),
             "spendExcluded": False,
         }
+        if place_exclusion(benefit):
+            rule["pickingExclude"] = place_exclusion(benefit)
         if max_spend is not None:
             rule["maxSpend"] = int(max_spend)
             rule["note"] += f" · 건당 {pay:,}원×월 {count}회로 계산" if (pay and count) else f" · 월 {count}회"
@@ -270,6 +272,15 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
     return plan
 
 
+def place_exclusion(benefit: dict) -> str | None:
+    """적용처가 모두 정액·입장형 업종(아웃백·빕스·영화관·키즈파크 …)이면 피킹률 제외 이유.
+    라벨('외식' 등)만으로는 계산이 알 수 없어 규칙에 `pickingExclude`로 남깁니다(2026-12-01 Ahn 결정, data-update.md 14장)."""
+    place = str(benefit.get("place") or "").strip()
+    if not place or picking_exclusion(benefit.get("label")) or not flat_place(place):
+        return None
+    return f"적용처 {place[:40]} — 정액·입장형 업종"
+
+
 def build_scenarios(card: dict, spend: int) -> list[dict]:
     """'최대 N원'처럼 정액 한도만 적힌 줄을 월 최대 혜택 시나리오로 만듭니다."""
     out = []
@@ -303,6 +314,7 @@ def build_scenarios(card: dict, spend: int) -> list[dict]:
             "calculation": "tier-cap",
             "benefitScope": label,
             "components": [{"label": label, "amount": amount, "cap": value}],
+            **({"pickingExclude": place_exclusion(benefit)} if place_exclusion(benefit) else {}),
         })
     return out
 
@@ -349,6 +361,7 @@ def build_rates(card: dict, db_card: dict) -> tuple[list[dict], list[str]]:
             "note": ("상품설명서 혜택 표에서 변환 · 무실적" + (f" · {note}" if note else "")
                      + (f" · 월 한도 {cap:,}원" if cap is not None else " · 한도 없음"))[:400],
             "verified": True,
+            **({"pickingExclude": place_exclusion(benefit)} if place_exclusion(benefit) else {}),
         })
     return rates, skipped
 
