@@ -228,3 +228,7 @@ KB국민 적용처 문장 22줄 → 14줄.
 ## 카드 DB 혜택이 정리본보다 적던 현대·SC카드 8장 (2026-11-30, Pickle)
 
 `hyundai-to` the Orange(15줄), `sc-6295` the Red Stripe Edition2(12줄), `hyundai-smekkobp` 카카오뱅크 BUSINESS PRIME(12줄), `sc-6296` the Red(11줄), `hyundai-spmmb` MY BUSINESS Summit(11줄), `hyundai-mcje2` The CJ M Edition2(11줄), `hyundai-tbe4` the Black(9줄), `hyundai-hmhcp` Mobility Platinum(10줄).
+
+## 카드 DB 혜택이 정리본보다 적던 NH농협카드 8장 (2026-11-30, Pickle)
+
+`nh-90010043` 인천 New아이모아(11줄), `nh-90010600` 대한민국히어로(10줄), `nh-90010526` 기후동행(9줄), `nh-90010045` 충남 다자녀행복키움(10줄), `nh-90010020` New 경기 i-PLUS(10줄), `nh-90010471` 모두의카드(10줄), `nh-90010468` zgm.play++(9줄), `nh-90010031` 올바른OIL&PASS(8줄).
