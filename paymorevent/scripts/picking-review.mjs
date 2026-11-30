@@ -14,6 +14,7 @@ export function applyPickingReview(cards, review) {
     const i = byId.get(id);
     out[i] = fn(out[i]);
   };
+  for (const [id, patch] of Object.entries(review.cardOverrides ?? {})) edit(id, card => ({...card, ...patch}));
   for (const id of review.benefitSpendExcluded.cards) edit(id, card => ({...card, benefitSpendExcluded: true}));
   // 원문에 '할인(캐시백) 적용 금액도 실적에 포함'이 있는 카드 — 둘째 달 기준 기본값(실적 제외)의 예외
   for (const id of review.benefitSpendIncluded?.cards ?? []) edit(id, card => ({...card, benefitSpendExcluded: false}));

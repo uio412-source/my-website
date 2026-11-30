@@ -36,6 +36,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "paymorevent" / "data"
 PCT = re.compile(r"^(\d+(?:\.\d+)?)\s*%$")
+from qualification_period import has_weekly_qualification  # noqa: E402
+
 MONEY_TYPES = {"할인", "적립", "캐시백"}
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -64,6 +66,8 @@ def cap_at_min_tier(benefit: dict, minimum_spend: int):
 
 def conversion_rates(card: dict):
     """카드 하나의 상품설명서 정리본 → 요율 목록. 못 옮기면 (None, 이유)."""
+    if has_weekly_qualification(card):
+        return None, "주 단위 실적: 별도 검수"
     if card.get("minimumSpend") is None:
         return None, "전월실적 없음(미확인)"
     rates = []
