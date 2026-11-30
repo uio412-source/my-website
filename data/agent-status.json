@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T02:55:30+09:00",
+  "generatedAt": "2026-12-01T07:37:03+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -476,9 +476,9 @@
       "updatedAt": "2026-12-01T04:25:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 706,
-        "title": "fix(cards): 정리본보다 적던 16장 혜택 보완 — B2 595→548 (Pickle)",
-        "mergedAt": "2026-11-30T17:55:13Z",
+        "number": 707,
+        "title": "fix(cards): 정리본보다 적던 8장 혜택 보완 — B2 595→540 (Pickle)",
+        "mergedAt": "2026-11-30T17:55:58Z",
         "mergedAtKST": "2026-12-01 02:55"
       },
       "runs": [
@@ -4070,7 +4070,7 @@
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
       "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-      "updatedAt": "2026-11-30T09:15:00+09:00",
+      "updatedAt": "2026-12-01T08:10:00+09:00",
       "lock": null,
       "lastMergedPR": null,
       "runs": [
@@ -4243,13 +4243,34 @@
             "lotte-P14005-A14005",
             "lotte-P11198-A11198"
           ]
+        },
+        {
+          "at": "2026-12-01T08:10:00+09:00",
+          "kind": "collect",
+          "pr": 708,
+          "summary": "평일 7시 점검. 카드 이벤트 16건(하나 11·우리 4·롯데 1), 롯데 브랜드 서비스 4프로그램(AMEX Platinum 02·PLATINUM ELITE 04/05·UnionPay DIAMOND 01). IBK 신규 0, 네이버페이·카카오페이·KB·BC는 Pickle 02:30 수집분과 겹쳐 생략. 롯데 발급 캐시백 3건은 장·단기카드대출 이용동의 필수라 제외. #391 Grok·모두 대상 미답 요청 없음. 피킹률 데이터는 손대지 않음.",
+          "queueKeys": [
+            "lotte-american-express-platinum",
+            "lotte-american-express-platinum-elite",
+            "lotte-unionpay-diamond"
+          ]
         }
       ],
-      "openIssues": 30
+      "openIssues": 39
     }
   },
   "locks": [],
   "openPRs": [
+    {
+      "number": 708,
+      "title": "data: 수집 2026-12-01 (Grok · 카드 이벤트 16 · 롯데 브랜드 서비스 4)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-12-01-grok",
+      "createdAtKST": "2026-12-01 07:36",
+      "area": "4파일 · data/inbox/card-events 3 · data/inbox/brand-services 1",
+      "url": "https://github.com/uio412-source/my-website/pull/708",
+      "draft": false
+    },
     {
       "number": 699,
       "title": "지정 외식 제휴·현장 할인을 대표 피킹률에서 제외",
@@ -4382,6 +4403,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 707,
+      "title": "fix(cards): 정리본보다 적던 8장 혜택 보완 — B2 595→540 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-1201-5",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T17:55:58Z",
+      "mergedAtKST": "2026-12-01 02:55",
+      "createdAt": "2026-11-30T17:55:36Z",
+      "createdAtKST": "2026-12-01 02:55",
+      "area": "5파일 · data/ 2 · docs/ 2 · paymorevent/ 1",
+      "files": 5,
+      "url": "https://github.com/uio412-source/my-website/pull/707"
+    },
     {
       "number": 706,
       "title": "fix(cards): 정리본보다 적던 16장 혜택 보완 — B2 595→548 (Pickle)",
@@ -4857,34 +4892,6 @@
       "area": "2파일 · docs/ 2",
       "files": 2,
       "url": "https://github.com/uio412-source/my-website/pull/669"
-    },
-    {
-      "number": 668,
-      "title": "docs: 전수 검수에서 확정한 혜택·요율·이벤트 작성 규칙 8개 추가 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-docs",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:27:07Z",
-      "mergedAtKST": "2026-11-30 09:27",
-      "createdAt": "2026-11-30T00:26:56Z",
-      "createdAtKST": "2026-11-30 09:26",
-      "area": "1파일 · docs/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/668"
-    },
-    {
-      "number": 667,
-      "title": "fix(events): 배포 때 이벤트 cardIds 재계산·26건 연결 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-valet",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:26:45Z",
-      "mergedAtKST": "2026-11-30 09:26",
-      "createdAt": "2026-11-30T00:26:30Z",
-      "createdAtKST": "2026-11-30 09:26",
-      "area": "3파일 · docs/ 1 · paymorevent/ 1 · tools/data 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/667"
     }
   ],
   "queue": {
@@ -6026,6 +6033,87 @@
       "reason": "머니트리는 공식 페이지에 상시 혜택 수치가 없고, 토스 유스·카카오뱅크 mini는 상시 혜택이 없는 10대 선불카드, 와이어바알리는 공식 카드 안내를 못 찾음",
       "retry": "공식 혜택 안내가 생기면 같은 방식(prepaid)으로 추가",
       "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Grok",
+      "target": "NH농협 이벤트 목록",
+      "status": "open",
+      "reason": "IpCb0005M.act '진행중인 이벤트' 탭이 비표시 요소라 클릭 실패",
+      "retry": "IpCb2001R.act 직접 열기(Pickle 경로)",
+      "ref": "#708"
+    },
+    {
+      "date": "",
+      "agent": "Grok",
+      "target": "jb-debit-1~9",
+      "status": "open",
+      "reason": "m.jbbank.co.kr 응답 없음(000), Pickle 확인상 상품설명서 목록은 신용카드만",
+      "retry": "체크카드 상품안내 별도 경로 확인",
+      "ref": "#708"
+    },
+    {
+      "date": "",
+      "agent": "Grok",
+      "target": "kb-mastercard-world-elite·kb-american-express-gold·kb-american-express-the-platinum",
+      "status": "open",
+      "reason": "KB 국제브랜드 안내문 목록(img2.kbcard.com …/00124~00134·A0017~A0042_stpul_20260511.pdf)에 해당 등급 없음(AMEX는 Platinum·Elite·Ultra·Titanium만)",
+      "retry": "queue.py TIERS에서 KB 해당 등급 제외 검토(사람 확인)",
+      "ref": "#708"
+    },
+    {
+      "date": "",
+      "agent": "Grok",
+      "target": "lotte-mastercard-world-elite·lotte-american-express-gold·lotte-american-express-the-platinum",
+      "status": "open",
+      "reason": "image.lottecard.co.kr/webapp/file/ 공식 파일 없음(이름 패턴 확인), 카드 DB에도 해당 등급 카드 없음",
+      "retry": "롯데 카드 상세 페이지의 브랜드 PDF 링크에서 등급 확인 후 queue 정리",
+      "ref": "#708"
+    },
+    {
+      "date": "",
+      "agent": "Grok",
+      "target": "nh-mastercard-platinum",
+      "status": "open",
+      "reason": "Mastercard_Platinum_250910.pdf 내용이 2025 Mastercard World 안내(Pickle 기록과 같음)",
+      "retry": "NH 카드 상세 > 채움특별서비스에서 Platinum 안내 링크 찾기",
+      "ref": "#708"
+    },
+    {
+      "date": "",
+      "agent": "Grok",
+      "target": "nh-visa-infinite",
+      "status": "open",
+      "reason": "card.nonghyup.com/file/ebank/form/pdf/VISA_Infinite*.pdf 없음(302)",
+      "retry": "NH 카드 상세에서 Visa Infinite 대상 카드 확인",
+      "ref": "#708"
+    },
+    {
+      "date": "",
+      "agent": "Grok",
+      "target": "suhyup-244 비자플래티늄",
+      "status": "open",
+      "reason": "www.suhyup-bank.com 브라우저도 ERR_CONNECTION_CLOSED",
+      "retry": "Pickle 경로(브라우저 렌더)로 연결되는 환경에서",
+      "ref": "#708"
+    },
+    {
+      "date": "",
+      "agent": "Grok",
+      "target": "롯데 발급 캐시백 11412·11416·11423",
+      "status": "open",
+      "reason": "기본 보상에 장·단기카드대출 이용동의가 필수(3장 규칙) → 일부러 제외",
+      "retry": "조건이 바뀌면 다시 확인",
+      "ref": "#708"
+    },
+    {
+      "date": "",
+      "agent": "Grok",
+      "target": "현대카드 이벤트 목록·브랜드 안내",
+      "status": "open",
+      "reason": "www.hyundaicard.com ERR_CONNECTION_CLOSED(curl·브라우저 각 1회)",
+      "retry": "다음 런에서 재시도",
+      "ref": "#708"
     },
     {
       "date": "",

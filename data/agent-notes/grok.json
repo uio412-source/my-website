@@ -1,18 +1,8 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-12-01T07:25:00+09:00",
-  "lock": {
-    "areas": [
-      "data/inbox/card-events/2026-12-01-*-grok*.json",
-      "data/inbox/brand-services/2026-12-01-*-grok*.json",
-      "data/inbox/card-products/2026-12-01-*-grok*.json",
-      "data/agent-notes/grok.json"
-    ],
-    "branch": "ai/chatgpt/data-2026-12-01-grok",
-    "since": "2026-12-01T07:25:00+09:00",
-    "note": "평일 7시 점검·카드 DB 작업"
-  },
+  "updatedAt": "2026-12-01T08:10:00+09:00",
+  "lock": null,
   "runs": [
     {
       "at": "2026-11-29T15:20:19+09:00",
@@ -182,6 +172,17 @@
         "internet-2",
         "lotte-P14005-A14005",
         "lotte-P11198-A11198"
+      ]
+    },
+    {
+      "at": "2026-12-01T08:10:00+09:00",
+      "kind": "collect",
+      "pr": 708,
+      "summary": "평일 7시 점검. 카드 이벤트 16건(하나 11·우리 4·롯데 1), 롯데 브랜드 서비스 4프로그램(AMEX Platinum 02·PLATINUM ELITE 04/05·UnionPay DIAMOND 01). IBK 신규 0, 네이버페이·카카오페이·KB·BC는 Pickle 02:30 수집분과 겹쳐 생략. 롯데 발급 캐시백 3건은 장·단기카드대출 이용동의 필수라 제외. #391 Grok·모두 대상 미답 요청 없음. 피킹률 데이터는 손대지 않음.",
+      "queueKeys": [
+        "lotte-american-express-platinum",
+        "lotte-american-express-platinum-elite",
+        "lotte-unionpay-diamond"
       ]
     }
   ],
@@ -402,6 +403,78 @@
       "status": "open",
       "reason": "Pickle이 오늘 brand-services 진행 중, 하나·롯데 안내 PDF 파일명 추정 실패(상세 페이지에서 찾아야 함)",
       "retry": "Pickle과 겹치지 않게 카드사 나눠서 진행"
+    },
+    {
+      "date": "2026-12-01",
+      "target": "kb-mastercard-world-elite·kb-american-express-gold·kb-american-express-the-platinum",
+      "status": "open",
+      "reason": "KB 국제브랜드 안내문 목록(img2.kbcard.com …/00124~00134·A0017~A0042_stpul_20260511.pdf)에 해당 등급 없음(AMEX는 Platinum·Elite·Ultra·Titanium만)",
+      "retry": "queue.py TIERS에서 KB 해당 등급 제외 검토(사람 확인)",
+      "ref": "#708"
+    },
+    {
+      "date": "2026-12-01",
+      "target": "lotte-mastercard-world-elite·lotte-american-express-gold·lotte-american-express-the-platinum",
+      "status": "open",
+      "reason": "image.lottecard.co.kr/webapp/file/ 공식 파일 없음(이름 패턴 확인), 카드 DB에도 해당 등급 카드 없음",
+      "retry": "롯데 카드 상세 페이지의 브랜드 PDF 링크에서 등급 확인 후 queue 정리",
+      "ref": "#708"
+    },
+    {
+      "date": "2026-12-01",
+      "target": "nh-mastercard-platinum",
+      "status": "open",
+      "reason": "Mastercard_Platinum_250910.pdf 내용이 2025 Mastercard World 안내(Pickle 기록과 같음)",
+      "retry": "NH 카드 상세 > 채움특별서비스에서 Platinum 안내 링크 찾기",
+      "ref": "#708"
+    },
+    {
+      "date": "2026-12-01",
+      "target": "nh-visa-infinite",
+      "status": "open",
+      "reason": "card.nonghyup.com/file/ebank/form/pdf/VISA_Infinite*.pdf 없음(302)",
+      "retry": "NH 카드 상세에서 Visa Infinite 대상 카드 확인",
+      "ref": "#708"
+    },
+    {
+      "date": "2026-12-01",
+      "target": "현대카드 이벤트 목록·브랜드 안내",
+      "status": "open",
+      "reason": "www.hyundaicard.com ERR_CONNECTION_CLOSED(curl·브라우저 각 1회)",
+      "retry": "다음 런에서 재시도",
+      "ref": "#708"
+    },
+    {
+      "date": "2026-12-01",
+      "target": "suhyup-244 비자플래티늄",
+      "status": "open",
+      "reason": "www.suhyup-bank.com 브라우저도 ERR_CONNECTION_CLOSED",
+      "retry": "Pickle 경로(브라우저 렌더)로 연결되는 환경에서",
+      "ref": "#708"
+    },
+    {
+      "date": "2026-12-01",
+      "target": "jb-debit-1~9",
+      "status": "open",
+      "reason": "m.jbbank.co.kr 응답 없음(000), Pickle 확인상 상품설명서 목록은 신용카드만",
+      "retry": "체크카드 상품안내 별도 경로 확인",
+      "ref": "#708"
+    },
+    {
+      "date": "2026-12-01",
+      "target": "NH농협 이벤트 목록",
+      "status": "open",
+      "reason": "IpCb0005M.act '진행중인 이벤트' 탭이 비표시 요소라 클릭 실패",
+      "retry": "IpCb2001R.act 직접 열기(Pickle 경로)",
+      "ref": "#708"
+    },
+    {
+      "date": "2026-12-01",
+      "target": "롯데 발급 캐시백 11412·11416·11423",
+      "status": "open",
+      "reason": "기본 보상에 장·단기카드대출 이용동의가 필수(3장 규칙) → 일부러 제외",
+      "retry": "조건이 바뀌면 다시 확인",
+      "ref": "#708"
     }
   ]
 }
