@@ -3,7 +3,7 @@
 > `python3 tools/data/picking_audit.py --md docs/picking-audit.md`가 만든 검사 결과입니다. 손으로 고치지 말고 다시 생성하세요.
 > 화면과 같은 순서(`catalog-snapshot.json` → `verified-card-rules.json.gz` → `terms-rules.json.gz` → `picking-review.json`)로 계산하고, `pickingOptions()`(lib/catalog-model.ts)를 그대로 옮겨 쓴 사본입니다.
 
-- 검사일 2026-11-30 13:07 · 카드 1,579장 · 요율 모델 있음 492장 · 피킹률 계산됨 1,073장 · 상품설명서 정리본 1,398장 · 요율 확인 대기(rewardCoveragePending) 215장
+- 검사일 2026-11-30 13:29 · 카드 1,579장 · 요율 모델 있음 494장 · 피킹률 계산됨 1,093장 · 상품설명서 정리본 1,418장 · 요율 확인 대기(rewardCoveragePending) 212장
 
 ## A1 수수료 면제를 요율에 더한 카드(가정과 원문 확인) — 6건
 
@@ -229,7 +229,7 @@
 - 위 테라카드(스카이패스) (`nh-90010026`) {"issuer": "NH농협카드", "termBenefits": 5, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
 - … 외 279건 (--detail 로 전체 표)
 
-## B2 정리본 혜택 표가 카드 DB보다 자세한 카드 — 575건
+## B2 정리본 혜택 표가 카드 DB보다 자세한 카드 — 581건
 
 - BC 바로 On＆Off 카드 (`bc-102040`) {"cardBenefits": 2, "termBenefits": 5}
 - BC 바로 ZONE 카드 (`bc-104520`) {"cardBenefits": 2, "termBenefits": 10}
@@ -291,7 +291,7 @@
 - 국방멤버쉽카드 (`kb-00996`) {"cardBenefits": 2, "termBenefits": 4}
 - 굿데이올림카드 (`kb-09063`) {"cardBenefits": 2, "termBenefits": 7}
 - 굿데이카드 (`kb-09061`) {"cardBenefits": 2, "termBenefits": 5}
-- … 외 515건 (--detail 로 전체 표)
+- … 외 521건 (--detail 로 전체 표)
 
 ## C1 혜택 줄이 추상 문구만 있는 카드(대상 업종·가맹점 없음) — 0건
 
