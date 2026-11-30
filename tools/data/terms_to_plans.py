@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "paymorevent" / "data"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from picking_audit import apply_verified_rules, best, picking_options  # noqa: E402
+from picking_audit import apply_verified_rules, best, is_niche, picking_options  # noqa: E402
 from terms_to_rules import load_terms, same_card  # noqa: E402
 
 MONEY_TYPES = {"할인", "적립", "캐시백"}
@@ -49,23 +49,19 @@ PCT = re.compile(r"(?:최대\s*)?(\d+(?:\.\d+)?)\s*%")
 RANGE_PCT = re.compile(r"(\d+(?:\.\d+)?)\s*%\s*[~∼-]\s*(\d+(?:\.\d+)?)\s*%|(\d+(?:\.\d+)?)\s*[~∼-]\s*(\d+(?:\.\d+)?)\s*%")
 PER_UNIT = re.compile(r"(?:원|리터|L|ℓ)\s*당")
 MILE = re.compile(r"마일|M\s*IL|air\s*mile", re.I)
-MAX_ONLY = re.compile(r"^최대\s*[\d,.]+\s*(?:만)?\s*원$")
-WON = re.compile(r"^([\d,]+(?:\.\d+)?)\s*(만)?\s*원$")
-WON_UPTO = re.compile(r"최대\s*([\d,]+(?:\.\d+)?)\s*(만)?\s*원")
+WON = re.compile(r"^([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원$")
 LIMIT_WON = re.compile(r"(?:한도|까지)[^0-9]{0,10}([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원|(?:월|연)\s*(?:최대\s*)?([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원(?!\s*이상)")
 ANNUAL_OR_CHOICE = re.compile(r"연\s*\d+\s*회|택\s*1|택일|중\s*택|1년\s*\d+\s*회")
 # '월 20만원 이용금액까지 할인' — 이 금액은 할인액이 아니라 혜택을 받을 수 있는 결제금액 한도입니다.
 PER_POINT = re.compile(r"([\d,]+)\s*(만|천)?\s*원\s*당\s*([\d,.]+)\s*(?:하나머니|포인트리|마이신한포인트|포인트|P|점)")
 SPEND_LIMIT = re.compile(r"([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*(?:이용|사용|결제|승인)\s*(?:금액|분)?\s*까지")
-MIN_PAY = re.compile(r"(?:건당|건별|1회|건)\s*([\d,]+(?:\.\d+)?)\s*(만)?\s*원\s*이상")
-MIN_PAY2 = re.compile(r"([\d,]+(?:\.\d+)?)\s*(만)?\s*원\s*이상")
+MIN_PAY = re.compile(r"(?:건당|건별|1회|건)\s*([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*이상")
+MIN_PAY2 = re.compile(r"([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*이상")
 TIMES = re.compile(r"(?:월|1개월)\s*(\d+)\s*회|(\d+)\s*회")
 
 
-def to_won(number: str, man: str | None) -> int:
-    value = float(number.replace(",", ""))
-    if man:
-        value *= 10000
+def to_won(number: str, unit: str | None) -> int:
+    value = float(number.replace(",", "")) * {"만": 10_000, "천": 1_000, None: 1}[unit]
     return int(round(value))
 
 
@@ -134,10 +130,9 @@ def tier_cap(benefit: dict, spend: int) -> tuple[int | None, bool]:
     """
     tiers = [t for t in benefit.get("tiers") or [] if isinstance(t.get("spend"), (int, float))]
     if tiers:
-        reached = [t for t in tiers if (t.get("spend") or 0) <= spend and isinstance(t.get("cap"), (int, float))]
-        if reached:
-            return int(max(reached, key=lambda t: t["spend"])["cap"]), True
-        return None, False
+        reached = [t for t in tiers if t["spend"] <= spend]
+        cap = max(reached, key=lambda t: t["spend"]).get("cap") if reached else None
+        return (int(cap), True) if isinstance(cap, (int, float)) else (None, False)
     if isinstance(benefit.get("cap"), (int, float)):
         return int(benefit["cap"]), True
     return None, True
@@ -167,36 +162,49 @@ def benefit_rate(benefit: dict) -> tuple[float | None, str, int | None]:
     return None, "", None
 
 
-def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
+def build_plan(card: dict, db_card: dict, spend: int, *, unresolved: list[str] | None = None) -> dict | None:
     benefits = card.get("benefits") or []
     rules, skipped, shared_caps = [], [], {}
+    unmodeled = unresolved if unresolved is not None else []
     for benefit in benefits:
         label = (benefit.get("label") or benefit.get("group") or "").strip()
-        if not label or benefit.get("valueType") not in MONEY_TYPES:
+        if not label or benefit.get("valueType") not in MONEY_TYPES or is_niche(label):
             continue
         benefit_min = benefit.get("minimumSpend")
         if isinstance(benefit_min, (int, float)) and benefit_min > spend:
             continue
         proof = " ".join([str(benefit.get(k) or "") for k in ("limits", "conditions")])
         if benefit.get("capScope") == "연" or ANNUAL_OR_CHOICE.search(proof):
-            skipped.append(f"{label}(연 1회·택1 등 월 혜택 아님)")
+            skipped.append(f"{label}(연간 횟수·택일 조건은 월 배분에서 제외)")
+            # A choice can affect recurring rewards; the intended alternative is not proven.
+            if re.search(r"택\s*1|택일|중\s*택", proof):
+                unmodeled.append(label)
             continue
         pct, note, fixed = benefit_rate(benefit)
         if pct is None:
+            unmodeled.append(label)
             if fixed is not None:
                 skipped.append(f"{label}(정액 {fixed:,}원·최소 결제 미확인)")
             else:
                 skipped.append(f"{label}({str(benefit.get('value') or '')[:14]} 표기)")
             continue
         if pct <= 0 or pct > 100:
+            unmodeled.append(label)
             skipped.append(f"{label}(비율 범위 {pct:.2f}%)")
             continue
-        cap, has_tier = tier_cap(benefit, spend)
+        cap, tier_known = tier_cap(benefit, spend)
+        if not tier_known:
+            thresholds = [t["spend"] for t in benefit.get("tiers") or [] if isinstance(t.get("spend"), (int, float))]
+            if thresholds and spend >= min(thresholds):
+                skipped.append(f"{label}(이 실적 구간 한도 미확인)")
+                unmodeled.append(label)
+            continue
         if cap is None:
             cap = limit_cap(benefit.get("limits") or "")
         if cap is None and benefit.get("shared"):
             cap = shared_caps.get(benefit["shared"])
         if cap is None and pct > 5:
+            unmodeled.append(label)
             skipped.append(f"{label}(한도 미확인 {pct:.2f}%)")
             continue
         limit_match = SPEND_LIMIT.search(" ".join([str(benefit.get(k) or "") for k in ("limits", "conditions")]))
@@ -231,7 +239,9 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
             "groupIds": [],
             "note": "상품설명서 혜택 표에서 변환" + (f" · {note}" if note else "")
                     + (f" · 월 한도 {cap:,}원" if cap is not None else " · 한도 없음"),
-            "spendExcluded": False,
+            # Explicit benefit-level wording controls whether its purchases are
+            # additional to the prior-spend budget (not a broad transit guess).
+            "spendExcluded": bool(re.search(r"후불교통[^,.;]{0,30}(?:전월실적|전월 이용실적)\s*제외", proof)),
         }
         if max_spend is not None:
             rule["maxSpend"] = int(max_spend)
@@ -263,48 +273,35 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
         "groups": groups,
         "rules": final_rules,
         "sourceUrl": card.get("termsUrl") or card.get("url") or db_card.get("termsUrl") or db_card.get("sourceUrl"),
-        "notes": ["상품설명서 혜택 표를 기계 변환한 배분 계획입니다. 전월실적 금액을 혜택 영역에 나눠 한도를 채웠을 때의 최대치입니다."],
+        "notes": ["상품설명서 혜택 표를 기계 변환한 배분 계획입니다. 확인된 월 혜택만 전월실적 금액에 배분합니다."],
     }
     if skipped:
         plan["notes"].append("옮기지 않은 줄: " + ", ".join(skipped[:8]))
     return plan
 
 
-def build_scenarios(card: dict, spend: int) -> list[dict]:
-    """'최대 N원'처럼 정액 한도만 적힌 줄을 월 최대 혜택 시나리오로 만듭니다."""
-    out = []
-    for benefit in card.get("benefits") or []:
-        if benefit.get("valueType") not in MONEY_TYPES:
-            continue
-        label = (benefit.get("label") or benefit.get("group") or "").strip()
-        if not label:
-            continue
-        proof = " ".join([str(benefit.get(k) or "") for k in ("limits", "conditions")])
-        if benefit.get("capScope") == "연" or ANNUAL_OR_CHOICE.search(proof):
-            continue
-        value = str(benefit.get("value") or "")
-        match = WON_UPTO.search(value)
-        if not match:
-            continue
-        amount = to_won(match.group(1), match.group(2))
-        if amount <= 0 or amount > 300000:
-            continue
-        out.append({
-            "label": f"{label} 최대 {amount:,}원 (전월 {spend // 10000}만원)",
-            "monthlySpend": spend,
-            "minimumEligibleSpend": spend,
-            "monthlyBenefit": amount,
-            "totalSpend": spend,
-            "sourceUrl": card.get("termsUrl") or card.get("url"),
-            "assumptions": ["상품설명서 표에 적힌 최대 금액을 한 달 혜택으로 봤습니다. 실제 혜택은 이용금액에 따라 이보다 작을 수 있습니다."],
-            "verified": True,
-            "maximumVerified": True,
-            "basis": "minimum-tier",
-            "calculation": "tier-cap",
-            "benefitScope": label,
-            "components": [{"label": label, "amount": amount, "cap": value}],
-        })
-    return out
+PRIOR_NONE = re.compile(r"(?:전월|지난달)\s*(?:이용금액|이용실적|실적)?\s*(?:조건\s*)?(?:없음|없이|무관|관계없이)")
+PRIOR_POSITIVE = re.compile(r"(?:전월|지난달)\s*(?:이용\s*)?(?:금액|실적)?[^,.;]{0,18}([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*(?:이상|초과)")
+
+
+def benefit_minimum(benefit: dict) -> int | None:
+    """Only benefit-level evidence can establish that a row is unconditional."""
+    minimum = benefit.get("minimumSpend")
+    rules = " ".join([str(benefit.get(k) or "") for k in ("limits", "conditions")])
+    tiers = [t["spend"] for t in benefit.get("tiers") or []
+             if type(t.get("spend")) in (int, float) and t["spend"] >= 0]
+    if type(minimum) in (int, float) and minimum > 0:
+        return int(minimum)
+    # An explicit positive qualifier must never turn into a zero-rate row.
+    # Preserve stricter conditions for manual review rather than converting
+    # thresholds expressed as "over" or trying to reconcile mixed prose.
+    if PRIOR_POSITIVE.search(rules):
+        return None
+    if tiers and min(tiers) > 0:
+        return int(min(tiers))
+    if (minimum == 0 and type(minimum) in (int, float)) or PRIOR_NONE.search(rules):
+        return 0
+    return None
 
 
 def build_rates(card: dict, db_card: dict) -> tuple[list[dict], list[str]]:
@@ -312,11 +309,16 @@ def build_rates(card: dict, db_card: dict) -> tuple[list[dict], list[str]]:
     rates, skipped = [], []
     for benefit in card.get("benefits") or []:
         label = (benefit.get("label") or benefit.get("group") or "").strip()
-        if not label or benefit.get("valueType") not in MONEY_TYPES:
+        if not label or benefit.get("valueType") not in MONEY_TYPES or is_niche(label):
             continue
         proof = " ".join([str(benefit.get(k) or "") for k in ("limits", "conditions")])
         if benefit.get("capScope") == "연" or ANNUAL_OR_CHOICE.search(proof):
             skipped.append(f"{label}(연 1회·택1 등 월 혜택 아님)")
+            continue
+        gate = benefit_minimum(benefit)
+        if gate != 0:
+            reason = "혜택별 전월실적 미확인" if gate is None else f"전월 {gate:,}원 조건은 별도 배분 검수"
+            skipped.append(f"{label}({reason})")
             continue
         pct, note, fixed = benefit_rate(benefit)
         if pct is None:
@@ -362,7 +364,7 @@ def build(dry_run: bool = False) -> int:
         if patch.get("rewardRates") or patch.get("spendingPlans")}
     patches: dict[str, dict] = {}
     skipped = {}
-    made, examples = 0, []
+    examples = []
 
     for card in terms.get("cards") or []:
         cid = card.get("cardId")
@@ -371,6 +373,16 @@ def build(dry_run: bool = False) -> int:
         db_card = built[cid]
         if not same_card(card, db_card):
             skipped["카드 이름·신용/체크 불일치"] = skipped.get("카드 이름·신용/체크 불일치", 0) + 1
+            continue
+        if (db_card.get("rewardComponentsPending")
+                or any(not f.get("verified") for f in db_card.get("feeWaivers") or [])):
+            skipped["기존 수수료 검수 필요"] = skipped.get("기존 수수료 검수 필요", 0) + 1
+            continue
+        excluded_benefit = db_card.get("benefitSpendExcluded") or any(re.search(
+            r"(?:할인|적립|캐시백|서비스)[^,;]{0,35}(?:받은|적용된)", str(x)
+        ) for x in card.get("spendExclusions") or [])
+        if excluded_benefit:
+            skipped["혜택 매출의 실적 제외 범위 검수 필요"] = skipped.get("혜택 매출의 실적 제외 범위 검수 필요", 0) + 1
             continue
         if db_card.get("sourceReviewPending"):
             skipped["원문 재검토 필요 카드"] = skipped.get("원문 재검토 필요 카드", 0) + 1
@@ -401,7 +413,6 @@ def build(dry_run: bool = False) -> int:
                 "rewardRates": rates,
                 "rewardModelComplete": True,
                 "rewardCoveragePending": False,
-                "rewardComponentsPending": False,
                 "rewardCoverageNote": ("상품설명서 정리본 혜택 표에서 기계 변환한 요율입니다(무실적 카드). "
                                        "표에 한도·최소 결제가 적힌 줄만 옮겼습니다."),
             }
@@ -413,37 +424,33 @@ def build(dry_run: bool = False) -> int:
             if top["value"] > 20:
                 skipped["계산값 20% 초과(검수 필요)"] = skipped.get("계산값 20% 초과(검수 필요)", 0) + 1
                 continue
+            if dropped:
+                patch.update(rewardModelComplete=False, rewardCoveragePending=True,
+                             rewardCoverageNote="무실적 요율 모델에서 확인하지 못한 줄: " + ", ".join(dropped[:8]))
             patches[cid] = patch
-            made += 1
             examples.append((cid, db_card.get("name") or card.get("name"), round(top["value"], 2), 0, len(rates)))
             continue
         spends = {base_spend}
         for b in card.get("benefits") or []:
             for t in b.get("tiers") or []:
-                if isinstance(t.get("spend"), (int, float)) and 0 < t["spend"] <= 2_000_000:
+                if isinstance(t.get("spend"), (int, float)) and t["spend"] > 0:
                     spends.add(int(t["spend"]))
-        tiers = sorted(s for s in spends if s >= base_spend)[:3] or [base_spend]
-        plans = []
+        tiers = sorted(s for s in spends if s >= base_spend) or [base_spend]
+        plans, unresolved = [], []
         for spend in tiers:
-            plan = build_plan(card, db_card, spend)
+            plan = build_plan(card, db_card, spend, unresolved=unresolved)
             if plan:
                 plans.append(plan)
-        scenarios = build_scenarios(card, tiers[0])
-        if not plans and not scenarios:
+        if not plans:
             skipped["옮길 수 있는 혜택 줄 없음"] = skipped.get("옮길 수 있는 혜택 줄 없음", 0) + 1
             continue
         patch = {
-            **({"spendingPlans": plans} if plans else {}),
-            **({"pickingScenarios": (db_card.get("pickingScenarios") or []) + scenarios} if scenarios else {}),
+            "spendingPlans": plans,
             "rewardModelComplete": True,
             "rewardCoveragePending": False,
-            "rewardComponentsPending": False,
             "rewardCoverageNote": ("상품설명서 정리본 혜택 표에서 기계 변환한 배분 계획입니다. "
                                    "표에 한도·최소 결제가 적힌 줄만 옮겼고, 뺀 줄은 계획 notes에 적었습니다."),
         }
-        if any(re.search(r"할인\s*(?:혜택\s*)?(?:적용\s*)?받은|서비스\(할인\)\s*받은",
-                         str(x)) for x in card.get("spendExclusions") or []):
-            patch["benefitSpendExcluded"] = True
         # 손으로 검수하지 않은 예전 요율 모델(요율 확인 대기 상태)은 이 계획으로 대신합니다.
         # 남겨 두면 같은 혜택을 두 번 세거나, 실제 전월실적보다 낮은 실적으로 계산된
         # 예전 값이 최고 피킹률로 올라옵니다.
@@ -458,12 +465,14 @@ def build(dry_run: bool = False) -> int:
         if top["value"] > 20:
             skipped["계산값 20% 초과(검수 필요)"] = skipped.get("계산값 20% 초과(검수 필요)", 0) + 1
             continue
+        if unresolved:
+            patch.update(rewardModelComplete=False, rewardCoveragePending=True,
+                         rewardCoverageNote="월 피킹률에서 확인하지 못한 혜택: " + ", ".join(dict.fromkeys(unresolved))[:230])
         patches[cid] = patch
-        made += 1
         examples.append((cid, db_card.get("name") or card.get("name"), round(top["value"], 2),
-                         len(plans), len(plans[0]["rules"]) if plans else len(scenarios)))
+                         len(plans), len(plans[0]["rules"])))
 
-    print(f"배분 계획 생성 {made}장")
+    print(f"배분 계획 생성 {len(patches)}장")
     for reason, n in sorted(skipped.items(), key=lambda x: -x[1]):
         print(f"  건너뜀 {reason}: {n}장")
     print("  높은 순:", ", ".join(f"{n}({v}%)" for _, n, v, _, _ in sorted(examples, key=lambda x: -x[2])[:10]))
@@ -479,7 +488,7 @@ def build(dry_run: bool = False) -> int:
         "patches": dict(sorted(patches.items())),
     }
     (DATA / "terms-plans.json.gz").write_bytes(gzip.compress(
-        json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), 9))
+        json.dumps(out, ensure_ascii=False, separators=(",", ":")).encode("utf-8"), 9, mtime=0))
     print(f"paymorevent/data/terms-plans.json.gz 저장 ({len(patches)}장)")
     return 0
 

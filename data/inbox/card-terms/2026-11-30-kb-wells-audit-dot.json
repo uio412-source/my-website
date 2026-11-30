@@ -1,0 +1,154 @@
+{
+  "type": "card-terms",
+  "issuer": "KB국민카드",
+  "collectedAt": "2026-11-30",
+  "collector": "Dot",
+  "cards": [
+    {
+      "cardId": "kb-04417",
+      "queueKey": "kb-04417",
+      "name": "교원 웰스 KB국민카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04417&mainCC=a",
+      "termsUrl": "https://img2.kbcard.com/obj/card/download/04417__prdctOpmn_20260630.pdf",
+      "docDate": "2026-04-06",
+      "annualFee": [
+        {
+          "brand": "JCB",
+          "amount": 12000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 12000
+        }
+      ],
+      "brands": [
+        "JCB",
+        "Mastercard"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 승인금액 기준(가족카드 포함)",
+      "grace": "최초 사용등록 후 다음달 말일까지 실적이 없어도 1구간 렌탈료 할인과 레스토랑·영화/놀이공원 할인 제공",
+      "spendExclusions": [
+        "교원 웰스 렌탈료 및 패밀리레스토랑 할인받은 결제 전액",
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "아파트관리비",
+        "초·중·고 학교납입금 전체",
+        "대학(원) 등록금",
+        "정부지원금(보육료·유치원보조비·바우처 이용금액 등)",
+        "각종 세금(국세·지방세 등)",
+        "각종 공과금(전기·수도 등)",
+        "4대 사회보험료(건강·연금·고용·산재)",
+        "각종 수수료 및 이자",
+        "연체료",
+        "연회비",
+        "상품권 및 선불카드 구입·충전금액",
+        "무승인전표(대중교통·공항버스·자판기 등)",
+        "취소금액"
+      ],
+      "benefitExclusions": [
+        "무이자할부 이용금액",
+        "상품권 및 선불카드 구입·충전금액",
+        "취소금액"
+      ],
+      "benefits": [
+        {
+          "group": "할인서비스",
+          "label": "렌탈료",
+          "place": "교원웰스 렌탈료 자동납부",
+          "value": "최대 20,000원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 11000
+            },
+            {
+              "spend": 700000,
+              "cap": 15000
+            },
+            {
+              "spend": 1000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": "월",
+          "conditions": [
+            "교원 웰스 자동납부 등록 필요",
+            "렌탈료 승인 합계와 해당 전월실적 구간 할인한도 중 작은 금액을 할인"
+          ]
+        },
+        {
+          "group": "할인서비스",
+          "label": "패밀리레스토랑",
+          "place": "아웃백스테이크하우스·VIPS·생어거스틴",
+          "value": "20%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 40000,
+          "capScope": "월",
+          "conditions": [
+            "월 2회",
+            "월 20만원 이용금액까지 할인"
+          ]
+        },
+        {
+          "group": "할인서비스",
+          "label": "영화",
+          "place": "메가박스·CGV 온라인 예매",
+          "value": "3,500원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 3500,
+          "capScope": "건",
+          "conditions": [
+            "1일 2회, 월 4회, 연 10회 이내"
+          ]
+        },
+        {
+          "group": "할인서비스",
+          "label": "놀이공원",
+          "place": "롯데월드 어드벤처 종합이용권",
+          "value": "50%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": null,
+          "conditions": [
+            "현장 할인",
+            "회원별 일 1매, 월 2매, 연 5매"
+          ]
+        },
+        {
+          "group": "할인서비스",
+          "label": "놀이공원",
+          "place": "에버랜드 페스티벌 월드 자유이용권",
+          "value": "50%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": null,
+          "conditions": [
+            "현장 할인",
+            "회원별 연 10매(본인·가족카드 각각 일 1매)"
+          ]
+        },
+        {
+          "group": "할인서비스",
+          "label": "놀이공원",
+          "place": "캐리비안베이 입장권",
+          "value": "30%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": null,
+          "conditions": [
+            "현장 할인",
+            "본인·가족카드 각각 일 1매"
+          ]
+        }
+      ]
+    }
+  ]
+}
