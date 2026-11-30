@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T13:30:47+09:00",
+  "generatedAt": "2026-11-30T13:34:30+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -473,13 +473,13 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-11-30T14:45:00+09:00",
+      "updatedAt": "2026-11-30T15:10:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 689,
-        "title": "data: 수협 지역사랑 체크 14종·Feel·독도사랑 + 전북 3종 상품설명서 정리 (Pickle)",
-        "mergedAt": "2026-11-30T04:29:39Z",
-        "mergedAtKST": "2026-11-30 13:29"
+        "number": 690,
+        "title": "feat(cards): 수집 정리본 반영 피킹률 모델 갱신 1,073→1,093장 (Pickle)",
+        "mergedAt": "2026-11-30T04:31:03Z",
+        "mergedAtKST": "2026-11-30 13:31"
       },
       "runs": [
         {
@@ -3939,7 +3939,7 @@
           }
         }
       ],
-      "openIssues": 177
+      "openIssues": 178
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -4125,16 +4125,6 @@
   "locks": [],
   "openPRs": [
     {
-      "number": 690,
-      "title": "feat(cards): 수집 정리본 반영 피킹률 모델 갱신 1,073→1,093장 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/picking-terms-1130",
-      "createdAtKST": "2026-11-30 13:30",
-      "area": "3파일 · paymorevent/ 2 · docs/ 1",
-      "url": "https://github.com/uio412-source/my-website/pull/690",
-      "draft": false
-    },
-    {
       "number": 688,
       "title": "fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호",
       "agent": "ChatGPT",
@@ -4246,6 +4236,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 690,
+      "title": "feat(cards): 수집 정리본 반영 피킹률 모델 갱신 1,073→1,093장 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/picking-terms-1130",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T04:31:03Z",
+      "mergedAtKST": "2026-11-30 13:31",
+      "createdAt": "2026-11-30T04:30:05Z",
+      "createdAtKST": "2026-11-30 13:30",
+      "area": "6파일 · data/ 2 · docs/ 2 · paymorevent/ 2",
+      "files": 6,
+      "url": "https://github.com/uio412-source/my-website/pull/690"
+    },
     {
       "number": 689,
       "title": "data: 수협 지역사랑 체크 14종·Feel·독도사랑 + 전북 3종 상품설명서 정리 (Pickle)",
@@ -6187,6 +6191,15 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "롯데카드 카카오뱅크 롯데 터치카드(lotte-P13984)",
+      "status": "open",
+      "reason": "터치카드 페이지에는 연회비 6,000원·이용처만 있고 캐시백은 '카카오뱅크 롯데카드 상품설명서'를 보라고 안내. 카카오뱅크 롯데카드(P13686) 페이지에서 기본 0.5%·스페셜 5%(지난달 40만원 이상, 월 30만원 한도) 확인했으나 두 페이지 모두 심의필(문서 기준일) 표기가 없어 docDate를 채우지 못함",
+      "retry": "상품설명서 PDF에서 심의필 날짜 확보 후 터치카드·카카오뱅크 롯데카드 함께 정리",
+      "ref": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13686-A13686"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "부산은행 19종(busan-*)",
       "status": "open",
       "reason": "목록(FPMCRD122010000)은 정적이지만 카드 메타데이터(data-mkpd_cd)만 있고 상세는 PDT_DTL 클릭 시 ajax로 열린다",
@@ -6930,6 +6943,15 @@
       "reason": "혜택별 실적과 요율 실적이 달라 요율이 일부 영역만 덮음",
       "retry": "혜택별로 요율을 나누거나 배분 계획으로 정리",
       "ref": "docs/picking-audit.md"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "KB국민 보탬e전용카드(kb-09084)",
+      "status": "wontfix",
+      "reason": "공식 상품설명서 PDF(A-20230621-9641-09084-00)에 '연회비 없음'만 있고 '상품 서비스' 항목이 비어 있음 — 부가서비스(혜택) 없음 확인. card-terms는 benefits 1개 이상이 필수라 정리본을 넣지 못해 대기열에는 todo로 남음",
+      "retry": "다음 실행에서도 다시 모으지 말 것. 부가서비스 없는 카드(보조금 전용)는 card-products의 note나 별도 목록으로 관리 제안",
+      "ref": "https://img2.kbcard.com/obj/card/download/09084__prdctOpmn_20230630.pdf"
     },
     {
       "date": "",

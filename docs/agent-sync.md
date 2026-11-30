@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-11-30 13:30 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-11-30 13:34 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,7 @@ _자동 생성 2026-11-30 13:30 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#690](https://github.com/uio412-source/my-website/pull/690) | Pickle | feat(cards): 수집 정리본 반영 피킹률 모델 갱신 1,073→1,093장 (Pickle) | 2026-11-30 13:31 | 6파일 · data/ 2 · docs/ 2 · paymorevent/ 2 | 머지 |
 | [#689](https://github.com/uio412-source/my-website/pull/689) | Pickle | data: 수협 지역사랑 체크 14종·Feel·독도사랑 + 전북 3종 상품설명서 정리 (Pickle) | 2026-11-30 13:29 | 7파일 · data/ 3 · data/inbox/card-terms 3 · docs/… | 머지 |
 | [#687](https://github.com/uio412-source/my-website/pull/687) | Pickle | data: 11-30 수집 반영 대기열·현황판 동기화 + 피킹률 1,073장 (Pickle) | 2026-11-30 13:08 | 6파일 · data/ 3 · docs/ 2 · paymorevent/ 1 | 머지 |
 | [#686](https://github.com/uio412-source/my-website/pull/686) | Pickle | data: 수집 2026-11-30 (Pickle · 상품설명서 14종) | 2026-11-30 13:07 | 3파일 · data/inbox/card-terms 3 | 머지 |
@@ -60,7 +61,6 @@ _자동 생성 2026-11-30 13:30 KST · `python tools/data/agent_sync.py` · 기�
 | [#666](https://github.com/uio412-source/my-website/pull/666) | Pickle | fix(cards): A6 한도 누락 6장 — 요율에 월 한도 반영 (Pickle) | 2026-11-30 09:26 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 | [#665](https://github.com/uio412-source/my-website/pull/665) | ChatGPT | docs(cards): 피킹률 미표시 우선 보완·수시 재계산 | 2026-11-30 09:25 | 1파일 · docs/ 1 | 머지 |
 | [#664](https://github.com/uio412-source/my-website/pull/664) | Pickle | fix(cards): KB국민카드 8장 혜택 원문 재작성 (Pickle) | 2026-11-30 09:25 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
-| [#663](https://github.com/uio412-source/my-website/pull/663) | Pickle | fix(cards): NH농협카드 8장 혜택 원문 재작성 (Pickle) | 2026-11-30 09:24 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -74,7 +74,6 @@ _지금 잠근 영역이 없습니다._
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#690](https://github.com/uio412-source/my-website/pull/690) | Pickle | `ai/pickle/picking-terms-1130` | 2026-11-30 13:30 | 3파일 · paymorevent/ 2 · docs/ 1 | feat(cards): 수집 정리본 반영 피킹률 모델 갱신 1,073→1,093장 (Pi… |
 | [#688](https://github.com/uio412-source/my-website/pull/688) | ChatGPT | `ai/chatgpt/fix-generated-picking-…` | 2026-11-30 13:08 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호 |
 | [#684](https://github.com/uio412-source/my-website/pull/684) | ChatGPT | `ai/chatgpt/fix-picking-review-kb-…` | 2026-11-30 12:53 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 피킹률 전수검수 및 KB CHALLENGE BAG·삼성 iD GLO… |
 | [#619](https://github.com/uio412-source/my-website/pull/619) | ChatGPT | `ai/chatgpt/card-event-list-detail…` | 2026-11-30 04:05 | 2파일 · tools/data 2 | fix: 목록 재수집이 카드 행사 상세를 덮지 않게 보호 |
@@ -101,14 +100,14 @@ _지금 잠근 영역이 없습니다._
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #665 docs(cards): 피킹률 미표시 우선 보완·수시 재계산 | 2026-11-30 09:25 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #689 data: 수협 지역사랑 체크 14종·Feel·독도사랑 + … | 2026-11-30 13:29 | 177건 |
+| Pickle | `data/agent-notes/pickle.json` | #690 feat(cards): 수집 정리본 반영 피킹률 모델 갱신 … | 2026-11-30 13:31 | 178건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 30건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 203건
+### 다시 볼 것 (open) — 204건
 
 - **2026-11-30 · Grok · brand-services 38건**
   - 사유: Pickle이 오늘 brand-services 진행 중, 하나·롯데 안내 PDF 파일명 추정 실패(상세 페이지에서 찾아야 함)
@@ -578,6 +577,10 @@ _지금 잠근 영역이 없습니다._
   - 사유: 공식 상세 페이지가 '존재하지 않는 상품입니다'로 응답(발급 종료로 추정되나 신규 발급 중단을 명시한 공지 URL 없음)
   - 재시도: 롯데카드 상품공시실의 판매중단 목록에서 시행일·공지 확인 후 card-products로 정리
   - 참고: https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P11162-A11162
+- **- · Pickle · 롯데카드 카카오뱅크 롯데 터치카드(lotte-P13984)**
+  - 사유: 터치카드 페이지에는 연회비 6,000원·이용처만 있고 캐시백은 '카카오뱅크 롯데카드 상품설명서'를 보라고 안내. 카카오뱅크 롯데카드(P13686) 페이지에서 기본 0.5%·스페셜 5%(지난달 40만원 이상, 월 30만원 한도) 확인했으나 두 페이지 모두 심의필(문서 기준일) 표기가 없어 docDate를 채우지 못함
+  - 재시도: 상품설명서 PDF에서 심의필 날짜 확보 후 터치카드·카카오뱅크 롯데카드 함께 정리
+  - 참고: https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13686-A13686
 - **- · Pickle · 부산은행 19종(busan-*)**
   - 사유: 목록(FPMCRD122010000)은 정적이지만 카드 메타데이터(data-mkpd_cd)만 있고 상세는 PDT_DTL 클릭 시 ajax로 열린다
   - 재시도: 브라우저로 상세를 열어 상품설명서 본문 확인
