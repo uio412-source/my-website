@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T08:13:23+09:00",
+  "generatedAt": "2026-12-01T08:16:36+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -473,7 +473,7 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-01T04:25:00+09:00",
+      "updatedAt": "2026-12-01T09:10:00+09:00",
       "lock": null,
       "lastMergedPR": {
         "number": 714,
@@ -4063,9 +4063,40 @@
           "pr": 693,
           "summary": "3차 수집 정리본 21종을 피킹률 모델에 반영 — terms_to_rules 67장·terms_to_plans 889장, picking_audit 재생성으로 피킹률 1,093→1,109장(카드 1,579). A2·A4·C1·C2 0 유지, A1 6건은 기존 카드. 배포 a934142 · 정리본 1,439종 중 1,422종 카드 상세 연결(내 21종 전부 연결, 미연결 17종은 기존 nh·shinhan 체크/신용 불일치)",
           "queueKeys": []
+        },
+        {
+          "at": "2026-12-01T08:12:00+09:00",
+          "kind": "collect",
+          "pr": 710,
+          "summary": "brand-services 신한카드 3프로그램 — AMEX PLATINUM ELITE(00794 베스트T: 호텔발레 월5회·호텔26곳, 라운지 연3회, 공항발레 월3회, 리무진·철도 월1회, 커피 일1회), VISA Platinum 유형1 최근상품(002: 호텔통합 월3회, 001: 호텔별 월3회)",
+          "queueKeys": [
+            "shinhan-american-express-platinum-elite",
+            "shinhan-visa-platinum"
+          ]
+        },
+        {
+          "at": "2026-12-01T08:40:00+09:00",
+          "kind": "collect",
+          "pr": 711,
+          "summary": "brand-services 롯데카드 2프로그램 — AMEX PLATINUM ELITE 01(플래티넘 위버스카이: 호텔발레 호텔별 월3회·34곳, 인천 월3회·김포 월2회, 커피, 리무진, Be MY Guest), UnionPay DIAMOND 01(호텔별 월3회·29곳, 인천·김포 월3회, 10만원)",
+          "queueKeys": [
+            "lotte-american-express-platinum-elite",
+            "lotte-unionpay-diamond"
+          ]
+        },
+        {
+          "at": "2026-12-01T09:05:00+09:00",
+          "kind": "audit",
+          "pr": 714,
+          "summary": "전수 검수 — 피킹률 이상치 3장 원문 대조 정정(kb-09570 10.0→2.16 택1, kb-04124 13.0→8.0 A팩/B팩 택1, kb-09115 15.5→7.17 패밀리레스토랑 연6만원). A3 293→289. 단종 누락 6장 verified-issuance-status 등록, 연회비 '없음원' 4장 정정",
+          "picking": {
+            "checked": 1579,
+            "newIssues": 0,
+            "note": "A1 6·A2 0·A3 289·A4 0, 피킹률 1,106장(주 변경 없음)"
+          }
         }
       ],
-      "openIssues": 190
+      "openIssues": 193
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -4073,10 +4104,10 @@
       "updatedAt": "2026-12-01T08:13:19+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 713,
-        "title": "fix(queue): KB·롯데에 없는 브랜드 등급 6건 대기열 제외 (Grok · Ahn 승인 12/01)",
-        "mergedAt": "2026-11-30T23:06:00Z",
-        "mergedAtKST": "2026-12-01 08:06"
+        "number": 715,
+        "title": "feat(cards): 정리본 적용처 기반 정액·입장형 제외 + 피킹률 전수 검수 리포트 (Grok · Ahn 결정 12/01)",
+        "mergedAt": "2026-11-30T23:14:34Z",
+        "mergedAtKST": "2026-12-01 08:14"
       },
       "runs": [
         {
@@ -4288,16 +4319,6 @@
   "locks": [],
   "openPRs": [
     {
-      "number": 715,
-      "title": "feat(cards): 정리본 적용처 기반 정액·입장형 제외 + 피킹률 전수 검수 리포트 (Grok · Ahn 결정 12/01)",
-      "agent": "Grok",
-      "branch": "ai/grok/picking-flat-review",
-      "createdAtKST": "2026-12-01 08:12",
-      "area": "12파일 · tools/data 4 · docs/ 3 · paymorevent/ 3 외 2곳",
-      "url": "https://github.com/uio412-source/my-website/pull/715",
-      "draft": false
-    },
-    {
       "number": 699,
       "title": "지정 외식 제휴·현장 할인을 대표 피킹률에서 제외",
       "agent": "ChatGPT",
@@ -4429,6 +4450,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 716,
+      "title": "chore(sync): 2026-12-01 Pickle 수집·검수 기록·대기열 갱신",
+      "agent": "Pickle",
+      "branch": "ai/pickle/sync-1201",
+      "state": "CLOSED",
+      "mergedAt": null,
+      "mergedAtKST": "-",
+      "createdAt": "2026-11-30T23:15:13Z",
+      "createdAtKST": "2026-12-01 08:15",
+      "area": "4파일 · data/ 3 · docs/ 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/716"
+    },
+    {
+      "number": 715,
+      "title": "feat(cards): 정리본 적용처 기반 정액·입장형 제외 + 피킹률 전수 검수 리포트 (Grok · Ahn 결정 12/01)",
+      "agent": "Grok",
+      "branch": "ai/grok/picking-flat-review",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T23:14:34Z",
+      "mergedAtKST": "2026-12-01 08:14",
+      "createdAt": "2026-11-30T23:12:59Z",
+      "createdAtKST": "2026-12-01 08:12",
+      "area": "15파일 · docs/ 4 · tools/data 4 · data/ 3 외 2곳",
+      "files": 15,
+      "url": "https://github.com/uio412-source/my-website/pull/715"
+    },
     {
       "number": 714,
       "title": "fix(cards): 피킹률 이상치 3장 정정 · 단종 6장 · 연회비 표기 4장 (전수 검수)",
@@ -4904,20 +4953,6 @@
       "area": "2파일 · docs/ 1 · paymorevent/ 1",
       "files": 2,
       "url": "https://github.com/uio412-source/my-website/pull/677"
-    },
-    {
-      "number": 676,
-      "title": "fix(cards): 광주은행·수협 8장 혜택 원문 재작성 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-b2-misc",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:43:06Z",
-      "mergedAtKST": "2026-11-30 09:43",
-      "createdAt": "2026-11-30T00:41:37Z",
-      "createdAtKST": "2026-11-30 09:41",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/676"
     }
   ],
   "queue": {
@@ -4953,6 +4988,24 @@
     }
   },
   "skipped": [
+    {
+      "date": "2026-12-01",
+      "agent": "Pickle",
+      "target": "brand-services 나머지 대기열 22건(삼성3·현대4·우리3·하나3·NH2·BC7, KB MC Titanium valet-only)",
+      "status": "open",
+      "reason": "이번 런에서 처리하지 못했습니다. 하나·KB의 World Elite·AMEX Gold·The Platinum은 앞선 확인에서 안내장이 없는 것으로 기록됐고(PR #713으로 대기열 6건 제거), BC·현대·삼성·우리는 안내장 경로 확인부터 필요합니다",
+      "retry": "발급사별 브랜드 안내장 목록 페이지에서 등급별 PDF URL을 먼저 확보한 뒤 pymupdf로 추출(이미지 PDF는 PNG 렌더 판독)",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-01",
+      "agent": "Pickle",
+      "target": "신한카드 MC Titanium·MC World Elite·AMEX Gold·AMEX The Platinum 브랜드 선택서비스",
+      "status": "open",
+      "reason": "신한 브랜드 안내장 번호대(00770~01208)를 확인한 결과 Visa Signature/Platinum·Mastercard World/Platinum·AMEX Platinum/Platinum Elite·UPI Diamond만 있고 이 4등급 안내장이 없습니다(2026-11-25 확인 기록과 동일)",
+      "retry": "카드 상품 목록에서 해당 등급 발급 상품이 확인되면 그 카드 상세의 안내장 링크로 재시도. 없으면 대기열에서 내리기",
+      "ref": ""
+    },
     {
       "date": "2026-11-30",
       "agent": "Grok",
@@ -7006,6 +7059,15 @@
       "ref": ""
     },
     {
+      "date": "2026-12-01",
+      "agent": "Pickle",
+      "target": "PDF 글자 깨짐(신한 등)",
+      "status": "workaround",
+      "reason": "pypdf로는 글리프 매핑이 없어 깨지지만 PyMuPDF(get_text)로는 같은 PDF가 정상 추출됩니다. 표가 이미지인 PDF(KB 상품설명서 등)는 페이지를 PNG(140dpi)로 렌더해 판독",
+      "retry": "다음부터 이 순서로 처리 — docs/data-update.md 11장에 기록",
+      "ref": "PR #710"
+    },
+    {
       "date": "2026-11-30",
       "agent": "Pickle",
       "target": "suhyup-403·suhyup-496 국고보조금전용(e나라도움) 신용·체크, suhyup-976 보탬e 지방보조금",
@@ -7310,6 +7372,15 @@
       "reason": "지방/국고 보조금·국가바우처 전용 카드로 카드사 자체 혜택 표가 없음",
       "retry": "수집 대상에서 제외(대기열에 남겨 두되 혜택 표 확인 시에만 담기)",
       "ref": "2026-11-30 정리본 PR — e나라도움·보탬e는 페이지에 부가서비스 없음 명문 확인, 국민행복 신용/체크는 상세혜택 탭 A/B/C 혜택표를 수집"
+    },
+    {
+      "date": "2026-12-01",
+      "agent": "Pickle",
+      "target": "택1·선택형 혜택인데 배분 계획이 영역별로 나뉜 카드 20장",
+      "status": "todo",
+      "reason": "상품설명서에 '택1'·'선택형'·'A팩/B팩' 문구가 있고 배분 계획 규칙이 3개 이상인 카드가 20장 남아 있습니다(목록: docs/picking-audit-findings.md). 택1이 혜택 묶음 전체에 걸리는지 영역 안 브랜드 선택인지는 원문 표를 봐야 갈립니다",
+      "retry": "한 장씩 상품설명서 PNG 판독 → data/picking-review.json plans에 그룹 한도로 묶기",
+      "ref": "PR #714"
     },
     {
       "date": "2026-11-30",
