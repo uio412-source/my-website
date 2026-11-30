@@ -21,19 +21,24 @@ export function picking(s:PickingScenario){
  return Number.isFinite(total)&&total>=s.minimumEligibleSpend?s.monthlyBenefit/total*100:null;
 }
 /** 놀이공원·스포츠 경기·골프처럼 흔하지 않고 이용률이 낮은 혜택. 피킹률 계산에서 뺍니다. */
-export const NICHE_PICKING=/놀이공원|테마파크|에버랜드|롯데월드|서울랜드|워터파크|캐리비안|아쿠아리움|동물원|입장권|경기\s*관람|야구|축구|농구|배구|구단|(?<![A-Z])FC(?![A-Z])|메가스토어|골프|스키장|리프트|공연|뮤지컬|박물관|미술관|아카데미|문화센터|호텔스닷컴|익스피디아|아고다|심야|동시\s*충족/i;
+export const NICHE_PICKING=/놀이공원|테마파크|에버랜드|롯데월드|서울랜드|워터파크|캐리비안|아쿠아리움|동물원|입장권|경기\s*관람|야구|축구|농구|배구|구단|(?<![A-Z])FC(?![A-Z])|메가스토어|골프|스키장|리프트|공연|뮤지컬|박물관|미술관|아카데미|문화센터|호텔스닷컴|익스피디아|아고다|심야|패밀리\s*레스토랑|CJ\s*(?:외식|푸드빌)|아웃백|빕스|\bVIPS\b|애슐리|(?:특급\s*호텔|공항)\s*레스토랑|현장\s*할인|동시\s*충족/i;
 /** 구독·멤버십 영역은 한 달에 쓸 수 있는 돈이 정해져 있어, 이 금액까지만 쓴다고 봅니다. */
 const SUBSCRIPTION=/멤버십|MEMBERSHIP|OTT|스트리밍|디지털\s*(?:구독|콘텐츠)|넷플릭스|유튜브|유료앱|티빙|웨이브/i;
 export const SUBSCRIPTION_SPEND=30000;
 /** 전월실적 조건은 없지만 월 한도가 작은 혜택은 이 금액을 쓸 때로 계산합니다. */
 export const REFERENCE_SPEND=300000;
 const isNiche=(...t:(string|undefined)[])=>NICHE_PICKING.test(t.filter(Boolean).join(' '));
+const atCheckout=(note?:string)=>/(?:^|[/·,])\s*(?:본인\s*)?현장\s*할인(?:\s*$|\s*[/·,])/.test(note??'');
+const excludedRate=(r:RewardRate)=>isNiche(r.label,r.serviceTitle)||atCheckout(r.note);
+const excludedScenario=(s:PickingScenario)=>isNiche(s.label,s.benefitScope,...(s.components??[]).map(part=>part.label));
 const wonText=(n:number)=>Math.round(n).toLocaleString('ko-KR')+'원';
 function rateCap(r:RewardRate){return r.monthlyCapUnits!==undefined?r.monthlyCapUnits*r.unitValue:r.monthlyCapValue;}
 /** 피킹률에서 뺀 혜택 이름 (화면 안내용) */
 export function pickingExcluded(c:Card){
- const names=[...(c.pickingScenarios??[]).map(s=>s.label),...(c.spendingPlans??[]).flatMap(p=>p.rules.map(r=>r.label)),...(c.rewardRates??[]).filter(r=>r.verified).map(r=>isNiche(r.label,r.serviceTitle)?r.label:'')];
- return [...new Set(names.filter(n=>n&&isNiche(n)))];
+ const scenarios=(c.pickingScenarios??[]).filter(s=>excludedScenario(s)).map(s=>s.benefitScope||s.label);
+ const rules=(c.spendingPlans??[]).flatMap(p=>p.rules.filter(r=>isNiche(r.label)||atCheckout(r.note)).map(r=>r.label));
+ const rates=(c.rewardRates??[]).filter(r=>r.verified&&excludedRate(r)).map(r=>isNiche(r.serviceTitle)&&!isNiche(r.label)?r.serviceTitle!:r.label);
+ return [...new Set([...scenarios,...rules,...rates])];
 }
 export function pickingOptions(c:Card){
  c=applyRewardValuations(c);
@@ -41,7 +46,7 @@ export function pickingOptions(c:Card){
  if(c.rewardCoveragePending)return [];
  // An unresolved purchase fee component can change the maximum. Do not publish an understated total.
  if(c.feeWaivers?.some(f=>!f.verified)||(c.feeWaivers===undefined&&c.rewardComponentsPending)||c.rewardRates?.some(r=>r.feeWaiver&&!r.feeWaiver.verified))return [];
- const legacy=(c.pickingScenarios??[]).filter(s=>!isNiche(s.label)).map(s=>{
+ const legacy=(c.pickingScenarios??[]).filter(s=>!excludedScenario(s)).map(s=>{
   const value=picking(s);
   // Older reviewed flat discounts model the best case: eligible auto-pay
   // matches the discount exactly. Never apply this assumption over an explicit
@@ -53,8 +58,8 @@ export function pickingOptions(c:Card){
   return {scenario:s,value};
  }).filter((x):x is {scenario:PickingScenario;value:number}=>x.value!==null);
  for(const plan of c.spendingPlans??[]){
-  const dropped=plan.rules.filter(r=>isNiche(r.label)).map(r=>r.label);
-  const rules=plan.rules.filter(r=>!isNiche(r.label)).map(r=>({...r,spendExcluded:r.spendExcluded??c.benefitSpendExcluded,maxSpend:r.maxSpend??(SUBSCRIPTION.test(r.label)?SUBSCRIPTION_SPEND:undefined)}));
+  const dropped=plan.rules.filter(r=>isNiche(r.label)||atCheckout(r.note)).map(r=>r.label);
+  const rules=plan.rules.filter(r=>!isNiche(r.label)&&!atCheckout(r.note)).map(r=>({...r,spendExcluded:r.spendExcluded??c.benefitSpendExcluded,maxSpend:r.maxSpend??(SUBSCRIPTION.test(r.label)?SUBSCRIPTION_SPEND:undefined)}));
   const result=rules.length?allocateSpending({...plan,rules}):null;if(!result||result.benefit<=0)continue;
   legacy.push({value:result.percentage,scenario:{label:plan.label,monthlySpend:result.totalSpend,monthlyBenefit:result.benefit,annualFee:0,verified:true,maximumVerified:true,calculation:'tier-cap',basis:'minimum-tier',minimumEligibleSpend:plan.minimumSpend,totalSpend:result.totalSpend,excluded:dropped,sourceUrl:plan.sourceUrl,assumptions:[
    result.extraSpend?`혜택받은 결제 ${wonText(result.extraSpend)}은 전월실적에 안 들어가서, 실적 ${wonText(plan.budget)}을 따로 채운다고 보고 총 ${wonText(result.totalSpend)} 기준으로 나눴어요.`:`총 ${wonText(plan.budget)} 결제 안에서 영역·통합 한도를 적용했어요.`,
@@ -62,7 +67,7 @@ export function pickingOptions(c:Card){
    ...(dropped.length?[`이용률이 낮은 ${dropped.join(', ')}은 계산에서 뺐어요.`]:[]),...plan.notes],
    components:result.allocations.map(a=>({label:a.label,amount:a.benefit,cap:a.cap===null?'한도 없음':wonText(a.cap)}))}});
  }
- const rates=(c.rewardRates??[]).filter(r=>r.verified&&r.spendUnit>0&&r.unitValue>0&&r.rewardUnits>=0&&!isNiche(r.label,r.serviceTitle));
+ const rates=(c.rewardRates??[]).filter(r=>r.verified&&r.spendUnit>0&&r.unitValue>0&&r.rewardUnits>=0&&!excludedRate(r));
  // If a tiered service reaches its cap, a complete budget allocation is needed
  // to prove the card maximum. A basic unit rate alone would understate it.
  if(!c.rewardModelComplete&&rates.some(r=>r.minimumSpend>0&&r.monthlyCapValue!==null&&r.monthlyCapValue<r.minimumSpend*r.rewardUnits*r.unitValue/r.spendUnit))return legacy;

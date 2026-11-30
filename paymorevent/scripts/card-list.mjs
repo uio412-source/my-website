@@ -50,7 +50,7 @@ export function listCard(card, cachedImages) {
   // CardArtwork prefers data/card-images.json; imageUrl only matters for cards it does not cover.
   if (!Object.hasOwn(cachedImages, card.id)) slim.imageUrl = card.imageUrl ?? null;
   slim.benefits = card.benefits.map(benefit => pick(benefit, BENEFIT_FIELDS));
-  if (card.rewardRates) slim.rewardRates = card.rewardRates.map(rate => ({...withoutProse(rate), ...(rate.feeWaiver ? {feeWaiver: withoutProse(rate.feeWaiver)} : {})}));
+  if (card.rewardRates) slim.rewardRates = card.rewardRates.map(rate => ({...withoutProse(rate), ...(/현장\s*할인/.test(rate.note ?? '') ? {note: rate.note} : {}), ...(rate.feeWaiver ? {feeWaiver: withoutProse(rate.feeWaiver)} : {})}));
   if (card.feeWaivers) slim.feeWaivers = card.feeWaivers.map(withoutProse);
   if (card.normalization) slim.normalization = {qualityScore: card.normalization.qualityScore};
   if (card.paymentEligibility) slim.paymentEligibility = Object.fromEntries(Object.entries(card.paymentEligibility).map(([theme, entry]) => [theme, verdict(entry, `${card.id} ${theme}`)]));

@@ -51,7 +51,8 @@ CARD_DATA = ROOT / "paymorevent" / "data"
 NICHE_PICKING = re.compile(
     r"놀이공원|테마파크|에버랜드|롯데월드|서울랜드|워터파크|캐리비안|아쿠아리움|동물원|입장권|경기\s*관람|"
     r"야구|축구|농구|배구|구단|(?<![A-Z])FC(?![A-Z])|메가스토어|골프|스키장|리프트|공연|뮤지컬|박물관|미술관|"
-    r"아카데미|문화센터|호텔스닷컴|익스피디아|아고다|심야|동시\s*충족"
+    r"아카데미|문화센터|호텔스닷컴|익스피디아|아고다|심야|동시\s*충족|"
+    r"패밀리\s*레스토랑|CJ\s*(?:외식|푸드빌)|아웃백|빕스|\bVIPS\b|애슐리|(?:특급\s*호텔|공항)\s*레스토랑|현장\s*할인", re.I
 )
 SUBSCRIPTION = re.compile(
     r"멤버십|MEMBERSHIP|OTT|스트리밍|디지털\s*(?:구독|콘텐츠)|넷플릭스|유튜브|유료앱|티빙|웨이브", re.I
@@ -293,6 +294,10 @@ def is_niche(*texts) -> bool:
     return bool(NICHE_PICKING.search(" ".join(t for t in texts if t)))
 
 
+def at_checkout(rule):
+    return bool(re.search(r"(?:^|[/·,])\s*(?:본인\s*)?현장\s*할인(?:\s*$|\s*[/·,])", rule.get("note") or ""))
+
+
 def rate_cap(r: dict):
     if r.get("monthlyCapUnits") is not None:
         return r["monthlyCapUnits"] * r["unitValue"]
@@ -332,7 +337,7 @@ def picking_options(card: dict):
 
     options: list[dict] = []
     for s in card.get("pickingScenarios") or []:
-        if is_niche(s.get("label")):
+        if is_niche(s.get("label"), s.get("benefitScope"), *(part.get("label") for part in s.get("components") or [])):
             continue
         value = picking(s)
         if value is not None:
@@ -350,7 +355,7 @@ def picking_options(card: dict):
     for plan in card.get("spendingPlans") or []:
         rules = [dict(r, spendExcluded=r.get("spendExcluded", card.get("benefitSpendExcluded")),
                       maxSpend=r.get("maxSpend", SUBSCRIPTION_SPEND if SUBSCRIPTION.search(r.get("label", "")) else None))
-                 for r in plan.get("rules") or [] if not is_niche(r.get("label"))]
+                 for r in plan.get("rules") or [] if not is_niche(r.get("label")) and not at_checkout(r)]
         if not rules:
             continue
         result = allocate_spending(dict(plan, rules=rules))
@@ -361,7 +366,7 @@ def picking_options(card: dict):
 
     rates = [r for r in (card.get("rewardRates") or [])
              if r.get("verified") and r.get("spendUnit", 0) > 0 and r.get("unitValue", 0) > 0
-             and r.get("rewardUnits", 0) >= 0 and not is_niche(r.get("label"), r.get("serviceTitle"))]
+             and r.get("rewardUnits", 0) >= 0 and not is_niche(r.get("label"), r.get("serviceTitle")) and not at_checkout(r)]
     if not card.get("rewardModelComplete") and any(
         (r.get("minimumSpend") or 0) > 0 and r.get("monthlyCapValue") is not None
         and r["monthlyCapValue"] < (r.get("minimumSpend") or 0) * r["rewardUnits"] * r["unitValue"] / r["spendUnit"]
