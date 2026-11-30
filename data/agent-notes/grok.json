@@ -1,28 +1,8 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-12-01T08:20:00+09:00",
-  "lock": {
-    "areas": [
-      "paymorevent/lib/catalog-model.ts",
-      "paymorevent/lib/spending-allocation.ts",
-      "paymorevent/lib/catalog-types.ts",
-      "paymorevent/scripts/picking-review.mjs",
-      "paymorevent/scripts/card-list.mjs",
-      "tools/data/picking_audit.py",
-      "tools/data/test_picking_audit.py",
-      "tools/data/terms_to_plans.py",
-      "paymorevent/data/terms-plans.json.gz",
-      "paymorevent/data/picking-review.json",
-      "docs/data-update.md",
-      "docs/picking-audit.md",
-      "AGENTS.md",
-      "data/agent-notes/grok.json"
-    ],
-    "branch": "ai/grok/picking-second-month",
-    "since": "2026-12-01T08:20:00+09:00",
-    "note": "Ahn 결정(12/01 08:17): 피킹률 둘째 달 기준(혜택 결제 실적 제외) + 쿠폰형 정액 전부 제외 + zgm living·카카오페이 체크 즉시 수정 + CLUB SK 면세점 제외. 핫딜 영역은 건드리지 않음"
-  },
+  "updatedAt": "2026-12-01T08:25:54+09:00",
+  "lock": null,
   "runs": [
     {
       "at": "2026-11-29T15:20:19+09:00",
@@ -224,6 +204,13 @@
       "kind": "audit",
       "pr": 715,
       "summary": "피킹률 전수 검수: 1,579장, 계산 1,109→1,106장, 최고값 바뀐 카드 52장, 5% 초과 186→167장(docs/picking-audit-flat-2026-12-01.md). 정리본 적용처 기반 제외(terms_to_plans/terms_to_rules pickingExclude, 기존 terms-plans 13장 표시, picking-review 2건) + 검사 A8 0건. 정액 외 이상치는 #391 제안",
+      "queueKeys": []
+    },
+    {
+      "at": "2026-12-01T08:25:54+09:00",
+      "kind": "rules",
+      "pr": 718,
+      "summary": "Ahn 결정(12/01 08:17) 피킹률 둘째 달 기준: 혜택받은 결제는 기본 실적 제외 → 혜택÷(실적+할인 대상 결제), 원문 예외는 picking-review benefitSpendIncluded(LIKIT 5종). 쿠폰형 정액 비율 무관 전부 제외, zgm living 구간 요율·카카오페이 체크 통합 2만원 한도 즉시 수정, CLUB SK 면세점 제외. 1,579장 재계산, 바뀐 카드 762장, 계산 1,106→1,092장, 5% 초과 167→45장. TS·Python·목록 차이 0, tests 17 OK (docs/picking-second-month-2026-12-01.md)",
       "queueKeys": []
     }
   ],
@@ -520,25 +507,25 @@
     {
       "date": "2026-12-01",
       "target": "zgm living카드 nh-90010504 (13%)",
-      "status": "open",
+      "status": "done",
       "reason": "전월 50만원 구간에 15% 적용 — 원문은 50~100만원 5%·100~150만원 10%·150만원↑ 15%. 3개 에이전트 합의 대상",
-      "retry": "#391 합의 후 picking-review plans로 구간 요율 정정",
+      "retry": "#718에서 Ahn 결정(12/01 08:17)으로 수정",
       "ref": "#715"
     },
     {
       "date": "2026-12-01",
       "target": "카카오페이 체크 kj-CDR20171202013 (13.33%)",
-      "status": "open",
+      "status": "done",
       "reason": "'통합 월 2회'·세 줄 같은 2만원 한도(통합 한도로 보임) 미반영 → 약 10%. 3개 에이전트 합의 대상",
-      "retry": "#391 합의 후 groups 통합 한도",
+      "retry": "#718에서 Ahn 결정(12/01 08:17)으로 수정",
       "ref": "#715"
     },
     {
       "date": "2026-12-01",
       "target": "CLUB SK hana-2572 면세점 15%",
-      "status": "open",
+      "status": "done",
       "reason": "전용 쿠폰·무실적·한도 없음으로 사이트 최고 단위 요율. 쿠폰형/이용률 낮은 업종으로 뺄지 Ahn 결정 필요",
-      "retry": "Ahn 답 후 picking-review rules pickingExclude",
+      "retry": "#718에서 Ahn 결정(12/01 08:17)으로 수정",
       "ref": "#715"
     },
     {
@@ -548,6 +535,14 @@
       "reason": "업종이 다른 5줄이 같은 라벨이라 변환 규칙 이름이 모두 '영역별 10%'. 영화 줄만 순서로 제외함",
       "retry": "정리본 라벨을 업종별로 나눠 재수집",
       "ref": "#715"
+    },
+    {
+      "date": "2026-12-01",
+      "target": "현대 M포인트 계열 10장·hana-16937·nh-90010051 규칙 spendExcluded:false",
+      "status": "open",
+      "reason": "둘째 달 기준 예외(할인분 실적 포함)로 남아 있는 기존 손 검수 값. 원문 근거 재확인 필요",
+      "retry": "상품설명서 실적 제외 항목 대조",
+      "ref": "#718"
     }
   ]
 }

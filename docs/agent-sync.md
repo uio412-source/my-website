@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-01 08:16 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-01 08:25 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,7 @@ _자동 생성 2026-12-01 08:16 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#717](https://github.com/uio412-source/my-website/pull/717) | Pickle | chore(sync): 2026-12-01 Pickle 수집·검수 기록·현황판 갱신 | 2026-12-01 08:17 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#716](https://github.com/uio412-source/my-website/pull/716) | Pickle | chore(sync): 2026-12-01 Pickle 수집·검수 기록·대기열 갱신 | 2026-12-01 08:15 | 4파일 · data/ 3 · docs/ 1 | 닫힘 |
 | [#715](https://github.com/uio412-source/my-website/pull/715) | Grok | feat(cards): 정리본 적용처 기반 정액·입장형 제외 + 피킹률 전수 검수 리포트 (Grok · A… | 2026-12-01 08:14 | 15파일 · docs/ 4 · tools/data 4 · data/ 3 외 2곳 | 머지 |
 | [#714](https://github.com/uio412-source/my-website/pull/714) | Pickle | fix(cards): 피킹률 이상치 3장 정정 · 단종 6장 · 연회비 표기 4장 (전수 검수) | 2026-12-01 08:09 | 7파일 · paymorevent/ 4 · docs/ 3 | 머지 |
@@ -60,7 +61,6 @@ _자동 생성 2026-12-01 08:16 KST · `python tools/data/agent_sync.py` · 기�
 | [#693](https://github.com/uio412-source/my-website/pull/693) | Pickle | feat(cards): 3차 수집 정리본 반영 피킹률 모델 갱신 1,093→1,109장 (Pickle) | 2026-11-30 13:56 | 3파일 · paymorevent/ 2 · docs/ 1 | 머지 |
 | [#692](https://github.com/uio412-source/my-website/pull/692) | Pickle | data: 3차 수집 — 수협 4·부산 1·전북 12·하나 키움·롯데 터치·우체국 2 (Pickle) | 2026-11-30 13:53 | 11파일 · data/inbox/card-terms 6 · data/ 3 · docs… | 머지 |
 | [#691](https://github.com/uio412-source/my-website/pull/691) | Pickle | chore(agents): 보탬e 무혜택·롯데 터치 보류 사유 기록 (Pickle) | 2026-11-30 13:35 | 3파일 · data/ 2 · docs/ 1 | 머지 |
-| [#690](https://github.com/uio412-source/my-website/pull/690) | Pickle | feat(cards): 수집 정리본 반영 피킹률 모델 갱신 1,073→1,093장 (Pickle) | 2026-11-30 13:31 | 6파일 · data/ 2 · docs/ 2 · paymorevent/ 2 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -74,6 +74,7 @@ _지금 잠근 영역이 없습니다._
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
+| [#718](https://github.com/uio412-source/my-website/pull/718) | Grok | `ai/grok/picking-second-month` | 2026-12-01 08:25 | 15파일 · paymorevent/ 7 · docs/ 3 · tools… | feat(cards): 피킹률 둘째 달 기준(혜택 결제 실적 제외) + 쿠폰형 전부 제외… |
 | [#699](https://github.com/uio412-source/my-website/pull/699) | ChatGPT | `ai/chatgpt/dining-picking` | 2026-11-30 23:41 | 5파일 · paymorevent/ 4 · tools/data 1 | 지정 외식 제휴·현장 할인을 대표 피킹률에서 제외 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
 | [#688](https://github.com/uio412-source/my-website/pull/688) | ChatGPT | `ai/chatgpt/fix-generated-picking-…` | 2026-11-30 13:08 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호 |
@@ -102,14 +103,14 @@ _지금 잠근 영역이 없습니다._
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #698 data(events): restore Lotte AmexS… | 2026-11-30 22:11 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #714 fix(cards): 피킹률 이상치 3장 정정 · 단종 6장… | 2026-12-01 08:09 | 193건 |
-| Grok | `data/agent-notes/grok.json` | #715 feat(cards): 정리본 적용처 기반 정액·입장형 제외… | 2026-12-01 08:14 | 43건 |
+| Pickle | `data/agent-notes/pickle.json` | #717 chore(sync): 2026-12-01 Pickle 수집… | 2026-12-01 08:17 | 193건 |
+| Grok | `data/agent-notes/grok.json` | #715 feat(cards): 정리본 적용처 기반 정액·입장형 제외… | 2026-12-01 08:14 | 41건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 230건
+### 다시 볼 것 (open) — 228건
 
 - **2026-12-01 · Pickle · brand-services 나머지 대기열 22건(삼성3·현대4·우리3·하나3·NH2·BC7, KB MC Titanium valet-only)**
   - 사유: 이번 런에서 처리하지 못했습니다. 하나·KB의 World Elite·AMEX Gold·The Platinum은 앞선 확인에서 안내장이 없는 것으로 기록됐고(PR #713으로 대기열 6건 제거), BC·현대·삼성·우리는 안내장 경로 확인부터 필요합니다
@@ -493,10 +494,6 @@ _지금 잠근 영역이 없습니다._
 - **- · Claude · 머니트리카드(갤럭시아머니트리) · 토스 유스카드 · 카카오뱅크 mini카드 · 와이어바알리 카드**
   - 사유: 머니트리는 공식 페이지에 상시 혜택 수치가 없고, 토스 유스·카카오뱅크 mini는 상시 혜택이 없는 10대 선불카드, 와이어바알리는 공식 카드 안내를 못 찾음
   - 재시도: 공식 혜택 안내가 생기면 같은 방식(prepaid)으로 추가
-- **- · Grok · CLUB SK hana-2572 면세점 15%**
-  - 사유: 전용 쿠폰·무실적·한도 없음으로 사이트 최고 단위 요율. 쿠폰형/이용률 낮은 업종으로 뺄지 Ahn 결정 필요
-  - 재시도: Ahn 답 후 picking-review rules pickingExclude
-  - 참고: #715
 - **- · Grok · NH농협 이벤트 목록**
   - 사유: IpCb0005M.act '진행중인 이벤트' 탭이 비표시 요소라 클릭 실패
   - 재시도: IpCb2001R.act 직접 열기(Pickle 경로)
@@ -529,18 +526,14 @@ _지금 잠근 영역이 없습니다._
   - 사유: www.suhyup-bank.com 브라우저도 ERR_CONNECTION_CLOSED
   - 재시도: Pickle 경로(브라우저 렌더)로 연결되는 환경에서
   - 참고: #708
-- **- · Grok · zgm living카드 nh-90010504 (13%)**
-  - 사유: 전월 50만원 구간에 15% 적용 — 원문은 50~100만원 5%·100~150만원 10%·150만원↑ 15%. 3개 에이전트 합의 대상
-  - 재시도: #391 합의 후 picking-review plans로 구간 요율 정정
-  - 참고: #715
 - **- · Grok · 롯데 발급 캐시백 11412·11416·11423**
   - 사유: 기본 보상에 장·단기카드대출 이용동의가 필수(3장 규칙) → 일부러 제외
   - 재시도: 조건이 바뀌면 다시 확인
   - 참고: #708
-- **- · Grok · 카카오페이 체크 kj-CDR20171202013 (13.33%)**
-  - 사유: '통합 월 2회'·세 줄 같은 2만원 한도(통합 한도로 보임) 미반영 → 약 10%. 3개 에이전트 합의 대상
-  - 재시도: #391 합의 후 groups 통합 한도
-  - 참고: #715
+- **- · Grok · 현대 M포인트 계열 10장·hana-16937·nh-90010051 규칙 spendExcluded:false**
+  - 사유: 둘째 달 기준 예외(할인분 실적 포함)로 남아 있는 기존 손 검수 값. 원문 근거 재확인 필요
+  - 재시도: 상품설명서 실적 제외 항목 대조
+  - 참고: #718
 - **- · Grok · 현대카드 이벤트 목록·브랜드 안내**
   - 사유: www.hyundaicard.com ERR_CONNECTION_CLOSED(curl·브라우저 각 1회)
   - 재시도: 다음 런에서 재시도
