@@ -1,0 +1,106 @@
+{
+  "type": "card-terms",
+  "issuer": "BC카드",
+  "collectedAt": "2026-11-30",
+  "collector": "ChatGPT",
+  "cards": [
+    {
+      "cardId": "bc-100008",
+      "queueKey": "bc-100008",
+      "name": "GOAT BC 바로카드",
+      "cardType": "credit",
+      "status": "discontinued",
+      "url": "https://m.bccard.com/app/mobileweb/CardDetail.do?cardGdsNo=100008&exec=cardDetail",
+      "termsUrl": null,
+      "docDate": "2026-04-03",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 12000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 12000
+        },
+        {
+          "brand": "Visa",
+          "amount": 15000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard",
+        "Visa"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "매일 적립 전월실적 없음. 별도 연간 보너스는 국내외 일시불·할부 3천만원 이상, 무이자할부·세금·공공요금·아파트관리비 포함.",
+      "grace": null,
+      "spendExclusions": [
+        "단기카드대출",
+        "장기카드대출",
+        "연회비",
+        "연체료",
+        "각종 수수료·이자"
+      ],
+      "benefitExclusions": [
+        "무이자할부(변형무이자 포함)",
+        "단기카드대출",
+        "장기카드대출",
+        "연회비",
+        "연체료",
+        "각종 수수료·이자",
+        "4대 보험·장애인고용부담금",
+        "국세",
+        "지방세",
+        "관세",
+        "전기·우편·상하수도·도시가스 요금",
+        "여권발급비·과태료·범칙금·벌과금",
+        "국가·공공기관·공공단체 개설 가맹점",
+        "초·중·고교 납입금",
+        "대학등록금",
+        "아파트 관리비",
+        "기프트·선불카드 및 전자지급수단 구매·충전"
+      ],
+      "benefits": [
+        {
+          "group": "매일 적립",
+          "label": "국내 가맹점",
+          "place": "적립 대상 국내 가맹점",
+          "value": "최대 1.5%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "월 이용액 100만원까지 1.5%, 초과분 1%"
+        },
+        {
+          "group": "매일 적립",
+          "label": "국외 가맹점",
+          "place": "적립 대상 국외 가맹점",
+          "value": "최대 3%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "월 이용액 100만원까지 3%, 초과분 2%",
+          "conditions": [
+            "해외수수료: Mastercard 1.2%, Visa 1.3% (발급사 0.2% 포함, 현지통화 기준)"
+          ]
+        },
+        {
+          "group": "연간 보너스",
+          "label": "연간 추가 적립",
+          "place": "연간 인정 사용액 3,000만원 이상 시 기간 내 적립된 페이북 머니 기준",
+          "value": "적립액의 10%",
+          "valueType": "적립",
+          "minimumSpend": null,
+          "capScope": "연",
+          "limits": "결제금액의 10%가 아님. 실적 산정 종료 후 익익월 15일 지급.",
+          "conditions": [
+            "무이자할부·국세·지방세·관세·공공요금·관리비는 매일 적립에서는 제외되나 연간 실적에는 포함",
+            "카드 수령과 모바일 사용 등록 중 이른 날의 다음 달부터 1년, 첫 해는 수령월 실적도 포함",
+            "보너스 지급 시점에 해지된 카드는 제외"
+          ]
+        }
+      ],
+      "discontinuedAt": "2026-04-01",
+      "discontinuationSourceUrl": "https://www.bccard.com/app/card/view/card/BcnewsViewActn.do?linkTp=&listgo=7&newsno=2027&newsurl=empty_url"
+    }
+  ]
+}
