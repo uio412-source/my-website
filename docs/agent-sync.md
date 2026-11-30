@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-11-30 13:34 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-11-30 13:50 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,7 @@ _자동 생성 2026-11-30 13:34 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#691](https://github.com/uio412-source/my-website/pull/691) | Pickle | chore(agents): 보탬e 무혜택·롯데 터치 보류 사유 기록 (Pickle) | 2026-11-30 13:35 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#690](https://github.com/uio412-source/my-website/pull/690) | Pickle | feat(cards): 수집 정리본 반영 피킹률 모델 갱신 1,073→1,093장 (Pickle) | 2026-11-30 13:31 | 6파일 · data/ 2 · docs/ 2 · paymorevent/ 2 | 머지 |
 | [#689](https://github.com/uio412-source/my-website/pull/689) | Pickle | data: 수협 지역사랑 체크 14종·Feel·독도사랑 + 전북 3종 상품설명서 정리 (Pickle) | 2026-11-30 13:29 | 7파일 · data/ 3 · data/inbox/card-terms 3 · docs/… | 머지 |
 | [#687](https://github.com/uio412-source/my-website/pull/687) | Pickle | data: 11-30 수집 반영 대기열·현황판 동기화 + 피킹률 1,073장 (Pickle) | 2026-11-30 13:08 | 6파일 · data/ 3 · docs/ 2 · paymorevent/ 1 | 머지 |
@@ -60,7 +61,6 @@ _자동 생성 2026-11-30 13:34 KST · `python tools/data/agent_sync.py` · 기�
 | [#667](https://github.com/uio412-source/my-website/pull/667) | Pickle | fix(events): 배포 때 이벤트 cardIds 재계산·26건 연결 (Pickle) | 2026-11-30 09:26 | 3파일 · docs/ 1 · paymorevent/ 1 · tools/data 1 | 머지 |
 | [#666](https://github.com/uio412-source/my-website/pull/666) | Pickle | fix(cards): A6 한도 누락 6장 — 요율에 월 한도 반영 (Pickle) | 2026-11-30 09:26 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 | [#665](https://github.com/uio412-source/my-website/pull/665) | ChatGPT | docs(cards): 피킹률 미표시 우선 보완·수시 재계산 | 2026-11-30 09:25 | 1파일 · docs/ 1 | 머지 |
-| [#664](https://github.com/uio412-source/my-website/pull/664) | Pickle | fix(cards): KB국민카드 8장 혜택 원문 재작성 (Pickle) | 2026-11-30 09:25 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -68,7 +68,11 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 ### 잠금 (작업 중인 영역 — 끝나면 `lock`을 `null`로 비웁니다)
 
-_지금 잠근 영역이 없습니다._
+| 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
+|---|---|---|---|---|---|---|
+| Pickle | `data/inbox/`, `docs/` | `ai/chatgpt/data-2026-11-30-pickle3` | - | 2026-11-30 16:20 | 1시간 안 | 2차 잔여 43종 수집(3차): 수협 4·부산 1·전북 신용 12·하나 키움 1·롯데 터… |
+
+_6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
 ### 열린 PR
 
@@ -90,8 +94,8 @@ _지금 잠근 영역이 없습니다._
 
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
-- **다음 시작점** — cards `lotte-P13984-A13984` · brandPrograms `shinhan-mastercard-titanium`
-- **남은 카드** 43 / 1463종 · **브랜드 프로그램** todo 36 · valet-only 2 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 22 / 30곳
+- **다음 시작점** — cards `kb-09084` · brandPrograms `shinhan-mastercard-titanium`
+- **남은 카드** 22 / 1463종 · **브랜드 프로그램** todo 36 · valet-only 2 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 22 / 30곳
 - **최근 수집일** — card-terms 2026-11-30 · brand-services 2026-11-30 · card-events 2026-11-30 · hotel-events 2026-11-30 · travel-events 2026-11-30 · card-products 2026-11-30
 
 ### 에이전트별 마지막 반영
@@ -100,14 +104,14 @@ _지금 잠근 영역이 없습니다._
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #665 docs(cards): 피킹률 미표시 우선 보완·수시 재계산 | 2026-11-30 09:25 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #690 feat(cards): 수집 정리본 반영 피킹률 모델 갱신 … | 2026-11-30 13:31 | 178건 |
+| Pickle | `data/agent-notes/pickle.json` | #691 chore(agents): 보탬e 무혜택·롯데 터치 보류 사… | 2026-11-30 13:35 | 185건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 30건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 204건
+### 다시 볼 것 (open) — 210건
 
 - **2026-11-30 · Grok · brand-services 38건**
   - 사유: Pickle이 오늘 brand-services 진행 중, 하나·롯데 안내 PDF 파일명 추정 실패(상세 페이지에서 찾아야 함)
@@ -157,6 +161,33 @@ _지금 잠근 영역이 없습니다._
 - **2026-11-30 · Pickle · IHG·하얏트 호텔 프로모션**
   - 사유: ihg.com/ko/offers, world.hyatt.com/ko/offers.html 모두 셸에서 403(브라우저 UA·헤더 포함)
   - 재시도: 브라우저 세션으로 렌더하거나 호텔 체인 공식 앱 공지 확인
+- **2026-11-30 · Pickle · hana-16798 대구로 카드**
+  - 사유: 통합검색에서 '대구로 카드'가 카드 1건으로 확인되나, 상세(CD_PD_SEQ=16798)는 PC·모바일 모두 '내게 맞는 카드 찾기' 메인으로 리다이렉트되어 혜택표에 접근 불가
+  - 재시도: 카드사가 상세를 다시 노출하거나 대구로 카드 상품설명서 PDF가 공시되면 수집
+  - 참고: https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16798
+- **2026-11-30 · Pickle · internet-1 카카오뱅크 모임 체크카드**
+  - 사유: 상시 혜택 없이 기간 프로모션(5만원 이상 결제 시 300원 또는 3,000원 랜덤 캐시백, 2026.01.01~2026.12.31)만 존재. 준법감시인 심의필 26-1631(2026.9.8~2026.12.31)
+  - 재시도: 프로모션 종료 후 상시 혜택이 생기면 수집
+  - 참고: https://www.kakaobank.com/products/moimcheckcard
+- **2026-11-30 · Pickle · internet-3·4·5·6 토스뱅크 체크·K-패스·모임·개인사업자 체크카드**
+  - 사유: 상품공시실(tossbank.com/customer/product-disclosure?tab=PRODUCT_DISCLOSURE)에 카드별 '상품약관'만 있고 상품설명서(혜택표)가 없음. 상품 페이지 혜택은 기간 프로모션(스위치 캐시백 시즌6 ~2027-01-20, K-패스 추가 캐시백 ~2027-03-31)뿐
+  - 재시도: 상품설명서가 공시되면 수집
+  - 참고: https://www.tossbank.com/customer/product-disclosure
+- **2026-11-30 · Pickle · jb-debit 9종(1ST TRIPLE 체크·K패스 체크·PLUS YOUNG·군산교육·스마트캐시백·원프렌즈 개인체크·해피포인트·국민행복)**
+  - 사유: 전북은행 상품설명서 목록(scmanuallist.act) 45건 중 카드 항목 20건이 전부 신용카드이고 체크카드 상품설명서가 없음. 카드몰(m.jbbank.co.kr/JBN/P_M_CARD_MALL) 체크카드는 '둘과넷' 1종뿐
+  - 재시도: 체크카드 상품설명서가 공시되거나 카드몰에 체크 상품이 다시 노출되면 수집
+- **2026-11-30 · Pickle · lotte-P11162-A11162 더케이 손해보험 롯데카드 · lotte-P10636-A10636 현대해상하이카다이렉트 롯데카드**
+  - 사유: 공식 상세 페이지가 '존재하지 않는 상품입니다'만 반환(2026-11-30 curl 재확인). 신규 발급 중단을 명시한 공지·시행일은 미확인
+  - 재시도: 롯데카드 상품공시실 판매중단 목록에서 시행일·공지 확인 후 card-products로 정리
+  - 참고: https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P11162-A11162
+- **2026-11-30 · Pickle · post-600107330301 우체국 남원사랑 체크카드**
+  - 사유: 상품안내서 PDF(카드상품안내서-우체국 남원사랑 체크카드-19000101.pdf)에 심의필 날짜가 없고 PDF 메타데이터가 2021-04-28 생성·2023-04-23 수정. 상품 페이지(상품안내·약관/설명서·유의사항) 어디에도 심의필 표기 없음 — docDate를 근거 있게 채울 수 없음
+  - 재시도: 새 상품안내서(심의필 포함)가 게시되면 수집. 혜택 표(온라인쇼핑·홈쇼핑·대형마트·편의점·반려동물·레저 10%, 우체국 5%, 월 5천/1만/2만원)는 PDF에서 판독 완료
+  - 참고: https://mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=600107330301
+- **2026-11-30 · Pickle · suhyup-244 비자플래티늄카드(개인)**
+  - 사유: 목록에 '판매중지상품' 배지, 상세 심의필은 준법감시 상제 2024-2984호(2024.11.14, 유효기간 2026.10.31 종료). 부가서비스(영화 2,000원·주유 리터당 60원 등)는 있으나 유효 심의필이 없어 정리본 등록 불가
+  - 재시도: 상품(약관)공시실 PBM00248에서 판매중지 시행일·신규 공지 확인 후 card-products로 단종 정리
+  - 참고: https://www.suhyup-bank.com/ib20/mnu/FPD00040
 - **2026-11-30 · Pickle · 같은 행사 중복 수집(하나·KB·롯데 등)**
   - 사유: 여러 회차·여러 에이전트가 같은 행사를 다른 제목·다른 id로 담아 events.json에 중복 행이 남음(같은 상세 URL에 최대 130행). merge는 id·정규화 제목·상세 URL로만 합치고, 제목이 조금 다르면 새 행이 됨
   - 재시도: 수집 시 행사 번호가 있으면 같은 id 재사용. 정리(중복 제거)는 merge 규칙 개선이 필요해 이슈 #391에 제안
@@ -612,9 +643,6 @@ _지금 잠근 영역이 없습니다._
 - **- · Pickle · 삼성카드 이벤트 목록(UHPPBE1403M0.jsp)**
   - 사유: '일시적으로 서비스가 지연되고 있습니다' 에러 페이지
   - 재시도: 삼성카드 홈 > 이벤트 메뉴에서 새 경로 확인
-- **- · Pickle · 수협 보탬e·국고보조금(e나라도움)·국민행복카드**
-  - 사유: 지방/국고 보조금·국가바우처 전용 카드로 카드사 자체 혜택 표가 없음
-  - 재시도: 수집 대상에서 제외(대기열에 남겨 두되 혜택 표 확인 시에만 담기)
 - **- · Pickle · 수협 비자플래티늄카드 (개인)(suhyup-244)**
   - 사유: 수협은행 신용카드 목록에 '판매중지상품' 배지로만 표시되고 상세혜택 탭이 비어 있음. 신규 발급 중단 시행일을 명시한 공식 공지 URL을 확보하지 못해 discontinued로 기록하지 않음
   - 재시도: 상품(약관)공시실(PBM00248)에서 판매중지 공지를 찾아 시행일·URL 확보 후 card-products에 기록
@@ -736,8 +764,12 @@ _지금 잠근 영역이 없습니다._
   - 사유: 카드 페이지에 혜택 요약은 있으나 상품설명서 기준일(준법심의·심의필)이 노출되지 않아 docDate를 근거 없이 정할 수 없음
   - 재시도: 상품설명서 PDF 링크를 찾아 심의필 날짜 확보 후 수집
 
-### 다른 경로로 처리 (workaround) — 22건
+### 다른 경로로 처리 (workaround) — 23건
 
+- **2026-11-30 · Pickle · suhyup-403·suhyup-496 국고보조금전용(e나라도움) 신용·체크, suhyup-976 보탬e 지방보조금**
+  - 사유: 카드 상세 '주요혜택' 탭에 "현장할인, 청구할인 등 별도의 상품서비스는 제공되지 않습니다" 명문 — 카드사 부가서비스 없음(전용 결제수단)
+  - 대신 이렇게: 정책카드로 등록 대상 아님(대기열만 유지)
+  - 참고: https://www.suhyup-bank.com/ib20/mnu/FPD00040
 - **2026-11-30 · Pickle · 페이북(BC) 이벤트 상세**
   - 사유: evnt-dts 페이지가 앱 안내만 렌더하고 혜택 본문이 HTML/API에 없음(상세 데이터 404) — 목록 값(제목·기간·분류)만 담음
   - 대신 이렇게: BC카드 앱 또는 카드사 자체 이벤트 상세가 공개되면 conditions 보강
@@ -809,7 +841,7 @@ _지금 잠근 영역이 없습니다._
   - 대신 이렇게: 다음부터 같은 API로 수집(헤더 Proworks-Body: Y, Proworks-Lang: ko). 브라우저 불필요
   - 참고: PR #551~#562
 
-### 해결됨 (resolved) — 10건
+### 해결됨 (resolved) — 11건
 
 - **2026-11-26 · Pickle · 발레파킹 서울 호텔 이름 표기 불일치 3곳(노보텔 앰배서더 서울 용산·노보텔 스위트 앰배서더 서울 용산·이비스 스타일 앰배서더 서울 용산)**
   - 사유: #128 배포 로그에서 hotels/valet.json에 없는 표기로 나와 호텔 연결 실패
@@ -850,6 +882,10 @@ _지금 잠근 영역이 없습니다._
   - 사유: RAONKUPLOAD 전송 창(38%)까지만 뜨고 downloads/에 파일이 저장되지 않음(카드의정석2는 1~2분 뒤 저장됨)
   - 해결 방법: 다운로드 클릭 후 전송이 끝날 때까지 기다렸다가(다른 카드 팝업을 열어 페이지 이벤트를 발생시키면 저장됨) 파일 확인, 안 되면 다시 클릭
   - 참고: PR #487
+- **- · Pickle · 수협 보탬e·국고보조금(e나라도움)·국민행복카드**
+  - 사유: 지방/국고 보조금·국가바우처 전용 카드로 카드사 자체 혜택 표가 없음
+  - 해결 방법: 수집 대상에서 제외(대기열에 남겨 두되 혜택 표 확인 시에만 담기)
+  - 참고: 2026-11-30 정리본 PR — e나라도움·보탬e는 페이지에 부가서비스 없음 명문 확인, 국민행복 신용/체크는 상세혜택 탭 A/B/C 혜택표를 수집
 
 ## 5. 기록하는 법 — `data/agent-notes/<내 파일>.json`
 

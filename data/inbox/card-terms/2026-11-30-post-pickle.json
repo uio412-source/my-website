@@ -1,0 +1,251 @@
+{
+ "type": "card-terms",
+ "issuer": "우체국예금",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "post-650103900101",
+   "queueKey": "post-650103900101",
+   "name": "우체국 드림플러스 아시아나 체크카드(MASTER)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=650103900101",
+   "termsUrl": "https://mall.epostbank.go.kr/pdfviewer.do?fileName=%EC%B9%B4%EB%93%9C%EC%83%81%ED%92%88%EC%95%88%EB%82%B4%EC%84%9C-%EC%9A%B0%EC%B2%B4%EA%B5%AD%20%EB%93%9C%EB%A6%BC%ED%94%8C%EB%9F%AC%EC%8A%A4%20%EC%95%84%EC%8B%9C%EC%95%84%EB%82%98%20%EC%B2%B4%ED%81%AC%EC%B9%B4%EB%93%9C(MASTER)-20230602.pdf",
+   "docDate": "2023-06-02",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 국내 이용금액(가맹점 전표매입 기준)",
+   "grace": "신규발급 시 발급월 포함 다음 월말까지 실적 미달이어도 최소기준 캐시백 적용",
+   "spendExclusions": [
+    "제세공과금·대학등록금·상품권 구매금액",
+    "현금카드 이용액"
+   ],
+   "benefitExclusions": [
+    "상품권·선불카드·기프트카드 구매·충전금액",
+    "예매대행 사이트 결제 영화관",
+    "SK주유 LPG충전소"
+   ],
+   "benefits": [
+    {
+     "label": "온라인쇼핑",
+     "place": "쿠팡·티몬·위메프",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 1000000,
+       "cap": 10000
+      },
+      {
+       "spend": 1500000,
+       "cap": 15000
+      }
+     ],
+     "shared": "월 통합 캐시백한도",
+     "limits": "3만원 이상 결제건"
+    },
+    {
+     "label": "대형마트",
+     "place": "홈플러스·이마트·이마트트레이더스·롯데마트·롯데VIC마켓",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "shared": "월 통합 캐시백한도",
+     "limits": "5만원 이상, 월 2회, 오프라인 한정"
+    },
+    {
+     "label": "편의점",
+     "place": "GS25·CU·세븐일레븐",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "shared": "월 통합 캐시백한도",
+     "limits": null
+    },
+    {
+     "label": "커피",
+     "place": "스타벅스·투썸플레이스·이디야",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "shared": "월 통합 캐시백한도",
+     "limits": "오프라인 한정(모바일 주문 제외)"
+    },
+    {
+     "label": "면세점",
+     "place": "면세점 업종(BC카드 기준)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "shared": "월 통합 캐시백한도",
+     "limits": null
+    },
+    {
+     "label": "우체국",
+     "place": "우체국 창구 우편·우체국쇼핑",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "shared": "월 통합 캐시백한도",
+     "limits": null
+    },
+    {
+     "label": "영화관",
+     "place": "CGV·롯데시네마·메가박스",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "shared": "월 통합 캐시백한도",
+     "limits": null
+    },
+    {
+     "label": "주유",
+     "place": "SK주유소(SK에너지 고시 휘발유 단가 기준)",
+     "value": "리터당 40원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "shared": "월 통합 캐시백한도",
+     "limits": "LPG충전소 제외"
+    },
+    {
+     "label": "항공 마일리지",
+     "place": "아시아나항공 할인가맹점",
+     "value": "1,500원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "limits": "적립한도 제한 없음",
+     "conditions": [
+      "전월 국내실적 30만원 이상"
+     ]
+    },
+    {
+     "label": "항공 마일리지",
+     "place": "아시아나항공 외 전 가맹점",
+     "value": "2,500원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "limits": "건당 3만원 이상, 적립한도 제한 없음",
+     "conditions": [
+      "전월 국내실적 50만원 이상"
+     ]
+    },
+    {
+     "label": "해외",
+     "place": "해외 가맹점",
+     "value": "1%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 15000,
+     "capScope": "월",
+     "limits": "월 최대 1만5천원",
+     "conditions": [
+      "해외서비스 수수료 제외 이용금액 기준"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "post-everrich",
+   "queueKey": "post-everrich",
+   "name": "에버리치 삼성체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://mall.epostbank.go.kr/IPCDCC0003.do",
+   "termsUrl": null,
+   "docDate": "2018-06-25",
+   "annualFee": [
+    {
+     "brand": "VISA",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "VISA"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "우편상품 캐시백은 전월 해당 카드 1회 이상 이용 시 제공",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "우체국",
+     "place": "우편상품(등기·택배·EMS 등) 및 우체국 온라인쇼핑몰",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "월 1만원 한도",
+     "conditions": [
+      "전월 해당 카드 1회 이상 이용 시"
+     ]
+    },
+    {
+     "label": "기본 캐시백",
+     "place": "전 가맹점 이용금액",
+     "value": "0.5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "우체국 금융포인트 적립"
+    },
+    {
+     "label": "주유",
+     "place": "S-OIL 주유소",
+     "value": "리터당 40",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "보너스포인트 적립"
+    },
+    {
+     "label": "보험",
+     "place": "우체국 휴일재해보장보험",
+     "value": "1년 무료 가입",
+     "valueType": "무료",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": null,
+     "conditions": [
+      "발급월+3개월 내 15만원 이상 이용 시"
+     ]
+    },
+    {
+     "label": "첫 이용",
+     "place": "최초 발급 후 첫 이용",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "1회",
+     "conditions": [
+      "최초 발급 후 3개월 내 1회 이상 사용 시"
+     ]
+    }
+   ]
+  }
+ ]
+}
