@@ -1,8 +1,28 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-12-01T08:13:19+09:00",
-  "lock": null,
+  "updatedAt": "2026-12-01T08:20:00+09:00",
+  "lock": {
+    "areas": [
+      "paymorevent/lib/catalog-model.ts",
+      "paymorevent/lib/spending-allocation.ts",
+      "paymorevent/lib/catalog-types.ts",
+      "paymorevent/scripts/picking-review.mjs",
+      "paymorevent/scripts/card-list.mjs",
+      "tools/data/picking_audit.py",
+      "tools/data/test_picking_audit.py",
+      "tools/data/terms_to_plans.py",
+      "paymorevent/data/terms-plans.json.gz",
+      "paymorevent/data/picking-review.json",
+      "docs/data-update.md",
+      "docs/picking-audit.md",
+      "AGENTS.md",
+      "data/agent-notes/grok.json"
+    ],
+    "branch": "ai/grok/picking-second-month",
+    "since": "2026-12-01T08:20:00+09:00",
+    "note": "Ahn 결정(12/01 08:17): 피킹률 둘째 달 기준(혜택 결제 실적 제외) + 쿠폰형 정액 전부 제외 + zgm living·카카오페이 체크 즉시 수정 + CLUB SK 면세점 제외. 핫딜 영역은 건드리지 않음"
+  },
   "runs": [
     {
       "at": "2026-11-29T15:20:19+09:00",
