@@ -1,9 +1,20 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-01T04:15:00+09:00",
+ "updatedAt": "2026-12-01T04:25:00+09:00",
  "lock": null,
  "runs": [
+  {
+   "at": "2026-12-01T04:22:00+09:00",
+   "kind": "audit",
+   "pr": 707,
+   "summary": "B2 8장 추가 보완(7차) — BC 에어 맥스·신세계 클리어 플러스·그린카드, 우리 the OPUS blue·카드의정석2 MILE&POINT, IBK 나라사랑, 하나 원더카드2.0 HAPPY BIRTH, 부산 SK OIL&LPG. B2 540(오늘 595→540, 55장)",
+   "picking": {
+    "checked": 1579,
+    "newIssues": 0,
+    "note": "B2 595→540(55장), A1 6·A2 0·A3 293·A4 0"
+   }
+  },
   {
    "at": "2026-12-01T04:12:00+09:00",
    "kind": "audit",
