@@ -15,7 +15,7 @@ Node 없이 돌릴 수 있게 두었으니, 배포 전 검수나 에이전트 �
      A2 전월실적 조건 영역과 혜택 영역이 다른데(예: 국내 실적 → 해외 우대) 같은 영역에
         그 금액을 쓴 것으로 계산되는 카드
      A3 계산된 피킹률이 5%를 넘는 카드
-     A4 rewardRates 일부만 있고 rewardModelComplete가 없어 피킹률이 비는 카드
+     A4 rewardRates는 있지만 전체 모델 완성·보류 표시가 없는 카드(부분 피킹률 표시 여부 무관)
      A5 혜택·실적 표기와 요율 모델이 어긋난 카드(요율 없음·요율 1건)
      A6 동일 혜택의 한도 누락, M포인트 1:1 원화 환산, 포인트 사용의 적립 오인 후보
   B. 누락된 혜택·피킹률
@@ -500,11 +500,12 @@ def audit(cards: list[dict], terms: dict, detail: bool):
                                        "value": round(o["value"], 2), "spend": o.get("spend"),
                                        "kind": o.get("kind"), "cap": rated_cap})
 
-        # A4 요율 일부만 있고 모델 미완성
-        if (rates and not card.get("rewardModelComplete") and not card.get("rewardCoveragePending")
-                and not any(o["kind"] == "plan" for o in options)):
+        # A4 검증 배분이 표시되어도 모든 혜택 구간이 확정됐다는 뜻은 아니다.
+        if rates and not card.get("rewardModelComplete") and not card.get("rewardCoveragePending"):
             findings["A4"].append({"id": cid, "name": card["name"], "rates": len(rates),
                                    "picking": round(best(options)["value"], 2) if options else None,
+                                   "verifiedPlans": sum(o["kind"] == "plan" for o in options),
+                                   "coverageNote": card.get("rewardCoverageNote"),
                                    "benefits": len(card.get("benefits") or [])})
 
         # A5 혜택·실적 표기와 요율 모델 불일치

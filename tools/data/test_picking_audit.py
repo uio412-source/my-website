@@ -30,12 +30,18 @@ class PickingAuditTest(unittest.TestCase):
         self.assertEqual(self.options(totalSpend=299_999), [])
 
     def test_reviewed_cards_separate_eligible_spend_from_benefit_spend(self):
-        from picking_audit import apply_verified_rules, load
+        from picking_audit import apply_verified_rules, audit, load
 
         wanted = {"kb-04409", "samsung-aap1824"}
         cards = {c["id"]: c for c in apply_verified_rules(
             [c for c in load("catalog-snapshot.json")["cards"] if c["id"] in wanted]
         )}
+        findings, stats = audit(list(cards.values()), {}, False)
+        self.assertEqual(stats["withPicking"], 2)
+        self.assertEqual({row["id"] for row in findings["A4"]}, wanted)
+        for row in findings["A4"]:
+            self.assertGreater(row["verifiedPlans"], 0)
+            self.assertTrue(row["coverageNote"])
         kb = picking_options(cards["kb-04409"])
         self.assertAlmostEqual(max(o["value"] for o in kb), 50_400 / (400_000 + 50_000 / .11) * 100)
         self.assertFalse(any(o["value"] == 11 for o in kb))
