@@ -21,7 +21,7 @@ export function picking(s:PickingScenario){
  return Number.isFinite(total)&&total>=s.minimumEligibleSpend?s.monthlyBenefit/total*100:null;
 }
 /** 놀이공원·스포츠 경기·골프처럼 흔하지 않고 이용률이 낮은 혜택. 피킹률 계산에서 뺍니다. */
-export const NICHE_PICKING=/놀이공원|테마파크|에버랜드|롯데월드|서울랜드|워터파크|캐리비안|아쿠아리움|동물원|입장권|경기\s*관람|야구|축구|농구|배구|구단|(?<![A-Z])FC(?![A-Z])|메가스토어|골프|스키장|리프트|공연|뮤지컬|박물관|미술관|아카데미|문화센터|호텔스닷컴|익스피디아|아고다|심야|패밀리\s*레스토랑|CJ\s*(?:외식|푸드빌)|아웃백|빕스|\bVIPS\b|애슐리|(?:특급\s*호텔|공항)\s*레스토랑|현장\s*할인|동시\s*충족/i;
+export const NICHE_PICKING=/놀이공원|테마파크|에버랜드|롯데월드|서울랜드|워터파크|캐리비안|아쿠아리움|동물원|입장권|경기\s*관람|야구|축구|농구|배구|구단|(?<![A-Z])FC(?![A-Z])|메가스토어|골프|스키장|리프트|공연|뮤지컬|박물관|미술관|아카데미|문화센터|호텔스닷컴|익스피디아|아고다|심야|패밀리\s*레스토랑|CJ\s*(?:외식|푸드빌)|아웃백|빕스|\bVIPS\b|생\s*어거스틴|\bSAINT\s+AUGUSTIN\b|애슐리|(?:특급\s*호텔|공항)\s*레스토랑|현장\s*할인|동시\s*충족/i;
 /** 구독·멤버십 영역은 한 달에 쓸 수 있는 돈이 정해져 있어, 이 금액까지만 쓴다고 봅니다. */
 const SUBSCRIPTION=/멤버십|MEMBERSHIP|OTT|스트리밍|디지털\s*(?:구독|콘텐츠)|넷플릭스|유튜브|유료앱|티빙|웨이브/i;
 export const SUBSCRIPTION_SPEND=30000;
