@@ -430,6 +430,7 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
 .cd-ben.narrow col.c-val { width: 22%; }
 .cd-ben.narrow col.c-lim { width: 32%; }
 .cd-g-place { display: block; margin-top: 2px; font-size: .7rem; font-weight: 500; line-height: 1.45; color: var(--mc-muted); }
+.cd-g-ex { display: table;  margin-top: 2px; padding: 0 5px; border: 1px solid var(--mc-border); border-radius: 4px; font-size: .62rem; font-weight: 600; line-height: 1.5; color: var(--mc-muted); }
 
 /* 내 지출로 계산 */
 .cd-calc-pick { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }

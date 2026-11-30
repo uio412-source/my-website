@@ -3,7 +3,7 @@
 > `python3 tools/data/picking_audit.py --md docs/picking-audit.md`가 만든 검사 결과입니다. 손으로 고치지 말고 다시 생성하세요.
 > 화면과 같은 순서(`catalog-snapshot.json` → `verified-card-rules.json.gz` → `terms-rules.json.gz` → `picking-review.json`)로 계산하고, `pickingOptions()`(lib/catalog-model.ts)를 그대로 옮겨 쓴 사본입니다.
 
-- 검사일 2026-12-01 02:46 · 카드 1,579장 · 요율 모델 있음 501장 · 피킹률 계산됨 1,109장 · 상품설명서 정리본 1,439장 · 요율 확인 대기(rewardCoveragePending) 206장
+- 검사일 2026-12-01 08:03 · 카드 1,579장 · 요율 모델 있음 501장 · 피킹률 계산됨 1,106장 · 상품설명서 정리본 1,439장 · 요율 확인 대기(rewardCoveragePending) 206장
 
 ## A1 수수료 면제를 요율에 더한 카드(가정과 원문 확인) — 6건
 
@@ -18,7 +18,7 @@
 
 없음.
 
-## A3 피킹률 5% 초과(한도·근거 확인) — 293건
+## A3 피킹률 5% 초과(한도·근거 확인) — 263건
 
 - BC 바로 ZONE 카드 (`bc-104520`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 300000.0, "kind": "plan", "cap": null}
 - BC 바로 ZONE 카드 (`bc-104520`) {"label": "전월 60만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 600000.0, "kind": "plan", "cap": null}
@@ -29,10 +29,8 @@
 - Hola ISIC 국제학생증 체크카드 (`ibk-756151`) {"label": "커피", "value": 6.67, "spend": 300000, "kind": "rate", "cap": 20000}
 - I-어디로든그린카드 (`ibk-103214`) {"label": "친환경 자동차 충전", "value": 6.67, "spend": 300000, "kind": "rate", "cap": 20000}
 - I-어디로든그린카드 (`ibk-103214`) {"label": "친환경 자동차 충전", "value": 6.67, "spend": 300000, "kind": "rate", "cap": 20000}
-- 그린카드 v2 (`ibk-756273`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 5.54, "spend": 200000.0, "kind": "plan", "cap": null}
-- American Express Blue Card (`kb-09115`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 15.5, "spend": 300000.0, "kind": "plan", "cap": null}
-- American Express Blue Card (`kb-09115`) {"label": "전월 70만원 · 혜택 영역 한도 배분", "value": 8.29, "spend": 700000.0, "kind": "plan", "cap": null}
-- American Express Blue Card (`kb-09115`) {"label": "전월 120만원 · 혜택 영역 한도 배분", "value": 5.25, "spend": 1200000.0, "kind": "plan", "cap": null}
+- 그린카드 v2 (`ibk-756273`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 5.51, "spend": 200000.0, "kind": "plan", "cap": null}
+- American Express Blue Card (`kb-09115`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 7.17, "spend": 300000.0, "kind": "plan", "cap": null}
 - American Express Rose Gold Card (`kb-09116`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 8.33, "spend": 300000.0, "kind": "plan", "cap": null}
 - American Express Rose Gold Card (`kb-09116`) {"label": "전월 70만원 · 혜택 영역 한도 배분", "value": 6.79, "spend": 700000.0, "kind": "plan", "cap": null}
 - American Express Rose Gold Card (`kb-09116`) {"label": "전월 120만원 · 혜택 영역 한도 배분", "value": 6.25, "spend": 1200000.0, "kind": "plan", "cap": null}
@@ -58,14 +56,10 @@
 - YOU With 카드 (`kb-09924`) {"label": "전월 120만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 1200000.0, "kind": "plan", "cap": null}
 - Youth Club 체크카드 (`kb-04124`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 13.0, "spend": 200000.0, "kind": "plan", "cap": null}
 - 교원 웰스 KB국민카드 (`kb-04417`) {"label": "렌탈료 최대 20,000원 (전월 30만원)", "value": 6.67, "spend": 300000, "kind": "scenario", "cap": null}
-- 교원 웰스 KB국민카드 (`kb-04417`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 13.33, "spend": 300000.0, "kind": "plan", "cap": null}
-- 교원 웰스 KB국민카드 (`kb-04417`) {"label": "전월 70만원 · 혜택 영역 한도 배분", "value": 5.71, "spend": 700000.0, "kind": "plan", "cap": null}
 - 국방멤버쉽카드 (`kb-00996`) {"label": "국군복지단", "value": 10.0, "spend": null, "kind": "rate", "cap": 200000}
 - 기후동행카드 (`kb-04918`) {"label": "전월 40만원 · 혜택 영역 한도 배분", "value": 5.25, "spend": 400000.0, "kind": "plan", "cap": null}
-- 노리 체크카드 (`kb-01664`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 10.33, "spend": 300000.0, "kind": "plan", "cap": null}
-- 노리2 체크카드(Global) (`kb-07972`) {"label": "전월 20만원 · 월간 통합할인한도 배분", "value": 10.0, "spend": 200000.0, "kind": "plan", "cap": null}
-- 노리2 체크카드(Global) (`kb-07972`) {"label": "전월 40만원 · 월간 통합할인한도 배분", "value": 7.5, "spend": 400000.0, "kind": "plan", "cap": null}
-- 노리2 체크카드(Global) (`kb-07972`) {"label": "전월 60만원 · 월간 통합할인한도 배분", "value": 5.42, "spend": 600000.0, "kind": "plan", "cap": null}
+- 노리2 체크카드(Global) (`kb-07972`) {"label": "전월 20만원 · 월간 통합할인한도 배분", "value": 9.5, "spend": 200000.0, "kind": "plan", "cap": null}
+- 노리2 체크카드(Global) (`kb-07972`) {"label": "전월 40만원 · 월간 통합할인한도 배분", "value": 6.12, "spend": 400000.0, "kind": "plan", "cap": null}
 - 롯데마트 KB국민카드 (`kb-09180`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 8.33, "spend": 300000.0, "kind": "plan", "cap": null}
 - 롯데마트 KB국민카드 (`kb-09180`) {"label": "전월 50만원 · 혜택 영역 한도 배분", "value": 8.0, "spend": 500000.0, "kind": "plan", "cap": null}
 - 롯데마트 KB국민카드 (`kb-09180`) {"label": "전월 70만원 · 혜택 영역 한도 배분", "value": 7.86, "spend": 700000.0, "kind": "plan", "cap": null}
@@ -73,14 +67,20 @@
 - 볼트업 KB EV 카드 (`kb-00236`) {"label": "전월 40만원 · 혜택 영역 한도 배분", "value": 6.25, "spend": 400000.0, "kind": "plan", "cap": null}
 - 에버온 EV 카드 (`kb-00235`) {"label": "전월 40만원 · 혜택 영역 한도 배분", "value": 6.25, "spend": 400000.0, "kind": "plan", "cap": null}
 - 톡톡 with카드 (`kb-09272`) {"label": "전월 40만원 · 혜택 영역 한도 배분", "value": 6.0, "spend": 400000.0, "kind": "plan", "cap": null}
-- 트래블러스 체크카드 (`kb-09563`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 12.4, "spend": 200000.0, "kind": "plan", "cap": null}
+- 트래블러스 체크카드 (`kb-09563`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 6.0, "spend": 200000.0, "kind": "plan", "cap": null}
 - NH20해봄카드 (`nh-90000372`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 5.16, "spend": 300000.0, "kind": "plan", "cap": null}
 - NH올원 All100카드 (`nh-90000323`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 300000.0, "kind": "plan", "cap": null}
 - NH올원 LG전자BEST카드 (`nh-90000385`) {"label": "LG Best Shop 라이트할부 최대 20,000원 (전월 30만원)", "value": 6.67, "spend": 300000, "kind": "scenario", "cap": null}
 - NH올원 LG전자BEST카드 (`nh-90000385`) {"label": "LG전자 렌탈료 최대 20,000원 (전월 30만원)", "value": 6.67, "spend": 300000, "kind": "scenario", "cap": null}
 - NH올원 LG전자BEST카드 (`nh-90000385`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 10.0, "spend": 300000.0, "kind": "plan", "cap": null}
 - NH올원 Rental&넥센타이어카드 (`nh-90000364`) {"label": "렌탈료 할인 최대 30,000원 (전월 30만원)", "value": 10.0, "spend": 300000, "kind": "scenario", "cap": null}
-- … 외 233건 (--detail 로 전체 표)
+- NH올원 Rental&바디프랜드카드 (`nh-90000365`) {"label": "렌탈료 할인 최대 30,000원 (전월 30만원)", "value": 10.0, "spend": 300000, "kind": "scenario", "cap": null}
+- NH올원 Rental&코웨이카드 (`nh-90000366`) {"label": "렌탈료 할인 최대 30,000원 (전월 30만원)", "value": 10.0, "spend": 300000, "kind": "scenario", "cap": null}
+- NH올원 Shopping&TLC카드 (`nh-90000380`) {"label": "TLC 라이트할부 최대 20,000원 (전월 30만원)", "value": 6.67, "spend": 300000, "kind": "scenario", "cap": null}
+- NH올원 Shopping&TLC카드 (`nh-90000380`) {"label": "TLC 렌탈료 최대 20,000원 (전월 30만원)", "value": 6.67, "spend": 300000, "kind": "scenario", "cap": null}
+- NH올원 Shopping&TLC카드 (`nh-90000380`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 10.0, "spend": 300000.0, "kind": "plan", "cap": null}
+- NH올원 파이카드 (`nh-90000349`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 300000.0, "kind": "plan", "cap": null}
+- … 외 203건 (--detail 로 전체 표)
 
 ## A4 요율 일부만 있고 모델 완성 표시가 없는 카드 — 0건
 
@@ -165,10 +165,74 @@
 - GOAT BC 바로카드 (`bc-100008`) {"label": "국내 가맹점", "note": "공식 혜택 쪽 한도와 요율 월 한도 대조"}
 - GOAT BC 바로카드 (`bc-100008`) {"label": "국외 가맹점", "note": "공식 혜택 쪽 한도와 요율 월 한도 대조"}
 
-## B1 상품설명서 정리본은 있는데 피킹률이 비는 카드 — 344건
+## A7 (자동 제외) 정액·입장형 혜택을 피킹률에서 뺀 카드 — 외식 지정 브랜드·영화관·입장형·쿠폰형 정액·연 n회 — 137건
+
+- 신세계 푸빌라 (`bc-102603`) {"excluded": ["특별 할인 (실적, 한도 제한 없음) 신세계백화점 아카데미 2.7% 할인(이용률 낮은 업종)"], "picking": 1.7}
+- 국민행복카드(체크) (`ibk-756008`) {"excluded": ["패밀리레스토랑(정액·입장형 업종)"], "picking": 3.0}
+- 그린카드 v2 (`ibk-756273`) {"excluded": ["영화 20%(정액·입장형 업종)"], "picking": 5.51}
+- ALL point 카드 (`kb-09162`) {"excluded": ["롯데월드 50%(이용률 낮은 업종)", "에버랜드 50%(이용률 낮은 업종)", "캐리비안베이 30%(이용률 낮은 업종)"], "picking": 1.7}
+- American Express Blue Card (`kb-09115`) {"excluded": ["패밀리레스토랑 30%(정액·입장형 업종)"], "picking": 7.17}
+- BeV Ⅴ카드 (스카이패스형) (`kb-09306`) {"excluded": ["문화센터 30%(이용률 낮은 업종)"], "picking": null}
+- BeV Ⅴ카드 (포인트형) (`kb-09305`) {"excluded": ["문화센터 30%(이용률 낮은 업종)"], "picking": null}
+- E1 LPG KB국민카드 (`kb-04459`) {"excluded": ["골프 10%(이용률 낮은 업종)", "영화 10%(정액·입장형 업종)"], "picking": 2.5}
+- HERITAGE Reserve[스카이패스형] (`kb-09128`) {"excluded": ["골프백 100% 청구할인(이용률 낮은 업종)", "의료동행 100% 청구할인(무료·동반·연 n회)", "전자책 100% 청구할인(무료·동반·연 n회)"], "picking": null}
+- YOU Wish 카드 (`kb-09780`) {"excluded": ["영화관 30%(정액·입장형 업종)"], "picking": 2.5}
+- 교원 웰스 KB국민카드 (`kb-04417`) {"excluded": ["패밀리레스토랑 20%(정액·입장형 업종)"], "picking": 6.67}
+- 국민행복카드 (`kb-02065`) {"excluded": ["키즈카페 5%(정액·입장형 업종)", "문화센터 5%(이용률 낮은 업종)"], "picking": null}
+- 노리 체크카드 (`kb-01664`) {"excluded": ["CGV 35%(정액·입장형 업종)", "놀이공원 50%(이용률 낮은 업종)", "패밀리레스토랑 20%(정액·입장형 업종)"], "picking": 5.0}
+- 노리2 체크카드(Global) (`kb-07972`) {"excluded": ["영화 4,000원(정액·입장형 업종)", "놀이공원 15,000원(이용률 낮은 업종)"], "picking": 9.5}
+- 랭킹닭컴 신용카드 (`kb-04289`) {"excluded": ["골프 5%(이용률 낮은 업종)"], "picking": 5.0}
+- 트래블러스 체크카드 (`kb-09563`) {"excluded": ["빵집 20%(건당 정액(쿠폰형))", "철도 25%(건당 정액(쿠폰형))", "고속버스 20%(건당 정액(쿠폰형))", "전국맛집 25%(건당 정액(쿠폰형))"], "picking": 6.0}
+- 틴업 체크카드 (`kb-09659`) {"excluded": ["[외식] 외식 할인(정액·입장형 업종)"], "picking": 1.67}
+- 틴업 체크카드(빛나핑) (`kb-09677`) {"excluded": ["[외식] 외식 할인(정액·입장형 업종)"], "picking": 1.67}
+- 틴업 체크카드(빤짝핑) (`kb-09678`) {"excluded": ["[외식] 외식 할인(정액·입장형 업종)"], "picking": 1.67}
+- 틴업 체크카드(오로라핑) (`kb-09676`) {"excluded": ["[외식] 외식 할인(정액·입장형 업종)"], "picking": 1.67}
+- 틴업 체크카드(왕자핑) (`kb-09679`) {"excluded": ["[외식] 외식 할인(정액·입장형 업종)"], "picking": 1.67}
+- 틴업 체크카드(초롱핑) (`kb-09675`) {"excluded": ["[외식] 외식 할인(정액·입장형 업종)"], "picking": 1.67}
+- 틴업 체크카드(하츄핑) (`kb-09674`) {"excluded": ["[외식] 외식 할인(정액·입장형 업종)"], "picking": 1.67}
+- NH FIT 신용할인형 (대한궁도협회) (`nh-90010172`) {"excluded": ["영화 건당2천원(정액·입장형 업종)"], "picking": 4.0}
+- NH FIT 신용할인형(경남FC) (`nh-90010152`) {"excluded": ["영화 건당2천원(정액·입장형 업종)", "경남FC 입장권 정액할인 30%(이용률 낮은 업종)", "경남FC 메가스토어 최고 10%(이용률 낮은 업종)"], "picking": 4.0}
+- NH FIT 체크할인형(경남FC) (`nh-90010153`) {"excluded": ["경남FC 입장권 정액할인 10%(이용률 낮은 업종)", "경남FC 메가스토어 최고 10%(이용률 낮은 업종)"], "picking": 2.0}
+- NH대한민국히어로카드(신용) (`nh-90010600`) {"excluded": ["골프연습장 5%(이용률 낮은 업종)", "놀이공원 자유이용권 50%(이용률 낮은 업종)"], "picking": 2.4}
+- NH대한민국히어로카드(체크) (`nh-90010599`) {"excluded": ["CU 특정 카테고리 심야 합산 최고 16%(이용률 낮은 업종)"], "picking": 2.0}
+- NH올원 LGU+카드 (`nh-90000379`) {"excluded": ["영화 10%(정액·입장형 업종)"], "picking": 5.0}
+- NH올원 LG전자BEST카드 (`nh-90000385`) {"excluded": ["영화 10%(정액·입장형 업종)"], "picking": 10.0}
+- NH올원 Shopping&AMOREPACIFIC카드 (`nh-90000367`) {"excluded": ["영화 10%(정액·입장형 업종)"], "picking": 5.0}
+- NH올원 Shopping&TLC카드 (`nh-90000380`) {"excluded": ["영화 10%(정액·입장형 업종)"], "picking": 10.0}
+- New 경기 i-PLUS카드(신용) (`nh-90010020`) {"excluded": ["놀이공원 자유이용권 50%(이용률 낮은 업종)"], "picking": 1.67}
+- zgm.play++카드 (`nh-90010468`) {"excluded": ["놀이공원 자유이용권 50%(이용률 낮은 업종)"], "picking": 3.33}
+- zgm.rounding카드 (`nh-90010213`) {"excluded": ["쇼골프50%(이용률 낮은 업종)", "일반 골프5%(이용률 낮은 업종)", "골프5%(이용률 낮은 업종)"], "picking": 1.67}
+- zgm.휴가중카드 (`nh-90010184`) {"excluded": ["호텔스닷컴20%(이용률 낮은 업종)"], "picking": 2.25}
+- 경남 아이다누리카드(신용) (`nh-90010001`) {"excluded": ["패밀리 레스토랑 할인 5%(정액·입장형 업종)"], "picking": 3.33}
+- 기후동행카드(신용) (`nh-90010526`) {"excluded": ["놀이공원 자유이용권 50%(이용률 낮은 업종)"], "picking": null}
+- 기후동행카드(체크) (`nh-90010527`) {"excluded": ["어학시험 5%(무료·동반·연 n회)", "CGV 2,000원(정액·입장형 업종)"], "picking": 3.0}
+- 올바른FLEX카드 (`nh-90010051`) {"excluded": ["영화30%(정액·입장형 업종)", "영화 30%(정액·입장형 업종)"], "picking": 5.23}
+- 올바른OIL&PASS카드 (`nh-90010031`) {"excluded": ["차량 구매 1%(무료·동반·연 n회)"], "picking": null}
+- 인천 New아이모아카드(신용) (`nh-90010043`) {"excluded": ["놀이공원 자유이용권 50%(이용률 낮은 업종)"], "picking": null}
+- 전북 New 아이조아카드(신용) (`nh-90010210`) {"excluded": ["패밀리 레스토랑 할인 5%(정액·입장형 업종)"], "picking": 3.33}
+- 충남 다자녀행복키움카드(신용) (`nh-90010045`) {"excluded": ["패밀리 레스토랑 할인 5%(정액·입장형 업종)", "놀이공원·문화시설 50%/30%(이용률 낮은 업종)"], "picking": 5.95}
+- THE 1(SC제일은행) (`sc-4231`) {"excluded": ["골프(이용률 낮은 업종)"], "picking": 1.5}
+- 신세계이마트 SC제일은행 삼성카드 2 (`sc-4420`) {"excluded": ["롯데시네마 동반 1인 50%(정액·입장형 업종)", "놀이공원·워터파크 30~50%(이용률 낮은 업종)"], "picking": null}
+- GREIT카드 (`im-311689`) {"excluded": ["스타벅스 20%(건당 정액(쿠폰형))"], "picking": 2.0}
+- NEW 현대백화점 체크카드 (`im-311919`) {"excluded": ["영화(정액·입장형 업종)"], "picking": 5.75}
+- Y+체크카드 (`im-310839`) {"excluded": ["패밀리레스토랑(정액·입장형 업종)"], "picking": 0.33}
+- iM Pet Love 카드 (`im-311511`) {"excluded": ["패밀리레스토랑 20%(정액·입장형 업종)"], "picking": 4.67}
+- 국민행복카드(체크) (`im-311786`) {"excluded": ["패밀리레스토랑 5%(정액·입장형 업종)", "키즈파크 3%(정액·입장형 업종)"], "picking": 3.0}
+- 그린카드 v2 (`im-311692`) {"excluded": ["영화 20%(정액·입장형 업종)"], "picking": 5.0}
+- 대구단디 신용카드 (`im-554077`) {"excluded": ["패밀리레스토랑 10%(정액·입장형 업종)"], "picking": 0.75}
+- 대백-iM 뱅크카드(공통) (`im-554132`) {"excluded": ["패밀리레스토랑 10%(정액·입장형 업종)", "놀이공원 최대 50%(이용률 낮은 업종)", "테마파크 최대 40%(이용률 낮은 업종)"], "picking": 10.0}
+- 부자되세요 홈쇼핑카드(신용) (`im-311621`) {"excluded": ["패밀리레스토랑 10%(정액·입장형 업종)"], "picking": 10.0}
+- 부자되세요 홈쇼핑카드(체크) (`im-311651`) {"excluded": ["패밀리레스토랑 10%(정액·입장형 업종)"], "picking": 6.67}
+- BNK 2030 플래티늄 카드 골드 (`kn-0000200586`) {"excluded": ["영화 30%(정액·입장형 업종)"], "picking": 0.75}
+- BNK 2030 플래티늄 카드 실버 (`kn-0000205945`) {"excluded": ["영화 30%(정액·입장형 업종)"], "picking": 0.75}
+- The Art Card (`kn-0000206116`) {"excluded": ["패밀리레스토랑 10%(정액·입장형 업종)", "놀이공원 50%(이용률 낮은 업종)"], "picking": 2.42}
+- The Gallery Card (`kn-0000206117`) {"excluded": ["놀이공원 50%(이용률 낮은 업종)"], "picking": 10.0}
+- … 외 77건 (--detail 로 전체 표)
+
+## B1 상품설명서 정리본은 있는데 피킹률이 비는 카드 — 347건
 
 - BC 바로 에어마스터 (`bc-104452`) {"issuer": "BC 바로카드", "termBenefits": 3, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
-- BC 바로 에어맥스 (`bc-104453`) {"issuer": "BC 바로카드", "termBenefits": 8, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
+- BC 바로 에어맥스 (`bc-104453`) {"issuer": "BC 바로카드", "termBenefits": 8, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 8}
 - BLISS Mileage (`ibk-104506`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
 - BLISS.5 (IBK) SKYPASS (`ibk-033103`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
 - BLISS.5 (IBK) TOP (`ibk-034721`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
@@ -227,37 +291,29 @@
 - 올바른TRAVEL카드(일본특화) (`nh-90000387`) {"issuer": "NH농협카드", "termBenefits": 3, "minimumSpend": 300000, "rates": 0, "pending": false, "benefits": 2}
 - 위 레아카드(스카이패스) (`nh-90010023`) {"issuer": "NH농협카드", "termBenefits": 5, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
 - 위 테라카드(스카이패스) (`nh-90010026`) {"issuer": "NH농협카드", "termBenefits": 5, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
-- … 외 284건 (--detail 로 전체 표)
+- … 외 287건 (--detail 로 전체 표)
 
-## B2 정리본 혜택 표가 카드 DB보다 자세한 카드 — 595건
+## B2 정리본 혜택 표가 카드 DB보다 자세한 카드 — 540건
 
 - BC 바로 On＆Off 카드 (`bc-102040`) {"cardBenefits": 2, "termBenefits": 5}
-- BC 바로 ZONE 카드 (`bc-104520`) {"cardBenefits": 2, "termBenefits": 10}
-- BC 바로 에어맥스 (`bc-104453`) {"cardBenefits": 2, "termBenefits": 8}
 - KaPick (`bc-103862`) {"cardBenefits": 2, "termBenefits": 6}
-- 그린카드 (`bc-100980`) {"cardBenefits": 2, "termBenefits": 8}
 - 모두의그린카드 (`bc-105424`) {"cardBenefits": 2, "termBenefits": 5}
 - 밥바라밥 페이북머니 체크카드 (`bc-102095`) {"cardBenefits": 2, "termBenefits": 4}
 - 신세계 SEVEN FLEX (`bc-101883`) {"cardBenefits": 2, "termBenefits": 5}
 - 신세계 리워드 플러스 (`bc-101877`) {"cardBenefits": 2, "termBenefits": 6}
 - 신세계 콰트로 플러스 (`bc-101874`) {"cardBenefits": 2, "termBenefits": 5}
-- 신세계 클리어 플러스 (`bc-101881`) {"cardBenefits": 2, "termBenefits": 8}
 - 신세계 푸빌라 (`bc-102603`) {"cardBenefits": 2, "termBenefits": 5}
 - 페이북카드 (`bc-105052`) {"cardBenefits": 2, "termBenefits": 5}
 - AK IBK 체크카드 (`ibk-756118`) {"cardBenefits": 2, "termBenefits": 7}
-- Hola ISIC 국제학생증 체크카드 (`ibk-756151`) {"cardBenefits": 2, "termBenefits": 9}
 - I-ALL 체크 (`ibk-103947`) {"cardBenefits": 2, "termBenefits": 4}
 - I-Mileage(대한항공마일리지) (`ibk-103401`) {"cardBenefits": 2, "termBenefits": 4}
 - I-Pet (`ibk-103118`) {"cardBenefits": 2, "termBenefits": 6}
-- IBK 나라사랑카드 (`ibk-756053`) {"cardBenefits": 2, "termBenefits": 8}
 - IBK포인트 (`ibk-103937`) {"cardBenefits": 1, "termBenefits": 5}
 - IBK포인트3.8 (`ibk-103991`) {"cardBenefits": 1, "termBenefits": 3}
-- K-패스(신용) (`ibk-103105`) {"cardBenefits": 2, "termBenefits": 8}
 - K-패스(체크) (`ibk-103109`) {"cardBenefits": 2, "termBenefits": 5}
 - Shopping &amp Joy (쇼핑앤조이) (`ibk-756545`) {"cardBenefits": 2, "termBenefits": 6}
 - 국민행복카드(신용) (`ibk-755999`) {"cardBenefits": 2, "termBenefits": 5}
 - 국민행복카드(체크) (`ibk-756008`) {"cardBenefits": 2, "termBenefits": 5}
-- 그린카드 v2 (`ibk-756273`) {"cardBenefits": 2, "termBenefits": 9}
 - ALL 카드 (`kb-09922`) {"cardBenefits": 2, "termBenefits": 5}
 - American Express Blue Card (`kb-09115`) {"cardBenefits": 2, "termBenefits": 7}
 - American Express Rose Gold Card (`kb-09116`) {"cardBenefits": 2, "termBenefits": 6}
@@ -291,7 +347,15 @@
 - 국방멤버쉽카드 (`kb-00996`) {"cardBenefits": 2, "termBenefits": 4}
 - 굿데이올림카드 (`kb-09063`) {"cardBenefits": 2, "termBenefits": 7}
 - 굿데이카드 (`kb-09061`) {"cardBenefits": 2, "termBenefits": 5}
-- … 외 535건 (--detail 로 전체 표)
+- 기후동행 체크카드 (`kb-04919`) {"cardBenefits": 2, "termBenefits": 4}
+- 기후동행카드 (`kb-04918`) {"cardBenefits": 2, "termBenefits": 4}
+- 다담카드(비 OTP) (`kb-09169`) {"cardBenefits": 2, "termBenefits": 5}
+- 두산베어스 KB체크카드 (`kb-02212`) {"cardBenefits": 2, "termBenefits": 5}
+- 두산베어스 KB카드 (`kb-02219`) {"cardBenefits": 2, "termBenefits": 5}
+- 롯데마트 KB국민카드 (`kb-09180`) {"cardBenefits": 2, "termBenefits": 5}
+- 마라톤카드 (`kb-09821`) {"cardBenefits": 2, "termBenefits": 5}
+- 볼트업 KB EV 카드 (`kb-00236`) {"cardBenefits": 2, "termBenefits": 5}
+- … 외 480건 (--detail 로 전체 표)
 
 ## C1 혜택 줄이 추상 문구만 있는 카드(대상 업종·가맹점 없음) — 0건
 

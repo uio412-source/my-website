@@ -8,7 +8,7 @@ import {CardArt} from '@/components/mc-ui';
 import {CompareDock, CompareToggle} from '@/components/compare';
 import {MineToggle} from '@/components/mine';
 import {benefitAt, firstSpend, monthlyMax} from '@/lib/card-value';
-import {activeOffer, cardFamilyKey, dedupeOffers, eventPath, formatPicking, linkedOffers, pickingExcluded, pickingOptions, rewardValue} from '@/lib/catalog-model';
+import {activeOffer, benefitRowExcluded, cardFamilyKey, dedupeOffers, eventPath, formatPicking, linkedOffers, pickingExcluded, pickingOptions, rewardValue} from '@/lib/catalog-model';
 import {PAYMENT_CHECKS, paymentCheck, spendFreeCard, type PaymentCheck} from '@/lib/card-themes';
 import {annualFeeRows, cardPath, networkBrands} from '@/lib/card-presentation';
 import {customerLines, uniqueLines} from '@/lib/customer-copy';
@@ -23,7 +23,7 @@ import {nameAndValue} from '@/components/event-row';
 const MARK = {allowed: ['✓', 'ok', '인정'], excluded: ['✕', 'no', '제외'], unknown: ['?', 'na', '미확인'], na: ['–', 'na', '해당 없음']} as const;
 
 /** 카드사 상품설명서처럼: 구분 | 적용처 | 혜택 | 한도. 묶음([일상] 등)은 가로 머리줄, 통합 한도는 세로로 합친 칸 */
-function BenefitGrid({rows, common, extra, narrow}: {rows: BenefitRow[]; common: string | null; extra: ReactNode; narrow: boolean}) {
+function BenefitGrid({rows, common, extra, narrow, markExcluded = false}: {rows: BenefitRow[]; common: string | null; extra: ReactNode; narrow: boolean; markExcluded?: boolean}) {
   const groups: {name: string | null; rows: BenefitRow[]}[] = [];
   for (const r of rows) { const last = groups[groups.length - 1]; if (last && last.name === r.group) last.rows.push(r); else groups.push({name: r.group, rows: [r]}); }
   // 세로로 합친 한도 칸(span)에는 묶음 공통 한도만, 줄마다 다른 조건(횟수·건당 최소)은 그 줄의 구분·적용처 칸에
@@ -51,7 +51,7 @@ function BenefitGrid({rows, common, extra, narrow}: {rows: BenefitRow[]; common:
     </Fragment>)}{extra}</tbody>
   </table>;
   function cells(r: BenefitRow, withLimit: boolean, span = 1, inSpan = false) {
-    const own = inSpan && r.extras.length ? <small className="cd-g-place">{r.extras.join(' · ')}</small> : null;
+    const own = <>{inSpan && r.extras.length ? <small className="cd-g-place">{r.extras.join(' · ')}</small> : null}{markExcluded && benefitRowExcluded(r) ? <small className="cd-g-ex" title="건당 정액·입장형 혜택은 피킹률 계산에서 뺍니다">피킹률 제외</small> : null}</>;
     return <>
       {narrow ? <th scope="row" className="wide">{r.label}{r.place && <small className="cd-g-place">{r.place}</small>}{own}</th>
         : r.place ? <><th scope="row">{r.label}</th><td>{r.place}{own}</td></> : <th scope="row" colSpan={2} className="wide">{r.label}{own}</th>}
@@ -259,7 +259,7 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
 
     <section className="cd-sec">
       <h2>혜택<small>{allRows.length}</small></h2>
-      {allRows.length ? <BenefitGrid rows={rows} common={common} narrow={narrow} extra={<>
+      {allRows.length ? <BenefitGrid rows={rows} common={common} narrow={narrow} markExcluded={picks.length > 0} extra={<>
           {services.map(s => <tr key={s.id}>
             <th scope="row" colSpan={narrow ? 1 : 2} className="wide">{s.title}</th>
             <td className="cd-g-val"><b>{s.benefitMode === 'discount' ? '할인' : s.benefitMode === 'paid' ? '유료' : '무료'}</b></td>

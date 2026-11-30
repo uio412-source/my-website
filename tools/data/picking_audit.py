@@ -18,6 +18,8 @@ Node 없이 돌릴 수 있게 두었으니, 배포 전 검수나 에이전트 �
      A4 rewardRates 일부만 있고 rewardModelComplete가 없어 피킹률이 비는 카드
      A5 혜택·실적 표기와 요율 모델이 어긋난 카드(요율 없음·요율 1건)
      A6 동일 혜택의 한도 누락, M포인트 1:1 원화 환산, 포인트 사용의 적립 오인 후보
+     A7 정액·입장형 혜택(패밀리레스토랑·영화관·입장형, 무료·동반·연 n회, 쿠폰형 건당 정액)을
+        피킹률에서 자동으로 뺀 카드 (Ahn 결정 2026-12-01, 표에는 남고 '피킹률 제외' 표시)
   B. 누락된 혜택·피킹률
      B1 상품설명서 정리본(card-terms.json)은 있는데 카드 DB 요율 모델이 없는 카드
      B2 카드 DB 혜택 표와 정리본 혜택 표의 줄 수가 크게 다른 카드(정리본이 더 자세함)
@@ -51,7 +53,39 @@ CARD_DATA = ROOT / "paymorevent" / "data"
 NICHE_PICKING = re.compile(
     r"놀이공원|테마파크|에버랜드|롯데월드|서울랜드|워터파크|캐리비안|아쿠아리움|동물원|입장권|경기\s*관람|"
     r"야구|축구|농구|배구|구단|(?<![A-Z])FC(?![A-Z])|메가스토어|골프|스키장|리프트|공연|뮤지컬|박물관|미술관|"
-    r"아카데미|문화센터|호텔스닷컴|익스피디아|아고다|심야|동시\s*충족"
+    r"아카데미|문화센터|호텔스닷컴|익스피디아|아고다|심야|동시\s*충족", re.I
+)
+# 정액·입장형 혜택 (Ahn 결정 2026-12-01, docs/data-update.md 14장 '정액·입장형 혜택 제외') — catalog-model.ts 와 같은 식
+FLAT_PLACE = re.compile(
+    r"패밀리\s*레스토랑|아웃백|빕스|VIPS|애슐리|CJ\s*(?:외식|푸드빌)|더\s*플레이스|매드포갈릭|"
+    r"(?:특급\s*호텔|공항)\s*(?:레스토랑|뷔페|다이닝)|영화|극장|CGV|메가\s*박스|롯데\s*시네마|씨네|시네마|전시|"
+    r"키즈\s*(?:파크|카페)|아쿠아|수족관|키자니아|찜질|사우나", re.I
+)
+GENERIC_AREA = re.compile(r"외식|문화|여가|놀이|엔터")
+FLAT_FORM_LABEL = re.compile(r"무료|동반|1\s*\+\s*1|바우처|웰컴|연\s*\d+\s*회")
+FLAT_FORM_NOTE = re.compile(
+    r"연\s*\d+\s*회|동반\s*(?:\d\s*인|자)?\s*(?:까지\s*)?(?:할인|무료|포함)|무료\s*(?:입장|관람|음료|커피|증정)|1\s*\+\s*1"
+)
+FLAT_COUPON_PERCENT = 20  # 건당 정액 ÷ 최소 결제가 이 % 이상이면 쿠폰형
+
+
+def flat_coupon_percent(label=None, note=None):
+    """'6,000원 ÷ 최소 결제 200,000원' 또는 이름 'N원' + '건당 N원 결제 가정' → 건당 정액 ÷ 최소 결제(%)"""
+    num = lambda t: float(t.replace(",", "") or 0)
+    m = re.search(r"([\d,]+)\s*원\s*÷\s*최소\s*결제\s*([\d,]+)\s*원", note or "")
+    if m and num(m.group(2)) > 0:
+        return num(m.group(1)) / num(m.group(2)) * 100
+    a = re.search(r"([\d,]+)\s*원(?!\s*당)", label or "")
+    b = re.search(r"건당\s*([\d,]+)\s*원\s*결제\s*가정", note or "")
+    return num(a.group(1)) / num(b.group(1)) * 100 if a and b and num(b.group(1)) > 0 else None
+
+
+RECURRING = re.compile(
+    r"통신|휴대폰|핸드폰|알뜰폰|공과금|관리비|보험|렌탈|구독|자동\s*납부|자동\s*이체|정기\s*결제|교통|OTT|넷플릭스|유튜브|"
+    r"멤버십|전기|가스|수도|학습지|학원|아파트"
+)
+RATE_WORDS = re.compile(
+    r"\[[^\]]*\]|\([^)]*\)|\d[\d,.]*\s*(?:%|만\s*원|천\s*원|원)|할인|캐시백|적립|최대|청구|현장|결제|서비스|우대|특별|이용"
 )
 SUBSCRIPTION = re.compile(
     r"멤버십|MEMBERSHIP|OTT|스트리밍|디지털\s*(?:구독|콘텐츠)|넷플릭스|유튜브|유료앱|티빙|웨이브", re.I
@@ -293,6 +327,83 @@ def is_niche(*texts) -> bool:
     return bool(NICHE_PICKING.search(" ".join(t for t in texts if t)))
 
 
+def flat_place(text: str) -> bool:
+    """혜택 이름의 업종 조각이 모두 정액·입장형 업종인지 ('CJ 외식 20%' 예, '영화·외식·편의점' 아니오)"""
+    parts = [p.strip() for p in re.split(r"[·,/&]|\s및\s", RATE_WORDS.sub(" ", text or "")) if p.strip()]
+    return bool(parts) and all(FLAT_PLACE.search(p) or NICHE_PICKING.search(p) for p in parts)
+
+
+def picking_exclusion(label=None, scope=None, note=None, override=None, summary=False):
+    """피킹률에서 빼는 이유 (catalog-model.ts pickingExclusion). override: 문자열이면 뺌, False면 남김"""
+    if override is False:
+        return None
+    if isinstance(override, str) and override:
+        return override
+    main = " ".join(t for t in (label, scope) if t)
+    if NICHE_PICKING.search(main):
+        return "이용률 낮은 업종"
+    if flat_place(label or "") or (scope and flat_place(scope)):
+        return "정액·입장형 업종"
+    head = re.split(r"[/;]", note or "")[0]
+    if GENERIC_AREA.search(main) and flat_place(head):
+        return "정액·입장형 업종"
+    if RECURRING.search(main):  # 매달 같은 금액이 청구되는 자동납부 정액은 남김
+        return None
+    if (not summary and FLAT_FORM_LABEL.search(label or "")) or FLAT_FORM_NOTE.search(note or ""):
+        return "무료·동반·연 n회"
+    coupon = None if summary else flat_coupon_percent(label, note)
+    return "건당 정액(쿠폰형)" if coupon is not None and coupon >= FLAT_COUPON_PERCENT else None
+
+
+def rate_out(r: dict):
+    return picking_exclusion(r.get("label"), r.get("serviceTitle"), r.get("note"), r.get("pickingExclude"))
+
+
+def rule_out(r: dict):
+    return picking_exclusion(r.get("label"), None, r.get("note"), r.get("pickingExclude"))
+
+
+def scenario_out(s: dict):
+    return picking_exclusion(s.get("label"), s.get("benefitScope"),
+                             " / ".join(p.get("label", "") for p in s.get("components") or []),
+                             s.get("pickingExclude"), summary=True)
+
+
+def without_flat_parts(s: dict) -> dict:
+    """손 검수 시나리오의 구성 항목 중 정액·입장형(예: '영화' 1만원)은 합계에서 뺌 (catalog-model.ts withoutFlatParts)"""
+    out = [p for p in s.get("components") or [] if picking_exclusion(p.get("label"))]
+    if not out or s.get("monthlyBenefit") is None:
+        return s
+    rest = s["monthlyBenefit"] - sum(p.get("amount") or 0 for p in out)
+    return dict(s, monthlyBenefit=rest if rest > 0 else None,
+                components=[p for p in s["components"] if p not in out],
+                excluded=(s.get("excluded") or []) + [p.get("label") for p in out])
+
+
+def excluded_items(card: dict):
+    """피킹률에서 뺀 혜택 [(종류, 이름, 이유)] — 화면 pickingExcluded 와 같은 대상"""
+    out = []
+    for s in card.get("pickingScenarios") or []:
+        why = scenario_out(s)
+        if why:
+            out.append(("scenario", s.get("benefitScope") or s.get("label"), why))
+            continue
+        for part in s.get("components") or []:
+            why = picking_exclusion(part.get("label"))
+            if why:
+                out.append(("component", part.get("label"), why))
+    for p in card.get("spendingPlans") or []:
+        for r in p.get("rules") or []:
+            why = rule_out(r)
+            if why:
+                out.append(("plan", r.get("label"), why))
+    for r in card.get("rewardRates") or []:
+        why = rate_out(r) if r.get("verified") else None
+        if why:
+            out.append(("rate", r.get("label"), why))
+    return out
+
+
 def rate_cap(r: dict):
     if r.get("monthlyCapUnits") is not None:
         return r["monthlyCapUnits"] * r["unitValue"]
@@ -332,8 +443,9 @@ def picking_options(card: dict):
 
     options: list[dict] = []
     for s in card.get("pickingScenarios") or []:
-        if is_niche(s.get("label")):
+        if scenario_out(s):
             continue
+        s = without_flat_parts(s)
         value = picking(s)
         if value is not None:
             total = s.get("totalSpend")
@@ -350,7 +462,7 @@ def picking_options(card: dict):
     for plan in card.get("spendingPlans") or []:
         rules = [dict(r, spendExcluded=r.get("spendExcluded", card.get("benefitSpendExcluded")),
                       maxSpend=r.get("maxSpend", SUBSCRIPTION_SPEND if SUBSCRIPTION.search(r.get("label", "")) else None))
-                 for r in plan.get("rules") or [] if not is_niche(r.get("label"))]
+                 for r in plan.get("rules") or [] if not rule_out(r)]
         if not rules:
             continue
         result = allocate_spending(dict(plan, rules=rules))
@@ -361,7 +473,7 @@ def picking_options(card: dict):
 
     rates = [r for r in (card.get("rewardRates") or [])
              if r.get("verified") and r.get("spendUnit", 0) > 0 and r.get("unitValue", 0) > 0
-             and r.get("rewardUnits", 0) >= 0 and not is_niche(r.get("label"), r.get("serviceTitle"))]
+             and r.get("rewardUnits", 0) >= 0 and not rate_out(r)]
     if not card.get("rewardModelComplete") and any(
         (r.get("minimumSpend") or 0) > 0 and r.get("monthlyCapValue") is not None
         and r["monthlyCapValue"] < (r.get("minimumSpend") or 0) * r["rewardUnits"] * r["unitValue"] / r["spendUnit"]
@@ -437,7 +549,7 @@ def best(options):
 # --- 검수 -------------------------------------------------------------------------
 def audit(cards: list[dict], terms: dict, detail: bool):
     term_by_id = {c.get("cardId"): c for c in terms.get("cards", [])}
-    findings = {k: [] for k in ("A1", "A2", "A3", "A4", "A5", "A6", "B1", "B2", "C1", "C2")}
+    findings = {k: [] for k in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "B1", "B2", "C1", "C2")}
     stats = {"cards": len(cards), "withPicking": 0, "withRates": 0, "withTerms": 0, "pending": 0}
 
     for card in cards:
@@ -540,6 +652,18 @@ def audit(cards: list[dict], terms: dict, detail: bool):
                 findings["A6"].append({"id": cid, "name": card["name"], "label": r.get("label"),
                                        "note": " / ".join(reasons)})
 
+        # A7 정액·입장형 혜택(Ahn 결정 2026-12-01) — 계산에서 자동으로 뺀 항목. 표에는 남고 '피킹률 제외'로 보임
+        dropped = excluded_items(apply_valuations(card))
+        if dropped:
+            names = []
+            for kind, label, why in dropped:
+                text = f"{label}({why})"
+                if text not in names:
+                    names.append(text)
+            b = best(options)
+            findings["A7"].append({"id": cid, "name": card["name"], "excluded": names,
+                                   "picking": round(b["value"], 2) if b else None})
+
         # B1 정리본은 있는데 요율 모델 없음
         if cid in term_by_id and not options:
             t = term_by_id[cid]
@@ -595,6 +719,7 @@ def summarize(findings, stats, detail: bool) -> str:
         "A4": "A4 요율 일부만 있고 모델 완성 표시가 없는 카드",
         "A5": "A5 (참고) 혜택별 실적이 달라 요율 모델이 일부 영역만 덮는 카드",
         "A6": "A6 (검토 후보) 적립 한도 누락·M포인트 환산·포인트 사용 오인",
+        "A7": "A7 (자동 제외) 정액·입장형 혜택을 피킹률에서 뺀 카드 — 외식 지정 브랜드·영화관·입장형·쿠폰형 정액·연 n회",
         "B1": "B1 상품설명서 정리본은 있는데 피킹률이 비는 카드",
         "B2": "B2 정리본 혜택 표가 카드 DB보다 자세한 카드",
         "C1": "C1 혜택 줄이 추상 문구만 있는 카드(대상 업종·가맹점 없음)",

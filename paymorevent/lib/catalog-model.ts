@@ -22,18 +22,77 @@ export function picking(s:PickingScenario){
 }
 /** 놀이공원·스포츠 경기·골프처럼 흔하지 않고 이용률이 낮은 혜택. 피킹률 계산에서 뺍니다. */
 export const NICHE_PICKING=/놀이공원|테마파크|에버랜드|롯데월드|서울랜드|워터파크|캐리비안|아쿠아리움|동물원|입장권|경기\s*관람|야구|축구|농구|배구|구단|(?<![A-Z])FC(?![A-Z])|메가스토어|골프|스키장|리프트|공연|뮤지컬|박물관|미술관|아카데미|문화센터|호텔스닷컴|익스피디아|아고다|심야|동시\s*충족/i;
+/** 정액·입장형 혜택 (Ahn 결정 2026-12-01, docs/data-update.md 14장 '정액·입장형 혜택 제외').
+ * 일상 사용액에 비례하지 않아, 최소 결제금액을 가정해 %로 바꾸면 피킹률이 부풀려지는 혜택입니다.
+ * ① 업종: 패밀리레스토랑·지정 외식 브랜드(아웃백·VIPS 등), 영화관, 아쿠아리움·전시·키즈파크·사우나 같은 입장형.
+ *    혜택 이름의 업종이 모두 이 목록일 때만 뺍니다('통신·영화 5%'처럼 일상 업종과 묶인 요율은 남김).
+ * ② 형태: 무료·동반·1+1·바우처·웰컴, 연 n회, 최소 결제금액으로 나눈 비율이 20% 이상인 건당 정액(쿠폰형).
+ *    단 통신·보험·렌탈·구독·교통·공과금처럼 매달 같은 금액이 청구되는 자동납부 정액은 남깁니다. */
+export const FLAT_PLACE=/패밀리\s*레스토랑|아웃백|빕스|VIPS|애슐리|CJ\s*(?:외식|푸드빌)|더\s*플레이스|매드포갈릭|(?:특급\s*호텔|공항)\s*(?:레스토랑|뷔페|다이닝)|영화|극장|CGV|메가\s*박스|롯데\s*시네마|씨네|시네마|전시|키즈\s*(?:파크|카페)|아쿠아|수족관|키자니아|찜질|사우나/i;
+const GENERIC_AREA=/외식|문화|여가|놀이|엔터/;
+const FLAT_FORM_LABEL=/무료|동반|1\s*\+\s*1|바우처|웰컴|연\s*\d+\s*회/;
+const FLAT_FORM_NOTE=/연\s*\d+\s*회|동반\s*(?:\d\s*인|자)?\s*(?:까지\s*)?(?:할인|무료|포함)|무료\s*(?:입장|관람|음료|커피|증정)|1\s*\+\s*1/;
+/** 건당 정액을 최소 결제금액으로 나눈 비율이 이 값(%) 이상이면 쿠폰형으로 봅니다(영화 4,000원÷1만원=40%, 의료 1,000원÷3,000원=33%).
+ * 주유 3,000원÷3만원·마트 5,000원÷10만원처럼 낮은 비율은 일상 결제에 가까워 남깁니다. */
+export const FLAT_COUPON_PERCENT=20;
+const wonNumber=(t:string)=>Number(t.replace(/,/g,''));
+/** '6,000원 ÷ 최소 결제 200,000원' 또는 이름 'N원' + '건당 N원 결제 가정' → 건당 정액 ÷ 최소 결제(%) */
+export function flatCouponPercent(label?:string,note?:string){
+ const m=/([\d,]+)\s*원\s*÷\s*최소\s*결제\s*([\d,]+)\s*원/.exec(note??'');
+ if(m&&wonNumber(m[2])>0)return wonNumber(m[1])/wonNumber(m[2])*100;
+ const a=/([\d,]+)\s*원(?!\s*당)/.exec(label??''),b=/건당\s*([\d,]+)\s*원\s*결제\s*가정/.exec(note??'');
+ return a&&b&&wonNumber(b[1])>0?wonNumber(a[1])/wonNumber(b[1])*100:null;
+}
+const RECURRING=/통신|휴대폰|핸드폰|알뜰폰|공과금|관리비|보험|렌탈|구독|자동\s*납부|자동\s*이체|정기\s*결제|교통|OTT|넷플릭스|유튜브|멤버십|전기|가스|수도|학습지|학원|아파트/;
+const RATE_WORDS=/\[[^\]]*\]|\([^)]*\)|\d[\d,.]*\s*(?:%|만\s*원|천\s*원|원)|할인|캐시백|적립|최대|청구|현장|결제|서비스|우대|특별|이용/g;
+/** 혜택 이름의 업종 조각이 모두 정액·입장형 업종인지 ('CJ 외식 20%' 예, '영화·외식·편의점' 아니오) */
+function flatPlace(text:string){
+ const parts=text.replace(RATE_WORDS,' ').split(/[·,/&]|\s및\s/).map(s=>s.trim()).filter(Boolean);
+ return parts.length>0&&parts.every(s=>FLAT_PLACE.test(s)||NICHE_PICKING.test(s));
+}
+/** 피킹률에서 빼는 이유. 손 검수 값(`pickingExclude`: 문자열이면 뺌, false면 남김)이 먼저입니다. */
+export function pickingExclusion(label?:string,scope?:string,note?:string,override?:string|false,summary=false):string|null{
+ if(override===false)return null;
+ if(typeof override==='string'&&override)return override;
+ const main=[label,scope].filter(Boolean).join(' ');
+ if(NICHE_PICKING.test(main))return '이용률 낮은 업종';
+ if(flatPlace(label??'')||(scope&&flatPlace(scope)))return '정액·입장형 업종';
+ const head=(note??'').split(/[/;]/)[0];
+ if(GENERIC_AREA.test(main)&&flatPlace(head))return '정액·입장형 업종';
+ // 매달 같은 금액이 청구되는 자동납부 정액(통신·렌탈·구독 등)은 남깁니다.
+ if(RECURRING.test(main))return null;
+ // 시나리오 이름은 합계라 이름의 금액·단어로 형태를 판정하지 않습니다.
+ if((!summary&&FLAT_FORM_LABEL.test(label??''))||FLAT_FORM_NOTE.test(note??''))return '무료·동반·연 n회';
+ const coupon=summary?null:flatCouponPercent(label,note);
+ return coupon!==null&&coupon>=FLAT_COUPON_PERCENT?'건당 정액(쿠폰형)':null;
+}
+const rateOut=(r:RewardRate)=>pickingExclusion(r.label,r.serviceTitle,r.note,r.pickingExclude);
+const ruleOut=(r:{label:string;note?:string;pickingExclude?:string|false})=>pickingExclusion(r.label,undefined,r.note,r.pickingExclude);
+const scenarioOut=(s:PickingScenario)=>pickingExclusion(s.label,s.benefitScope,(s.components??[]).map(p=>p.label).join(' / '),s.pickingExclude,true);
+/** 손 검수 시나리오의 구성 항목 중 정액·입장형(예: taptap O의 '영화' 1만원)은 합계에서 뺍니다. */
+function withoutFlatParts(s:PickingScenario):PickingScenario{
+ const out=(s.components??[]).filter(p=>pickingExclusion(p.label));
+ if(!out.length||s.monthlyBenefit===null)return s;
+ const cut=out.reduce((n,p)=>n+p.amount,0),rest=s.monthlyBenefit-cut;
+ return {...s,monthlyBenefit:rest>0?rest:null,components:s.components!.filter(p=>!out.includes(p)),excluded:[...(s.excluded??[]),...out.map(p=>p.label)],
+  assumptions:[`정액·입장형인 ${out.map(p=>p.label).join(', ')}(${wonText(cut)})은 계산에서 뺐어요.`,...s.assumptions]};
+}
 /** 구독·멤버십 영역은 한 달에 쓸 수 있는 돈이 정해져 있어, 이 금액까지만 쓴다고 봅니다. */
 const SUBSCRIPTION=/멤버십|MEMBERSHIP|OTT|스트리밍|디지털\s*(?:구독|콘텐츠)|넷플릭스|유튜브|유료앱|티빙|웨이브/i;
 export const SUBSCRIPTION_SPEND=30000;
 /** 전월실적 조건은 없지만 월 한도가 작은 혜택은 이 금액을 쓸 때로 계산합니다. */
 export const REFERENCE_SPEND=300000;
-const isNiche=(...t:(string|undefined)[])=>NICHE_PICKING.test(t.filter(Boolean).join(' '));
 const wonText=(n:number)=>Math.round(n).toLocaleString('ko-KR')+'원';
 function rateCap(r:RewardRate){return r.monthlyCapUnits!==undefined?r.monthlyCapUnits*r.unitValue:r.monthlyCapValue;}
 /** 피킹률에서 뺀 혜택 이름 (화면 안내용) */
 export function pickingExcluded(c:Card){
- const names=[...(c.pickingScenarios??[]).map(s=>s.label),...(c.spendingPlans??[]).flatMap(p=>p.rules.map(r=>r.label)),...(c.rewardRates??[]).filter(r=>r.verified).map(r=>isNiche(r.label,r.serviceTitle)?r.label:'')];
- return [...new Set(names.filter(n=>n&&isNiche(n)))];
+ const names=[...(c.pickingScenarios??[]).filter(scenarioOut).map(s=>s.benefitScope||s.label),...(c.pickingScenarios??[]).filter(s=>!scenarioOut(s)).flatMap(s=>(s.components??[]).filter(p=>pickingExclusion(p.label)).map(p=>p.label)),...(c.spendingPlans??[]).flatMap(p=>p.rules.filter(ruleOut).map(r=>r.label)),...(c.rewardRates??[]).filter(r=>r.verified&&rateOut(r)).map(r=>r.label)];
+ return [...new Set(names.filter(Boolean))];
+}
+/** 혜택 표 한 줄이 피킹률에서 빠지는 혜택인지 (표에는 그대로 보이고 '피킹률 제외'만 붙음) */
+export function benefitRowExcluded(r:{label:string;place?:string}){
+ // 표 한 줄에는 금액 형태(정액·무료)만으로 붙이지 않습니다. 라운지·무이자할부처럼 원래 피킹률 밖인 줄까지 표시되기 때문.
+ return flatPlace(r.label)||(!!r.place&&flatPlace(r.place));
 }
 export function pickingOptions(c:Card){
  c=applyRewardValuations(c);
@@ -41,7 +100,7 @@ export function pickingOptions(c:Card){
  if(c.rewardCoveragePending)return [];
  // An unresolved purchase fee component can change the maximum. Do not publish an understated total.
  if(c.feeWaivers?.some(f=>!f.verified)||(c.feeWaivers===undefined&&c.rewardComponentsPending)||c.rewardRates?.some(r=>r.feeWaiver&&!r.feeWaiver.verified))return [];
- const legacy=(c.pickingScenarios??[]).filter(s=>!isNiche(s.label)).map(s=>{
+ const legacy=(c.pickingScenarios??[]).filter(s=>!scenarioOut(s)).map(withoutFlatParts).map(s=>{
   const value=picking(s);
   // Older reviewed flat discounts model the best case: eligible auto-pay
   // matches the discount exactly. Never apply this assumption over an explicit
@@ -53,16 +112,16 @@ export function pickingOptions(c:Card){
   return {scenario:s,value};
  }).filter((x):x is {scenario:PickingScenario;value:number}=>x.value!==null);
  for(const plan of c.spendingPlans??[]){
-  const dropped=plan.rules.filter(r=>isNiche(r.label)).map(r=>r.label);
-  const rules=plan.rules.filter(r=>!isNiche(r.label)).map(r=>({...r,spendExcluded:r.spendExcluded??c.benefitSpendExcluded,maxSpend:r.maxSpend??(SUBSCRIPTION.test(r.label)?SUBSCRIPTION_SPEND:undefined)}));
+  const dropped=plan.rules.filter(ruleOut).map(r=>r.label);
+  const rules=plan.rules.filter(r=>!ruleOut(r)).map(r=>({...r,spendExcluded:r.spendExcluded??c.benefitSpendExcluded,maxSpend:r.maxSpend??(SUBSCRIPTION.test(r.label)?SUBSCRIPTION_SPEND:undefined)}));
   const result=rules.length?allocateSpending({...plan,rules}):null;if(!result||result.benefit<=0)continue;
   legacy.push({value:result.percentage,scenario:{label:plan.label,monthlySpend:result.totalSpend,monthlyBenefit:result.benefit,annualFee:0,verified:true,maximumVerified:true,calculation:'tier-cap',basis:'minimum-tier',minimumEligibleSpend:plan.minimumSpend,totalSpend:result.totalSpend,excluded:dropped,sourceUrl:plan.sourceUrl,assumptions:[
    result.extraSpend?`혜택받은 결제 ${wonText(result.extraSpend)}은 전월실적에 안 들어가서, 실적 ${wonText(plan.budget)}을 따로 채운다고 보고 총 ${wonText(result.totalSpend)} 기준으로 나눴어요.`:`총 ${wonText(plan.budget)} 결제 안에서 영역·통합 한도를 적용했어요.`,
    ...result.allocations.map(a=>`${a.label}: ${wonText(a.spend)} 결제 → ${wonText(a.benefit)}${a.outside?' (실적 미포함)':''}`),
-   ...(dropped.length?[`이용률이 낮은 ${dropped.join(', ')}은 계산에서 뺐어요.`]:[]),...plan.notes],
+   ...(dropped.length?[`이용률이 낮거나 정액·입장형인 ${dropped.join(', ')}은 계산에서 뺐어요.`]:[]),...plan.notes],
    components:result.allocations.map(a=>({label:a.label,amount:a.benefit,cap:a.cap===null?'한도 없음':wonText(a.cap)}))}});
  }
- const rates=(c.rewardRates??[]).filter(r=>r.verified&&r.spendUnit>0&&r.unitValue>0&&r.rewardUnits>=0&&!isNiche(r.label,r.serviceTitle));
+ const rates=(c.rewardRates??[]).filter(r=>r.verified&&r.spendUnit>0&&r.unitValue>0&&r.rewardUnits>=0&&!rateOut(r));
  // If a tiered service reaches its cap, a complete budget allocation is needed
  // to prove the card maximum. A basic unit rate alone would understate it.
  if(!c.rewardModelComplete&&rates.some(r=>r.minimumSpend>0&&r.monthlyCapValue!==null&&r.monthlyCapValue<r.minimumSpend*r.rewardUnits*r.unitValue/r.spendUnit))return legacy;

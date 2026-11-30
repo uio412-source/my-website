@@ -1,6 +1,7 @@
 export type AllocationRule={id:string;label:string;ratePercent:number;monthlyCap:number|null;groupIds:string[];sourceUrl:string;note:string;transactionCap?:number|null;splitTransactionsVerified?:boolean;
  /** 이 영역 결제는 전월실적에서 빠짐: 예산(전월실적) 밖에서 따로 써야 함 */ spendExcluded?:boolean;
- /** 한 달에 현실적으로 쓸 수 있는 최대 금액 (구독료 등) */ maxSpend?:number};
+ /** 한 달에 현실적으로 쓸 수 있는 최대 금액 (구독료 등) */ maxSpend?:number;
+ /** 피킹률 정액·입장형 제외 손 검수: 문자열(이유)이면 뺌, false면 남김 */ pickingExclude?:string|false};
 export type AllocationPlan={label:string;minimumSpend:number;budget:number;verified:boolean;exclusiveStreamsVerified:boolean;groups:{id:string;cap:number}[];rules:AllocationRule[];sourceUrl:string;notes:string[]};
 /** Verified, mutually exclusive spending streams. Nested group caps are allowed;
  * crossing caps, missing limits and transaction/count constraints stay unresolved.

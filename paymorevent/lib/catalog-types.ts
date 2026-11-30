@@ -8,7 +8,8 @@ export type RewardRate = {label:string;spendUnit:number;rewardUnits:number;rewar
  minimumSpendArea?:string;
  /** 위 실적 금액에 붙는 기본 적립 (rewardUnits 단위·spendUnit당). 예: 국내 실적 100만원에 국내 기본 1.2% */
  minimumSpendAreaRewardUnits?:number;
- /** 이 혜택을 받은 결제는 전월실적에서 빠짐 (picking-review.json) */ spendExcluded?:boolean};
+ /** 이 혜택을 받은 결제는 전월실적에서 빠짐 (picking-review.json) */ spendExcluded?:boolean;
+ /** 피킹률 정액·입장형 제외 손 검수: 문자열(이유)이면 뺌, false면 자동 판정과 달리 남김 (catalog-model.ts pickingExclusion) */ pickingExclude?:string|false};
 export type NetworkService = {
   id:string;network:string;tier:string;provider:'international_network'|'issuer_selection'|'issuer_card';
   category:'airport_lounge'|'airport_valet'|'hotel_valet'|'airport_transfer'|'dining'|'other';title:string;
@@ -66,5 +67,5 @@ export type Offer = {
   verifiedAt: string; verificationNote: string;
 };
 export type Reward = {kind:"cash"|"gift"|"point"|"coupon"; label:string; amount:number; unitValue:1; verified:boolean; sourceUrl:string; conditions:string[]; choiceGroup?:string; annualFee?:boolean};
-export type PickingScenario = {label:string; monthlySpend:number|null; monthlyBenefit:number|null; annualFee:number; annualServiceValue?:number; miles?:number|null; sourceUrl:string; assumptions:string[]; verified:boolean; maximumVerified?:boolean; basis?:"minimum-tier"; minimumEligibleSpend?:number; benefitScope?:string; grossBenefitRate?:number; status?:string; calculation?:"tier-cap"|"unit-rate"; components?:{label:string;amount:number;cap:string}[]; totalSpend?:number; excluded?:string[]};
+export type PickingScenario = {label:string; monthlySpend:number|null; monthlyBenefit:number|null; annualFee:number; annualServiceValue?:number; miles?:number|null; sourceUrl:string; assumptions:string[]; verified:boolean; maximumVerified?:boolean; basis?:"minimum-tier"; minimumEligibleSpend?:number; benefitScope?:string; grossBenefitRate?:number; status?:string; calculation?:"tier-cap"|"unit-rate"; components?:{label:string;amount:number;cap:string}[]; totalSpend?:number; excluded?:string[]; pickingExclude?:string|false};
 export type Coverage = {issuer: string; sourceUrl: string; listedCount: number; fullyEnumerated: boolean; notes: string};
