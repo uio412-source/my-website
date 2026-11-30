@@ -1,0 +1,40 @@
+{
+ "type": "card-events",
+ "issuer": "KB국민카드",
+ "collectedAt": "2026-12-01",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card-hub.kakaopay.com/events/current/credit"
+ ],
+ "events": [
+  {
+   "id": "kb-202612-kakaopay-d4358f",
+   "kind": "cashback",
+   "title": "[26년12월] KB 최대 103만원 이벤트",
+   "summary": "20만원 이상 이용 시 16+3만원 캐시백 · 추가 이용 시 최대 30만원 캐시백",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": true,
+   "cards": [
+    "KB YOU Prime 카드",
+    "KB NEED EDU 카드",
+    "KB국민 My WE:SH 카드",
+    "KB국민 굿데이카드",
+    "KB YOU Wish 카드"
+   ],
+   "conditions": [
+    "20만원 이상 이용 시 16+3만원 캐시백 — 대상카드로 이용기간 내 합산 20만원 이상 이용 시 16+3만원 캐시백 (본인 1회) ※ 이용 기간 : 26.12.1 ~ 27.1.…",
+    "추가 이용 시 최대 30만원 캐시백",
+    "해외 이용 이벤트 참여시 최대 50만원 캐시백",
+    "대상 : 이벤트 직전 6개월 간(26.6.1~26.11.30) KB국민(KB BC포함) 신용카드 결제 이력이 없으며, 온라인 채널을 통해 대상 카드 보유한 회원",
+    "‘이벤트 응모하기’ 필수",
+    "② 마케팅 동의시 추가 3만원 캐시백"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b0cfd8d580dfd5209d4358f?cardCorp=KB&from=1796050800000&to=1798729199000",
+   "cashbackAmount": 1030000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  }
+ ]
+}

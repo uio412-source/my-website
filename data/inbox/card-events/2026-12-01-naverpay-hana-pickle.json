@@ -1,0 +1,41 @@
+{
+ "type": "card-events",
+ "issuer": "하나카드",
+ "collectedAt": "2026-12-01",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card.pay.naver.com/home/promotion/event"
+ ],
+ "events": [
+  {
+   "id": "hana-202612-naverpay-880019",
+   "kind": "cashback",
+   "title": "네이버페이 MOVING 카드 ALLDAY 모드 외 5종 발급 혜택 최대 22만원",
+   "summary": "최대 22만원 · 3만원 쓰고 3만원 받기",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": true,
+   "cards": [
+    "MOVING 카드 ALLDAY 모드",
+    "MOVING 카드 LIFE모드",
+    "MOVING 카드 ONLINE모드",
+    "MOVING 카드 GLOBAL모드",
+    "MOVING 카드 PLAY모드",
+    "JADE Classic"
+   ],
+   "conditions": [
+    "2026-12-01~2026-12-31 네이버페이 카드 이벤트 페이지에서 응모 필수",
+    "3만원 쓰고 3만원 받기 (네이버페이포인트)",
+    "35만원 쓰고 15만원 받기 (네이버페이포인트)",
+    "생활요금(아파트관리비 등) 자동납부하고 최대 2만원 받기 최대 (네이버페이포인트)",
+    "정기구독(쿠팡 로켓와우 등)하고 최대 1만원 받기 최대 (네이버페이포인트)",
+    "혜택1, 2 이용금액 합산 제외 대상 : 세금(과태료, 범칙금, 벌금 포함), 상품권 및 기프트카드 구매, 선불카드 및 선불전자지급수단(예시: 하나머니) 충전 금액"
+   ],
+   "url": "https://card.pay.naver.com/home/promotion?promotionId=20261124003003880019&cardCompanyId=CCHN&cardIssuerCode=044",
+   "cashbackAmount": null,
+   "cashbackIsMaximum": true,
+   "channel": "네이버페이"
+  }
+ ]
+}

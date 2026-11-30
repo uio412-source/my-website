@@ -1,0 +1,38 @@
+{
+ "type": "card-events",
+ "issuer": "KB국민카드",
+ "collectedAt": "2026-12-01",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card.pay.naver.com/home/promotion/event"
+ ],
+ "events": [
+  {
+   "id": "kb-202612-naverpay-404238",
+   "kind": "cashback",
+   "title": "네이버페이 KB국민 굿데이카드 외 2종 발급 혜택 최대 103만원",
+   "summary": "최대 103만원 · 20만원 쓰고 16만원 받기",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": true,
+   "cards": [
+    "KB국민 굿데이카드",
+    "KB YOU Prime 카드",
+    "NEED Pay 카드"
+   ],
+   "conditions": [
+    "2026-12-01~2026-12-31 네이버페이 카드 이벤트 페이지에서 응모 필수",
+    "20만원 쓰고 16만원 받기 (네이버페이포인트)",
+    "마케팅 동의하고 3만원 받기 (네이버페이포인트)",
+    "대상카드로 구간별 이용금액 달성 시 최대 30만원 캐시백 최대 (네이버페이포인트)",
+    "해외이용 이벤트 조건 달성 시 최대 50만원 캐시백 최대 (네이버페이포인트)",
+    "다음의 경우 이벤트 대상에서 제외됩니다."
+   ],
+   "url": "https://card.pay.naver.com/home/promotion?promotionId=20261124003002404238&cardCompanyId=CCKM&cardIssuerCode=100",
+   "cashbackAmount": null,
+   "cashbackIsMaximum": true,
+   "channel": "네이버페이"
+  }
+ ]
+}

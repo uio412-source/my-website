@@ -1,0 +1,64 @@
+{
+ "type": "card-events",
+ "issuer": "IBK기업은행",
+ "collectedAt": "2026-12-01",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card.pay.naver.com/home/promotion/event"
+ ],
+ "events": [
+  {
+   "id": "ibk-202612-naverpay-404251",
+   "kind": "cashback",
+   "title": "네이버페이 일상의 기쁨카드 외 3종 발급 혜택 최대 12.5만원",
+   "summary": "최대 12.5만원 · 20만원 쓰고 9만원 받기",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": true,
+   "cards": [
+    "일상의 기쁨카드",
+    "IBK포인트(신용)",
+    "IBK포인트3.8(신용)",
+    "해피메이트 IBK카드(신용)"
+   ],
+   "conditions": [
+    "2026-12-01~2026-12-31 네이버페이 카드 이벤트 페이지에서 응모 필수",
+    "20만원 쓰고 9만원 받기 (네이버페이포인트)",
+    "생활요금 자동납부 신청 및 납부 시 최대 3.5만원 청구할인 최대 (네이버페이포인트)",
+    "IBK기업은행에서 신용카드 무실적 회원을 대상으로 진행하는 이용유도 프로모션이벤트, 연회비 이벤트 등 모든 이벤트와 중복참여 불가합니다.",
+    "※ 카드마케팅 활용 동의 및 금융서비스 이용동의는 회원 기준이며, 이벤트 대상카드 외 추가로 카드 발급 시 미동의 처리되지 않도록 유의바랍니다.",
+    "이용금액은 행사 대상카드로 27년 01월 31일 이내 일시불, 할부 승인된 건에 한합니다."
+   ],
+   "url": "https://card.pay.naver.com/home/promotion?promotionId=20261124003002404251&cardCompanyId=CCBC&cardIssuerCode=0003",
+   "cashbackAmount": null,
+   "cashbackIsMaximum": true,
+   "channel": "네이버페이"
+  },
+  {
+   "id": "ibk-202612-naverpay-404254",
+   "kind": "cashback",
+   "title": "네이버페이 IBK 국민행복카드 발급 혜택 최대 12.5만원",
+   "summary": "최대 12.5만원 · 20만원 쓰고 9만원 받기",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": true,
+   "cards": [
+    "IBK 국민행복카드"
+   ],
+   "conditions": [
+    "2026-12-01~2026-12-31 네이버페이 카드 이벤트 페이지에서 응모 필수",
+    "20만원 쓰고 9만원 받기 (네이버페이포인트)",
+    "생활요금 자동납부 신청 및 납부 시 최대 3.5만원 청구할인 최대 (네이버페이포인트)",
+    "IBK기업은행에서 신용카드 무실적 회원을 대상으로 진행하는 이용유도 프로모션이벤트, 연회비 이벤트 등 모든 이벤트와 중복참여 불가합니다.",
+    "※ 카드마케팅 활용 동의 및 금융서비스 이용동의는 회원 기준이며, 이벤트 대상카드 외 추가로 카드 발급 시 미동의 처리되지 않도록 유의바랍니다.",
+    "이용금액은 행사 대상카드로 27년 1월 31일 이내 일시불, 할부 승인된 건에 한합니다."
+   ],
+   "url": "https://card.pay.naver.com/home/promotion?promotionId=20261124003002404254&cardCompanyId=CCBC&cardIssuerCode=0003",
+   "cashbackAmount": null,
+   "cashbackIsMaximum": true,
+   "channel": "네이버페이"
+  }
+ ]
+}

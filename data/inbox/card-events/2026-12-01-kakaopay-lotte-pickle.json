@@ -1,0 +1,65 @@
+{
+ "type": "card-events",
+ "issuer": "롯데카드",
+ "collectedAt": "2026-12-01",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card-hub.kakaopay.com/events/current/credit"
+ ],
+ "events": [
+  {
+   "id": "lotte-202612-kakaopay-55c6f4",
+   "kind": "cashback",
+   "title": "[26년12월-라이킷] 롯데전용관 최대 97만원 이벤트",
+   "summary": "30만원 이상 이용 시 최대 24만원 캐시백",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": true,
+   "cards": [
+    "롯데카드 LOCA LIKIT 2.0",
+    "롯데카드 LOCA LIKIT 1.5",
+    "롯데카드 LOCA LIKIT Eat",
+    "롯데카드 LOCA LIKIT Play",
+    "롯데카드 LOCA LIKIT Shop"
+   ],
+   "conditions": [
+    "30만원 이상 이용 시 최대 24만원 캐시백",
+    "해외 가맹점 이용 시 최대 60만원 캐시백",
+    "롯데 백화점몰(온라인) 쿠폰 3종 제공",
+    "① 대상카드로 30만원 이상 이용 시 AMEX 23만원/MASTER, VISA, 국내전용 15만원 캐시백",
+    "① 응모 참여일 기준 직전 6개월간롯데 개인 신용카드 결제 이력이 없는 회원",
+    "③ 가족 회원 제외"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6affb39ca76ddd4bfe55c6f4?cardCorp=LOTTE&from=1796050800000&to=1798729199000",
+   "cashbackAmount": 970000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  },
+  {
+   "id": "lotte-202612-kakaopay-b2ffca",
+   "kind": "cashback",
+   "title": "[26년12월-365] 롯데전용관 최대 94만원 이벤트",
+   "summary": "30만원 이상 이용 시 최대 24만원 캐시백",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": true,
+   "cards": [
+    "디지로카 365 카드"
+   ],
+   "conditions": [
+    "30만원 이상 이용 시 최대 24만원 캐시백",
+    "해외 가맹점 이용 시 최대 60만원 캐시백",
+    "롯데 백화점몰(온라인) 쿠폰 3종 제공",
+    "① 대상카드로 30만원 이상 이용 시 AMEX 23만원/MASTER, VISA, 국내전용 15만원 캐시백",
+    "① 응모 참여일 기준 직전 6개월간롯데 개인 신용카드 결제 이력이 없는 회원",
+    "③ 가족 회원 제외"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6aff995751979d1d77b2ffca?cardCorp=LOTTE&from=1796050800000&to=1798729199000",
+   "cashbackAmount": 940000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  }
+ ]
+}

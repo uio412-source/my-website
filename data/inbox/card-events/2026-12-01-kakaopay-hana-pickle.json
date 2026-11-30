@@ -1,0 +1,41 @@
+{
+ "type": "card-events",
+ "issuer": "하나카드",
+ "collectedAt": "2026-12-01",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card-hub.kakaopay.com/events/current/credit"
+ ],
+ "events": [
+  {
+   "id": "hana-202612-kakaopay-55c71d",
+   "kind": "cashback",
+   "title": "[26년12월] 하나카드 최대 24만 이벤트",
+   "summary": "하나카드 최대 24만원 상당 이벤트",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": true,
+   "cards": [
+    "MOVING 카드 ALLDAY 모드",
+    "MOVING 카드 ONLINE 모드",
+    "MOVING 카드 PLAY 모드",
+    "MOVING 카드 LIFE 모드",
+    "MOVING 카드 GLOBAL 모드",
+    "JADE Classic"
+   ],
+   "conditions": [
+    "혜택1. 35만원 이상 이용 시 20만 상당 혜택",
+    "혜택2. 생활요금 자동납부 신청하고 최대 2만원 상당 혜택",
+    "혜택3. 정기구독 신청하고 최대 1만원 상당 혜택",
+    "응모기간 : ‘26.12.1(화) ∼ 12.31 (목)",
+    "대상 : ① 이벤트 시작일 기준직전 6개월 (’26.6.1 ~ 26.11.30) 하나 신용카드 결제 등 이력이 없는 손님",
+    "하나BC카드, 스마트신용지킴이 등 유료부가서비스, 장단기카드대출, 해외결제/인출,무승인 매입 모두 결제이력에 포함"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b04faf9a76ddd4bfe55c71d?cardCorp=HANA&from=1796050800000&to=1798729199000",
+   "cashbackAmount": 240000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+{
+ "type": "card-events",
+ "issuer": "NH농협카드",
+ "collectedAt": "2026-12-01",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card.pay.naver.com/home/promotion/event"
+ ],
+ "events": [
+  {
+   "id": "nh-202612-naverpay-404257",
+   "kind": "cashback",
+   "title": "네이버페이 올바른FLEX카드 외 5종 발급 혜택 최대 11.5만원",
+   "summary": "최대 11.5만원 · 10만원 쓰고 5만원 받기",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-10",
+   "entryRequired": true,
+   "cards": [
+    "올바른FLEX카드",
+    "zgm 할인카드",
+    "K-패스카드(신용)",
+    "별다줄카드",
+    "zgm.play카드",
+    "zgm.streaming카드"
+   ],
+   "conditions": [
+    "2026-12-01~2026-12-10 네이버페이 카드 이벤트 페이지에서 응모 필수",
+    "10만원 쓰고 5만원 받기 (네이버페이포인트)",
+    "5만원 쓰고 1만원 받기 (네이버페이포인트)",
+    "마케팅 선택 동의하고 5천원 받기 (네이버페이포인트)",
+    "정기결제 이용시 최대 5만원 지급 (네이버페이포인트)",
+    "∙ 이벤트 응모 시 입력하신 정보와 카드 신청 정보가 상이할 시, 이벤트 대상에서 제외됩니다."
+   ],
+   "url": "https://card.pay.naver.com/home/promotion?promotionId=20261124003002404257&cardCompanyId=CCNH&cardIssuerCode=CCNH",
+   "cashbackAmount": null,
+   "cashbackIsMaximum": true,
+   "channel": "네이버페이"
+  }
+ ]
+}
