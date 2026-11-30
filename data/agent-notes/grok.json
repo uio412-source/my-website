@@ -1,8 +1,23 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-12-01T08:10:00+09:00",
-  "lock": null,
+  "updatedAt": "2026-12-01T07:54:00+09:00",
+  "lock": {
+    "areas": [
+      "paymorevent/lib/catalog-model.ts",
+      "tools/data/picking_audit.py",
+      "tools/data/queue.py",
+      "data/collect-queue.json",
+      "paymorevent/data/picking-review.json",
+      "docs/data-update.md",
+      "docs/picking-audit.md",
+      "AGENTS.md",
+      "data/agent-notes/grok.json"
+    ],
+    "branch": "ai/grok/picking-flat-exclusion",
+    "since": "2026-12-01T07:54:00+09:00",
+    "note": "Ahn 결정(12/01 07:51): 정액·입장형 혜택 피킹률 제외 + 전수 검수, KB·롯데 없는 등급 6건 대기열 제외. 핫딜(data/inbox/hot-deals, pay/hot-deals.json)은 건드리지 않음"
+  },
   "runs": [
     {
       "at": "2026-11-29T15:20:19+09:00",
