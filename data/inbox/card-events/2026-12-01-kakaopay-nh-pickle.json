@@ -1,0 +1,64 @@
+{
+ "type": "card-events",
+ "issuer": "NH농협카드",
+ "collectedAt": "2026-12-01",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card-hub.kakaopay.com/events/current/credit"
+ ],
+ "events": [
+  {
+   "id": "nh-202612-kakaopay-d43593",
+   "kind": "cashback",
+   "title": "[26년12월] 농협 최대 17.5만원 이벤트",
+   "summary": "10만원 이용 시 5만원 캐시백",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-10",
+   "entryRequired": true,
+   "cards": [
+    "NH농협 올바른 FLEX 카드",
+    "zgm.play 카드",
+    "zgm.streaming 카드",
+    "zgm. 할인카드",
+    "NH농협 K-패스 카드",
+    "별다줄 카드"
+   ],
+   "conditions": [
+    "10만원 이용 시 5만원 캐시백",
+    "5만원 추가 이용 시 1만원 캐시백",
+    "마케팅 선택 동의 시 5천원 추가 캐시백",
+    "대상 : 이벤트 직전 6개월 간(26. 6. 1. ~ 26. 11. 30.) NH농협 신용카드 결제 이력이 없으며, 온라인 채널을 통해 대상 카드 보유하고",
+    "행사채널에 관계없이 NH농협카드의 이용유도 이벤트 대상자 중 2023년 4월 1일 이후 현재까지 수혜이력(캐시백/쿠폰/포인트 등)이 없는 고객",
+    "대상 : 혜택1 지급 대상자 중 NH PAY 1원 이상 결제 회원"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b0d031e580dfd5209d43593?cardCorp=NH&from=1796050800000&to=1796914799000",
+   "cashbackAmount": 115000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  },
+  {
+   "id": "nh-202612-kakaopay-d43595",
+   "kind": "cashback",
+   "title": "[26년12월] 농협 연회비캐시백 이벤트_지금이지",
+   "summary": "10만원 이상 이용 시 연회비 캐시백",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "10만원 이상 이용 시 연회비 캐시백",
+    "1. 기간 내 NH농협카드 온라인 채널(홈페이지 및 앱)에서 대상 카드 신규 발급",
+    "기존 신용카드 보유 고객은 아래 요건 '동시 충족'시 대상",
+    "➁ 기존 카드 이용 실적이 7개월 이내 1만원 미만",
+    "캐시백 시점 정상 이용 회원(카드 해지 및 연체 회원 제외)",
+    "지급일 : 카드 발급 익익월 15일 경 카드 결제계좌로 입금"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b0d0338580dfd5209d43595?cardCorp=NH&from=1796050800000&to=1798729199000",
+   "cashbackAmount": 24000,
+   "cashbackIsMaximum": false,
+   "channel": "카카오페이"
+  }
+ ]
+}

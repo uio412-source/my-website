@@ -1,0 +1,39 @@
+{
+ "type": "card-events",
+ "issuer": "IBK기업은행",
+ "collectedAt": "2026-12-01",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card-hub.kakaopay.com/events/current/credit"
+ ],
+ "events": [
+  {
+   "id": "ibk-202612-kakaopay-b2ffda",
+   "kind": "cashback",
+   "title": "[26년 12월] IBK 최대 12.5만원 이벤트",
+   "summary": "20만원 이상 이용 시 9만원 캐시백",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": true,
+   "cards": [
+    "K-패스 (신용)",
+    "IBK포인트3.8",
+    "IBK포인트",
+    "IBK KaPick"
+   ],
+   "conditions": [
+    "20만원 이상 이용 시 9만원 캐시백",
+    "자동이체 시 최대 3.5만원 혜택 제공",
+    "① 이벤트 응모하기",
+    "'응모하기'를 다시 클릭하여 정상 응모 여부를 꼭 확인하세요",
+    "미응모 시, 혜택 제공이 불가능합니다.",
+    "② 2026. 6. 1. ~ 2026. 11. 30. 까지 IBK 신용카드 결제 이력이 없으며 온라인 채널을 통해 대상카드 보유한 고객 대상"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b04f1ce51979d1d77b2ffda?cardCorp=IBK&from=1796050800000&to=1798729199000",
+   "cashbackAmount": 125000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  }
+ ]
+}
