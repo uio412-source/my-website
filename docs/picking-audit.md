@@ -3,7 +3,7 @@
 > `python3 tools/data/picking_audit.py --md docs/picking-audit.md`가 만든 검사 결과입니다. 손으로 고치지 말고 다시 생성하세요.
 > 화면과 같은 순서(`catalog-snapshot.json` → `verified-card-rules.json.gz` → `terms-rules.json.gz` → `picking-review.json`)로 계산하고, `pickingOptions()`(lib/catalog-model.ts)를 그대로 옮겨 쓴 사본입니다.
 
-- 검사일 2026-12-01 08:28 · 카드 1,579장 · 요율 모델 있음 486장 · 피킹률 계산됨 1,152장 · 상품설명서 정리본 1,439장 · 요율 확인 대기(rewardCoveragePending) 185장
+- 검사일 2026-12-01 08:39 · 카드 1,579장 · 요율 모델 있음 486장 · 피킹률 계산됨 1,152장 · 상품설명서 정리본 1,439장 · 요율 확인 대기(rewardCoveragePending) 185장
 
 ## A1 수수료 면제를 요율에 더한 카드(가정과 원문 확인) — 6건
 
@@ -18,7 +18,7 @@
 
 없음.
 
-## A3 피킹률 5% 초과(한도·근거 확인) — 38건
+## A3 피킹률 5% 초과(한도·근거 확인) — 37건
 
 - AK IBK 체크카드 (`ibk-756118`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 900000.0, "kind": "plan", "cap": null}
 - Hola ISIC 국제학생증 체크카드 (`ibk-756151`) {"label": "커피", "value": 6.67, "spend": 300000, "kind": "rate", "cap": 20000}
@@ -34,7 +34,6 @@
 - 히어로즈 체크카드 (`nh-90010518`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 5.33, "spend": 375000.0, "kind": "plan", "cap": null}
 - 대백-iM 뱅크카드(공통) (`im-554132`) {"label": "커피 10%", "value": 10.0, "spend": null, "kind": "rate", "cap": null}
 - 부자되세요 홈쇼핑카드(신용) (`im-311621`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 600000.0, "kind": "plan", "cap": null}
-- The Gallery Card (`kn-0000206117`) {"label": "TOP포인트 10%", "value": 10.0, "spend": null, "kind": "rate", "cap": null}
 - 카카오페이 체크카드 (`kj-CDR20171202013`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 6.0, "spend": 333333.3333333334, "kind": "plan", "cap": null}
 - LOCA in BUSAN (`lotte-P13719-A13719`) {"label": "아울렛·이케아 할인", "value": 10.0, "spend": null, "kind": "rate", "cap": 30000}
 - 쌍용자동차 AUTO 롯데카드 (`lotte-P02387-A02387`) {"label": "외식", "value": 6.67, "spend": 300000, "kind": "rate", "cap": 20000}
@@ -209,6 +208,10 @@
 없음.
 
 ## A9 '최대 N원' 시나리오가 실적 구간 한도와 어긋남(최고 한도를 최저 구간에 붙임) — 0건
+
+없음.
+
+## A10 가맹점·브랜드 공통 제휴 적립(BC TOP가맹점 등)이 혜택·피킹률에 남음 — 0건
 
 없음.
 
