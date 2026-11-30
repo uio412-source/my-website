@@ -198,3 +198,11 @@ KB국민 적용처 문장 22줄 → 14줄.
 - BeV Ⅴ(2종): 혜택 26줄·요율 10개, BeV Ⅲ: 18줄·6개, HERITAGE Exclusive: 15줄·6개, HERITAGE Reserve: 13줄·7개
 - 같은 이름이 겹치는 줄(항공·리무진)은 뒤에 대상(대한항공 동반자 무료 항공권, 인천공항 리무진)을 붙여 구분했습니다.
 - 연간 쿠폰·호텔멤버십처럼 **정액·비금전** 혜택이 섞여 있어 `rewardCoveragePending`으로 두고 사유를 적었습니다(무리한 % 요율을 만들지 않음).
+
+## 카드 DB 혜택이 정리본보다 적던 신한카드 6장 (2026-11-30, Pickle)
+
+`shinhan-202503280001` Discount Plan(2→23줄), `shinhan-201707170003` The ACE BLUE LABEL(2→16줄), `shinhan-202503280002` Discount Plan+(2→12줄), `shinhan-202501200001` The BEST-XO(2→12줄), `shinhan-202508290001` Simple Platinum# Splendor Plus(2→11줄), `shinhan-202505230002` 스타필드(2→11줄).
+
+- 요율은 `캐시백`·`포인트` 같은 valueType도 받아 요율로 옮기도록 생성기를 넓혔습니다(예: Simple Platinum 기본 1% + 생활밀착 0.7% 추가 = 1.7%).
+- 긴 가맹점 목록은 적용처를 줄이고 '대상:' 줄로 옮기는 규칙을 생성기 출력에도 적용했습니다.
+- 마일리지(1,500원당 1마일)·정액 리워드·연간 Gift는 % 요율로 만들지 않고 `rewardCoveragePending` 사유로 남겼습니다.
