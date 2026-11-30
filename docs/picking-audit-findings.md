@@ -190,3 +190,11 @@ KB국민 적용처 문장 22줄 → 14줄.
 - `tools/data/inbox.py` merge에 **날짜→상태 재계산** 단계를 넣었습니다: endsAt이 오늘보다 이르면 `expired`, startsAt이 오늘보다 늦으면 `upcoming`, 나머지는 `active`. 사람이 정한 `official_hub`·`needs_review`는 그대로 둡니다.
 - 파일도 같은 규칙으로 다시 계산했습니다: active 946→488, expired 39→503 (needs_review 23·official_hub 10 유지).
 - 화면은 마감일을 직접 보지만 '상시' 표시와 마감 묶음이 status를 함께 읽어(`endBucket(..., active)`) 어긋날 수 있어 배포 때마다 맞추는 편이 안전합니다.
+
+## 카드 DB 혜택이 정리본보다 크게 적던 KB 프리미엄 5장 (2026-11-30, Pickle)
+
+`kb-09306` BeV Ⅴ(스카이패스), `kb-09305` BeV Ⅴ(포인트), `kb-09310` BeV Ⅲ, `kb-09129` HERITAGE Exclusive, `kb-09127` HERITAGE Reserve — 카드 DB 혜택이 1~2줄뿐이었는데 상품설명서 정리본에는 13~26줄(연간 쿠폰 4종·라운지·골프·리무진·호텔멤버십·적립 등)이 있었습니다. 정리본 기준으로 혜택·요율을 다시 적었습니다.
+
+- BeV Ⅴ(2종): 혜택 26줄·요율 10개, BeV Ⅲ: 18줄·6개, HERITAGE Exclusive: 15줄·6개, HERITAGE Reserve: 13줄·7개
+- 같은 이름이 겹치는 줄(항공·리무진)은 뒤에 대상(대한항공 동반자 무료 항공권, 인천공항 리무진)을 붙여 구분했습니다.
+- 연간 쿠폰·호텔멤버십처럼 **정액·비금전** 혜택이 섞여 있어 `rewardCoveragePending`으로 두고 사유를 적었습니다(무리한 % 요율을 만들지 않음).
