@@ -18,7 +18,10 @@ export function picking(s:PickingScenario){
  if(s.calculation==='unit-rate')return typeof s.grossBenefitRate==='number'&&Number.isFinite(s.grossBenefitRate)&&s.grossBenefitRate>=0?s.grossBenefitRate:null;
  if(s.calculation!=='tier-cap'||s.basis!=='minimum-tier'||!s.minimumEligibleSpend||s.monthlyBenefit===null||s.monthlyBenefit<0)return null;
  const total=s.totalSpend??s.minimumEligibleSpend;
- return Number.isFinite(total)&&total>=s.minimumEligibleSpend?s.monthlyBenefit/total*100:null;
+ if(!(Number.isFinite(total)&&total>=s.minimumEligibleSpend))return null;
+ const value=s.monthlyBenefit/total*100;
+ // 실적 구간 한도를 잘못 붙인 값(예: 전월 40만원 구간에 100만원 구간의 한도) 같은 계산 사고를 막는 상한.
+ return value<=20?value:null;
 }
 /** 놀이공원·스포츠 경기·골프처럼 흔하지 않고 이용률이 낮은 혜택. 피킹률 계산에서 뺍니다. */
 export const NICHE_PICKING=/놀이공원|테마파크|에버랜드|롯데월드|서울랜드|워터파크|캐리비안|아쿠아리움|동물원|입장권|경기\s*관람|야구|축구|농구|배구|구단|(?<![A-Z])FC(?![A-Z])|메가스토어|골프|스키장|리프트|공연|뮤지컬|박물관|미술관|아카데미|문화센터|호텔스닷컴|익스피디아|아고다|심야|동시\s*충족/i;

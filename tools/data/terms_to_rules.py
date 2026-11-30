@@ -47,14 +47,19 @@ def load_terms() -> dict:
 
 
 def cap_at_min_tier(benefit: dict, minimum_spend: int):
+    """그 실적 구간의 월 한도. 구간(tiers)이 있으면 **구간 한도가 우선**입니다.
+
+    `cap`은 보통 가장 높은 구간의 한도(예: '최대 5만원')라, 최저 구간에 그대로 쓰면
+    한도÷실적이 부풀려집니다(40만원 2만원 / 100만원 5만원 카드에서 5만원÷40만원=12.5%).
+    """
     tier_caps = [t for t in benefit.get("tiers") or [] if isinstance(t.get("cap"), (int, float))]
+    if tier_caps:
+        tier_caps.sort(key=lambda t: t.get("spend") or 0)
+        reached = [t for t in tier_caps if (t.get("spend") or 0) <= minimum_spend]
+        return int((reached[-1] if reached else tier_caps[0])["cap"])
     if benefit.get("cap") is not None:
         return int(benefit["cap"])
-    if not tier_caps:
-        return None
-    tier_caps.sort(key=lambda t: t.get("spend") or 0)
-    reached = [t for t in tier_caps if (t.get("spend") or 0) <= minimum_spend]
-    return int((reached[-1] if reached else tier_caps[0])["cap"])
+    return None
 
 
 def conversion_rates(card: dict):

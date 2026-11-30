@@ -445,7 +445,11 @@ def picking(scenario: dict):
     total = scenario.get("totalSpend")
     if total is None:
         total = minimum
-    return scenario["monthlyBenefit"] / total * 100 if isinstance(total, (int, float)) and math.isfinite(total) and total >= minimum else None
+    if not (isinstance(total, (int, float)) and math.isfinite(total) and total >= minimum):
+        return None
+    value = scenario["monthlyBenefit"] / total * 100
+    # 실적 구간 한도를 잘못 붙인 값(예: 40만원 구간에 100만원 구간의 5만원) 같은 계산 사고를 막는 상한.
+    return value if value <= 20 else None
 
 
 def spend_excluded(item: dict, card: dict) -> bool:
@@ -586,7 +590,7 @@ def best(options):
 # --- 검수 -------------------------------------------------------------------------
 def audit(cards: list[dict], terms: dict, detail: bool):
     term_by_id = {c.get("cardId"): c for c in terms.get("cards", [])}
-    findings = {k: [] for k in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "B1", "B2", "C1", "C2")}
+    findings = {k: [] for k in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "B1", "B2", "C1", "C2")}
     stats = {"cards": len(cards), "withPicking": 0, "withRates": 0, "withTerms": 0, "pending": 0}
 
     for card in cards:
@@ -701,6 +705,31 @@ def audit(cards: list[dict], terms: dict, detail: bool):
             findings["A7"].append({"id": cid, "name": card["name"], "excluded": names,
                                    "picking": round(b["value"], 2) if b else None})
 
+        # A9 '최대 N원' 시나리오가 실적 구간 한도와 어긋남(최고 한도를 최저 구간에 붙임)
+        #    tiers가 있는 혜택인데 그 구간 한도보다 큰 금액이 그 구간 실적에 붙으면,
+        #    한도÷실적이 없는 피킹률이 됩니다(예: 40만원 2만원 / 100만원 5만원인데 40만원에 5만원).
+        if cid in term_by_id:
+            tier_caps = {}
+            for tb in term_by_id[cid].get("benefits") or []:
+                tl = (tb.get("label") or tb.get("group") or "").strip()
+                tiers = [t for t in tb.get("tiers") or []
+                         if isinstance(t.get("spend"), (int, float)) and isinstance(t.get("cap"), (int, float))]
+                if tl and tiers:
+                    tier_caps[tl] = sorted(tiers, key=lambda t: t["spend"])
+            for s in card.get("pickingScenarios") or []:
+                if s.get("pickingExclude"):
+                    continue
+                scope = (s.get("benefitScope") or "").strip()
+                tiers = tier_caps.get(scope)
+                spend = s.get("minimumEligibleSpend") or s.get("monthlySpend") or 0
+                amount = s.get("monthlyBenefit")
+                if tiers and isinstance(amount, (int, float)) and spend:
+                    reached = [t for t in tiers if t["spend"] <= spend]
+                    cap_at = int(max(reached, key=lambda t: t["spend"])["cap"]) if reached else 0
+                    if cap_at and int(amount) > cap_at:
+                        findings["A9"].append({"id": cid, "name": card["name"], "label": s.get("label"),
+                                               "spend": spend, "amount": amount, "tierCap": cap_at})
+
         # A8 라벨은 일반 업종인데 정리본 적용처가 정액·입장형 — 계산에 남아 있으면 누락
         if cid in term_by_id and options:
             flat_labels = {}
@@ -778,6 +807,7 @@ def summarize(findings, stats, detail: bool) -> str:
         "A6": "A6 (검토 후보) 적립 한도 누락·M포인트 환산·포인트 사용 오인",
         "A7": "A7 (자동 제외) 정액·입장형 혜택을 피킹률에서 뺀 카드 — 외식 지정 브랜드·영화관·입장형·쿠폰형 정액·연 n회",
         "A8": "A8 정리본 적용처가 정액·입장형인데 계산에 남은 혜택(pickingExclude 누락)",
+        "A9": "A9 '최대 N원' 시나리오가 실적 구간 한도와 어긋남(최고 한도를 최저 구간에 붙임)",
         "B1": "B1 상품설명서 정리본은 있는데 피킹률이 비는 카드",
         "B2": "B2 정리본 혜택 표가 카드 DB보다 자세한 카드",
         "C1": "C1 혜택 줄이 추상 문구만 있는 카드(대상 업종·가맹점 없음)",
