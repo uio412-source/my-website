@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T08:44:27+09:00",
+  "generatedAt": "2026-12-01T08:46:51+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -473,7 +473,7 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-01T08:45:00+09:00",
+      "updatedAt": "2026-12-01T09:05:00+09:00",
       "lock": null,
       "lastMergedPR": {
         "number": 721,
@@ -4105,6 +4105,17 @@
             "newIssues": 0,
             "note": "A3 289→38(#718 둘째 달 기준 반영), A9 0, B1 344→301, 피킹률 1,106→1,152"
           }
+        },
+        {
+          "at": "2026-12-01T09:00:00+09:00",
+          "kind": "audit",
+          "pr": 721,
+          "summary": "Ahn 지적 — BC TOP가맹점 공통 적립이 카드 혜택으로 들어가 The Gallery Card가 10%로 보이던 문제. inbox.py drop_partner_common(TOP가맹점·가맹점 공통 적립·비씨 홈페이지 할인쿠폰 자동 제외) + verified-card-rules/cards.json.gz 3장 정리 + picking_audit A10 신설. AGENTS 규칙 8·data-update 반영",
+          "picking": {
+            "checked": 1579,
+            "newIssues": 0,
+            "note": "A10 0·A9 0·A3 38→37, The Gallery Card 10.0→3.34"
+          }
         }
       ],
       "openIssues": 193
@@ -4115,10 +4126,10 @@
       "updatedAt": "2026-12-01T08:43:05+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 718,
-        "title": "feat(cards): 피킹률 둘째 달 기준(혜택 결제 실적 제외) + 쿠폰형 전부 제외 + zgm living·카카오페이 체크·CLUB SK 정정 (Grok · Ahn 결정 12/01 08:17)",
-        "mergedAt": "2026-11-30T23:26:53Z",
-        "mergedAtKST": "2026-12-01 08:26"
+        "number": 722,
+        "title": "fix(cards): 렌탈·자동납부 정액 피킹률 보수 기준 + 변환 시나리오 구간 한도 정정 (Grok · Ahn 결정 12/01 08:38)",
+        "mergedAt": "2026-11-30T23:45:20Z",
+        "mergedAtKST": "2026-12-01 08:45"
       },
       "runs": [
         {
@@ -4344,6 +4355,16 @@
   "locks": [],
   "openPRs": [
     {
+      "number": 724,
+      "title": "chore(sync): A10 공통 제휴 적립 제외 기록 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/notes-1201d",
+      "createdAtKST": "2026-12-01 08:45",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/724",
+      "draft": false
+    },
+    {
       "number": 723,
       "title": "fix(cards): 롯데 위클리 3종 동일 주 실적·월 통합한도 피킹률 정정",
       "agent": "ChatGPT",
@@ -4351,16 +4372,6 @@
       "createdAtKST": "2026-12-01 08:43",
       "area": "13파일 · paymorevent/ 5 · tools/data 5 · docs/ 2 외 1곳",
       "url": "https://github.com/uio412-source/my-website/pull/723",
-      "draft": false
-    },
-    {
-      "number": 722,
-      "title": "fix(cards): 렌탈·자동납부 정액 피킹률 보수 기준 + 변환 시나리오 구간 한도 정정 (Grok · Ahn 결정 12/01 08:38)",
-      "agent": "Grok",
-      "branch": "ai/grok/picking-rental-conservative",
-      "createdAtKST": "2026-12-01 08:41",
-      "area": "11파일 · docs/ 4 · tools/data 3 · data/ 2 외 2곳",
-      "url": "https://github.com/uio412-source/my-website/pull/722",
       "draft": false
     },
     {
@@ -4495,6 +4506,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 722,
+      "title": "fix(cards): 렌탈·자동납부 정액 피킹률 보수 기준 + 변환 시나리오 구간 한도 정정 (Grok · Ahn 결정 12/01 08:38)",
+      "agent": "Grok",
+      "branch": "ai/grok/picking-rental-conservative",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T23:45:20Z",
+      "mergedAtKST": "2026-12-01 08:45",
+      "createdAt": "2026-11-30T23:41:24Z",
+      "createdAtKST": "2026-12-01 08:41",
+      "area": "11파일 · docs/ 4 · tools/data 3 · data/ 2 외 2곳",
+      "files": 11,
+      "url": "https://github.com/uio412-source/my-website/pull/722"
+    },
     {
       "number": 721,
       "title": "fix(cards): BC TOP가맹점 공통 적립을 카드 혜택·피킹률에서 제외 (The Gallery Card 10%→3.34%) + A10",
@@ -7281,6 +7306,15 @@
       "reason": "terms_to_plans·terms_to_rules가 실적 구간(tiers)별 한도를 쓰지 않아 최고 구간 한도가 최저 구간 실적에 붙었습니다(이마트 신한카드 40만원 구간 5만원→12.5%). 구간별 생성으로 고쳐 A9 0건",
       "retry": "새 변환기는 '최대 N원'을 최고 구간 한도로만 보고, 최저 구간에 붙이지 않기 — AGENTS.md 규칙 7",
       "ref": "PR #719"
+    },
+    {
+      "date": "2026-12-01",
+      "agent": "Pickle",
+      "target": "가맹점·카드사 공통 제휴 안내(BC TOP가맹점 적립·비씨 홈페이지 할인쿠폰)",
+      "status": "resolved",
+      "reason": "카드 혜택이 아닌 공통 안내가 혜택 표·피킹률에 들어가 있었습니다(The Gallery Card 10%). merge 단계에서 자동 제외로 고침",
+      "retry": "새 수집 파일에 TOP가맹점 줄이 있어도 merge가 빼고 로그를 남깁니다. picking_audit A10 0건 확인",
+      "ref": "PR #721"
     },
     {
       "date": "2026-11-26",
