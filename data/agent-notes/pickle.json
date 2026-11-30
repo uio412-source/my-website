@@ -1,7 +1,7 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-01T08:45:00+09:00",
+ "updatedAt": "2026-12-01T09:05:00+09:00",
  "lock": null,
  "runs": [
   {
@@ -3627,6 +3627,17 @@
     "newIssues": 0,
     "note": "A3 289→38(#718 둘째 달 기준 반영), A9 0, B1 344→301, 피킹률 1,106→1,152"
    }
+  },
+  {
+   "at": "2026-12-01T09:00:00+09:00",
+   "kind": "audit",
+   "pr": 721,
+   "summary": "Ahn 지적 — BC TOP가맹점 공통 적립이 카드 혜택으로 들어가 The Gallery Card가 10%로 보이던 문제. inbox.py drop_partner_common(TOP가맹점·가맹점 공통 적립·비씨 홈페이지 할인쿠폰 자동 제외) + verified-card-rules/cards.json.gz 3장 정리 + picking_audit A10 신설. AGENTS 규칙 8·data-update 반영",
+   "picking": {
+    "checked": 1579,
+    "newIssues": 0,
+    "note": "A10 0·A9 0·A3 38→37, The Gallery Card 10.0→3.34"
+   }
   }
  ],
  "skipped": [
@@ -5039,6 +5050,14 @@
    "reason": "terms_to_plans·terms_to_rules가 실적 구간(tiers)별 한도를 쓰지 않아 최고 구간 한도가 최저 구간 실적에 붙었습니다(이마트 신한카드 40만원 구간 5만원→12.5%). 구간별 생성으로 고쳐 A9 0건",
    "retry": "새 변환기는 '최대 N원'을 최고 구간 한도로만 보고, 최저 구간에 붙이지 않기 — AGENTS.md 규칙 7",
    "ref": "PR #719"
+  },
+  {
+   "at": "2026-12-01",
+   "target": "가맹점·카드사 공통 제휴 안내(BC TOP가맹점 적립·비씨 홈페이지 할인쿠폰)",
+   "status": "resolved",
+   "reason": "카드 혜택이 아닌 공통 안내가 혜택 표·피킹률에 들어가 있었습니다(The Gallery Card 10%). merge 단계에서 자동 제외로 고침",
+   "retry": "새 수집 파일에 TOP가맹점 줄이 있어도 merge가 빼고 로그를 남깁니다. picking_audit A10 0건 확인",
+   "ref": "PR #721"
   }
  ]
 }
