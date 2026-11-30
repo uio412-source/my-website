@@ -103,6 +103,18 @@ def load(name: str):
 # --- 빌드 때 덮어쓰는 손 검수 규칙 (scripts/verified-card-rules.mjs · picking-review.mjs) ---
 # 화면은 catalog-snapshot.json 원본이 아니라 verified-card-rules.json.gz → terms-rules → picking-review 를
 # 차례로 덮은 값을 보여 줍니다. 전수 검사도 같은 순서로 만든 카드로 해야 화면과 같은 답이 나옵니다.
+def apply_generated_plan(card: dict, patch: dict | None) -> dict:
+    if not patch or any(p.get("verified") for p in card.get("spendingPlans") or []):
+        return card
+    if card.get("rewardComponentsPending") or any(not f.get("verified") for f in card.get("feeWaivers") or []):
+        return card
+    excluded = patch.get("benefitSpendExcluded", card.get("benefitSpendExcluded"))
+    if excluded and any(r.get("spendExcluded") is False
+                        for p in patch.get("spendingPlans") or [] for r in p["rules"]):
+        return card
+    return {**card, **{k: v for k, v in patch.items() if k != "rewardComponentsPending"}}
+
+
 def apply_verified_rules(cards: list[dict], *, include_plans: bool = True) -> list[dict]:
     patches = load("verified-card-rules.json.gz").get("patches", {})
     out = [{**card, **patches[card["id"]]} if card["id"] in patches else card for card in cards]
@@ -118,9 +130,7 @@ def apply_verified_rules(cards: list[dict], *, include_plans: bool = True) -> li
             plans = load("terms-plans.json.gz").get("patches", {})
         except FileNotFoundError:
             plans = {}
-        out = [{**card, **plans[card["id"]]} if card["id"] in plans
-               and not any(p.get("verified") for p in card.get("spendingPlans") or []) else card
-               for card in out]
+        out = [apply_generated_plan(card, plans.get(card["id"])) for card in out]
     review = load("picking-review.json")
     by_id = {card["id"]: i for i, card in enumerate(out)}
     for cid in review.get("benefitSpendExcluded", {}).get("cards", []):

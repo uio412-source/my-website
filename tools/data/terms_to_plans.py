@@ -372,6 +372,9 @@ def build(dry_run: bool = False) -> int:
         if not same_card(card, db_card):
             skipped["카드 이름·신용/체크 불일치"] = skipped.get("카드 이름·신용/체크 불일치", 0) + 1
             continue
+        if db_card.get("rewardComponentsPending") or any(not f.get("verified") for f in db_card.get("feeWaivers") or []):
+            skipped["기존 수수료 원문 검수 필요"] = skipped.get("기존 수수료 원문 검수 필요", 0) + 1
+            continue
         if db_card.get("sourceReviewPending"):
             skipped["원문 재검토 필요 카드"] = skipped.get("원문 재검토 필요 카드", 0) + 1
             continue
@@ -401,7 +404,6 @@ def build(dry_run: bool = False) -> int:
                 "rewardRates": rates,
                 "rewardModelComplete": True,
                 "rewardCoveragePending": False,
-                "rewardComponentsPending": False,
                 "rewardCoverageNote": ("상품설명서 정리본 혜택 표에서 기계 변환한 요율입니다(무실적 카드). "
                                        "표에 한도·최소 결제가 적힌 줄만 옮겼습니다."),
             }
@@ -437,13 +439,17 @@ def build(dry_run: bool = False) -> int:
             **({"pickingScenarios": (db_card.get("pickingScenarios") or []) + scenarios} if scenarios else {}),
             "rewardModelComplete": True,
             "rewardCoveragePending": False,
-            "rewardComponentsPending": False,
             "rewardCoverageNote": ("상품설명서 정리본 혜택 표에서 기계 변환한 배분 계획입니다. "
                                    "표에 한도·최소 결제가 적힌 줄만 옮겼고, 뺀 줄은 계획 notes에 적었습니다."),
         }
         if any(re.search(r"할인\s*(?:혜택\s*)?(?:적용\s*)?받은|서비스\(할인\)\s*받은",
                          str(x)) for x in card.get("spendExclusions") or []):
             patch["benefitSpendExcluded"] = True
+        if patch.get("benefitSpendExcluded", db_card.get("benefitSpendExcluded")) and any(
+            r.get("spendExcluded") is False for p in plans for r in p["rules"]
+        ):
+            skipped["혜택 결제 실적 인정 범위 검수 필요"] = skipped.get("혜택 결제 실적 인정 범위 검수 필요", 0) + 1
+            continue
         # 손으로 검수하지 않은 예전 요율 모델(요율 확인 대기 상태)은 이 계획으로 대신합니다.
         # 남겨 두면 같은 혜택을 두 번 세거나, 실제 전월실적보다 낮은 실적으로 계산된
         # 예전 값이 최고 피킹률로 올라옵니다.
