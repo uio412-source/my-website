@@ -8,6 +8,16 @@ export type AllocationPlan={label:string;minimumSpend:number;budget:number;verif
  * Rules whose spend does not count toward the prior-month requirement are spent
  * on top of the budget, so the rate is benefit / (budget + that extra spend). */
 export function allocateSpending(plan:AllocationPlan){
+ // 실적 밖에서 따로 쓰는 영역은 그 요율이 전체 피킹률보다 높을 때만 씁니다(낮으면 더 쓸수록 피킹률이 떨어짐).
+ const skip=new Set<string>();
+ for(;;){
+  const result=allocateOnce(plan,skip);if(!result)return result;
+  const worst=result.allocations.filter(a=>a.outside&&a.rate<result.percentage).sort((a,b)=>a.rate-b.rate||a.id.localeCompare(b.id))[0];
+  if(!worst)return result;
+  skip.add(worst.id);
+ }
+}
+function allocateOnce(plan:AllocationPlan,skip:Set<string>){
  if(!plan.verified||!plan.exclusiveStreamsVerified||!Number.isFinite(plan.budget)||plan.budget<=0||plan.minimumSpend<=0||!plan.rules.length)return null;
  if(plan.groups.some(g=>!Number.isFinite(g.cap)||g.cap<0)||plan.rules.some(r=>!Number.isFinite(r.ratePercent)||r.ratePercent<0||r.ratePercent>100||r.monthlyCap!==null&&(!Number.isFinite(r.monthlyCap)||r.monthlyCap<0)||r.groupIds.some(id=>!plan.groups.some(g=>g.id===id))))return null;
  if(new Set(plan.rules.map(r=>r.id)).size!==plan.rules.length||new Set(plan.groups.map(g=>g.id)).size!==plan.groups.length)return null;
@@ -16,7 +26,7 @@ export function allocateSpending(plan:AllocationPlan){
  for(let i=0;i<sets.length;i++)for(let j=i+1;j<sets.length;j++){const a=sets[i],b=sets[j],overlap=[...a].some(x=>b.has(x));if(overlap&&![...a].every(x=>b.has(x))&&![...b].every(x=>a.has(x)))return null;}
  const caps=new Map(plan.groups.map(g=>[g.id,g.cap]));let remaining=plan.budget,extraSpend=0;const allocations=[];
  for(const r of [...plan.rules].sort((a,b)=>b.ratePercent-a.ratePercent||a.id.localeCompare(b.id))){
-  if(!r.ratePercent)continue;
+  if(!r.ratePercent||skip.has(r.id))continue;
   const rate=r.ratePercent/100;const cap=Math.min(r.monthlyCap??Infinity,...r.groupIds.map(id=>caps.get(id)!));
   // Excluded spend needs a finite ceiling; otherwise it stays inside the budget.
   const outside=!!r.spendExcluded&&Number.isFinite(Math.min(cap/rate,r.maxSpend??Infinity));
@@ -24,7 +34,7 @@ export function allocateSpending(plan:AllocationPlan){
   const spend=Math.min(outside?Infinity:remaining,cap/rate,r.maxSpend??Infinity);const benefit=spend*rate;if(spend<=0)continue;
   if(outside)extraSpend+=spend;else remaining-=spend;
   for(const id of r.groupIds)caps.set(id,caps.get(id)!-benefit);
-  allocations.push({label:r.label,spend,benefit,rate:r.ratePercent,cap:r.monthlyCap,outside});
+  allocations.push({id:r.id,label:r.label,spend,benefit,rate:r.ratePercent,cap:r.monthlyCap,outside});
  }
  const benefit=allocations.reduce((n,r)=>n+r.benefit,0);const total=plan.budget+extraSpend;
  return {budget:plan.budget,benefit,percentage:benefit/total*100,remaining,extraSpend,totalSpend:total,allocations};

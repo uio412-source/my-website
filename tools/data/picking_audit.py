@@ -68,7 +68,7 @@ FLAT_FORM_LABEL = re.compile(r"무료|동반|1\s*\+\s*1|바우처|웰컴|연\s*\
 FLAT_FORM_NOTE = re.compile(
     r"연\s*\d+\s*회|동반\s*(?:\d\s*인|자)?\s*(?:까지\s*)?(?:할인|무료|포함)|무료\s*(?:입장|관람|음료|커피|증정)|1\s*\+\s*1"
 )
-FLAT_COUPON_PERCENT = 20  # 건당 정액 ÷ 최소 결제가 이 % 이상이면 쿠폰형
+FLAT_COUPON_PERCENT = 0  # 쿠폰형 건당 정액은 비율과 관계없이 모두 뺌 (Ahn 결정 2026-12-01 08:17)
 
 
 def flat_coupon_percent(label=None, note=None):
@@ -162,6 +162,9 @@ def apply_verified_rules(cards: list[dict], *, include_plans: bool = True) -> li
     for cid in review.get("benefitSpendExcluded", {}).get("cards", []):
         if cid in by_id:
             out[by_id[cid]] = {**out[by_id[cid]], "benefitSpendExcluded": True}
+    for cid in review.get("benefitSpendIncluded", {}).get("cards", []):
+        if cid in by_id:
+            out[by_id[cid]] = {**out[by_id[cid]], "benefitSpendExcluded": False}
     for fix in review.get("rules", []):
         pattern = re.compile(fix["label"])
         for cid in fix["cards"]:
@@ -274,6 +277,20 @@ def reward_at_spend(r: dict, spend: float):
 
 # --- spending-allocation.ts -------------------------------------------------------
 def allocate_spending(plan: dict):
+    """실적 밖에서 따로 쓰는 영역은 그 요율이 전체 피킹률보다 높을 때만 씀 (spending-allocation.ts allocateSpending)"""
+    skip: set = set()
+    while True:
+        result = _allocate_once(plan, skip)
+        if not result:
+            return result
+        worse = sorted((a for a in result["allocations"] if a["outside"] and a["rate"] < result["percentage"]),
+                       key=lambda a: (a["rate"], a["id"]))
+        if not worse:
+            return result
+        skip.add(worse[0]["id"])
+
+
+def _allocate_once(plan: dict, skip: set):
     if (
         not plan.get("verified") or not plan.get("exclusiveStreamsVerified")
         or not plan.get("budget") or plan["budget"] <= 0 or plan.get("minimumSpend", 0) <= 0
@@ -296,7 +313,7 @@ def allocate_spending(plan: dict):
     extra = 0.0
     allocations = []
     for r in sorted(rules, key=lambda r: (-r["ratePercent"], r["id"])):
-        if not r["ratePercent"]:
+        if not r["ratePercent"] or r["id"] in skip:
             continue
         rate = r["ratePercent"] / 100
         cap = min([r["monthlyCap"] if r["monthlyCap"] is not None else float("inf")]
@@ -316,7 +333,7 @@ def allocate_spending(plan: dict):
             remaining -= spend
         for gid in r.get("groupIds") or []:
             caps[gid] -= benefit
-        allocations.append({"label": r["label"], "spend": spend, "benefit": benefit, "rate": r["ratePercent"],
+        allocations.append({"id": r["id"], "label": r["label"], "spend": spend, "benefit": benefit, "rate": r["ratePercent"],
                             "cap": r.get("monthlyCap"), "outside": outside})
     benefit = sum(a["benefit"] for a in allocations)
     total = plan["budget"] + extra
@@ -431,6 +448,14 @@ def picking(scenario: dict):
     return scenario["monthlyBenefit"] / total * 100 if isinstance(total, (int, float)) and math.isfinite(total) and total >= minimum else None
 
 
+def spend_excluded(item: dict, card: dict) -> bool:
+    """혜택받은 결제가 전월실적에서 빠지는지. 값이 없으면 빠짐 (둘째 달 기준, Ahn 결정 2026-12-01 08:17)"""
+    for v in (item.get("spendExcluded"), card.get("benefitSpendExcluded")):
+        if v is not None:
+            return bool(v)
+    return True
+
+
 def picking_options(card: dict):
     card = apply_valuations(card)
     if card.get("sourceReviewPending") or card.get("rewardCoveragePending"):
@@ -455,14 +480,22 @@ def picking_options(card: dict):
             benefit = s.get("monthlyBenefit")
             if total is None:
                 total = minimum
-                if s.get("calculation") == "tier-cap" and card.get("benefitSpendExcluded") and "정액" in s.get("label", "") and benefit and minimum:
-                    total += benefit
-                    value = benefit / total * 100
+            # 둘째 달 기준(Ahn 결정 2026-12-01 08:17): 혜택받은 결제는 전월실적 밖에서 따로 씀
+            if (s.get("calculation") == "tier-cap" and spend_excluded(s, card) and benefit and minimum
+                    and (s.get("totalSpend") is None or s["totalSpend"] <= minimum)):
+                extra = s.get("benefitSpend")
+                if extra is None:
+                    # 자동납부 정액(렌탈·통신 등)은 청구액이 할인액과 같을 때의 최고치, 그 밖은 실적과 같은 금액을 가정
+                    scope = s.get("benefitScope") or s.get("label", "")
+                    flat = "정액" in s.get("label", "") or (RECURRING.search(scope) and not re.search(r"[·,/]", scope))
+                    extra = benefit if flat else minimum
+                total = minimum + extra
+                value = benefit / total * 100
             options.append({"value": value, "label": s.get("label"), "calculation": s.get("calculation"),
                             "spend": total, "kind": "scenario"})
 
     for plan in card.get("spendingPlans") or []:
-        rules = [dict(r, spendExcluded=r.get("spendExcluded", card.get("benefitSpendExcluded")),
+        rules = [dict(r, spendExcluded=spend_excluded(r, card),
                       maxSpend=r.get("maxSpend", SUBSCRIPTION_SPEND if SUBSCRIPTION.search(r.get("label", "")) else None))
                  for r in plan.get("rules") or [] if not rule_out(r)]
         if not rules:
@@ -489,7 +522,7 @@ def picking_options(card: dict):
             cap = rate_cap(r)
             fixed = rate >= 1
             sub = bool(SUBSCRIPTION.search(r.get("label", "")))
-            excluded = r.get("spendExcluded", card.get("benefitSpendExcluded")) or False
+            excluded = spend_excluded(r, card)
             # 전월실적을 다른 영역(예: 국내)에서 채우는 요율 — 같은 금액을 이 영역에도 쓴 경우
             if (r.get("minimumSpend") or 0) > 0 and r.get("minimumSpendArea"):
                 result = reward_at_spend(r, r["minimumSpend"])
@@ -503,8 +536,10 @@ def picking_options(card: dict):
                 options.append({"value": benefit / total * 100, "label": r.get("label"), "calculation": "tier-cap",
                                 "spend": total, "benefit": benefit, "kind": "rate", "otherArea": r.get("minimumSpendArea")})
                 continue
+            # 한도가 있는 실적 요율은 둘째 달 기준 '실적 + 혜택 결제'로 나눔 (40만·5%·2만 → 80만에 2만 = 2.5%)
             if (r.get("minimumSpend") or 0) > 0 and (
                 card.get("rewardModelComplete") or r.get("additionalMonthlyCapValue") is not None or fixed
+                or (excluded and cap is not None)
             ):
                 if fixed and cap is None:
                     continue

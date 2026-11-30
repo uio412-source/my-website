@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T08:16:36+09:00",
+  "generatedAt": "2026-12-01T08:25:58+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -476,10 +476,10 @@
       "updatedAt": "2026-12-01T09:10:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 714,
-        "title": "fix(cards): 피킹률 이상치 3장 정정 · 단종 6장 · 연회비 표기 4장 (전수 검수)",
-        "mergedAt": "2026-11-30T23:09:21Z",
-        "mergedAtKST": "2026-12-01 08:09"
+        "number": 717,
+        "title": "chore(sync): 2026-12-01 Pickle 수집·검수 기록·현황판 갱신",
+        "mergedAt": "2026-11-30T23:17:40Z",
+        "mergedAtKST": "2026-12-01 08:17"
       },
       "runs": [
         {
@@ -4101,7 +4101,7 @@
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
       "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-      "updatedAt": "2026-12-01T08:13:19+09:00",
+      "updatedAt": "2026-12-01T08:25:54+09:00",
       "lock": null,
       "lastMergedPR": {
         "number": 715,
@@ -4311,13 +4311,30 @@
           "pr": 715,
           "summary": "피킹률 전수 검수: 1,579장, 계산 1,109→1,106장, 최고값 바뀐 카드 52장, 5% 초과 186→167장(docs/picking-audit-flat-2026-12-01.md). 정리본 적용처 기반 제외(terms_to_plans/terms_to_rules pickingExclude, 기존 terms-plans 13장 표시, picking-review 2건) + 검사 A8 0건. 정액 외 이상치는 #391 제안",
           "queueKeys": []
+        },
+        {
+          "at": "2026-12-01T08:25:54+09:00",
+          "kind": "rules",
+          "pr": 718,
+          "summary": "Ahn 결정(12/01 08:17) 피킹률 둘째 달 기준: 혜택받은 결제는 기본 실적 제외 → 혜택÷(실적+할인 대상 결제), 원문 예외는 picking-review benefitSpendIncluded(LIKIT 5종). 쿠폰형 정액 비율 무관 전부 제외, zgm living 구간 요율·카카오페이 체크 통합 2만원 한도 즉시 수정, CLUB SK 면세점 제외. 1,579장 재계산, 바뀐 카드 762장, 계산 1,106→1,092장, 5% 초과 167→45장. TS·Python·목록 차이 0, tests 17 OK (docs/picking-second-month-2026-12-01.md)",
+          "queueKeys": []
         }
       ],
-      "openIssues": 43
+      "openIssues": 41
     }
   },
   "locks": [],
   "openPRs": [
+    {
+      "number": 718,
+      "title": "feat(cards): 피킹률 둘째 달 기준(혜택 결제 실적 제외) + 쿠폰형 전부 제외 + zgm living·카카오페이 체크·CLUB SK 정정 (Grok · Ahn 결정 12/01 08:17)",
+      "agent": "Grok",
+      "branch": "ai/grok/picking-second-month",
+      "createdAtKST": "2026-12-01 08:25",
+      "area": "15파일 · paymorevent/ 7 · docs/ 3 · tools/data 3 외 2곳",
+      "url": "https://github.com/uio412-source/my-website/pull/718",
+      "draft": false
+    },
     {
       "number": 699,
       "title": "지정 외식 제휴·현장 할인을 대표 피킹률에서 제외",
@@ -4450,6 +4467,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 717,
+      "title": "chore(sync): 2026-12-01 Pickle 수집·검수 기록·현황판 갱신",
+      "agent": "Pickle",
+      "branch": "ai/pickle/sync-1201b",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T23:17:40Z",
+      "mergedAtKST": "2026-12-01 08:17",
+      "createdAt": "2026-11-30T23:16:52Z",
+      "createdAtKST": "2026-12-01 08:16",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/717"
+    },
     {
       "number": 716,
       "title": "chore(sync): 2026-12-01 Pickle 수집·검수 기록·대기열 갱신",
@@ -4925,34 +4956,6 @@
       "area": "2파일 · docs/ 1 · paymorevent/ 1",
       "files": 2,
       "url": "https://github.com/uio412-source/my-website/pull/679"
-    },
-    {
-      "number": 678,
-      "title": "fix(cards): 삼성·신한 혜택 재작성 16장 + 디지로카 Link 롤백 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-b2-sam3",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:46:07Z",
-      "mergedAtKST": "2026-11-30 09:46",
-      "createdAt": "2026-11-30T00:45:11Z",
-      "createdAtKST": "2026-11-30 09:45",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/678"
-    },
-    {
-      "number": 677,
-      "title": "fix(cards): 삼성카드 8장 혜택 원문 재작성 2차 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-b2-sam2",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:44:28Z",
-      "mergedAtKST": "2026-11-30 09:44",
-      "createdAt": "2026-11-30T00:43:36Z",
-      "createdAtKST": "2026-11-30 09:43",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/677"
     }
   ],
   "queue": {
@@ -6116,15 +6119,6 @@
     {
       "date": "",
       "agent": "Grok",
-      "target": "CLUB SK hana-2572 면세점 15%",
-      "status": "open",
-      "reason": "전용 쿠폰·무실적·한도 없음으로 사이트 최고 단위 요율. 쿠폰형/이용률 낮은 업종으로 뺄지 Ahn 결정 필요",
-      "retry": "Ahn 답 후 picking-review rules pickingExclude",
-      "ref": "#715"
-    },
-    {
-      "date": "",
-      "agent": "Grok",
       "target": "NH농협 이벤트 목록",
       "status": "open",
       "reason": "IpCb0005M.act '진행중인 이벤트' 탭이 비표시 요소라 클릭 실패",
@@ -6197,15 +6191,6 @@
     {
       "date": "",
       "agent": "Grok",
-      "target": "zgm living카드 nh-90010504 (13%)",
-      "status": "open",
-      "reason": "전월 50만원 구간에 15% 적용 — 원문은 50~100만원 5%·100~150만원 10%·150만원↑ 15%. 3개 에이전트 합의 대상",
-      "retry": "#391 합의 후 picking-review plans로 구간 요율 정정",
-      "ref": "#715"
-    },
-    {
-      "date": "",
-      "agent": "Grok",
       "target": "롯데 발급 캐시백 11412·11416·11423",
       "status": "open",
       "reason": "기본 보상에 장·단기카드대출 이용동의가 필수(3장 규칙) → 일부러 제외",
@@ -6215,11 +6200,11 @@
     {
       "date": "",
       "agent": "Grok",
-      "target": "카카오페이 체크 kj-CDR20171202013 (13.33%)",
+      "target": "현대 M포인트 계열 10장·hana-16937·nh-90010051 규칙 spendExcluded:false",
       "status": "open",
-      "reason": "'통합 월 2회'·세 줄 같은 2만원 한도(통합 한도로 보임) 미반영 → 약 10%. 3개 에이전트 합의 대상",
-      "retry": "#391 합의 후 groups 통합 한도",
-      "ref": "#715"
+      "reason": "둘째 달 기준 예외(할인분 실적 포함)로 남아 있는 기존 손 검수 값. 원문 근거 재확인 필요",
+      "retry": "상품설명서 실적 제외 항목 대조",
+      "ref": "#718"
     },
     {
       "date": "",
@@ -7390,6 +7375,33 @@
       "reason": "시간 안에 '상품설명서 및 이용약관' 영역 PDF를 받지 못함 → 11-30 재시도: internet-0(안내장 PDF)·internet-2(상품페이지) 수집(#645). internet-1 모임은 아래 별도",
       "retry": "kakaobank.com/Help/Documents/ProductManuals 또는 카드 페이지 아코디언에서 PDF 받기",
       "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Grok",
+      "target": "CLUB SK hana-2572 면세점 15%",
+      "status": "done",
+      "reason": "전용 쿠폰·무실적·한도 없음으로 사이트 최고 단위 요율. 쿠폰형/이용률 낮은 업종으로 뺄지 Ahn 결정 필요",
+      "retry": "#718에서 Ahn 결정(12/01 08:17)으로 수정",
+      "ref": "#715"
+    },
+    {
+      "date": "",
+      "agent": "Grok",
+      "target": "zgm living카드 nh-90010504 (13%)",
+      "status": "done",
+      "reason": "전월 50만원 구간에 15% 적용 — 원문은 50~100만원 5%·100~150만원 10%·150만원↑ 15%. 3개 에이전트 합의 대상",
+      "retry": "#718에서 Ahn 결정(12/01 08:17)으로 수정",
+      "ref": "#715"
+    },
+    {
+      "date": "",
+      "agent": "Grok",
+      "target": "카카오페이 체크 kj-CDR20171202013 (13.33%)",
+      "status": "done",
+      "reason": "'통합 월 2회'·세 줄 같은 2만원 한도(통합 한도로 보임) 미반영 → 약 10%. 3개 에이전트 합의 대상",
+      "retry": "#718에서 Ahn 결정(12/01 08:17)으로 수정",
+      "ref": "#715"
     },
     {
       "date": "",

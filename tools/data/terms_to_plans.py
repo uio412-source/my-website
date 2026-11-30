@@ -231,7 +231,7 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
             "groupIds": [],
             "note": "상품설명서 혜택 표에서 변환" + (f" · {note}" if note else "")
                     + (f" · 월 한도 {cap:,}원" if cap is not None else " · 한도 없음"),
-            "spendExcluded": False,
+            # spendExcluded는 적지 않음: 값이 없으면 둘째 달 기준(혜택 결제는 실적 제외)으로 계산합니다.
         }
         if place_exclusion(benefit):
             rule["pickingExclude"] = place_exclusion(benefit)

@@ -1,6 +1,6 @@
 {
   "reviewedAt": "2026-12-01",
-  "about": "피킹률 검수 결과. verified-card-rules.json.gz 위에 덮어씁니다. 놀이공원·스포츠 경기 같은 이용률 낮은 혜택 제외와 구독료 상한은 lib/catalog-model.ts의 NICHE_PICKING·SUBSCRIPTION에서 정합니다.",
+  "about": "피킹률 검수 결과. verified-card-rules.json.gz 위에 덮어씁니다. 피킹률은 둘째 달 기준이라 혜택받은 결제는 값이 없으면 전월실적에서 뺍니다(benefitSpendIncluded가 원문 예외). 놀이공원·스포츠 경기 같은 이용률 낮은 혜택 제외와 구독료 상한은 lib/catalog-model.ts의 NICHE_PICKING·SUBSCRIPTION에서 정합니다.",
   "benefitSpendExcluded": {
     "why": "카드사 원문에 '할인(혜택) 받은 이용금액 전체는 전월실적에서 제외'라고 적힌 카드. 혜택받은 결제는 실적 밖에서 따로 쓴다고 보고 분모에 더합니다.",
     "cards": [
@@ -10,6 +10,10 @@
       "hyundai-lgehc", "hyundai-skihc", "hyundai-kwwlshc", "hyundai-nxtrhc", "hyundai-bdfrhc", "hyundai-crmhc",
       "hyundai-chhhc", "hyundai-cwyhc", "hyundai-cckhc", "hyundai-hdqhc"
     ]
+  },
+  "benefitSpendIncluded": {
+    "why": "둘째 달 기준(Ahn 결정 2026-12-01 08:17)에서는 혜택받은 결제를 전월실적에서 빼는 것이 기본입니다. 원문에 할인·캐시백 적용 금액도 실적에 포함한다고 적힌 카드만 예외로 둡니다. LIKIT 5종은 롯데카드 상품 페이지 전월실적 기준이 '지난달 1일~말일(캐시백 적용 금액 포함)'입니다(정리본 spendBasis).",
+    "cards": ["lotte-C15817-A15817", "lotte-C12667-A12667", "lotte-C12807-A12807", "lotte-C12794-A12794", "lotte-C12758-A12758"]
   },
   "rules": [
     {
@@ -59,6 +63,12 @@
       "cards": ["hana-2572"],
       "label": "^외식 5~10%$",
       "set": {"pickingExclude": "적용처 아웃백·온더보더 등 — 정액·입장형 업종"}
+    },
+    {
+      "why": "CLUB SK 면세점 할인은 SK면세점 전용 쿠폰·멤버십 할인(무실적·한도 없음)이라 쿠폰형으로 피킹률에서 뺌. '면세점 5~15%'도 같은 면세점 멤버십 할인이라 함께 뺌 (Ahn 결정 2026-12-01 08:17, Grok)",
+      "cards": ["hana-2572"],
+      "label": "^면세점 ",
+      "set": {"pickingExclude": "면세점 전용 쿠폰·멤버십 할인 — 쿠폰형"}
     }
   ],
   "plans": [
@@ -162,6 +172,9 @@
       "card": "kb-09115",
       "plan": "전월 120만원 · 혜택 영역 한도 배분",
       "rules": {"패밀리레스토랑-3": {"monthlyCap": 5000}}
-    }
+    },
+    {"why": "zgm living 적립률은 전월실적 구간별로 50만~100만원 5%, 100만~150만원 10%, 150만원 이상 15%('최대 15%'). 정리본 변환이 모든 구간에 15%를 넣었던 것을 원문대로 고침 (농협카드 상품설명 IpCc2021R CD_WRS_SQNO=90010504, Ahn 결정 2026-12-01 08:17 즉시 수정, Grok)", "card": "nh-90010504", "plan": "전월 50만원 · 혜택 영역 한도 배분", "rules": {"주유-적립-0": {"ratePercent": 5}, "공과금-적립-1": {"ratePercent": 5}, "교육-적립-2": {"ratePercent": 5}, "통신-적립-3": {"ratePercent": 5}, "보험-적립-4": {"ratePercent": 5}}},
+    {"why": "위와 같음 — 100만~150만원 구간 10%", "card": "nh-90010504", "plan": "전월 100만원 · 혜택 영역 한도 배분", "rules": {"주유-적립-0": {"ratePercent": 10}, "공과금-적립-1": {"ratePercent": 10}, "교육-적립-2": {"ratePercent": 10}, "통신-적립-3": {"ratePercent": 10}, "보험-적립-4": {"ratePercent": 10}}},
+    {"why": "카카오페이 가맹점 15%·온라인쇼핑몰 10%·편의점·생활매장 5%는 '통합 월 2회'·통합 월 2만원 한도. 줄마다 2만원씩 따로 더하던 것을 통합 한도 하나로 고침. 월 2회는 건당 한도가 없어 한도 안에서 금액에 영향 없음 (광주은행 상품 페이지 CDR20171202013, Ahn 결정 2026-12-01 08:17 즉시 수정, Grok)", "card": "kj-CDR20171202013", "plan": "전월 20만원 · 혜택 영역 한도 배분", "groups": [{"id": "combined", "cap": 20000}], "rules": {"카카오페이-가맹점-0": {"groupIds": ["combined"]}, "온라인쇼핑몰-1": {"groupIds": ["combined"]}, "편의점-생활매장-2": {"groupIds": ["combined"]}}}
   ]
 }
