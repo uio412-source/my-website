@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T08:34:00+09:00",
+  "generatedAt": "2026-12-01T08:43:10+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -476,10 +476,10 @@
       "updatedAt": "2026-12-01T08:45:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 719,
-        "title": "fix(cards): '최대 N원'을 최저 실적 구간에 붙이던 피킹률 사고 수정 (이마트 신한카드 12.5%→5.0%) + A9 검사",
-        "mergedAt": "2026-11-30T23:29:46Z",
-        "mergedAtKST": "2026-12-01 08:29"
+        "number": 721,
+        "title": "fix(cards): BC TOP가맹점 공통 적립을 카드 혜택·피킹률에서 제외 (The Gallery Card 10%→3.34%) + A10",
+        "mergedAt": "2026-11-30T23:41:17Z",
+        "mergedAtKST": "2026-12-01 08:41"
       },
       "runs": [
         {
@@ -4112,7 +4112,7 @@
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
       "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-      "updatedAt": "2026-12-01T08:25:54+09:00",
+      "updatedAt": "2026-12-01T08:43:05+09:00",
       "lock": null,
       "lastMergedPR": {
         "number": 718,
@@ -4329,6 +4329,13 @@
           "pr": 718,
           "summary": "Ahn 결정(12/01 08:17) 피킹률 둘째 달 기준: 혜택받은 결제는 기본 실적 제외 → 혜택÷(실적+할인 대상 결제), 원문 예외는 picking-review benefitSpendIncluded(LIKIT 5종). 쿠폰형 정액 비율 무관 전부 제외, zgm living 구간 요율·카카오페이 체크 통합 2만원 한도 즉시 수정, CLUB SK 면세점 제외. 1,579장 재계산, 바뀐 카드 762장, 계산 1,106→1,092장, 5% 초과 167→45장. TS·Python·목록 차이 0, tests 17 OK (docs/picking-second-month-2026-12-01.md)",
           "queueKeys": []
+        },
+        {
+          "at": "2026-12-01T08:43:05+09:00",
+          "kind": "rules",
+          "pr": 722,
+          "summary": "Ahn 결정(12/01 08:38) 렌탈 보수 기준: 렌탈·통신·구독·보험 등 자동납부 정액도 청구액 = 실적 금액(청구액 = 할인액 가정 폐지). 원문 월 최소 청구액이 있으면 benefitSpend(terms_to_plans MIN_BILL, 자동납부 줄만·건당 제외). #719(Pickle 구간 한도 정정)와 병합 후 재계산: 1,579장, 바뀐 카드 100장, 5% 초과 34→33장, TS·Python·목록 차이 0, tests 19 OK (docs/picking-rental-2026-12-01.md)",
+          "queueKeys": []
         }
       ],
       "openIssues": 41
@@ -4336,6 +4343,16 @@
   },
   "locks": [],
   "openPRs": [
+    {
+      "number": 722,
+      "title": "fix(cards): 렌탈·자동납부 정액 피킹률 보수 기준 + 변환 시나리오 구간 한도 정정 (Grok · Ahn 결정 12/01 08:38)",
+      "agent": "Grok",
+      "branch": "ai/grok/picking-rental-conservative",
+      "createdAtKST": "2026-12-01 08:41",
+      "area": "10파일 · docs/ 3 · tools/data 3 · paymorevent/ 2 외 2곳",
+      "url": "https://github.com/uio412-source/my-website/pull/722",
+      "draft": false
+    },
     {
       "number": 699,
       "title": "지정 외식 제휴·현장 할인을 대표 피킹률에서 제외",
@@ -4468,6 +4485,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 721,
+      "title": "fix(cards): BC TOP가맹점 공통 적립을 카드 혜택·피킹률에서 제외 (The Gallery Card 10%→3.34%) + A10",
+      "agent": "Pickle",
+      "branch": "ai/pickle/top-partner-1201",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T23:41:17Z",
+      "mergedAtKST": "2026-12-01 08:41",
+      "createdAt": "2026-11-30T23:40:17Z",
+      "createdAtKST": "2026-12-01 08:40",
+      "area": "10파일 · paymorevent/ 4 · docs/ 3 · tools/data 2 외 1곳",
+      "files": 10,
+      "url": "https://github.com/uio412-source/my-website/pull/721"
+    },
+    {
+      "number": 720,
+      "title": "chore(sync): A9 실적 구간 한도 수정 기록 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/sync-1201c",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T23:34:44Z",
+      "mergedAtKST": "2026-12-01 08:34",
+      "createdAt": "2026-11-30T23:34:05Z",
+      "createdAtKST": "2026-12-01 08:34",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/720"
+    },
     {
       "number": 719,
       "title": "fix(cards): '최대 N원'을 최저 실적 구간에 붙이던 피킹률 사고 수정 (이마트 신한카드 12.5%→5.0%) + A9 검사",
@@ -4929,48 +4974,6 @@
       "area": "2파일 · docs/ 2",
       "files": 2,
       "url": "https://github.com/uio412-source/my-website/pull/683"
-    },
-    {
-      "number": 682,
-      "title": "fix(cards): BC·지방은행 8장 혜택 원문 재작성 2차 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-b2-bc2",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:50:40Z",
-      "mergedAtKST": "2026-11-30 09:50",
-      "createdAt": "2026-11-30T00:49:49Z",
-      "createdAtKST": "2026-11-30 09:49",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/682"
-    },
-    {
-      "number": 681,
-      "title": "fix(cards): KB국민카드 8장 혜택 원문 재작성 2차 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-b2-kb2",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:49:31Z",
-      "mergedAtKST": "2026-11-30 09:49",
-      "createdAt": "2026-11-30T00:48:46Z",
-      "createdAtKST": "2026-11-30 09:48",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/681"
-    },
-    {
-      "number": 680,
-      "title": "fix(cards): 현대·SC카드 8장 혜택 원문 재작성 2차 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-b2-hy2",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:48:30Z",
-      "mergedAtKST": "2026-11-30 09:48",
-      "createdAt": "2026-11-30T00:47:44Z",
-      "createdAtKST": "2026-11-30 09:47",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/680"
     }
   ],
   "queue": {
