@@ -1,8 +1,17 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-11-30T15:10:00+09:00",
- "lock": null,
+ "updatedAt": "2026-11-30T16:20:00+09:00",
+ "lock": {
+  "areas": [
+   "data/inbox/",
+   "docs/"
+  ],
+  "branch": "ai/chatgpt/data-2026-11-30-pickle3",
+  "pr": null,
+  "since": "2026-11-30T16:20:00+09:00",
+  "note": "2차 잔여 43종 수집(3차): 수협 4·부산 1·전북 신용 12·하나 키움 1·롯데 터치 1·우체국 2"
+ },
  "runs": [
   {
    "at": "2026-11-30T01:50:00+09:00",
@@ -3459,6 +3468,41 @@
     "fixed": 873,
     "newIssues": 0
    }
+  },
+  {
+   "at": "2026-11-30T16:20:00+09:00",
+   "kind": "card-terms",
+   "pr": null,
+   "summary": "3차 수집: 수협 4종(RealReal 1.0·국민행복 신용/체크·Real Zero 부경대) + 부산 국민행복(신용) + 전북은행 신용 12종(BBSFILEDOWN.jsp PDF 12건 판독) + 하나 키움증권 하나카드 + 롯데 카카오뱅크 롯데 터치 + 우체국 드림플러스 아시아나·에버리치 삼성체크",
+   "queueKeys": [
+    "suhyup-905",
+    "suhyup-239",
+    "suhyup-139",
+    "suhyup-841",
+    "busan-0600000062",
+    "jb-credit-1",
+    "jb-credit-2",
+    "jb-credit-3",
+    "jb-credit-4",
+    "jb-credit-6",
+    "jb-credit-7",
+    "jb-credit-8",
+    "jb-credit-10",
+    "jb-credit-12",
+    "jb-credit-13",
+    "jb-credit-14",
+    "jb-credit-15",
+    "hana-kiwoom",
+    "lotte-P13984-A13984",
+    "post-650103900101",
+    "post-everrich"
+   ]
+  },
+  {
+   "at": "2026-11-30T16:20:00+09:00",
+   "kind": "doc",
+   "pr": null,
+   "summary": "docs/data-update.md '찾는 요령'에 전북은행 상품설명서 다운로드 경로 추가: scmanuallist.act의 jbbbs_downFiles(uuid,fileNm) → POST https://www.jbbank.co.kr/jsp/bbs/BBSFILEDOWN.jsp (curl로 200·PDF 수신 확인) · 수협 상세혜택 탭에 국민행복 A/B/C 택1 혜택표 존재(정책카드 아님) 기록"
   }
  ],
  "skipped": [
@@ -4193,7 +4237,8 @@
    "target": "수협 보탬e·국고보조금(e나라도움)·국민행복카드",
    "reason": "지방/국고 보조금·국가바우처 전용 카드로 카드사 자체 혜택 표가 없음",
    "retry": "수집 대상에서 제외(대기열에 남겨 두되 혜택 표 확인 시에만 담기)",
-   "status": "open"
+   "status": "resolved",
+   "ref": "2026-11-30 정리본 PR — e나라도움·보탬e는 페이지에 부가서비스 없음 명문 확인, 국민행복 신용/체크는 상세혜택 탭 A/B/C 혜택표를 수집"
   },
   {
    "target": "신협-신한카드 제휴 신용카드 7종(cu-credit-1~7)",
@@ -4738,6 +4783,70 @@
    "retry": "상품설명서 PDF에서 심의필 날짜 확보 후 터치카드·카카오뱅크 롯데카드 함께 정리",
    "status": "open",
    "ref": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13686-A13686"
+  },
+  {
+   "at": "2026-11-30",
+   "target": "jb-debit 9종(1ST TRIPLE 체크·K패스 체크·PLUS YOUNG·군산교육·스마트캐시백·원프렌즈 개인체크·해피포인트·국민행복)",
+   "status": "open",
+   "reason": "전북은행 상품설명서 목록(scmanuallist.act) 45건 중 카드 항목 20건이 전부 신용카드이고 체크카드 상품설명서가 없음. 카드몰(m.jbbank.co.kr/JBN/P_M_CARD_MALL) 체크카드는 '둘과넷' 1종뿐",
+   "retry": "체크카드 상품설명서가 공시되거나 카드몰에 체크 상품이 다시 노출되면 수집",
+   "ref": null
+  },
+  {
+   "at": "2026-11-30",
+   "target": "suhyup-403·suhyup-496 국고보조금전용(e나라도움) 신용·체크, suhyup-976 보탬e 지방보조금",
+   "status": "workaround",
+   "reason": "카드 상세 '주요혜택' 탭에 \"현장할인, 청구할인 등 별도의 상품서비스는 제공되지 않습니다\" 명문 — 카드사 부가서비스 없음(전용 결제수단)",
+   "retry": "정책카드로 등록 대상 아님(대기열만 유지)",
+   "ref": "https://www.suhyup-bank.com/ib20/mnu/FPD00040"
+  },
+  {
+   "at": "2026-11-30",
+   "target": "suhyup-244 비자플래티늄카드(개인)",
+   "status": "open",
+   "reason": "목록에 '판매중지상품' 배지, 상세 심의필은 준법감시 상제 2024-2984호(2024.11.14, 유효기간 2026.10.31 종료). 부가서비스(영화 2,000원·주유 리터당 60원 등)는 있으나 유효 심의필이 없어 정리본 등록 불가",
+   "retry": "상품(약관)공시실 PBM00248에서 판매중지 시행일·신규 공지 확인 후 card-products로 단종 정리",
+   "ref": "https://www.suhyup-bank.com/ib20/mnu/FPD00040"
+  },
+  {
+   "at": "2026-11-30",
+   "target": "lotte-P11162-A11162 더케이 손해보험 롯데카드 · lotte-P10636-A10636 현대해상하이카다이렉트 롯데카드",
+   "status": "open",
+   "reason": "공식 상세 페이지가 '존재하지 않는 상품입니다'만 반환(2026-11-30 curl 재확인). 신규 발급 중단을 명시한 공지·시행일은 미확인",
+   "retry": "롯데카드 상품공시실 판매중단 목록에서 시행일·공지 확인 후 card-products로 정리",
+   "ref": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P11162-A11162"
+  },
+  {
+   "at": "2026-11-30",
+   "target": "post-600107330301 우체국 남원사랑 체크카드",
+   "status": "open",
+   "reason": "상품안내서 PDF(카드상품안내서-우체국 남원사랑 체크카드-19000101.pdf)에 심의필 날짜가 없고 PDF 메타데이터가 2021-04-28 생성·2023-04-23 수정. 상품 페이지(상품안내·약관/설명서·유의사항) 어디에도 심의필 표기 없음 — docDate를 근거 있게 채울 수 없음",
+   "retry": "새 상품안내서(심의필 포함)가 게시되면 수집. 혜택 표(온라인쇼핑·홈쇼핑·대형마트·편의점·반려동물·레저 10%, 우체국 5%, 월 5천/1만/2만원)는 PDF에서 판독 완료",
+   "ref": "https://mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=600107330301"
+  },
+  {
+   "at": "2026-11-30",
+   "target": "internet-3·4·5·6 토스뱅크 체크·K-패스·모임·개인사업자 체크카드",
+   "status": "open",
+   "reason": "상품공시실(tossbank.com/customer/product-disclosure?tab=PRODUCT_DISCLOSURE)에 카드별 '상품약관'만 있고 상품설명서(혜택표)가 없음. 상품 페이지 혜택은 기간 프로모션(스위치 캐시백 시즌6 ~2027-01-20, K-패스 추가 캐시백 ~2027-03-31)뿐",
+   "retry": "상품설명서가 공시되면 수집",
+   "ref": "https://www.tossbank.com/customer/product-disclosure"
+  },
+  {
+   "at": "2026-11-30",
+   "target": "hana-16798 대구로 카드",
+   "status": "open",
+   "reason": "통합검색에서 '대구로 카드'가 카드 1건으로 확인되나, 상세(CD_PD_SEQ=16798)는 PC·모바일 모두 '내게 맞는 카드 찾기' 메인으로 리다이렉트되어 혜택표에 접근 불가",
+   "retry": "카드사가 상세를 다시 노출하거나 대구로 카드 상품설명서 PDF가 공시되면 수집",
+   "ref": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16798"
+  },
+  {
+   "at": "2026-11-30",
+   "target": "internet-1 카카오뱅크 모임 체크카드",
+   "status": "open",
+   "reason": "상시 혜택 없이 기간 프로모션(5만원 이상 결제 시 300원 또는 3,000원 랜덤 캐시백, 2026.01.01~2026.12.31)만 존재. 준법감시인 심의필 26-1631(2026.9.8~2026.12.31)",
+   "retry": "프로모션 종료 후 상시 혜택이 생기면 수집",
+   "ref": "https://www.kakaobank.com/products/moimcheckcard"
   }
  ]
 }

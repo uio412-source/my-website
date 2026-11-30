@@ -513,7 +513,9 @@ Deal 핫딜알림은 카드/여행 대기열과 별개입니다. Grok 담당 수
 | MG새마을금고(MG+ 하나카드) 상품설명서 | `m.hanacard.co.kr/leaflet/15/<PRDT_CD>_<YYYYMMDD>.pdf` (예: `15272_20260618.pdf`). PDF 텍스트 추출 가능 | 카드 상세(`mbank.kfcc.co.kr/CARD/06/PMWCARD060201?PRDT_CD=…`)는 SPA라 혜택 상세가 '더보기'를 눌러야 나옵니다. leaflet 파일은 제품별로 1~2판만 있고 없는 제품(15486 등)도 있습니다 |
 | 광주은행 카드 상세 | `www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=<코드>` | 브라우저에서 혜택 표·실적 제외·심의필까지 한 페이지에 렌더됩니다(가장 빠른 지방은행 경로). 카드 id에 대문자가 있어 `cardId`는 null, `queueKey`로 연결합니다 |
 | NH농협 국제브랜드 안내 PDF | `card.nonghyup.com/file/ebank/form/pdf/<등급>.pdf` (예: `Mastercard_World_Elite.pdf`) | **파일명과 내용이 다를 수 있습니다** — `Mastercard_Platinum_250910.pdf`의 내용은 2025년 Mastercard **World** 안내문이었습니다. 파일명이 아니라 본문 등급 표기를 확인해 담습니다 |
-| 우체국 상품안내서 | 카드 상세 `mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=<코드>` → `약관/설명서` 탭 → `(카드)상품안내서 보기` | PDF 뷰어가 `pdfviewer.do?fileName=…`로 열리고 파일명에 문서 날짜가 들어 있습니다(예: `…-20230602.pdf`). 본문 표는 `상품안내` 탭에서 렌더됩니다 |
+| 우체국 상품안내서 | 카드 상세 `mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=<코드>` → `약관/설명서` 탭 → `(카드)상품안내서 보기` | PDF 뷰어가 `pdfviewer.do?fileName=…`로 열리고 파일명에 문서 날짜가 들어 있습니다(예: `…-20230602.pdf`). 본문 표는 `상품안내` 탭에서 렌더됩니다. 남원사랑(`600107330301`)처럼 파일명이 `…-19000101.pdf`이고 본문에 심의필이 없으면 docDate를 채울 수 없습니다(메타데이터 2021 생성·2023 수정) |
+| 전북은행 상품설명서 PDF | `www.jbbank.co.kr/scmanuallist.act` 목록의 `jbbbs_downFiles(uuid, fileNm)` 인자를 읽어 **POST `https://www.jbbank.co.kr/jsp/bbs/BBSFILEDOWN.jsp`** (폼 필드 `uuid`·`fileNm`)로 받습니다. Referer는 목록 주소 | curl로 200·PDF(수십만 바이트) 수신 확인(2026-11-30). 목록은 카드 20건 전부 **신용카드**이고 체크카드 상품설명서는 없습니다. PDF 본문은 텍스트 추출이 되지만 매출 혜택표가 **페이지 2의 이미지**로 들어 있어 페이지를 PNG(140dpi)로 렌더해 판독합니다 |
+| 수협 국민행복카드(신용·체크) | `FPD00040`/`FPD00041` 목록 → 카드 클릭 → `상세혜택` 탭 | 국가바우처 카드지만 상세혜택 탭에 A(Baby)·B(Children)·C(Green) 택1 혜택표가 실제로 있습니다(신용: 의료·온라인쇼핑 5%, 커피 20%, 놀이공원 50% / 체크: 3%·10% 버전). '정책카드라 혜택 없음'으로 건너뛰지 마세요. 반면 e나라도움(403·496)·보탬e(976)는 '별도의 상품서비스가 제공되지 않습니다' 명문이라 등록 대상이 아닙니다 |
 
 - **같은 행사를 다른 제목으로 다시 담지 않습니다.** 합치기는 `id` → 정규화 제목 → 상세 URL 순으로 보는데, 제목이 조금만 달라도 새 행이 남습니다(2026-11-30 기준 같은 상세 URL에 최대 130행, 하나·롯데·KB에서 중복 확인). 행사 번호·이벤트 코드가 있으면 그 값을 `id`에 넣어 같은 행사는 항상 같은 `id`를 씁니다.
 
