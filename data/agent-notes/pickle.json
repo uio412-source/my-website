@@ -1,9 +1,20 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-01T03:30:00+09:00",
+ "updatedAt": "2026-12-01T03:45:00+09:00",
  "lock": null,
  "runs": [
+  {
+   "at": "2026-12-01T03:40:00+09:00",
+   "kind": "audit",
+   "pr": 704,
+   "summary": "B2 16장 추가 보완(2·3차) — CUbig PAY, 카드의정석2 ROUTINE·원더라이프, ALL 우리카드 Premium, JB 골든에이지, NEW 현대백화점 체크, ZipL 신용, 삼성 iD SELECT ALL, 수협 S1·휴먼라이프 S1, 삼성라이온즈, 삼성 iD ONE, 할인조아, 목포사랑·대구단디·부산 캐쉬백 체크. B2 595→571, A1·A2·A3·A4·피킹률 1,109장 유지",
+   "picking": {
+    "checked": 1579,
+    "newIssues": 0,
+    "note": "B2 595→571(총 24장), A1 6·A2 0·A3 293·A4 0"
+   }
+  },
   {
    "at": "2026-12-01T02:55:00+09:00",
    "kind": "collect",
