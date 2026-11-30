@@ -183,3 +183,10 @@ KB국민 적용처 문장 22줄 → 14줄.
 
 - 신협 3종의 상품설명서 PDF(`cu.co.kr/common/fileDownload.do?fileKey=…`)는 **글꼴 인코딩이 깨져 텍스트 추출이 불가**합니다(pypdf로 깨진 문자만 나옴). 다음 수집 때 OCR 또는 신협 카드 페이지 렌더로 혜택 표를 받아야 합니다.
 - 수협 비자플래티늄은 카드 목록에 "판매중지상품" 표시가 보고된 상품이지만, **2026-11-30 현재 수협 사이트가 접속 불가**(ERR_TUNNEL_CONNECTION_FAILED)라 판매중지 여부를 공식 URL로 확인하지 못했습니다. 확인되면 `data/verified-issuance-status.json`에 `status: discontinued` + 공식 URL로 넣습니다(그 파일은 카드명·종류·발급사가 정확히 일치해야 적용됩니다).
+
+## 카드사 이벤트 상태(status) 날짜 기준 재계산 (2026-11-30, Pickle)
+
+`paymorevent/data/events.json` 1,024건 중 **466건의 status가 실제 기간과 어긋나** 있었습니다(예: endsAt 2026-10-31인데 status `active`).
+- `tools/data/inbox.py` merge에 **날짜→상태 재계산** 단계를 넣었습니다: endsAt이 오늘보다 이르면 `expired`, startsAt이 오늘보다 늦으면 `upcoming`, 나머지는 `active`. 사람이 정한 `official_hub`·`needs_review`는 그대로 둡니다.
+- 파일도 같은 규칙으로 다시 계산했습니다: active 946→488, expired 39→503 (needs_review 23·official_hub 10 유지).
+- 화면은 마감일을 직접 보지만 '상시' 표시와 마감 묶음이 status를 함께 읽어(`endBucket(..., active)`) 어긋날 수 있어 배포 때마다 맞추는 편이 안전합니다.
