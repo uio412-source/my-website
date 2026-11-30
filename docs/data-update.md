@@ -517,6 +517,18 @@ Deal 핫딜알림은 카드/여행 대기열과 별개입니다. Grok 담당 수
 | 전북은행 상품설명서 PDF | `www.jbbank.co.kr/scmanuallist.act` 목록의 `jbbbs_downFiles(uuid, fileNm)` 인자를 읽어 **POST `https://www.jbbank.co.kr/jsp/bbs/BBSFILEDOWN.jsp`** (폼 필드 `uuid`·`fileNm`)로 받습니다. Referer는 목록 주소 | curl로 200·PDF(수십만 바이트) 수신 확인(2026-11-30). 목록은 카드 20건 전부 **신용카드**이고 체크카드 상품설명서는 없습니다. PDF 본문은 텍스트 추출이 되지만 매출 혜택표가 **페이지 2의 이미지**로 들어 있어 페이지를 PNG(140dpi)로 렌더해 판독합니다 |
 | 수협 국민행복카드(신용·체크) | `FPD00040`/`FPD00041` 목록 → 카드 클릭 → `상세혜택` 탭 | 국가바우처 카드지만 상세혜택 탭에 A(Baby)·B(Children)·C(Green) 택1 혜택표가 실제로 있습니다(신용: 의료·온라인쇼핑 5%, 커피 20%, 놀이공원 50% / 체크: 3%·10% 버전). '정책카드라 혜택 없음'으로 건너뛰지 마세요. 반면 e나라도움(403·496)·보탬e(976)는 '별도의 상품서비스가 제공되지 않습니다' 명문이라 등록 대상이 아닙니다 |
 
+**2026-12-01 확인한 경로·주의 (Pickle)**
+
+| 대상 | 방법 | 주의 |
+|---|---|---|
+| 네이버페이 카드 이벤트 | 목록 `card.pay.naver.com/home/promotion/event` HTML의 `__NEXT_DATA__` → `queries[].state.data.result`(**promotionsList**, 24건) · 상세는 `card.pay.naver.com/home/promotion?promotionId=…&cardCompanyId=…&cardIssuerCode=…` 의 `__NEXT_DATA__` `queries[0].state.data.result`(**promotionDetail**) | `promotionDetail`에 `eventStart`·`eventEnd`·`benefits[]`(useCondition·useConditionSummary·promotionOfferType·promotionNote·offeredDateTime)·`products[]`(대상 카드)·`note`가 모두 있습니다. `note`는 카드사 약관 문구라 '청구/자동출금/환불' 같은 회수 조항을 조건에서 빼고 대상·응모·지급일만 옮깁니다. IBK기업은행 행사 2건은 `cardCompanyId`가 `CCBC`로 와도 신청 페이지가 `cardapplication.ibk.co.kr`이므로 `issuer: IBK기업은행`으로 담습니다 |
+| 카카오페이 카드 이벤트 | 목록 `card-hub.kakaopay.com/events/current/credit` 응답의 RSC flight 데이터(`self.__next_f.push`)에서 `\"`를 풀어 `[{"rewardGroupId"` 배열을 꺼냅니다(18건) · 상세 `…/detail/<rewardGroupId>?cardCorp=…&from=<ms>&to=<ms>` 의 같은 형식 JSON | `rewardGroupId`가 숫자가 아닌 24자 hex라 `id`는 **끝 6자리**를 씁니다. 상세에 `description[]`(혜택 요약)·`events[]`(`title`·`detail`·`notice[]`·`buttons[].label`)·`targetCardProducts[]`·`webApplyUrl`이 있습니다. `description`이 비어 있으면 첫 `events[].title`을 요약으로 쓰고, 요약이 제목과 같으면 검사에서 실패합니다 |
+| 페이북(BC) 빠진 행사 찾기 | `web.paybooc.co.kr/web/evnt/lst-evnt-data?reqType=more&inqrDv=ING&pgeNo=1`의 `data.evntInqrList`(진행중 64건)를 inbox의 `bc-*` 이벤트 id 끝 `pybcUnifEvntNo`와 대조 | 목록 한 행이 `pybcUnifEvntNm1~3` 세 줄로 나뉘므로 제목은 세 줄을 합쳐 만듭니다. 상세(`evnt-dts`)는 본문을 앱에서만 렌더해 조건은 비우고 기간·제목만 담습니다 |
+| KB국민카드 이벤트 전체 | `POST …HBBMCXCRVNEC0001?isAjax=Y&isNoFrame=Y` 에 `이벤트혜택구분=ALL&pageCount=<n>` — **pageCount는 쪽 번호**이고 8쪽까지 95건이 나옵니다 | 목록 행은 `goDetail('<no>', '', '1')` 다음 조각에 제목·기간·태그가 붙습니다. 상세는 `?mainCC=a&eventNum=<no>` GET이고 '기간 / 대상 / 내용 / 행사 대상카드 / 이용 전 확인' 순서로 나옵니다. 문서 위쪽 메뉴에도 '기간·대상·내용' 글자가 있어 **본문 첫 날짜 표기 뒤부터** 잘라 읽어야 합니다 |
+| Hyatt 프로모션 | `world.hyatt.com/content/gp/ko/offers.html` (curl은 403, 브라우저 렌더 필요) | 기간이 있는 것만 담습니다(연말 세일 예약 마감, 회원 25%, 3박당 3,000P, 익스플로어 모어 5박당 5,000P). '브랜드 익스플로러 어워드'·'최적가 보장'·HYROX 처럼 끝나는 날이 없는 안내는 넣지 않습니다 |
+
+- **2026-12-01 막힌 곳**: Marriott `offers.mi`는 국내 패키지·상시 안내만(`/offers/promotions/` 403, `/loyalty/promotions.mi` 404), IHG `content/kr/ko/offers`는 기간 없는 상시 콘텐츠만, 에어부산 `airbusan.com`·신세계면세점 `ssgdfs.com`·현대면세점 `hddfs.com`은 403·406·404, 인천공항 `ap/ko/evnt/evntList.do`는 메인 리다이렉트. 신한카드 목록(`MOBFW11011C02.shc`)은 `{{=$data…}}` 템플릿+AJAX, 삼성카드 목록(`UHPPBE1403M0.jsp`)은 500 오류로 목록 파싱이 안 됩니다.
+
 - **같은 행사를 다른 제목으로 다시 담지 않습니다.** 합치기는 `id` → 정규화 제목 → 상세 URL 순으로 보는데, 제목이 조금만 달라도 새 행이 남습니다(2026-11-30 기준 같은 상세 URL에 최대 130행, 하나·롯데·KB에서 중복 확인). 행사 번호·이벤트 코드가 있으면 그 값을 `id`에 넣어 같은 행사는 항상 같은 `id`를 씁니다.
 
 ## 12. PR 양식
