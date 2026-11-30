@@ -217,7 +217,7 @@
       "at": "2026-12-01T08:43:05+09:00",
       "kind": "rules",
       "pr": 722,
-      "summary": "Ahn 결정(12/01 08:38) 렌탈 보수 기준: 렌탈·통신·구독·보험 등 자동납부 정액도 청구액 = 실적 금액(청구액 = 할인액 가정 폐지). 원문 월 최소 청구액이 있으면 benefitSpend(terms_to_plans MIN_BILL, 자동납부 줄만·건당 제외). #719(Pickle 구간 한도 정정)와 병합 후 재계산: 1,579장, 바뀐 카드 100장, 5% 초과 34→33장, TS·Python·목록 차이 0, tests 19 OK (docs/picking-rental-2026-12-01.md)",
+      "summary": "Ahn 결정(12/01 08:38) 렌탈 보수 기준: 렌탈·통신·구독·보험 등 자동납부 정액도 청구액 = 실적 금액(청구액 = 할인액 가정 폐지). 원문 월 최소 청구액이 있으면 benefitSpend(terms_to_plans MIN_BILL, 자동납부 줄만·건당 제외). #719(Pickle 구간 한도 정정)와 병합 후 재계산: 1,579장, 바뀐 카드 100장, 5% 초과 33→32장, TS·Python·목록 차이 0, tests 19 OK (docs/picking-rental-2026-12-01.md)",
       "queueKeys": []
     }
   ],

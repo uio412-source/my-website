@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-01 08:43 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-01 08:44 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -74,7 +74,8 @@ _지금 잠근 영역이 없습니다._
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#722](https://github.com/uio412-source/my-website/pull/722) | Grok | `ai/grok/picking-rental-conservati…` | 2026-12-01 08:41 | 10파일 · docs/ 3 · tools/data 3 · paymore… | fix(cards): 렌탈·자동납부 정액 피킹률 보수 기준 + 변환 시나리오 구간 한도 … |
+| [#723](https://github.com/uio412-source/my-website/pull/723) | ChatGPT | `ai/chatgpt/fix-lotte-weekly-picki…` | 2026-12-01 08:43 | 13파일 · paymorevent/ 5 · tools/data 5 · … | fix(cards): 롯데 위클리 3종 동일 주 실적·월 통합한도 피킹률 정정 |
+| [#722](https://github.com/uio412-source/my-website/pull/722) | Grok | `ai/grok/picking-rental-conservati…` | 2026-12-01 08:41 | 11파일 · docs/ 4 · tools/data 3 · data/ 2… | fix(cards): 렌탈·자동납부 정액 피킹률 보수 기준 + 변환 시나리오 구간 한도 … |
 | [#699](https://github.com/uio412-source/my-website/pull/699) | ChatGPT | `ai/chatgpt/dining-picking` | 2026-11-30 23:41 | 5파일 · paymorevent/ 4 · tools/data 1 | 지정 외식 제휴·현장 할인을 대표 피킹률에서 제외 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
 | [#688](https://github.com/uio412-source/my-website/pull/688) | ChatGPT | `ai/chatgpt/fix-generated-picking-…` | 2026-11-30 13:08 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호 |

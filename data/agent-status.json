@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T08:43:10+09:00",
+  "generatedAt": "2026-12-01T08:44:27+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -4334,7 +4334,7 @@
           "at": "2026-12-01T08:43:05+09:00",
           "kind": "rules",
           "pr": 722,
-          "summary": "Ahn 결정(12/01 08:38) 렌탈 보수 기준: 렌탈·통신·구독·보험 등 자동납부 정액도 청구액 = 실적 금액(청구액 = 할인액 가정 폐지). 원문 월 최소 청구액이 있으면 benefitSpend(terms_to_plans MIN_BILL, 자동납부 줄만·건당 제외). #719(Pickle 구간 한도 정정)와 병합 후 재계산: 1,579장, 바뀐 카드 100장, 5% 초과 34→33장, TS·Python·목록 차이 0, tests 19 OK (docs/picking-rental-2026-12-01.md)",
+          "summary": "Ahn 결정(12/01 08:38) 렌탈 보수 기준: 렌탈·통신·구독·보험 등 자동납부 정액도 청구액 = 실적 금액(청구액 = 할인액 가정 폐지). 원문 월 최소 청구액이 있으면 benefitSpend(terms_to_plans MIN_BILL, 자동납부 줄만·건당 제외). #719(Pickle 구간 한도 정정)와 병합 후 재계산: 1,579장, 바뀐 카드 100장, 5% 초과 33→32장, TS·Python·목록 차이 0, tests 19 OK (docs/picking-rental-2026-12-01.md)",
           "queueKeys": []
         }
       ],
@@ -4344,12 +4344,22 @@
   "locks": [],
   "openPRs": [
     {
+      "number": 723,
+      "title": "fix(cards): 롯데 위클리 3종 동일 주 실적·월 통합한도 피킹률 정정",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/fix-lotte-weekly-picking-1201",
+      "createdAtKST": "2026-12-01 08:43",
+      "area": "13파일 · paymorevent/ 5 · tools/data 5 · docs/ 2 외 1곳",
+      "url": "https://github.com/uio412-source/my-website/pull/723",
+      "draft": false
+    },
+    {
       "number": 722,
       "title": "fix(cards): 렌탈·자동납부 정액 피킹률 보수 기준 + 변환 시나리오 구간 한도 정정 (Grok · Ahn 결정 12/01 08:38)",
       "agent": "Grok",
       "branch": "ai/grok/picking-rental-conservative",
       "createdAtKST": "2026-12-01 08:41",
-      "area": "10파일 · docs/ 3 · tools/data 3 · paymorevent/ 2 외 2곳",
+      "area": "11파일 · docs/ 4 · tools/data 3 · data/ 2 외 2곳",
       "url": "https://github.com/uio412-source/my-website/pull/722",
       "draft": false
     },
@@ -4960,20 +4970,6 @@
       "area": "8파일 · paymorevent/ 3 · docs/ 2 · tools/data 2 외 1곳",
       "files": 8,
       "url": "https://github.com/uio412-source/my-website/pull/685"
-    },
-    {
-      "number": 683,
-      "title": "docs: 최종 검수 수치 갱신 — 피킹률 219장·A4 0·C1 0·C2 1 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-final",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:54:33Z",
-      "mergedAtKST": "2026-11-30 09:54",
-      "createdAt": "2026-11-30T00:53:41Z",
-      "createdAtKST": "2026-11-30 09:53",
-      "area": "2파일 · docs/ 2",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/683"
     }
   ],
   "queue": {
