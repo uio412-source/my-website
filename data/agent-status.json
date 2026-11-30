@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T02:47:19+09:00",
+  "generatedAt": "2026-12-01T02:52:30+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -473,15 +473,26 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-01T03:30:00+09:00",
+      "updatedAt": "2026-12-01T03:45:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 701,
-        "title": "data: 수집 2026-12-01 (Pickle · BC 페이북 18건·하얏트 4건)",
-        "mergedAt": "2026-11-30T17:45:11Z",
-        "mergedAtKST": "2026-12-01 02:45"
+        "number": 703,
+        "title": "fix(cards): 정리본보다 적던 8장 혜택 보완 + 검수·가이드 기록 (Pickle)",
+        "mergedAt": "2026-11-30T17:49:10Z",
+        "mergedAtKST": "2026-12-01 02:49"
       },
       "runs": [
+        {
+          "at": "2026-12-01T03:40:00+09:00",
+          "kind": "audit",
+          "pr": 704,
+          "summary": "B2 16장 추가 보완(2·3차) — CUbig PAY, 카드의정석2 ROUTINE·원더라이프, ALL 우리카드 Premium, JB 골든에이지, NEW 현대백화점 체크, ZipL 신용, 삼성 iD SELECT ALL, 수협 S1·휴먼라이프 S1, 삼성라이온즈, 삼성 iD ONE, 할인조아, 목포사랑·대구단디·부산 캐쉬백 체크. B2 595→571, A1·A2·A3·A4·피킹률 1,109장 유지",
+          "picking": {
+            "checked": 1579,
+            "newIssues": 0,
+            "note": "B2 595→571(총 24장), A1 6·A2 0·A3 293·A4 0"
+          }
+        },
         {
           "at": "2026-12-01T02:55:00+09:00",
           "kind": "collect",
@@ -4207,16 +4218,6 @@
   "locks": [],
   "openPRs": [
     {
-      "number": 702,
-      "title": "data: 수집 2026-12-01 (Pickle · KB국민카드 신규 이벤트 16건)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-01-pickle3",
-      "createdAtKST": "2026-12-01 02:46",
-      "area": "1파일 · data/inbox/card-events 1",
-      "url": "https://github.com/uio412-source/my-website/pull/702",
-      "draft": false
-    },
-    {
       "number": 699,
       "title": "지정 외식 제휴·현장 할인을 대표 피킹률에서 제외",
       "agent": "ChatGPT",
@@ -4348,6 +4349,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 703,
+      "title": "fix(cards): 정리본보다 적던 8장 혜택 보완 + 검수·가이드 기록 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-1201",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T17:49:10Z",
+      "mergedAtKST": "2026-12-01 02:49",
+      "createdAt": "2026-11-30T17:47:30Z",
+      "createdAtKST": "2026-12-01 02:47",
+      "area": "9파일 · docs/ 4 · data/ 3 · hotels/ 1 외 1곳",
+      "files": 9,
+      "url": "https://github.com/uio412-source/my-website/pull/703"
+    },
+    {
+      "number": 702,
+      "title": "data: 수집 2026-12-01 (Pickle · KB국민카드 신규 이벤트 16건)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-12-01-pickle3",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T17:47:40Z",
+      "mergedAtKST": "2026-12-01 02:47",
+      "createdAt": "2026-11-30T17:46:28Z",
+      "createdAtKST": "2026-12-01 02:46",
+      "area": "1파일 · data/inbox/card-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/702"
+    },
     {
       "number": 701,
       "title": "data: 수집 2026-12-01 (Pickle · BC 페이북 18건·하얏트 4건)",
@@ -4823,20 +4852,6 @@
       "area": "2파일 · docs/ 1 · paymorevent/ 1",
       "files": 2,
       "url": "https://github.com/uio412-source/my-website/pull/664"
-    },
-    {
-      "number": 663,
-      "title": "fix(cards): NH농협카드 8장 혜택 원문 재작성 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-b2-nh",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:24:53Z",
-      "mergedAtKST": "2026-11-30 09:24",
-      "createdAt": "2026-11-30T00:24:47Z",
-      "createdAtKST": "2026-11-30 09:24",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/663"
     }
   ],
   "queue": {
