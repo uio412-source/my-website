@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-01 08:34 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-01 08:44 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,8 @@ _자동 생성 2026-12-01 08:34 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#721](https://github.com/uio412-source/my-website/pull/721) | Pickle | fix(cards): BC TOP가맹점 공통 적립을 카드 혜택·피킹률에서 제외 (The Gallery Ca… | 2026-12-01 08:41 | 10파일 · paymorevent/ 4 · docs/ 3 · tools/data 2 … | 머지 |
+| [#720](https://github.com/uio412-source/my-website/pull/720) | Pickle | chore(sync): A9 실적 구간 한도 수정 기록 (Pickle) | 2026-12-01 08:34 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#719](https://github.com/uio412-source/my-website/pull/719) | Pickle | fix(cards): '최대 N원'을 최저 실적 구간에 붙이던 피킹률 사고 수정 (이마트 신한카드 12.5… | 2026-12-01 08:29 | 10파일 · docs/ 3 · paymorevent/ 3 · tools/data 3 … | 머지 |
 | [#718](https://github.com/uio412-source/my-website/pull/718) | Grok | feat(cards): 피킹률 둘째 달 기준(혜택 결제 실적 제외) + 쿠폰형 전부 제외 + zgm liv… | 2026-12-01 08:26 | 17파일 · paymorevent/ 7 · docs/ 4 · tools/data 3 … | 머지 |
 | [#717](https://github.com/uio412-source/my-website/pull/717) | Pickle | chore(sync): 2026-12-01 Pickle 수집·검수 기록·현황판 갱신 | 2026-12-01 08:17 | 3파일 · data/ 2 · docs/ 1 | 머지 |
@@ -59,8 +61,6 @@ _자동 생성 2026-12-01 08:34 KST · `python tools/data/agent_sync.py` · 기�
 | [#698](https://github.com/uio412-source/my-website/pull/698) | ChatGPT | data(events): restore Lotte AmexShopping 11388 official det… | 2026-11-30 22:11 | 1파일 · data/inbox/card-events 1 | 머지 |
 | [#697](https://github.com/uio412-source/my-website/pull/697) | ChatGPT | data(cards): verify GOAT issuance end and annual rewards | 2026-11-30 22:09 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#696](https://github.com/uio412-source/my-website/pull/696) | ChatGPT | data: 넥슨 현대카드 UNLIMITED 발급 종료 및 실적 구분 | 2026-11-30 21:16 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#694](https://github.com/uio412-source/my-website/pull/694) | Pickle | chore(agents): Pickle 3차 수집·피킹률 기록 및 잠금 해제 동기화 (Pickle) | 2026-11-30 14:01 | 3파일 · data/ 2 · docs/ 1 | 머지 |
-| [#693](https://github.com/uio412-source/my-website/pull/693) | Pickle | feat(cards): 3차 수집 정리본 반영 피킹률 모델 갱신 1,093→1,109장 (Pickle) | 2026-11-30 13:56 | 3파일 · paymorevent/ 2 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -74,6 +74,8 @@ _지금 잠근 영역이 없습니다._
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
+| [#723](https://github.com/uio412-source/my-website/pull/723) | ChatGPT | `ai/chatgpt/fix-lotte-weekly-picki…` | 2026-12-01 08:43 | 13파일 · paymorevent/ 5 · tools/data 5 · … | fix(cards): 롯데 위클리 3종 동일 주 실적·월 통합한도 피킹률 정정 |
+| [#722](https://github.com/uio412-source/my-website/pull/722) | Grok | `ai/grok/picking-rental-conservati…` | 2026-12-01 08:41 | 11파일 · docs/ 4 · tools/data 3 · data/ 2… | fix(cards): 렌탈·자동납부 정액 피킹률 보수 기준 + 변환 시나리오 구간 한도 … |
 | [#699](https://github.com/uio412-source/my-website/pull/699) | ChatGPT | `ai/chatgpt/dining-picking` | 2026-11-30 23:41 | 5파일 · paymorevent/ 4 · tools/data 1 | 지정 외식 제휴·현장 할인을 대표 피킹률에서 제외 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
 | [#688](https://github.com/uio412-source/my-website/pull/688) | ChatGPT | `ai/chatgpt/fix-generated-picking-…` | 2026-11-30 13:08 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호 |
@@ -102,7 +104,7 @@ _지금 잠근 영역이 없습니다._
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #698 data(events): restore Lotte AmexS… | 2026-11-30 22:11 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #719 fix(cards): '최대 N원'을 최저 실적 구간에 붙이… | 2026-12-01 08:29 | 193건 |
+| Pickle | `data/agent-notes/pickle.json` | #721 fix(cards): BC TOP가맹점 공통 적립을 카드 혜… | 2026-12-01 08:41 | 193건 |
 | Grok | `data/agent-notes/grok.json` | #718 feat(cards): 피킹률 둘째 달 기준(혜택 결제 실적… | 2026-12-01 08:26 | 41건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)

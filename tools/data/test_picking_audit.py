@@ -14,10 +14,16 @@ class PickingAuditTest(unittest.TestCase):
     def options(self, **changes):
         return picking_options({"benefitSpendExcluded": True, "pickingScenarios": [{**self.base, **changes}]})
 
-    def test_matching_bill_in_legacy_scenario(self):
+    def test_recurring_flat_uses_spend_as_bill(self):
+        """자동납부 정액(렌탈·통신)도 청구액을 실적과 같은 금액으로 봄 (Ahn 결정 2026-12-01 08:38, 보수적 기준)"""
         result, = self.options()
-        self.assertEqual(result["spend"], 312_000)
-        self.assertAlmostEqual(result["value"], 12_000 / 312_000 * 100)
+        self.assertEqual(result["spend"], 600_000)
+        self.assertAlmostEqual(result["value"], 2.0)
+
+    def test_source_minimum_bill(self):
+        """원문에 최소 청구액이 있으면 그 금액(benefitSpend)을 할인 대상 결제로 씀"""
+        result, = self.options(benefitSpend=50_000)
+        self.assertEqual(result["spend"], 350_000)
 
     def test_verified_actual_total_has_precedence(self):
         result, = self.options(totalSpend=340_000)
@@ -160,3 +166,17 @@ class SecondMonthTest(unittest.TestCase):
         self.assertAlmostEqual(best["value"], 3.0)
         best, = picking_options({"pickingScenarios": [dict(s, totalSpend=None, benefitSpend=100_000)]})
         self.assertAlmostEqual(best["value"], 15_000 / 400_000 * 100)
+
+
+class RentalTierTest(unittest.TestCase):
+    def test_scenario_uses_tier_cap(self):
+        """'렌탈료 최대 3만원'은 가장 높은 구간 한도라 전월 30만원 구간에는 그 구간 한도(1만원)를 씀"""
+        from terms_to_plans import build_scenarios
+        card = {"benefits": [{"label": "렌탈료 할인", "valueType": "할인", "value": "최대 3만원",
+                              "conditions": ["렌탈료 3만원 이상 자동이체 시"],
+                              "tiers": [{"spend": 300_000, "cap": 10_000}, {"spend": 2_000_000, "cap": 30_000}]}]}
+        s = build_scenarios(card, [300_000])[0]
+        self.assertEqual(s["monthlyBenefit"], 10_000)
+        self.assertEqual(s["benefitSpend"], 30_000)
+        best, = picking_options({"pickingScenarios": [s]})
+        self.assertAlmostEqual(best["value"], 10_000 / 330_000 * 100)

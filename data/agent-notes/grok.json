@@ -1,7 +1,7 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-12-01T08:25:54+09:00",
+  "updatedAt": "2026-12-01T08:43:05+09:00",
   "lock": null,
   "runs": [
     {
@@ -211,6 +211,13 @@
       "kind": "rules",
       "pr": 718,
       "summary": "Ahn 결정(12/01 08:17) 피킹률 둘째 달 기준: 혜택받은 결제는 기본 실적 제외 → 혜택÷(실적+할인 대상 결제), 원문 예외는 picking-review benefitSpendIncluded(LIKIT 5종). 쿠폰형 정액 비율 무관 전부 제외, zgm living 구간 요율·카카오페이 체크 통합 2만원 한도 즉시 수정, CLUB SK 면세점 제외. 1,579장 재계산, 바뀐 카드 762장, 계산 1,106→1,092장, 5% 초과 167→45장. TS·Python·목록 차이 0, tests 17 OK (docs/picking-second-month-2026-12-01.md)",
+      "queueKeys": []
+    },
+    {
+      "at": "2026-12-01T08:43:05+09:00",
+      "kind": "rules",
+      "pr": 722,
+      "summary": "Ahn 결정(12/01 08:38) 렌탈 보수 기준: 렌탈·통신·구독·보험 등 자동납부 정액도 청구액 = 실적 금액(청구액 = 할인액 가정 폐지). 원문 월 최소 청구액이 있으면 benefitSpend(terms_to_plans MIN_BILL, 자동납부 줄만·건당 제외). #719(Pickle 구간 한도 정정)와 병합 후 재계산: 1,579장, 바뀐 카드 100장, 5% 초과 33→32장, TS·Python·목록 차이 0, tests 19 OK (docs/picking-rental-2026-12-01.md)",
       "queueKeys": []
     }
   ],
