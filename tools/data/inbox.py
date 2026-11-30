@@ -655,6 +655,12 @@ def merge(docs) -> None:
     # (official_hub·needs_review 처럼 사람이 정한 상태는 그대로 둡니다.)
     today_iso = today_date.isoformat()
     for o in events:
+        # 카드 DB가 나중에 들어오면 이벤트의 카드 연결(cardIds)이 비어 있게 됩니다.
+        # 배포할 때마다 이름으로 다시 연결해 '내 혜택'에서 그 카드의 이벤트가 보이도록 합니다.
+        if o.get("cardNames"):
+            ids = sorted({i for n in o["cardNames"] for i in card_ids.get((o.get("issuer"), norm(n)), [])})
+            if ids and ids != o.get("cardIds"):
+                o["cardIds"] = ids
         if o.get("status") not in ("active", "upcoming", "expired"):
             continue
         starts, ends = o.get("startsAt"), o.get("endsAt")
