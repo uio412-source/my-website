@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "suggestions": [
+    {
+      "id": "lotte-allmyshopping-overseas-npay-202611",
+      "cardId": "lotte-P11024-A11024",
+      "eventId": "lotte-202611-overseas-11man",
+      "brand": "Mastercard",
+      "startsAt": "2026-11-06",
+      "endsAt": "2026-12-31",
+      "thresholdWon": 800000,
+      "spendScope": "cumulative",
+      "eventReward": {"amount": 110000, "unit": "naver-pay-point"},
+      "cardBenefit": "내 카드 혜택: 해외 건당 5만원 이상이면 10% 청구할인. 전월 총실적 50만원 이상, 월 한도는 전월 지정 쇼핑액의 5%.",
+      "stacking": "confirmed",
+      "conditions": [
+        "롯데카드 행사 응모 필수. 해외 가맹점에서 현지통화로 직접 결제하세요. 원화 또는 국내 결제로 분류된 건은 행사에서 제외돼요.",
+        "행사 기간 중 원화 환산 적격 결제 합산 80만원이 기준이에요. 최고 구간만 본인당 1회 지급되며, 이미 채웠다면 포인트가 추가로 생기지 않아요.",
+        "카드 청구할인은 매출 접수월 기준이며 이번 달 남은 할인한도만큼 적용돼요. 무이자할부는 제외돼요."
+      ],
+      "feeText": "해외수수료 약 1.2%는 별도예요. 11만P는 수수료를 뺀 순혜택이 아니에요.",
+      "verifiedAt": "2026-11-30",
+      "sources": {
+        "card": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P11024-A11024.pdf",
+        "event": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11390"
+      },
+      "priority": 90
+    },
+    {
+      "id": "lotte-triptoloca-mastercard-overseas-npay-202611",
+      "cardId": "lotte-P14430-A14430",
+      "variantCardIds": ["lotte-P15667-A15667", "lotte-P15668-A15668", "lotte-P15669-A15669"],
+      "eventId": "lotte-202611-overseas-11man",
+      "supportingEventId": "lotte-trip-to-loca-2026",
+      "brand": "Mastercard",
+      "startsAt": "2026-11-06",
+      "endsAt": "2026-12-31",
+      "thresholdWon": 800000,
+      "spendScope": "cumulative",
+      "eventReward": {"amount": 110000, "unit": "naver-pay-point"},
+      "cardBenefit": "내 카드 혜택: 전월 실적 30만원 이상이면 해외 청구할인 3% (기본 2% 포함, 행사 기간 한도 없음).",
+      "stacking": "confirmed",
+      "conditions": [
+        "롯데카드 행사 응모 필수. 해외 가맹점에서 현지통화로 직접 결제하세요. 원화 또는 국내 결제로 분류된 건은 행사에서 제외돼요.",
+        "행사 기간 중 원화 환산 적격 결제 합산 80만원이 기준이에요. 최고 구간만 본인당 1회 지급되며, 이미 채웠다면 포인트가 추가로 생기지 않아요.",
+        "다른 결제일 할인과 Trip to 로카의 결제일 할인은 중복되지 않아요. 여기서 더하는 행사 보상은 결제일 할인이 아닌 네이버페이포인트예요."
+      ],
+      "feeText": "해외수수료 약 1.2%는 별도예요. 11만P는 수수료를 뺀 순혜택이 아니에요.",
+      "verifiedAt": "2026-11-30",
+      "sources": {
+        "card": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=8011",
+        "event": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11390"
+      },
+      "priority": 80
+    }
+  ]
+}
