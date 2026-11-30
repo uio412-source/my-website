@@ -115,6 +115,11 @@ def apply_verified_rules(cards: list[dict]) -> list[dict]:
            for card in out]
     review = load("picking-review.json")
     by_id = {card["id"]: i for i, card in enumerate(out)}
+    for cid, patch in review.get("cardOverrides", {}).items():
+        if cid not in by_id:
+            raise ValueError(f"picking-review.json: unknown card {cid}")
+        i = by_id[cid]
+        out[i] = {**out[i], **patch}
     for cid in review.get("benefitSpendExcluded", {}).get("cards", []):
         if cid in by_id:
             out[by_id[cid]] = {**out[by_id[cid]], "benefitSpendExcluded": True}
@@ -232,21 +237,32 @@ def reward_at_spend(r: dict, spend: float):
 def allocate_spending(plan: dict):
     if (
         not plan.get("verified") or not plan.get("exclusiveStreamsVerified")
-        or not plan.get("budget") or plan["budget"] <= 0 or plan.get("minimumSpend", 0) <= 0
+        or not math.isfinite(plan.get("budget") or 0) or (plan.get("budget") or 0) <= 0
+        or (plan.get("minimumSpend") or 0) <= 0
         or not plan.get("rules")
     ):
         return None
     groups = plan.get("groups") or []
     rules = plan.get("rules") or []
-    if any((not isinstance(g.get("cap"), (int, float)) or g["cap"] < 0) for g in groups):
+    if any((not isinstance(g.get("cap"), (int, float)) or not math.isfinite(g["cap"]) or g["cap"] < 0) for g in groups):
         return None
     for r in rules:
         if not isinstance(r.get("ratePercent"), (int, float)) or not (0 <= r["ratePercent"] <= 100):
             return None
-        if r.get("monthlyCap") is not None and (not isinstance(r["monthlyCap"], (int, float)) or r["monthlyCap"] < 0):
+        if r.get("monthlyCap") is not None and (not isinstance(r["monthlyCap"], (int, float)) or not math.isfinite(r["monthlyCap"]) or r["monthlyCap"] < 0):
             return None
         if any(not any(g["id"] == gid for g in groups) for gid in (r.get("groupIds") or [])):
             return None
+        cap = r.get("transactionCap")
+        if cap is not None and (not r.get("splitTransactionsVerified") or not math.isfinite(cap) or cap <= 0):
+            return None
+    if len({r["id"] for r in rules}) != len(rules) or len({g["id"] for g in groups}) != len(groups):
+        return None
+    streams = [{r["id"] for r in rules if g["id"] in (r.get("groupIds") or [])} for g in groups]
+    for i, left in enumerate(streams):
+        for right in streams[i + 1:]:
+            if left & right and not (left <= right or right <= left):
+                return None
     caps = {g["id"]: g["cap"] for g in groups}
     remaining = plan["budget"]
     extra = 0.0
@@ -485,7 +501,8 @@ def audit(cards: list[dict], terms: dict, detail: bool):
                                        "kind": o.get("kind"), "cap": rated_cap})
 
         # A4 요율 일부만 있고 모델 미완성
-        if rates and not card.get("rewardModelComplete") and not card.get("rewardCoveragePending"):
+        if (rates and not card.get("rewardModelComplete") and not card.get("rewardCoveragePending")
+                and not any(o["kind"] == "plan" for o in options)):
             findings["A4"].append({"id": cid, "name": card["name"], "rates": len(rates),
                                    "picking": round(best(options)["value"], 2) if options else None,
                                    "benefits": len(card.get("benefits") or [])})
