@@ -1,0 +1,188 @@
+{
+  "type": "card-terms",
+  "issuer": "카카오뱅크",
+  "collectedAt": "2026-11-30",
+  "collector": "Grok",
+  "cards": [
+    {
+      "cardId": "internet-0",
+      "queueKey": "internet-0",
+      "name": "프렌즈 체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.kakaobank.com/products/checkcard",
+      "termsUrl": null,
+      "docDate": "2026-09-01",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": null,
+      "spendExclusions": [],
+      "benefitExclusions": [
+        "대학(대학원) 등록금",
+        "각종 수수료 및 이자",
+        "상품권·기프티콘·선불카드·선불전자지급수단 구매/충전",
+        "선물하기(상품권 업종)",
+        "정부지원금",
+        "사회보험료",
+        "제세공과금(국세·지방세·아파트관리비·도시가스/전기/상하수도 요금 등)",
+        "교통카드/RF 유통기관 이용금액",
+        "연체료",
+        "결제취소금액"
+      ],
+      "benefits": [
+        {
+          "label": "기본 캐시백",
+          "place": "국내·해외 가맹점",
+          "value": "0.2%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": null,
+          "conditions": [
+            "매월 1일~말일 이용분을 다음 달 10일 결제계좌 입금"
+          ]
+        },
+        {
+          "label": "주말 추가 캐시백",
+          "place": "국내·해외 가맹점(주말·공휴일, 국내일자 기준)",
+          "value": "0.2%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": null,
+          "conditions": [
+            "기본 0.2%에 더해 추가 제공(합계 0.4%)"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "internet-2",
+      "queueKey": "internet-2",
+      "name": "개인사업자 체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.kakaobank.com/products/sohoCheckCard",
+      "termsUrl": null,
+      "docDate": "2026-09-08",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월 1일~말일",
+      "spendExclusions": [
+        "대학(대학원) 등록금",
+        "각종 수수료 및 이자",
+        "상품권·기프티콘·선불카드·선불전자지급수단 구매/충전",
+        "선물하기(상품권 업종)",
+        "정부지원금",
+        "사회보험료",
+        "제세공과금(국세·지방세·아파트관리비·도시가스/전기/상하수도 요금 등)",
+        "교통카드/RF 유통기관 이용금액",
+        "연체료",
+        "결제취소금액"
+      ],
+      "benefitExclusions": [
+        "대학(대학원) 등록금",
+        "각종 수수료 및 이자",
+        "상품권·기프티콘·선불카드·선불전자지급수단 구매/충전",
+        "선물하기(상품권 업종)",
+        "정부지원금",
+        "사회보험료",
+        "제세공과금(국세·지방세·아파트관리비·도시가스/전기/상하수도 요금 등)",
+        "교통카드/RF 유통기관 이용금액",
+        "연체료",
+        "결제취소금액"
+      ],
+      "benefits": [
+        {
+          "label": "생활업종",
+          "place": "음식점·주점·카페·베이커리, 온라인 간편결제(카카오페이·네이버페이·쿠페이·PAYCO·스마일페이·SK페이·SSG페이·배민페이)",
+          "value": "0.3%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "tiers": [
+            {
+              "spend": 0,
+              "cap": 10000
+            },
+            {
+              "spend": 500000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "cap": 10000,
+          "capScope": "월",
+          "shared": "월 통합 캐시백 한도",
+          "limits": null,
+          "conditions": [
+            "백화점·할인점·쇼핑몰·공항·호텔 등 입점 임대매장 제외",
+            "간편결제는 온라인 국내 거래만(QR·바코드·NFC 제외)"
+          ]
+        },
+        {
+          "label": "사업업종",
+          "place": "대형마트(이마트·트레이더스·홈플러스·롯데마트·하나로마트·배민상회), 주유·LPG, 통신, 렌탈/위생, 해외",
+          "value": "3%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "tiers": [
+            {
+              "spend": 0,
+              "cap": 10000
+            },
+            {
+              "spend": 500000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "cap": 10000,
+          "capScope": "월",
+          "shared": "월 통합 캐시백 한도",
+          "limits": "월 통합 한도 1만~5만원(전월실적별)",
+          "conditions": [
+            "대형마트: 온라인·상품권·임대매장·SSM 제외",
+            "통신: SKT·KT·LGU+ 자동결제 등록 건만(알뜰폰 제외)",
+            "렌탈/위생: 코웨이·쿠쿠·청호나이스·SK매직·웰스·세스코 자동결제, PG 제외",
+            "해외 온/오프라인 모두 포함",
+            "중복 시 유리한 혜택 1건만 적용"
+          ]
+        }
+      ]
+    }
+  ]
+}

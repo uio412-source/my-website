@@ -1,0 +1,1400 @@
+{
+  "type": "card-terms",
+  "issuer": "수협은행",
+  "collectedAt": "2026-11-30",
+  "collector": "Grok",
+  "cards": [
+    {
+      "cardId": "suhyup-956",
+      "queueKey": "suhyup-956",
+      "name": "The Aureum(더 아우름) 카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://m.suhyup-bank.com/ib20/mnu/WBK00613",
+      "termsUrl": null,
+      "docDate": "2026-11-20",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 190000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 200000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": "전월 1일~말일 국내 가맹점(온라인 포함) 일시불·할부 승인금액",
+      "grace": "신규 발급일~다음 달 말일은 50만~100만원 구간 혜택",
+      "spendExclusions": [
+        "할인받은 이용금액",
+        "장기카드대출(카드론)",
+        "단기카드대출(현금서비스)",
+        "각종 수수료·이자·연체료",
+        "연회비",
+        "제세공과금(국세·지방세·4대보험·과태료 등)",
+        "도시가스·전기·수도요금",
+        "아파트관리비",
+        "TV수신료",
+        "LH토지공사 임대료",
+        "기프트카드·선불카드·상품권·선불전자지급수단 구매·충전",
+        "유치원업종",
+        "초중고 학교납입금",
+        "대학(원)등록금",
+        "RF교통요금",
+        "해외가맹점 이용금액",
+        "무이자할부(부분 무이자 포함)",
+        "문자알림서비스 수수료",
+        "거래취소금액",
+        "포인트사용액"
+      ],
+      "benefitExclusions": [
+        "무이자할부(부분 무이자 포함)",
+        "기프트카드·선불카드·상품권·선불전자지급수단 구매·충전",
+        "PG·간편결제 전용가맹점으로 분류된 결제"
+      ],
+      "benefits": [
+        {
+          "label": "바우처",
+          "place": "호텔다이닝 20만원·롯데/신세계 상품권 20만원·신라면세점 선불카드 20만원·골프 20만원 중 택1",
+          "value": "20만원",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "연 1회, 연회비 납부 후",
+          "conditions": [
+            "1차년도 신청기간 내 국내 100만원 이상",
+            "2차년도부터 전년도 1,200만원 이상",
+            "골프는 18홀 이상 국내 골프장 20만원 이상 결제"
+          ]
+        },
+        {
+          "label": "건강 패키지",
+          "place": "병원·한의원·약국·동물병원, 교보문고·영풍문고·알라딘·예스24, 티켓링크·인터파크·예스24 공연, 롯데시네마·CGV·메가박스, 음식점·커피전문점",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 45000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "라이프스타일 통합 한도",
+          "limits": null,
+          "conditions": [
+            "택1 패키지 업종 5% 청구할인, 매월 변경 가능",
+            "건당 1만원 이상·1일 1회"
+          ]
+        },
+        {
+          "label": "생활 패키지",
+          "place": "주유소(LPG 포함)·학원·음식점·커피전문점",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 45000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "라이프스타일 통합 한도",
+          "limits": null,
+          "conditions": [
+            "택1 패키지 업종 5% 청구할인, 매월 변경 가능",
+            "건당 1만원 이상·1일 1회"
+          ]
+        },
+        {
+          "label": "쇼핑 패키지",
+          "place": "쿠팡·G마켓·옥션·SSG.COM·마켓컬리, 이마트·트레이더스·롯데마트·롯데마트맥스·홈플러스·농협하나로마트(오프라인), 슈퍼마켓, 음식점·커피전문점",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 45000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "라이프스타일 통합 한도",
+          "limits": null,
+          "conditions": [
+            "택1 패키지 업종 5% 청구할인, 매월 변경 가능",
+            "건당 1만원 이상·1일 1회"
+          ]
+        },
+        {
+          "label": "여행 패키지",
+          "place": "해외 이용금액·항공업종·음식점·커피전문점",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 45000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "라이프스타일 통합 한도",
+          "limits": null,
+          "conditions": [
+            "택1 패키지 업종 5% 청구할인, 매월 변경 가능",
+            "건당 1만원 이상·1일 1회"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "suhyup-809",
+      "queueKey": "suhyup-809",
+      "name": "Real? Real! 2 카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://m.suhyup-bank.com/ib20/mnu/WBK00347",
+      "termsUrl": null,
+      "docDate": "2026-05-20",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 10000
+        },
+        {
+          "brand": "UnionPay",
+          "amount": 10000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 12000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "UnionPay",
+        "Mastercard"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내 가맹점(온라인 포함) 승인금액, 가족카드 별도",
+      "spendExclusions": [
+        "아파트관리비",
+        "대학교·대학원 등록금",
+        "후불교통요금",
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "제세공과금(국세·지방세·4대보험료·과태료 등)",
+        "상품권(선불카드·기프트카드 등) 구매·충전",
+        "매출취소금액",
+        "LH토지공사 임대료",
+        "초중고교 학부모 부담금",
+        "무이자할부(부분 무이자 포함)",
+        "다른카드 매출",
+        "해외가맹점 이용금액",
+        "신차구매(국산·외제차)",
+        "도시가스요금",
+        "전기요금",
+        "이자",
+        "연회비",
+        "각종 수수료"
+      ],
+      "benefitExclusions": [
+        "아파트관리비",
+        "대학교·대학원 등록금",
+        "후불교통요금",
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "제세공과금(국세·지방세·4대보험료·과태료 등)",
+        "상품권(선불카드·기프트카드 등) 구매·충전",
+        "매출취소금액",
+        "LH토지공사 임대료",
+        "초중고교 학부모 부담금",
+        "무이자할부(부분 무이자 포함)",
+        "다른카드 매출",
+        "해외가맹점 이용금액",
+        "신차구매(국산·외제차)",
+        "도시가스요금",
+        "전기요금",
+        "이자",
+        "연회비",
+        "각종 수수료",
+        "무이자할부 이용금액(청구할인·캐시백 제외)"
+      ],
+      "benefits": [
+        {
+          "label": "기본 할인",
+          "place": "국내 가맹점",
+          "value": "0.7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": null,
+          "limits": "한도 없음, 수협은행 결제 30만 0.7%·70만 1.0%",
+          "conditions": [
+            "다른 은행 결제계좌는 0.5%",
+            "유이자할부는 1개월차 전액 할인"
+          ]
+        },
+        {
+          "label": "특별 할인",
+          "place": "이마트·홈플러스·롯데마트(오프라인), 스타벅스·커피빈·폴바셋·투썸·이디야·엔제리너스, 쿠팡·티몬·롯데홈쇼핑·11번가·옥션·G마켓, 배달의민족·요기요, 롯데시네마·CGV·메가박스",
+          "value": "1.5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": null,
+          "limits": "한도 없음, 수협은행 결제계좌만",
+          "conditions": [
+            "기본 할인과 중복 안 됨",
+            "온라인몰·상품권·SSM·입점매장 제외(마트)"
+          ]
+        },
+        {
+          "label": "금융 우대",
+          "place": "수협·타행 전자금융 이체수수료, 자동화기기 현금인출수수료",
+          "value": "면제",
+          "valueType": "면제",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": null,
+          "conditions": [
+            "제휴 자동화기기 제외"
+          ]
+        },
+        {
+          "label": "무이자할부",
+          "place": "국내 가맹점",
+          "value": "2~3개월",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": null,
+          "conditions": [
+            "건당 5만원 이상"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "suhyup-236",
+      "queueKey": "suhyup-236",
+      "name": "S1카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://m.suhyup-bank.com/ib20/mnu/WBK00333",
+      "termsUrl": null,
+      "docDate": "2026-06-11",
+      "annualFee": [
+        {
+          "brand": "UnionPay",
+          "amount": 10000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 12000
+        }
+      ],
+      "brands": [
+        "UnionPay",
+        "Mastercard"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 승인실적(가족카드 합산)",
+      "grace": "신규 발급일~익월 말일 실적 미달에도 한도 3천원",
+      "spendExclusions": [
+        "제세공과금",
+        "교통카드 이용액",
+        "상품권 구매",
+        "할인 원매출금액"
+      ],
+      "benefitExclusions": [
+        "상품권 구매",
+        "입점 식당 등 업종이 다른 가맹점"
+      ],
+      "benefits": [
+        {
+          "label": "마트",
+          "place": "마트·슈퍼·편의점 업종(오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "외식",
+          "place": "음식점·패스트푸드·커피전문점·주점(유흥·단란 제외)·제과점(오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "쇼핑",
+          "place": "백화점·면세점·홈쇼핑·온라인쇼핑(온·오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "여가",
+          "place": "골프장·골프연습장·스포츠센터·놀이공원·영화관·여행사·숙박·항공사·철도·여객선·해외가맹점(온·오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "교육",
+          "place": "학원(온라인 강의 제외)(오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "의료",
+          "place": "병원(동물병원 제외)·의원·한의원·약국·산후조리원(오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "주유",
+          "place": "주유소·가스충전소(오프라인)",
+          "value": "리터당 60원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원",
+            "SK주유소 휘발유 고시가 기준"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "suhyup-786",
+      "queueKey": "suhyup-786",
+      "name": "휴먼라이프 S1 수협카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://m.suhyup-bank.com/ib20/mnu/WBK00312",
+      "termsUrl": null,
+      "docDate": "2026-06-11",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 10000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 12000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 승인실적(가족카드 합산)",
+      "grace": "신규 발급일~익월 말일 실적 미달에도 한도 3천원",
+      "spendExclusions": [
+        "제세공과금",
+        "교통카드 이용액",
+        "상품권 구매",
+        "할인 원매출금액"
+      ],
+      "benefitExclusions": [
+        "상품권 구매",
+        "입점 식당 등 업종이 다른 가맹점"
+      ],
+      "benefits": [
+        {
+          "label": "마트",
+          "place": "마트·슈퍼·편의점 업종(오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "외식",
+          "place": "음식점·패스트푸드·커피전문점·주점(유흥·단란 제외)·제과점(오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "쇼핑",
+          "place": "백화점·면세점·홈쇼핑·온라인쇼핑(온·오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "여가",
+          "place": "골프장·골프연습장·스포츠센터·놀이공원·영화관·여행사·숙박·항공사·철도·여객선·해외가맹점(온·오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "교육",
+          "place": "학원(온라인 강의 제외)(오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "의료",
+          "place": "병원(동물병원 제외)·의원·한의원·약국·산후조리원(오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "주유",
+          "place": "주유소·가스충전소(오프라인)",
+          "value": "리터당 60원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원",
+            "SK주유소 휘발유 고시가 기준"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "suhyup-802",
+      "queueKey": "suhyup-802",
+      "name": "찐카드(ZZIN CARD)",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://m.suhyup-bank.com/ib20/mnu/WBK00339",
+      "termsUrl": null,
+      "docDate": "2026-05-20",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 15000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 17000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내 가맹점(온라인 포함) 승인금액",
+      "spendExclusions": [
+        "아파트관리비",
+        "대학교(대학원) 등록금",
+        "후불교통",
+        "단기·장기카드대출",
+        "제세공과금",
+        "상품권(선불·기프트카드) 구매·충전",
+        "해외가맹점 이용금액",
+        "할인받은 원매출금액",
+        "이자",
+        "연회비",
+        "각종 수수료",
+        "매출취소금액",
+        "LH토지공사 임대료",
+        "초중고교 학부모부담금",
+        "무이자할부(부분 무이자 포함)",
+        "다른카드 매출",
+        "신차구매(국산·외제차)",
+        "도시가스요금"
+      ],
+      "benefitExclusions": [
+        "아파트관리비",
+        "대학교(대학원) 등록금",
+        "후불교통",
+        "단기·장기카드대출",
+        "제세공과금",
+        "상품권(선불·기프트카드) 구매·충전",
+        "해외가맹점 이용금액",
+        "할인받은 원매출금액",
+        "이자",
+        "연회비",
+        "각종 수수료",
+        "매출취소금액",
+        "건당 5천원 미만 결제"
+      ],
+      "benefits": [
+        {
+          "label": "커피",
+          "place": "스타벅스·폴바셋·투썸플레이스·엔제리너스·이디야",
+          "value": "50%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "limits": "전월 50만원↑ 70%",
+          "conditions": [
+            "건당 5천원 이상",
+            "상품권·선불카드 충전 제외"
+          ]
+        },
+        {
+          "label": "병원",
+          "place": "병원·의원·한의원·동물병원·약국",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "전월 50만원↑ 10%(한도 동일)",
+          "conditions": [
+            "건당 5천원 이상"
+          ]
+        },
+        {
+          "label": "소셜·배달",
+          "place": "쿠팡·티몬·위메프·배달의민족·요기요",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "전월 50만원↑ 10%(한도 동일)",
+          "conditions": [
+            "건당 5천원 이상"
+          ]
+        },
+        {
+          "label": "디지털 구독",
+          "place": "넷플릭스·유튜브프리미엄 정기결제(월 1건)",
+          "value": "20%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "limits": "전월 50만원↑ 30%",
+          "conditions": [
+            "공식 홈페이지·앱 직접 신청 정기결제"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "suhyup-910",
+      "queueKey": "suhyup-910",
+      "name": "樂SEA(락시)",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://m.suhyup-bank.com/ib20/mnu/WBK00497",
+      "termsUrl": null,
+      "docDate": "2026-06-08",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 22000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": "전월 1일~말일 국내 가맹점(온라인 포함) 일시불·할부 승인금액",
+      "spendExclusions": [
+        "할인받은 이용금액(승선비·주유·편의점)",
+        "단기·장기카드대출",
+        "각종 수수료·이자·연체료",
+        "연회비",
+        "제세공과금",
+        "도시가스·전기·수도요금",
+        "아파트관리비",
+        "LH토지공사 임대료",
+        "기프트카드·선불카드·상품권·선불전자지급수단 구매·충전",
+        "초중고 학교납입금",
+        "대학(원)등록금",
+        "후불대중교통요금",
+        "해외가맹점 이용금액",
+        "무이자할부(부분 무이자 포함)",
+        "문자알림서비스 수수료",
+        "거래취소금액",
+        "포인트사용액"
+      ],
+      "benefitExclusions": [
+        "무이자할부(부분 무이자 포함)",
+        "기프트카드·선불카드·상품권·선불전자지급수단 구매·충전",
+        "PG·일부 간편결제 결제"
+      ],
+      "benefits": [
+        {
+          "label": "승선비",
+          "place": "'어신' 모바일 앱 승선 결제",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 20000
+            },
+            {
+              "spend": 700000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "월 통합 한도",
+          "limits": "통합 1일 1회·월 2회",
+          "conditions": []
+        },
+        {
+          "label": "낚시용품(온라인)",
+          "place": "JSCOMPANY·베리잼·루디프로젝트 공식 홈페이지",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "실적·한도 없음",
+          "conditions": []
+        },
+        {
+          "label": "낚시용품",
+          "place": "어신 앱, 베리잼 용인·부산점·제주낚시·피싱그룹 만어·코러낚시·에프마켓 등 공식 매장",
+          "value": "2%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "실적·한도 없음",
+          "conditions": [
+            "백화점·아울렛·스마트스토어 입점 매장 제외"
+          ]
+        },
+        {
+          "label": "주유",
+          "place": "주유소(LPG 포함)",
+          "value": "리터당 60원",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 20000
+            },
+            {
+              "spend": 700000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "월 통합 한도",
+          "limits": "통합 1일 1회·월 2회, 회당 10만원",
+          "conditions": [
+            "SK에너지 휘발유 고시가 기준"
+          ]
+        },
+        {
+          "label": "편의점",
+          "place": "GS25·CU·세븐일레븐",
+          "value": "1,000원",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 20000
+            },
+            {
+              "spend": 700000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "월 통합 한도",
+          "limits": "통합 1일 1회·월 2회",
+          "conditions": [
+            "건당 1만원 이상"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "suhyup-806",
+      "queueKey": "suhyup-806",
+      "name": "Real Zero 체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://m.suhyup-bank.com/ib20/mnu/WBK00340",
+      "termsUrl": null,
+      "docDate": "2026-06-01",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "금융 우대",
+          "place": "수협·타행 전자금융(인터넷·텔레·스마트폰뱅킹) 이체수수료",
+          "value": "면제",
+          "valueType": "면제",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": null,
+          "conditions": []
+        },
+        {
+          "label": "금융 우대",
+          "place": "수협·타행 자동화기기 현금인출수수료",
+          "value": "면제",
+          "valueType": "면제",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": null,
+          "conditions": [
+            "제휴 자동화기기 제외"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "suhyup-362",
+      "queueKey": "suhyup-362",
+      "name": "S2 개인체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://m.suhyup-bank.com/ib20/mnu/WBK00437",
+      "termsUrl": null,
+      "docDate": "2026-05-21",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "기본 할인",
+          "place": "국내 가맹점(평일)",
+          "value": "0.2%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "월 할인대상 300만원까지",
+          "conditions": [
+            "건당 2만원 이상",
+            "다음 영업일 결제계좌 입금"
+          ]
+        },
+        {
+          "label": "주말 할인",
+          "place": "국내 가맹점(주말·공휴일)",
+          "value": "0.3%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "월 할인대상 300만원까지",
+          "conditions": [
+            "건당 2만원 이상"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "suhyup-935",
+      "queueKey": "suhyup-935",
+      "name": "쏠쏠해 체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://m.suhyup-bank.com/ib20/mnu/WBK00527",
+      "termsUrl": null,
+      "docDate": "2026-10-21",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": null,
+      "spendExclusions": [],
+      "benefitExclusions": [
+        "각종 수수료·이자·연체료",
+        "제세공과금(우편요금·공공기관 가맹점·과태료 포함)",
+        "도시가스·전기·수도요금·TV수신료",
+        "LH토지공사 임대료",
+        "기프트카드·선불카드·상품권·선불전자지급수단 구매·충전",
+        "초중고 학교납입금",
+        "대학(원)등록금",
+        "RF교통요금",
+        "포인트사용액",
+        "문자알림서비스 수수료",
+        "거래취소금액"
+      ],
+      "benefits": [
+        {
+          "label": "국내 캐시백",
+          "place": "국내 가맹점(평일)",
+          "value": "0.1%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "실적·한도 없음, 주말·공휴일 0.2%",
+          "conditions": []
+        },
+        {
+          "label": "해외 캐시백",
+          "place": "해외 가맹점",
+          "value": "0.1%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "실적·한도 없음",
+          "conditions": []
+        },
+        {
+          "label": "관리비",
+          "place": "아파트관리비",
+          "value": "0.1%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "실적·한도 없음",
+          "conditions": [
+            "국내·해외 캐시백과 중복 안 됨"
+          ]
+        }
+      ]
+    }
+  ]
+}

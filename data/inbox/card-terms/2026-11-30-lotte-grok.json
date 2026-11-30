@@ -1,0 +1,150 @@
+{
+  "type": "card-terms",
+  "issuer": "롯데카드",
+  "collectedAt": "2026-11-30",
+  "collector": "Grok",
+  "cards": [
+    {
+      "cardId": null,
+      "queueKey": "lotte-P14005-A14005",
+      "name": "후불하이패스 통행료 전용 롯데카드Ⅱ",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14005-A14005",
+      "termsUrl": null,
+      "docDate": "2025-10-21",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 2000
+        }
+      ],
+      "brands": [
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": null,
+      "spendExclusions": [],
+      "benefitExclusions": [
+        "일반 가맹점 결제·현금서비스 불가(통행료 전용)",
+        "L.POINT 적립 없음"
+      ],
+      "benefits": [
+        {
+          "label": "통행료",
+          "place": "하이패스 단말기 설치 유료도로(고속도로) 평일 출퇴근 시간대 통행료",
+          "value": "도로공사 기준",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "한국도로공사 정책에 따름",
+          "conditions": [
+            "롯데 신용카드 소지 회원만 발급",
+            "1일~말일 이용분을 다음 달 2영업일 접수"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": null,
+      "queueKey": "lotte-P11198-A11198",
+      "name": "개인택시 운송사업자 롯데카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P11198-A11198",
+      "termsUrl": null,
+      "docDate": "2025-06-20",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 0
+        },
+        {
+          "brand": "국내전용",
+          "amount": 0
+        },
+        {
+          "brand": "American Express",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용",
+        "American Express"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "지난달 1일~말일 일시불·할부 이용금액",
+      "grace": "카드 사용등록 월 포함 2개월간 실적 무관 외식 할인",
+      "spendExclusions": [
+        "E1 충전소 적립 매출",
+        "외식업종 할인 매출"
+      ],
+      "benefitExclusions": [
+        "L.POINT 적립 없음(롯데카드 제공분)"
+      ],
+      "benefits": [
+        {
+          "label": "충전소",
+          "place": "E1 충전소",
+          "value": "2%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "E1오렌지포인트, 적립 한도 없음",
+          "conditions": []
+        },
+        {
+          "label": "외식",
+          "place": "롯데카드 외식업종 등록 가맹점(11~14시 결제)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "한도 내 횟수 제한 없음",
+          "conditions": []
+        },
+        {
+          "label": "유가보조금",
+          "place": "택시 유류세 면세·유가보조금(LPG 충전)",
+          "value": "정부 기준",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "복수카드 합산 1일 4회",
+          "conditions": [
+            "카드대금 청구 시 차감"
+          ]
+        },
+        {
+          "label": "롯데백화점",
+          "place": "롯데백화점(세일·식당·슈퍼·가전·임대매장 제외)",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "e-쿠폰 월 2매",
+          "conditions": [
+            "직전 6개월 롯데백화점 30만원 이상 이용 회원"
+          ]
+        },
+        {
+          "label": "롯데면세점",
+          "place": "롯데면세점(일부 품목·인터넷점 제외)",
+          "value": "5~10%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "현장 할인, 지점별 상이",
+          "conditions": []
+        }
+      ]
+    }
+  ]
+}
