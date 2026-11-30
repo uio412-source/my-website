@@ -1,0 +1,31 @@
+{
+  "type": "card-events",
+  "issuer": "롯데카드",
+  "collectedAt": "2026-12-01",
+  "collector": "Grok",
+  "listUrls": [
+    "https://www.lottecard.co.kr/app/LPBNFDA_V100.lc"
+  ],
+  "events": [
+    {
+      "id": "lotte-202612-visa-grab-travelpass-11427",
+      "kind": "card",
+      "entryRequired": false,
+      "cards": [],
+      "conditions": [
+        "롯데 Visa 개인 신용카드(법인·선불 제외)",
+        "Grab 앱 구독 메뉴에서 국가 선택 후 프로모션 코드 LotteVisa 입력, 결제수단에 롯데 Visa 카드 등록",
+        "트래블패스는 발급 후 4주 유효, 국가당 기간 내 1회",
+        "쿠폰 소진 시 조기 종료"
+      ],
+      "cashbackAmount": null,
+      "channel": "카드사 공식",
+      "title": "동남아 여행을 더 스마트하게! Visa로 Grab 할인 혜택 받으세요!",
+      "summary": "그랩 트래블패스 무료 쿠폰(코드 LotteVisa)",
+      "category": "해외/여행",
+      "startsAt": "2026-12-01",
+      "endsAt": "2027-11-30",
+      "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11427"
+    }
+  ]
+}
