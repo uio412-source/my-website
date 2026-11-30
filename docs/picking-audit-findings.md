@@ -224,3 +224,7 @@ KB국민 적용처 문장 22줄 → 14줄.
 ## 카드 DB 혜택이 정리본보다 적던 하나카드 8장 (2026-11-30, Pickle)
 
 `hana-18704` 나라사랑 체크(20줄), `hana-4985` 1Q ALL in(14줄), `hana-2572` CLUB SK(14줄), `hana-10120` CLUB Primus Skypass(14줄), `hana-5471`·`hana-15428`·`hana-10209` Young Hana 체크 3종(각 12줄), `hana-8554` #tag1 Navy(11줄).
+
+## 카드 DB 혜택이 정리본보다 적던 현대·SC카드 8장 (2026-11-30, Pickle)
+
+`hyundai-to` the Orange(15줄), `sc-6295` the Red Stripe Edition2(12줄), `hyundai-smekkobp` 카카오뱅크 BUSINESS PRIME(12줄), `sc-6296` the Red(11줄), `hyundai-spmmb` MY BUSINESS Summit(11줄), `hyundai-mcje2` The CJ M Edition2(11줄), `hyundai-tbe4` the Black(9줄), `hyundai-hmhcp` Mobility Platinum(10줄).
