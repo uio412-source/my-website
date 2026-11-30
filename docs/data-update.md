@@ -606,6 +606,7 @@ cards: kb-09246 부터 · brandPrograms: lotte-visa-platinum 부터
 2. **수수료 면제(`feeWaiver`)는 적립률에 섞지 않기**: `rewardUnits`는 안내문의 적립·할인률만, 면제는 `feeWaiver`(rate·minimumSpend·공식 원문 URL·note·verified)로. 면제는 `verified`이고 `feeWaiver.minimumSpend <= 요율 minimumSpend`일 때만 더해집니다.
 3. **`rewardRates` 일부 + `rewardModelComplete` 없이 두지 않기**: 한도가 걸린 요율이 있는데 완성 표시가 없으면 피킹률이 비거나 낮은 기본률만 나옵니다. 다 채웠으면 `true`, 아직이면 `rewardCoveragePending: true` + `rewardCoverageNote`.
 4. **통합 한도를 영역별로 더하지 않기**: `shared`가 있는 카드(예: 생활 통합 월 1만원)는 `picking-review.json`의 `plans`로 배분합니다. `terms_to_rules.py`는 통합 한도·건당/횟수 제한 카드를 자동 변환에서 뺍니다.
+   - **통합한도는 적용 서비스 단위로 이름을 구분합니다.** 같은 카드에 ‘월간 통합 할인 한도’ 표가 두 개여도 대상과 실적표가 다르면 각각의 `shared`를 둡니다. iM뱅크 부자되세요 홈쇼핑(신용)은 홈쇼핑 6곳 각각 월 5만원/별도 합계 30만원(전월 20만원, 건당 5만원부터)과 생활 전체 월 1만·2만·3만원(전월 30만·70만·150만원)을 분리합니다. 홈쇼핑 이용액은 전액 실적 밖, 적격 커피·베이커리는 공식 국내 실적 제외 목록에 없으므로 실적 안에서 계산합니다. 패밀리레스토랑·영화를 대표율에서 빼도 원문상 같은 생활 한도에서 차감된다는 사실은 상세에 남깁니다. 다른 발급사나 체크 버전에 복사하지 않습니다.
 5. **5% 초과는 근거와 함께**: 한도 없는 5% 초과, 캡을 다 채우는 비현실적 가정 금지. 5%를 넘으면 한도·구간·실적 조건을 `note`/`calculationValidation.evidence`에 적습니다.
 6. **바꾼 뒤 전수 검사**: `python3 tools/data/picking_audit.py` → 새 A1·A2·A3가 없어야 합니다. 요약은 `docs/picking-audit.md`에 남깁니다.
 

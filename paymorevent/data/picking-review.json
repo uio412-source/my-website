@@ -1,5 +1,466 @@
 {
   "cardOverrides": {
+    "im-311621": {
+      "spendingPlans": [
+        {
+          "label": "전월 국내 실적 20만원 · 홈쇼핑과 생활 한도 분리",
+          "minimumSpend": 200000,
+          "budget": 200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "home",
+              "cap": 300000
+            }
+          ],
+          "rules": [
+            {
+              "id": "home-0",
+              "label": "CJ오쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "home-1",
+              "label": "GS홈쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "home-2",
+              "label": "현대홈쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "home-3",
+              "label": "롯데홈쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "home-4",
+              "label": "홈앤쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "home-5",
+              "label": "NS쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            }
+          ],
+          "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+          "notes": [
+            "홈쇼핑은 월 총 30만원이며 6곳 각각 5만원까지만 할인. 건당 5만원 이상 실제 주문을 전제로 합니다.",
+            "생활 할인 한도는 홈쇼핑과 분리됩니다. 패밀리레스토랑·영화는 비교 피킹률에 넣지 않되 생활 한도를 함께 사용합니다. 연회비·최초 유예 제외."
+          ]
+        },
+        {
+          "label": "전월 국내 실적 30만원 · 홈쇼핑과 생활 한도 분리",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "home",
+              "cap": 300000
+            },
+            {
+              "id": "life",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "home-0",
+              "label": "CJ오쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "home-1",
+              "label": "GS홈쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "home-2",
+              "label": "현대홈쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "home-3",
+              "label": "롯데홈쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "home-4",
+              "label": "홈앤쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "home-5",
+              "label": "NS쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "coffee",
+              "label": "커피 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": false,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "서비스 제공 조건의 전월 국내 실적 제외 목록에 이 적격 생활 결제는 없음. 같은 생활 통합한도를 함께 사용."
+            },
+            {
+              "id": "bakery",
+              "label": "베이커리 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": false,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "서비스 제공 조건의 전월 국내 실적 제외 목록에 이 적격 생활 결제는 없음. 같은 생활 통합한도를 함께 사용."
+            }
+          ],
+          "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+          "notes": [
+            "홈쇼핑은 월 총 30만원이며 6곳 각각 5만원까지만 할인. 건당 5만원 이상 실제 주문을 전제로 합니다.",
+            "생활 할인 한도는 홈쇼핑과 분리됩니다. 패밀리레스토랑·영화는 비교 피킹률에 넣지 않되 생활 한도를 함께 사용합니다. 연회비·최초 유예 제외."
+          ]
+        },
+        {
+          "label": "전월 국내 실적 70만원 · 홈쇼핑과 생활 한도 분리",
+          "minimumSpend": 700000,
+          "budget": 700000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "home",
+              "cap": 300000
+            },
+            {
+              "id": "life",
+              "cap": 20000
+            }
+          ],
+          "rules": [
+            {
+              "id": "home-0",
+              "label": "CJ오쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "home-1",
+              "label": "GS홈쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "home-2",
+              "label": "현대홈쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "home-3",
+              "label": "롯데홈쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "home-4",
+              "label": "홈앤쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "home-5",
+              "label": "NS쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "coffee",
+              "label": "커피 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": false,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "서비스 제공 조건의 전월 국내 실적 제외 목록에 이 적격 생활 결제는 없음. 같은 생활 통합한도를 함께 사용."
+            },
+            {
+              "id": "bakery",
+              "label": "베이커리 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": false,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "서비스 제공 조건의 전월 국내 실적 제외 목록에 이 적격 생활 결제는 없음. 같은 생활 통합한도를 함께 사용."
+            }
+          ],
+          "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+          "notes": [
+            "홈쇼핑은 월 총 30만원이며 6곳 각각 5만원까지만 할인. 건당 5만원 이상 실제 주문을 전제로 합니다.",
+            "생활 할인 한도는 홈쇼핑과 분리됩니다. 패밀리레스토랑·영화는 비교 피킹률에 넣지 않되 생활 한도를 함께 사용합니다. 연회비·최초 유예 제외."
+          ]
+        },
+        {
+          "label": "전월 국내 실적 150만원 · 홈쇼핑과 생활 한도 분리",
+          "minimumSpend": 1500000,
+          "budget": 1500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "home",
+              "cap": 300000
+            },
+            {
+              "id": "life",
+              "cap": 30000
+            }
+          ],
+          "rules": [
+            {
+              "id": "home-0",
+              "label": "CJ오쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "home-1",
+              "label": "GS홈쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "home-2",
+              "label": "현대홈쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "home-3",
+              "label": "롯데홈쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "home-4",
+              "label": "홈앤쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "home-5",
+              "label": "NS쇼핑 6%",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "건당 최종 결제 5만원 이상인 적격 TV·온라인·모바일 주문. 해당 홈쇼핑 결제 전액 전월실적 제외."
+            },
+            {
+              "id": "coffee",
+              "label": "커피 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": false,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "서비스 제공 조건의 전월 국내 실적 제외 목록에 이 적격 생활 결제는 없음. 같은 생활 통합한도를 함께 사용."
+            },
+            {
+              "id": "bakery",
+              "label": "베이커리 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": false,
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+              "note": "서비스 제공 조건의 전월 국내 실적 제외 목록에 이 적격 생활 결제는 없음. 같은 생활 통합한도를 함께 사용."
+            }
+          ],
+          "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+          "notes": [
+            "홈쇼핑은 월 총 30만원이며 6곳 각각 5만원까지만 할인. 건당 5만원 이상 실제 주문을 전제로 합니다.",
+            "생활 할인 한도는 홈쇼핑과 분리됩니다. 패밀리레스토랑·영화는 비교 피킹률에 넣지 않되 생활 한도를 함께 사용합니다. 연회비·최초 유예 제외."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardRates": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardCoverageNote": "홈쇼핑 별도 통합 한도 월 30만원(업체별 5만원). 생활 할인은 전월 30/70/150만원 구간별 월 1/2/3만원을 공유합니다."
+    },
     "lotte-C10343-A10343": {
       "minimumSpend": null,
       "pickingSpendBasis": "weekly",
