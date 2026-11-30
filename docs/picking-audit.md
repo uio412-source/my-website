@@ -3,7 +3,7 @@
 > `python3 tools/data/picking_audit.py --md docs/picking-audit.md`가 만든 검사 결과입니다. 손으로 고치지 말고 다시 생성하세요.
 > 화면과 같은 순서(`catalog-snapshot.json` → `verified-card-rules.json.gz` → `terms-rules.json.gz` → `picking-review.json`)로 계산하고, `pickingOptions()`(lib/catalog-model.ts)를 그대로 옮겨 쓴 사본입니다.
 
-- 검사일 2026-11-30 13:54 · 카드 1,579장 · 요율 모델 있음 501장 · 피킹률 계산됨 1,109장 · 상품설명서 정리본 1,439장 · 요율 확인 대기(rewardCoveragePending) 206장
+- 검사일 2026-12-01 02:46 · 카드 1,579장 · 요율 모델 있음 501장 · 피킹률 계산됨 1,109장 · 상품설명서 정리본 1,439장 · 요율 확인 대기(rewardCoveragePending) 206장
 
 ## A1 수수료 면제를 요율에 더한 카드(가정과 원문 확인) — 6건
 

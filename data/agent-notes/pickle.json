@@ -1,9 +1,49 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-11-30T17:05:00+09:00",
+ "updatedAt": "2026-12-01T03:30:00+09:00",
  "lock": null,
  "runs": [
+  {
+   "at": "2026-12-01T02:55:00+09:00",
+   "kind": "collect",
+   "pr": 700,
+   "summary": "card-events 12월 간편결제 발급 지원금 42건 — 네이버페이 24건(promotionsList/promotionDetail, 카드사 8곳 파일 8개)·카카오페이 18건(detail JSON, 카드사 9곳 파일 9개). 11월 행사와 promotionId·rewardGroupId가 달라 신규. IBK 2건은 cardCompanyId가 CCBC여도 신청 페이지가 ibk.co.kr이라 IBK기업은행으로 담음",
+   "queueKeys": [
+    "card-events:간편결제(네이버페이)",
+    "card-events:간편결제(카카오페이)"
+   ]
+  },
+  {
+   "at": "2026-12-01T03:05:00+09:00",
+   "kind": "collect",
+   "pr": 701,
+   "summary": "card-events BC(페이북) 18건 — 진행중 64건을 inbox의 pybcUnifEvntNo와 대조해 빠진 카드 사용 혜택만(여행사·해외직구쿠폰·보험·가전구독·기부 제외). hotel-events Hyatt 4건(기간 있는 것만)",
+   "queueKeys": [
+    "card-events:BC카드",
+    "hotel-events:Hyatt"
+   ]
+  },
+  {
+   "at": "2026-12-01T03:15:00+09:00",
+   "kind": "collect",
+   "pr": 702,
+   "summary": "card-events KB국민카드 신규 16건 — 목록 8쪽 95건 중 inbox에 없는 26건에서 광고성 10건 제외(신차할부·알리·아고다·AI구독·네이버+금리·삼성화재). 상세의 기간·대상·내용·행사 대상카드·이용 전 확인 반영(롯데월드 대상카드 38종)",
+   "queueKeys": [
+    "card-events:KB국민카드"
+   ]
+  },
+  {
+   "at": "2026-12-01T03:25:00+09:00",
+   "kind": "audit",
+   "pr": null,
+   "summary": "기존 데이터 검수 — B2(정리본이 카드 DB보다 자세함) 상위 8장(수협 국민행복 신용·체크, 우리 ROYAL BLUE MILEAGE·ALL Infinite, MG+ Blue 하나, BC 바로 ZONE, Hola ISIC, 그린카드 v2) 혜택을 정리본 줄로 다시 적어 B2 595→587, A1·A2·A3·A4·피킹률 1,109장 유지. findings 문서에 A3 구성(plan 243·rate 27·scenario 23)·B1 발급사 분포(신한 90…SC 5) 기록",
+   "picking": {
+    "checked": 1579,
+    "newIssues": 0,
+    "note": "A1 6·A2 0·A3 293·A4 0 그대로, B2 595→587"
+   }
+  },
   {
    "at": "2026-11-30T01:50:00+09:00",
    "kind": "collect",
@@ -3504,6 +3544,36 @@
   }
  ],
  "skipped": [
+  {
+   "target": "hotel-events:Marriott",
+   "reason": "ko/offers.mi는 국내 패키지·상시 안내만, /offers/promotions/ 403·/loyalty/promotions.mi 404",
+   "retry": "브라우저로 marriott.com 프로모션 메뉴에서 기간 있는 글로벌 프로모션 상세 열기",
+   "status": "open"
+  },
+  {
+   "target": "hotel-events:IHG",
+   "reason": "content/kr/ko/offers는 기간 없는 상시 콘텐츠만 노출",
+   "retry": "오퍼 상세(예: 사이버 세일) 페이지를 브라우저로 열어 예약 마감일 확인",
+   "status": "open"
+  },
+  {
+   "target": "travel-events:에어부산·신세계면세점·현대면세점",
+   "reason": "airbusan.com 403, ssgdfs.com 406, hddfs.com 404로 목록 접근 실패",
+   "retry": "브라우저 세션으로 이벤트 목록 진입(로그인 불필요 페이지)",
+   "status": "open"
+  },
+  {
+   "target": "travel-events:인천공항",
+   "reason": "airport.kr/ap/ko/evnt/evntList.do가 메인으로 리다이렉트",
+   "retry": "공항 홈페이지 고객소통 > 이벤트 메뉴에서 실제 목록 경로 확인",
+   "status": "open"
+  },
+  {
+   "target": "card-events:신한카드·삼성카드·NH농협카드",
+   "reason": "신한 목록은 {{=$data}} 템플릿+AJAX, 삼성 목록 500 오류",
+   "retry": "각 사 목록의 AJAX 엔드포인트(신한 MOBFW11011C02 호출 API, 삼성 event JSON) 확인 후 12월 이벤트",
+   "status": "open"
+  },
   {
    "target": "우리카드 상품설명서 PDF(pc.wooricard.com/upload/cardClause)",
    "reason": "referer·세션 쿠키를 붙여도 error.html로 리다이렉트(WAF). 대신 카드 상세 화면이 쓰는 searchCrdDtl.pwkjson API가 카드혜택 탭 원문(WCMS)·연회비·심의필 날짜를 그대로 반환",
