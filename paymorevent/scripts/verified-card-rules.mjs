@@ -39,7 +39,14 @@ export function applyTermsPlans(cards, {patches}) {
   return cards.map(card => {
     const patch = patches[card.id];
     if (!patch || card.spendingPlans?.some(plan => plan.verified)) return card;
-    return {...card, ...patch};
+    // Generating a spend plan cannot establish fee terms which still need review.
+    if (card.rewardComponentsPending || card.feeWaivers?.some(fee => !fee.verified)) return card;
+    // A card-level excluded-spend warning plus explicit included streams is ambiguous.
+    // Preserve already-reviewed data rather than silently putting those purchases in the budget.
+    const excluded = patch.benefitSpendExcluded ?? card.benefitSpendExcluded;
+    if (excluded && patch.spendingPlans?.some(plan => plan.rules.some(rule => rule.spendExcluded === false))) return card;
+    const {rewardComponentsPending: _ignored, ...calculation} = patch;
+    return {...card, ...calculation};
   });
 }
 
