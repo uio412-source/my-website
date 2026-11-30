@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-11-30 13:28 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-11-30 13:30 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,7 @@ _자동 생성 2026-11-30 13:28 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#689](https://github.com/uio412-source/my-website/pull/689) | Pickle | data: 수협 지역사랑 체크 14종·Feel·독도사랑 + 전북 3종 상품설명서 정리 (Pickle) | 2026-11-30 13:29 | 7파일 · data/ 3 · data/inbox/card-terms 3 · docs/… | 머지 |
 | [#687](https://github.com/uio412-source/my-website/pull/687) | Pickle | data: 11-30 수집 반영 대기열·현황판 동기화 + 피킹률 1,073장 (Pickle) | 2026-11-30 13:08 | 6파일 · data/ 3 · docs/ 2 · paymorevent/ 1 | 머지 |
 | [#686](https://github.com/uio412-source/my-website/pull/686) | Pickle | data: 수집 2026-11-30 (Pickle · 상품설명서 14종) | 2026-11-30 13:07 | 3파일 · data/inbox/card-terms 3 | 머지 |
 | [#685](https://github.com/uio412-source/my-website/pull/685) | Pickle | feat(cards): 상품설명서 혜택 표 → 피킹률 배분 계획 자동 변환 (피킹률 219 → 1,060장) | 2026-11-30 12:58 | 8파일 · paymorevent/ 3 · docs/ 2 · tools/data 2 외… | 머지 |
@@ -60,7 +61,6 @@ _자동 생성 2026-11-30 13:28 KST · `python tools/data/agent_sync.py` · 기�
 | [#665](https://github.com/uio412-source/my-website/pull/665) | ChatGPT | docs(cards): 피킹률 미표시 우선 보완·수시 재계산 | 2026-11-30 09:25 | 1파일 · docs/ 1 | 머지 |
 | [#664](https://github.com/uio412-source/my-website/pull/664) | Pickle | fix(cards): KB국민카드 8장 혜택 원문 재작성 (Pickle) | 2026-11-30 09:25 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 | [#663](https://github.com/uio412-source/my-website/pull/663) | Pickle | fix(cards): NH농협카드 8장 혜택 원문 재작성 (Pickle) | 2026-11-30 09:24 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
-| [#662](https://github.com/uio412-source/my-website/pull/662) | Pickle | fix(cards): 현대·SC카드 8장 혜택 원문 재작성 (Pickle) | 2026-11-30 09:24 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -74,6 +74,7 @@ _지금 잠근 영역이 없습니다._
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
+| [#690](https://github.com/uio412-source/my-website/pull/690) | Pickle | `ai/pickle/picking-terms-1130` | 2026-11-30 13:30 | 3파일 · paymorevent/ 2 · docs/ 1 | feat(cards): 수집 정리본 반영 피킹률 모델 갱신 1,073→1,093장 (Pi… |
 | [#688](https://github.com/uio412-source/my-website/pull/688) | ChatGPT | `ai/chatgpt/fix-generated-picking-…` | 2026-11-30 13:08 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호 |
 | [#684](https://github.com/uio412-source/my-website/pull/684) | ChatGPT | `ai/chatgpt/fix-picking-review-kb-…` | 2026-11-30 12:53 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 피킹률 전수검수 및 KB CHALLENGE BAG·삼성 iD GLO… |
 | [#619](https://github.com/uio412-source/my-website/pull/619) | ChatGPT | `ai/chatgpt/card-event-list-detail…` | 2026-11-30 04:05 | 2파일 · tools/data 2 | fix: 목록 재수집이 카드 행사 상세를 덮지 않게 보호 |
@@ -91,7 +92,7 @@ _지금 잠근 영역이 없습니다._
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
 - **다음 시작점** — cards `lotte-P13984-A13984` · brandPrograms `shinhan-mastercard-titanium`
-- **남은 카드** 44 / 1463종 · **브랜드 프로그램** todo 36 · valet-only 2 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 22 / 30곳
+- **남은 카드** 43 / 1463종 · **브랜드 프로그램** todo 36 · valet-only 2 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 22 / 30곳
 - **최근 수집일** — card-terms 2026-11-30 · brand-services 2026-11-30 · card-events 2026-11-30 · hotel-events 2026-11-30 · travel-events 2026-11-30 · card-products 2026-11-30
 
 ### 에이전트별 마지막 반영
@@ -100,14 +101,14 @@ _지금 잠근 영역이 없습니다._
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #665 docs(cards): 피킹률 미표시 우선 보완·수시 재계산 | 2026-11-30 09:25 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #687 data: 11-30 수집 반영 대기열·현황판 동기화 + 피… | 2026-11-30 13:08 | 175건 |
+| Pickle | `data/agent-notes/pickle.json` | #689 data: 수협 지역사랑 체크 14종·Feel·독도사랑 + … | 2026-11-30 13:29 | 177건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 30건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 201건
+### 다시 볼 것 (open) — 203건
 
 - **2026-11-30 · Grok · brand-services 38건**
   - 사유: Pickle이 오늘 brand-services 진행 중, 하나·롯데 안내 PDF 파일명 추정 실패(상세 페이지에서 찾아야 함)
@@ -589,6 +590,10 @@ _지금 잠근 영역이 없습니다._
 - **- · Pickle · 부산은행 19종·전북은행 23종**
   - 사유: websquare(부산)·로그인 필요(전북)로 셸에서 표를 읽을 수 없음
   - 재시도: 브라우저 렌더 + 상품안내서 PDF 경로 확인
+- **- · Pickle · 부산은행 국민행복카드(신용)(busan-0600000062)**
+  - 사유: 카드 목록 29종 중 1페이지에 신용 국민행복카드가 없어 2·3페이지 확인 필요. 체크(0600000128)는 수집 완료
+  - 재시도: 목록 2페이지에서 카드 클릭 → 상품안내·서비스안내 탭(브라우저 렌더, 표가 그대로 읽힘)
+  - 참고: https://www.busanbank.co.kr/ib20/mnu/FPMCRD122010000?ibs_current_page=1
 - **- · Pickle · 브랜드 서비스 프로그램 45종(카드사×브랜드×등급)**
   - 사유: 안내문 PDF 주소가 목록 페이지에 정적으로 없고 파일명 규칙(예: hana /leaflet/VV/…_2026MMDD.pdf, samsung <YYMM>_<BRAND>_<…>.pdf)만 확인됨
   - 재시도: 각 사 상품설명서 목록·다운로드 페이지에서 실제 파일 주소를 확인
@@ -663,6 +668,10 @@ _지금 잠근 영역이 없습니다._
 - **- · Pickle · 우리카드 트래블월렛 우리카드·체크(woori-102722·woori-500096)**
   - 사유: 공시실 최신 등록일이 2023.07.07 판본뿐(7차 런과 동일)
   - 재시도: 없음(판본 갱신 시)
+- **- · Pickle · 우체국 남원사랑 체크카드(post-600107330301)·드림플러스 아시아나·에버리치 삼성체크**
+  - 사유: 상품 페이지가 JS로만 렌더되지만 브라우저로는 카드혜택·월캐시백한도·발급안내가 모두 읽힘(남원사랑: 온라인쇼핑·홈쇼핑·대형마트·편의점·동물병원·레저 10%, 우체국 5%, 30/50/100만원 구간 5천/1만/2만원). 다만 페이지에 심의필 날짜가 없고 '약관/설명서 > 상품안내서' 링크가 javascript:void(0)이라 docDate를 확보하지 못해 정리본을 넣지 않음
+  - 재시도: 약관/설명서 탭의 '저장' 버튼으로 상품안내서 PDF를 내려받아 첫 장의 심의필 날짜 확인 후 card-terms 작성
+  - 참고: https://mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=600107330301
 - **- · Pickle · 우체국 드림플러스 아시아나(post-650103900101)**
   - 사유: 상품안내서가 2023-06-02판
   - 재시도: 최신판 게시 여부 확인 후 수집
