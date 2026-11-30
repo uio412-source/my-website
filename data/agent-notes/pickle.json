@@ -1,17 +1,8 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-11-30T16:20:00+09:00",
- "lock": {
-  "areas": [
-   "data/inbox/",
-   "docs/"
-  ],
-  "branch": "ai/chatgpt/data-2026-11-30-pickle3",
-  "pr": null,
-  "since": "2026-11-30T16:20:00+09:00",
-  "note": "2차 잔여 43종 수집(3차): 수협 4·부산 1·전북 신용 12·하나 키움 1·롯데 터치 1·우체국 2"
- },
+ "updatedAt": "2026-11-30T17:05:00+09:00",
+ "lock": null,
  "runs": [
   {
    "at": "2026-11-30T01:50:00+09:00",
@@ -3472,7 +3463,7 @@
   {
    "at": "2026-11-30T16:20:00+09:00",
    "kind": "card-terms",
-   "pr": null,
+   "pr": 692,
    "summary": "3차 수집: 수협 4종(RealReal 1.0·국민행복 신용/체크·Real Zero 부경대) + 부산 국민행복(신용) + 전북은행 신용 12종(BBSFILEDOWN.jsp PDF 12건 판독) + 하나 키움증권 하나카드 + 롯데 카카오뱅크 롯데 터치 + 우체국 드림플러스 아시아나·에버리치 삼성체크",
    "queueKeys": [
     "suhyup-905",
@@ -3501,8 +3492,15 @@
   {
    "at": "2026-11-30T16:20:00+09:00",
    "kind": "doc",
-   "pr": null,
+   "pr": 692,
    "summary": "docs/data-update.md '찾는 요령'에 전북은행 상품설명서 다운로드 경로 추가: scmanuallist.act의 jbbbs_downFiles(uuid,fileNm) → POST https://www.jbbank.co.kr/jsp/bbs/BBSFILEDOWN.jsp (curl로 200·PDF 수신 확인) · 수협 상세혜택 탭에 국민행복 A/B/C 택1 혜택표 존재(정책카드 아님) 기록"
+  },
+  {
+   "at": "2026-11-30T17:05:00+09:00",
+   "kind": "audit",
+   "pr": 693,
+   "summary": "3차 수집 정리본 21종을 피킹률 모델에 반영 — terms_to_rules 67장·terms_to_plans 889장, picking_audit 재생성으로 피킹률 1,093→1,109장(카드 1,579). A2·A4·C1·C2 0 유지, A1 6건은 기존 카드. 배포 a934142 · 정리본 1,439종 중 1,422종 카드 상세 연결(내 21종 전부 연결, 미연결 17종은 기존 nh·shinhan 체크/신용 불일치)",
+   "queueKeys": []
   }
  ],
  "skipped": [
