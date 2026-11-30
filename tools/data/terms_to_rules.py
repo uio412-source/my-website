@@ -39,7 +39,7 @@ PCT = re.compile(r"^(\d+(?:\.\d+)?)\s*%$")
 MONEY_TYPES = {"할인", "적립", "캐시백"}
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from picking_audit import apply_verified_rules, best, picking_options  # noqa: E402
+from picking_audit import apply_verified_rules, best, flat_place, picking_exclusion, picking_options  # noqa: E402
 
 
 def load_terms() -> dict:
@@ -115,6 +115,10 @@ def conversion_rates(card: dict):
             "note": note[:400],
             "verified": True,
         })
+        place = str(benefit.get("place") or "").strip()
+        if place and not picking_exclusion(label) and flat_place(place):
+            # 라벨은 '외식'인데 적용처가 아웃백·빕스 같은 정액·입장형이면 피킹률에서 뺌 (data-update.md 14장)
+            rates[-1]["pickingExclude"] = f"적용처 {place[:40]} — 정액·입장형 업종"
     return (rates or None), ("혜택 줄 없음" if not rates else "")
 
 

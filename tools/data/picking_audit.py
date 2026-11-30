@@ -20,6 +20,8 @@ Node 없이 돌릴 수 있게 두었으니, 배포 전 검수나 에이전트 �
      A6 동일 혜택의 한도 누락, M포인트 1:1 원화 환산, 포인트 사용의 적립 오인 후보
      A7 정액·입장형 혜택(패밀리레스토랑·영화관·입장형, 무료·동반·연 n회, 쿠폰형 건당 정액)을
         피킹률에서 자동으로 뺀 카드 (Ahn 결정 2026-12-01, 표에는 남고 '피킹률 제외' 표시)
+     A8 정리본 적용처(place)가 모두 정액·입장형인데(예: 라벨 '외식', 적용처 '아웃백·빕스') 계산에 남은
+        혜택 — 규칙에 pickingExclude를 달거나 terms_to_plans.py를 다시 돌릴 대상
   B. 누락된 혜택·피킹률
      B1 상품설명서 정리본(card-terms.json)은 있는데 카드 DB 요율 모델이 없는 카드
      B2 카드 DB 혜택 표와 정리본 혜택 표의 줄 수가 크게 다른 카드(정리본이 더 자세함)
@@ -57,7 +59,7 @@ NICHE_PICKING = re.compile(
 )
 # 정액·입장형 혜택 (Ahn 결정 2026-12-01, docs/data-update.md 14장 '정액·입장형 혜택 제외') — catalog-model.ts 와 같은 식
 FLAT_PLACE = re.compile(
-    r"패밀리\s*레스토랑|아웃백|빕스|VIPS|애슐리|CJ\s*(?:외식|푸드빌)|더\s*플레이스|매드포갈릭|"
+    r"패밀리\s*레스토랑|아웃백|빕스|VIPS|애슐리|CJ\s*(?:외식|푸드빌)|더\s*플레이스|매드포갈릭|온더보더|계절밥상|TGI|베니건스|토니로마스|"
     r"(?:특급\s*호텔|공항)\s*(?:레스토랑|뷔페|다이닝)|영화|극장|CGV|메가\s*박스|롯데\s*시네마|씨네|시네마|전시|"
     r"키즈\s*(?:파크|카페)|아쿠아|수족관|키자니아|찜질|사우나", re.I
 )
@@ -549,7 +551,7 @@ def best(options):
 # --- 검수 -------------------------------------------------------------------------
 def audit(cards: list[dict], terms: dict, detail: bool):
     term_by_id = {c.get("cardId"): c for c in terms.get("cards", [])}
-    findings = {k: [] for k in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "B1", "B2", "C1", "C2")}
+    findings = {k: [] for k in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "B1", "B2", "C1", "C2")}
     stats = {"cards": len(cards), "withPicking": 0, "withRates": 0, "withTerms": 0, "pending": 0}
 
     for card in cards:
@@ -664,6 +666,26 @@ def audit(cards: list[dict], terms: dict, detail: bool):
             findings["A7"].append({"id": cid, "name": card["name"], "excluded": names,
                                    "picking": round(b["value"], 2) if b else None})
 
+        # A8 라벨은 일반 업종인데 정리본 적용처가 정액·입장형 — 계산에 남아 있으면 누락
+        if cid in term_by_id and options:
+            flat_labels = {}
+            for tb in term_by_id[cid].get("benefits") or []:
+                tl = (tb.get("label") or tb.get("group") or "").strip()
+                place = str(tb.get("place") or "").strip()
+                if tl and place and not picking_exclusion(tl):
+                    flat_labels.setdefault(tl, []).append((place, flat_place(place)))
+            counted = [r.get("label") or "" for r in card.get("rewardRates") or [] if not rate_out(r)]
+            counted += [r.get("label") or "" for p in card.get("spendingPlans") or []
+                        for r in p.get("rules") or [] if not rule_out(r)]
+            hits = []
+            for tl, places in flat_labels.items():
+                if not all(flat for _, flat in places):  # 같은 라벨에 일반 업종 적용처가 섞이면 판정 불가
+                    continue
+                for label in counted:
+                    if (label == tl or label.startswith(tl + " ")) and label not in hits:
+                        hits.append(label)
+                        findings["A8"].append({"id": cid, "name": card["name"], "label": label,
+                                               "place": places[0][0][:60]})
         # B1 정리본은 있는데 요율 모델 없음
         if cid in term_by_id and not options:
             t = term_by_id[cid]
@@ -720,6 +742,7 @@ def summarize(findings, stats, detail: bool) -> str:
         "A5": "A5 (참고) 혜택별 실적이 달라 요율 모델이 일부 영역만 덮는 카드",
         "A6": "A6 (검토 후보) 적립 한도 누락·M포인트 환산·포인트 사용 오인",
         "A7": "A7 (자동 제외) 정액·입장형 혜택을 피킹률에서 뺀 카드 — 외식 지정 브랜드·영화관·입장형·쿠폰형 정액·연 n회",
+        "A8": "A8 정리본 적용처가 정액·입장형인데 계산에 남은 혜택(pickingExclude 누락)",
         "B1": "B1 상품설명서 정리본은 있는데 피킹률이 비는 카드",
         "B2": "B2 정리본 혜택 표가 카드 DB보다 자세한 카드",
         "C1": "C1 혜택 줄이 추상 문구만 있는 카드(대상 업종·가맹점 없음)",
