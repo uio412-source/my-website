@@ -1,7 +1,7 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-11-30T13:40:00+09:00",
+ "updatedAt": "2026-11-30T14:10:00+09:00",
  "lock": null,
  "runs": [
   {
@@ -3434,6 +3434,17 @@
     "fixed": 841,
     "newIssues": 0
    }
+  },
+  {
+   "at": "2026-11-30T14:10:00+09:00",
+   "kind": "data",
+   "pr": "(이번 PR)",
+   "summary": "2차 브라우저 수집: 수협 지역사랑 체크카드 14종(섬섬여수페이 외 13종 한 상품 페이지, 전통시장 2%·전통시장 외 0.2%, 전월 20만원, 월 통합 4천/7천/1만원, 연회비 없음)·Feel카드(개인)·독도사랑카드(개인), 전북은행 1st TRIPLE·1st(레드)·둘과넷 정리본 추가(19종). 남은 카드 대기열 63→44.",
+   "picking": {
+    "checked": 0,
+    "fixed": 0,
+    "newIssues": 0
+   }
   }
  ],
  "skipped": [
@@ -4650,6 +4661,41 @@
    "retry": "마일리지 단위 요율(reward-valuations) 모델과 정액 시나리오를 손으로 검수해 채우기",
    "status": "open",
    "ref": "docs/picking-audit.md"
+  },
+  {
+   "target": "수협은행 신용·체크 카드 상세(www.suhyup-bank.com/ib20/mnu/FPD00040·FPD00041)",
+   "reason": "PC 사이트가 iframe SPA(Nexacro)라 crawler(web_fetch)로는 본문이 오지 않고, 모바일(m.suhyup-bank.com)은 '스마트폰에서만 이용'으로 막힘. 브라우저로 목록→카드 클릭→탭(주요혜택·상세혜택·서비스제공조건·발급안내) 순서로 읽으면 전문 확보됨. 카드별 URL 딥링크(#905)는 목록으로 떨어져 클릭이 필요",
+   "retry": "브라우저에서 FPD00040/FPD00041 목록 → 카드 클릭 → 상세혜택·발급안내 탭 클릭 순으로 수집. 탭 전환은 변경분 스냅샷이라 저렴",
+   "status": "open",
+   "ref": "suhyup-239·905·976·244 등"
+  },
+  {
+   "target": "수협 비자플래티늄카드 (개인)(suhyup-244)",
+   "reason": "수협은행 신용카드 목록에 '판매중지상품' 배지로만 표시되고 상세혜택 탭이 비어 있음. 신규 발급 중단 시행일을 명시한 공식 공지 URL을 확보하지 못해 discontinued로 기록하지 않음",
+   "retry": "상품(약관)공시실(PBM00248)에서 판매중지 공지를 찾아 시행일·URL 확보 후 card-products에 기록",
+   "status": "open",
+   "ref": "https://www.suhyup-bank.com/ib20/mnu/FPD00040"
+  },
+  {
+   "target": "전북은행 4TRACK·K패스·LG전자베스트케어·SK OIL&LPG·1st플래티늄 계열",
+   "reason": "전북은행 카드몰(CRCD_GBPR_CARD_01) 현재 목록에는 신세계TV쇼핑·1st TRIPLE·SSG·1st·둘과넷·콩심은데콩 등만 남아 있고, 해당 상품 페이지(CRCD_GBPR_CARD_05·09~16)는 404. 상품설명서 PDF는 jbbbs_downFiles(hash,파일명) POST 방식이라 crawler로 내려받지 못함",
+   "retry": "상품설명서 목록(scmanuallist.act)의 hash·파일명으로 브라우저에서 다운로드 후 PDF 텍스트 추출(4TRACK 322101700·1st With 311032220·SK OIL&LPG 311032580·LG 311032520)",
+   "status": "open",
+   "ref": "https://www.jbbank.co.kr/scmanuallist.act"
+  },
+  {
+   "target": "롯데카드 더케이손해보험·현대해상하이카다이렉트 롯데카드(lotte-P11162·P10636)",
+   "reason": "공식 상세 페이지가 '존재하지 않는 상품입니다'로 응답(발급 종료로 추정되나 신규 발급 중단을 명시한 공지 URL 없음)",
+   "retry": "롯데카드 상품공시실의 판매중단 목록에서 시행일·공지 확인 후 card-products로 정리",
+   "status": "open",
+   "ref": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P11162-A11162"
+  },
+  {
+   "target": "하나카드 대구로 카드(hana-16798)·키움증권 하나카드(hana-kiwoom), 부산은행 2종, 우체국 3종, 카카오뱅크 모임 체크, 토스뱅크 4종",
+   "reason": "상세 페이지가 JS로만 렌더되거나(하나 m.hanacard.co.kr, 우체국 mall.epostbank.go.kr, 부산은행 카드상세) crawler가 SSL 오류(www.kakaobank.com), 토스는 페이지에 요율·한도가 탭 안쪽에만 있음",
+   "retry": "브라우저로 각 상세 페이지를 열어 카드혜택·연회비·실적 표를 읽고, 토스는 '상품 안내' 탭을 펼쳐 요율 확인",
+   "status": "open",
+   "ref": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16798"
   }
  ]
 }

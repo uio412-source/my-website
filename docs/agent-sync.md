@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-11-30 13:07 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-11-30 13:28 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,7 @@ _자동 생성 2026-11-30 13:07 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#687](https://github.com/uio412-source/my-website/pull/687) | Pickle | data: 11-30 수집 반영 대기열·현황판 동기화 + 피킹률 1,073장 (Pickle) | 2026-11-30 13:08 | 6파일 · data/ 3 · docs/ 2 · paymorevent/ 1 | 머지 |
 | [#686](https://github.com/uio412-source/my-website/pull/686) | Pickle | data: 수집 2026-11-30 (Pickle · 상품설명서 14종) | 2026-11-30 13:07 | 3파일 · data/inbox/card-terms 3 | 머지 |
 | [#685](https://github.com/uio412-source/my-website/pull/685) | Pickle | feat(cards): 상품설명서 혜택 표 → 피킹률 배분 계획 자동 변환 (피킹률 219 → 1,060장) | 2026-11-30 12:58 | 8파일 · paymorevent/ 3 · docs/ 2 · tools/data 2 외… | 머지 |
 | [#683](https://github.com/uio412-source/my-website/pull/683) | Pickle | docs: 최종 검수 수치 갱신 — 피킹률 219장·A4 0·C1 0·C2 1 (Pickle) | 2026-11-30 09:54 | 2파일 · docs/ 2 | 머지 |
@@ -60,7 +61,6 @@ _자동 생성 2026-11-30 13:07 KST · `python tools/data/agent_sync.py` · 기�
 | [#664](https://github.com/uio412-source/my-website/pull/664) | Pickle | fix(cards): KB국민카드 8장 혜택 원문 재작성 (Pickle) | 2026-11-30 09:25 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 | [#663](https://github.com/uio412-source/my-website/pull/663) | Pickle | fix(cards): NH농협카드 8장 혜택 원문 재작성 (Pickle) | 2026-11-30 09:24 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 | [#662](https://github.com/uio412-source/my-website/pull/662) | Pickle | fix(cards): 현대·SC카드 8장 혜택 원문 재작성 (Pickle) | 2026-11-30 09:24 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
-| [#661](https://github.com/uio412-source/my-website/pull/661) | Pickle | fix(cards): 하나카드 8장 혜택 원문 재작성 (Pickle) | 2026-11-30 09:23 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -74,6 +74,7 @@ _지금 잠근 영역이 없습니다._
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
+| [#688](https://github.com/uio412-source/my-website/pull/688) | ChatGPT | `ai/chatgpt/fix-generated-picking-…` | 2026-11-30 13:08 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호 |
 | [#684](https://github.com/uio412-source/my-website/pull/684) | ChatGPT | `ai/chatgpt/fix-picking-review-kb-…` | 2026-11-30 12:53 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 피킹률 전수검수 및 KB CHALLENGE BAG·삼성 iD GLO… |
 | [#619](https://github.com/uio412-source/my-website/pull/619) | ChatGPT | `ai/chatgpt/card-event-list-detail…` | 2026-11-30 04:05 | 2파일 · tools/data 2 | fix: 목록 재수집이 카드 행사 상세를 덮지 않게 보호 |
 | [#572](https://github.com/uio412-source/my-website/pull/572) | ChatGPT | `ai/chatgpt/mr-deal-price-category…` | 2026-11-30 01:02 | 5파일 · tools/data 4 · docs/ 1 | fix: 핫딜 가격 검증 및 우선 카테고리 정렬 |
@@ -90,7 +91,7 @@ _지금 잠근 영역이 없습니다._
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
 - **다음 시작점** — cards `lotte-P13984-A13984` · brandPrograms `shinhan-mastercard-titanium`
-- **남은 카드** 63 / 1463종 · **브랜드 프로그램** todo 36 · valet-only 2 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 22 / 30곳
+- **남은 카드** 44 / 1463종 · **브랜드 프로그램** todo 36 · valet-only 2 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 22 / 30곳
 - **최근 수집일** — card-terms 2026-11-30 · brand-services 2026-11-30 · card-events 2026-11-30 · hotel-events 2026-11-30 · travel-events 2026-11-30 · card-products 2026-11-30
 
 ### 에이전트별 마지막 반영
@@ -99,14 +100,14 @@ _지금 잠근 영역이 없습니다._
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #665 docs(cards): 피킹률 미표시 우선 보완·수시 재계산 | 2026-11-30 09:25 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #686 data: 수집 2026-11-30 (Pickle · 상품설… | 2026-11-30 13:07 | 170건 |
-| Grok | `data/agent-notes/grok.json` | #647 notes(grok): 2026-11-30 DB 채우기 기록… | 2026-11-30 09:13 | 30건 |
+| Pickle | `data/agent-notes/pickle.json` | #687 data: 11-30 수집 반영 대기열·현황판 동기화 + 피… | 2026-11-30 13:08 | 175건 |
+| Grok | `data/agent-notes/grok.json` | - | - | 30건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 196건
+### 다시 볼 것 (open) — 201건
 
 - **2026-11-30 · Grok · brand-services 38건**
   - 사유: Pickle이 오늘 brand-services 진행 중, 하나·롯데 안내 PDF 파일명 추정 실패(상세 페이지에서 찾아야 함)
@@ -572,6 +573,10 @@ _지금 잠근 영역이 없습니다._
 - **- · Pickle · 롯데카드 더케이 손해보험·현대해상하이카다이렉트 롯데카드**
   - 사유: 상세 페이지가 3KB 안내문만 반환(판매 중단 추정)
   - 재시도: card-products(상품공시실)에서 판매중단 여부 확인 후 단종 처리
+- **- · Pickle · 롯데카드 더케이손해보험·현대해상하이카다이렉트 롯데카드(lotte-P11162·P10636)**
+  - 사유: 공식 상세 페이지가 '존재하지 않는 상품입니다'로 응답(발급 종료로 추정되나 신규 발급 중단을 명시한 공지 URL 없음)
+  - 재시도: 롯데카드 상품공시실의 판매중단 목록에서 시행일·공지 확인 후 card-products로 정리
+  - 참고: https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P11162-A11162
 - **- · Pickle · 부산은행 19종(busan-*)**
   - 사유: 목록(FPMCRD122010000)은 정적이지만 카드 메타데이터(data-mkpd_cd)만 있고 상세는 PDT_DTL 클릭 시 ajax로 열린다
   - 재시도: 브라우저로 상세를 열어 상품설명서 본문 확인
@@ -602,6 +607,10 @@ _지금 잠근 영역이 없습니다._
 - **- · Pickle · 수협 보탬e·국고보조금(e나라도움)·국민행복카드**
   - 사유: 지방/국고 보조금·국가바우처 전용 카드로 카드사 자체 혜택 표가 없음
   - 재시도: 수집 대상에서 제외(대기열에 남겨 두되 혜택 표 확인 시에만 담기)
+- **- · Pickle · 수협 비자플래티늄카드 (개인)(suhyup-244)**
+  - 사유: 수협은행 신용카드 목록에 '판매중지상품' 배지로만 표시되고 상세혜택 탭이 비어 있음. 신규 발급 중단 시행일을 명시한 공식 공지 URL을 확보하지 못해 discontinued로 기록하지 않음
+  - 재시도: 상품(약관)공시실(PBM00248)에서 판매중지 공지를 찾아 시행일·URL 확보 후 card-products에 기록
+  - 참고: https://www.suhyup-bank.com/ib20/mnu/FPD00040
 - **- · Pickle · 수협은행 33종**
   - 사유: 브라우저 렌더는 되나 카드당 스냅숏이 매우 큼
   - 재시도: 상품설명서 PDF 경로를 먼저 찾아 PDF로 일괄 수집
@@ -611,6 +620,10 @@ _지금 잠근 영역이 없습니다._
 - **- · Pickle · 수협은행 33종·전북은행 23종 카드 상품설명서**
   - 사유: 카드 상세 URL 접속이 응답 없음(000, connection refused/timeout) — 3회 시도 모두 실패
   - 재시도: 브라우저 세션으로 접속하거나 카드사 API 확인
+- **- · Pickle · 수협은행 신용·체크 카드 상세(www.suhyup-bank.com/ib20/mnu/FPD00040·FPD00041)**
+  - 사유: PC 사이트가 iframe SPA(Nexacro)라 crawler(web_fetch)로는 본문이 오지 않고, 모바일(m.suhyup-bank.com)은 '스마트폰에서만 이용'으로 막힘. 브라우저로 목록→카드 클릭→탭(주요혜택·상세혜택·서비스제공조건·발급안내) 순서로 읽으면 전문 확보됨. 카드별 URL 딥링크(#905)는 목록으로 떨어져 클릭이 필요
+  - 재시도: 브라우저에서 FPD00040/FPD00041 목록 → 카드 클릭 → 상세혜택·발급안내 탭 클릭 순으로 수집. 탭 전환은 변경분 스냅샷이라 저렴
+  - 참고: suhyup-239·905·976·244 등
 - **- · Pickle · 수협은행·전북은행·부산은행·MG새마을금고 카드 상세**
   - 사유: suhyup-bank.com 접속 불가, jbbank·busanbank·mbank는 SPA(Next.js·자체 프레임워크)로 상세 API 미확인
   - 재시도: 각 사이트의 상세 API(JSON) 탐색 또는 카드 상세 화면 브라우저 렌더
@@ -671,6 +684,10 @@ _지금 잠근 영역이 없습니다._
 - **- · Pickle · 전북은행 23종(jb-*)**
   - 사유: m.jbbank.co.kr/JBN/P_M_CARD_MALL은 셸에서 카드 관련 문자열 0건(스크립트 렌더), www.jbbank.co.kr ib20 경로는 404
   - 재시도: 브라우저로 카드몰을 렌더해 상세 URL 패턴 확인
+- **- · Pickle · 전북은행 4TRACK·K패스·LG전자베스트케어·SK OIL&LPG·1st플래티늄 계열**
+  - 사유: 전북은행 카드몰(CRCD_GBPR_CARD_01) 현재 목록에는 신세계TV쇼핑·1st TRIPLE·SSG·1st·둘과넷·콩심은데콩 등만 남아 있고, 해당 상품 페이지(CRCD_GBPR_CARD_05·09~16)는 404. 상품설명서 PDF는 jbbbs_downFiles(hash,파일명) POST 방식이라 crawler로 내려받지 못함
+  - 재시도: 상품설명서 목록(scmanuallist.act)의 hash·파일명으로 브라우저에서 다운로드 후 PDF 텍스트 추출(4TRACK 322101700·1st With 311032220·SK OIL&LPG 311032580·LG 311032520)
+  - 참고: https://www.jbbank.co.kr/scmanuallist.act
 - **- · Pickle · 진에어 이벤트 목록**
   - 사유: https://www.jinair.com/event/eventList → HTTP 403
   - 재시도: 브라우저로 jinair.com 홈에서 프로모션 메뉴 진입
@@ -696,6 +713,10 @@ _지금 잠근 영역이 없습니다._
 - **- · Pickle · 하나카드 26종(hana-*)**
   - 사유: m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=… 를 셸로 받으면 연회비·전월·심의필 문자열이 0건(스크립트 렌더)
   - 재시도: 브라우저 렌더 후 상품설명서 PDF(/ATTACH/WWW/pdf/provision/…) 확인
+- **- · Pickle · 하나카드 대구로 카드(hana-16798)·키움증권 하나카드(hana-kiwoom), 부산은행 2종, 우체국 3종, 카카오뱅크 모임 체크, 토스뱅크 4종**
+  - 사유: 상세 페이지가 JS로만 렌더되거나(하나 m.hanacard.co.kr, 우체국 mall.epostbank.go.kr, 부산은행 카드상세) crawler가 SSL 오류(www.kakaobank.com), 토스는 페이지에 요율·한도가 탭 안쪽에만 있음
+  - 재시도: 브라우저로 각 상세 페이지를 열어 카드혜택·연회비·실적 표를 읽고, 토스는 '상품 안내' 탭을 펼쳐 요율 확인
+  - 참고: https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16798
 - **- · Pickle · 하나카드 카드 상세(m.hanacard.co.kr/MKCDCM1000M.web)**
   - 사유: 상세 화면이 JS 템플릿만 반환(EUC-KR)하고 카드서비스 내용은 /content/html/ip/cc/service/*.html include로 나뉘어 있어 카드별 매핑이 필요
   - 재시도: 카드별 서비스 include 파일 이름을 htmlElementArray에서 읽어 해당 HTML만 받아 파싱

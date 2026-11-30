@@ -1,0 +1,1172 @@
+{
+ "type": "card-terms",
+ "issuer": "수협은행",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "suhyup-924-1",
+   "queueKey": "suhyup-924-1",
+   "name": "섬섬여수페이체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.suhyup-bank.com/ib20/mnu/FPD00041",
+   "termsUrl": null,
+   "docDate": "2025-10-30",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인금액 기준, 전월 20만원 이상부터 할인",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "전통시장",
+     "place": "소상공인시장진흥공단 '전통시장 통통' 및 온누리상품권·온누리페이 앱에 등록된 전통시장 가맹점",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    },
+    {
+     "label": "전통시장 외",
+     "place": "전통시장 외 가맹점(건당 1만원 이상 이용)",
+     "value": "0.2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    }
+   ]
+  },
+  {
+   "cardId": "suhyup-924-2",
+   "queueKey": "suhyup-924-2",
+   "name": "완도사랑체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.suhyup-bank.com/ib20/mnu/FPD00041",
+   "termsUrl": null,
+   "docDate": "2025-10-30",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인금액 기준, 전월 20만원 이상부터 할인",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "전통시장",
+     "place": "소상공인시장진흥공단 '전통시장 통통' 및 온누리상품권·온누리페이 앱에 등록된 전통시장 가맹점",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    },
+    {
+     "label": "전통시장 외",
+     "place": "전통시장 외 가맹점(건당 1만원 이상 이용)",
+     "value": "0.2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    }
+   ]
+  },
+  {
+   "cardId": "suhyup-924-3",
+   "queueKey": "suhyup-924-3",
+   "name": "울릉사랑체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.suhyup-bank.com/ib20/mnu/FPD00041",
+   "termsUrl": null,
+   "docDate": "2025-10-30",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인금액 기준, 전월 20만원 이상부터 할인",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "전통시장",
+     "place": "소상공인시장진흥공단 '전통시장 통통' 및 온누리상품권·온누리페이 앱에 등록된 전통시장 가맹점",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    },
+    {
+     "label": "전통시장 외",
+     "place": "전통시장 외 가맹점(건당 1만원 이상 이용)",
+     "value": "0.2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    }
+   ]
+  },
+  {
+   "cardId": "suhyup-924-4",
+   "queueKey": "suhyup-924-4",
+   "name": "남해화폐화전체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.suhyup-bank.com/ib20/mnu/FPD00041",
+   "termsUrl": null,
+   "docDate": "2025-10-30",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인금액 기준, 전월 20만원 이상부터 할인",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "전통시장",
+     "place": "소상공인시장진흥공단 '전통시장 통통' 및 온누리상품권·온누리페이 앱에 등록된 전통시장 가맹점",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    },
+    {
+     "label": "전통시장 외",
+     "place": "전통시장 외 가맹점(건당 1만원 이상 이용)",
+     "value": "0.2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    }
+   ]
+  },
+  {
+   "cardId": "suhyup-924-5",
+   "queueKey": "suhyup-924-5",
+   "name": "진도아리랑체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.suhyup-bank.com/ib20/mnu/FPD00041",
+   "termsUrl": null,
+   "docDate": "2025-10-30",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인금액 기준, 전월 20만원 이상부터 할인",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "전통시장",
+     "place": "소상공인시장진흥공단 '전통시장 통통' 및 온누리상품권·온누리페이 앱에 등록된 전통시장 가맹점",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    },
+    {
+     "label": "전통시장 외",
+     "place": "전통시장 외 가맹점(건당 1만원 이상 이용)",
+     "value": "0.2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    }
+   ]
+  },
+  {
+   "cardId": "suhyup-924-6",
+   "queueKey": "suhyup-924-6",
+   "name": "태안사랑체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.suhyup-bank.com/ib20/mnu/FPD00041",
+   "termsUrl": null,
+   "docDate": "2025-10-30",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인금액 기준, 전월 20만원 이상부터 할인",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "전통시장",
+     "place": "소상공인시장진흥공단 '전통시장 통통' 및 온누리상품권·온누리페이 앱에 등록된 전통시장 가맹점",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    },
+    {
+     "label": "전통시장 외",
+     "place": "전통시장 외 가맹점(건당 1만원 이상 이용)",
+     "value": "0.2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    }
+   ]
+  },
+  {
+   "cardId": "suhyup-924-7",
+   "queueKey": "suhyup-924-7",
+   "name": "보령사랑체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.suhyup-bank.com/ib20/mnu/FPD00041",
+   "termsUrl": null,
+   "docDate": "2025-10-30",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인금액 기준, 전월 20만원 이상부터 할인",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "전통시장",
+     "place": "소상공인시장진흥공단 '전통시장 통통' 및 온누리상품권·온누리페이 앱에 등록된 전통시장 가맹점",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    },
+    {
+     "label": "전통시장 외",
+     "place": "전통시장 외 가맹점(건당 1만원 이상 이용)",
+     "value": "0.2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    }
+   ]
+  },
+  {
+   "cardId": "suhyup-924-8",
+   "queueKey": "suhyup-924-8",
+   "name": "서산사랑체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.suhyup-bank.com/ib20/mnu/FPD00041",
+   "termsUrl": null,
+   "docDate": "2025-10-30",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인금액 기준, 전월 20만원 이상부터 할인",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "전통시장",
+     "place": "소상공인시장진흥공단 '전통시장 통통' 및 온누리상품권·온누리페이 앱에 등록된 전통시장 가맹점",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    },
+    {
+     "label": "전통시장 외",
+     "place": "전통시장 외 가맹점(건당 1만원 이상 이용)",
+     "value": "0.2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    }
+   ]
+  },
+  {
+   "cardId": "suhyup-924-9",
+   "queueKey": "suhyup-924-9",
+   "name": "해남사랑체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.suhyup-bank.com/ib20/mnu/FPD00041",
+   "termsUrl": null,
+   "docDate": "2025-10-30",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인금액 기준, 전월 20만원 이상부터 할인",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "전통시장",
+     "place": "소상공인시장진흥공단 '전통시장 통통' 및 온누리상품권·온누리페이 앱에 등록된 전통시장 가맹점",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    },
+    {
+     "label": "전통시장 외",
+     "place": "전통시장 외 가맹점(건당 1만원 이상 이용)",
+     "value": "0.2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    }
+   ]
+  },
+  {
+   "cardId": "suhyup-924-10",
+   "queueKey": "suhyup-924-10",
+   "name": "서천사랑체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.suhyup-bank.com/ib20/mnu/FPD00041",
+   "termsUrl": null,
+   "docDate": "2025-10-30",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인금액 기준, 전월 20만원 이상부터 할인",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "전통시장",
+     "place": "소상공인시장진흥공단 '전통시장 통통' 및 온누리상품권·온누리페이 앱에 등록된 전통시장 가맹점",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    },
+    {
+     "label": "전통시장 외",
+     "place": "전통시장 외 가맹점(건당 1만원 이상 이용)",
+     "value": "0.2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    }
+   ]
+  },
+  {
+   "cardId": "suhyup-924-11",
+   "queueKey": "suhyup-924-11",
+   "name": "강진사랑체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.suhyup-bank.com/ib20/mnu/FPD00041",
+   "termsUrl": null,
+   "docDate": "2025-10-30",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인금액 기준, 전월 20만원 이상부터 할인",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "전통시장",
+     "place": "소상공인시장진흥공단 '전통시장 통통' 및 온누리상품권·온누리페이 앱에 등록된 전통시장 가맹점",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    },
+    {
+     "label": "전통시장 외",
+     "place": "전통시장 외 가맹점(건당 1만원 이상 이용)",
+     "value": "0.2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    }
+   ]
+  },
+  {
+   "cardId": "suhyup-924-12",
+   "queueKey": "suhyup-924-12",
+   "name": "정남진장흥사랑체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.suhyup-bank.com/ib20/mnu/FPD00041",
+   "termsUrl": null,
+   "docDate": "2025-10-30",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인금액 기준, 전월 20만원 이상부터 할인",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "전통시장",
+     "place": "소상공인시장진흥공단 '전통시장 통통' 및 온누리상품권·온누리페이 앱에 등록된 전통시장 가맹점",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    },
+    {
+     "label": "전통시장 외",
+     "place": "전통시장 외 가맹점(건당 1만원 이상 이용)",
+     "value": "0.2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    }
+   ]
+  },
+  {
+   "cardId": "suhyup-924-13",
+   "queueKey": "suhyup-924-13",
+   "name": "전남의수도플랫폼무안사랑체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.suhyup-bank.com/ib20/mnu/FPD00041",
+   "termsUrl": null,
+   "docDate": "2025-10-30",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인금액 기준, 전월 20만원 이상부터 할인",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "전통시장",
+     "place": "소상공인시장진흥공단 '전통시장 통통' 및 온누리상품권·온누리페이 앱에 등록된 전통시장 가맹점",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    },
+    {
+     "label": "전통시장 외",
+     "place": "전통시장 외 가맹점(건당 1만원 이상 이용)",
+     "value": "0.2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    }
+   ]
+  },
+  {
+   "cardId": "suhyup-924-14",
+   "queueKey": "suhyup-924-14",
+   "name": "고성사랑체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.suhyup-bank.com/ib20/mnu/FPD00041",
+   "termsUrl": null,
+   "docDate": "2025-10-30",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인금액 기준, 전월 20만원 이상부터 할인",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "전통시장",
+     "place": "소상공인시장진흥공단 '전통시장 통통' 및 온누리상품권·온누리페이 앱에 등록된 전통시장 가맹점",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    },
+    {
+     "label": "전통시장 외",
+     "place": "전통시장 외 가맹점(건당 1만원 이상 이용)",
+     "value": "0.2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "캐시백으로 결제계좌 입금"
+    }
+   ]
+  },
+  {
+   "cardId": "suhyup-234",
+   "queueKey": "suhyup-234",
+   "name": "Feel카드(개인)",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.suhyup-bank.com/ib20/mnu/FPD00040",
+   "termsUrl": null,
+   "docDate": "2026-10-28",
+   "annualFee": [
+    {
+     "brand": "국내전용(교통)",
+     "amount": 3000
+    },
+    {
+     "brand": "국내전용(비교통)",
+     "amount": 2000
+    },
+    {
+     "brand": "VISA(교통)",
+     "amount": 6000
+    },
+    {
+     "brand": "VISA(비교통)",
+     "amount": 5000
+    }
+   ],
+   "brands": [
+    "Local",
+    "VISA"
+   ],
+   "minimumSpend": 100000,
+   "spendBasis": "직전 3개월 월평균 이용실적(바다마트 10만원·주유 30만원 이상)",
+   "grace": "신규회원은 가입 후 3개월까지 실적 없이 바다마트 혜택",
+   "spendExclusions": [
+    "제세공과금",
+    "기프트카드·선불카드 구매",
+    "무이자할부"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "거래취소"
+   ],
+   "benefits": [
+    {
+     "label": "영화",
+     "place": "CGV·메가박스·롯데시네마(영화사 공식 홈페이지 예매)",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "limits": "1일 2회·월 5회"
+    },
+    {
+     "label": "연안여객",
+     "place": "한국해운조합 소속 연안여객선 터미널 현장·인터넷 홈페이지 승선권",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "limits": "수협 매직포인트 적립"
+    },
+    {
+     "label": "주유",
+     "place": "GS칼텍스·현대오일뱅크 주유(LPG충전소 제외)",
+     "value": "리터당 60원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "limits": "직전 3개월 월평균 30만원 이상, 1일 1회 15만원·월 40만원 이내"
+    },
+    {
+     "label": "바다마트",
+     "place": "수협중앙회 직영 바다마트",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 100000,
+     "limits": "직전 3개월 월평균 10만원 이상, 일 20만원·월 40만원 이내"
+    }
+   ]
+  },
+  {
+   "cardId": "suhyup-441",
+   "queueKey": "suhyup-441",
+   "name": "독도사랑카드 (개인)",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.suhyup-bank.com/ib20/mnu/FPD00040",
+   "termsUrl": null,
+   "docDate": "2026-10-27",
+   "annualFee": [
+    {
+     "brand": "국내전용(교통)",
+     "amount": 3000
+    },
+    {
+     "brand": "국내전용(비교통)",
+     "amount": 2000
+    },
+    {
+     "brand": "VISA(교통)",
+     "amount": 6000
+    },
+    {
+     "brand": "VISA(비교통)",
+     "amount": 5000
+    }
+   ],
+   "brands": [
+    "Local",
+    "VISA"
+   ],
+   "minimumSpend": 100000,
+   "spendBasis": "직전 3개월 월평균 이용실적(바다마트 10만원·주유 30만원 이상)",
+   "grace": "신규회원은 가입 후 3개월까지 실적 없이 바다마트 혜택",
+   "spendExclusions": [
+    "제세공과금",
+    "기프트카드·선불카드 구매",
+    "무이자할부"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "거래취소"
+   ],
+   "benefits": [
+    {
+     "label": "영화",
+     "place": "CGV·메가박스·롯데시네마(영화사 공식 홈페이지 예매)",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "limits": "1일 2회·월 5회"
+    },
+    {
+     "label": "연안여객",
+     "place": "한국해운조합 소속 연안여객선 터미널 현장·인터넷 홈페이지 승선권",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "limits": "수협 매직포인트 적립"
+    },
+    {
+     "label": "주유",
+     "place": "GS칼텍스·현대오일뱅크 주유(LPG충전소 제외)",
+     "value": "리터당 60원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "limits": "직전 3개월 월평균 30만원 이상, 1일 1회 15만원·월 40만원 이내"
+    },
+    {
+     "label": "바다마트",
+     "place": "수협중앙회 직영 바다마트",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 100000,
+     "limits": "직전 3개월 월평균 10만원 이상, 일 20만원·월 40만원 이내"
+    }
+   ]
+  }
+ ]
+}

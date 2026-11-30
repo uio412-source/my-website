@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T13:07:36+09:00",
+  "generatedAt": "2026-11-30T13:28:14+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -473,13 +473,13 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-11-30T13:40:00+09:00",
+      "updatedAt": "2026-11-30T14:10:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 686,
-        "title": "data: 수집 2026-11-30 (Pickle · 상품설명서 14종)",
-        "mergedAt": "2026-11-30T04:07:17Z",
-        "mergedAtKST": "2026-11-30 13:07"
+        "number": 687,
+        "title": "data: 11-30 수집 반영 대기열·현황판 동기화 + 피킹률 1,073장 (Pickle)",
+        "mergedAt": "2026-11-30T04:08:26Z",
+        "mergedAtKST": "2026-11-30 13:08"
       },
       "runs": [
         {
@@ -3912,21 +3912,27 @@
             "fixed": 841,
             "newIssues": 0
           }
+        },
+        {
+          "at": "2026-11-30T14:10:00+09:00",
+          "kind": "data",
+          "pr": "(이번 PR)",
+          "summary": "2차 브라우저 수집: 수협 지역사랑 체크카드 14종(섬섬여수페이 외 13종 한 상품 페이지, 전통시장 2%·전통시장 외 0.2%, 전월 20만원, 월 통합 4천/7천/1만원, 연회비 없음)·Feel카드(개인)·독도사랑카드(개인), 전북은행 1st TRIPLE·1st(레드)·둘과넷 정리본 추가(19종). 남은 카드 대기열 63→44.",
+          "picking": {
+            "checked": 0,
+            "fixed": 0,
+            "newIssues": 0
+          }
         }
       ],
-      "openIssues": 170
+      "openIssues": 175
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
       "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
       "updatedAt": "2026-11-30T09:15:00+09:00",
       "lock": null,
-      "lastMergedPR": {
-        "number": 647,
-        "title": "notes(grok): 2026-11-30 DB 채우기 기록·잠금 해제",
-        "mergedAt": "2026-11-30T00:13:05Z",
-        "mergedAtKST": "2026-11-30 09:13"
-      },
+      "lastMergedPR": null,
       "runs": [
         {
           "at": "2026-11-29T15:20:19+09:00",
@@ -4105,6 +4111,16 @@
   "locks": [],
   "openPRs": [
     {
+      "number": 688,
+      "title": "fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/fix-generated-picking-guards-1130",
+      "createdAtKST": "2026-11-30 13:08",
+      "area": "4파일 · paymorevent/ 2 · tools/data 2",
+      "url": "https://github.com/uio412-source/my-website/pull/688",
+      "draft": false
+    },
+    {
       "number": 684,
       "title": "fix(cards): 피킹률 전수검수 및 KB CHALLENGE BAG·삼성 iD GLOBAL 정정",
       "agent": "ChatGPT",
@@ -4206,6 +4222,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 687,
+      "title": "data: 11-30 수집 반영 대기열·현황판 동기화 + 피킹률 1,073장 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/2026-11-30-queue-sync",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T04:08:26Z",
+      "mergedAtKST": "2026-11-30 13:08",
+      "createdAt": "2026-11-30T04:07:48Z",
+      "createdAtKST": "2026-11-30 13:07",
+      "area": "6파일 · data/ 3 · docs/ 2 · paymorevent/ 1",
+      "files": 6,
+      "url": "https://github.com/uio412-source/my-website/pull/687"
+    },
     {
       "number": 686,
       "title": "data: 수집 2026-11-30 (Pickle · 상품설명서 14종)",
@@ -4697,20 +4727,6 @@
       "url": "https://github.com/uio412-source/my-website/pull/651"
     },
     {
-      "number": 647,
-      "title": "notes(grok): 2026-11-30 DB 채우기 기록·잠금 해제",
-      "agent": "Grok",
-      "branch": "ai/grok/notes-2026-11-30-db",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:13:05Z",
-      "mergedAtKST": "2026-11-30 09:13",
-      "createdAt": "2026-11-30T00:10:58Z",
-      "createdAtKST": "2026-11-30 09:10",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/647"
-    },
-    {
       "number": 650,
       "title": "fix(cards): BC카드 혜택 적용처 칸 문장 정리 76→42줄 (Pickle)",
       "agent": "Pickle",
@@ -4737,20 +4753,6 @@
       "area": "2파일 · docs/ 1 · paymorevent/ 1",
       "files": 2,
       "url": "https://github.com/uio412-source/my-website/pull/649"
-    },
-    {
-      "number": 648,
-      "title": "fix(cards): 삼성카드 혜택 적용처 칸 문장 정리 98→49줄 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-place-samsung",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:11:29Z",
-      "mergedAtKST": "2026-11-30 09:11",
-      "createdAt": "2026-11-30T00:11:20Z",
-      "createdAtKST": "2026-11-30 09:11",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/648"
     }
   ],
   "queue": {
@@ -4761,8 +4763,8 @@
     },
     "counts": {
       "cards": {
-        "done": 1400,
-        "todo": 63,
+        "done": 1419,
+        "todo": 44,
         "total": 1463
       },
       "brandPrograms": {
@@ -6166,6 +6168,15 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "롯데카드 더케이손해보험·현대해상하이카다이렉트 롯데카드(lotte-P11162·P10636)",
+      "status": "open",
+      "reason": "공식 상세 페이지가 '존재하지 않는 상품입니다'로 응답(발급 종료로 추정되나 신규 발급 중단을 명시한 공지 URL 없음)",
+      "retry": "롯데카드 상품공시실의 판매중단 목록에서 시행일·공지 확인 후 card-products로 정리",
+      "ref": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P11162-A11162"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "부산은행 19종(busan-*)",
       "status": "open",
       "reason": "목록(FPMCRD122010000)은 정적이지만 카드 메타데이터(data-mkpd_cd)만 있고 상세는 PDT_DTL 클릭 시 ajax로 열린다",
@@ -6256,6 +6267,15 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "수협 비자플래티늄카드 (개인)(suhyup-244)",
+      "status": "open",
+      "reason": "수협은행 신용카드 목록에 '판매중지상품' 배지로만 표시되고 상세혜택 탭이 비어 있음. 신규 발급 중단 시행일을 명시한 공식 공지 URL을 확보하지 못해 discontinued로 기록하지 않음",
+      "retry": "상품(약관)공시실(PBM00248)에서 판매중지 공지를 찾아 시행일·URL 확보 후 card-products에 기록",
+      "ref": "https://www.suhyup-bank.com/ib20/mnu/FPD00040"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "수협은행 33종",
       "status": "open",
       "reason": "브라우저 렌더는 되나 카드당 스냅숏이 매우 큼",
@@ -6279,6 +6299,15 @@
       "reason": "카드 상세 URL 접속이 응답 없음(000, connection refused/timeout) — 3회 시도 모두 실패",
       "retry": "브라우저 세션으로 접속하거나 카드사 API 확인",
       "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "수협은행 신용·체크 카드 상세(www.suhyup-bank.com/ib20/mnu/FPD00040·FPD00041)",
+      "status": "open",
+      "reason": "PC 사이트가 iframe SPA(Nexacro)라 crawler(web_fetch)로는 본문이 오지 않고, 모바일(m.suhyup-bank.com)은 '스마트폰에서만 이용'으로 막힘. 브라우저로 목록→카드 클릭→탭(주요혜택·상세혜택·서비스제공조건·발급안내) 순서로 읽으면 전문 확보됨. 카드별 URL 딥링크(#905)는 목록으로 떨어져 클릭이 필요",
+      "retry": "브라우저에서 FPD00040/FPD00041 목록 → 카드 클릭 → 상세혜택·발급안내 탭 클릭 순으로 수집. 탭 전환은 변경분 스냅샷이라 저렴",
+      "ref": "suhyup-239·905·976·244 등"
     },
     {
       "date": "",
@@ -6463,6 +6492,15 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "전북은행 4TRACK·K패스·LG전자베스트케어·SK OIL&LPG·1st플래티늄 계열",
+      "status": "open",
+      "reason": "전북은행 카드몰(CRCD_GBPR_CARD_01) 현재 목록에는 신세계TV쇼핑·1st TRIPLE·SSG·1st·둘과넷·콩심은데콩 등만 남아 있고, 해당 상품 페이지(CRCD_GBPR_CARD_05·09~16)는 404. 상품설명서 PDF는 jbbbs_downFiles(hash,파일명) POST 방식이라 crawler로 내려받지 못함",
+      "retry": "상품설명서 목록(scmanuallist.act)의 hash·파일명으로 브라우저에서 다운로드 후 PDF 텍스트 추출(4TRACK 322101700·1st With 311032220·SK OIL&LPG 311032580·LG 311032520)",
+      "ref": "https://www.jbbank.co.kr/scmanuallist.act"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "진에어 이벤트 목록",
       "status": "open",
       "reason": "https://www.jinair.com/event/eventList → HTTP 403",
@@ -6531,6 +6569,15 @@
       "reason": "m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=… 를 셸로 받으면 연회비·전월·심의필 문자열이 0건(스크립트 렌더)",
       "retry": "브라우저 렌더 후 상품설명서 PDF(/ATTACH/WWW/pdf/provision/…) 확인",
       "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "하나카드 대구로 카드(hana-16798)·키움증권 하나카드(hana-kiwoom), 부산은행 2종, 우체국 3종, 카카오뱅크 모임 체크, 토스뱅크 4종",
+      "status": "open",
+      "reason": "상세 페이지가 JS로만 렌더되거나(하나 m.hanacard.co.kr, 우체국 mall.epostbank.go.kr, 부산은행 카드상세) crawler가 SSL 오류(www.kakaobank.com), 토스는 페이지에 요율·한도가 탭 안쪽에만 있음",
+      "retry": "브라우저로 각 상세 페이지를 열어 카드혜택·연회비·실적 표를 읽고, 토스는 '상품 안내' 탭을 펼쳐 요율 확인",
+      "ref": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16798"
     },
     {
       "date": "",
