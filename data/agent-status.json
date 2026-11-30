@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T09:27:46+09:00",
+  "generatedAt": "2026-11-30T13:07:36+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -473,13 +473,13 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-11-30T09:30:00+09:00",
+      "updatedAt": "2026-11-30T13:40:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 669,
-        "title": "docs: 전수 검사 결과 재생성 — 피킹률 210장, A4·C1 0 (Pickle)",
-        "mergedAt": "2026-11-30T00:27:29Z",
-        "mergedAtKST": "2026-11-30 09:27"
+        "number": 686,
+        "title": "data: 수집 2026-11-30 (Pickle · 상품설명서 14종)",
+        "mergedAt": "2026-11-30T04:07:17Z",
+        "mergedAtKST": "2026-11-30 13:07"
       },
       "runs": [
         {
@@ -3898,9 +3898,23 @@
             "fixed": 0,
             "newIssues": 0
           }
+        },
+        {
+          "at": "2026-11-30T13:30:00+09:00",
+          "kind": "data+audit",
+          "pr": [
+            685,
+            686
+          ],
+          "summary": "상품설명서 혜택 표를 배분 계획으로 자동 변환하는 tools/data/terms_to_plans.py 추가 → paymorevent/data/terms-plans.json.gz 841장. 빌드·검사 순서에 terms-plans 단계 추가(verified-card-rules.mjs·picking_audit.py). 피킹률 계산 219장 → 1,060장, A2 0·A4 0·C1 0·C2 0(The CLASSIC+ 무실적 확인). 상품설명서 14종(MG 11·KB 2·우리 1) 수집.",
+          "picking": {
+            "checked": 1579,
+            "fixed": 841,
+            "newIssues": 0
+          }
         }
       ],
-      "openIssues": 165
+      "openIssues": 170
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -3908,10 +3922,10 @@
       "updatedAt": "2026-11-30T09:15:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 645,
-        "title": "data: 수집 2026-11-30 (Grok · 부산17·수협9·카카오뱅크2·롯데2, 30종)",
-        "mergedAt": "2026-11-30T00:19:46Z",
-        "mergedAtKST": "2026-11-30 09:19"
+        "number": 647,
+        "title": "notes(grok): 2026-11-30 DB 채우기 기록·잠금 해제",
+        "mergedAt": "2026-11-30T00:13:05Z",
+        "mergedAtKST": "2026-11-30 09:13"
       },
       "runs": [
         {
@@ -4091,13 +4105,13 @@
   "locks": [],
   "openPRs": [
     {
-      "number": 654,
-      "title": "fix(cards): CHALLENGE BAG KB카드 2023-09-21판 원문으로 혜택·요율 갱신 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-oldkb",
-      "createdAtKST": "2026-11-30 09:17",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "url": "https://github.com/uio412-source/my-website/pull/654",
+      "number": 684,
+      "title": "fix(cards): 피킹률 전수검수 및 KB CHALLENGE BAG·삼성 iD GLOBAL 정정",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/fix-picking-review-kb-samsung-1130",
+      "createdAtKST": "2026-11-30 12:53",
+      "area": "4파일 · paymorevent/ 2 · tools/data 2",
+      "url": "https://github.com/uio412-source/my-website/pull/684",
       "draft": false
     },
     {
@@ -4192,6 +4206,230 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 686,
+      "title": "data: 수집 2026-11-30 (Pickle · 상품설명서 14종)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-11-30-pickle",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T04:07:17Z",
+      "mergedAtKST": "2026-11-30 13:07",
+      "createdAt": "2026-11-30T04:01:45Z",
+      "createdAtKST": "2026-11-30 13:01",
+      "area": "3파일 · data/inbox/card-terms 3",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/686"
+    },
+    {
+      "number": 685,
+      "title": "feat(cards): 상품설명서 혜택 표 → 피킹률 배분 계획 자동 변환 (피킹률 219 → 1,060장)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/card-picking-plans",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T03:58:58Z",
+      "mergedAtKST": "2026-11-30 12:58",
+      "createdAt": "2026-11-30T03:57:19Z",
+      "createdAtKST": "2026-11-30 12:57",
+      "area": "8파일 · paymorevent/ 3 · docs/ 2 · tools/data 2 외 1곳",
+      "files": 8,
+      "url": "https://github.com/uio412-source/my-website/pull/685"
+    },
+    {
+      "number": 683,
+      "title": "docs: 최종 검수 수치 갱신 — 피킹률 219장·A4 0·C1 0·C2 1 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-final",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T00:54:33Z",
+      "mergedAtKST": "2026-11-30 09:54",
+      "createdAt": "2026-11-30T00:53:41Z",
+      "createdAtKST": "2026-11-30 09:53",
+      "area": "2파일 · docs/ 2",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/683"
+    },
+    {
+      "number": 682,
+      "title": "fix(cards): BC·지방은행 8장 혜택 원문 재작성 2차 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-b2-bc2",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T00:50:40Z",
+      "mergedAtKST": "2026-11-30 09:50",
+      "createdAt": "2026-11-30T00:49:49Z",
+      "createdAtKST": "2026-11-30 09:49",
+      "area": "2파일 · docs/ 1 · paymorevent/ 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/682"
+    },
+    {
+      "number": 681,
+      "title": "fix(cards): KB국민카드 8장 혜택 원문 재작성 2차 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-b2-kb2",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T00:49:31Z",
+      "mergedAtKST": "2026-11-30 09:49",
+      "createdAt": "2026-11-30T00:48:46Z",
+      "createdAtKST": "2026-11-30 09:48",
+      "area": "2파일 · docs/ 1 · paymorevent/ 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/681"
+    },
+    {
+      "number": 680,
+      "title": "fix(cards): 현대·SC카드 8장 혜택 원문 재작성 2차 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-b2-hy2",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T00:48:30Z",
+      "mergedAtKST": "2026-11-30 09:48",
+      "createdAt": "2026-11-30T00:47:44Z",
+      "createdAtKST": "2026-11-30 09:47",
+      "area": "2파일 · docs/ 1 · paymorevent/ 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/680"
+    },
+    {
+      "number": 679,
+      "title": "fix(cards): 하나카드 7장 혜택 원문 재작성 2차 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-b2-hana2",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T00:47:22Z",
+      "mergedAtKST": "2026-11-30 09:47",
+      "createdAt": "2026-11-30T00:46:36Z",
+      "createdAtKST": "2026-11-30 09:46",
+      "area": "2파일 · docs/ 1 · paymorevent/ 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/679"
+    },
+    {
+      "number": 678,
+      "title": "fix(cards): 삼성·신한 혜택 재작성 16장 + 디지로카 Link 롤백 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-b2-sam3",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T00:46:07Z",
+      "mergedAtKST": "2026-11-30 09:46",
+      "createdAt": "2026-11-30T00:45:11Z",
+      "createdAtKST": "2026-11-30 09:45",
+      "area": "2파일 · docs/ 1 · paymorevent/ 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/678"
+    },
+    {
+      "number": 677,
+      "title": "fix(cards): 삼성카드 8장 혜택 원문 재작성 2차 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-b2-sam2",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T00:44:28Z",
+      "mergedAtKST": "2026-11-30 09:44",
+      "createdAt": "2026-11-30T00:43:36Z",
+      "createdAtKST": "2026-11-30 09:43",
+      "area": "2파일 · docs/ 1 · paymorevent/ 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/677"
+    },
+    {
+      "number": 676,
+      "title": "fix(cards): 광주은행·수협 8장 혜택 원문 재작성 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-b2-misc",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T00:43:06Z",
+      "mergedAtKST": "2026-11-30 09:43",
+      "createdAt": "2026-11-30T00:41:37Z",
+      "createdAtKST": "2026-11-30 09:41",
+      "area": "2파일 · docs/ 1 · paymorevent/ 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/676"
+    },
+    {
+      "number": 675,
+      "title": "fix(cards): 롯데카드 6장 혜택 원문 재작성 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-b2-lotte",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T00:41:08Z",
+      "mergedAtKST": "2026-11-30 09:41",
+      "createdAt": "2026-11-30T00:40:25Z",
+      "createdAtKST": "2026-11-30 09:40",
+      "area": "2파일 · docs/ 1 · paymorevent/ 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/675"
+    },
+    {
+      "number": 674,
+      "title": "fix(cards): 적용처가 문장인 5장 재작성 — K-패스·WE:SH·Hola (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-place3",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T00:36:47Z",
+      "mergedAtKST": "2026-11-30 09:36",
+      "createdAt": "2026-11-30T00:35:57Z",
+      "createdAtKST": "2026-11-30 09:35",
+      "area": "2파일 · docs/ 1 · paymorevent/ 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/674"
+    },
+    {
+      "number": 673,
+      "title": "fix(cards): KB CHALLENGE BAG 2023-09-21판 원문으로 갱신 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-oldkb2",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T00:30:35Z",
+      "mergedAtKST": "2026-11-30 09:30",
+      "createdAt": "2026-11-30T00:29:58Z",
+      "createdAtKST": "2026-11-30 09:29",
+      "area": "1파일 · paymorevent/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/673"
+    },
+    {
+      "number": 672,
+      "title": "docs(roadmap): 2026-11-30 전수 검수 결과 반영 — A4 완료, 남은 검수 과제 재정리 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-place2",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T00:29:31Z",
+      "mergedAtKST": "2026-11-30 09:29",
+      "createdAt": "2026-11-30T00:29:23Z",
+      "createdAtKST": "2026-11-30 09:29",
+      "area": "1파일 · docs/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/672"
+    },
+    {
+      "number": 671,
+      "title": "fix(cards): A5 — 현대 MY BUSINESS 3종 국내외 1% 요율 추가, 삼성 T 라이트 3종 사유 기록 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-a5",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T00:28:31Z",
+      "mergedAtKST": "2026-11-30 09:28",
+      "createdAt": "2026-11-30T00:28:25Z",
+      "createdAtKST": "2026-11-30 09:28",
+      "area": "2파일 · docs/ 1 · paymorevent/ 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/671"
+    },
+    {
+      "number": 670,
+      "title": "chore(agents): Pickle 2026-11-30 전수 검수 기록·보류 7건 동기화 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-sync",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T00:28:06Z",
+      "mergedAtKST": "2026-11-30 09:28",
+      "createdAt": "2026-11-30T00:27:59Z",
+      "createdAtKST": "2026-11-30 09:27",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/670"
+    },
     {
       "number": 669,
       "title": "docs: 전수 검사 결과 재생성 — 피킹률 210장, A4·C1 0 (Pickle)",
@@ -4389,20 +4627,6 @@
       "url": "https://github.com/uio412-source/my-website/pull/656"
     },
     {
-      "number": 645,
-      "title": "data: 수집 2026-11-30 (Grok · 부산17·수협9·카카오뱅크2·롯데2, 30종)",
-      "agent": "Grok",
-      "branch": "ai/chatgpt/data-2026-11-30-grok8",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:19:46Z",
-      "mergedAtKST": "2026-11-30 09:19",
-      "createdAt": "2026-11-30T00:09:30Z",
-      "createdAtKST": "2026-11-30 09:09",
-      "area": "4파일 · data/inbox/card-terms 4",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/645"
-    },
-    {
       "number": 655,
       "title": "fix(cards): 혜택 칸이 마케팅 문구뿐인 카드 4장 정리 (Pickle)",
       "agent": "Pickle",
@@ -4417,18 +4641,18 @@
       "url": "https://github.com/uio412-source/my-website/pull/655"
     },
     {
-      "number": 643,
-      "title": "data: 수집 2026-11-30 (하나 이벤트 정정·신한 발급 종료 공시)",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/data-2026-11-30",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:18:16Z",
-      "mergedAtKST": "2026-11-30 09:18",
-      "createdAt": "2026-11-30T00:08:01Z",
-      "createdAtKST": "2026-11-30 09:08",
-      "area": "2파일 · data/inbox/card-events 1 · data/inbox/card-products 1",
+      "number": 654,
+      "title": "fix(cards): CHALLENGE BAG KB카드 2023-09-21판 원문으로 혜택·요율 갱신 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-oldkb",
+      "state": "CLOSED",
+      "mergedAt": null,
+      "mergedAtKST": "-",
+      "createdAt": "2026-11-30T00:17:12Z",
+      "createdAtKST": "2026-11-30 09:17",
+      "area": "2파일 · docs/ 1 · paymorevent/ 1",
       "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/643"
+      "url": "https://github.com/uio412-source/my-website/pull/654"
     },
     {
       "number": 653,
@@ -4527,234 +4751,24 @@
       "area": "2파일 · docs/ 1 · paymorevent/ 1",
       "files": 2,
       "url": "https://github.com/uio412-source/my-website/pull/648"
-    },
-    {
-      "number": 646,
-      "title": "fix(cards): 우리카드 혜택 적용처 칸 문장 정리 101→50줄 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-place-woori",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:10:53Z",
-      "mergedAtKST": "2026-11-30 09:10",
-      "createdAt": "2026-11-30T00:10:43Z",
-      "createdAtKST": "2026-11-30 09:10",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/646"
-    },
-    {
-      "number": 644,
-      "title": "fix(cards): MG새마을 혜택 적용처 칸 문장 정리 60→13줄 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-place-mg",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:08:48Z",
-      "mergedAtKST": "2026-11-30 09:08",
-      "createdAt": "2026-11-30T00:08:26Z",
-      "createdAtKST": "2026-11-30 09:08",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/644"
-    },
-    {
-      "number": 642,
-      "title": "fix(cards): A4 마지막 18장 — 12장 모델 완성·6장 사유 기록, A4 0건 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-a4-rest",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:05:19Z",
-      "mergedAtKST": "2026-11-30 09:05",
-      "createdAt": "2026-11-30T00:04:57Z",
-      "createdAtKST": "2026-11-30 09:04",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/642"
-    },
-    {
-      "number": 641,
-      "title": "fix(cards): A4 삼성카드 15장 — 6장 모델 완성·9장 확인 대기 사유 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-a4-samsung",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:04:39Z",
-      "mergedAtKST": "2026-11-30 09:04",
-      "createdAt": "2026-11-30T00:04:09Z",
-      "createdAtKST": "2026-11-30 09:04",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/641"
-    },
-    {
-      "number": 640,
-      "title": "fix(cards): A4 우리카드 16장 — 2장 모델 완성·14장 확인 대기 사유 기록 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-a4-woori",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:03:51Z",
-      "mergedAtKST": "2026-11-30 09:03",
-      "createdAt": "2026-11-30T00:03:13Z",
-      "createdAtKST": "2026-11-30 09:03",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/640"
-    },
-    {
-      "number": 639,
-      "title": "fix(cards): KB 노리2 체크 2종 혜택·통합한도 배분 모델 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-a4-kb",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:02:52Z",
-      "mergedAtKST": "2026-11-30 09:02",
-      "createdAt": "2026-11-30T00:02:03Z",
-      "createdAtKST": "2026-11-30 09:02",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/639"
-    },
-    {
-      "number": 638,
-      "title": "fix(cards): taptap O 혜택 6줄·전월실적 30만원 정정, C1 추상 문구 해소 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-c1-taptap",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:01:40Z",
-      "mergedAtKST": "2026-11-30 09:01",
-      "createdAt": "2026-11-30T00:00:26Z",
-      "createdAtKST": "2026-11-30 09:00",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/638"
-    },
-    {
-      "number": 637,
-      "title": "fix(cards): C2 나머지 6장 — BC·NH·iM·우리·하나 관리비/세금 판정 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-c2-rest",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T23:58:39Z",
-      "mergedAtKST": "2026-11-30 08:58",
-      "createdAt": "2026-11-29T23:58:25Z",
-      "createdAtKST": "2026-11-30 08:58",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/637"
-    },
-    {
-      "number": 636,
-      "title": "fix(cards): C2 전월실적 '?' 9칸 해소 — 삼성 9종 관리비·세금 판정 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-c2-samsung",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T23:57:59Z",
-      "mergedAtKST": "2026-11-30 08:57",
-      "createdAt": "2026-11-29T23:57:09Z",
-      "createdAtKST": "2026-11-30 08:57",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/636"
-    },
-    {
-      "number": 635,
-      "title": "docs: 사용자 지적 카드 피킹률·이벤트 재확인 결과 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-findings-2",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T23:49:55Z",
-      "mergedAtKST": "2026-11-30 08:49",
-      "createdAt": "2026-11-29T23:49:24Z",
-      "createdAtKST": "2026-11-30 08:49",
-      "area": "1파일 · docs/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/635"
-    },
-    {
-      "number": 631,
-      "title": "notes(grok): 잠금 — 2026-11-30 카드 DB 채우기",
-      "agent": "Grok",
-      "branch": "ai/grok/lock-2026-11-30-db",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T23:48:04Z",
-      "mergedAtKST": "2026-11-30 08:48",
-      "createdAt": "2026-11-29T23:41:52Z",
-      "createdAtKST": "2026-11-30 08:41",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/631"
-    },
-    {
-      "number": 634,
-      "title": "docs: 2026-11-30 피킹률 전수 검수 기록·수집 경로 주의 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-2026-11-30",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T23:47:14Z",
-      "mergedAtKST": "2026-11-30 08:47",
-      "createdAt": "2026-11-29T23:46:02Z",
-      "createdAtKST": "2026-11-30 08:46",
-      "area": "6파일 · docs/ 4 · data/ 2",
-      "files": 6,
-      "url": "https://github.com/uio412-source/my-website/pull/634"
-    },
-    {
-      "number": 633,
-      "title": "data(cards): 피킹률 미표시 3종 공식 원문 반영",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/picking-coverage-mg-hana-lotte-1130",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T23:43:40Z",
-      "mergedAtKST": "2026-11-30 08:43",
-      "createdAt": "2026-11-29T23:43:17Z",
-      "createdAtKST": "2026-11-30 08:43",
-      "area": "4파일 · data/inbox/card-terms 3 · paymorevent/ 1",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/633"
-    },
-    {
-      "number": 632,
-      "title": "data: 수집 2026-11-30 (Pickle · 광주은행 카드 2종 상품설명)",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/data-2026-11-30-p75",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T23:42:38Z",
-      "mergedAtKST": "2026-11-30 08:42",
-      "createdAt": "2026-11-29T23:42:15Z",
-      "createdAtKST": "2026-11-30 08:42",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/632"
-    },
-    {
-      "number": 630,
-      "title": "data: 수집 2026-11-30 (Pickle · MG+ BLACK 하나카드 상품설명서)",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/data-2026-11-30-p74",
-      "state": "MERGED",
-      "mergedAt": "2026-11-29T23:38:28Z",
-      "mergedAtKST": "2026-11-30 08:38",
-      "createdAt": "2026-11-29T23:38:06Z",
-      "createdAtKST": "2026-11-30 08:38",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/630"
     }
   ],
   "queue": {
     "built": "2026-11-30",
     "nextStart": {
-      "cards": "mg-15273",
+      "cards": "lotte-P13984-A13984",
       "brandPrograms": "shinhan-mastercard-titanium"
     },
     "counts": {
       "cards": {
-        "done": 1340,
-        "todo": 123,
+        "done": 1400,
+        "todo": 63,
         "total": 1463
       },
       "brandPrograms": {
-        "done": 54,
+        "done": 56,
         "valetOnly": 2,
-        "todo": 38,
+        "todo": 36,
         "total": 94
       },
       "eventSources": {
@@ -4768,7 +4782,7 @@
       "card-events": "2026-11-30",
       "hotel-events": "2026-11-30",
       "travel-events": "2026-11-30",
-      "card-products": "2026-11-29"
+      "card-products": "2026-11-30"
     }
   },
   "skipped": [
@@ -5945,6 +5959,33 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "card-terms 롯데카드 3종·하나카드 2종·토스뱅크 3종·카카오뱅크 1종·부산은행 2종·우체국 3종",
+      "status": "open",
+      "reason": "상세 페이지 혜택 표가 JS로만 그려지고 HTML/PDF에 혜택 본문이 없음(롯데·하나·토스·카카오 확인)",
+      "retry": "브라우저 렌더로 혜택 표·전월실적·실적 제외 확인",
+      "ref": "data/collect-queue.json"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "card-terms 수협은행 24종",
+      "status": "open",
+      "reason": "카드 목록·상세가 Nexacro/JS로만 그려지고 상품설명서 PDF 링크가 HTML에 없음(모바일 m.suhyup-bank.com/ib20/mnu/WBK… 도 동일)",
+      "retry": "브라우저로 상품별 상세 렌더 후 혜택 표·실적 제외를 옮기기(카드 1장당 3~4회 조작)",
+      "ref": "data/collect-queue.json"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "card-terms 전북은행 23종",
+      "status": "open",
+      "reason": "m.jbbank.co.kr 카드몰이 SPA이고 데이터 요청이 M_COM_ERROR_MSG.jct로 실패, 상품별 딥링크 없음",
+      "retry": "브라우저에서 카드몰 목록 → 상품 선택 후 상세 렌더",
+      "ref": "data/collect-queue.json"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "hana/busan/jb/mg/post/internet 카드 상품설명서",
       "status": "open",
       "reason": "하나·부산·전북·새마을금고·우체국·카카오뱅크·케이뱅크 카드 상세는 React/SPA·iframe(ib20) 구조로 정적 HTML에 상품설명서 링크가 없음",
@@ -6476,6 +6517,15 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "피킹률 미계산 338장(B1)",
+      "status": "open",
+      "reason": "혜택 줄이 1,500원당 마일·리터당·'최대 N원'(비율 없음)·연 1회·택1 위주라 % 배분 계획으로 옮길 수 없음",
+      "retry": "마일리지 단위 요율(reward-valuations) 모델과 정액 시나리오를 손으로 검수해 채우기",
+      "ref": "docs/picking-audit.md"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "하나카드 26종(hana-*)",
       "status": "open",
       "reason": "m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=… 를 셸로 받으면 연회비·전월·심의필 문자열이 0건(스크립트 렌더)",
@@ -6674,6 +6724,15 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "kb-09084 보탬e전용카드",
+      "status": "workaround",
+      "reason": "상품설명서 PDF(09084__prdctOpmn_20230630.pdf) 확인 결과 부가서비스 없음 — benefits 1개 이상 규칙상 등록 불가",
+      "retry": "결제전용 카드로 별도 표기 규칙이 생기면 등록",
+      "ref": "data/inbox/card-terms/2026-11-30-kb-pickle-last.json"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "kj-CDR20240710002 에듀플러스·kj-CDR20250319001 기아챔피언스 연회비",
       "status": "workaround",
       "reason": "같은 표기 불일치(1.4·1.5천원 vs 기본+제휴 합계)",
@@ -6764,6 +6823,15 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "C2 신한카드 The CLASSIC+",
+      "status": "resolved",
+      "reason": "상품설명서 정리본의 전월실적이 0(무실적)인데 카드 DB 값이 null이었음",
+      "retry": "verified-card-rules에 minimumSpend 0 기록(완료)",
+      "ref": "PR #685"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "the OPUS blue(woori-500049) 상품설명서(2026.10.30)",
       "status": "resolved",
       "reason": "RAONKUPLOAD 전송 창(38%)까지만 뜨고 downloads/에 파일이 저장되지 않음(카드의정석2는 1~2분 뒤 저장됨)",
@@ -6786,15 +6854,6 @@
       "status": "todo",
       "reason": "혜택별 실적과 요율 실적이 달라 요율이 일부 영역만 덮음",
       "retry": "혜택별로 요율을 나누거나 배분 계획으로 정리",
-      "ref": "docs/picking-audit.md"
-    },
-    {
-      "date": "",
-      "agent": "Pickle",
-      "target": "C2 1건 신한카드 The CLASSIC+",
-      "status": "todo",
-      "reason": "정리본의 실적/혜택 제외 목록이 비어 있어 관리비·국세 판정 근거 없음",
-      "retry": "신한 공식 상품설명서에서 제외 목록 확인 후 paymentEligibility 채우기",
       "ref": "docs/picking-audit.md"
     },
     {

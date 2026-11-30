@@ -1,7 +1,7 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-11-30T09:30:00+09:00",
+ "updatedAt": "2026-11-30T13:40:00+09:00",
  "lock": null,
  "runs": [
   {
@@ -3420,6 +3420,20 @@
     "fixed": 0,
     "newIssues": 0
    }
+  },
+  {
+   "at": "2026-11-30T13:30:00+09:00",
+   "kind": "data+audit",
+   "pr": [
+    685,
+    686
+   ],
+   "summary": "상품설명서 혜택 표를 배분 계획으로 자동 변환하는 tools/data/terms_to_plans.py 추가 → paymorevent/data/terms-plans.json.gz 841장. 빌드·검사 순서에 terms-plans 단계 추가(verified-card-rules.mjs·picking_audit.py). 피킹률 계산 219장 → 1,060장, A2 0·A4 0·C1 0·C2 0(The CLASSIC+ 무실적 확인). 상품설명서 14종(MG 11·KB 2·우리 1) 수집.",
+   "picking": {
+    "checked": 1579,
+    "fixed": 841,
+    "newIssues": 0
+   }
   }
  ],
  "skipped": [
@@ -4596,10 +4610,45 @@
    "ref": "docs/picking-audit.md"
   },
   {
-   "target": "C2 1건 신한카드 The CLASSIC+",
-   "reason": "정리본의 실적/혜택 제외 목록이 비어 있어 관리비·국세 판정 근거 없음",
-   "retry": "신한 공식 상품설명서에서 제외 목록 확인 후 paymentEligibility 채우기",
-   "status": "todo",
+   "target": "C2 신한카드 The CLASSIC+",
+   "reason": "상품설명서 정리본의 전월실적이 0(무실적)인데 카드 DB 값이 null이었음",
+   "retry": "verified-card-rules에 minimumSpend 0 기록(완료)",
+   "status": "resolved",
+   "ref": "PR #685"
+  },
+  {
+   "target": "card-terms 수협은행 24종",
+   "reason": "카드 목록·상세가 Nexacro/JS로만 그려지고 상품설명서 PDF 링크가 HTML에 없음(모바일 m.suhyup-bank.com/ib20/mnu/WBK… 도 동일)",
+   "retry": "브라우저로 상품별 상세 렌더 후 혜택 표·실적 제외를 옮기기(카드 1장당 3~4회 조작)",
+   "status": "open",
+   "ref": "data/collect-queue.json"
+  },
+  {
+   "target": "card-terms 전북은행 23종",
+   "reason": "m.jbbank.co.kr 카드몰이 SPA이고 데이터 요청이 M_COM_ERROR_MSG.jct로 실패, 상품별 딥링크 없음",
+   "retry": "브라우저에서 카드몰 목록 → 상품 선택 후 상세 렌더",
+   "status": "open",
+   "ref": "data/collect-queue.json"
+  },
+  {
+   "target": "card-terms 롯데카드 3종·하나카드 2종·토스뱅크 3종·카카오뱅크 1종·부산은행 2종·우체국 3종",
+   "reason": "상세 페이지 혜택 표가 JS로만 그려지고 HTML/PDF에 혜택 본문이 없음(롯데·하나·토스·카카오 확인)",
+   "retry": "브라우저 렌더로 혜택 표·전월실적·실적 제외 확인",
+   "status": "open",
+   "ref": "data/collect-queue.json"
+  },
+  {
+   "target": "kb-09084 보탬e전용카드",
+   "reason": "상품설명서 PDF(09084__prdctOpmn_20230630.pdf) 확인 결과 부가서비스 없음 — benefits 1개 이상 규칙상 등록 불가",
+   "retry": "결제전용 카드로 별도 표기 규칙이 생기면 등록",
+   "status": "workaround",
+   "ref": "data/inbox/card-terms/2026-11-30-kb-pickle-last.json"
+  },
+  {
+   "target": "피킹률 미계산 338장(B1)",
+   "reason": "혜택 줄이 1,500원당 마일·리터당·'최대 N원'(비율 없음)·연 1회·택1 위주라 % 배분 계획으로 옮길 수 없음",
+   "retry": "마일리지 단위 요율(reward-valuations) 모델과 정액 시나리오를 손으로 검수해 채우기",
+   "status": "open",
    "ref": "docs/picking-audit.md"
   }
  ]
