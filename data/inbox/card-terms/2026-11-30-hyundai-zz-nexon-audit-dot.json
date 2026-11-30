@@ -1,0 +1,201 @@
+{
+  "type": "card-terms",
+  "issuer": "현대카드",
+  "collectedAt": "2026-11-30",
+  "collector": "ChatGPT",
+  "cards": [
+    {
+      "cardId": "hyundai-nexon-unlimited",
+      "queueKey": "hyundai-nexon-unlimited",
+      "name": "넥슨 현대카드 UNLIMITED",
+      "cardType": "credit",
+      "status": "discontinued",
+      "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=NXHCV",
+      "termsUrl": "https://www.hyundaicard.com/upload/card/T_AWO-20260609-1745-84_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%84%A5%EC%8A%A8_UNLIMITED_V4.pdf",
+      "docDate": "2025-04-07",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 150000
+        },
+        {
+          "brand": "Mastercard World",
+          "amount": 150000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard World"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월 1일~말일 넥슨 현대카드 UNLIMITED(본인+하이패스카드) 일시불·할부 이용금액",
+      "grace": "신규 발급은 발급월과 다음 달 이용 건까지 전월 실적 100만원 미만이어도 3% 적립",
+      "spendExclusions": [
+        "장기카드대출",
+        "단기카드대출",
+        "연회비",
+        "제수수료",
+        "이자",
+        "국제브랜드 수수료",
+        "해외서비스 수수료",
+        "국세",
+        "관세",
+        "지방세",
+        "지방세외수입",
+        "상하수도요금",
+        "벌과금·과태료",
+        "인지세·송달료",
+        "민원 발급 수수료 등 공공부담금",
+        "전기요금",
+        "도시가스요금",
+        "아파트 관리비",
+        "초·중·고교 학교 납입금",
+        "대학·대학원 등록금",
+        "자동납부 서비스 이용 수수료",
+        "상품권 등 현금성 유가증권 구매",
+        "선불카드 충전",
+        "건강보험",
+        "국민연금",
+        "고용보험",
+        "산재보험",
+        "장애인 고용 부담금",
+        "고속도로 통행료",
+        "고속버스(차내 단말기·공식 앱 포함)",
+        "현대카드 할인서비스 적용 이용액",
+        "무이자할부 이용액",
+        "넥슨 공식 홈페이지·앱에서 결제한 넥슨 게임 이용액"
+      ],
+      "benefitExclusions": [
+        "장기카드대출",
+        "단기카드대출",
+        "연회비",
+        "제수수료",
+        "이자",
+        "국제브랜드 수수료",
+        "해외서비스 수수료",
+        "국세",
+        "관세",
+        "지방세",
+        "지방세외수입",
+        "상하수도요금",
+        "벌과금·과태료",
+        "인지세·송달료",
+        "민원 발급 수수료 등 공공부담금",
+        "전기요금",
+        "도시가스요금",
+        "아파트 관리비",
+        "초·중·고교 학교 납입금",
+        "대학·대학원 등록금",
+        "자동납부 서비스 이용 수수료",
+        "상품권 등 현금성 유가증권 구매",
+        "선불카드 충전",
+        "건강보험",
+        "국민연금",
+        "고용보험",
+        "산재보험",
+        "장애인 고용 부담금",
+        "고속도로 통행료",
+        "고속버스(차내 단말기·공식 앱 포함)",
+        "현대카드 할인서비스 적용 이용액",
+        "무이자할부 이용액"
+      ],
+      "benefits": [
+        {
+          "label": "포인트 적립 1%",
+          "place": "국내외 가맹점",
+          "value": "1%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "limits": "적립한도 제한 없음",
+          "conditions": [
+            "전월 인정 실적 100만원 미만",
+            "두 적립률은 중복되지 않음",
+            "넥슨 공식 홈페이지·앱 게임 결제는 실적에서 제외되지만 적립 가능"
+          ]
+        },
+        {
+          "label": "포인트 적립 3%",
+          "place": "국내외 가맹점",
+          "value": "3%",
+          "valueType": "적립",
+          "minimumSpend": 1000000,
+          "cap": null,
+          "limits": "적립한도 제한 없음",
+          "conditions": [
+            "전월 인정 실적 100만원 이상",
+            "두 적립률은 중복되지 않음",
+            "넥슨 공식 홈페이지·앱 게임 결제는 실적에서 제외되지만 적립 가능"
+          ]
+        },
+        {
+          "label": "게임 바우처",
+          "place": "넥슨 현대카드 포인트 바우처",
+          "value": "6만 포인트",
+          "valueType": "제공",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": "연",
+          "conditions": [
+            "발급 1차년도 누적 이용금액 100만원 이상",
+            "2차년도부터 전년도 이용금액 1,000만원 이상",
+            "월 실적 제외 항목은 연간 실적도 제외"
+          ]
+        },
+        {
+          "label": "생활 편의",
+          "place": "온라인쇼핑몰·배달앱·디지털 스트리밍·커피전문점·편의점·택시",
+          "value": "건당 3만원 할인",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "cap": 60000,
+          "capScope": "연",
+          "limits": "결제 건당 3만원, 연간 통합 6만원 한도",
+          "conditions": [
+            "발급 1차년도 누적 100만원 이상, 2차년도부터 전년도 1,000만원 이상",
+            "월 실적 제외 항목은 연간 실적도 제외"
+          ]
+        },
+        {
+          "label": "PC방",
+          "place": "PC방 업종",
+          "value": "최대 3천원 할인",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "cap": 3000,
+          "capScope": "월",
+          "limits": "월 1회, 건당 최대 3천원",
+          "conditions": [
+            "전월 실적 관계없이 적용"
+          ]
+        },
+        {
+          "label": "넥슨뮤지엄",
+          "place": "넥슨뮤지엄 입장권",
+          "value": "2장 전액 할인",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "cap": null,
+          "limits": "연 1회",
+          "conditions": [
+            "현장 결제 시 청구 할인",
+            "2026년 7월 15일부터 넥슨뮤지엄 입장권 기준"
+          ]
+        },
+        {
+          "label": "메탈 플레이트",
+          "place": "본인 회원",
+          "value": "제공",
+          "valueType": "제공",
+          "minimumSpend": null,
+          "cap": null,
+          "conditions": [
+            "발급 수수료 10만원 별도 부과"
+          ]
+        }
+      ],
+      "discontinuedAt": "2026-01-27",
+      "discontinuationSourceUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG3001_02.hc?cmssCntnId=792642"
+    }
+  ]
+}
