@@ -3,7 +3,7 @@
 > `python3 tools/data/picking_audit.py --md docs/picking-audit.md`가 만든 검사 결과입니다. 손으로 고치지 말고 다시 생성하세요.
 > 화면과 같은 순서(`catalog-snapshot.json` → `verified-card-rules.json.gz` → `terms-rules.json.gz` → `picking-review.json`)로 계산하고, `pickingOptions()`(lib/catalog-model.ts)를 그대로 옮겨 쓴 사본입니다.
 
-- 검사일 2026-12-01 08:03 · 카드 1,579장 · 요율 모델 있음 501장 · 피킹률 계산됨 1,106장 · 상품설명서 정리본 1,439장 · 요율 확인 대기(rewardCoveragePending) 206장
+- 검사일 2026-12-01 08:06 · 카드 1,579장 · 요율 모델 있음 501장 · 피킹률 계산됨 1,106장 · 상품설명서 정리본 1,439장 · 요율 확인 대기(rewardCoveragePending) 206장
 
 ## A1 수수료 면제를 요율에 더한 카드(가정과 원문 확인) — 6건
 
@@ -18,7 +18,7 @@
 
 없음.
 
-## A3 피킹률 5% 초과(한도·근거 확인) — 263건
+## A3 피킹률 5% 초과(한도·근거 확인) — 261건
 
 - BC 바로 ZONE 카드 (`bc-104520`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 300000.0, "kind": "plan", "cap": null}
 - BC 바로 ZONE 카드 (`bc-104520`) {"label": "전월 60만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 600000.0, "kind": "plan", "cap": null}
@@ -44,8 +44,6 @@
 - My WE:SH 카드 (`kb-09923`) {"label": "전월 40만원 · 혜택 영역 한도 배분", "value": 7.29, "spend": 400000.0, "kind": "plan", "cap": null}
 - SK인텔릭스 올림 KB국민카드 (`kb-04418`) {"label": "구독료 최대 20,000원 (전월 30만원)", "value": 6.67, "spend": 300000, "kind": "scenario", "cap": null}
 - TMAP KB국민카드 (`kb-09389`) {"label": "전월 40만원 · 혜택 영역 한도 배분", "value": 7.0, "spend": 400000.0, "kind": "plan", "cap": null}
-- WE:SH Daily 카드 (`kb-09570`) {"label": "전월 40만원 · 혜택 영역 한도 배분", "value": 10.0, "spend": 400000.0, "kind": "plan", "cap": null}
-- WE:SH Daily 카드 (`kb-09570`) {"label": "전월 80만원 · 혜택 영역 한도 배분", "value": 9.05, "spend": 800000.0, "kind": "plan", "cap": null}
 - YOU Prime 카드 (`kb-09771`) {"label": "전월 40만원 · 혜택 영역 한도 배분", "value": 8.75, "spend": 400000.0, "kind": "plan", "cap": null}
 - YOU Prime 카드 (`kb-09771`) {"label": "전월 80만원 · 혜택 영역 한도 배분", "value": 7.62, "spend": 800000.0, "kind": "plan", "cap": null}
 - YOU Prime 카드 (`kb-09771`) {"label": "전월 160만원 · 혜택 영역 한도 배분", "value": 6.88, "spend": 1600000.0, "kind": "plan", "cap": null}
@@ -54,7 +52,7 @@
 - YOU With 카드 (`kb-09924`) {"label": "전월 40만원 · 혜택 영역 한도 배분", "value": 8.25, "spend": 400000.0, "kind": "plan", "cap": null}
 - YOU With 카드 (`kb-09924`) {"label": "전월 80만원 · 혜택 영역 한도 배분", "value": 7.0, "spend": 800000.0, "kind": "plan", "cap": null}
 - YOU With 카드 (`kb-09924`) {"label": "전월 120만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 1200000.0, "kind": "plan", "cap": null}
-- Youth Club 체크카드 (`kb-04124`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 13.0, "spend": 200000.0, "kind": "plan", "cap": null}
+- Youth Club 체크카드 (`kb-04124`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 8.0, "spend": 200000.0, "kind": "plan", "cap": null}
 - 교원 웰스 KB국민카드 (`kb-04417`) {"label": "렌탈료 최대 20,000원 (전월 30만원)", "value": 6.67, "spend": 300000, "kind": "scenario", "cap": null}
 - 국방멤버쉽카드 (`kb-00996`) {"label": "국군복지단", "value": 10.0, "spend": null, "kind": "rate", "cap": 200000}
 - 기후동행카드 (`kb-04918`) {"label": "전월 40만원 · 혜택 영역 한도 배분", "value": 5.25, "spend": 400000.0, "kind": "plan", "cap": null}
@@ -80,7 +78,9 @@
 - NH올원 Shopping&TLC카드 (`nh-90000380`) {"label": "TLC 렌탈료 최대 20,000원 (전월 30만원)", "value": 6.67, "spend": 300000, "kind": "scenario", "cap": null}
 - NH올원 Shopping&TLC카드 (`nh-90000380`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 10.0, "spend": 300000.0, "kind": "plan", "cap": null}
 - NH올원 파이카드 (`nh-90000349`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 300000.0, "kind": "plan", "cap": null}
-- … 외 203건 (--detail 로 전체 표)
+- NH올원 파이카드 (`nh-90000349`) {"label": "전월 60만원 · 혜택 영역 한도 배분", "value": 5.67, "spend": 600000.0, "kind": "plan", "cap": null}
+- NH올원 파이카드 (`nh-90000349`) {"label": "전월 100만원 · 혜택 영역 한도 배분", "value": 5.4, "spend": 1000000.0, "kind": "plan", "cap": null}
+- … 외 201건 (--detail 로 전체 표)
 
 ## A4 요율 일부만 있고 모델 완성 표시가 없는 카드 — 0건
 

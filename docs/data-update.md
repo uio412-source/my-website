@@ -472,6 +472,8 @@ Deal 핫딜알림은 카드/여행 대기열과 별개입니다. Grok 담당 수
 
 3. 국제브랜드 공식 목록(호텔 발레 대상 호텔 등): Mastercard `mastercard.co.kr`의 'Premium Mastercard Services 2026' PDF, Visa·AMEX 한국 사이트. 카드사 안내와 다르면 **카드사 안내가 우선**(대부분 그렇게 적혀 있음).
 
+- **선택형(택1) 혜택은 한도도 하나입니다.** 'A팩/B팩 중 선택', '6개 영역 중 1개 선택'처럼 고르는 구조는 영역별 한도를 **더하면 안 됩니다**(예: WE:SH Daily 6개 영역 7천원씩 → 실제는 선택한 한 영역 7천원, Youth Club A팩/B팩 각 1만6천원). `terms_to_plans.py`는 이런 카드도 영역별 규칙으로 나눠 놓으므로, 배분 계획이 5%를 넘으면 상품설명서 표의 '택1'·'선택형'·'연 n회'를 먼저 확인하고 `data/picking-review.json`의 `plans`에 그룹 한도로 묶어 고칩니다.
+
 **옮겨 적는 요령**
 - 같은 카드의 안내문이 여러 판이면 **심의필 날짜가 가장 최근**인 것 하나만.
 - 표의 '통합 월 n회'·'호텔별 월 n회'·'공항 발렛과 통합' 같은 말은 `quotaScope`·`sharedWith`로 꼭 옮깁니다(사용자가 가장 헷갈려 하는 부분).
@@ -527,6 +529,8 @@ Deal 핫딜알림은 카드/여행 대기열과 별개입니다. Grok 담당 수
 | 페이북(BC) 빠진 행사 찾기 | `web.paybooc.co.kr/web/evnt/lst-evnt-data?reqType=more&inqrDv=ING&pgeNo=1`의 `data.evntInqrList`(진행중 64건)를 inbox의 `bc-*` 이벤트 id 끝 `pybcUnifEvntNo`와 대조 | 목록 한 행이 `pybcUnifEvntNm1~3` 세 줄로 나뉘므로 제목은 세 줄을 합쳐 만듭니다. 상세(`evnt-dts`)는 본문을 앱에서만 렌더해 조건은 비우고 기간·제목만 담습니다 |
 | KB국민카드 이벤트 전체 | `POST …HBBMCXCRVNEC0001?isAjax=Y&isNoFrame=Y` 에 `이벤트혜택구분=ALL&pageCount=<n>` — **pageCount는 쪽 번호**이고 8쪽까지 95건이 나옵니다 | 목록 행은 `goDetail('<no>', '', '1')` 다음 조각에 제목·기간·태그가 붙습니다. 상세는 `?mainCC=a&eventNum=<no>` GET이고 '기간 / 대상 / 내용 / 행사 대상카드 / 이용 전 확인' 순서로 나옵니다. 문서 위쪽 메뉴에도 '기간·대상·내용' 글자가 있어 **본문 첫 날짜 표기 뒤부터** 잘라 읽어야 합니다 |
 | Hyatt 프로모션 | `world.hyatt.com/content/gp/ko/offers.html` (curl은 403, 브라우저 렌더 필요) | 기간이 있는 것만 담습니다(연말 세일 예약 마감, 회원 25%, 3박당 3,000P, 익스플로어 모어 5박당 5,000P). '브랜드 익스플로러 어워드'·'최적가 보장'·HYROX 처럼 끝나는 날이 없는 안내는 넣지 않습니다 |
+
+| PDF 글자가 깨질 때(신한 국제브랜드 안내 등) | pypdf로 뽑으면 글리프 매핑이 없어 글자가 깨집니다. **PyMuPDF**로 다시 뽑으면 같은 PDF가 정상 추출됩니다: `python3 -c "import pymupdf;d=pymupdf.open('x.pdf');print(''.join(p.get_text() for p in d))"` (예: 신한 `MO_26_00794_amex_platinum_1_bestt.pdf` 8쪽 전부 정상). 표가 이미지인 PDF(KB 상품설명서 등)는 `page.get_pixmap(dpi=140).save(...)`로 페이지를 PNG로 렌더해 눈으로 판독합니다 | 카드사 PDF의 `심의필` 날짜를 `docDate`로 쓰고, 호텔 목록은 안내문 표기 그대로. 렌더 판독 시 텍스트가 0~50자뿐인 PDF는 대부분 표가 이미지입니다 |
 
 - **2026-12-01 막힌 곳**: Marriott `offers.mi`는 국내 패키지·상시 안내만(`/offers/promotions/` 403, `/loyalty/promotions.mi` 404), IHG `content/kr/ko/offers`는 기간 없는 상시 콘텐츠만, 에어부산 `airbusan.com`·신세계면세점 `ssgdfs.com`·현대면세점 `hddfs.com`은 403·406·404, 인천공항 `ap/ko/evnt/evntList.do`는 메인 리다이렉트. 신한카드 목록(`MOBFW11011C02.shc`)은 `{{=$data…}}` 템플릿+AJAX, 삼성카드 목록(`UHPPBE1403M0.jsp`)은 500 오류로 목록 파싱이 안 됩니다.
 
