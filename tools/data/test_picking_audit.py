@@ -45,16 +45,18 @@ class FlatBenefitExclusionTest(unittest.TestCase):
                             ("놀이공원 50%", ""), ("아쿠아리움 30%", ""), ("전시 20%", ""),
                             ("커피 20%", "월 1회·연 6회"), ("스타벅스 아메리카노 무료", ""), ("웰컴 캐시백 100%", ""),
                             ("[외식] 외식 할인", "패밀리레스토랑 10% 할인 / 월 할인한도 3천원"),
-                            ("의료 33.33%", "1,000원 ÷ 최소 결제 3,000원 = 33.33%")]:
+                            ("의료 33.33%", "1,000원 ÷ 최소 결제 3,000원 = 33.33%"),
+                            # 쿠폰형 건당 정액은 비율과 관계없이 모두 뺌 (Ahn 결정 2026-12-01 08:17)
+                            ("대형마트 5%", "5,000원 ÷ 최소 결제 100,000원 = 5.00%"),
+                            ("주유 10%", "3,000원 ÷ 최소 결제 30,000원 = 10.00%"),
+                            ("배달 1,000원", "건당 10,000원 결제 가정(1회)으로 환산")]:
             self.assertIsNotNone(picking_exclusion(label, None, note), label)
 
     def test_daily_and_recurring_kept(self):
         from picking_audit import picking_exclusion
         for label, note in [("커피 10%", "월 한도 5,000원"), ("영화·외식·편의점 캐시백", ""), ("통신·영화 할인 5%", ""),
-                            ("대형마트 5%", "5,000원 ÷ 최소 결제 100,000원 = 5.00%"),
-                            ("주유 10%", "3,000원 ÷ 최소 결제 30,000원 = 10.00%"),
                             ("이동통신 2,500원", "건당 5만원 이상 결제 시 월 1회 → 건당 50,000원 결제 가정(1회)으로 환산"),
-                            ("렌탈 20%", "연 1회"), ("배달 1,000원", "건당 10,000원 결제 가정(1회)으로 환산"),
+                            ("렌탈 20%", "연 1회"),
                             ("항공·호텔·면세점·레저·해외 3%", "")]:
             self.assertIsNone(picking_exclusion(label, None, note), label)
 
@@ -68,7 +70,8 @@ class FlatBenefitExclusionTest(unittest.TestCase):
             {"label": "패밀리레스토랑 20%", "ratePercent": 20, "monthlyCap": 40_000},
             {"label": "커피 10%", "ratePercent": 10, "monthlyCap": 5_000})]}
         best, = picking_options(card)
-        self.assertAlmostEqual(best["value"], 5_000 / 300_000 * 100)
+        # 커피 5만원(한도 5천원)은 실적 30만원 밖에서 따로 씀
+        self.assertAlmostEqual(best["value"], 5_000 / 350_000 * 100)
 
     def test_rate_dropped(self):
         rate = {"label": "아웃백", "spendUnit": 100, "rewardUnits": 20, "unitValue": 1, "minimumSpend": 0,
@@ -81,7 +84,8 @@ class FlatBenefitExclusionTest(unittest.TestCase):
              "monthlySpend": 300_000, "monthlyBenefit": 35_000,
              "components": [{"label": "커피", "amount": 25_000, "cap": ""}, {"label": "영화", "amount": 10_000, "cap": ""}]}
         best, = picking_options({"pickingScenarios": [s]})
-        self.assertAlmostEqual(best["value"], 25_000 / 300_000 * 100)
+        # 할인 대상 결제를 모르면 실적과 같은 30만원으로 가정 (둘째 달 기준)
+        self.assertAlmostEqual(best["value"], 25_000 / 600_000 * 100)
 
     def test_same_rules_as_screen(self):
         """catalog-model.ts 와 picking_audit.py 의 판정 식이 같아야 화면과 검수 결과가 같습니다."""
@@ -107,3 +111,52 @@ class FlatBenefitExclusionTest(unittest.TestCase):
                 "pickingExclude": place_exclusion({"label": "외식", "place": "아웃백·빕스"})}
         plan = {"budget": 300_000, "verified": True, "rules": [rule]}
         self.assertEqual(picking_options({"spendingPlans": [plan]}), [])
+
+
+class SecondMonthTest(unittest.TestCase):
+    """둘째 달 기준 (Ahn 결정 2026-12-01 08:17): 혜택받은 결제는 전월실적에서 빠짐"""
+
+    rate = {"label": "생활 5%", "spendUnit": 100, "rewardUnits": 5, "unitValue": 1, "minimumSpend": 400_000,
+            "monthlyCapValue": 20_000, "verified": True, "rewardUnit": "원"}
+
+    def plan(self, *rules, budget=400_000):
+        return {"label": "전월 40만원", "minimumSpend": budget, "budget": budget, "verified": True,
+                "exclusiveStreamsVerified": True, "groups": [], "sourceUrl": "", "notes": [],
+                "rules": [{"id": f"r{i}", "groupIds": [], "sourceUrl": "", "note": "", **r} for i, r in enumerate(rules)]}
+
+    def test_ahn_example_rate(self):
+        """실적 40만·5%·한도 2만 → 할인 대상 40만 + 실적 40만 = 80만에 2만 = 2.5%"""
+        best, = picking_options({"rewardModelComplete": True, "rewardRates": [self.rate]})
+        self.assertEqual(best["spend"], 800_000)
+        self.assertAlmostEqual(best["value"], 2.5)
+
+    def test_ahn_example_plan(self):
+        best, = picking_options({"spendingPlans": [self.plan({"label": "생활 5%", "ratePercent": 5, "monthlyCap": 20_000})]})
+        self.assertEqual(best["spend"], 800_000)
+        self.assertAlmostEqual(best["value"], 2.5)
+
+    def test_incomplete_model_capped_rate(self):
+        """요율 모델 완성 표시가 없어도 한도 있는 실적 요율은 5%가 아니라 2.5%"""
+        free = dict(self.rate, label="기본 0.5%", rewardUnits=0.5, minimumSpend=0, monthlyCapValue=None)
+        values = {o["label"]: o["value"] for o in picking_options({"rewardRates": [self.rate, free]})}
+        self.assertAlmostEqual(values["생활 5%"], 2.5)
+
+    def test_source_says_included(self):
+        """원문에 '할인분도 실적 포함'이면(benefitSpendExcluded false) 40만원 안에서 5%"""
+        best, = picking_options({"benefitSpendExcluded": False, "rewardModelComplete": True, "rewardRates": [self.rate]})
+        self.assertAlmostEqual(best["value"], 5.0)
+
+    def test_low_rate_area_not_added(self):
+        """실적 밖에서 따로 쓰는 영역은 전체 피킹률보다 요율이 높을 때만 씀"""
+        best, = picking_options({"spendingPlans": [self.plan(
+            {"label": "생활 5%", "ratePercent": 5, "monthlyCap": 20_000},
+            {"label": "기타 0.5%", "ratePercent": 0.5, "monthlyCap": 5_000})]})
+        self.assertAlmostEqual(best["value"], 2.5)
+
+    def test_explicit_total_kept(self):
+        s = {"label": "통합", "verified": True, "maximumVerified": True, "calculation": "tier-cap", "basis": "minimum-tier",
+             "minimumEligibleSpend": 300_000, "monthlySpend": 300_000, "monthlyBenefit": 15_000, "totalSpend": 500_000}
+        best, = picking_options({"pickingScenarios": [s]})
+        self.assertAlmostEqual(best["value"], 3.0)
+        best, = picking_options({"pickingScenarios": [dict(s, totalSpend=None, benefitSpend=100_000)]})
+        self.assertAlmostEqual(best["value"], 15_000 / 400_000 * 100)

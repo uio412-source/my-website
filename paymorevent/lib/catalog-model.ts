@@ -26,15 +26,14 @@ export const NICHE_PICKING=/놀이공원|테마파크|에버랜드|롯데월드|
  * 일상 사용액에 비례하지 않아, 최소 결제금액을 가정해 %로 바꾸면 피킹률이 부풀려지는 혜택입니다.
  * ① 업종: 패밀리레스토랑·지정 외식 브랜드(아웃백·VIPS 등), 영화관, 아쿠아리움·전시·키즈파크·사우나 같은 입장형.
  *    혜택 이름의 업종이 모두 이 목록일 때만 뺍니다('통신·영화 5%'처럼 일상 업종과 묶인 요율은 남김).
- * ② 형태: 무료·동반·1+1·바우처·웰컴, 연 n회, 최소 결제금액으로 나눈 비율이 20% 이상인 건당 정액(쿠폰형).
+ * ② 형태: 무료·동반·1+1·바우처·웰컴, 연 n회, 건당 정액(쿠폰형)은 비율과 관계없이 모두(Ahn 결정 2026-12-01 08:17).
  *    단 통신·보험·렌탈·구독·교통·공과금처럼 매달 같은 금액이 청구되는 자동납부 정액은 남깁니다. */
 export const FLAT_PLACE=/패밀리\s*레스토랑|아웃백|빕스|VIPS|애슐리|CJ\s*(?:외식|푸드빌)|더\s*플레이스|매드포갈릭|온더보더|계절밥상|TGI|베니건스|토니로마스|(?:특급\s*호텔|공항)\s*(?:레스토랑|뷔페|다이닝)|영화|극장|CGV|메가\s*박스|롯데\s*시네마|씨네|시네마|전시|키즈\s*(?:파크|카페)|아쿠아|수족관|키자니아|찜질|사우나/i;
 const GENERIC_AREA=/외식|문화|여가|놀이|엔터/;
 const FLAT_FORM_LABEL=/무료|동반|1\s*\+\s*1|바우처|웰컴|연\s*\d+\s*회/;
 const FLAT_FORM_NOTE=/연\s*\d+\s*회|동반\s*(?:\d\s*인|자)?\s*(?:까지\s*)?(?:할인|무료|포함)|무료\s*(?:입장|관람|음료|커피|증정)|1\s*\+\s*1/;
-/** 건당 정액을 최소 결제금액으로 나눈 비율이 이 값(%) 이상이면 쿠폰형으로 봅니다(영화 4,000원÷1만원=40%, 의료 1,000원÷3,000원=33%).
- * 주유 3,000원÷3만원·마트 5,000원÷10만원처럼 낮은 비율은 일상 결제에 가까워 남깁니다. */
-export const FLAT_COUPON_PERCENT=20;
+/** 건당 정액(쿠폰형)을 빼는 비율 기준(%). 2026-12-01 08:17 Ahn 결정으로 0 — 주유 3,000원÷3만원·마트 5,000원÷10만원도 모두 뺍니다. */
+export const FLAT_COUPON_PERCENT=0;
 const wonNumber=(t:string)=>Number(t.replace(/,/g,''));
 /** '6,000원 ÷ 최소 결제 200,000원' 또는 이름 'N원' + '건당 N원 결제 가정' → 건당 정액 ÷ 최소 결제(%) */
 export function flatCouponPercent(label?:string,note?:string){
@@ -105,15 +104,18 @@ export function pickingOptions(c:Card){
   // Older reviewed flat discounts model the best case: eligible auto-pay
   // matches the discount exactly. Never apply this assumption over an explicit
   // total or to an unverified scenario, and distinguish it from the actual bill.
-  if(value!==null&&s.calculation==='tier-cap'&&s.totalSpend==null&&c.benefitSpendExcluded&&/정액/.test(s.label)&&s.monthlyBenefit&&s.minimumEligibleSpend){
-   const total=s.minimumEligibleSpend+s.monthlyBenefit;
-   return {scenario:{...s,totalSpend:total,monthlySpend:total,assumptions:[`할인받은 결제는 실적에 안 들어갑니다. 자동납부 청구액이 할인액과 같은 ${wonText(s.monthlyBenefit)}일 때의 최고치이며, 청구액이 더 크면 피킹률은 낮아집니다. 별도 인정실적을 더한 총 결제는 ${wonText(total)}입니다.`,...s.assumptions]},value:s.monthlyBenefit/total*100};
+  // 둘째 달 기준(Ahn 결정 2026-12-01 08:17): 혜택받은 결제는 전월실적에 안 들어가므로 실적과 따로 써야 합니다.
+  // 총액이 실적보다 크게 적혀 있으면(손 검수한 실제 총액) 그대로 씁니다.
+  if(value!==null&&s.calculation==='tier-cap'&&(s.spendExcluded??c.benefitSpendExcluded??true)&&(s.totalSpend==null||s.totalSpend<=(s.minimumEligibleSpend??0))&&s.monthlyBenefit&&s.minimumEligibleSpend){
+   const scope=s.benefitScope||s.label,flat=/정액/.test(s.label)||(RECURRING.test(scope)&&!/[·,/]/.test(scope)),extra=s.benefitSpend??(flat?s.monthlyBenefit:s.minimumEligibleSpend),total=s.minimumEligibleSpend+extra;
+   const why=s.benefitSpend!=null?`혜택받는 결제 ${wonText(extra)}`:flat?`자동납부 청구액이 할인액과 같은 ${wonText(extra)}일 때의 최고치이며, 청구액이 더 크면 피킹률은 낮아집니다`:`혜택 대상 결제를 실적과 같은 ${wonText(extra)}로 가정했어요`;
+   return {scenario:{...s,totalSpend:total,monthlySpend:total,assumptions:[`할인받은 결제는 전월실적에 안 들어갑니다(둘째 달 기준). ${why}. 실적 ${wonText(s.minimumEligibleSpend)}을 더한 총 결제는 ${wonText(total)}입니다.`,...s.assumptions]},value:s.monthlyBenefit/total*100};
   }
   return {scenario:s,value};
  }).filter((x):x is {scenario:PickingScenario;value:number}=>x.value!==null);
  for(const plan of c.spendingPlans??[]){
   const dropped=plan.rules.filter(ruleOut).map(r=>r.label);
-  const rules=plan.rules.filter(r=>!ruleOut(r)).map(r=>({...r,spendExcluded:r.spendExcluded??c.benefitSpendExcluded,maxSpend:r.maxSpend??(SUBSCRIPTION.test(r.label)?SUBSCRIPTION_SPEND:undefined)}));
+  const rules=plan.rules.filter(r=>!ruleOut(r)).map(r=>({...r,spendExcluded:r.spendExcluded??c.benefitSpendExcluded??true,maxSpend:r.maxSpend??(SUBSCRIPTION.test(r.label)?SUBSCRIPTION_SPEND:undefined)}));
   const result=rules.length?allocateSpending({...plan,rules}):null;if(!result||result.benefit<=0)continue;
   legacy.push({value:result.percentage,scenario:{label:plan.label,monthlySpend:result.totalSpend,monthlyBenefit:result.benefit,annualFee:0,verified:true,maximumVerified:true,calculation:'tier-cap',basis:'minimum-tier',minimumEligibleSpend:plan.minimumSpend,totalSpend:result.totalSpend,excluded:dropped,sourceUrl:plan.sourceUrl,assumptions:[
    result.extraSpend?`혜택받은 결제 ${wonText(result.extraSpend)}은 전월실적에 안 들어가서, 실적 ${wonText(plan.budget)}을 따로 채운다고 보고 총 ${wonText(result.totalSpend)} 기준으로 나눴어요.`:`총 ${wonText(plan.budget)} 결제 안에서 영역·통합 한도를 적용했어요.`,
@@ -129,7 +131,7 @@ export function pickingOptions(c:Card){
  // Each special rate retains its own prior-month requirement and cap; rates are alternatives.
  if(c.rewardModelComplete||rates.some(r=>r.minimumSpend===0))for(const r of rates){
   const rate=r.rewardUnits*r.unitValue/r.spendUnit,cap=rateCap(r);
-  const fixed=rate>=1,sub=SUBSCRIPTION.test(r.label),excluded=r.spendExcluded??c.benefitSpendExcluded??false;
+  const fixed=rate>=1,sub=SUBSCRIPTION.test(r.label),excluded=r.spendExcluded??c.benefitSpendExcluded??true;
   // 전월실적을 다른 영역(예: 국내)에서 채워야 열리는 요율. 요율의 minimumSpend 는 그 다른 영역의
   // 금액이므로, 같은 금액을 이 영역에도 쓴 경우로 본다. 국내 실적에는 기본 적립이 함께 붙는다.
   // (예: 국내 100만원 초과 시 해외 4% — 국내 100만원을 해외에 쓴 것으로 계산하면 안 됨)
@@ -148,7 +150,8 @@ export function pickingOptions(c:Card){
   // A complete model may have an actual total or additional earning cap at
   // the minimum tier. Apply it to that spending amount instead of publishing
   // either the headline rate or cap/minimum without checking achievable value.
-  if(r.minimumSpend>0&&(c.rewardModelComplete||r.additionalMonthlyCapValue!==undefined||fixed)){
+    // 한도가 있는 실적 요율은 둘째 달 기준으로 '실적 + 혜택 결제'로 나눕니다(40만 실적·5%·2만 한도 → 80만에 2만 = 2.5%).
+  if(r.minimumSpend>0&&(c.rewardModelComplete||r.additionalMonthlyCapValue!==undefined||fixed||(excluded&&cap!==null))){
    if(fixed&&cap===null)continue;
    const fill=cap===null?Infinity:cap/rate;
    let spend=fixed?cap!:r.minimumSpend;

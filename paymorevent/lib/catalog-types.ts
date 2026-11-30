@@ -35,7 +35,7 @@ export type Card = {
   themeTags?:string[]; paymentEligibility?:Record<string,import('./card-themes').PaymentEligibility>;
   familyId?: string; familyName?: string;
   issuerGroup?: string; benefitKinds?: string[];
-  /** 할인·적립받은 결제 전체가 전월실적에서 빠지는 카드 (picking-review.json) */ benefitSpendExcluded?: boolean; conditionEvidence?: {url:string; checkedAt:string; spendStatus:string; benefitStatus:string}; pickingScenarios?: PickingScenario[];
+  /** 할인·적립받은 결제가 전월실적에서 빠지는지. 피킹률 계산에서 값이 없으면 빠짐(true)으로 봅니다(둘째 달 기준, Ahn 결정 2026-12-01). false는 원문에 '할인분도 실적 포함'이 있을 때만 (picking-review.json benefitSpendIncluded) */ benefitSpendExcluded?: boolean; conditionEvidence?: {url:string; checkedAt:string; spendStatus:string; benefitStatus:string}; pickingScenarios?: PickingScenario[];
   id: string; issuer: string; name: string; type: "credit" | "debit" | "prepaid";
   annualFeeMin: number | null; annualFeeText: string; brands: string[];
   benefits: Benefit[]; minimumSpend: number | null; spendExclusions: string[];
@@ -67,5 +67,7 @@ export type Offer = {
   verifiedAt: string; verificationNote: string;
 };
 export type Reward = {kind:"cash"|"gift"|"point"|"coupon"; label:string; amount:number; unitValue:1; verified:boolean; sourceUrl:string; conditions:string[]; choiceGroup?:string; annualFee?:boolean};
-export type PickingScenario = {label:string; monthlySpend:number|null; monthlyBenefit:number|null; annualFee:number; annualServiceValue?:number; miles?:number|null; sourceUrl:string; assumptions:string[]; verified:boolean; maximumVerified?:boolean; basis?:"minimum-tier"; minimumEligibleSpend?:number; benefitScope?:string; grossBenefitRate?:number; status?:string; calculation?:"tier-cap"|"unit-rate"; components?:{label:string;amount:number;cap:string}[]; totalSpend?:number; excluded?:string[]; pickingExclude?:string|false};
+export type PickingScenario = {label:string; monthlySpend:number|null; monthlyBenefit:number|null; annualFee:number; annualServiceValue?:number; miles?:number|null; sourceUrl:string; assumptions:string[]; verified:boolean; maximumVerified?:boolean; basis?:"minimum-tier"; minimumEligibleSpend?:number; benefitScope?:string; grossBenefitRate?:number; status?:string; calculation?:"tier-cap"|"unit-rate"; components?:{label:string;amount:number;cap:string}[]; totalSpend?:number; excluded?:string[]; pickingExclude?:string|false;
+ /** 둘째 달 기준(Ahn 결정 2026-12-01 08:17): 혜택받은 결제가 실적에 들어가면 false(원문 근거). 기본은 빠짐 */ spendExcluded?:boolean;
+ /** 이 혜택을 받으려고 쓰는 금액(할인 대상 결제). 모르면 실적과 같은 금액으로 가정 */ benefitSpend?:number};
 export type Coverage = {issuer: string; sourceUrl: string; listedCount: number; fullyEnumerated: boolean; notes: string};
