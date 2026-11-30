@@ -59,6 +59,8 @@ PER_POINT = re.compile(r"([\d,]+)\s*(만|천)?\s*원\s*당\s*([\d,.]+)\s*(?:하�
 SPEND_LIMIT = re.compile(r"([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*(?:이용|사용|결제|승인)\s*(?:금액|분)?\s*까지")
 MIN_PAY = re.compile(r"(?:건당|건별|1회|건)\s*([\d,]+(?:\.\d+)?)\s*(만)?\s*원\s*이상")
 MIN_PAY2 = re.compile(r"([\d,]+(?:\.\d+)?)\s*(만)?\s*원\s*이상")
+# 원문의 최소 청구액(예: '렌탈료 3만원 이상 자동이체 시') — 할인 대상 결제 금액으로 씀
+MIN_BILL = re.compile(r"(?:청구|납부|요금|렌탈료|자동\s*이체)\s*(?:금액|액)?\s*([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*이상")
 TIMES = re.compile(r"(?:월|1개월)\s*(\d+)\s*회|(\d+)\s*회")
 
 
@@ -298,8 +300,17 @@ def build_scenarios(card: dict, spend: int) -> list[dict]:
         if not match:
             continue
         amount = to_won(match.group(1), match.group(2))
+        # '최대 3만원'은 보통 가장 높은 실적 구간의 한도. 이 구간(spend)의 한도로 낮춥니다.
+        cap, listed = tier_cap(benefit, spend)
+        if not listed:
+            continue
+        if cap is not None:
+            amount = min(amount, cap)
         if amount <= 0 or amount > 300000:
             continue
+        bill = MIN_BILL.search(proof)
+        bill_amount = (int(round(float(bill.group(1).replace(",", "")) * {"만": 10000, "천": 1000}.get(bill.group(2), 1)))
+                       if bill else None)
         out.append({
             "label": f"{label} 최대 {amount:,}원 (전월 {spend // 10000}만원)",
             "monthlySpend": spend,
@@ -314,6 +325,7 @@ def build_scenarios(card: dict, spend: int) -> list[dict]:
             "calculation": "tier-cap",
             "benefitScope": label,
             "components": [{"label": label, "amount": amount, "cap": value}],
+            **({"benefitSpend": max(bill_amount, amount)} if bill_amount else {}),
             **({"pickingExclude": place_exclusion(benefit)} if place_exclusion(benefit) else {}),
         })
     return out

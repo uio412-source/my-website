@@ -483,12 +483,11 @@ def picking_options(card: dict):
             # 둘째 달 기준(Ahn 결정 2026-12-01 08:17): 혜택받은 결제는 전월실적 밖에서 따로 씀
             if (s.get("calculation") == "tier-cap" and spend_excluded(s, card) and benefit and minimum
                     and (s.get("totalSpend") is None or s["totalSpend"] <= minimum)):
+                # 할인 대상 금액: 원문 최소 청구액(benefitSpend) 또는 실적과 같은 금액.
+                # 렌탈·통신 같은 자동납부 정액도 같음 (청구액 = 할인액 가정 폐지, Ahn 결정 2026-12-01 08:38)
                 extra = s.get("benefitSpend")
                 if extra is None:
-                    # 자동납부 정액(렌탈·통신 등)은 청구액이 할인액과 같을 때의 최고치, 그 밖은 실적과 같은 금액을 가정
-                    scope = s.get("benefitScope") or s.get("label", "")
-                    flat = "정액" in s.get("label", "") or (RECURRING.search(scope) and not re.search(r"[·,/]", scope))
-                    extra = benefit if flat else minimum
+                    extra = minimum
                 total = minimum + extra
                 value = benefit / total * 100
             options.append({"value": value, "label": s.get("label"), "calculation": s.get("calculation"),

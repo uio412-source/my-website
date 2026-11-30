@@ -3,7 +3,7 @@
 > `python3 tools/data/picking_audit.py --md docs/picking-audit.md`가 만든 검사 결과입니다. 손으로 고치지 말고 다시 생성하세요.
 > 화면과 같은 순서(`catalog-snapshot.json` → `verified-card-rules.json.gz` → `terms-rules.json.gz` → `picking-review.json`)로 계산하고, `pickingOptions()`(lib/catalog-model.ts)를 그대로 옮겨 쓴 사본입니다.
 
-- 검사일 2026-12-01 08:24 · 카드 1,579장 · 요율 모델 있음 501장 · 피킹률 계산됨 1,092장 · 상품설명서 정리본 1,439장 · 요율 확인 대기(rewardCoveragePending) 206장
+- 검사일 2026-12-01 08:40 · 카드 1,579장 · 요율 모델 있음 501장 · 피킹률 계산됨 1,092장 · 상품설명서 정리본 1,439장 · 요율 확인 대기(rewardCoveragePending) 206장
 
 ## A1 수수료 면제를 요율에 더한 카드(가정과 원문 확인) — 6건
 
@@ -18,45 +18,29 @@
 
 없음.
 
-## A3 피킹률 5% 초과(한도·근거 확인) — 47건
+## A3 피킹률 5% 초과(한도·근거 확인) — 31건
 
 - AK IBK 체크카드 (`ibk-756118`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 900000.0, "kind": "plan", "cap": null}
 - Hola ISIC 국제학생증 체크카드 (`ibk-756151`) {"label": "커피", "value": 6.67, "spend": 300000, "kind": "rate", "cap": 20000}
 - I-어디로든그린카드 (`ibk-103214`) {"label": "친환경 자동차 충전", "value": 6.67, "spend": 300000, "kind": "rate", "cap": 20000}
 - I-어디로든그린카드 (`ibk-103214`) {"label": "친환경 자동차 충전", "value": 6.67, "spend": 300000, "kind": "rate", "cap": 20000}
 - CHALLENGE BAG KB국민카드 (`kb-04409`) {"label": "11번가 SK Pay 11% OK캐쉬백 적립", "value": 5.85, "spend": 854545.4545454546, "kind": "rate", "cap": 50000}
-- SK인텔릭스 올림 KB국민카드 (`kb-04418`) {"label": "구독료 최대 20,000원 (전월 30만원)", "value": 6.25, "spend": 320000, "kind": "scenario", "cap": null}
 - Youth Club 체크카드 (`kb-04124`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 240000.0, "kind": "plan", "cap": null}
-- 교원 웰스 KB국민카드 (`kb-04417`) {"label": "렌탈료 최대 20,000원 (전월 30만원)", "value": 6.25, "spend": 320000, "kind": "scenario", "cap": null}
 - 국방멤버쉽카드 (`kb-00996`) {"label": "국군복지단", "value": 10.0, "spend": null, "kind": "rate", "cap": 200000}
-- NH올원 LG전자BEST카드 (`nh-90000385`) {"label": "LG전자 렌탈료 최대 20,000원 (전월 30만원)", "value": 6.25, "spend": 320000, "kind": "scenario", "cap": null}
-- NH올원 Rental&넥센타이어카드 (`nh-90000364`) {"label": "렌탈료 할인 최대 30,000원 (전월 30만원)", "value": 9.09, "spend": 330000, "kind": "scenario", "cap": null}
-- NH올원 Rental&바디프랜드카드 (`nh-90000365`) {"label": "렌탈료 할인 최대 30,000원 (전월 30만원)", "value": 9.09, "spend": 330000, "kind": "scenario", "cap": null}
-- NH올원 Rental&코웨이카드 (`nh-90000366`) {"label": "렌탈료 할인 최대 30,000원 (전월 30만원)", "value": 9.09, "spend": 330000, "kind": "scenario", "cap": null}
-- NH올원 Shopping&TLC카드 (`nh-90000380`) {"label": "TLC 렌탈료 최대 20,000원 (전월 30만원)", "value": 6.25, "spend": 320000, "kind": "scenario", "cap": null}
 - 어디로든 그린카드 (`nh-90010490`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 5.56, "spend": 450000.0, "kind": "plan", "cap": null}
 - 올바른FLEX카드 (`nh-90010051`) {"label": "전월 30만원 최적 배분", "value": 5.28, "spend": 416428.5714285714, "kind": "plan", "cap": null}
 - 히어로즈 체크카드 (`nh-90010518`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 5.33, "spend": 375000.0, "kind": "plan", "cap": null}
 - 대백-iM 뱅크카드(공통) (`im-554132`) {"label": "커피 10%", "value": 10.0, "spend": null, "kind": "rate", "cap": null}
 - 부자되세요 홈쇼핑카드(신용) (`im-311621`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 600000.0, "kind": "plan", "cap": null}
 - The Gallery Card (`kn-0000206117`) {"label": "TOP포인트 10%", "value": 10.0, "spend": null, "kind": "rate", "cap": null}
-- LG전자 베스트케어카드 (`kj-CDR20190711001`) {"label": "LG전자 렌탈료 최대 20,000원 (전월 30만원)", "value": 6.25, "spend": 320000, "kind": "scenario", "cap": null}
 - 카카오페이 체크카드 (`kj-CDR20171202013`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 6.0, "spend": 333333.3333333334, "kind": "plan", "cap": null}
 - LOCA in BUSAN (`lotte-P13719-A13719`) {"label": "아울렛·이케아 할인", "value": 10.0, "spend": null, "kind": "rate", "cap": 30000}
 - 쌍용자동차 AUTO 롯데카드 (`lotte-P02387-A02387`) {"label": "외식", "value": 6.67, "spend": 300000, "kind": "rate", "cap": 20000}
 - 모니모카드 (`samsung-aap1742`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 5.85, "spend": 684285.7142857143, "kind": "plan", "cap": null}
 - 삼성 모바일플러스카드 (`samsung-aap1724`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 5.36, "spend": 560000.0, "kind": "plan", "cap": null}
-- LG전자 The 구독케어 신한카드 (`shinhan-202506090001`) {"label": "구독요금 할인 최대 20,000원 (전월 30만원)", "value": 6.25, "spend": 320000, "kind": "scenario", "cap": null}
-- 경동나비엔 신한카드 (`shinhan-202512050001`) {"label": "구독료 최대 20,000원 (전월 30만원)", "value": 6.25, "spend": 320000, "kind": "scenario", "cap": null}
-- 넥센타이어 신한카드 (`shinhan-202506190002`) {"label": "렌탈 요금 최대 20,000원 (전월 30만원)", "value": 6.25, "spend": 320000, "kind": "scenario", "cap": null}
 - 다이소 신한카드 (`shinhan-201711100001`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 5.24, "spend": 420000.0, "kind": "plan", "cap": null}
-- 세라젬 신한카드 (`shinhan-202509150001`) {"label": "세라젬 구독료 최대 20,000원 (전월 30만원)", "value": 6.25, "spend": 320000, "kind": "scenario", "cap": null}
-- 스카이라이프 신한카드 (`shinhan-202511240001`) {"label": "통신요금 최대 20,000원 (전월 30만원)", "value": 6.25, "spend": 320000, "kind": "scenario", "cap": null}
 - 신한카드 Deep Oil (`shinhan-201802130001`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 900000.0, "kind": "plan", "cap": null}
 - 신한카드 The ACE BLUE LABEL (`shinhan-201707170003`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 5.43, "spend": 700000.0, "kind": "plan", "cap": null}
-- 이마트 신한카드 (`shinhan-202512040001`) {"label": "이마트 계열 최대 50,000원 (전월 40만원)", "value": 6.25, "spend": 800000, "kind": "scenario", "cap": null}
-- 청호나이스 신한카드 (`shinhan-202509240001`) {"label": "렌탈요금 최대 30,000원 (전월 30만원)", "value": 9.09, "spend": 330000, "kind": "scenario", "cap": null}
-- 코웨이 신한카드 (`shinhan-202507080001`) {"label": "렌탈요금 최대 30,000원 (전월 30만원)", "value": 9.09, "spend": 330000, "kind": "scenario", "cap": null}
 - 카드의정석 EVERY MILE SKYPASS (`woori-102488`) {"label": "해외 기본+추가 적립 · 월 100만원까지", "value": 5.3, "spend": null, "kind": "rate", "cap": null}
 - KT멤버십 더블혜택 체크카드 (`internet-10`) {"label": "KT 통신요금 캐시백", "value": 6.67, "spend": 300000, "kind": "rate", "cap": 20000}
 - MOVING카드 PLAY모드 (`hana-19161`) {"label": "전월 50만원 · 혜택 영역 한도 배분", "value": 5.11, "spend": 763333.3333333334, "kind": "plan", "cap": null}
@@ -164,7 +148,7 @@
 - HERITAGE Reserve[스카이패스형] (`kb-09128`) {"excluded": ["골프백 100% 청구할인(이용률 낮은 업종)", "의료동행 100% 청구할인(무료·동반·연 n회)", "전자책 100% 청구할인(무료·동반·연 n회)"], "picking": null}
 - KB국민 군인연금증 신용카드(비사진) (`kb-04131`) {"excluded": ["군 복지시설 할인 0.4%(건당 정액(쿠폰형))"], "picking": null}
 - YOU Wish 카드 (`kb-09780`) {"excluded": ["영화관 30%(정액·입장형 업종)"], "picking": 1.67}
-- 교원 웰스 KB국민카드 (`kb-04417`) {"excluded": ["패밀리레스토랑 20%(정액·입장형 업종)"], "picking": 6.25}
+- 교원 웰스 KB국민카드 (`kb-04417`) {"excluded": ["패밀리레스토랑 20%(정액·입장형 업종)"], "picking": 1.83}
 - 국민행복카드 (`kb-02065`) {"excluded": ["키즈카페 5%(정액·입장형 업종)", "문화센터 5%(이용률 낮은 업종)"], "picking": null}
 - 노리 체크카드 (`kb-01664`) {"excluded": ["CGV 35%(정액·입장형 업종)", "놀이공원 50%(이용률 낮은 업종)", "패밀리레스토랑 20%(정액·입장형 업종)"], "picking": 5.0}
 - 노리2 체크카드(Global) (`kb-07972`) {"excluded": ["배달 1,000원(건당 정액(쿠폰형))", "영화 4,000원(정액·입장형 업종)", "놀이공원 15,000원(이용률 낮은 업종)"], "picking": 4.65}
@@ -184,9 +168,9 @@
 - NH대한민국히어로카드(신용) (`nh-90010600`) {"excluded": ["골프연습장 5%(이용률 낮은 업종)", "놀이공원 자유이용권 50%(이용률 낮은 업종)"], "picking": 2.0}
 - NH대한민국히어로카드(체크) (`nh-90010599`) {"excluded": ["CU 특정 카테고리 심야 합산 최고 16%(이용률 낮은 업종)"], "picking": 1.92}
 - NH올원 LGU+카드 (`nh-90000379`) {"excluded": ["영화 10%(정액·입장형 업종)"], "picking": 3.33}
-- NH올원 LG전자BEST카드 (`nh-90000385`) {"excluded": ["영화 10%(정액·입장형 업종)"], "picking": 6.25}
+- NH올원 LG전자BEST카드 (`nh-90000385`) {"excluded": ["영화 10%(정액·입장형 업종)"], "picking": 5.0}
 - NH올원 Shopping&AMOREPACIFIC카드 (`nh-90000367`) {"excluded": ["영화 10%(정액·입장형 업종)"], "picking": 3.12}
-- NH올원 Shopping&TLC카드 (`nh-90000380`) {"excluded": ["영화 10%(정액·입장형 업종)"], "picking": 6.25}
+- NH올원 Shopping&TLC카드 (`nh-90000380`) {"excluded": ["영화 10%(정액·입장형 업종)"], "picking": 5.0}
 - New 경기 i-PLUS카드(신용) (`nh-90010020`) {"excluded": ["외식 5%(적용처 아웃백·온더보더·VIPS — 정액·입장형 업종)", "놀이공원 자유이용권 50%(이용률 낮은 업종)"], "picking": 1.31}
 - T라이트카드 (`nh-90000399`) {"excluded": ["생활 할인 10%(건당 정액(쿠폰형))"], "picking": null}
 - zgm.play++카드 (`nh-90010468`) {"excluded": ["놀이공원 자유이용권 50%(이용률 낮은 업종)"], "picking": 2.5}
@@ -204,7 +188,7 @@
 - SC제일은행 삼성체크카드 YOUNG (`sc-4240`) {"excluded": ["편의점·커피·제과 16.67%(건당 정액(쿠폰형))"], "picking": 1.43}
 - THE 1(SC제일은행) (`sc-4231`) {"excluded": ["골프(이용률 낮은 업종)"], "picking": 1.5}
 - 신세계이마트 SC제일은행 삼성카드 2 (`sc-4420`) {"excluded": ["롯데시네마 동반 1인 50%(정액·입장형 업종)", "놀이공원·워터파크 30~50%(이용률 낮은 업종)"], "picking": null}
-- GREIT카드 (`im-311689`) {"excluded": ["대형마트 5%(건당 정액(쿠폰형))", "스타벅스 20%(건당 정액(쿠폰형))"], "picking": 1.0}
+- GREIT카드 (`im-311689`) {"excluded": ["대형마트 5%(건당 정액(쿠폰형))", "스타벅스 20%(건당 정액(쿠폰형))"], "picking": 0.3}
 - NEW 현대백화점 체크카드 (`im-311919`) {"excluded": ["영화(정액·입장형 업종)"], "picking": 3.98}
 - Y+체크카드 (`im-310839`) {"excluded": ["패밀리레스토랑(정액·입장형 업종)"], "picking": 0.33}
 - iM ONE 카드 (`im-310868`) {"excluded": ["외식 20%(적용처 아웃백·TGIF·VIPS — 정액·입장형 업종)"], "picking": 2.0}
