@@ -175,7 +175,7 @@ class RentalTierTest(unittest.TestCase):
         card = {"benefits": [{"label": "렌탈료 할인", "valueType": "할인", "value": "최대 3만원",
                               "conditions": ["렌탈료 3만원 이상 자동이체 시"],
                               "tiers": [{"spend": 300_000, "cap": 10_000}, {"spend": 2_000_000, "cap": 30_000}]}]}
-        s, = build_scenarios(card, 300_000)
+        s = build_scenarios(card, [300_000])[0]
         self.assertEqual(s["monthlyBenefit"], 10_000)
         self.assertEqual(s["benefitSpend"], 30_000)
         best, = picking_options({"pickingScenarios": [s]})

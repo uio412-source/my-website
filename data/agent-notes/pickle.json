@@ -1,7 +1,7 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-01T09:10:00+09:00",
+ "updatedAt": "2026-12-01T08:45:00+09:00",
  "lock": null,
  "runs": [
   {
@@ -3616,6 +3616,17 @@
     "newIssues": 0,
     "note": "A1 6·A2 0·A3 289·A4 0, 피킹률 1,106장(주 변경 없음)"
    }
+  },
+  {
+   "at": "2026-12-01T08:40:00+09:00",
+   "kind": "audit",
+   "pr": 719,
+   "summary": "Ahn 지적(이마트 신한카드 12.5%) — '최대 N원'을 최저 실적 구간에 붙이던 계산 사고 3곳 수정(terms_to_plans.build_scenarios 구간별 생성, terms_to_rules.cap_at_min_tier tiers 우선, catalog-model picking 20% 상한) + picking_audit A9 신설. 43장 46줄 해당, A9 0건. AGENTS.md 규칙 7·data-update.md 반영",
+   "picking": {
+    "checked": 1579,
+    "newIssues": 0,
+    "note": "A3 289→38(#718 둘째 달 기준 반영), A9 0, B1 344→301, 피킹률 1,106→1,152"
+   }
   }
  ],
  "skipped": [
@@ -5020,6 +5031,14 @@
    "reason": "pypdf로는 글리프 매핑이 없어 깨지지만 PyMuPDF(get_text)로는 같은 PDF가 정상 추출됩니다. 표가 이미지인 PDF(KB 상품설명서 등)는 페이지를 PNG(140dpi)로 렌더해 판독",
    "retry": "다음부터 이 순서로 처리 — docs/data-update.md 11장에 기록",
    "ref": "PR #710"
+  },
+  {
+   "at": "2026-12-01",
+   "target": "'최대 N원'을 최저 실적 구간에 붙이던 카드 43장",
+   "status": "resolved",
+   "reason": "terms_to_plans·terms_to_rules가 실적 구간(tiers)별 한도를 쓰지 않아 최고 구간 한도가 최저 구간 실적에 붙었습니다(이마트 신한카드 40만원 구간 5만원→12.5%). 구간별 생성으로 고쳐 A9 0건",
+   "retry": "새 변환기는 '최대 N원'을 최고 구간 한도로만 보고, 최저 구간에 붙이지 않기 — AGENTS.md 규칙 7",
+   "ref": "PR #719"
   }
  ]
 }

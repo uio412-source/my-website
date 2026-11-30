@@ -40,7 +40,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "paymorevent" / "data"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from picking_audit import apply_verified_rules, best, flat_place, picking_exclusion, picking_options  # noqa: E402
+from picking_audit import RECURRING, apply_verified_rules, best, flat_place, picking_exclusion, picking_options  # noqa: E402
 from terms_to_rules import load_terms, same_card  # noqa: E402
 
 MONEY_TYPES = {"할인", "적립", "캐시백"}
@@ -59,7 +59,7 @@ PER_POINT = re.compile(r"([\d,]+)\s*(만|천)?\s*원\s*당\s*([\d,.]+)\s*(?:하�
 SPEND_LIMIT = re.compile(r"([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*(?:이용|사용|결제|승인)\s*(?:금액|분)?\s*까지")
 MIN_PAY = re.compile(r"(?:건당|건별|1회|건)\s*([\d,]+(?:\.\d+)?)\s*(만)?\s*원\s*이상")
 MIN_PAY2 = re.compile(r"([\d,]+(?:\.\d+)?)\s*(만)?\s*원\s*이상")
-# 원문의 최소 청구액(예: '렌탈료 3만원 이상 자동이체 시') — 할인 대상 결제 금액으로 씀
+# 원문의 최소 청구액(예: '렌탈료 3만원 이상 자동이체 시') — 할인 대상 결제 금액(benefitSpend)으로 씀 (2026-12-01 08:38)
 MIN_BILL = re.compile(r"(?:청구|납부|요금|렌탈료|자동\s*이체)\s*(?:금액|액)?\s*([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*이상")
 TIMES = re.compile(r"(?:월|1개월)\s*(\d+)\s*회|(\d+)\s*회")
 
@@ -283,9 +283,17 @@ def place_exclusion(benefit: dict) -> str | None:
     return f"적용처 {place[:40]} — 정액·입장형 업종"
 
 
-def build_scenarios(card: dict, spend: int) -> list[dict]:
-    """'최대 N원'처럼 정액 한도만 적힌 줄을 월 최대 혜택 시나리오로 만듭니다."""
+def build_scenarios(card: dict, spends: list[int]) -> list[dict]:
+    """'최대 N원'처럼 정액 한도만 적힌 줄을 월 최대 혜택 시나리오로 만듭니다.
+
+    한도가 실적 구간(tiers)별로 다르면 **구간마다 그 구간의 한도**로 하나씩 만듭니다.
+    (예: 40만원 2만원 / 100만원 5만원 → 5%·5%). 가장 높은 구간의 한도를 최저 구간에
+    붙이면 5만원÷40만원=12.5%처럼 없는 피킹률이 생기므로 절대 그렇게 하지 않습니다.
+    구간 없이 '최대 N원' 정액만 적힌 줄은 비율 근거가 없어, 최소 실적 대비 5%를 넘으면
+    시나리오를 만들지 않습니다(5% 초과는 한도·근거가 있을 때만).
+    """
     out = []
+    floor = min([s for s in spends if s > 0], default=0)
     for benefit in card.get("benefits") or []:
         if benefit.get("valueType") not in MONEY_TYPES:
             continue
@@ -296,21 +304,52 @@ def build_scenarios(card: dict, spend: int) -> list[dict]:
         if benefit.get("capScope") == "연" or ANNUAL_OR_CHOICE.search(proof):
             continue
         value = str(benefit.get("value") or "")
+        # 자동납부(렌탈·통신·관리비 등) 줄의 월 최소 청구액만 씀. '청구금액 2만원 이상' 같은 건당 조건은 쓰지 않음
+        recurring = RECURRING.search(f"{label} {benefit.get('place') or ''}") and not re.search(r"건당|1회", proof)
+        bill = MIN_BILL.search(proof) if recurring else None
+        bill = (int(round(float(bill.group(1).replace(",", "")) * {"만": 10000, "천": 1000}.get(bill.group(2), 1)))
+                if bill else None)
+        tiers = [t for t in benefit.get("tiers") or []
+                 if isinstance(t.get("spend"), (int, float)) and isinstance(t.get("cap"), (int, float))]
+        if tiers:
+            for tier in sorted(tiers, key=lambda t: t["spend"]):
+                spend = int(tier["spend"])
+                amount = int(tier["cap"])
+                if spend <= 0 or amount <= 0 or amount > 300000:
+                    continue
+                if floor and spend < floor:
+                    continue
+                if amount / spend * 100 > 20:
+                    continue
+                out.append({
+                    "label": f"{label} 월 {amount:,}원 (전월 {spend // 10000}만원)",
+                    "monthlySpend": spend,
+                    "minimumEligibleSpend": spend,
+                    "monthlyBenefit": amount,
+                    "totalSpend": spend,
+                    "sourceUrl": card.get("termsUrl") or card.get("url"),
+                    "assumptions": ["상품설명서 표의 전월실적 구간별 할인한도입니다. 그 구간에 적힌 한도까지만 받을 수 있습니다."],
+                    "verified": True,
+                    "maximumVerified": True,
+                    "basis": "minimum-tier",
+                    "calculation": "tier-cap",
+                    "benefitScope": label,
+                    "components": [{"label": label, "amount": amount, "cap": f"전월 {spend // 10000}만원 구간 {amount:,}원"}],
+                    **({"benefitSpend": max(bill, amount)} if bill else {}),
+                    **({"pickingExclude": place_exclusion(benefit)} if place_exclusion(benefit) else {}),
+                })
+            continue
         match = WON_UPTO.search(value)
         if not match:
             continue
         amount = to_won(match.group(1), match.group(2))
-        # '최대 3만원'은 보통 가장 높은 실적 구간의 한도. 이 구간(spend)의 한도로 낮춥니다.
-        cap, listed = tier_cap(benefit, spend)
-        if not listed:
-            continue
-        if cap is not None:
-            amount = min(amount, cap)
         if amount <= 0 or amount > 300000:
             continue
-        bill = MIN_BILL.search(proof)
-        bill_amount = (int(round(float(bill.group(1).replace(",", "")) * {"만": 10000, "천": 1000}.get(bill.group(2), 1)))
-                       if bill else None)
+        spend = int(benefit.get("minimumSpend") or 0) or floor
+        if spend <= 0:
+            continue
+        if amount / spend * 100 > 5:
+            continue
         out.append({
             "label": f"{label} 최대 {amount:,}원 (전월 {spend // 10000}만원)",
             "monthlySpend": spend,
@@ -325,7 +364,7 @@ def build_scenarios(card: dict, spend: int) -> list[dict]:
             "calculation": "tier-cap",
             "benefitScope": label,
             "components": [{"label": label, "amount": amount, "cap": value}],
-            **({"benefitSpend": max(bill_amount, amount)} if bill_amount else {}),
+            **({"benefitSpend": max(bill, amount)} if bill else {}),
             **({"pickingExclude": place_exclusion(benefit)} if place_exclusion(benefit) else {}),
         })
     return out
@@ -453,7 +492,7 @@ def build(dry_run: bool = False) -> int:
             plan = build_plan(card, db_card, spend)
             if plan:
                 plans.append(plan)
-        scenarios = build_scenarios(card, tiers[0])
+        scenarios = build_scenarios(card, tiers)
         if not plans and not scenarios:
             skipped["옮길 수 있는 혜택 줄 없음"] = skipped.get("옮길 수 있는 혜택 줄 없음", 0) + 1
             continue
