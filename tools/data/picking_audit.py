@@ -589,7 +589,7 @@ def best(options):
 # --- 검수 -------------------------------------------------------------------------
 def audit(cards: list[dict], terms: dict, detail: bool):
     term_by_id = {c.get("cardId"): c for c in terms.get("cards", [])}
-    findings = {k: [] for k in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "B1", "B2", "C1", "C2")}
+    findings = {k: [] for k in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "A10", "B1", "B2", "C1", "C2")}
     stats = {"cards": len(cards), "withPicking": 0, "withRates": 0, "withTerms": 0, "pending": 0}
 
     for card in cards:
@@ -749,6 +749,25 @@ def audit(cards: list[dict], terms: dict, detail: bool):
                         hits.append(label)
                         findings["A8"].append({"id": cid, "name": card["name"], "label": label,
                                                "place": places[0][0][:60]})
+        # A10 가맹점·브랜드 공통 제휴 적립(예: BC TOP가맹점 최대 10% TOP포인트)이 혜택·피킹률에 남음
+        #     카드 상품이 아니라 가맹점이 회원 전체에게 주는 안내라 넣으면 카드가 10%짜리로 보입니다.
+        partner_rx = re.compile(r"TOP\s*가맹점|가맹점\s*공통\s*적립")
+        for b in benefits:
+            text = " ".join(str(b.get(k) or "") for k in ("title", "category", "detail", "cap"))
+            if partner_rx.search(text):
+                findings["A10"].append({"id": cid, "name": card["name"], "kind": "benefit",
+                                        "label": (b.get("title") or b.get("category") or "")[:40]})
+                break
+        for r in rates:
+            text = " ".join(str(r.get(k) or "") for k in ("label", "note"))
+            unit = r.get("spendUnit") or 0
+            rate_pct = (r.get("rewardUnits") or 0) * (r.get("unitValue") or 1) / unit * 100 if unit else 0
+            # 카드 고유 '전 가맹점 0.1~0.4% TOP포인트'는 남기고, 가맹점 공통 5% 이상만 적발
+            label_partner = bool(re.match(r"^TOP\s*포인트", (r.get("label") or ""))) and rate_pct >= 5
+            if partner_rx.search(text) or label_partner:
+                findings["A10"].append({"id": cid, "name": card["name"], "kind": "rate",
+                                        "label": (r.get("label") or "")[:40], "rate": round(rate_pct, 2)})
+
         # B1 정리본은 있는데 요율 모델 없음
         if cid in term_by_id and not options:
             t = term_by_id[cid]
@@ -807,6 +826,7 @@ def summarize(findings, stats, detail: bool) -> str:
         "A7": "A7 (자동 제외) 정액·입장형 혜택을 피킹률에서 뺀 카드 — 외식 지정 브랜드·영화관·입장형·쿠폰형 정액·연 n회",
         "A8": "A8 정리본 적용처가 정액·입장형인데 계산에 남은 혜택(pickingExclude 누락)",
         "A9": "A9 '최대 N원' 시나리오가 실적 구간 한도와 어긋남(최고 한도를 최저 구간에 붙임)",
+        "A10": "A10 가맹점·브랜드 공통 제휴 적립(BC TOP가맹점 등)이 혜택·피킹률에 남음",
         "B1": "B1 상품설명서 정리본은 있는데 피킹률이 비는 카드",
         "B2": "B2 정리본 혜택 표가 카드 DB보다 자세한 카드",
         "C1": "C1 혜택 줄이 추상 문구만 있는 카드(대상 업종·가맹점 없음)",
