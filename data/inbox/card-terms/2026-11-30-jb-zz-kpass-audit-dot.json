@@ -1,0 +1,103 @@
+{
+  "type": "card-terms",
+  "issuer": "전북은행",
+  "collectedAt": "2026-11-30",
+  "collector": "Dot",
+  "cards": [
+    {
+      "cardId": "jb-credit-2",
+      "queueKey": "jb-credit-2",
+      "name": "K패스 신용카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.jbbank.co.kr/scmanuallist.act",
+      "termsUrl": "https://www.jbbank.co.kr/scmanuallist.act",
+      "docDate": "2026-11-09",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 8000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 10000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 100000,
+      "spendBasis": "전월 1일~말일 승인 거래 금액(가족카드 포함)",
+      "grace": null,
+      "spendExclusions": [
+        "무이자할부",
+        "장·단기카드대출(카드론·현금서비스)",
+        "제세공과금·국세·지방세·관세·과태료(범칙금)",
+        "4대보험(건강보험·국민연금·고용·산재)",
+        "상하수도요금·전기요금·TV수신료·아파트관리비·도시가스",
+        "대학(교·대학원) 등록금",
+        "이자·연회비 및 제수수료",
+        "상품권·기프트·선불카드(선불전자지급수단 포함) 구매 및 충전",
+        "거래 취소 건",
+        "후불교통 및 하이패스"
+      ],
+      "benefitExclusions": [
+        "무이자할부",
+        "KB국민카드에 등록된 가맹점 업종과 다른 경우",
+        "상품권·선불카드 구매·충전"
+      ],
+      "benefits": [
+        {
+          "label": "대중교통",
+          "place": "버스·지하철",
+          "value": "10%",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "tiers": [
+            {
+              "spend": 100000,
+              "cap": 10000
+            },
+            {
+              "spend": 300000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": "월",
+          "limits": "월 15일 캐시백 지급",
+          "conditions": [
+            "후불교통 결제는 전월실적 제외",
+            "적격 버스·지하철 후불교통은 별도 대중교통 캐시백으로 계산",
+            "시외버스·고속버스·공항철도 제외"
+          ]
+        },
+        {
+          "label": "생활",
+          "place": "병원·약국·이동통신·편의점·지정 커피·지정 온라인몰",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 500000,
+              "cap": 15000
+            }
+          ],
+          "cap": null,
+          "capScope": "월",
+          "conditions": [
+            "전월 30만원 이상부터 제공",
+            "커피: 스타벅스·할리스·탐앤탐스·투썸·엔제리너스·카페베네",
+            "온라인: 쿠팡·11번가·G마켓·옥션·SSG.COM"
+          ]
+        }
+      ]
+    }
+  ]
+}

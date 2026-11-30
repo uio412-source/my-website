@@ -239,7 +239,9 @@ def build_plan(card: dict, db_card: dict, spend: int, *, unresolved: list[str] |
             "groupIds": [],
             "note": "상품설명서 혜택 표에서 변환" + (f" · {note}" if note else "")
                     + (f" · 월 한도 {cap:,}원" if cap is not None else " · 한도 없음"),
-            "spendExcluded": False,
+            # Explicit benefit-level wording controls whether its purchases are
+            # additional to the prior-spend budget (not a broad transit guess).
+            "spendExcluded": bool(re.search(r"후불교통[^,.;]{0,30}(?:전월실적|전월 이용실적)\s*제외", proof)),
         }
         if max_spend is not None:
             rule["maxSpend"] = int(max_spend)
@@ -278,6 +280,30 @@ def build_plan(card: dict, db_card: dict, spend: int, *, unresolved: list[str] |
     return plan
 
 
+PRIOR_NONE = re.compile(r"(?:전월|지난달)\s*(?:이용금액|이용실적|실적)?\s*(?:조건\s*)?(?:없음|없이|무관|관계없이)")
+PRIOR_POSITIVE = re.compile(r"(?:전월|지난달)\s*(?:이용\s*)?(?:금액|실적)?[^,.;]{0,18}([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*(?:이상|초과)")
+
+
+def benefit_minimum(benefit: dict) -> int | None:
+    """Only benefit-level evidence can establish that a row is unconditional."""
+    minimum = benefit.get("minimumSpend")
+    rules = " ".join([str(benefit.get(k) or "") for k in ("limits", "conditions")])
+    tiers = [t["spend"] for t in benefit.get("tiers") or []
+             if type(t.get("spend")) in (int, float) and t["spend"] >= 0]
+    if type(minimum) in (int, float) and minimum > 0:
+        return int(minimum)
+    # An explicit positive qualifier must never turn into a zero-rate row.
+    # Preserve stricter conditions for manual review rather than converting
+    # thresholds expressed as "over" or trying to reconcile mixed prose.
+    if PRIOR_POSITIVE.search(rules):
+        return None
+    if tiers and min(tiers) > 0:
+        return int(min(tiers))
+    if (minimum == 0 and type(minimum) in (int, float)) or PRIOR_NONE.search(rules):
+        return 0
+    return None
+
+
 def build_rates(card: dict, db_card: dict) -> tuple[list[dict], list[str]]:
     """무실적 카드: 실적 금액이 없어 배분 계획을 만들 수 없으므로 혜택 줄을 요율로 옮깁니다."""
     rates, skipped = [], []
@@ -288,6 +314,11 @@ def build_rates(card: dict, db_card: dict) -> tuple[list[dict], list[str]]:
         proof = " ".join([str(benefit.get(k) or "") for k in ("limits", "conditions")])
         if benefit.get("capScope") == "연" or ANNUAL_OR_CHOICE.search(proof):
             skipped.append(f"{label}(연 1회·택1 등 월 혜택 아님)")
+            continue
+        gate = benefit_minimum(benefit)
+        if gate != 0:
+            reason = "혜택별 전월실적 미확인" if gate is None else f"전월 {gate:,}원 조건은 별도 배분 검수"
+            skipped.append(f"{label}({reason})")
             continue
         pct, note, fixed = benefit_rate(benefit)
         if pct is None:

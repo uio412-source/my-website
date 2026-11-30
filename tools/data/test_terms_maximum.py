@@ -1,6 +1,7 @@
 import unittest
 
-from terms_to_plans import build_plan, limit_cap, min_payment, parse_won, tier_cap, to_won
+from terms_to_plans import (benefit_minimum, build_plan, build_rates, limit_cap,
+                            min_payment, parse_won, tier_cap, to_won)
 
 
 class GeneratedPickingTest(unittest.TestCase):
@@ -33,3 +34,38 @@ class GeneratedPickingTest(unittest.TestCase):
         self.assertEqual([r["monthlyCap"] for r in plan["rules"]], [40_000])
         self.assertEqual([r["maxSpend"] for r in plan["rules"]], [200_000])
         self.assertIsNone(build_plan({"benefits": [rent]}, {}, 300_000))
+
+    def test_jade_classic_keeps_only_its_unconditional_base_in_zero_tier(self):
+        rows = [
+            {"label": "일반 적립", "value": "1%", "valueType": "적립", "minimumSpend": 0},
+            *[{"label": name, "value": pct, "valueType": "적립", "minimumSpend": 500_000, "cap": cap}
+              for name, pct, cap in [("특별 적립", "1.2~1.5%", 100_000), ("디지털", "50%", 10_000),
+                                     ("커피", "50%", 5_000), ("택시", "50%", 5_000)]],
+        ]
+        rates, dropped = build_rates({"minimumSpend": 0, "benefits": rows}, {})
+        self.assertEqual([(r["label"], r["rewardUnits"], r["minimumSpend"]) for r in rates],
+                         [("일반 적립", 1.0, 0)])
+        self.assertEqual(len(dropped), 4)
+        self.assertEqual([r["label"] for r in rows if benefit_minimum(r) <= 499_999], ["일반 적립"])
+        self.assertEqual(len([r for r in rows if benefit_minimum(r) <= 500_000]), 5)
+
+    def test_zero_is_not_inherited_from_product_or_inferred_from_missing_conditions(self):
+        self.assertIsNone(benefit_minimum({"label": "우대"}))
+        self.assertIsNone(benefit_minimum({"minimumSpend": 0, "conditions": ["전월 이용금액 50만원 이상"]}))
+        self.assertEqual(benefit_minimum({"conditions": ["전월 실적 조건 없음"]}), 0)
+        self.assertEqual(benefit_minimum({"minimumSpend": 0, "tiers": [{"spend": 100_000, "cap": 2_000}]}), 100_000)
+
+    def test_excluded_postpaid_transit_uses_separate_spend(self):
+        from picking_audit import allocate_spending
+
+        rows = [{"label": "대중교통", "value": "10%", "valueType": "캐시백",
+                 "minimumSpend": 100_000,
+                 "tiers": [{"spend": 100_000, "cap": 10_000}, {"spend": 300_000, "cap": 20_000}],
+                 "conditions": ["후불교통 결제는 전월실적 제외"]},
+                {"label": "생활", "value": "5%", "valueType": "캐시백", "minimumSpend": 300_000,
+                 "tiers": [{"spend": 300_000, "cap": 10_000}, {"spend": 500_000, "cap": 15_000}]}]
+        for tier, total, rate in [(100_000, 200_000, 5), (300_000, 500_000, 6), (500_000, 700_000, 5)]:
+            with self.subTest(tier=tier):
+                option = allocate_spending(build_plan({"benefits": rows}, {}, tier))
+                self.assertEqual(option["totalSpend"], total)
+                self.assertAlmostEqual(option["percentage"], rate)

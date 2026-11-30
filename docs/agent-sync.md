@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-11-30 13:50 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-11-30 13:59 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,8 @@ _자동 생성 2026-11-30 13:50 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#693](https://github.com/uio412-source/my-website/pull/693) | Pickle | feat(cards): 3차 수집 정리본 반영 피킹률 모델 갱신 1,093→1,109장 (Pickle) | 2026-11-30 13:56 | 3파일 · paymorevent/ 2 · docs/ 1 | 머지 |
+| [#692](https://github.com/uio412-source/my-website/pull/692) | Pickle | data: 3차 수집 — 수협 4·부산 1·전북 12·하나 키움·롯데 터치·우체국 2 (Pickle) | 2026-11-30 13:53 | 11파일 · data/inbox/card-terms 6 · data/ 3 · docs… | 머지 |
 | [#691](https://github.com/uio412-source/my-website/pull/691) | Pickle | chore(agents): 보탬e 무혜택·롯데 터치 보류 사유 기록 (Pickle) | 2026-11-30 13:35 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#690](https://github.com/uio412-source/my-website/pull/690) | Pickle | feat(cards): 수집 정리본 반영 피킹률 모델 갱신 1,073→1,093장 (Pickle) | 2026-11-30 13:31 | 6파일 · data/ 2 · docs/ 2 · paymorevent/ 2 | 머지 |
 | [#689](https://github.com/uio412-source/my-website/pull/689) | Pickle | data: 수협 지역사랑 체크 14종·Feel·독도사랑 + 전북 3종 상품설명서 정리 (Pickle) | 2026-11-30 13:29 | 7파일 · data/ 3 · data/inbox/card-terms 3 · docs/… | 머지 |
@@ -59,8 +61,6 @@ _자동 생성 2026-11-30 13:50 KST · `python tools/data/agent_sync.py` · 기�
 | [#669](https://github.com/uio412-source/my-website/pull/669) | Pickle | docs: 전수 검사 결과 재생성 — 피킹률 210장, A4·C1 0 (Pickle) | 2026-11-30 09:27 | 2파일 · docs/ 2 | 머지 |
 | [#668](https://github.com/uio412-source/my-website/pull/668) | Pickle | docs: 전수 검수에서 확정한 혜택·요율·이벤트 작성 규칙 8개 추가 (Pickle) | 2026-11-30 09:27 | 1파일 · docs/ 1 | 머지 |
 | [#667](https://github.com/uio412-source/my-website/pull/667) | Pickle | fix(events): 배포 때 이벤트 cardIds 재계산·26건 연결 (Pickle) | 2026-11-30 09:26 | 3파일 · docs/ 1 · paymorevent/ 1 · tools/data 1 | 머지 |
-| [#666](https://github.com/uio412-source/my-website/pull/666) | Pickle | fix(cards): A6 한도 누락 6장 — 요율에 월 한도 반영 (Pickle) | 2026-11-30 09:26 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
-| [#665](https://github.com/uio412-source/my-website/pull/665) | ChatGPT | docs(cards): 피킹률 미표시 우선 보완·수시 재계산 | 2026-11-30 09:25 | 1파일 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -68,11 +68,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 ### 잠금 (작업 중인 영역 — 끝나면 `lock`을 `null`로 비웁니다)
 
-| 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
-|---|---|---|---|---|---|---|
-| Pickle | `data/inbox/`, `docs/` | `ai/chatgpt/data-2026-11-30-pickle3` | - | 2026-11-30 16:20 | 1시간 안 | 2차 잔여 43종 수집(3차): 수협 4·부산 1·전북 신용 12·하나 키움 1·롯데 터… |
-
-_6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
+_지금 잠근 영역이 없습니다._
 
 ### 열린 PR
 
@@ -104,7 +100,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #665 docs(cards): 피킹률 미표시 우선 보완·수시 재계산 | 2026-11-30 09:25 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #691 chore(agents): 보탬e 무혜택·롯데 터치 보류 사… | 2026-11-30 13:35 | 185건 |
+| Pickle | `data/agent-notes/pickle.json` | #693 feat(cards): 3차 수집 정리본 반영 피킹률 모델 … | 2026-11-30 13:56 | 185건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 30건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
