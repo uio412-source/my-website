@@ -1,7 +1,7 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-11-30T05:05:00+09:00",
+ "updatedAt": "2026-11-30T09:30:00+09:00",
  "lock": null,
  "runs": [
   {
@@ -3278,6 +3278,148 @@
    "kind": "audit",
    "summary": "피킹률 전수 검수: A3 8건 한도 대조(오류 0), A1 6건 면제 합산 근거 확인. A4 51·C2 12·C1 1은 docs/picking-audit-findings.md에 남김",
    "pr": null
+  },
+  {
+   "at": "2026-11-30T09:00:00+09:00",
+   "kind": "audit",
+   "pr": 636,
+   "summary": "C2 전월실적 '?' 12칸 중 삼성 9장 해소(관리비·세금 판정, 실적/혜택 제외 목록 대조)",
+   "picking": {
+    "checked": 1579,
+    "fixed": 9,
+    "newIssues": 0
+   }
+  },
+  {
+   "at": "2026-11-30T09:05:00+09:00",
+   "kind": "audit",
+   "pr": 637,
+   "summary": "C2 나머지 6장 해소(BC·NH·iM·우리·하나). C2 12→1",
+   "picking": {
+    "checked": 1579,
+    "fixed": 6,
+    "newIssues": 0
+   }
+  },
+  {
+   "at": "2026-11-30T09:10:00+09:00",
+   "kind": "audit",
+   "pr": 638,
+   "summary": "C1 삼성 taptap O — 추상 문구 제거, 혜택 6줄·전월실적 30만원 정정, 영역별 한도 배분 11.67%",
+   "picking": {
+    "checked": 1579,
+    "fixed": 1,
+    "newIssues": 0
+   }
+  },
+  {
+   "at": "2026-11-30T09:15:00+09:00",
+   "kind": "audit",
+   "pr": [
+    639,
+    640,
+    641,
+    642
+   ],
+   "summary": "A4 요율 모델 미완성 51장 정리 — KB·우리·삼성·나머지 18장. 모델 완성/확인 대기 사유 기록으로 A4 51→0",
+   "picking": {
+    "checked": 1579,
+    "fixed": 51,
+    "newIssues": 0
+   }
+  },
+  {
+   "at": "2026-11-30T09:20:00+09:00",
+   "kind": "audit",
+   "pr": [
+    644,
+    646,
+    648,
+    649,
+    650,
+    651,
+    652,
+    653
+   ],
+   "summary": "'적용처가 문장' 카드사별 9배치 — 혜택 detail을 적용처;혜택;조건으로 재작성, 긴 목록은 대상 줄로. 535→277줄",
+   "picking": {
+    "checked": 1579,
+    "fixed": 0,
+    "newIssues": 0
+   }
+  },
+  {
+   "at": "2026-11-30T09:22:00+09:00",
+   "kind": "audit",
+   "pr": [
+    654,
+    655
+   ],
+   "summary": "오래된 상품설명서 kb-04409를 2023-09-21판으로 갱신(11%·5%·0.1%), 마케팅 문구뿐인 혜택 4장(cu-1·cu-5·cu-6·suhyup-244) 정리",
+   "picking": {
+    "checked": 1579,
+    "fixed": 5,
+    "newIssues": 0
+   }
+  },
+  {
+   "at": "2026-11-30T09:24:00+09:00",
+   "kind": "audit",
+   "pr": [
+    656,
+    667
+   ],
+   "summary": "이벤트 status 날짜 재계산(466건) + cardIds 재계산(26건) — inbox.py merge 단계 추가",
+   "picking": {
+    "checked": 1024,
+    "fixed": 492,
+    "newIssues": 0
+   }
+  },
+  {
+   "at": "2026-11-30T09:26:00+09:00",
+   "kind": "audit",
+   "pr": [
+    657,
+    658,
+    659,
+    660,
+    661,
+    662,
+    663,
+    664
+   ],
+   "summary": "정리본이 더 자세한 카드 43장 혜택 재작성(KB 프리미엄·신한·삼성/SC·BC/지방은행·하나·현대/SC·NH·KB)",
+   "picking": {
+    "checked": 1579,
+    "fixed": 43,
+    "newIssues": 0
+   }
+  },
+  {
+   "at": "2026-11-30T09:28:00+09:00",
+   "kind": "audit",
+   "pr": 666,
+   "summary": "A6 한도 누락 6장 — note에만 있던 월 한도를 monthlyCapUnits/additionalMonthlyCapUnits로 옮김(IBK포인트3.8 해외 4.5%)",
+   "picking": {
+    "checked": 1579,
+    "fixed": 6,
+    "newIssues": 0
+   }
+  },
+  {
+   "at": "2026-11-30T09:30:00+09:00",
+   "kind": "audit",
+   "pr": [
+    668,
+    669
+   ],
+   "summary": "docs/data-update.md 규칙 8개 추가, picking-audit.md 재생성(피킹률 210장·A4 0·C1 0), 이슈 #391 공유",
+   "picking": {
+    "checked": 1579,
+    "fixed": 0,
+    "newIssues": 0
+   }
   }
  ],
  "skipped": [
@@ -4410,6 +4552,55 @@
    "reason": "목록이 스크립트 렌더(BC 200 셸, 신한 JSON 404)",
    "retry": "브라우저로 목록 렌더 후 상세만 수집",
    "status": "open"
+  },
+  {
+   "target": "수협은행 비자플래티늄카드(개인) suhyup-244",
+   "reason": "카드 목록에 '판매중지상품' 표시가 보고되었으나 2026-11-30 수협 사이트 접속 불가(ERR_TUNNEL_CONNECTION_FAILED)로 공식 URL 확인 실패",
+   "retry": "접속 가능할 때 상품 페이지에서 판매중지 문구·종료일 확인 후 data/verified-issuance-status.json에 status: discontinued로 등록",
+   "status": "blocked",
+   "ref": "PR #655"
+  },
+  {
+   "target": "신협 CUbig 어부바/CLASSIC/청춘(cu-1·cu-5·cu-6) 상품설명서 PDF",
+   "reason": "cu.co.kr fileDownload PDF가 글꼴 인코딩이 깨져 텍스트 추출 불가(깨진 문자만 나옴)",
+   "retry": "OCR 또는 신협 카드 페이지 브라우저 렌더로 혜택 표 수집",
+   "status": "blocked",
+   "ref": "PR #655·#660"
+  },
+  {
+   "target": "mg-15273 MG+ BLACK 하나카드 최신판",
+   "reason": "하나카드 leaflet 경로(m.hanacard.co.kr/leaflet/15/15273_<날짜>.pdf)에 2025-04-02판만 존재, 2026년판 404. 카드 상세 심의(2026-09-28)와 내용 차이 가능",
+   "retry": "하나카드 상품 페이지에서 최신 약관 PDF 확보 후 대조",
+   "status": "blocked",
+   "ref": "PR #654"
+  },
+  {
+   "target": "post-650103900101 우체국 드림플러스 아시아나 체크",
+   "reason": "우체국 카드 목록이 동적 렌더라 상품설명서 URL 확보 실패",
+   "retry": "우체국금융개발원 상품공시에서 최신 약관·발급중지 여부 확인",
+   "status": "blocked",
+   "ref": "PR #654"
+  },
+  {
+   "target": "발레파킹 프로그램 카드 29건(신한 The BEST-F·Deep Dream Platinum+ 등) catalogId 미연결",
+   "reason": "안내문 카드명이 카드 DB에 없는 상품(단종·이름 차이)이라 자동 연결 실패",
+   "retry": "카드 DB에 해당 상품이 있는지 확인하고, 없으면 단종 후보로 card-products 검토 대기열에 넣기",
+   "status": "todo",
+   "ref": "hotels/valet.json"
+  },
+  {
+   "target": "A5 7건(노리2 Global·T 라이트 3종·MY BUSINESS 3종)",
+   "reason": "혜택별 실적과 요율 실적이 달라 요율이 일부 영역만 덮음",
+   "retry": "혜택별로 요율을 나누거나 배분 계획으로 정리",
+   "status": "todo",
+   "ref": "docs/picking-audit.md"
+  },
+  {
+   "target": "C2 1건 신한카드 The CLASSIC+",
+   "reason": "정리본의 실적/혜택 제외 목록이 비어 있어 관리비·국세 판정 근거 없음",
+   "retry": "신한 공식 상품설명서에서 제외 목록 확인 후 paymentEligibility 채우기",
+   "status": "todo",
+   "ref": "docs/picking-audit.md"
   }
  ]
 }
