@@ -597,7 +597,9 @@ python3 tools/data/picking_audit.py            # 전수 검사 · 문제 목록 
 python3 tools/data/picking_audit.py --card nh-90010544   # 카드 하나 계산 과정
 python3 tools/data/picking_audit.py --md docs/picking-audit.md   # 요약 저장
 python3 tools/data/terms_to_rules.py --dry-run # 기계 변환 몇 장·어떤 값인지 미리보기(저장 안 함)
-python3 tools/data/terms_to_rules.py           # terms-rules.json.gz 갱신
+python3 tools/data/terms_to_rules.py           # terms-rules.json.gz 갱신(단순 비율 카드)
+python3 tools/data/terms_to_plans.py --dry-run # 혜택 표 → 배분 계획 미리보기(한도·건당·정액 카드)
+python3 tools/data/terms_to_plans.py           # terms-plans.json.gz 갱신
 cd paymorevent && node scripts/label-audit.mjs # 화면 라벨·적용처·추상 문구·`?` 남은 카드 (실제 benefitRow)
 node scripts/label-audit.mjs --card samsung-aap1452 --all    # 카드 하나 · 문제 줄 전부
 ```
@@ -615,6 +617,17 @@ node scripts/label-audit.mjs --card samsung-aap1452 --all    # 카드 하나 · 
 | B2 | 정리본 혜택 표가 카드 DB보다 자세한 카드 | 카드 상세는 정리본 표가 쓰이므로 참고만 |
 | C1 | 혜택 줄이 추상 문구만 있는 카드("선택 옵션 대상 업종"·"옵션패키지 상세보기" 등, 업종·가맹점 없음) | 원문 서비스 안내를 읽어 대상 업종·가맹점·한도를 채우고, 못 채우면 줄을 빼기 |
 | C2 | 혜택은 인정(`benefit: allowed`)인데 전월실적이 `?`(`spend: unknown`)로 남은 칸 | 무실적 카드면 `minimumSpend: 0`을 원문으로 확인(→ `spendFreeCard()`가 ✓로 채움), 실적 조건이 있으면 상품설명서의 실적 제외 목록을 읽어 `spend`를 정하기. 못 읽었으면 `note`에 남기기 |
+
+### 배분 계획 자동 변환 (`tools/data/terms_to_plans.py`, 2026-11-30 Pickle)
+
+혜택 표에 월 한도·실적 구간·통합 한도·건당 조건이 섞인 카드는 `terms_to_rules.py`가 건너뜁니다. 이 카드는 `terms_to_plans.py`가 **배분 계획**(`spendingPlans`)으로 옮깁니다.
+
+- 카드 전체 전월실적과 혜택 표의 실적 구간마다 계획 하나(`전월 N만원 · 혜택 영역 한도 배분`). 예산은 그 구간 금액이고, 그 안에서 한도가 큰 혜택부터 채웁니다.
+- 혜택 줄마다 비율 규칙 하나. `1,500원당 1마일`·`리터당`·`최대 N원`(비율 없음)·`연 1회`·`택1` 줄은 옮기지 않고 계획 `notes`에 이유를 적습니다. `최대 N원`만 있는 줄은 `pickingScenarios`(월 최대 혜택)로 따로 넣습니다.
+- **통합 한도는 영역별로 더하지 않습니다.** `shared` 이름이 같은 줄은 한 그룹으로 묶고 그룹 한도는 줄에 적힌 한도 중 가장 작은 값을 씁니다. 실적 구간(`tiers`)이 있으면 그 구간의 한도를 쓰고 `cap`(보통 최고 구간 값)은 쓰지 않습니다.
+- `월 20만원 이용금액까지 할인`처럼 **결제금액 한도**인 금액은 할인액으로 보지 않고 `이용금액 × 비율`을 월 한도로 바꿉니다.
+- 결과는 `paymorevent/data/terms-plans.json.gz`이고, 빌드 때 손 검수 계획이 없는 카드에만 덮어씁니다(`scripts/verified-card-rules.mjs`). 만들어도 계산값이 20%를 넘거나 규칙이 하나도 안 남으면 그 카드는 넣지 않습니다.
+- 남은 미표시 카드(B1) 목록은 `picking_audit.py`로 확인하고, 마일리지·리터당·정액 위주 카드는 원문을 읽어 손으로 채웁니다.
 
 ### 새 카드 요율 모델을 넣는 길
 
