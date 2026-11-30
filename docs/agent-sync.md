@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-01 07:37 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-01 08:14 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,14 @@ _자동 생성 2026-12-01 07:37 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#715](https://github.com/uio412-source/my-website/pull/715) | Grok | feat(cards): 정리본 적용처 기반 정액·입장형 제외 + 피킹률 전수 검수 리포트 (Grok · A… | 2026-12-01 08:14 | 15파일 · docs/ 4 · tools/data 4 · data/ 3 외 2곳 | 머지 |
+| [#714](https://github.com/uio412-source/my-website/pull/714) | Pickle | fix(cards): 피킹률 이상치 3장 정정 · 단종 6장 · 연회비 표기 4장 (전수 검수) | 2026-12-01 08:09 | 7파일 · paymorevent/ 4 · docs/ 3 | 머지 |
+| [#713](https://github.com/uio412-source/my-website/pull/713) | Grok | fix(queue): KB·롯데에 없는 브랜드 등급 6건 대기열 제외 (Grok · Ahn 승인 12/01) | 2026-12-01 08:06 | 2파일 · data/ 1 · tools/data 1 | 머지 |
+| [#712](https://github.com/uio412-source/my-website/pull/712) | Grok | feat(cards): 정액·입장형 혜택을 피킹률에서 제외 (Grok · Ahn 결정 12/01) | 2026-12-01 08:05 | 12파일 · paymorevent/ 6 · docs/ 2 · tools/data 2 … | 머지 |
+| [#711](https://github.com/uio412-source/my-website/pull/711) | Pickle | data: 수집 2026-12-01 (Pickle · 롯데 브랜드 선택서비스 2프로그램) | 2026-12-01 08:02 | 1파일 · data/inbox/brand-services 1 | 머지 |
+| [#710](https://github.com/uio412-source/my-website/pull/710) | Pickle | data: 수집 2026-12-01 (Pickle · 신한 브랜드 선택서비스 PDF 우회 3프로그램) | 2026-12-01 07:59 | 1파일 · data/inbox/brand-services 1 | 머지 |
+| [#708](https://github.com/uio412-source/my-website/pull/708) | Grok | data: 수집 2026-12-01 (Grok · 카드 이벤트 16 · 롯데 브랜드 서비스 4) | 2026-12-01 07:46 | 4파일 · data/inbox/card-events 3 · data/inbox/bra… | 머지 |
+| [#709](https://github.com/uio412-source/my-website/pull/709) | Grok | notes(grok): 2026-12-01 평일 점검 기록·현황판 갱신 | 2026-12-01 07:38 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#707](https://github.com/uio412-source/my-website/pull/707) | Pickle | fix(cards): 정리본보다 적던 8장 혜택 보완 — B2 595→540 (Pickle) | 2026-12-01 02:55 | 5파일 · data/ 2 · docs/ 2 · paymorevent/ 1 | 머지 |
 | [#706](https://github.com/uio412-source/my-website/pull/706) | Pickle | fix(cards): 정리본보다 적던 16장 혜택 보완 — B2 595→548 (Pickle) | 2026-12-01 02:55 | 5파일 · data/ 2 · docs/ 2 · paymorevent/ 1 | 머지 |
 | [#705](https://github.com/uio412-source/my-website/pull/705) | Pickle | fix(cards): 정리본보다 적던 7장 혜택 보완 — B2 595→564 (Pickle) | 2026-12-01 02:54 | 5파일 · data/ 2 · docs/ 2 · paymorevent/ 1 | 머지 |
@@ -53,14 +61,6 @@ _자동 생성 2026-12-01 07:37 KST · `python tools/data/agent_sync.py` · 기�
 | [#691](https://github.com/uio412-source/my-website/pull/691) | Pickle | chore(agents): 보탬e 무혜택·롯데 터치 보류 사유 기록 (Pickle) | 2026-11-30 13:35 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#690](https://github.com/uio412-source/my-website/pull/690) | Pickle | feat(cards): 수집 정리본 반영 피킹률 모델 갱신 1,073→1,093장 (Pickle) | 2026-11-30 13:31 | 6파일 · data/ 2 · docs/ 2 · paymorevent/ 2 | 머지 |
 | [#689](https://github.com/uio412-source/my-website/pull/689) | Pickle | data: 수협 지역사랑 체크 14종·Feel·독도사랑 + 전북 3종 상품설명서 정리 (Pickle) | 2026-11-30 13:29 | 7파일 · data/ 3 · data/inbox/card-terms 3 · docs/… | 머지 |
-| [#687](https://github.com/uio412-source/my-website/pull/687) | Pickle | data: 11-30 수집 반영 대기열·현황판 동기화 + 피킹률 1,073장 (Pickle) | 2026-11-30 13:08 | 6파일 · data/ 3 · docs/ 2 · paymorevent/ 1 | 머지 |
-| [#686](https://github.com/uio412-source/my-website/pull/686) | Pickle | data: 수집 2026-11-30 (Pickle · 상품설명서 14종) | 2026-11-30 13:07 | 3파일 · data/inbox/card-terms 3 | 머지 |
-| [#685](https://github.com/uio412-source/my-website/pull/685) | Pickle | feat(cards): 상품설명서 혜택 표 → 피킹률 배분 계획 자동 변환 (피킹률 219 → 1,060장) | 2026-11-30 12:58 | 8파일 · paymorevent/ 3 · docs/ 2 · tools/data 2 외… | 머지 |
-| [#683](https://github.com/uio412-source/my-website/pull/683) | Pickle | docs: 최종 검수 수치 갱신 — 피킹률 219장·A4 0·C1 0·C2 1 (Pickle) | 2026-11-30 09:54 | 2파일 · docs/ 2 | 머지 |
-| [#682](https://github.com/uio412-source/my-website/pull/682) | Pickle | fix(cards): BC·지방은행 8장 혜택 원문 재작성 2차 (Pickle) | 2026-11-30 09:50 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
-| [#681](https://github.com/uio412-source/my-website/pull/681) | Pickle | fix(cards): KB국민카드 8장 혜택 원문 재작성 2차 (Pickle) | 2026-11-30 09:49 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
-| [#680](https://github.com/uio412-source/my-website/pull/680) | Pickle | fix(cards): 현대·SC카드 8장 혜택 원문 재작성 2차 (Pickle) | 2026-11-30 09:48 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
-| [#679](https://github.com/uio412-source/my-website/pull/679) | Pickle | fix(cards): 하나카드 7장 혜택 원문 재작성 2차 (Pickle) | 2026-11-30 09:47 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -68,14 +68,17 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 ### 잠금 (작업 중인 영역 — 끝나면 `lock`을 `null`로 비웁니다)
 
-_지금 잠근 영역이 없습니다._
+| 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
+|---|---|---|---|---|---|---|
+| Grok | `paymorevent/lib/catalog-model.ts`, `tools/data/picking_audit.py`, `tools/data/queue.py`, `data/collect-queue.json`, `paymorevent/data/picking-review.json`, `docs/data-update.md`, `docs/picking-audit.md`, `AGENTS.md`, `data/agent-notes/grok.json` | `ai/grok/picking-flat-exclusion` | - | 2026-12-01 07:54 | 1시간 안 | Ahn 결정(12/01 07:51): 정액·입장형 혜택 피킹률 제외 + 전수 검수, KB… |
+
+_6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
 ### 열린 PR
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#708](https://github.com/uio412-source/my-website/pull/708) | Grok | `ai/chatgpt/data-2026-12-01-grok` | 2026-12-01 07:36 | 4파일 · data/inbox/card-events 3 · data/i… | data: 수집 2026-12-01 (Grok · 카드 이벤트 16 · 롯데 브랜드 서비… |
-| [#699](https://github.com/uio412-source/my-website/pull/699) | ChatGPT | `ai/chatgpt/dining-picking` | 2026-11-30 23:41 | 3파일 · paymorevent/ 2 · tools/data 1 | 지정 외식 제휴·현장 할인을 대표 피킹률에서 제외 |
+| [#699](https://github.com/uio412-source/my-website/pull/699) | ChatGPT | `ai/chatgpt/dining-picking` | 2026-11-30 23:41 | 5파일 · paymorevent/ 4 · tools/data 1 | 지정 외식 제휴·현장 할인을 대표 피킹률에서 제외 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
 | [#688](https://github.com/uio412-source/my-website/pull/688) | ChatGPT | `ai/chatgpt/fix-generated-picking-…` | 2026-11-30 13:08 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호 |
 | [#684](https://github.com/uio412-source/my-website/pull/684) | ChatGPT | `ai/chatgpt/fix-picking-review-kb-…` | 2026-11-30 12:53 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 피킹률 전수검수 및 KB CHALLENGE BAG·삼성 iD GLO… |
@@ -94,8 +97,8 @@ _지금 잠근 영역이 없습니다._
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
 - **다음 시작점** — cards `kb-09084` · brandPrograms `shinhan-mastercard-titanium`
-- **남은 카드** 22 / 1463종 · **브랜드 프로그램** todo 36 · valet-only 2 / 94개 · **이벤트 출처** 한 번이라도 모은 곳 23 / 30곳
-- **최근 수집일** — card-terms 2026-11-30 · brand-services 2026-11-30 · card-events 2026-12-01 · hotel-events 2026-12-01 · travel-events 2026-11-30 · card-products 2026-11-30
+- **남은 카드** 22 / 1463종 · **브랜드 프로그램** todo 26 · valet-only 1 / 88개 · **이벤트 출처** 한 번이라도 모은 곳 23 / 30곳
+- **최근 수집일** — card-terms 2026-11-30 · brand-services 2026-12-01 · card-events 2026-12-01 · hotel-events 2026-12-01 · travel-events 2026-11-30 · card-products 2026-11-30
 
 ### 에이전트별 마지막 반영
 
@@ -103,15 +106,21 @@ _지금 잠근 영역이 없습니다._
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #698 data(events): restore Lotte AmexS… | 2026-11-30 22:11 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #707 fix(cards): 정리본보다 적던 8장 혜택 보완 — B… | 2026-12-01 02:55 | 190건 |
-| Grok | `data/agent-notes/grok.json` | - | - | 39건 |
+| Pickle | `data/agent-notes/pickle.json` | #714 fix(cards): 피킹률 이상치 3장 정정 · 단종 6장… | 2026-12-01 08:09 | 193건 |
+| Grok | `data/agent-notes/grok.json` | #715 feat(cards): 정리본 적용처 기반 정액·입장형 제외… | 2026-12-01 08:14 | 39건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 224건
+### 다시 볼 것 (open) — 226건
 
+- **2026-12-01 · Pickle · brand-services 나머지 대기열 22건(삼성3·현대4·우리3·하나3·NH2·BC7, KB MC Titanium valet-only)**
+  - 사유: 이번 런에서 처리하지 못했습니다. 하나·KB의 World Elite·AMEX Gold·The Platinum은 앞선 확인에서 안내장이 없는 것으로 기록됐고(PR #713으로 대기열 6건 제거), BC·현대·삼성·우리는 안내장 경로 확인부터 필요합니다
+  - 재시도: 발급사별 브랜드 안내장 목록 페이지에서 등급별 PDF URL을 먼저 확보한 뒤 pymupdf로 추출(이미지 PDF는 PNG 렌더 판독)
+- **2026-12-01 · Pickle · 신한카드 MC Titanium·MC World Elite·AMEX Gold·AMEX The Platinum 브랜드 선택서비스**
+  - 사유: 신한 브랜드 안내장 번호대(00770~01208)를 확인한 결과 Visa Signature/Platinum·Mastercard World/Platinum·AMEX Platinum/Platinum Elite·UPI Diamond만 있고 이 4등급 안내장이 없습니다(2026-11-25 확인 기록과 동일)
+  - 재시도: 카드 상품 목록에서 해당 등급 발급 상품이 확인되면 그 카드 상세의 안내장 링크로 재시도. 없으면 대기열에서 내리기
 - **2026-11-30 · Grok · brand-services 38건**
   - 사유: Pickle이 오늘 brand-services 진행 중, 하나·롯데 안내 PDF 파일명 추정 실패(상세 페이지에서 찾아야 함)
   - 재시도: Pickle과 겹치지 않게 카드사 나눠서 진행
@@ -814,8 +823,12 @@ _지금 잠근 영역이 없습니다._
   - 사유: 카드 페이지에 혜택 요약은 있으나 상품설명서 기준일(준법심의·심의필)이 노출되지 않아 docDate를 근거 없이 정할 수 없음
   - 재시도: 상품설명서 PDF 링크를 찾아 심의필 날짜 확보 후 수집
 
-### 다른 경로로 처리 (workaround) — 23건
+### 다른 경로로 처리 (workaround) — 24건
 
+- **2026-12-01 · Pickle · PDF 글자 깨짐(신한 등)**
+  - 사유: pypdf로는 글리프 매핑이 없어 깨지지만 PyMuPDF(get_text)로는 같은 PDF가 정상 추출됩니다. 표가 이미지인 PDF(KB 상품설명서 등)는 페이지를 PNG(140dpi)로 렌더해 판독
+  - 대신 이렇게: 다음부터 이 순서로 처리 — docs/data-update.md 11장에 기록
+  - 참고: PR #710
 - **2026-11-30 · Pickle · suhyup-403·suhyup-496 국고보조금전용(e나라도움) 신용·체크, suhyup-976 보탬e 지방보조금**
   - 사유: 카드 상세 '주요혜택' 탭에 "현장할인, 청구할인 등 별도의 상품서비스는 제공되지 않습니다" 명문 — 카드사 부가서비스 없음(전용 결제수단)
   - 대신 이렇게: 정책카드로 등록 대상 아님(대기열만 유지)
