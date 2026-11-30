@@ -29,6 +29,9 @@ const STATUSES = new Set(['allowed', 'excluded', 'unknown']);
 
 const pick = (record, fields) => Object.fromEntries(fields.filter(field => record[field] !== undefined).map(field => [field, record[field]]));
 const withoutProse = record => Object.fromEntries(Object.entries(record).filter(([field]) => !PROSE_FIELDS.has(field)));
+// 정액·입장형 제외(lib/catalog-model.ts pickingExclusion)는 요율 note의 '연 n회'·'N원 ÷ 최소 결제'·적용처를 읽습니다.
+// 목록과 상세가 같은 피킹률을 내도록 그런 단서가 있는 note만 남깁니다(판정보다 넓은 단서).
+const FLAT_NOTE_HINT = /÷|결제\s*가정|연\s*\d+\s*회|동반|무료|1\s*\+\s*1|패밀리|아웃백|빕스|VIPS|애슐리|CJ|플레이스|매드포갈릭|레스토랑|뷔페|다이닝|영화|극장|CGV|메가|시네마|씨네|전시|키즈|아쿠아|수족관|키자니아|찜질|사우나/i;
 
 // The filters only compare spend/benefit verdicts. Sources and notes are shown
 // in the detail page's eligibility table, which uses the full card.
@@ -50,7 +53,7 @@ export function listCard(card, cachedImages) {
   // CardArtwork prefers data/card-images.json; imageUrl only matters for cards it does not cover.
   if (!Object.hasOwn(cachedImages, card.id)) slim.imageUrl = card.imageUrl ?? null;
   slim.benefits = card.benefits.map(benefit => pick(benefit, BENEFIT_FIELDS));
-  if (card.rewardRates) slim.rewardRates = card.rewardRates.map(rate => ({...withoutProse(rate), ...(rate.feeWaiver ? {feeWaiver: withoutProse(rate.feeWaiver)} : {})}));
+  if (card.rewardRates) slim.rewardRates = card.rewardRates.map(rate => ({...withoutProse(rate), ...(FLAT_NOTE_HINT.test(rate.note ?? '') ? {note: rate.note} : {}), ...(rate.feeWaiver ? {feeWaiver: withoutProse(rate.feeWaiver)} : {})}));
   if (card.feeWaivers) slim.feeWaivers = card.feeWaivers.map(withoutProse);
   if (card.normalization) slim.normalization = {qualityScore: card.normalization.qualityScore};
   if (card.paymentEligibility) slim.paymentEligibility = Object.fromEntries(Object.entries(card.paymentEligibility).map(([theme, entry]) => [theme, verdict(entry, `${card.id} ${theme}`)]));

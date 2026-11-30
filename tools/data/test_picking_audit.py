@@ -28,3 +28,70 @@ class PickingAuditTest(unittest.TestCase):
         self.assertEqual(self.options(verified=False), [])
         self.assertEqual(self.options(maximumVerified=False), [])
         self.assertEqual(self.options(totalSpend=299_999), [])
+
+
+class FlatBenefitExclusionTest(unittest.TestCase):
+    """정액·입장형 혜택 제외 (Ahn 결정 2026-12-01, docs/data-update.md 14장)"""
+
+    def plan(self, *rules):
+        return {"label": "전월 30만원 · 혜택 영역 한도 배분", "minimumSpend": 300_000, "budget": 300_000,
+                "verified": True, "exclusiveStreamsVerified": True, "groups": [], "sourceUrl": "", "notes": [],
+                "rules": [{"id": f"r{i}", "groupIds": [], "sourceUrl": "", "note": "", **r} for i, r in enumerate(rules)]}
+
+    def test_examples_excluded(self):
+        from picking_audit import picking_exclusion
+        for label, note in [("아웃백 20%", ""), ("VIPS 20%", ""), ("패밀리레스토랑 30%", ""), ("CJ 외식 20%", ""),
+                            ("CGV 35%", ""), ("영화 4,000원", "건당 1만원 이상 결제 시"), ("롯데시네마 동반 1인", ""),
+                            ("놀이공원 50%", ""), ("아쿠아리움 30%", ""), ("전시 20%", ""),
+                            ("커피 20%", "월 1회·연 6회"), ("스타벅스 아메리카노 무료", ""), ("웰컴 캐시백 100%", ""),
+                            ("[외식] 외식 할인", "패밀리레스토랑 10% 할인 / 월 할인한도 3천원"),
+                            ("의료 33.33%", "1,000원 ÷ 최소 결제 3,000원 = 33.33%")]:
+            self.assertIsNotNone(picking_exclusion(label, None, note), label)
+
+    def test_daily_and_recurring_kept(self):
+        from picking_audit import picking_exclusion
+        for label, note in [("커피 10%", "월 한도 5,000원"), ("영화·외식·편의점 캐시백", ""), ("통신·영화 할인 5%", ""),
+                            ("대형마트 5%", "5,000원 ÷ 최소 결제 100,000원 = 5.00%"),
+                            ("주유 10%", "3,000원 ÷ 최소 결제 30,000원 = 10.00%"),
+                            ("이동통신 2,500원", "건당 5만원 이상 결제 시 월 1회 → 건당 50,000원 결제 가정(1회)으로 환산"),
+                            ("렌탈 20%", "연 1회"), ("배달 1,000원", "건당 10,000원 결제 가정(1회)으로 환산"),
+                            ("항공·호텔·면세점·레저·해외 3%", "")]:
+            self.assertIsNone(picking_exclusion(label, None, note), label)
+
+    def test_override(self):
+        from picking_audit import picking_exclusion
+        self.assertIsNone(picking_exclusion("아웃백 20%", override=False))
+        self.assertEqual(picking_exclusion("커피 10%", override="원문상 쿠폰형"), "원문상 쿠폰형")
+
+    def test_plan_drops_family_restaurant(self):
+        card = {"spendingPlans": [self.plan(
+            {"label": "패밀리레스토랑 20%", "ratePercent": 20, "monthlyCap": 40_000},
+            {"label": "커피 10%", "ratePercent": 10, "monthlyCap": 5_000})]}
+        best, = picking_options(card)
+        self.assertAlmostEqual(best["value"], 5_000 / 300_000 * 100)
+
+    def test_rate_dropped(self):
+        rate = {"label": "아웃백", "spendUnit": 100, "rewardUnits": 20, "unitValue": 1, "minimumSpend": 0,
+                "monthlyCapValue": None, "verified": True, "rewardUnit": "원"}
+        self.assertEqual(picking_options({"rewardModelComplete": True, "rewardRates": [rate]}), [])
+
+    def test_scenario_component_subtracted(self):
+        s = {"label": "라이프스타일·교통·통신·영화 할인 최초 30만원 구간", "verified": True, "maximumVerified": True,
+             "calculation": "tier-cap", "basis": "minimum-tier", "minimumEligibleSpend": 300_000,
+             "monthlySpend": 300_000, "monthlyBenefit": 35_000,
+             "components": [{"label": "커피", "amount": 25_000, "cap": ""}, {"label": "영화", "amount": 10_000, "cap": ""}]}
+        best, = picking_options({"pickingScenarios": [s]})
+        self.assertAlmostEqual(best["value"], 25_000 / 300_000 * 100)
+
+    def test_same_rules_as_screen(self):
+        """catalog-model.ts 와 picking_audit.py 의 판정 식이 같아야 화면과 검수 결과가 같습니다."""
+        import re
+        from pathlib import Path
+        import picking_audit as pa
+        ts = (Path(__file__).resolve().parents[2] / "paymorevent" / "lib" / "catalog-model.ts").read_text(encoding="utf-8")
+
+        def ts_regex(name):
+            return re.search(rf"const {name}=/(.+?)/[a-z]*;\n", ts).group(1)
+        for name in ("NICHE_PICKING", "FLAT_PLACE", "GENERIC_AREA", "FLAT_FORM_LABEL", "FLAT_FORM_NOTE", "RECURRING", "RATE_WORDS"):
+            self.assertEqual(ts_regex(name).replace("\\/", "/"), getattr(pa, name).pattern, name)
+        self.assertIn(f"FLAT_COUPON_PERCENT={pa.FLAT_COUPON_PERCENT};", ts)
