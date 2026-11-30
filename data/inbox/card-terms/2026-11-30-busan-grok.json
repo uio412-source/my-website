@@ -1,0 +1,2895 @@
+{
+  "type": "card-terms",
+  "issuer": "부산은행",
+  "collectedAt": "2026-11-30",
+  "collector": "Grok",
+  "cards": [
+    {
+      "cardId": "busan-0600000073",
+      "queueKey": "busan-0600000073",
+      "name": "BNK Simple카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.busanbank.co.kr/ib20/mnu/FPMCRD122010000?ibs_current_page=3",
+      "termsUrl": "https://www.busanbank.co.kr/SSPCTS/CARD/4933/2/58_simple%EC%B9%B4%EB%93%9C_251212.pdf",
+      "docDate": "2025-04-08",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 1000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 2000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월 1일~말일 국내외 가맹점 이용실적(승인 기준)",
+      "grace": "최초 카드 수령일~다음 달 말일: 100만원 미만 적립률 또는 실적별 유리한 적립률",
+      "spendExclusions": [
+        "제세공과금",
+        "초중고 학부모부담금",
+        "아파트관리비",
+        "도시가스",
+        "전기요금",
+        "대학등록금",
+        "상품권(기프트카드)",
+        "LH한국토지공사 임대료",
+        "자동화업종",
+        "후불교통",
+        "각종 수수료·이자",
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)"
+      ],
+      "benefitExclusions": [
+        "제세공과금",
+        "아파트관리비",
+        "상품권(기프트카드)",
+        "단기·장기카드대출"
+      ],
+      "benefits": [
+        {
+          "label": "기본 적립",
+          "place": "국내외 가맹점",
+          "value": "0.2~0.5%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "전월 100만↓0.2·100만 0.3·300만 0.4·500만↑0.5%",
+          "conditions": [
+            "발급대상 개인사업자·법인",
+            "1원 미만 반올림 적립"
+          ]
+        },
+        {
+          "label": "특별 적립",
+          "place": "음식·주유·골프경기장·인터넷PG·대형할인점·손해보험·택시",
+          "value": "0.1~0.2%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "추가 적립: 전월 100만원 미만 0.1%·이상 0.2%",
+          "conditions": [
+            "개인사업자·소기업만(중소기업확인서 매년 제출)"
+          ]
+        },
+        {
+          "label": "세금계산서",
+          "place": "나이스디앤알 전자세금계산서 발행",
+          "value": "월 250건",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "공동인증서 발급비용은 회원 부담",
+          "conditions": []
+        },
+        {
+          "label": "세무 지원",
+          "place": "부가세 환급지원·온라인 세무상담·상권분석(택스다이어트)",
+          "value": "무료",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "cardId": "busan-0600000031",
+      "queueKey": "busan-0600000031",
+      "name": "BNK 부자되세요 홈쇼핑카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.busanbank.co.kr/ib20/mnu/FPMCRD122010000?ibs_current_page=2",
+      "termsUrl": "https://www.busanbank.co.kr/SSPCTS/CARD/4926/3/3.%20%EB%B6%80%EC%9E%90%EB%90%98%EC%84%B8%EC%9A%94%ED%99%88%EC%87%BC%ED%95%91%EC%B9%B4%EB%93%9C%20%EC%83%81%ED%92%88%EC%95%88%EB%82%B4%EC%9E%A5%280805%29.pdf",
+      "docDate": "2026-08-12",
+      "annualFee": [
+        {
+          "brand": "UnionPay",
+          "amount": 2000
+        },
+        {
+          "brand": "Visa",
+          "amount": 5000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 5000
+        }
+      ],
+      "brands": [
+        "UnionPay",
+        "Visa",
+        "Mastercard"
+      ],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 일시불·할부 이용실적(승인 기준)",
+      "grace": "최초 카드 수령일~다음 달 말일 실적 미달이어도 홈쇼핑 6%·쇼핑 월 1만원 한도 제공",
+      "spendExclusions": [
+        "6대 홈쇼핑 이용금액",
+        "제세공과금",
+        "대학등록금",
+        "상품권 구매",
+        "교통 이용금액"
+      ],
+      "benefitExclusions": [
+        "6대 홈쇼핑 상품권 구매·오프라인 매장 이용",
+        "상품권 구매",
+        "백화점·마트·아울렛 입점 매장(제외될 수 있음)"
+      ],
+      "benefits": [
+        {
+          "label": "홈쇼핑",
+          "place": "CJ오쇼핑·GS홈쇼핑·현대홈쇼핑·롯데홈쇼핑·홈앤쇼핑·NS홈쇼핑(TV·온라인·모바일)",
+          "value": "6%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "cap": 300000,
+          "capScope": "월",
+          "limits": "홈쇼핑별 월 5만원, 통합 월 30만원",
+          "conditions": [
+            "건당 5만원 이상 승인건"
+          ]
+        },
+        {
+          "label": "백화점",
+          "place": "전국 백화점(BC 업종 '백화점')",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 20000
+            }
+          ],
+          "cap": 10000,
+          "capScope": "월",
+          "shared": "쇼핑 통합 한도",
+          "limits": "주말·공휴일 10%",
+          "conditions": [
+            "건당 5만원 이상"
+          ]
+        },
+        {
+          "label": "온라인쇼핑",
+          "place": "G마켓·11번가·옥션",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "쇼핑 통합 한도",
+          "limits": "회당 2천원·월 2회, 주말 10%",
+          "conditions": [
+            "건당 3만원 이상"
+          ]
+        },
+        {
+          "label": "소셜커머스",
+          "place": "쿠팡·티몬·SSG닷컴",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "쇼핑 통합 한도",
+          "limits": "회당 2천원·월 2회, 주말 10%",
+          "conditions": [
+            "건당 3만원 이상"
+          ]
+        },
+        {
+          "label": "전용몰",
+          "place": "부자되세요 홈쇼핑카드 전용 홈페이지(BC카드 FAMILY SITE) 모바일쿠폰·쇼핑",
+          "value": "할인",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "실적 무관",
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "cardId": "busan-0600000015",
+      "queueKey": "busan-0600000015",
+      "name": "BNK 프렌즈 신용카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.busanbank.co.kr/ib20/mnu/FPMCRD122010000?ibs_current_page=2",
+      "termsUrl": "https://www.busanbank.co.kr/SSPCTS/CARD/4920/2/09_BNK%ED%94%84%EB%A0%8C%EC%A6%88%EC%8B%A0%EC%9A%A9%EC%B9%B4%EB%93%9C_251212.pdf",
+      "docDate": "2025-04-08",
+      "annualFee": [
+        {
+          "brand": "BC Global",
+          "amount": 10000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 12000
+        }
+      ],
+      "brands": [
+        "BC Global",
+        "Mastercard"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월 1일~말일 국내 가맹점 일시불·할부 이용실적(승인 기준) · 연간 캐시백은 발급일 기준 12개월 국내 이용",
+      "grace": "생활필수 할인은 카드 사용 등록일~다음 달 말일 전월실적 40만원으로 간주",
+      "spendExclusions": [
+        "해외매출",
+        "제세공과금",
+        "초중고 학교납입금",
+        "아파트관리비",
+        "도시가스요금",
+        "전기요금",
+        "대학등록금",
+        "상품권(기프트카드)",
+        "LH한국토지공사 임대료",
+        "단기·장기카드대출",
+        "자동차업종(국내·수입·중고차)",
+        "후불교통",
+        "통신요금",
+        "수수료·이자·연회비",
+        "취소금액"
+      ],
+      "benefitExclusions": [
+        "해외매출",
+        "제세공과금",
+        "초중고 학교납입금",
+        "아파트관리비",
+        "도시가스·전기요금",
+        "대학등록금",
+        "상품권(기프트카드)",
+        "LH 임대료",
+        "단기·장기카드대출",
+        "자동차업종",
+        "후불교통·통신요금(기본할인)"
+      ],
+      "benefits": [
+        {
+          "label": "기본 할인",
+          "place": "국내 가맹점",
+          "value": "0.3%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "주말·공휴일 0.6%, 한도 없음",
+          "conditions": [
+            "건당 1만원 이상",
+            "전월실적 조건 없음"
+          ]
+        },
+        {
+          "label": "연간 캐시백",
+          "place": "국내 가맹점 연간 이용",
+          "value": "5만~20만원",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "연 500만 5만·1천만 10만·2천만원 20만원",
+          "conditions": [
+            "발급일 기준 12개월 실적, 14개월째까지 결제계좌 입금",
+            "지급 전 탈회 시 제외"
+          ]
+        },
+        {
+          "label": "통신",
+          "place": "SKT·KT·LG U+ 휴대폰요금 자동이체",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "cap": 3000,
+          "capScope": "월",
+          "limits": null,
+          "conditions": []
+        },
+        {
+          "label": "대중교통",
+          "place": "버스·지하철 등 후불교통",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "cap": 3000,
+          "capScope": "월",
+          "limits": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "cardId": "busan-0600000557",
+      "queueKey": "busan-0600000557",
+      "name": "REX2_대한항공마일리지형(개인)",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.busanbank.co.kr/ib20/mnu/FPMCRD122010000?ibs_current_page=1",
+      "termsUrl": "https://www.busanbank.co.kr/SSPCTS/CARD/4950/4/REX2%EC%B9%B4%EB%93%9C%EC%83%81%ED%92%88%EC%95%88%EB%82%B4%EC%9E%A5.pdf",
+      "docDate": "2025-04-08",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 200000
+        }
+      ],
+      "brands": [
+        "Mastercard"
+      ],
+      "minimumSpend": 400000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 일시불·할부 이용실적(승인 기준)",
+      "grace": "최초 카드 수령일~다음 달 말일 실적 무관 통합 한도 2만원 또는 실적별 유리한 한도",
+      "spendExclusions": [
+        "해외이용대금",
+        "아파트관리비",
+        "도시가스",
+        "전기요금",
+        "주유(전 주유소·충전소)",
+        "제세공과금(상하수도·우편요금 포함)",
+        "초중고 학부모 분담금",
+        "유치원업종",
+        "대학등록금",
+        "상품권(기프트카드) 구매·충전",
+        "LH한국토지공사 임대료",
+        "자동차판매업종",
+        "후불교통",
+        "카드취소금액",
+        "연회비",
+        "각종 수수료·이자",
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "무이자할부"
+      ],
+      "benefitExclusions": [
+        "해외이용대금",
+        "아파트관리비",
+        "도시가스",
+        "전기요금",
+        "주유(전 주유소·충전소)",
+        "제세공과금(상하수도·우편요금 포함)",
+        "초중고 학부모 분담금",
+        "유치원업종",
+        "대학등록금",
+        "상품권(기프트카드) 구매·충전",
+        "LH한국토지공사 임대료",
+        "자동차판매업종",
+        "간편결제 시 BC 가맹점 등록 불일치 건"
+      ],
+      "benefits": [
+        {
+          "label": "마일리지",
+          "place": "국내 가맹점",
+          "value": "1,500원당 1마일",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "대한항공 스카이패스, 정상 납부 금액 기준",
+          "conditions": [
+            "포인트 적립 없음"
+          ]
+        },
+        {
+          "label": "바우처",
+          "place": "호텔다이닝 15만원·신세계/롯데 상품권 15만원·항공 15만원·골프 15만원 중 택1",
+          "value": "15만원",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "연 1회, 연회비 납부 후",
+          "conditions": [
+            "1차년도 신청기간 내 40만원 이상 이용",
+            "2차년도부터 전년도 600만원 이상 이용",
+            "항공·골프는 15만원 이상 결제 시"
+          ]
+        },
+        {
+          "label": "백화점·마트",
+          "place": "롯데·신세계 백화점, 이마트·홈플러스",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 700000,
+              "cap": 40000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "프리미엄 통합 한도",
+          "limits": "회당 1만원·월 2회",
+          "conditions": [
+            "건당 1만원 이상",
+            "상품권·임대매장 제외"
+          ]
+        },
+        {
+          "label": "택시·모빌리티",
+          "place": "카카오T 앱 자동결제(택시·블랙·대리·주차·바이크)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 700000,
+              "cap": 40000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "프리미엄 통합 한도",
+          "limits": "회당 1만원·월 4회",
+          "conditions": [
+            "건당 1만원 이상",
+            "현장 결제 제외"
+          ]
+        },
+        {
+          "label": "커피",
+          "place": "스타벅스",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 700000,
+              "cap": 40000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "프리미엄 통합 한도",
+          "limits": "회당 1만원·월 4회",
+          "conditions": [
+            "건당 1만원 이상"
+          ]
+        },
+        {
+          "label": "주유",
+          "place": "전 주유소",
+          "value": "리터당 70원",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 700000,
+              "cap": 40000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "프리미엄 통합 한도",
+          "limits": "월 2회, 회당 10만원까지",
+          "conditions": [
+            "휘발유·경유·등유만, SK에너지 고시 휘발유가 환산"
+          ]
+        },
+        {
+          "label": "공항 라운지",
+          "place": "더라운지(THE LOUNGE) 국제공항 라운지",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "전월 40만원 이상 · 연 3회",
+          "conditions": [
+            "본인 회원만",
+            "국내전용 브랜드 제외"
+          ]
+        },
+        {
+          "label": "공항 발레",
+          "place": "인천공항 T1·T2·김포 국내선·청주공항 발렛파킹",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "전월 40만원 이상 · 월 2회(연 5회)",
+          "conditions": [
+            "주차비 별도",
+            "홈페이지 사전예약 필수"
+          ]
+        },
+        {
+          "label": "호텔 발레",
+          "place": "특급호텔 발렛파킹",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "전월 40만원 이상 · 월 2회(연 5회)",
+          "conditions": [
+            "대상 호텔은 브랜드서비스 약관 참고"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "busan-0600000019",
+      "queueKey": "busan-0600000019",
+      "name": "SK OIL&LPG카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.busanbank.co.kr/ib20/mnu/FPMCRD122010000?ibs_current_page=2",
+      "termsUrl": "https://www.busanbank.co.kr/SSPCTS/CARD/4922/2/49_SK%20OIL%20LPG%EC%B9%B4%EB%93%9C_251212.pdf",
+      "docDate": "2025-04-08",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 10000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 15000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 일시불·할부 이용실적(승인 기준)",
+      "grace": "최초 카드 수령일~다음 달 말일: 주유 할인은 실적 미달에도 제공, 생활 할인은 월 5천원 또는 실적별 한도",
+      "spendExclusions": [
+        "주유(전 주유소·충전소)",
+        "제세공과금",
+        "초중고 학교납입금",
+        "아파트관리비",
+        "도시가스요금",
+        "전기요금",
+        "대학등록금",
+        "상품권(기프트카드)",
+        "LH한국토지공사 임대료",
+        "단기·장기카드대출 이자 등",
+        "연회비",
+        "취소금액",
+        "자동차구매",
+        "후불교통요금"
+      ],
+      "benefitExclusions": [
+        "상품권(선불카드 충전 포함)",
+        "간편결제(카카오페이·네이버페이·PAYCO 등) 결제분(미적용될 수 있음)",
+        "구글플레이·앱스토어·1회성 구독 결제"
+      ],
+      "benefits": [
+        {
+          "label": "주유",
+          "place": "전국 SK주유소·충전소",
+          "value": "리터당 50원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": null,
+          "limits": "전월 30만 월 3회·60만원 이상 월 4회",
+          "conditions": [
+            "회당 10만원까지",
+            "SK에너지 고시 휘발유가 환산",
+            "생활 할인 한도와 별도"
+          ]
+        },
+        {
+          "label": "주유(지역)",
+          "place": "부산·울산·경남 SK주유소·충전소",
+          "value": "리터당 70원 추가",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": null,
+          "limits": "기본 50원 + 추가 70원 = 리터당 120원",
+          "conditions": [
+            "회당 10만원까지"
+          ]
+        },
+        {
+          "label": "커피",
+          "place": "스타벅스(사이렌오더 포함)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "생활 통합 한도",
+          "limits": "월 2회",
+          "conditions": [
+            "결제금액 1만원 이상"
+          ]
+        },
+        {
+          "label": "문화·레저",
+          "place": "스크린골프·현장결제 영화관·CGV·롯데시네마·메가박스(자체앱 포함)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "생활 통합 한도",
+          "limits": "월 2회",
+          "conditions": []
+        },
+        {
+          "label": "편의점",
+          "place": "GS25·CU 현장결제",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "생활 통합 한도",
+          "limits": "월 2회",
+          "conditions": []
+        },
+        {
+          "label": "구독",
+          "place": "넷플릭스·멜론 정기결제(공식 홈페이지·앱)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "생활 통합 한도",
+          "limits": "월 2회",
+          "conditions": [
+            "결제금액 8천원 이상"
+          ]
+        },
+        {
+          "label": "주차",
+          "place": "주차장 업종",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "생활 통합 한도",
+          "limits": "월 4회",
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "cardId": "busan-0600000020",
+      "queueKey": "busan-0600000020",
+      "name": "ZipL 신용카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.busanbank.co.kr/ib20/mnu/FPMCRD122010000?ibs_current_page=2",
+      "termsUrl": "https://www.busanbank.co.kr/SSPCTS/CARD/2129/4/ZipL%EC%8B%A0%EC%9A%A9%EC%B9%B4%EB%93%9C%EC%95%88%EB%82%B4%EC%9E%A5.pdf",
+      "docDate": "2025-04-08",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 10000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 15000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 400000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 일시불·할부 이용실적(승인 기준)",
+      "grace": "최초 카드 수령일~다음 달 말일 실적 무관 통합 한도 2만원 또는 실적별 유리한 한도",
+      "spendExclusions": [
+        "아파트관리비",
+        "도시가스",
+        "전기요금",
+        "보험업종",
+        "통신요금",
+        "제세공과금",
+        "초중고 학부모부담금",
+        "유치원업종",
+        "대학등록금",
+        "상품권(기프트카드)",
+        "LH한국토지공사 임대료",
+        "자동차업종",
+        "후불교통",
+        "카드취소금액",
+        "연회비",
+        "각종 수수료·이자",
+        "해외이용금액",
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)"
+      ],
+      "benefitExclusions": [
+        "상품권(선불카드 충전 포함)",
+        "간편결제 시 BC 가맹점 등록 불일치 건",
+        "통신 결합요금(미적용될 수 있음)"
+      ],
+      "benefits": [
+        {
+          "label": "관리비",
+          "place": "아파트관리비 자동납부",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "cap": 10000,
+          "capScope": "월",
+          "shared": "생활 통합 한도",
+          "limits": "월 1회",
+          "conditions": [
+            "10만원 이상"
+          ]
+        },
+        {
+          "label": "공과금",
+          "place": "도시가스·전기요금 자동납부",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "생활 통합 한도",
+          "limits": "월 1회",
+          "conditions": [
+            "5만원 이상"
+          ]
+        },
+        {
+          "label": "보험·통신",
+          "place": "손해·생명보험, SKT·KT·LG U+ 통신요금 자동납부",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "cap": 10000,
+          "capScope": "월",
+          "shared": "생활 통합 한도",
+          "limits": "월 2회",
+          "conditions": [
+            "5만원 이상"
+          ]
+        },
+        {
+          "label": "미용·세탁",
+          "place": "이미용·세탁 업종(현장결제)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "cap": 10000,
+          "capScope": "월",
+          "shared": "생활 통합 한도",
+          "limits": "월 4회",
+          "conditions": [
+            "2만원 이상"
+          ]
+        },
+        {
+          "label": "대형마트",
+          "place": "이마트·롯데마트·홈플러스·트레이더스 홀세일클럽(현장결제)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "cap": 10000,
+          "capScope": "월",
+          "shared": "생활 통합 한도",
+          "limits": "월 2회",
+          "conditions": [
+            "5만원 이상"
+          ]
+        },
+        {
+          "label": "교육",
+          "place": "학원 업종(현장결제)·학습지",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "생활 통합 한도",
+          "limits": "월 1회",
+          "conditions": [
+            "5만원 이상"
+          ]
+        },
+        {
+          "label": "병원",
+          "place": "병의원·약국·동물병원",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "생활 통합 한도",
+          "limits": "월 2회",
+          "conditions": [
+            "1만원 이상"
+          ]
+        },
+        {
+          "label": "대중교통",
+          "place": "후불교통",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "생활 통합 한도",
+          "limits": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "cardId": "busan-0600000010",
+      "queueKey": "busan-0600000010",
+      "name": "딩딩 신용카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.busanbank.co.kr/ib20/mnu/FPMCRD122010000?ibs_current_page=3",
+      "termsUrl": "https://www.busanbank.co.kr/SSPCTS/CARD/2136/3/4.%20%EB%94%A9%EB%94%A9%EC%8B%A0%EC%9A%A9%EC%B9%B4%EB%93%9C%20%EC%83%81%ED%92%88%EC%95%88%EB%82%B4%EC%9E%A5%280805%29.pdf",
+      "docDate": "2026-08-12",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 7000
+        },
+        {
+          "brand": "BC Global",
+          "amount": 7000
+        },
+        {
+          "brand": "UnionPay",
+          "amount": 7000
+        },
+        {
+          "brand": "Visa",
+          "amount": 10000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 10000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "BC Global",
+        "UnionPay",
+        "Visa",
+        "Mastercard"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 승인 기준",
+      "grace": "최초 카드 수령월 한도 1만원, 익월은 1만원 또는 실적별 유리한 한도",
+      "spendExclusions": [
+        "조세",
+        "등록금",
+        "상품권",
+        "주유",
+        "단기카드대출(현금서비스)",
+        "취소금액"
+      ],
+      "benefitExclusions": [
+        "백화점·할인점·지하철 역사 매장(제외될 수 있음)"
+      ],
+      "benefits": [
+        {
+          "label": "주유",
+          "place": "전 주유소(LPG 포함)",
+          "value": "리터당 60원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 30000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "월 통합 한도",
+          "limits": "일 1회·월 4회, 회당 10만원까지",
+          "conditions": [
+            "매출 5만원 이상",
+            "120만원 이상은 통합 한도 없음"
+          ]
+        },
+        {
+          "label": "대중교통",
+          "place": "지하철·버스·마을버스",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 30000
+            }
+          ],
+          "cap": 3000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": null,
+          "conditions": []
+        },
+        {
+          "label": "통신",
+          "place": "이동통신요금 자동이체",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 30000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "월 통합 한도",
+          "limits": "회당 3천원·월 1회",
+          "conditions": [
+            "5만원 이상"
+          ]
+        },
+        {
+          "label": "외식",
+          "place": "음식점 업종(배달의민족·요기요·맥도날드·롯데리아·더파티 포함)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 30000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "월 통합 한도",
+          "limits": "회당 3천원·월 2회",
+          "conditions": [
+            "2만원 이상"
+          ]
+        },
+        {
+          "label": "커피·베이커리",
+          "place": "스타벅스·카페베네·엔제리너스·파리바게트·뚜레쥬르·던킨도너츠",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 30000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "월 통합 한도",
+          "limits": "회당 2천원·월 2회·연 12회",
+          "conditions": [
+            "5천원 이상"
+          ]
+        },
+        {
+          "label": "온라인쇼핑",
+          "place": "마켓컬리·SSG닷컴·쿠팡·티몬·롯데홈쇼핑·G마켓·옥션·11번가",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 30000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "월 통합 한도",
+          "limits": "회당 3천원·월 2회",
+          "conditions": [
+            "3만원 이상"
+          ]
+        },
+        {
+          "label": "영화",
+          "place": "전국 영화관",
+          "value": "4,000원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 30000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "월 통합 한도",
+          "limits": "월 1회·연 6회",
+          "conditions": [
+            "1만원 이상"
+          ]
+        },
+        {
+          "label": "놀이공원",
+          "place": "에버랜드·롯데월드·통도환타지아·경주월드·이월드 자유이용권(통도환타지아 본인 무료입장)",
+          "value": "50%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 30000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "월 통합 한도",
+          "limits": "통합 월 1회, 현장할인",
+          "conditions": [
+            "캐리비안베이·캘리포니아비치 입장권 30%"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "busan-0600000025",
+      "queueKey": "busan-0600000025",
+      "name": "부산체육사랑카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.busanbank.co.kr/ib20/mnu/FPMCRD122010000?ibs_current_page=2",
+      "termsUrl": "https://www.busanbank.co.kr/SSPCTS/CARD/4924/2/74_%EB%B6%80%EC%82%B0%EC%B2%B4%EC%9C%A1%EC%82%AC%EB%9E%91%EC%B9%B4%EB%93%9C%20%EC%95%88%EB%82%B4%EC%9E%A5__251212.pdf",
+      "docDate": "2025-03-28",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 10000
+        }
+      ],
+      "brands": [
+        "국내전용"
+      ],
+      "minimumSpend": 400000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 일시불·할부 이용실적(승인 기준)",
+      "grace": "최초 카드 수령일~다음 달 말일 실적 무관 통합 한도 1만원 또는 실적별 유리한 한도",
+      "spendExclusions": [
+        "해외매출",
+        "제세공과금(국세·지방세·4대보험료·과태료 등)",
+        "초중고 학교납입금",
+        "아파트관리비",
+        "도시가스요금",
+        "전기요금",
+        "대학등록금",
+        "상품권(기프트카드)",
+        "LH한국토지공사 임대료",
+        "단기·장기카드대출(이자 포함)",
+        "연회비",
+        "취소금액",
+        "자동차구매",
+        "후불교통요금"
+      ],
+      "benefitExclusions": [
+        "상품권(선불카드 충전 포함)",
+        "대형할인점·백화점·공항·아울렛 입점 매장",
+        "간편결제 시 BC 가맹점 등록 불일치 건"
+      ],
+      "benefits": [
+        {
+          "label": "체육시설",
+          "place": "부산광역시 체육회 지정 공공·민간 체육시설",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1200000,
+              "cap": 40000
+            }
+          ],
+          "cap": 15000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": null,
+          "conditions": [
+            "다른 혜택과 겹치면 체육시설만 적용"
+          ]
+        },
+        {
+          "label": "스포츠",
+          "place": "골프용품·스포츠레저용품·골프장·골프연습장·스크린골프·스키장·볼링장·테니스장·수영장·헬스클럽·당구장 등",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1200000,
+              "cap": 40000
+            }
+          ],
+          "cap": 10000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": "월 2회",
+          "conditions": []
+        },
+        {
+          "label": "의료",
+          "place": "병의원·약국",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1200000,
+              "cap": 40000
+            }
+          ],
+          "cap": 10000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": "월 2회",
+          "conditions": []
+        },
+        {
+          "label": "학원",
+          "place": "학원 업종",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1200000,
+              "cap": 40000
+            }
+          ],
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": "월 2회",
+          "conditions": []
+        },
+        {
+          "label": "건강식품",
+          "place": "홍삼·인삼·건강식품 업종",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1200000,
+              "cap": 40000
+            }
+          ],
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": "월 2회",
+          "conditions": []
+        },
+        {
+          "label": "생활",
+          "place": "PAYCO·삼성페이·카카오페이·네이버페이·CU·GS25·스타벅스",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1200000,
+              "cap": 40000
+            }
+          ],
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": "월 2회",
+          "conditions": [
+            "스타벅스는 현장·사이렌오더만"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "busan-0600000034",
+      "queueKey": "busan-0600000034",
+      "name": "오늘은e 신용카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.busanbank.co.kr/ib20/mnu/FPMCRD122010000?ibs_current_page=2",
+      "termsUrl": "https://www.busanbank.co.kr/SSPCTS/CARD/2117/4/07_%EC%98%A4%EB%8A%98%EC%9D%80e%EC%8B%A0%EC%9A%A9.pdf",
+      "docDate": "2025-03-28",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 7000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 10000
+        },
+        {
+          "brand": "Visa",
+          "amount": 10000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard",
+        "Visa"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내외 가맹점 일시불·할부 이용실적(승인 기준)",
+      "grace": "카드 수령일~다음 달 말일 실적 미달에도 제공",
+      "spendExclusions": [
+        "제세공과금",
+        "초중고 학교납입금",
+        "아파트관리비",
+        "도시가스요금",
+        "전기요금",
+        "대학등록금",
+        "상품권(기프트카드)",
+        "LH한국토지공사 임대료",
+        "단기·장기카드대출",
+        "무이자할부",
+        "수수료(할부·해외 등)",
+        "이자",
+        "연회비",
+        "취소금액",
+        "페이북 내 외화머니 이용금액"
+      ],
+      "benefitExclusions": [
+        "무이자할부",
+        "상품권 구매·선불카드 구입/충전(커피)",
+        "페이북 내 외화머니 이용금액"
+      ],
+      "benefits": [
+        {
+          "label": "간편결제",
+          "place": "PAYCO·삼성페이·네이버페이·카카오페이·썸패스",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 10000,
+          "capScope": "월",
+          "limits": null,
+          "conditions": [
+            "1만원 이상",
+            "생활 할인 가맹점은 생활 할인으로 적용"
+          ]
+        },
+        {
+          "label": "학원",
+          "place": "전국 학원 업종",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "월 1회",
+          "conditions": [
+            "건당 5만원 이상"
+          ]
+        },
+        {
+          "label": "통신",
+          "place": "SKT·KT·LG U+ 휴대폰요금 자동이체",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": null,
+          "conditions": [
+            "매월 최초 청구 1회선"
+          ]
+        },
+        {
+          "label": "커피",
+          "place": "스타벅스(사이렌오더 포함)",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": null,
+          "conditions": [
+            "백화점·마트 입점 매장 제외될 수 있음"
+          ]
+        },
+        {
+          "label": "대중교통",
+          "place": "버스·지하철·택시",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": null,
+          "conditions": [
+            "카카오택시·T맵택시·모바일 후불교통 제외"
+          ]
+        },
+        {
+          "label": "영화",
+          "place": "롯데시네마",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "연 12회",
+          "conditions": [
+            "1만원 이상"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "busan-0600000209",
+      "queueKey": "busan-0600000209",
+      "name": "캐쉬백카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.busanbank.co.kr/ib20/mnu/FPMCRD122010000?ibs_current_page=1",
+      "termsUrl": "https://www.busanbank.co.kr/SSPCTS/CARD/2135/3/16_%EC%BA%90%EC%8B%9C%EB%B0%B1%EB%A6%AC%ED%94%8C%EB%A0%9B_251212.pdf",
+      "docDate": "2025-03-28",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 2000
+        },
+        {
+          "brand": "Visa",
+          "amount": 5000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 5000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Visa",
+        "Mastercard"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내 신판 이용금액",
+      "spendExclusions": [
+        "제세공과금",
+        "등록금",
+        "상품권",
+        "주유",
+        "단기카드대출(현금서비스)",
+        "취소금액",
+        "무이자할부"
+      ],
+      "benefitExclusions": [
+        "무이자할부",
+        "해외이용액",
+        "단기카드대출(현금서비스)",
+        "제세공과금",
+        "등록금",
+        "상품권",
+        "취소금액",
+        "백화점·할인점·지하철 역사 매장(제외될 수 있음)"
+      ],
+      "benefits": [
+        {
+          "label": "가맹점 할인",
+          "place": "백화점·할인점·병의원·약국·주유·영화관·베이커리·커피전문점·이동통신·놀이공원",
+          "value": "0.3~0.7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": null,
+          "limits": "건당 5만 0.3·30만 0.4·50만 0.5·100만↑0.7%",
+          "conditions": [
+            "건당 5만원 미만 할인 없음"
+          ]
+        },
+        {
+          "label": "무이자할부",
+          "place": "전국 대형백화점·할인점(온라인 제외)·병의원·약국",
+          "value": "2~3개월",
+          "valueType": "무료",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": null,
+          "limits": null,
+          "conditions": []
+        },
+        {
+          "label": "주유",
+          "place": "전국 SK·GS칼텍스 주유소(LPG 포함)",
+          "value": "1.5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": null,
+          "limits": "통합 월 3회, 회당 10만원까지",
+          "conditions": [
+            "정유사 고시 휘발유가 환산"
+          ]
+        },
+        {
+          "label": "영화",
+          "place": "전국 영화관(현장)",
+          "value": "3,000원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": null,
+          "limits": "월 1회·연 6회",
+          "conditions": [
+            "1만원 이상"
+          ]
+        },
+        {
+          "label": "베이커리",
+          "place": "파리바게트·파리크라상·던킨도너츠·배스킨라빈스",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": null,
+          "limits": "회당 2천원·월 3회",
+          "conditions": [
+            "1만원 이상",
+            "대형할인점·백화점 입점 제외"
+          ]
+        },
+        {
+          "label": "커피",
+          "place": "스타벅스·커피빈·엔제리너스",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 3000,
+          "capScope": "월",
+          "limits": "월 2회",
+          "conditions": [
+            "대형할인점·백화점 입점 제외"
+          ]
+        },
+        {
+          "label": "통신",
+          "place": "SKT·KT·LGT 통신요금 자동납부",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 1500,
+          "capScope": "월",
+          "limits": null,
+          "conditions": [
+            "매월 최초 청구 1건"
+          ]
+        },
+        {
+          "label": "놀이공원",
+          "place": "통도환타지아(본인 무료입장 또는 50%)·서울랜드·경주월드·롯데월드·에버랜드·이월드 자유이용권",
+          "value": "50%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": null,
+          "limits": "통합 월 1회·연 4회, 현장할인",
+          "conditions": [
+            "캘리포니아비치 본인 30%"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "busan-0600000024",
+      "queueKey": "busan-0600000024",
+      "name": "팟(pod) 카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.busanbank.co.kr/ib20/mnu/FPMCRD122010000?ibs_current_page=2",
+      "termsUrl": "https://www.busanbank.co.kr/SSPCTS/CARD/4923/6/49_%ED%8C%9F%EC%B9%B4%EB%93%9C%20%EC%95%88%EB%82%B4%EC%9E%A5%28%ED%8E%98%EC%9D%B4%EC%A7%80%EB%B6%84%ED%95%A0%29_%ED%99%95%EC%9D%B8%EC%9A%A9_260511.pdf",
+      "docDate": "2025-03-28",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 10000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 15000
+        },
+        {
+          "brand": "Visa",
+          "amount": 15000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard",
+        "Visa"
+      ],
+      "minimumSpend": 400000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 일시불·할부 이용실적(승인 기준)",
+      "grace": "최초 카드 수령일~다음 달 말일 실적 무관 통합 한도 2만원 또는 실적별 유리한 한도",
+      "spendExclusions": [
+        "해외매출",
+        "제세공과금(국세·지방세·4대보험료·과태료 등)",
+        "초중고 학교납입금",
+        "아파트관리비",
+        "도시가스요금",
+        "전기요금",
+        "대학등록금",
+        "상품권(기프트카드)",
+        "LH한국토지공사 임대료",
+        "단기·장기카드대출(이자 포함)",
+        "연회비",
+        "취소금액",
+        "자동차구매",
+        "후불교통요금",
+        "페이북 내 외화머니 이용금액"
+      ],
+      "benefitExclusions": [
+        "상품권(선불카드 충전 포함)",
+        "선물하기·상품권(커피)",
+        "인앱결제·통신요금 합산청구(구독·웹툰·쇼핑·배달)"
+      ],
+      "benefits": [
+        {
+          "label": "간편결제",
+          "place": "네이버페이·카카오페이·삼성페이",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 40000
+            }
+          ],
+          "cap": 15000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": "월 2회",
+          "conditions": [
+            "1만원 이상",
+            "다른 혜택 가맹점이면 그 혜택 적용"
+          ]
+        },
+        {
+          "label": "편의점",
+          "place": "GS25·CU·세븐일레븐·이마트24",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 40000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "월 통합 한도",
+          "limits": "월 3회",
+          "conditions": []
+        },
+        {
+          "label": "커피",
+          "place": "스타벅스(사이렌오더 포함)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 40000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "월 통합 한도",
+          "limits": "월 2회",
+          "conditions": []
+        },
+        {
+          "label": "사진",
+          "place": "인생네컷",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 40000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "월 통합 한도",
+          "limits": "월 2회",
+          "conditions": []
+        },
+        {
+          "label": "디지털구독",
+          "place": "넷플릭스·멜론·유튜브 프리미엄·디즈니플러스",
+          "value": "30%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 40000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "월 통합 한도",
+          "limits": "월 2회",
+          "conditions": [
+            "8천원 이상",
+            "공식 홈페이지·앱 결제"
+          ]
+        },
+        {
+          "label": "웹툰",
+          "place": "카카오웹툰·카카오페이지·네이버웹툰",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 40000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "월 통합 한도",
+          "limits": "월 2회",
+          "conditions": []
+        },
+        {
+          "label": "온라인쇼핑",
+          "place": "무신사·에이블리·지그재그·마켓컬리·SSG·쿠팡·G마켓·옥션·11번가",
+          "value": "15%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 40000
+            }
+          ],
+          "cap": 15000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": "월 2회",
+          "conditions": [
+            "1만원 이상"
+          ]
+        },
+        {
+          "label": "배달앱",
+          "place": "요기요·배달의민족",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 40000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "월 통합 한도",
+          "limits": "월 2회",
+          "conditions": []
+        },
+        {
+          "label": "놀이공원",
+          "place": "에버랜드·롯데월드·통도환타지아·경주월드·이월드 자유이용권",
+          "value": "50%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "cap": null,
+          "capScope": null,
+          "limits": "월 1회, 본인 현장할인",
+          "conditions": [
+            "통합 한도와 별도"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "busan-0600000115",
+      "queueKey": "busan-0600000115",
+      "name": "2030 언택트 체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.busanbank.co.kr/ib20/mnu/FPMCRD122010000?ibs_current_page=1",
+      "termsUrl": "https://www.busanbank.co.kr/SSPCTS/CARD/4940/2/%2802%292030%20%EC%96%B8%ED%83%9D%ED%8A%B8%20%EC%B2%B4%ED%81%AC%EC%B9%B4%EB%93%9C%20%EC%95%88%EB%82%B4%EC%9E%A5%282025.02.25%29.pdf",
+      "docDate": "2025-04-07",
+      "annualFee": [
+        {
+          "brand": "브랜드 미표기",
+          "amount": 0
+        }
+      ],
+      "brands": [],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 이용실적(승인 기준)",
+      "spendExclusions": [
+        "해외매출",
+        "제세공과금(국세·지방세·4대보험료·과태료 등)",
+        "초중고 학교납입금",
+        "아파트관리비",
+        "도시가스요금",
+        "전기요금",
+        "대학등록금",
+        "상품권(기프트카드)",
+        "LH한국토지공사 임대료",
+        "자동차업종(국산·수입·중고차)",
+        "후불교통",
+        "수수료",
+        "이자",
+        "취소금액"
+      ],
+      "benefitExclusions": [
+        "구글플레이·앱스토어·앱마켓 내부결제·1회성 일반구매(구독)",
+        "간편결제(카카오페이·네이버페이·PAYCO 등) 결제분(미적용될 수 있음)"
+      ],
+      "benefits": [
+        {
+          "label": "커피",
+          "place": "스타벅스(사이렌오더 포함)",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 300000,
+              "cap": 7000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            }
+          ],
+          "cap": 3000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": null,
+          "conditions": [
+            "1만원 이상"
+          ]
+        },
+        {
+          "label": "배달앱",
+          "place": "배달의민족·요기요(공식 앱·홈페이지)",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 300000,
+              "cap": 7000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            }
+          ],
+          "cap": 3000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": null,
+          "conditions": [
+            "2만원 이상"
+          ]
+        },
+        {
+          "label": "쇼핑",
+          "place": "쿠팡·마켓컬리·SSG닷컴(공식 앱·홈페이지)",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 300000,
+              "cap": 7000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            }
+          ],
+          "cap": 3000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": null,
+          "conditions": [
+            "2만원 이상"
+          ]
+        },
+        {
+          "label": "구독",
+          "place": "넷플릭스·유튜브프리미엄·멜론 정기결제",
+          "value": "20%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 300000,
+              "cap": 7000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            }
+          ],
+          "cap": 3000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": null,
+          "conditions": [
+            "8천원 이상",
+            "공식 홈페이지·앱 직접 신청"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "busan-0600000103",
+      "queueKey": "busan-0600000103",
+      "name": "ZipL 체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.busanbank.co.kr/ib20/mnu/FPMCRD122010000?ibs_current_page=2",
+      "termsUrl": "https://www.busanbank.co.kr/SSPCTS/CARD/4938/2/57_zipl%EC%B2%B4%ED%81%AC%EC%B9%B4%EB%93%9C_251212.pdf",
+      "docDate": "2025-04-07",
+      "annualFee": [
+        {
+          "brand": "브랜드 미표기",
+          "amount": 0
+        }
+      ],
+      "brands": [],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 이용실적(승인 기준)",
+      "grace": "카드 수령일 포함 익월 말일까지 실적 무관 통합 한도 1만원 또는 실적별 유리한 한도",
+      "spendExclusions": [
+        "아파트관리비",
+        "보험료",
+        "통신요금",
+        "도시가스요금",
+        "제세공과금",
+        "전기요금",
+        "대학등록금",
+        "초중고 학교납입금",
+        "유치원업종",
+        "상품권(기프트카드)",
+        "LH한국토지공사 임대료",
+        "무이자할부",
+        "수수료",
+        "이자",
+        "연회비",
+        "후불교통",
+        "취소금액"
+      ],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "생활요금",
+          "place": "아파트관리비·보험업종·도시가스·SKT·KT·LG U+ 무선통신요금",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 10000
+            },
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 600000,
+              "cap": 30000
+            }
+          ],
+          "cap": 8000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": "생활요금 1·2 통합 월 4회, 영역 통합 8천원",
+          "conditions": []
+        },
+        {
+          "label": "미용·세탁",
+          "place": "이미용·세탁 업종",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 10000
+            },
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 600000,
+              "cap": 30000
+            }
+          ],
+          "cap": 8000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": "생활요금 1·2 통합 월 4회, 영역 통합 8천원",
+          "conditions": []
+        },
+        {
+          "label": "대형마트",
+          "place": "이마트·롯데마트·홈플러스·트레이더스·홈플러스익스프레스",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 10000
+            },
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 600000,
+              "cap": 30000
+            }
+          ],
+          "cap": 8000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": "월 2회",
+          "conditions": [
+            "건당 5만원 이상"
+          ]
+        },
+        {
+          "label": "학원",
+          "place": "학원 업종",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 10000
+            },
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 600000,
+              "cap": 30000
+            }
+          ],
+          "cap": 8000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": "월 2회",
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "cardId": "busan-0600000124",
+      "queueKey": "busan-0600000124",
+      "name": "부산 동백전 체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.busanbank.co.kr/ib20/mnu/FPMCRD122010000?ibs_current_page=1",
+      "termsUrl": "https://www.busanbank.co.kr/SSPCTS/CARD/4944/4/%EB%8F%99%EB%B0%B1%EC%A0%84%EC%B2%B4%ED%81%AC%EC%B9%B4%EB%93%9C%EC%83%81%ED%92%88%EC%95%88%EB%82%B4%EC%9E%A5.pdf",
+      "docDate": "2025-04-07",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용"
+      ],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 이용실적(승인 기준)",
+      "grace": "카드 수령일~다음 달 말일 실적 미달에도 제공",
+      "spendExclusions": [
+        "제세공과금",
+        "초중고 학교납입금",
+        "아파트관리비",
+        "도시가스요금",
+        "전기요금",
+        "대학등록금",
+        "상품권(기프트카드)",
+        "LH한국토지공사 임대료",
+        "수수료(할부·해외 등)",
+        "이자",
+        "취소금액"
+      ],
+      "benefitExclusions": [
+        "제세공과금",
+        "초중고 학교납입금",
+        "아파트관리비",
+        "도시가스·전기요금",
+        "대학등록금",
+        "상품권(기프트카드)",
+        "LH 임대료",
+        "취소금액"
+      ],
+      "benefits": [
+        {
+          "label": "전통시장",
+          "place": "부산시 전통시장",
+          "value": "2%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 4000
+            },
+            {
+              "spend": 400000,
+              "cap": 7000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "월 통합 한도",
+          "limits": null,
+          "conditions": [
+            "BC 등록 주소 부산광역시 가맹점만",
+            "동백전 잔액 우선 차감"
+          ]
+        },
+        {
+          "label": "부산 가맹점",
+          "place": "부산시 내 전통시장 외 일반가맹점",
+          "value": "0.2%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 4000
+            },
+            {
+              "spend": 400000,
+              "cap": 7000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "월 통합 한도",
+          "limits": null,
+          "conditions": [
+            "건당 1만원 이상",
+            "백화점·대형마트·SSM·온라인·프랜차이즈 직영점 이용 불가"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "busan-0600000504",
+      "queueKey": "busan-0600000504",
+      "name": "빵빵체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.busanbank.co.kr/ib20/mnu/FPMCRD122010000?ibs_current_page=1",
+      "termsUrl": "https://www.busanbank.co.kr/SSPCTS/CARD/4921/3/%2888%29%EB%B9%B5%EB%B9%B5%EC%B2%B4%ED%81%AC%EC%B9%B4%EB%93%9C%EC%95%88%EB%82%B4%EC%9E%A5%28QR%EC%BD%94%EB%93%9C%EC%9E%88%EB%8A%94%EB%B2%84%EC%A0%84%29.pdf",
+      "docDate": "2025-09-05",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Mastercard"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월 1일~말일 국내 가맹점 일시불 이용실적(승인 기준)",
+      "grace": "카드사용 등록일~다음 달 말일 실적 미달에도 캐시백, 할인은 통합 한도 5천원 또는 실적별 유리한 한도",
+      "spendExclusions": [
+        "해외매출",
+        "제세공과금(국세·지방세·4대보험료·과태료 등)",
+        "초중고 학교납입금",
+        "아파트관리비",
+        "도시가스요금",
+        "전기요금",
+        "대학등록금",
+        "상품권(기프트카드)",
+        "LH한국토지공사 임대료",
+        "자동차업종(국산·수입·중고차)",
+        "후불교통",
+        "수수료",
+        "이자",
+        "취소금액"
+      ],
+      "benefitExclusions": [
+        "상품권(선불카드 충전 포함)"
+      ],
+      "benefits": [
+        {
+          "label": "국내 캐시백",
+          "place": "국내 가맹점",
+          "value": "0.2%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "한도 없음, 전월 국내 100만원 초과 시 0.2% 추가",
+          "conditions": [
+            "건당 1만원 이상"
+          ]
+        },
+        {
+          "label": "해외 캐시백",
+          "place": "해외 가맹점",
+          "value": "2%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": null,
+          "limits": "한도 없음",
+          "conditions": [
+            "건당 USD 10 이상",
+            "전월 국내실적 30만원 이상"
+          ]
+        },
+        {
+          "label": "커피",
+          "place": "메가커피·컴포즈·텐퍼센트·하삼동·더벤티",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 600000,
+              "cap": 7000
+            },
+            {
+              "spend": 800000,
+              "cap": 10000
+            }
+          ],
+          "cap": 3000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": "월 4회",
+          "conditions": [
+            "5천원 이상"
+          ]
+        },
+        {
+          "label": "간편결제",
+          "place": "네이버페이·카카오페이·삼성페이",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 600000,
+              "cap": 7000
+            },
+            {
+              "spend": 800000,
+              "cap": 10000
+            }
+          ],
+          "cap": 3000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": "월 2회",
+          "conditions": [
+            "2만원 이상"
+          ]
+        },
+        {
+          "label": "쇼핑",
+          "place": "다이소·올리브영",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 600000,
+              "cap": 7000
+            },
+            {
+              "spend": 800000,
+              "cap": 10000
+            }
+          ],
+          "cap": 4000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": "월 2회",
+          "conditions": [
+            "1만원 이상"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "busan-0600000116",
+      "queueKey": "busan-0600000116",
+      "name": "어디로든 그린체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.busanbank.co.kr/ib20/mnu/FPMCRD122010000?ibs_current_page=1",
+      "termsUrl": "https://www.busanbank.co.kr/SSPCTS/CARD/4942/3/77_%20%EC%96%B4%EB%94%94%EB%A1%9C%EB%93%A0%20%EA%B7%B8%EB%A6%B0%EC%B2%B4%ED%81%AC%EC%B9%B4%EB%93%9C.pdf",
+      "docDate": "2025-04-07",
+      "annualFee": [
+        {
+          "brand": "브랜드 미표기",
+          "amount": 0
+        }
+      ],
+      "brands": [],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 이용금액",
+      "grace": "카드 수령일 포함 익월 말일까지 전월 30만원 구간 혜택(60만원 초과 시 그 구간)",
+      "spendExclusions": [],
+      "benefitExclusions": [
+        "전기차 충전요금이 관리비 등에 포함된 결제",
+        "커피 브랜드 상품권·선불카드 구입/충전",
+        "간편결제 결제분(적립 제외될 수 있음)"
+      ],
+      "benefits": [
+        {
+          "label": "친환경차 충전",
+          "place": "전기·수소차 충전소(그린카드 홈페이지 대상 충전소)",
+          "value": "최대 20%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "에코머니 월 5천P",
+          "conditions": [
+            "전월 60만원 이상이면 전체 통합 월 1만P(충전 5천P+기타 5천P)"
+          ]
+        },
+        {
+          "label": "공유 모빌리티",
+          "place": "쏘카·투루카·카카오T바이크·따릉이·누비자·어울링",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "에코머니 기타 한도",
+          "limits": null,
+          "conditions": [
+            "공식 앱·홈페이지·현장결제"
+          ]
+        },
+        {
+          "label": "커피",
+          "place": "스타벅스·폴바셋·이디야",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "에코머니 기타 한도",
+          "limits": null,
+          "conditions": [
+            "현장·공식 앱 결제",
+            "백화점·대형할인점·아울렛 입점 제외될 수 있음"
+          ]
+        },
+        {
+          "label": "기본 적립",
+          "place": "국내 가맹점",
+          "value": "0.1%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "에코머니 기타 한도",
+          "limits": null,
+          "conditions": []
+        }
+      ]
+    },
+    {
+      "cardId": "busan-0600000114",
+      "queueKey": "busan-0600000114",
+      "name": "오늘은e 체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.busanbank.co.kr/ib20/mnu/FPMCRD122010000?ibs_current_page=1",
+      "termsUrl": "https://www.busanbank.co.kr/SSPCTS/CARD/4918/2/48_%EC%98%A4%EB%8A%98%EC%9D%80e%EC%B2%B4%ED%81%AC_251212.pdf",
+      "docDate": "2025-04-07",
+      "annualFee": [
+        {
+          "brand": "브랜드 미표기",
+          "amount": 0
+        }
+      ],
+      "brands": [],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일 국내외 가맹점 이용실적(승인 기준)",
+      "grace": "카드 수령일~다음 달 말일 실적 미달에도 제공",
+      "spendExclusions": [
+        "제세공과금",
+        "초중고 학교납입금",
+        "아파트관리비",
+        "도시가스요금",
+        "전기요금",
+        "대학등록금",
+        "상품권(기프트카드)",
+        "LH한국토지공사 임대료",
+        "수수료(할부·해외 등)",
+        "이자",
+        "취소금액"
+      ],
+      "benefitExclusions": [
+        "상품권 구매·선불카드 구입/충전(커피)",
+        "모바일 후불교통·카카오택시·T맵택시"
+      ],
+      "benefits": [
+        {
+          "label": "학원",
+          "place": "전국 학원 업종",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 4000
+            },
+            {
+              "spend": 400000,
+              "cap": 7000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "cap": 2000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": "월 1회",
+          "conditions": [
+            "건당 5만원 이상"
+          ]
+        },
+        {
+          "label": "통신",
+          "place": "SKT·KT·LG U+ 휴대폰요금 자동이체",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 4000
+            },
+            {
+              "spend": 400000,
+              "cap": 7000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "cap": 2000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": null,
+          "conditions": [
+            "매월 최초 청구 1회선"
+          ]
+        },
+        {
+          "label": "커피",
+          "place": "스타벅스(사이렌오더 포함)",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 4000
+            },
+            {
+              "spend": 400000,
+              "cap": 7000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "cap": 2000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": null,
+          "conditions": []
+        },
+        {
+          "label": "대중교통",
+          "place": "버스·지하철·택시",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 4000
+            },
+            {
+              "spend": 400000,
+              "cap": 7000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "cap": 2000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": null,
+          "conditions": []
+        },
+        {
+          "label": "영화",
+          "place": "롯데시네마",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 4000
+            },
+            {
+              "spend": 400000,
+              "cap": 7000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "cap": 2000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": "연 12회",
+          "conditions": [
+            "1만원 이상"
+          ]
+        },
+        {
+          "label": "간편결제",
+          "place": "PAYCO·삼성페이·네이버페이·카카오페이·썸패스",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 4000
+            },
+            {
+              "spend": 400000,
+              "cap": 7000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "cap": 4000,
+          "capScope": "월",
+          "shared": "월 통합 한도",
+          "limits": null,
+          "conditions": [
+            "1만원 이상",
+            "생활 할인 가맹점은 생활 할인으로 적용"
+          ]
+        }
+      ]
+    }
+  ]
+}
