@@ -3,7 +3,7 @@
 > `python3 tools/data/picking_audit.py --md docs/picking-audit.md`가 만든 검사 결과입니다. 손으로 고치지 말고 다시 생성하세요.
 > 화면과 같은 순서(`catalog-snapshot.json` → `verified-card-rules.json.gz` → `terms-rules.json.gz` → `picking-review.json`)로 계산하고, `pickingOptions()`(lib/catalog-model.ts)를 그대로 옮겨 쓴 사본입니다.
 
-- 검사일 2026-11-30 09:27 · 카드 1,579장 · 요율 모델 있음 384장 · 피킹률 계산됨 210장 · 상품설명서 정리본 1,338장 · 요율 확인 대기(rewardCoveragePending) 731장
+- 검사일 2026-11-30 09:53 · 카드 1,579장 · 요율 모델 있음 419장 · 피킹률 계산됨 219장 · 상품설명서 정리본 1,338장 · 요율 확인 대기(rewardCoveragePending) 755장
 
 ## A1 수수료 면제를 요율에 더한 카드(가정과 원문 확인) — 6건
 
@@ -20,7 +20,7 @@
 
 ## A3 피킹률 5% 초과(한도·근거 확인) — 16건
 
-- CHALLENGE BAG KB국민카드 (`kb-04409`) {"label": "OK캐쉬백 11%", "value": 11.0, "spend": 400000, "kind": "rate", "cap": 50000}
+- CHALLENGE BAG KB국민카드 (`kb-04409`) {"label": "11번가 SK Pay 11% OK캐쉬백 적립", "value": 11.0, "spend": 400000, "kind": "rate", "cap": 50000}
 - 노리2 체크카드(Global) (`kb-07972`) {"label": "전월 20만원 · 월간 통합할인한도 배분", "value": 10.0, "spend": 200000.0, "kind": "plan", "cap": null}
 - 노리2 체크카드(Global) (`kb-07972`) {"label": "전월 40만원 · 월간 통합할인한도 배분", "value": 7.5, "spend": 400000.0, "kind": "plan", "cap": null}
 - 노리2 체크카드(Global) (`kb-07972`) {"label": "전월 60만원 · 월간 통합할인한도 배분", "value": 5.42, "spend": 600000.0, "kind": "plan", "cap": null}
@@ -41,22 +41,27 @@
 
 없음.
 
-## A5 (참고) 혜택별 실적이 달라 요율 모델이 일부 영역만 덮는 카드 — 14건
+## A5 (참고) 혜택별 실적이 달라 요율 모델이 일부 영역만 덮는 카드 — 19건
 
+- 인피니트 아시아나클럽 카드 (`ibk-225021`) {"benefitMinSpend": 0, "rateMinSpend": 0, "rates": 1, "benefitLines": 5}
+- Easy ring 티타늄카드 (`kb-09253`) {"benefitMinSpend": 500000, "rateMinSpend": 1500000, "rates": 1}
 - 노리2 체크카드(Global) (`kb-07972`) {"benefitMinSpend": 200000, "rateMinSpend": 300000, "rates": 3}
 - 직장인보너스체크카드 (`kb-01690`) {"benefitMinSpend": 200000, "rateMinSpend": 0, "rates": 1, "benefitLines": 10}
 - 트래블러스 체크카드 (`kb-09563`) {"benefitMinSpend": 200000, "rateMinSpend": 200000, "rates": 1, "benefitLines": 8}
 - REXⅡ(TOP포인트형) (`kn-0000211223`) {"benefitMinSpend": 400000, "rateMinSpend": 0, "rates": 1, "benefitLines": 9}
+- 요즘쇼핑카드 (`kn-0000203120`) {"benefitMinSpend": 400000, "rateMinSpend": 400000, "rates": 1, "benefitLines": 9}
+- 키스해링 체크카드 (`kn-0000209893`) {"benefitMinSpend": 200000, "rateMinSpend": 0, "rates": 1, "benefitLines": 8}
 - KT 할부 S 삼성카드 (`samsung-aap1839`) {"benefitMinSpend": 400000, "rateMinSpend": 800000, "rates": 2}
 - T 라이트 삼성카드 (`samsung-aap1613`) {"benefitMinSpend": 400000, "rateMinSpend": 800000, "rates": 2}
 - U+ 라이트 삼성카드 (`samsung-aap1893`) {"benefitMinSpend": 400000, "rateMinSpend": 800000, "rates": 2}
+- 신한카드 The CLASSIC Air (`shinhan-202603060001`) {"benefitMinSpend": 500000, "rateMinSpend": 0, "rates": 1, "benefitLines": 6}
 - #tag1카드 Navy (`hana-8554`) {"benefitMinSpend": 400000, "rateMinSpend": 400000, "rates": 1, "benefitLines": 11}
+- #tag1카드 Orange (`hana-8552`) {"benefitMinSpend": 300000, "rateMinSpend": 300000, "rates": 1, "benefitLines": 11}
+- 1Q Special+ (`hana-7969`) {"benefitMinSpend": 300000, "rateMinSpend": 300000, "rates": 1, "benefitLines": 5}
 - the Black (`hyundai-tbe4`) {"benefitMinSpend": 500000, "rateMinSpend": 500000, "rates": 1, "benefitLines": 4}
 - 카카오뱅크 BUSINESS 현대카드 PRIME (`hyundai-smekkobp`) {"benefitMinSpend": 500000, "rateMinSpend": 500000, "rates": 1, "benefitLines": 10}
 - 현대카드MY BUSINESS Summit (`hyundai-spmmb`) {"benefitMinSpend": 500000, "rateMinSpend": 500000, "rates": 1, "benefitLines": 9}
-- 현대카드MY BUSINESS X E-seller (`hyundai-xmbes`) {"benefitMinSpend": 500000, "rateMinSpend": 1000000, "rates": 1}
-- 현대카드MY BUSINESS X F&B (`hyundai-xmbfb`) {"benefitMinSpend": 500000, "rateMinSpend": 1000000, "rates": 1}
-- 현대카드MY BUSINESS X Retail (`hyundai-xmbrt`) {"benefitMinSpend": 500000, "rateMinSpend": 1000000, "rates": 1}
+- 현대카드MY BUSINESS ZERO Up(포인트형) (`hyundai-mbmzrup`) {"benefitMinSpend": 0, "rateMinSpend": 0, "rates": 1, "benefitLines": 7}
 
 ## A6 (검토 후보) 적립 한도 누락·M포인트 환산·포인트 사용 오인 — 13건
 
@@ -74,7 +79,7 @@
 - 현대카드 X Cut (`hyundai-xcut`) {"label": "국내외 가맹점 1%", "note": "공식 혜택 쪽 한도와 요율 월 한도 대조"}
 - 현대카드 X Save (`hyundai-xsav`) {"label": "국내외 가맹점 1%", "note": "공식 혜택 쪽 한도와 요율 월 한도 대조"}
 
-## B1 상품설명서 정리본은 있는데 피킹률이 비는 카드 — 1144건
+## B1 상품설명서 정리본은 있는데 피킹률이 비는 카드 — 1135건
 
 - BC 바로 ZONE 카드 (`bc-104520`) {"issuer": "BC 바로카드", "termBenefits": 10, "minimumSpend": 300000, "rates": 0, "pending": true, "benefits": 2}
 - BC 바로 에어마스터 (`bc-104452`) {"issuer": "BC 바로카드", "termBenefits": 3, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
@@ -127,7 +132,7 @@
 - 용인시민카드(신용) (`ibk-756176`) {"issuer": "IBK기업은행", "termBenefits": 1, "minimumSpend": 300000, "rates": 0, "pending": true, "benefits": 2}
 - 용인시민카드(체크) (`ibk-756189`) {"issuer": "IBK기업은행", "termBenefits": 1, "minimumSpend": 200000, "rates": 0, "pending": true, "benefits": 2}
 - 인피니트 스카이패스 카드 (`ibk-225018`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
-- 인피니트 아시아나클럽 카드 (`ibk-225021`) {"issuer": "IBK기업은행", "termBenefits": 10, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
+- 인피니트 아시아나클럽 카드 (`ibk-225021`) {"issuer": "IBK기업은행", "termBenefits": 10, "minimumSpend": 0, "rates": 1, "pending": true, "benefits": 10}
 - 일년의 설렘 (`ibk-927248`) {"issuer": "IBK기업은행", "termBenefits": 3, "minimumSpend": 500000, "rates": 0, "pending": true, "benefits": 2}
 - 일상의 기쁨(신용) (`ibk-927222`) {"issuer": "IBK기업은행", "termBenefits": 1, "minimumSpend": 500000, "rates": 0, "pending": true, "benefits": 2}
 - 일상의 기쁨(체크) (`ibk-927235`) {"issuer": "IBK기업은행", "termBenefits": 1, "minimumSpend": 300000, "rates": 0, "pending": true, "benefits": 2}
@@ -136,9 +141,9 @@
 - 참! 좋은 다이소카드(체크) (`ibk-756309`) {"issuer": "IBK기업은행", "termBenefits": 1, "minimumSpend": 200000, "rates": 0, "pending": true, "benefits": 2}
 - 카카오페이 체크카드 (`ibk-756066`) {"issuer": "IBK기업은행", "termBenefits": 3, "minimumSpend": 200000, "rates": 0, "pending": true, "benefits": 2}
 - 코웨이IBK카드 (`ibk-756532`) {"issuer": "IBK기업은행", "termBenefits": 1, "minimumSpend": 300000, "rates": 0, "pending": false, "benefits": 1}
-- … 외 1084건 (--detail 로 전체 표)
+- … 외 1075건 (--detail 로 전체 표)
 
-## B2 정리본 혜택 표가 카드 DB보다 자세한 카드 — 602건
+## B2 정리본 혜택 표가 카드 DB보다 자세한 카드 — 546건
 
 - BC 바로 On＆Off 카드 (`bc-102040`) {"cardBenefits": 2, "termBenefits": 5}
 - BC 바로 ZONE 카드 (`bc-104520`) {"cardBenefits": 2, "termBenefits": 10}
@@ -167,7 +172,6 @@
 - 국민행복카드(신용) (`ibk-755999`) {"cardBenefits": 2, "termBenefits": 5}
 - 국민행복카드(체크) (`ibk-756008`) {"cardBenefits": 2, "termBenefits": 5}
 - 그린카드 v2 (`ibk-756273`) {"cardBenefits": 2, "termBenefits": 9}
-- 인피니트 아시아나클럽 카드 (`ibk-225021`) {"cardBenefits": 2, "termBenefits": 10}
 - ALL 카드 (`kb-09922`) {"cardBenefits": 2, "termBenefits": 5}
 - American Express Blue Card (`kb-09115`) {"cardBenefits": 2, "termBenefits": 7}
 - American Express Rose Gold Card (`kb-09116`) {"cardBenefits": 2, "termBenefits": 6}
@@ -177,10 +181,7 @@
 - EV 카드 (`kb-00230`) {"cardBenefits": 2, "termBenefits": 5}
 - Easy auto 티타늄카드 (`kb-09246`) {"cardBenefits": 2, "termBenefits": 7}
 - Easy on카드 (`kb-09244`) {"cardBenefits": 2, "termBenefits": 6}
-- Easy ring 티타늄카드 (`kb-09253`) {"cardBenefits": 2, "termBenefits": 9}
-- Easy shopping카드 (`kb-09064`) {"cardBenefits": 2, "termBenefits": 8}
 - GS SHOP KB국민카드 (`kb-04431`) {"cardBenefits": 2, "termBenefits": 4}
-- HERITAGE Classic[스카이패스형] (`kb-09139`) {"cardBenefits": 1, "termBenefits": 7}
 - HERITAGE Classic[할인형] (`kb-09138`) {"cardBenefits": 1, "termBenefits": 6}
 - HERITAGE Smart [할인형] (`kb-09125`) {"cardBenefits": 1, "termBenefits": 3}
 - HERITAGE Smart[대한항공 마일리지형] (`kb-09126`) {"cardBenefits": 1, "termBenefits": 6}
@@ -194,13 +195,17 @@
 - The CJ KB국민카드 (`kb-01142`) {"cardBenefits": 2, "termBenefits": 5}
 - WE:SH All+ 카드 (`kb-09297`) {"cardBenefits": 2, "termBenefits": 6}
 - WE:SH Daily 카드 (`kb-09570`) {"cardBenefits": 2, "termBenefits": 7}
-- WE:SH Travel (`kb-09561`) {"cardBenefits": 2, "termBenefits": 8}
 - Wavve 카드 (`kb-04287`) {"cardBenefits": 2, "termBenefits": 4}
-- YOU Wish 카드 (`kb-09780`) {"cardBenefits": 2, "termBenefits": 8}
 - YOU With 카드 (`kb-09924`) {"cardBenefits": 2, "termBenefits": 7}
-- Youth Club 체크카드 (`kb-04124`) {"cardBenefits": 2, "termBenefits": 8}
 - 가온 Biz카드 (`kb-09176`) {"cardBenefits": 2, "termBenefits": 4}
-- … 외 542건 (--detail 로 전체 표)
+- 가온 올포인트 체크카드 (`kb-01998`) {"cardBenefits": 2, "termBenefits": 7}
+- 가온 플래티늄바우처카드 (`kb-09200`) {"cardBenefits": 2, "termBenefits": 7}
+- 골든라이프올림카드 (`kb-04451`) {"cardBenefits": 2, "termBenefits": 4}
+- 교원 웰스 KB국민카드 (`kb-04417`) {"cardBenefits": 2, "termBenefits": 6}
+- 국방멤버쉽카드 (`kb-00996`) {"cardBenefits": 2, "termBenefits": 4}
+- 굿데이올림카드 (`kb-09063`) {"cardBenefits": 2, "termBenefits": 7}
+- 굿데이카드 (`kb-09061`) {"cardBenefits": 2, "termBenefits": 5}
+- … 외 486건 (--detail 로 전체 표)
 
 ## C1 혜택 줄이 추상 문구만 있는 카드(대상 업종·가맹점 없음) — 0건
 
