@@ -3,7 +3,7 @@
 > `python3 tools/data/picking_audit.py --md docs/picking-audit.md`가 만든 검사 결과입니다. 손으로 고치지 말고 다시 생성하세요.
 > 화면과 같은 순서(`catalog-snapshot.json` → `verified-card-rules.json.gz` → `terms-rules.json.gz` → `picking-review.json`)로 계산하고, `pickingOptions()`(lib/catalog-model.ts)를 그대로 옮겨 쓴 사본입니다.
 
-- 검사일 2026-11-30 13:29 · 카드 1,579장 · 요율 모델 있음 494장 · 피킹률 계산됨 1,093장 · 상품설명서 정리본 1,418장 · 요율 확인 대기(rewardCoveragePending) 212장
+- 검사일 2026-11-30 13:54 · 카드 1,579장 · 요율 모델 있음 501장 · 피킹률 계산됨 1,109장 · 상품설명서 정리본 1,439장 · 요율 확인 대기(rewardCoveragePending) 206장
 
 ## A1 수수료 면제를 요율에 더한 카드(가정과 원문 확인) — 6건
 
@@ -18,7 +18,7 @@
 
 없음.
 
-## A3 피킹률 5% 초과(한도·근거 확인) — 286건
+## A3 피킹률 5% 초과(한도·근거 확인) — 293건
 
 - BC 바로 ZONE 카드 (`bc-104520`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 300000.0, "kind": "plan", "cap": null}
 - BC 바로 ZONE 카드 (`bc-104520`) {"label": "전월 60만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 600000.0, "kind": "plan", "cap": null}
@@ -80,7 +80,7 @@
 - NH올원 LG전자BEST카드 (`nh-90000385`) {"label": "LG전자 렌탈료 최대 20,000원 (전월 30만원)", "value": 6.67, "spend": 300000, "kind": "scenario", "cap": null}
 - NH올원 LG전자BEST카드 (`nh-90000385`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 10.0, "spend": 300000.0, "kind": "plan", "cap": null}
 - NH올원 Rental&넥센타이어카드 (`nh-90000364`) {"label": "렌탈료 할인 최대 30,000원 (전월 30만원)", "value": 10.0, "spend": 300000, "kind": "scenario", "cap": null}
-- … 외 226건 (--detail 로 전체 표)
+- … 외 233건 (--detail 로 전체 표)
 
 ## A4 요율 일부만 있고 모델 완성 표시가 없는 카드 — 0건
 
@@ -165,7 +165,7 @@
 - GOAT BC 바로카드 (`bc-100008`) {"label": "국내 가맹점", "note": "공식 혜택 쪽 한도와 요율 월 한도 대조"}
 - GOAT BC 바로카드 (`bc-100008`) {"label": "국외 가맹점", "note": "공식 혜택 쪽 한도와 요율 월 한도 대조"}
 
-## B1 상품설명서 정리본은 있는데 피킹률이 비는 카드 — 339건
+## B1 상품설명서 정리본은 있는데 피킹률이 비는 카드 — 344건
 
 - BC 바로 에어마스터 (`bc-104452`) {"issuer": "BC 바로카드", "termBenefits": 3, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
 - BC 바로 에어맥스 (`bc-104453`) {"issuer": "BC 바로카드", "termBenefits": 8, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
@@ -227,9 +227,9 @@
 - 올바른TRAVEL카드(일본특화) (`nh-90000387`) {"issuer": "NH농협카드", "termBenefits": 3, "minimumSpend": 300000, "rates": 0, "pending": false, "benefits": 2}
 - 위 레아카드(스카이패스) (`nh-90010023`) {"issuer": "NH농협카드", "termBenefits": 5, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
 - 위 테라카드(스카이패스) (`nh-90010026`) {"issuer": "NH농협카드", "termBenefits": 5, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
-- … 외 279건 (--detail 로 전체 표)
+- … 외 284건 (--detail 로 전체 표)
 
-## B2 정리본 혜택 표가 카드 DB보다 자세한 카드 — 581건
+## B2 정리본 혜택 표가 카드 DB보다 자세한 카드 — 595건
 
 - BC 바로 On＆Off 카드 (`bc-102040`) {"cardBenefits": 2, "termBenefits": 5}
 - BC 바로 ZONE 카드 (`bc-104520`) {"cardBenefits": 2, "termBenefits": 10}
@@ -291,7 +291,7 @@
 - 국방멤버쉽카드 (`kb-00996`) {"cardBenefits": 2, "termBenefits": 4}
 - 굿데이올림카드 (`kb-09063`) {"cardBenefits": 2, "termBenefits": 7}
 - 굿데이카드 (`kb-09061`) {"cardBenefits": 2, "termBenefits": 5}
-- … 외 521건 (--detail 로 전체 표)
+- … 외 535건 (--detail 로 전체 표)
 
 ## C1 혜택 줄이 추상 문구만 있는 카드(대상 업종·가맹점 없음) — 0건
 
