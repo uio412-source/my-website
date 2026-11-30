@@ -52,6 +52,28 @@ HOT_DEALS_OUT = ROOT / "pay" / "hot-deals.json"
 QUEUE = ROOT / "data" / "collect-queue.json"
 CATALOG = ROOT / "paymorevent" / "data" / "catalog-snapshot.json"
 
+# 가맹점·브랜드가 카드사 회원 전체에게 주는 공통 제휴 적립 안내는 카드 고유 혜택이 아닙니다.
+# 예: BC TOP가맹점에서 최대 10% TOP포인트 적립 — 카드 상품과 관계없이 TOP가맹점이 주는 안내라
+# 혜택 표·피킹률에 넣으면 모든 BC 계열 카드가 10%짜리 카드로 보입니다(Ahn 지적 2026-12-01, The Gallery Card).
+PARTNER_COMMON_BENEFIT = re.compile(r"TOP\s*가맹점|TOP\s*포인트\s*가맹점|가맹점\s*공통\s*적립|(?:비씨|BC)카드\s*홈페이지\s*할인쿠폰")
+
+
+def drop_partner_common(benefits: list) -> tuple[list, list]:
+    """가맹점 공통 제휴 적립 안내 줄을 혜택 표에서 뺍니다(카드 고유 적립은 남김).
+
+    `label`·`place`·`limits`에 'TOP가맹점' 같은 **가맹점 측 공통 적립처**가 적힌 줄만 뺍니다.
+    '전 가맹점 0.2~0.4% TOP포인트 적립'처럼 카드가 주는 적립은 그대로 둡니다.
+    """
+    kept, dropped = [], []
+    for b in benefits or []:
+        text = " ".join(str(b.get(k) or "") for k in ("label", "place", "limits"))
+        if PARTNER_COMMON_BENEFIT.search(text):
+            dropped.append(b.get("label") or b.get("place") or "")
+        else:
+            kept.append(b)
+    return kept, dropped
+
+
 # 카드사 이름 → id 앞부분
 ISSUERS = {
     "신한카드": "shinhan", "KB국민카드": "kb", "삼성카드": "samsung", "현대카드": "hyundai", "우리카드": "woori",
@@ -672,6 +694,7 @@ def merge(docs) -> None:
     h_by_id = {o["id"]: i for i, o in enumerate(hotel["events"])}
     added = replaced = h_added = h_replaced = queued = 0
     vendor, brand, terms = {}, {}, {}
+    partner_dropped = []
     if VENDOR_EVENTS.exists():
         vendor = {e["id"]: e for e in json.loads(VENDOR_EVENTS.read_text(encoding="utf-8")).get("events", [])}
 
@@ -717,7 +740,11 @@ def merge(docs) -> None:
         elif folder == "card-terms":
             for c in doc["cards"]:
                 cid = c.get("cardId") or next(iter(card_ids.get((doc["issuer"], norm(c["name"])), [])), None)
-                terms[(doc["issuer"], norm(c["name"]))] = {**c, "cardId": cid, "issuer": doc["issuer"], "collectedAt": doc["collectedAt"], "collector": doc["collector"]}
+                kept, dropped = drop_partner_common(c.get("benefits") or [])
+                if dropped:
+                    partner_dropped.append((c.get("name"), dropped))
+                terms[(doc["issuer"], norm(c["name"]))] = {**c, "benefits": kept, "cardId": cid, "issuer": doc["issuer"],
+                                                                "collectedAt": doc["collectedAt"], "collector": doc["collector"]}
         elif folder == "card-products":
             queued += len(doc["changes"])
 
@@ -726,6 +753,9 @@ def merge(docs) -> None:
     VENDOR_EVENTS.write_text(json.dumps({"built": today, "events": vend}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     BRAND_OUT.write_text(json.dumps({"built": today, "programs": list(brand.values())}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     TERMS_OUT.write_text(json.dumps({"built": today, "cards": list(terms.values())}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    if partner_dropped:
+        names = ", ".join(f"{n}({'·'.join(d)})" for n, d in partner_dropped[:5])
+        print(f"상품설명서 정리본: 가맹점 공통 제휴 적립 {len(partner_dropped)}장 혜택 표에서 제외 — {names}")
     deals = hot_deals.publish(docs)
     HOT_DEALS_OUT.write_text(json.dumps(deals, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"핫딜: 검증·유효 {len(deals['deals'])}건")
