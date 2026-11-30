@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T08:25:58+09:00",
+  "generatedAt": "2026-12-01T08:34:00+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -473,13 +473,13 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-01T09:10:00+09:00",
+      "updatedAt": "2026-12-01T08:45:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 717,
-        "title": "chore(sync): 2026-12-01 Pickle 수집·검수 기록·현황판 갱신",
-        "mergedAt": "2026-11-30T23:17:40Z",
-        "mergedAtKST": "2026-12-01 08:17"
+        "number": 719,
+        "title": "fix(cards): '최대 N원'을 최저 실적 구간에 붙이던 피킹률 사고 수정 (이마트 신한카드 12.5%→5.0%) + A9 검사",
+        "mergedAt": "2026-11-30T23:29:46Z",
+        "mergedAtKST": "2026-12-01 08:29"
       },
       "runs": [
         {
@@ -4094,6 +4094,17 @@
             "newIssues": 0,
             "note": "A1 6·A2 0·A3 289·A4 0, 피킹률 1,106장(주 변경 없음)"
           }
+        },
+        {
+          "at": "2026-12-01T08:40:00+09:00",
+          "kind": "audit",
+          "pr": 719,
+          "summary": "Ahn 지적(이마트 신한카드 12.5%) — '최대 N원'을 최저 실적 구간에 붙이던 계산 사고 3곳 수정(terms_to_plans.build_scenarios 구간별 생성, terms_to_rules.cap_at_min_tier tiers 우선, catalog-model picking 20% 상한) + picking_audit A9 신설. 43장 46줄 해당, A9 0건. AGENTS.md 규칙 7·data-update.md 반영",
+          "picking": {
+            "checked": 1579,
+            "newIssues": 0,
+            "note": "A3 289→38(#718 둘째 달 기준 반영), A9 0, B1 344→301, 피킹률 1,106→1,152"
+          }
         }
       ],
       "openIssues": 193
@@ -4104,10 +4115,10 @@
       "updatedAt": "2026-12-01T08:25:54+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 715,
-        "title": "feat(cards): 정리본 적용처 기반 정액·입장형 제외 + 피킹률 전수 검수 리포트 (Grok · Ahn 결정 12/01)",
-        "mergedAt": "2026-11-30T23:14:34Z",
-        "mergedAtKST": "2026-12-01 08:14"
+        "number": 718,
+        "title": "feat(cards): 피킹률 둘째 달 기준(혜택 결제 실적 제외) + 쿠폰형 전부 제외 + zgm living·카카오페이 체크·CLUB SK 정정 (Grok · Ahn 결정 12/01 08:17)",
+        "mergedAt": "2026-11-30T23:26:53Z",
+        "mergedAtKST": "2026-12-01 08:26"
       },
       "runs": [
         {
@@ -4326,16 +4337,6 @@
   "locks": [],
   "openPRs": [
     {
-      "number": 718,
-      "title": "feat(cards): 피킹률 둘째 달 기준(혜택 결제 실적 제외) + 쿠폰형 전부 제외 + zgm living·카카오페이 체크·CLUB SK 정정 (Grok · Ahn 결정 12/01 08:17)",
-      "agent": "Grok",
-      "branch": "ai/grok/picking-second-month",
-      "createdAtKST": "2026-12-01 08:25",
-      "area": "15파일 · paymorevent/ 7 · docs/ 3 · tools/data 3 외 2곳",
-      "url": "https://github.com/uio412-source/my-website/pull/718",
-      "draft": false
-    },
-    {
       "number": 699,
       "title": "지정 외식 제휴·현장 할인을 대표 피킹률에서 제외",
       "agent": "ChatGPT",
@@ -4467,6 +4468,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 719,
+      "title": "fix(cards): '최대 N원'을 최저 실적 구간에 붙이던 피킹률 사고 수정 (이마트 신한카드 12.5%→5.0%) + A9 검사",
+      "agent": "Pickle",
+      "branch": "ai/pickle/tier-fix-1201",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T23:29:46Z",
+      "mergedAtKST": "2026-12-01 08:29",
+      "createdAt": "2026-11-30T23:27:13Z",
+      "createdAtKST": "2026-12-01 08:27",
+      "area": "10파일 · docs/ 3 · paymorevent/ 3 · tools/data 3 외 1곳",
+      "files": 10,
+      "url": "https://github.com/uio412-source/my-website/pull/719"
+    },
+    {
+      "number": 718,
+      "title": "feat(cards): 피킹률 둘째 달 기준(혜택 결제 실적 제외) + 쿠폰형 전부 제외 + zgm living·카카오페이 체크·CLUB SK 정정 (Grok · Ahn 결정 12/01 08:17)",
+      "agent": "Grok",
+      "branch": "ai/grok/picking-second-month",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T23:26:53Z",
+      "mergedAtKST": "2026-12-01 08:26",
+      "createdAt": "2026-11-30T23:25:43Z",
+      "createdAtKST": "2026-12-01 08:25",
+      "area": "17파일 · paymorevent/ 7 · docs/ 4 · tools/data 3 외 2곳",
+      "files": 17,
+      "url": "https://github.com/uio412-source/my-website/pull/718"
+    },
     {
       "number": 717,
       "title": "chore(sync): 2026-12-01 Pickle 수집·검수 기록·현황판 갱신",
@@ -4942,20 +4971,6 @@
       "area": "2파일 · docs/ 1 · paymorevent/ 1",
       "files": 2,
       "url": "https://github.com/uio412-source/my-website/pull/680"
-    },
-    {
-      "number": 679,
-      "title": "fix(cards): 하나카드 7장 혜택 원문 재작성 2차 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-b2-hana2",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:47:22Z",
-      "mergedAtKST": "2026-11-30 09:47",
-      "createdAt": "2026-11-30T00:46:36Z",
-      "createdAtKST": "2026-11-30 09:46",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/679"
     }
   ],
   "queue": {
@@ -7258,6 +7273,15 @@
       "reason": "referer·세션 쿠키를 붙여도 error.html로 리다이렉트(WAF). 대신 카드 상세 화면이 쓰는 searchCrdDtl.pwkjson API가 카드혜택 탭 원문(WCMS)·연회비·심의필 날짜를 그대로 반환",
       "retry": "다음부터 같은 API로 수집(헤더 Proworks-Body: Y, Proworks-Lang: ko). 브라우저 불필요",
       "ref": "PR #551~#562"
+    },
+    {
+      "date": "2026-12-01",
+      "agent": "Pickle",
+      "target": "'최대 N원'을 최저 실적 구간에 붙이던 카드 43장",
+      "status": "resolved",
+      "reason": "terms_to_plans·terms_to_rules가 실적 구간(tiers)별 한도를 쓰지 않아 최고 구간 한도가 최저 구간 실적에 붙었습니다(이마트 신한카드 40만원 구간 5만원→12.5%). 구간별 생성으로 고쳐 A9 0건",
+      "retry": "새 변환기는 '최대 N원'을 최고 구간 한도로만 보고, 최저 구간에 붙이지 않기 — AGENTS.md 규칙 7",
+      "ref": "PR #719"
     },
     {
       "date": "2026-11-26",
