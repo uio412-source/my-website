@@ -1,6 +1,520 @@
 {
   "reviewedAt": "2026-11-20",
   "about": "피킹률 검수 결과. verified-card-rules.json.gz 위에 덮어씁니다. 놀이공원·스포츠 경기 같은 이용률 낮은 혜택 제외와 구독료 상한은 lib/catalog-model.ts의 NICHE_PICKING·SUBSCRIPTION에서 정합니다.",
+  "cardOverrides": {
+    "kb-04409": {
+      "rewardRates": [
+        {
+          "label": "11번가 SK Pay 11% OK캐쉬백 적립",
+          "spendUnit": 100,
+          "rewardUnits": 11,
+          "rewardUnit": "OK캐쉬백 포인트",
+          "unitValue": 1,
+          "minimumSpend": 400000,
+          "monthlyCapValue": 50000,
+          "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04409&mainCC=a",
+          "note": "11번가 SK Pay 등록 결제 건당 2만원 이상, 최대 1만점; 월 5만점. 특별적립 받은 매출 전체 실적 제외.",
+          "verified": true,
+          "spendExcluded": true
+        },
+        {
+          "label": "생활밀착업종 5% OK캐쉬백 적립",
+          "spendUnit": 100,
+          "rewardUnits": 5,
+          "rewardUnit": "OK캐쉬백 포인트",
+          "unitValue": 1,
+          "minimumSpend": 400000,
+          "monthlyCapValue": 10000,
+          "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04409&mainCC=a",
+          "note": "건당 1만원 이상. 특별적립 받은 매출 전체 실적 제외.",
+          "verified": true,
+          "spendExcluded": true
+        },
+        {
+          "label": "생활밀착업종 5% OK캐쉬백 적립 · 80만원 구간",
+          "spendUnit": 100,
+          "rewardUnits": 5,
+          "rewardUnit": "OK캐쉬백 포인트",
+          "unitValue": 1,
+          "minimumSpend": 800000,
+          "monthlyCapValue": 20000,
+          "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04409&mainCC=a",
+          "note": "건당 1만원 이상. 특별적립 받은 매출 전체 실적 제외.",
+          "verified": true,
+          "spendExcluded": true
+        },
+        {
+          "label": "OK캐쉬백 기본적립 0.1%",
+          "spendUnit": 100,
+          "rewardUnits": 0.1,
+          "rewardUnit": "OK캐쉬백 포인트",
+          "unitValue": 1,
+          "minimumSpend": 0,
+          "monthlyCapValue": null,
+          "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04409&mainCC=a",
+          "note": "적립 제외 대상 외 이용금액, 한도 없음.",
+          "verified": true
+        }
+      ],
+      "spendingPlans": [
+        {
+          "label": "전월 40만원 · 11번가 특별적립 집중",
+          "minimumSpend": 400000,
+          "budget": 400000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04409&mainCC=a",
+          "groups": [],
+          "rules": [
+            {
+              "id": "11st",
+              "label": "11번가 SK Pay 특별적립",
+              "ratePercent": 11,
+              "monthlyCap": 50000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04409&mainCC=a",
+              "note": "11번가 SK Pay 등록 결제 건당 2만원 이상, 최대 1만점; 월 5만점. 특별적립 받은 매출 전체 실적 제외."
+            },
+            {
+              "id": "base",
+              "label": "특별적립과 별도인 일반 적격 결제",
+              "ratePercent": 0.1,
+              "monthlyCap": null,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04409&mainCC=a",
+              "note": "실적 인정 일반 가맹점 0.1%. 특별적립 결제 위에는 가산하지 않음."
+            }
+          ],
+          "notes": [
+            "11번가 결제 5건 이상을 합쳐 약 45.5만원을 적격 결제하고, 별도 40만원으로 전월실적을 반복 충족하는 예시입니다.",
+            "모델은 연회비를 빼고, 동일 결제의 기본적립은 중복 가산하지 않습니다."
+          ]
+        },
+        {
+          "label": "전월 40만원 · 11번가와 생활밀착 혜택 배분",
+          "minimumSpend": 400000,
+          "budget": 400000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04409&mainCC=a",
+          "groups": [],
+          "rules": [
+            {
+              "id": "11st",
+              "label": "11번가 SK Pay 특별적립",
+              "ratePercent": 11,
+              "monthlyCap": 50000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04409&mainCC=a",
+              "note": "11번가 SK Pay 등록 결제 건당 2만원 이상, 최대 1만점; 월 5만점. 특별적립 받은 매출 전체 실적 제외."
+            },
+            {
+              "id": "life",
+              "label": "생활밀착업종 특별적립",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04409&mainCC=a",
+              "note": "건당 1만원 이상. 특별적립 받은 매출 전체 실적 제외."
+            },
+            {
+              "id": "base",
+              "label": "특별적립과 별도인 일반 적격 결제",
+              "ratePercent": 0.1,
+              "monthlyCap": null,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04409&mainCC=a",
+              "note": "실적 인정 일반 가맹점 0.1%. 특별적립 결제 위에는 가산하지 않음."
+            }
+          ],
+          "notes": [
+            "11번가 최대 월 5만점, 1건 적립 한도 1만점이라 여러 건의 실제 대상 결제가 필요합니다.",
+            "생활밀착 5% 적립은 1만원 이상 결제. 두 특별적립 거래는 실적 인정 일반 소비와 별개입니다."
+          ]
+        },
+        {
+          "label": "전월 80만원 · 11번가와 생활밀착 혜택 배분",
+          "minimumSpend": 800000,
+          "budget": 800000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04409&mainCC=a",
+          "groups": [],
+          "rules": [
+            {
+              "id": "11st",
+              "label": "11번가 SK Pay 특별적립",
+              "ratePercent": 11,
+              "monthlyCap": 50000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04409&mainCC=a",
+              "note": "11번가 SK Pay 등록 결제 건당 2만원 이상, 최대 1만점; 월 5만점. 특별적립 받은 매출 전체 실적 제외."
+            },
+            {
+              "id": "life",
+              "label": "생활밀착업종 특별적립",
+              "ratePercent": 5,
+              "monthlyCap": 20000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04409&mainCC=a",
+              "note": "건당 1만원 이상. 특별적립 받은 매출 전체 실적 제외."
+            },
+            {
+              "id": "base",
+              "label": "특별적립과 별도인 일반 적격 결제",
+              "ratePercent": 0.1,
+              "monthlyCap": null,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04409&mainCC=a",
+              "note": "실적 인정 일반 가맹점 0.1%. 특별적립 결제 위에는 가산하지 않음."
+            }
+          ],
+          "notes": [
+            "11번가 최대 월 5만점, 1건 적립 한도 1만점이라 여러 건의 실제 대상 결제가 필요합니다.",
+            "생활밀착 5% 적립은 1만원 이상 결제. 두 특별적립 거래는 실적 인정 일반 소비와 별개입니다."
+          ]
+        }
+      ],
+      "pickingScenarios": [
+        {
+          "label": "무실적 · OK캐쉬백 기본 적립",
+          "monthlySpend": null,
+          "monthlyBenefit": null,
+          "annualFee": 0,
+          "verified": true,
+          "maximumVerified": true,
+          "calculation": "unit-rate",
+          "basis": "minimum-tier",
+          "minimumEligibleSpend": 0,
+          "grossBenefitRate": 0.1,
+          "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04409&mainCC=a",
+          "assumptions": [
+            "적립 제외가 아닌 일반 가맹점. 연회비 제외."
+          ],
+          "components": []
+        }
+      ],
+      "rewardModelComplete": false,
+      "rewardCoverageNote": "특별적립 결제 전체 전월실적 제외. 별도 인정 실적과 건당·월 한도를 반영한 배분 계획으로 표시합니다."
+    },
+    "samsung-aap1824": {
+      "rewardRates": [
+        {
+          "label": "해외 2% 결제일할인",
+          "spendUnit": 100,
+          "rewardUnits": 2,
+          "rewardUnit": "원",
+          "unitValue": 1,
+          "minimumSpend": 0,
+          "monthlyCapValue": 300000,
+          "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+          "note": "마스터카드 해외 적격 거래. 할인 월 30만원 한도. 모든 해외 결제는 전월실적 제외.",
+          "verified": true,
+          "feeWaiver": {
+            "rate": 1.2,
+            "minimumSpend": 0,
+            "verified": true,
+            "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+            "note": "브랜드 수수료 1.0% + 해외이용 수수료 0.2% 할인. 국내 가맹점 승인 등 제외."
+          }
+        },
+        {
+          "label": "삼성페이로 결제시 해외 오프라인 가맹점 5% 결제일할인",
+          "spendUnit": 100,
+          "rewardUnits": 5,
+          "rewardUnit": "원",
+          "unitValue": 1,
+          "minimumSpend": 500000,
+          "monthlyCapValue": 10000,
+          "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+          "note": "해외 오프라인 스마트폰 NFC 결제. 월 한도 소진 후 다음 결제부터 기본 해외 2% 적용.",
+          "verified": true,
+          "spendExcluded": true,
+          "minimumSpendArea": "국내"
+        },
+        {
+          "label": "인앱결제/디지털콘텐츠/멤버십 50% 결제일할인",
+          "spendUnit": 100,
+          "rewardUnits": 50,
+          "rewardUnit": "원",
+          "unitValue": 1,
+          "minimumSpend": 500000,
+          "monthlyCapValue": 10000,
+          "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+          "note": "지정 인앱·디지털콘텐츠·멤버십 통합. 카드 직접 등록 결제, 대상별 국내 온라인 또는 지정 정기결제 조건.",
+          "verified": true
+        },
+        {
+          "label": "일상필수영역 1% 결제일할인",
+          "spendUnit": 100,
+          "rewardUnits": 1,
+          "rewardUnit": "원",
+          "unitValue": 1,
+          "minimumSpend": 0,
+          "monthlyCapValue": null,
+          "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+          "note": "한도 없음",
+          "verified": true
+        },
+        {
+          "label": "국내가맹점 0.5% 결제일할인",
+          "spendUnit": 100,
+          "rewardUnits": 0.5,
+          "rewardUnit": "원",
+          "unitValue": 1,
+          "minimumSpend": 0,
+          "monthlyCapValue": null,
+          "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+          "note": "한도 없음",
+          "verified": true
+        },
+        {
+          "label": "삼성페이 해외 오프라인 5% · 100만원 구간",
+          "spendUnit": 100,
+          "rewardUnits": 5,
+          "rewardUnit": "원",
+          "unitValue": 1,
+          "minimumSpend": 1000000,
+          "monthlyCapValue": 20000,
+          "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+          "note": "해외 오프라인 스마트폰 NFC 결제. 월 한도 소진 후 다음 결제부터 기본 해외 2% 적용.",
+          "verified": true,
+          "spendExcluded": true,
+          "minimumSpendArea": "국내"
+        },
+        {
+          "label": "인앱·디지털콘텐츠·멤버십 50% · 100만원 구간",
+          "spendUnit": 100,
+          "rewardUnits": 50,
+          "rewardUnit": "원",
+          "unitValue": 1,
+          "minimumSpend": 1000000,
+          "monthlyCapValue": 20000,
+          "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+          "note": "지정 인앱·디지털콘텐츠·멤버십 통합. 카드 직접 등록 결제, 대상별 국내 온라인 또는 지정 정기결제 조건.",
+          "verified": true
+        }
+      ],
+      "spendingPlans": [
+        {
+          "label": "국내 전월 50만원 · 국내만",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+          "groups": [],
+          "rules": [
+            {
+              "id": "digital",
+              "label": "지정 인앱·디지털콘텐츠·멤버십",
+              "ratePercent": 50,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+              "note": "50% 통합 월 한도. 구독료는 월 최대 3만원, 남은 결제는 지정 인앱 결제 가정.",
+              "maxSpend": 20000
+            },
+            {
+              "id": "ordinary",
+              "label": "국내 일상 필수 영역",
+              "ratePercent": 1,
+              "monthlyCap": null,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+              "note": "공식 지정 가맹점·결제수단. 50% 할인 거래와 중복 없음."
+            }
+          ],
+          "notes": [
+            "전월실적은 국내 인정 결제만 사용합니다. 해외 결제는 실적 분모 밖에 추가합니다.",
+            "100만원 구간의 50%는 지정 인앱 결제와 구독 등을 합쳐 4만원 사용한 예입니다. 연회비·라운지 제외."
+          ]
+        },
+        {
+          "label": "국내 전월 50만원 · 해외 삼성페이 포함",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+          "groups": [],
+          "rules": [
+            {
+              "id": "digital",
+              "label": "지정 인앱·디지털콘텐츠·멤버십",
+              "ratePercent": 50,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+              "note": "50% 통합 월 한도. 구독료는 월 최대 3만원, 남은 결제는 지정 인앱 결제 가정.",
+              "maxSpend": 20000
+            },
+            {
+              "id": "ordinary",
+              "label": "국내 일상 필수 영역",
+              "ratePercent": 1,
+              "monthlyCap": null,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+              "note": "공식 지정 가맹점·결제수단. 50% 할인 거래와 중복 없음."
+            },
+            {
+              "id": "foreign",
+              "label": "해외 오프라인 삼성페이 NFC",
+              "ratePercent": 6.2,
+              "monthlyCap": 12400.0,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+              "note": "5% 결제일할인과 수수료 할인 1.2%. 월 할인한도까지 사용한 예시입니다.",
+              "maxSpend": 200000
+            }
+          ],
+          "notes": [
+            "전월실적은 국내 인정 결제만 사용합니다. 해외 결제는 실적 분모 밖에 추가합니다.",
+            "100만원 구간의 50%는 지정 인앱 결제와 구독 등을 합쳐 4만원 사용한 예입니다. 연회비·라운지 제외.",
+            "Mastercard 해외 삼성페이 5%는 각각 월 1만·2만원까지만 계산합니다. 표의 이 영역 할인에는 별도 수수료 할인 1.2%를 더했습니다.",
+            "5% 한도를 넘긴 같은 거래의 잔액에 2%를 다시 붙이지 않습니다. 한도 소진 후 다음 거래부터 2%."
+          ]
+        },
+        {
+          "label": "국내 전월 100만원 · 국내만",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+          "groups": [],
+          "rules": [
+            {
+              "id": "digital",
+              "label": "지정 인앱·디지털콘텐츠·멤버십",
+              "ratePercent": 50,
+              "monthlyCap": 20000,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+              "note": "50% 통합 월 한도. 구독료는 월 최대 3만원, 남은 결제는 지정 인앱 결제 가정.",
+              "maxSpend": 40000
+            },
+            {
+              "id": "ordinary",
+              "label": "국내 일상 필수 영역",
+              "ratePercent": 1,
+              "monthlyCap": null,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+              "note": "공식 지정 가맹점·결제수단. 50% 할인 거래와 중복 없음."
+            }
+          ],
+          "notes": [
+            "전월실적은 국내 인정 결제만 사용합니다. 해외 결제는 실적 분모 밖에 추가합니다.",
+            "100만원 구간의 50%는 지정 인앱 결제와 구독 등을 합쳐 4만원 사용한 예입니다. 연회비·라운지 제외."
+          ]
+        },
+        {
+          "label": "국내 전월 100만원 · 해외 삼성페이 포함",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+          "groups": [],
+          "rules": [
+            {
+              "id": "digital",
+              "label": "지정 인앱·디지털콘텐츠·멤버십",
+              "ratePercent": 50,
+              "monthlyCap": 20000,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+              "note": "50% 통합 월 한도. 구독료는 월 최대 3만원, 남은 결제는 지정 인앱 결제 가정.",
+              "maxSpend": 40000
+            },
+            {
+              "id": "ordinary",
+              "label": "국내 일상 필수 영역",
+              "ratePercent": 1,
+              "monthlyCap": null,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+              "note": "공식 지정 가맹점·결제수단. 50% 할인 거래와 중복 없음."
+            },
+            {
+              "id": "foreign",
+              "label": "해외 오프라인 삼성페이 NFC",
+              "ratePercent": 6.2,
+              "monthlyCap": 24800.0,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+              "note": "5% 결제일할인과 수수료 할인 1.2%. 월 할인한도까지 사용한 예시입니다.",
+              "maxSpend": 400000
+            }
+          ],
+          "notes": [
+            "전월실적은 국내 인정 결제만 사용합니다. 해외 결제는 실적 분모 밖에 추가합니다.",
+            "100만원 구간의 50%는 지정 인앱 결제와 구독 등을 합쳐 4만원 사용한 예입니다. 연회비·라운지 제외.",
+            "Mastercard 해외 삼성페이 5%는 각각 월 1만·2만원까지만 계산합니다. 표의 이 영역 할인에는 별도 수수료 할인 1.2%를 더했습니다.",
+            "5% 한도를 넘긴 같은 거래의 잔액에 2%를 다시 붙이지 않습니다. 한도 소진 후 다음 거래부터 2%."
+          ]
+        }
+      ],
+      "pickingScenarios": [
+        {
+          "label": "무실적 · Mastercard 일반 해외 2% + 수수료 1.2% 할인",
+          "monthlySpend": null,
+          "monthlyBenefit": null,
+          "annualFee": 0,
+          "verified": true,
+          "maximumVerified": true,
+          "calculation": "unit-rate",
+          "basis": "minimum-tier",
+          "minimumEligibleSpend": 0,
+          "grossBenefitRate": 3.2,
+          "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+          "assumptions": [
+            "해외 2% 결제일 할인은 월 30만원 한도, 수수료 1.2% 할인은 별도 한도 없음. 국내 가맹점 승인 건 등 제외."
+          ],
+          "components": []
+        },
+        {
+          "label": "무실적 · 국내 일상 필수 영역",
+          "monthlySpend": null,
+          "monthlyBenefit": null,
+          "annualFee": 0,
+          "verified": true,
+          "maximumVerified": true,
+          "calculation": "unit-rate",
+          "basis": "minimum-tier",
+          "minimumEligibleSpend": 0,
+          "grossBenefitRate": 1,
+          "sourceUrl": "https://www.samsungcard.com/filedownload.do?grpNo=1zPVy1PuFbwGC7xZyM4qtt%2BI3cpvaZuAFvkk52w8o4I%3D&sn=1",
+          "assumptions": [
+            "지정 가맹점·결제 경로. 그 외 일반 적격 국내 결제는 0.5%."
+          ],
+          "components": []
+        }
+      ],
+      "rewardModelComplete": false,
+      "rewardCoverageNote": "국내 전월실적 50만·100만원과 해외 결제를 분리하고 5%·50% 월 한도를 각각 적용했습니다. 실적 구간은 검수한 배분으로 표시합니다."
+    }
+  },
   "benefitSpendExcluded": {
     "why": "카드사 원문에 '할인(혜택) 받은 이용금액 전체는 전월실적에서 제외'라고 적힌 카드. 혜택받은 결제는 실적 밖에서 따로 쓴다고 보고 분모에 더합니다.",
     "cards": [

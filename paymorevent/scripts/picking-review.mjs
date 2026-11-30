@@ -14,6 +14,7 @@ export function applyPickingReview(cards, review) {
     const i = byId.get(id);
     out[i] = fn(out[i]);
   };
+  for (const [id, patch] of Object.entries(review.cardOverrides ?? {})) edit(id, card => ({...card, ...patch}));
   for (const id of review.benefitSpendExcluded.cards) edit(id, card => ({...card, benefitSpendExcluded: true}));
   for (const fix of review.rules) {
     const re = new RegExp(fix.label);
