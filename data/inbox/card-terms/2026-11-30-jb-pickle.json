@@ -1,0 +1,257 @@
+{
+ "type": "card-terms",
+ "issuer": "전북은행",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "jb-credit-9",
+   "queueKey": "jb-credit-9",
+   "name": "1st TRIPLE",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.jbbank.co.kr/CRCD_GBPR_CARD_07.act",
+   "termsUrl": null,
+   "docDate": "2019-05-24",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 11000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 12000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 100000,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불·할부 정상 매입금액(JUST LIFE 적립 기준)",
+   "grace": "카드사용등록일로부터 2개월간 실적 미달에도 JUST LIFE 제공",
+   "spendExclusions": [
+    "제세공과금",
+    "아파트관리비",
+    "대학교(대학원)등록금",
+    "무이자할부",
+    "취소금액",
+    "장·단기카드대출",
+    "제수수료(SMS·할부·해외이용)",
+    "이자",
+    "상품권·선불카드 구매",
+    "연회비"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "거래취소"
+   ],
+   "benefits": [
+    {
+     "label": "기본 적립",
+     "place": "국내외 전 가맹점",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0
+    },
+    {
+     "label": "선택타입 적립",
+     "place": "Great(골프·스포츠·차량정비·대형마트·백화점), Diamond(온라인쇼핑·프리미엄아울렛·면세점·애완동물·교육), Signature(여행·면세점·스포츠·병원·건강진단)",
+     "value": "1.0%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "limits": "Basic 적립과 중복 없음"
+    },
+    {
+     "label": "후불교통",
+     "place": "버스·지하철(후불교통)",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "limits": "월 최대 3,000원"
+    },
+    {
+     "label": "카페",
+     "place": "스타벅스·커피빈·카페베네·탐앤탐스·투썸플레이스·엔제리너스·할리스·드롭탑",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "limits": "건당 1만원 이상·월 최대 4,000원"
+    },
+    {
+     "label": "베이커리",
+     "place": "파리바게트·뚜레쥬르·던킨도너츠·베스킨라빈스",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "limits": "건당 1만원 이상·월 최대 4,000원"
+    },
+    {
+     "label": "영화",
+     "place": "전국 영화관(영화관 업종)",
+     "value": "3,000원",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "limits": "건당 8천원 이상·월 1회"
+    }
+   ]
+  },
+  {
+   "cardId": "jb-credit-11",
+   "queueKey": "jb-credit-11",
+   "name": "1st(레드)",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.jbbank.co.kr/CRCD_GBPR_CARD_04.act",
+   "termsUrl": null,
+   "docDate": "2019-03-14",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 8000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "선택서비스·전 가맹점 적립은 전월실적 무관, 영화·ATM 혜택은 전월 10만원 이상",
+   "grace": "최초 카드사용등록일로부터 2개월간 실적 미달에도 서비스 제공",
+   "spendExclusions": [
+    "단기카드대출(현금서비스)",
+    "카드론",
+    "무이자할부",
+    "제세공과금",
+    "등록금",
+    "각종 수수료",
+    "선불카드 구매"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "거래취소",
+    "제세공과금",
+    "등록금",
+    "각종 수수료",
+    "선불카드 구매건"
+   ],
+   "benefits": [
+    {
+     "label": "기본 선택서비스",
+     "place": "외식/커피·주유·대형할인점·백화점·홈/온라인쇼핑·병원·학원·보험 중 2개 선택",
+     "value": "1.2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "limits": "추가연회비 없음"
+    },
+    {
+     "label": "프리미엄 선택서비스",
+     "place": "이동통신·철도/고속버스/택시·편의점·제과점·후불교통·레저·골프장·화장품/이미용실",
+     "value": "2.0%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "limits": "서비스별 추가연회비 3,000원"
+    },
+    {
+     "label": "전 가맹점",
+     "place": "전 가맹점(선택서비스 적용 건 제외)",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "limits": "통합 적립·캐시백 월 7만원"
+    },
+    {
+     "label": "영화",
+     "place": "전국 영화관(롯데시네마 전주·군산·평화점, 메가박스 전주고사·송천점, 전주시네마 현장할인 / CGV 전주효자·군산점 1천원 할인+2천원 적립)",
+     "value": "3,000원",
+     "valueType": "할인",
+     "minimumSpend": 100000,
+     "limits": "건당 8천원 이상·월 1회·연 8회"
+    },
+    {
+     "label": "ATM",
+     "place": "전북은행 ATM 출금",
+     "value": "수수료 면제",
+     "valueType": "면제",
+     "minimumSpend": 100000,
+     "limits": "월 5회"
+    }
+   ]
+  },
+  {
+   "cardId": "jb-credit-5",
+   "queueKey": "jb-credit-5",
+   "name": "둘과넷",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.jbbank.co.kr/CRCD_GBPR_CARD_03.act",
+   "termsUrl": null,
+   "docDate": "2019-03-26",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 8000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "월 1일~말일 사용한 일시불·할부 이용건(사용일 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "단기카드대출(현금서비스)",
+    "무이자할부",
+    "제세공과금",
+    "등록금",
+    "각종 수수료",
+    "선불카드 구매",
+    "거래취소"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "제세공과금",
+    "등록금",
+    "각종 수수료",
+    "선불카드 구매",
+    "거래취소"
+   ],
+   "benefits": [
+    {
+     "label": "기본 캐시백",
+     "place": "일반 가맹점",
+     "value": "0.5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0
+    },
+    {
+     "label": "TOP3 주중",
+     "place": "10대 소비영역(주유·외식/커피·대형할인점·병원/약국·홈쇼핑/온라인쇼핑·교육·백화점·제과점·교통·문화) 중 주중 사용빈도 상위 3업종",
+     "value": "1%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 70000,
+     "capScope": "월"
+    },
+    {
+     "label": "TOP3 주말",
+     "place": "10대 소비영역 중 주말·공휴일 사용금액 상위 3업종",
+     "value": "2%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 70000,
+     "capScope": "월"
+    }
+   ]
+  }
+ ]
+}
