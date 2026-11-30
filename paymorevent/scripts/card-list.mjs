@@ -19,7 +19,7 @@ const LIST_FIELDS = [
   // Benefit chips and hashtags (browseThemes, featureTags, cardThemes, benefitKinds)
   'tags', 'themeTags', 'benefitKinds', 'networkServices',
   // Picking rate (pickingOptions)
-  'pickingScenarios', 'spendingPlans', 'benefitSpendExcluded', 'rewardModelComplete', 'rewardCoveragePending', 'rewardComponentsPending', 'sourceReviewPending',
+  'pickingScenarios', 'pickingSpendBasis', 'spendingPlans', 'benefitSpendExcluded', 'rewardModelComplete', 'rewardCoveragePending', 'rewardComponentsPending', 'sourceReviewPending',
 ];
 // minimumSpend: 목록·비교 표의 전월실적을 상세와 같게(혜택별 실적 중 가장 작은 값) 보여 주려고
 const BENEFIT_FIELDS = ['category', 'title', 'detail', 'kind', 'minimumSpend'];

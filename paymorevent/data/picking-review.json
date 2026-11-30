@@ -1,4 +1,117 @@
 {
+  "cardOverrides": {
+    "lotte-C10343-A10343": {
+      "minimumSpend": null,
+      "pickingSpendBasis": "weekly",
+      "pickingScenarios": [
+        {
+          "label": "한 주만 2% 구간 이용",
+          "benefitScope": "한 주만 2% 구간 이용",
+          "monthlySpend": 1200000,
+          "minimumEligibleSpend": 200000,
+          "monthlyBenefit": 20000,
+          "totalSpend": 1200000,
+          "annualFee": 0,
+          "sourceUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=C10343-A10343",
+          "verified": true,
+          "maximumVerified": true,
+          "basis": "minimum-tier",
+          "calculation": "tier-cap",
+          "assumptions": [
+            "같은 주 월~금 인정 결제 20만원 + 토·일 적격 결제 100만원. 다른 주의 인정 결제나 캐시백은 가정하지 않음.",
+            "주말 결제의 2%를 적용하고 월 합산 캐시백 2만원 한도를 적용. 본인·가족 합산.",
+            "신규 첫 주 유예·백화점 e-쿠폰·영화 정액할인은 대표 피킹률에서 제외.",
+            "한 달에 4주 모두 평일 20만원·주말 25만원씩 결제하면 월 180만원에 2만원(1.11%). 같은 월 총액이라도 주별 배분에 따라 달라집니다."
+          ],
+          "components": [
+            {
+              "label": "주말 캐시백 2%",
+              "amount": 20000,
+              "cap": "월 합산 20,000원"
+            }
+          ]
+        }
+      ],
+      "spendingPlans": [],
+      "rewardRates": [],
+      "rewardCoveragePending": false,
+      "rewardModelComplete": true
+    },
+    "lotte-C10343-B10347": {
+      "minimumSpend": null,
+      "pickingSpendBasis": "weekly",
+      "pickingScenarios": [
+        {
+          "label": "한 주만 2% 구간 이용",
+          "benefitScope": "한 주만 2% 구간 이용",
+          "monthlySpend": 1200000,
+          "minimumEligibleSpend": 200000,
+          "monthlyBenefit": 20000,
+          "totalSpend": 1200000,
+          "annualFee": 0,
+          "sourceUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=C10343-B10347",
+          "verified": true,
+          "maximumVerified": true,
+          "basis": "minimum-tier",
+          "calculation": "tier-cap",
+          "assumptions": [
+            "같은 주 월~금 인정 결제 20만원 + 토·일 적격 결제 100만원. 다른 주의 인정 결제나 캐시백은 가정하지 않음.",
+            "주말 결제의 2%를 적용하고 월 합산 캐시백 2만원 한도를 적용. 본인·가족 합산.",
+            "신규 첫 주 유예·백화점 e-쿠폰·영화 정액할인은 대표 피킹률에서 제외.",
+            "한 달에 4주 모두 평일 20만원·주말 25만원씩 결제하면 월 180만원에 2만원(1.11%). 같은 월 총액이라도 주별 배분에 따라 달라집니다."
+          ],
+          "components": [
+            {
+              "label": "주말 캐시백 2%",
+              "amount": 20000,
+              "cap": "월 합산 20,000원"
+            }
+          ]
+        }
+      ],
+      "spendingPlans": [],
+      "rewardRates": [],
+      "rewardCoveragePending": false,
+      "rewardModelComplete": true
+    },
+    "lotte-C10343-B10576": {
+      "minimumSpend": null,
+      "pickingSpendBasis": "weekly",
+      "pickingScenarios": [
+        {
+          "label": "한 주만 2% 구간 이용",
+          "benefitScope": "한 주만 2% 구간 이용",
+          "monthlySpend": 1200000,
+          "minimumEligibleSpend": 200000,
+          "monthlyBenefit": 20000,
+          "totalSpend": 1200000,
+          "annualFee": 0,
+          "sourceUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=C10343-B10576",
+          "verified": true,
+          "maximumVerified": true,
+          "basis": "minimum-tier",
+          "calculation": "tier-cap",
+          "assumptions": [
+            "같은 주 월~금 인정 결제 20만원 + 토·일 적격 결제 100만원. 다른 주의 인정 결제나 캐시백은 가정하지 않음.",
+            "주말 결제의 2%를 적용하고 월 합산 캐시백 2만원 한도를 적용. 본인·가족 합산.",
+            "신규 첫 주 유예·백화점 e-쿠폰·영화 정액할인은 대표 피킹률에서 제외.",
+            "한 달에 4주 모두 평일 20만원·주말 25만원씩 결제하면 월 180만원에 2만원(1.11%). 같은 월 총액이라도 주별 배분에 따라 달라집니다."
+          ],
+          "components": [
+            {
+              "label": "주말 캐시백 2%",
+              "amount": 20000,
+              "cap": "월 합산 20,000원"
+            }
+          ]
+        }
+      ],
+      "spendingPlans": [],
+      "rewardRates": [],
+      "rewardCoveragePending": false,
+      "rewardModelComplete": true
+    }
+  },
   "reviewedAt": "2026-12-01",
   "about": "피킹률 검수 결과. verified-card-rules.json.gz 위에 덮어씁니다. 피킹률은 둘째 달 기준이라 혜택받은 결제는 값이 없으면 전월실적에서 뺍니다(benefitSpendIncluded가 원문 예외). 놀이공원·스포츠 경기 같은 이용률 낮은 혜택 제외와 구독료 상한은 lib/catalog-model.ts의 NICHE_PICKING·SUBSCRIPTION에서 정합니다.",
   "benefitSpendExcluded": {

@@ -42,6 +42,7 @@ DATA = ROOT / "paymorevent" / "data"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from picking_audit import apply_verified_rules, best, flat_place, picking_exclusion, picking_options  # noqa: E402
 from terms_to_rules import load_terms, same_card  # noqa: E402
+from qualification_period import has_weekly_qualification  # noqa: E402
 
 MONEY_TYPES = {"할인", "적립", "캐시백"}
 SUBSCRIPTION_RX = re.compile(r"넷플릭스|유튜브|티빙|왜치|디즈니|왓챠|멜론|FLO|스트리밍|OTT|구독|정기결제", re.I)
@@ -426,6 +427,9 @@ def build(dry_run: bool = False) -> int:
         db_card = built[cid]
         if not same_card(card, db_card):
             skipped["카드 이름·신용/체크 불일치"] = skipped.get("카드 이름·신용/체크 불일치", 0) + 1
+            continue
+        if has_weekly_qualification(card):
+            skipped["주 단위 실적: 별도 검수"] = skipped.get("주 단위 실적: 별도 검수", 0) + 1
             continue
         if db_card.get("sourceReviewPending"):
             skipped["원문 재검토 필요 카드"] = skipped.get("원문 재검토 필요 카드", 0) + 1

@@ -159,6 +159,9 @@ def apply_verified_rules(cards: list[dict], *, include_plans: bool = True) -> li
                for card in out]
     review = load("picking-review.json")
     by_id = {card["id"]: i for i, card in enumerate(out)}
+    for cid, patch in review.get("cardOverrides", {}).items():
+        if cid in by_id:
+            out[by_id[cid]] = {**out[by_id[cid]], **patch}
     for cid in review.get("benefitSpendExcluded", {}).get("cards", []):
         if cid in by_id:
             out[by_id[cid]] = {**out[by_id[cid]], "benefitSpendExcluded": True}
