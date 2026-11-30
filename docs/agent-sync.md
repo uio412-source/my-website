@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-01 02:52 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-01 02:53 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,7 @@ _자동 생성 2026-12-01 02:52 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#704](https://github.com/uio412-source/my-website/pull/704) | Pickle | fix(cards): 정리본보다 적던 16장 혜택 보완 — B2 595→571 (Pickle) | 2026-12-01 02:53 | 5파일 · data/ 2 · docs/ 2 · paymorevent/ 1 | 머지 |
 | [#703](https://github.com/uio412-source/my-website/pull/703) | Pickle | fix(cards): 정리본보다 적던 8장 혜택 보완 + 검수·가이드 기록 (Pickle) | 2026-12-01 02:49 | 9파일 · docs/ 4 · data/ 3 · hotels/ 1 외 1곳 | 머지 |
 | [#702](https://github.com/uio412-source/my-website/pull/702) | Pickle | data: 수집 2026-12-01 (Pickle · KB국민카드 신규 이벤트 16건) | 2026-12-01 02:47 | 1파일 · data/inbox/card-events 1 | 머지 |
 | [#701](https://github.com/uio412-source/my-website/pull/701) | Pickle | data: 수집 2026-12-01 (Pickle · BC 페이북 18건·하얏트 4건) | 2026-12-01 02:45 | 2파일 · data/inbox/card-events 1 · data/inbox/hot… | 머지 |
@@ -60,7 +61,6 @@ _자동 생성 2026-12-01 02:52 KST · `python tools/data/agent_sync.py` · 기�
 | [#678](https://github.com/uio412-source/my-website/pull/678) | Pickle | fix(cards): 삼성·신한 혜택 재작성 16장 + 디지로카 Link 롤백 (Pickle) | 2026-11-30 09:46 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 | [#677](https://github.com/uio412-source/my-website/pull/677) | Pickle | fix(cards): 삼성카드 8장 혜택 원문 재작성 2차 (Pickle) | 2026-11-30 09:44 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 | [#676](https://github.com/uio412-source/my-website/pull/676) | Pickle | fix(cards): 광주은행·수협 8장 혜택 원문 재작성 (Pickle) | 2026-11-30 09:43 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
-| [#675](https://github.com/uio412-source/my-website/pull/675) | Pickle | fix(cards): 롯데카드 6장 혜택 원문 재작성 (Pickle) | 2026-11-30 09:41 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -102,7 +102,7 @@ _지금 잠근 영역이 없습니다._
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #698 data(events): restore Lotte AmexS… | 2026-11-30 22:11 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #703 fix(cards): 정리본보다 적던 8장 혜택 보완 + 검… | 2026-12-01 02:49 | 190건 |
+| Pickle | `data/agent-notes/pickle.json` | #704 fix(cards): 정리본보다 적던 16장 혜택 보완 — … | 2026-12-01 02:53 | 190건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 30건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)

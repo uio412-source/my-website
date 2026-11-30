@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T02:52:30+09:00",
+  "generatedAt": "2026-12-01T02:53:54+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -473,15 +473,26 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-01T03:45:00+09:00",
+      "updatedAt": "2026-12-01T04:00:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 703,
-        "title": "fix(cards): 정리본보다 적던 8장 혜택 보완 + 검수·가이드 기록 (Pickle)",
-        "mergedAt": "2026-11-30T17:49:10Z",
-        "mergedAtKST": "2026-12-01 02:49"
+        "number": 704,
+        "title": "fix(cards): 정리본보다 적던 16장 혜택 보완 — B2 595→571 (Pickle)",
+        "mergedAt": "2026-11-30T17:53:08Z",
+        "mergedAtKST": "2026-12-01 02:53"
       },
       "runs": [
+        {
+          "at": "2026-12-01T03:58:00+09:00",
+          "kind": "audit",
+          "pr": 705,
+          "summary": "B2 7장 추가 보완(4차) — THE SHOPPER, 이마트신세계·신세계 신백리워드 SFC·신백리워드 삼성카드, NH20해봄, 위카드, 기아챔피언스 체크. B2 571→564(오늘 595→564, 31장). A1·A2·A3·A4·피킹률 1,109장 유지",
+          "picking": {
+            "checked": 1579,
+            "newIssues": 0,
+            "note": "B2 595→564(31장), A1 6·A2 0·A3 293·A4 0"
+          }
+        },
         {
           "at": "2026-12-01T03:40:00+09:00",
           "kind": "audit",
@@ -4350,6 +4361,20 @@
   ],
   "recentPRs": [
     {
+      "number": 704,
+      "title": "fix(cards): 정리본보다 적던 16장 혜택 보완 — B2 595→571 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-1201-2",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T17:53:08Z",
+      "mergedAtKST": "2026-12-01 02:53",
+      "createdAt": "2026-11-30T17:52:39Z",
+      "createdAtKST": "2026-12-01 02:52",
+      "area": "5파일 · data/ 2 · docs/ 2 · paymorevent/ 1",
+      "files": 5,
+      "url": "https://github.com/uio412-source/my-website/pull/704"
+    },
+    {
       "number": 703,
       "title": "fix(cards): 정리본보다 적던 8장 혜택 보완 + 검수·가이드 기록 (Pickle)",
       "agent": "Pickle",
@@ -4838,20 +4863,6 @@
       "area": "1파일 · docs/ 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/665"
-    },
-    {
-      "number": 664,
-      "title": "fix(cards): KB국민카드 8장 혜택 원문 재작성 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-b2-kbk",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:25:26Z",
-      "mergedAtKST": "2026-11-30 09:25",
-      "createdAt": "2026-11-30T00:25:19Z",
-      "createdAtKST": "2026-11-30 09:25",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/664"
     }
   ],
   "queue": {
