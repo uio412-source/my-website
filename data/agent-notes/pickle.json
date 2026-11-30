@@ -1,7 +1,7 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-01T04:25:00+09:00",
+ "updatedAt": "2026-12-01T09:10:00+09:00",
  "lock": null,
  "runs": [
   {
@@ -3585,6 +3585,37 @@
    "pr": 693,
    "summary": "3차 수집 정리본 21종을 피킹률 모델에 반영 — terms_to_rules 67장·terms_to_plans 889장, picking_audit 재생성으로 피킹률 1,093→1,109장(카드 1,579). A2·A4·C1·C2 0 유지, A1 6건은 기존 카드. 배포 a934142 · 정리본 1,439종 중 1,422종 카드 상세 연결(내 21종 전부 연결, 미연결 17종은 기존 nh·shinhan 체크/신용 불일치)",
    "queueKeys": []
+  },
+  {
+   "at": "2026-12-01T08:12:00+09:00",
+   "kind": "collect",
+   "pr": 710,
+   "summary": "brand-services 신한카드 3프로그램 — AMEX PLATINUM ELITE(00794 베스트T: 호텔발레 월5회·호텔26곳, 라운지 연3회, 공항발레 월3회, 리무진·철도 월1회, 커피 일1회), VISA Platinum 유형1 최근상품(002: 호텔통합 월3회, 001: 호텔별 월3회)",
+   "queueKeys": [
+    "shinhan-american-express-platinum-elite",
+    "shinhan-visa-platinum"
+   ]
+  },
+  {
+   "at": "2026-12-01T08:40:00+09:00",
+   "kind": "collect",
+   "pr": 711,
+   "summary": "brand-services 롯데카드 2프로그램 — AMEX PLATINUM ELITE 01(플래티넘 위버스카이: 호텔발레 호텔별 월3회·34곳, 인천 월3회·김포 월2회, 커피, 리무진, Be MY Guest), UnionPay DIAMOND 01(호텔별 월3회·29곳, 인천·김포 월3회, 10만원)",
+   "queueKeys": [
+    "lotte-american-express-platinum-elite",
+    "lotte-unionpay-diamond"
+   ]
+  },
+  {
+   "at": "2026-12-01T09:05:00+09:00",
+   "kind": "audit",
+   "pr": 714,
+   "summary": "전수 검수 — 피킹률 이상치 3장 원문 대조 정정(kb-09570 10.0→2.16 택1, kb-04124 13.0→8.0 A팩/B팩 택1, kb-09115 15.5→7.17 패밀리레스토랑 연6만원). A3 293→289. 단종 누락 6장 verified-issuance-status 등록, 연회비 '없음원' 4장 정정",
+   "picking": {
+    "checked": 1579,
+    "newIssues": 0,
+    "note": "A1 6·A2 0·A3 289·A4 0, 피킹률 1,106장(주 변경 없음)"
+   }
   }
  ],
  "skipped": [
@@ -4959,6 +4990,36 @@
    "reason": "상시 혜택 없이 기간 프로모션(5만원 이상 결제 시 300원 또는 3,000원 랜덤 캐시백, 2026.01.01~2026.12.31)만 존재. 준법감시인 심의필 26-1631(2026.9.8~2026.12.31)",
    "retry": "프로모션 종료 후 상시 혜택이 생기면 수집",
    "ref": "https://www.kakaobank.com/products/moimcheckcard"
+  },
+  {
+   "at": "2026-12-01",
+   "target": "신한카드 MC Titanium·MC World Elite·AMEX Gold·AMEX The Platinum 브랜드 선택서비스",
+   "status": "open",
+   "reason": "신한 브랜드 안내장 번호대(00770~01208)를 확인한 결과 Visa Signature/Platinum·Mastercard World/Platinum·AMEX Platinum/Platinum Elite·UPI Diamond만 있고 이 4등급 안내장이 없습니다(2026-11-25 확인 기록과 동일)",
+   "retry": "카드 상품 목록에서 해당 등급 발급 상품이 확인되면 그 카드 상세의 안내장 링크로 재시도. 없으면 대기열에서 내리기"
+  },
+  {
+   "at": "2026-12-01",
+   "target": "brand-services 나머지 대기열 22건(삼성3·현대4·우리3·하나3·NH2·BC7, KB MC Titanium valet-only)",
+   "status": "open",
+   "reason": "이번 런에서 처리하지 못했습니다. 하나·KB의 World Elite·AMEX Gold·The Platinum은 앞선 확인에서 안내장이 없는 것으로 기록됐고(PR #713으로 대기열 6건 제거), BC·현대·삼성·우리는 안내장 경로 확인부터 필요합니다",
+   "retry": "발급사별 브랜드 안내장 목록 페이지에서 등급별 PDF URL을 먼저 확보한 뒤 pymupdf로 추출(이미지 PDF는 PNG 렌더 판독)"
+  },
+  {
+   "at": "2026-12-01",
+   "target": "택1·선택형 혜택인데 배분 계획이 영역별로 나뉜 카드 20장",
+   "status": "todo",
+   "reason": "상품설명서에 '택1'·'선택형'·'A팩/B팩' 문구가 있고 배분 계획 규칙이 3개 이상인 카드가 20장 남아 있습니다(목록: docs/picking-audit-findings.md). 택1이 혜택 묶음 전체에 걸리는지 영역 안 브랜드 선택인지는 원문 표를 봐야 갈립니다",
+   "retry": "한 장씩 상품설명서 PNG 판독 → data/picking-review.json plans에 그룹 한도로 묶기",
+   "ref": "PR #714"
+  },
+  {
+   "at": "2026-12-01",
+   "target": "PDF 글자 깨짐(신한 등)",
+   "status": "workaround",
+   "reason": "pypdf로는 글리프 매핑이 없어 깨지지만 PyMuPDF(get_text)로는 같은 PDF가 정상 추출됩니다. 표가 이미지인 PDF(KB 상품설명서 등)는 페이지를 PNG(140dpi)로 렌더해 판독",
+   "retry": "다음부터 이 순서로 처리 — docs/data-update.md 11장에 기록",
+   "ref": "PR #710"
   }
  ]
 }
