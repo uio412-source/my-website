@@ -1,0 +1,80 @@
+{
+  "type": "card-terms",
+  "issuer": "현대카드",
+  "collectedAt": "2026-11-30",
+  "collector": "ChatGPT",
+  "cards": [
+    {
+      "cardId": "hyundai-nve3",
+      "queueKey": "hyundai-nve3",
+      "name": "네이버 현대카드 Edition3",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=NVE3",
+      "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03442",
+      "docDate": "2026-06-26",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 15000
+        },
+        {
+          "brand": "Visa Platinum",
+          "amount": 15000
+        },
+        {
+          "brand": "Amex Platinum",
+          "amount": 15000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Visa Platinum",
+        "Amex Platinum"
+      ],
+      "minimumSpend": 400000,
+      "spendBasis": "전월 1일~말일 일시불·할부 승인 금액. 사후승인·해외 이용은 매출일자 기준",
+      "grace": "최초 신규 발급 시 카드 수령 등록월과 그 다음 달 이용분까지 전월 40만원 미만도 혜택 제공",
+      "spendExclusions": [],
+      "benefitExclusions": [
+        "현대카드의 모든 할인 적용 이용금액",
+        "무이자 할부 이용금액",
+        "상품권·기프티콘·외식상품권 등 현금성 유가증권의 네이버플러스 특별 적립",
+        "선불카드 충전 금액의 네이버플러스 특별 적립"
+      ],
+      "benefits": [
+        {
+          "label": "그 외 국내외 가맹점",
+          "place": "네이버플러스 적립 대상을 제외한 국내외 가맹점",
+          "value": "0.5%",
+          "valueType": "적립",
+          "minimumSpend": 400000,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "네이버플러스 비회원의 대상 구매에도 적용",
+            "멤버십 회원의 특별 적립 한도 초과분은 적립하지 않음",
+            "네이버페이 포인트 적립"
+          ],
+          "limits": "월 적립 한도 없음"
+        },
+        {
+          "label": "네이버플러스",
+          "place": "네이버플러스 멤버십 적립 대상 결제",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 400000,
+          "cap": 15000,
+          "capScope": "월",
+          "conditions": [
+            "네이버플러스 멤버십 회원 대상",
+            "결제 단계에서 멤버십 적립 대상 아이콘 표시 주문",
+            "월 30만원 초과분은 기본 적립도 없음",
+            "네이버페이 포인트 적립"
+          ],
+          "limits": "월 30만원 이용금액까지"
+        }
+      ]
+    }
+  ]
+}
