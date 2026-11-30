@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T07:37:03+09:00",
+  "generatedAt": "2026-12-01T08:13:23+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -476,10 +476,10 @@
       "updatedAt": "2026-12-01T04:25:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 707,
-        "title": "fix(cards): 정리본보다 적던 8장 혜택 보완 — B2 595→540 (Pickle)",
-        "mergedAt": "2026-11-30T17:55:58Z",
-        "mergedAtKST": "2026-12-01 02:55"
+        "number": 714,
+        "title": "fix(cards): 피킹률 이상치 3장 정정 · 단종 6장 · 연회비 표기 4장 (전수 검수)",
+        "mergedAt": "2026-11-30T23:09:21Z",
+        "mergedAtKST": "2026-12-01 08:09"
       },
       "runs": [
         {
@@ -4070,9 +4070,14 @@
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
       "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-      "updatedAt": "2026-12-01T08:10:00+09:00",
+      "updatedAt": "2026-12-01T08:13:19+09:00",
       "lock": null,
-      "lastMergedPR": null,
+      "lastMergedPR": {
+        "number": 713,
+        "title": "fix(queue): KB·롯데에 없는 브랜드 등급 6건 대기열 제외 (Grok · Ahn 승인 12/01)",
+        "mergedAt": "2026-11-30T23:06:00Z",
+        "mergedAtKST": "2026-12-01 08:06"
+      },
       "runs": [
         {
           "at": "2026-11-29T15:20:19+09:00",
@@ -4254,21 +4259,42 @@
             "lotte-american-express-platinum-elite",
             "lotte-unionpay-diamond"
           ]
+        },
+        {
+          "at": "2026-12-01T08:13:19+09:00",
+          "kind": "rules",
+          "pr": 712,
+          "summary": "Ahn 결정(12/01 07:51) 정액·입장형 혜택 피킹률 제외: pickingExclusion()↔picking_exclusion() (패밀리레스토랑·지정 외식 브랜드·영화관·입장형 업종, 무료·동반·1+1·웰컴·연 n회, 쿠폰형 건당 정액 20%↑, 통신·렌탈·구독 등 정기 정액은 유지). pickingExclude 필드(문자열=뺌, false=남김), 혜택 표 '피킹률 제외' 표시, 검사 A7. TS·Python 1,579장 일치, tests 10 OK, node 8 통과",
+          "queueKeys": []
+        },
+        {
+          "at": "2026-12-01T08:13:19+09:00",
+          "kind": "queue",
+          "pr": 713,
+          "summary": "Ahn 승인: KB·롯데에 없는 World Elite·AMEX Gold·The Platinum 등급 6건을 queue.py TIER_SKIP으로 제외 → 브랜드 프로그램 94→88개",
+          "queueKeys": []
+        },
+        {
+          "at": "2026-12-01T08:13:19+09:00",
+          "kind": "audit",
+          "pr": 715,
+          "summary": "피킹률 전수 검수: 1,579장, 계산 1,109→1,106장, 최고값 바뀐 카드 52장, 5% 초과 186→167장(docs/picking-audit-flat-2026-12-01.md). 정리본 적용처 기반 제외(terms_to_plans/terms_to_rules pickingExclude, 기존 terms-plans 13장 표시, picking-review 2건) + 검사 A8 0건. 정액 외 이상치는 #391 제안",
+          "queueKeys": []
         }
       ],
-      "openIssues": 39
+      "openIssues": 43
     }
   },
   "locks": [],
   "openPRs": [
     {
-      "number": 708,
-      "title": "data: 수집 2026-12-01 (Grok · 카드 이벤트 16 · 롯데 브랜드 서비스 4)",
+      "number": 715,
+      "title": "feat(cards): 정리본 적용처 기반 정액·입장형 제외 + 피킹률 전수 검수 리포트 (Grok · Ahn 결정 12/01)",
       "agent": "Grok",
-      "branch": "ai/chatgpt/data-2026-12-01-grok",
-      "createdAtKST": "2026-12-01 07:36",
-      "area": "4파일 · data/inbox/card-events 3 · data/inbox/brand-services 1",
-      "url": "https://github.com/uio412-source/my-website/pull/708",
+      "branch": "ai/grok/picking-flat-review",
+      "createdAtKST": "2026-12-01 08:12",
+      "area": "12파일 · tools/data 4 · docs/ 3 · paymorevent/ 3 외 2곳",
+      "url": "https://github.com/uio412-source/my-website/pull/715",
       "draft": false
     },
     {
@@ -4277,7 +4303,7 @@
       "agent": "ChatGPT",
       "branch": "ai/chatgpt/dining-picking",
       "createdAtKST": "2026-11-30 23:41",
-      "area": "3파일 · paymorevent/ 2 · tools/data 1",
+      "area": "5파일 · paymorevent/ 4 · tools/data 1",
       "url": "https://github.com/uio412-source/my-website/pull/699",
       "draft": false
     },
@@ -4403,6 +4429,104 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 714,
+      "title": "fix(cards): 피킹률 이상치 3장 정정 · 단종 6장 · 연회비 표기 4장 (전수 검수)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/picking-audit-1201",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T23:09:21Z",
+      "mergedAtKST": "2026-12-01 08:09",
+      "createdAt": "2026-11-30T23:07:13Z",
+      "createdAtKST": "2026-12-01 08:07",
+      "area": "7파일 · paymorevent/ 4 · docs/ 3",
+      "files": 7,
+      "url": "https://github.com/uio412-source/my-website/pull/714"
+    },
+    {
+      "number": 713,
+      "title": "fix(queue): KB·롯데에 없는 브랜드 등급 6건 대기열 제외 (Grok · Ahn 승인 12/01)",
+      "agent": "Grok",
+      "branch": "ai/grok/queue-tier-cleanup",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T23:06:00Z",
+      "mergedAtKST": "2026-12-01 08:06",
+      "createdAt": "2026-11-30T23:05:05Z",
+      "createdAtKST": "2026-12-01 08:05",
+      "area": "2파일 · data/ 1 · tools/data 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/713"
+    },
+    {
+      "number": 712,
+      "title": "feat(cards): 정액·입장형 혜택을 피킹률에서 제외 (Grok · Ahn 결정 12/01)",
+      "agent": "Grok",
+      "branch": "ai/grok/picking-flat-exclusion",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T23:05:53Z",
+      "mergedAtKST": "2026-12-01 08:05",
+      "createdAt": "2026-11-30T23:04:27Z",
+      "createdAtKST": "2026-12-01 08:04",
+      "area": "12파일 · paymorevent/ 6 · docs/ 2 · tools/data 2 외 2곳",
+      "files": 12,
+      "url": "https://github.com/uio412-source/my-website/pull/712"
+    },
+    {
+      "number": 711,
+      "title": "data: 수집 2026-12-01 (Pickle · 롯데 브랜드 선택서비스 2프로그램)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/brand-pdf-bypass",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T23:02:00Z",
+      "mergedAtKST": "2026-12-01 08:02",
+      "createdAt": "2026-11-30T23:01:10Z",
+      "createdAtKST": "2026-12-01 08:01",
+      "area": "1파일 · data/inbox/brand-services 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/711"
+    },
+    {
+      "number": 710,
+      "title": "data: 수집 2026-12-01 (Pickle · 신한 브랜드 선택서비스 PDF 우회 3프로그램)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/brand-pdf-bypass",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T22:59:13Z",
+      "mergedAtKST": "2026-12-01 07:59",
+      "createdAt": "2026-11-30T22:58:16Z",
+      "createdAtKST": "2026-12-01 07:58",
+      "area": "1파일 · data/inbox/brand-services 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/710"
+    },
+    {
+      "number": 708,
+      "title": "data: 수집 2026-12-01 (Grok · 카드 이벤트 16 · 롯데 브랜드 서비스 4)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-12-01-grok",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T22:46:59Z",
+      "mergedAtKST": "2026-12-01 07:46",
+      "createdAt": "2026-11-30T22:36:39Z",
+      "createdAtKST": "2026-12-01 07:36",
+      "area": "4파일 · data/inbox/card-events 3 · data/inbox/brand-services 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/708"
+    },
+    {
+      "number": 709,
+      "title": "notes(grok): 2026-12-01 평일 점검 기록·현황판 갱신",
+      "agent": "Grok",
+      "branch": "ai/grok/notes-2026-12-01",
+      "state": "MERGED",
+      "mergedAt": "2026-11-30T22:38:45Z",
+      "mergedAtKST": "2026-12-01 07:38",
+      "createdAt": "2026-11-30T22:37:25Z",
+      "createdAtKST": "2026-12-01 07:37",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/709"
+    },
     {
       "number": 707,
       "title": "fix(cards): 정리본보다 적던 8장 혜택 보완 — B2 595→540 (Pickle)",
@@ -4794,104 +4918,6 @@
       "area": "2파일 · docs/ 1 · paymorevent/ 1",
       "files": 2,
       "url": "https://github.com/uio412-source/my-website/pull/676"
-    },
-    {
-      "number": 675,
-      "title": "fix(cards): 롯데카드 6장 혜택 원문 재작성 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-b2-lotte",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:41:08Z",
-      "mergedAtKST": "2026-11-30 09:41",
-      "createdAt": "2026-11-30T00:40:25Z",
-      "createdAtKST": "2026-11-30 09:40",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/675"
-    },
-    {
-      "number": 674,
-      "title": "fix(cards): 적용처가 문장인 5장 재작성 — K-패스·WE:SH·Hola (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-place3",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:36:47Z",
-      "mergedAtKST": "2026-11-30 09:36",
-      "createdAt": "2026-11-30T00:35:57Z",
-      "createdAtKST": "2026-11-30 09:35",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/674"
-    },
-    {
-      "number": 673,
-      "title": "fix(cards): KB CHALLENGE BAG 2023-09-21판 원문으로 갱신 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-oldkb2",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:30:35Z",
-      "mergedAtKST": "2026-11-30 09:30",
-      "createdAt": "2026-11-30T00:29:58Z",
-      "createdAtKST": "2026-11-30 09:29",
-      "area": "1파일 · paymorevent/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/673"
-    },
-    {
-      "number": 672,
-      "title": "docs(roadmap): 2026-11-30 전수 검수 결과 반영 — A4 완료, 남은 검수 과제 재정리 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-place2",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:29:31Z",
-      "mergedAtKST": "2026-11-30 09:29",
-      "createdAt": "2026-11-30T00:29:23Z",
-      "createdAtKST": "2026-11-30 09:29",
-      "area": "1파일 · docs/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/672"
-    },
-    {
-      "number": 671,
-      "title": "fix(cards): A5 — 현대 MY BUSINESS 3종 국내외 1% 요율 추가, 삼성 T 라이트 3종 사유 기록 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-a5",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:28:31Z",
-      "mergedAtKST": "2026-11-30 09:28",
-      "createdAt": "2026-11-30T00:28:25Z",
-      "createdAtKST": "2026-11-30 09:28",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/671"
-    },
-    {
-      "number": 670,
-      "title": "chore(agents): Pickle 2026-11-30 전수 검수 기록·보류 7건 동기화 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-sync",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:28:06Z",
-      "mergedAtKST": "2026-11-30 09:28",
-      "createdAt": "2026-11-30T00:27:59Z",
-      "createdAtKST": "2026-11-30 09:27",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/670"
-    },
-    {
-      "number": 669,
-      "title": "docs: 전수 검사 결과 재생성 — 피킹률 210장, A4·C1 0 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-summary",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T00:27:29Z",
-      "mergedAtKST": "2026-11-30 09:27",
-      "createdAt": "2026-11-30T00:27:20Z",
-      "createdAtKST": "2026-11-30 09:27",
-      "area": "2파일 · docs/ 2",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/669"
     }
   ],
   "queue": {
@@ -4907,10 +4933,10 @@
         "total": 1463
       },
       "brandPrograms": {
-        "done": 56,
-        "valetOnly": 2,
-        "todo": 36,
-        "total": 94
+        "done": 61,
+        "valetOnly": 1,
+        "todo": 26,
+        "total": 88
       },
       "eventSources": {
         "collected": 23,
@@ -4919,7 +4945,7 @@
     },
     "lastCollected": {
       "card-terms": "2026-11-30",
-      "brand-services": "2026-11-30",
+      "brand-services": "2026-12-01",
       "card-events": "2026-12-01",
       "hotel-events": "2026-12-01",
       "travel-events": "2026-11-30",
@@ -6037,11 +6063,29 @@
     {
       "date": "",
       "agent": "Grok",
+      "target": "CLUB SK hana-2572 면세점 15%",
+      "status": "open",
+      "reason": "전용 쿠폰·무실적·한도 없음으로 사이트 최고 단위 요율. 쿠폰형/이용률 낮은 업종으로 뺄지 Ahn 결정 필요",
+      "retry": "Ahn 답 후 picking-review rules pickingExclude",
+      "ref": "#715"
+    },
+    {
+      "date": "",
+      "agent": "Grok",
       "target": "NH농협 이벤트 목록",
       "status": "open",
       "reason": "IpCb0005M.act '진행중인 이벤트' 탭이 비표시 요소라 클릭 실패",
       "retry": "IpCb2001R.act 직접 열기(Pickle 경로)",
       "ref": "#708"
+    },
+    {
+      "date": "",
+      "agent": "Grok",
+      "target": "hyundai-zkoe2 정리본 '영역별' 5줄",
+      "status": "open",
+      "reason": "업종이 다른 5줄이 같은 라벨이라 변환 규칙 이름이 모두 '영역별 10%'. 영화 줄만 순서로 제외함",
+      "retry": "정리본 라벨을 업종별로 나눠 재수집",
+      "ref": "#715"
     },
     {
       "date": "",
@@ -6100,11 +6144,29 @@
     {
       "date": "",
       "agent": "Grok",
+      "target": "zgm living카드 nh-90010504 (13%)",
+      "status": "open",
+      "reason": "전월 50만원 구간에 15% 적용 — 원문은 50~100만원 5%·100~150만원 10%·150만원↑ 15%. 3개 에이전트 합의 대상",
+      "retry": "#391 합의 후 picking-review plans로 구간 요율 정정",
+      "ref": "#715"
+    },
+    {
+      "date": "",
+      "agent": "Grok",
       "target": "롯데 발급 캐시백 11412·11416·11423",
       "status": "open",
       "reason": "기본 보상에 장·단기카드대출 이용동의가 필수(3장 규칙) → 일부러 제외",
       "retry": "조건이 바뀌면 다시 확인",
       "ref": "#708"
+    },
+    {
+      "date": "",
+      "agent": "Grok",
+      "target": "카카오페이 체크 kj-CDR20171202013 (13.33%)",
+      "status": "open",
+      "reason": "'통합 월 2회'·세 줄 같은 2만원 한도(통합 한도로 보임) 미반영 → 약 10%. 3개 에이전트 합의 대상",
+      "retry": "#391 합의 후 groups 통합 한도",
+      "ref": "#715"
     },
     {
       "date": "",
