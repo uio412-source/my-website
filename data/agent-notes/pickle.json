@@ -1,7 +1,7 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-11-30T14:10:00+09:00",
+ "updatedAt": "2026-11-30T14:45:00+09:00",
  "lock": null,
  "runs": [
   {
@@ -3445,6 +3445,20 @@
     "fixed": 0,
     "newIssues": 0
    }
+  },
+  {
+   "at": "2026-11-30T14:45:00+09:00",
+   "kind": "data+picking",
+   "pr": [
+    689,
+    690
+   ],
+   "summary": "부산은행 국민행복체크카드 정리본 추가(총 20종). 수집 정리본을 terms_to_rules(67장)·terms_to_plans(873장)로 변환하고 picking_audit 재생성 → 피킹률 1,073→1,093장, A2·A4·C1·C2 0. 둘과넷이 TOP3 캐시백 계획(최고 2.00%)으로 자동 변환.",
+   "picking": {
+    "checked": 1579,
+    "fixed": 873,
+    "newIssues": 0
+   }
   }
  ],
  "skipped": [
@@ -4696,6 +4710,20 @@
    "retry": "브라우저로 각 상세 페이지를 열어 카드혜택·연회비·실적 표를 읽고, 토스는 '상품 안내' 탭을 펼쳐 요율 확인",
    "status": "open",
    "ref": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16798"
+  },
+  {
+   "target": "우체국 남원사랑 체크카드(post-600107330301)·드림플러스 아시아나·에버리치 삼성체크",
+   "reason": "상품 페이지가 JS로만 렌더되지만 브라우저로는 카드혜택·월캐시백한도·발급안내가 모두 읽힘(남원사랑: 온라인쇼핑·홈쇼핑·대형마트·편의점·동물병원·레저 10%, 우체국 5%, 30/50/100만원 구간 5천/1만/2만원). 다만 페이지에 심의필 날짜가 없고 '약관/설명서 > 상품안내서' 링크가 javascript:void(0)이라 docDate를 확보하지 못해 정리본을 넣지 않음",
+   "retry": "약관/설명서 탭의 '저장' 버튼으로 상품안내서 PDF를 내려받아 첫 장의 심의필 날짜 확인 후 card-terms 작성",
+   "status": "open",
+   "ref": "https://mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=600107330301"
+  },
+  {
+   "target": "부산은행 국민행복카드(신용)(busan-0600000062)",
+   "reason": "카드 목록 29종 중 1페이지에 신용 국민행복카드가 없어 2·3페이지 확인 필요. 체크(0600000128)는 수집 완료",
+   "retry": "목록 2페이지에서 카드 클릭 → 상품안내·서비스안내 탭(브라우저 렌더, 표가 그대로 읽힘)",
+   "status": "open",
+   "ref": "https://www.busanbank.co.kr/ib20/mnu/FPMCRD122010000?ibs_current_page=1"
   }
  ]
 }
