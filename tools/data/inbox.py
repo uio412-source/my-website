@@ -650,6 +650,15 @@ def merge(docs) -> None:
         for key in ("requirements", "participation", "cardNames"):
             if isinstance(o.get(key), list):
                 o[key] = [clean_text(v) for v in o[key]]
+    # 상태는 날짜에서 다시 계산합니다. 수집 당시 'active'로 저장된 이벤트가 마감일을 지나면
+    # 화면의 상시/마감 묶음이 어긋나므로, 배포할 때마다 종료·예정 여부를 날짜 기준으로 맞춥니다.
+    # (official_hub·needs_review 처럼 사람이 정한 상태는 그대로 둡니다.)
+    today_iso = today_date.isoformat()
+    for o in events:
+        if o.get("status") not in ("active", "upcoming", "expired"):
+            continue
+        starts, ends = o.get("startsAt"), o.get("endsAt")
+        o["status"] = "expired" if ends and ends < today_iso else "upcoming" if starts and starts > today_iso else "active"
     by_id = {o["id"]: i for i, o in enumerate(events)}
     by_title = {(o["issuer"], norm(o["title"])): i for i, o in enumerate(events)}
     by_url = {o["sourceDetailUrl"]: i for i, o in enumerate(events) if o.get("sourceDetailUrl")}
