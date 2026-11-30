@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-01 02:55 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-01 07:37 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,7 @@ _자동 생성 2026-12-01 02:55 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#707](https://github.com/uio412-source/my-website/pull/707) | Pickle | fix(cards): 정리본보다 적던 8장 혜택 보완 — B2 595→540 (Pickle) | 2026-12-01 02:55 | 5파일 · data/ 2 · docs/ 2 · paymorevent/ 1 | 머지 |
 | [#706](https://github.com/uio412-source/my-website/pull/706) | Pickle | fix(cards): 정리본보다 적던 16장 혜택 보완 — B2 595→548 (Pickle) | 2026-12-01 02:55 | 5파일 · data/ 2 · docs/ 2 · paymorevent/ 1 | 머지 |
 | [#705](https://github.com/uio412-source/my-website/pull/705) | Pickle | fix(cards): 정리본보다 적던 7장 혜택 보완 — B2 595→564 (Pickle) | 2026-12-01 02:54 | 5파일 · data/ 2 · docs/ 2 · paymorevent/ 1 | 머지 |
 | [#704](https://github.com/uio412-source/my-website/pull/704) | Pickle | fix(cards): 정리본보다 적던 16장 혜택 보완 — B2 595→571 (Pickle) | 2026-12-01 02:53 | 5파일 · data/ 2 · docs/ 2 · paymorevent/ 1 | 머지 |
@@ -60,7 +61,6 @@ _자동 생성 2026-12-01 02:55 KST · `python tools/data/agent_sync.py` · 기�
 | [#681](https://github.com/uio412-source/my-website/pull/681) | Pickle | fix(cards): KB국민카드 8장 혜택 원문 재작성 2차 (Pickle) | 2026-11-30 09:49 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 | [#680](https://github.com/uio412-source/my-website/pull/680) | Pickle | fix(cards): 현대·SC카드 8장 혜택 원문 재작성 2차 (Pickle) | 2026-11-30 09:48 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 | [#679](https://github.com/uio412-source/my-website/pull/679) | Pickle | fix(cards): 하나카드 7장 혜택 원문 재작성 2차 (Pickle) | 2026-11-30 09:47 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
-| [#678](https://github.com/uio412-source/my-website/pull/678) | Pickle | fix(cards): 삼성·신한 혜택 재작성 16장 + 디지로카 Link 롤백 (Pickle) | 2026-11-30 09:46 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -74,6 +74,7 @@ _지금 잠근 영역이 없습니다._
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
+| [#708](https://github.com/uio412-source/my-website/pull/708) | Grok | `ai/chatgpt/data-2026-12-01-grok` | 2026-12-01 07:36 | 4파일 · data/inbox/card-events 3 · data/i… | data: 수집 2026-12-01 (Grok · 카드 이벤트 16 · 롯데 브랜드 서비… |
 | [#699](https://github.com/uio412-source/my-website/pull/699) | ChatGPT | `ai/chatgpt/dining-picking` | 2026-11-30 23:41 | 3파일 · paymorevent/ 2 · tools/data 1 | 지정 외식 제휴·현장 할인을 대표 피킹률에서 제외 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
 | [#688](https://github.com/uio412-source/my-website/pull/688) | ChatGPT | `ai/chatgpt/fix-generated-picking-…` | 2026-11-30 13:08 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호 |
@@ -102,14 +103,14 @@ _지금 잠근 영역이 없습니다._
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #698 data(events): restore Lotte AmexS… | 2026-11-30 22:11 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #706 fix(cards): 정리본보다 적던 16장 혜택 보완 — … | 2026-12-01 02:55 | 190건 |
-| Grok | `data/agent-notes/grok.json` | - | - | 30건 |
+| Pickle | `data/agent-notes/pickle.json` | #707 fix(cards): 정리본보다 적던 8장 혜택 보완 — B… | 2026-12-01 02:55 | 190건 |
+| Grok | `data/agent-notes/grok.json` | - | - | 39건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 215건
+### 다시 볼 것 (open) — 224건
 
 - **2026-11-30 · Grok · brand-services 38건**
   - 사유: Pickle이 오늘 brand-services 진행 중, 하나·롯데 안내 PDF 파일명 추정 실패(상세 페이지에서 찾아야 함)
@@ -487,6 +488,42 @@ _지금 잠근 영역이 없습니다._
 - **- · Claude · 머니트리카드(갤럭시아머니트리) · 토스 유스카드 · 카카오뱅크 mini카드 · 와이어바알리 카드**
   - 사유: 머니트리는 공식 페이지에 상시 혜택 수치가 없고, 토스 유스·카카오뱅크 mini는 상시 혜택이 없는 10대 선불카드, 와이어바알리는 공식 카드 안내를 못 찾음
   - 재시도: 공식 혜택 안내가 생기면 같은 방식(prepaid)으로 추가
+- **- · Grok · NH농협 이벤트 목록**
+  - 사유: IpCb0005M.act '진행중인 이벤트' 탭이 비표시 요소라 클릭 실패
+  - 재시도: IpCb2001R.act 직접 열기(Pickle 경로)
+  - 참고: #708
+- **- · Grok · jb-debit-1~9**
+  - 사유: m.jbbank.co.kr 응답 없음(000), Pickle 확인상 상품설명서 목록은 신용카드만
+  - 재시도: 체크카드 상품안내 별도 경로 확인
+  - 참고: #708
+- **- · Grok · kb-mastercard-world-elite·kb-american-express-gold·kb-american-express-the-platinum**
+  - 사유: KB 국제브랜드 안내문 목록(img2.kbcard.com …/00124~00134·A0017~A0042_stpul_20260511.pdf)에 해당 등급 없음(AMEX는 Platinum·Elite·Ultra·Titanium만)
+  - 재시도: queue.py TIERS에서 KB 해당 등급 제외 검토(사람 확인)
+  - 참고: #708
+- **- · Grok · lotte-mastercard-world-elite·lotte-american-express-gold·lotte-american-express-the-platinum**
+  - 사유: image.lottecard.co.kr/webapp/file/ 공식 파일 없음(이름 패턴 확인), 카드 DB에도 해당 등급 카드 없음
+  - 재시도: 롯데 카드 상세 페이지의 브랜드 PDF 링크에서 등급 확인 후 queue 정리
+  - 참고: #708
+- **- · Grok · nh-mastercard-platinum**
+  - 사유: Mastercard_Platinum_250910.pdf 내용이 2025 Mastercard World 안내(Pickle 기록과 같음)
+  - 재시도: NH 카드 상세 > 채움특별서비스에서 Platinum 안내 링크 찾기
+  - 참고: #708
+- **- · Grok · nh-visa-infinite**
+  - 사유: card.nonghyup.com/file/ebank/form/pdf/VISA_Infinite*.pdf 없음(302)
+  - 재시도: NH 카드 상세에서 Visa Infinite 대상 카드 확인
+  - 참고: #708
+- **- · Grok · suhyup-244 비자플래티늄**
+  - 사유: www.suhyup-bank.com 브라우저도 ERR_CONNECTION_CLOSED
+  - 재시도: Pickle 경로(브라우저 렌더)로 연결되는 환경에서
+  - 참고: #708
+- **- · Grok · 롯데 발급 캐시백 11412·11416·11423**
+  - 사유: 기본 보상에 장·단기카드대출 이용동의가 필수(3장 규칙) → 일부러 제외
+  - 재시도: 조건이 바뀌면 다시 확인
+  - 참고: #708
+- **- · Grok · 현대카드 이벤트 목록·브랜드 안내**
+  - 사유: www.hyundaicard.com ERR_CONNECTION_CLOSED(curl·브라우저 각 1회)
+  - 재시도: 다음 런에서 재시도
+  - 참고: #708
 - **- · Pickle · BC 후불하이패스 SIM·카드형(bc-103132·bc-103183)**
   - 사유: 상세 페이지에 통행료 결제 안내만 있고 혜택(할인·적립) 표가 없음(2023-07-18 심의필)
   - 재시도: BC 상품설명서 PDF 목록에서 확인(올해·작년 문서만)
