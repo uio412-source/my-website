@@ -276,6 +276,6 @@ KB국민 적용처 문장 22줄 → 14줄.
 | `kb-09570` WE:SH Daily | 6개 영역 택1 10% | 적용처 '6개 영역 중 선택한 1개', 6개 영역 목록은 '대상:' 줄, 건당 5,000원 한도 |
 | `ibk-756151`·`ibk-756147` Hola 체크 | 해외 가맹점 | 적용처 '해외 가맹점(1회 승인 USD 50 이상)', 수수료 면제는 조건 줄로 |
 
-## 카드 DB 혜택이 정리본보다 적던 롯데카드 8장 (2026-11-30, Pickle)
+## 카드 DB 혜택이 정리본보다 적던 롯데카드 6장 (2026-11-30, Pickle)
 
-`lotte-P00276` 롯데포인트 플러스(12줄), `lotte-P14312` 롯데마트&MAXX(8줄), `lotte-P02387` 쌍용자동차 AUTO(7줄), `lotte-P15787` 디지로카 Link(6줄), `lotte-P14744` 어디로든 그린카드 X LOCA(6줄), `lotte-P14724` 디지로카 Monaco(6줄), `lotte-P13391` LOCA for Coffee(5줄), `lotte-P10351` 다이아몬드 위버스카이 SKYPASS(6줄).
+`lotte-P02387` 쌍용자동차 AUTO(7줄), `lotte-P15787` 디지로카 Link(6줄), `lotte-P14744` 어디로든 그린카드 X LOCA(6줄), `lotte-P14724` 디지로카 Monaco(6줄), `lotte-P13391` LOCA for Coffee(5줄), `lotte-P10351` 다이아몬드 위버스카이 SKYPASS(6줄).
