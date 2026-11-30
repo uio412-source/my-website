@@ -1,9 +1,20 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-01T04:00:00+09:00",
+ "updatedAt": "2026-12-01T04:15:00+09:00",
  "lock": null,
  "runs": [
+  {
+   "at": "2026-12-01T04:12:00+09:00",
+   "kind": "audit",
+   "pr": 706,
+   "summary": "B2 16장 추가 보완(5·6차) — 삼성 iD TITANIUM·모니모·taptap I·BIZ 6 V2, iM ONE·iM 해피포인트 체크, IBK K-패스, 현대 AMEX Green, 하나 그린카드, 광주은행 5장, 전북 내사랑 전주. B2 564→548(오늘 595→548, 47장)",
+   "picking": {
+    "checked": 1579,
+    "newIssues": 0,
+    "note": "B2 595→548(47장), A1 6·A2 0·A3 293·A4 0"
+   }
+  },
   {
    "at": "2026-12-01T03:58:00+09:00",
    "kind": "audit",

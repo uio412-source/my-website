@@ -357,3 +357,10 @@ BC·지방은행 8장의 혜택을 정리본 기준으로 다시 적었습니다
 `woori-500102` THE SHOPPER(14줄) · `samsung-aap1819` 이마트신세계 삼성카드 · `samsung-aap1816` 신세계 신백리워드 SFC · `samsung-aap1815` 신세계 신백리워드 · `nh-90000372` NH20해봄 · `nh-90000342` 위카드 · `kj-CDR20260324001` 기아챔피언스 체크. B2 **571 → 564**(오늘 시작 595 → 24+7=31장 보완), A1·A2·A3·A4와 피킹률 1,109장은 그대로입니다.
 
 `kj-CDR20250922003` 대한항공SKYPASS(일반형)는 정리본에 적용처가 문장으로 들어간 줄이 있어(44자 규칙 위반) 이번 보완에서 제외했습니다.
+
+## 카드 DB 혜택이 정리본보다 적던 16장 (5·6차, 2026-12-01, Pickle)
+
+- 5차(8장): `samsung-aap1778` SFC THE iD. TITANIUM(포인트) · `samsung-aap1777` THE iD. TITANIUM(포인트) · `samsung-aap1742` 모니모카드 · `samsung-aap1528` 삼성카드 taptap I · `samsung-aap1395` 삼성카드 BIZ 6 V2 · `im-310868` iM ONE 카드 · `ibk-103105` K-패스(신용) · `hyundai-amgre2` American Express® Green Card Edition2
+- 6차(8장): `hana-9525` 그린 카드 · `kj-CDR20240710002` 에듀플러스 · `kj-CDR20230623001` K-패스그린카드v2 · `kj-CDR20190319001` 광주상생 체크 · `kj-CDR20171202016` K-TEEN 체크 · `kj-CDR20171202007` 국민행복카드 · `jb-credit-13` 내사랑 전주 · `im-554792` iM 해피포인트 체크(일반형)
+
+B2 **564 → 548**(오늘 시작 595 → 47장 보완). A1 6·A2 0·A3 293·A4 0, 피킹률 1,109장은 그대로입니다.
