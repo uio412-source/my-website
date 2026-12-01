@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T18:55:59+09:00",
+  "generatedAt": "2026-12-02T02:44:08+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-11-25T19:40:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 740,
-        "title": "fix(cards): 독립 검수로 NH zgm living·CLUB SK 피킹률 정정",
-        "mergedAt": "2026-12-01T08:17:36Z",
-        "mergedAtKST": "2026-12-01 17:17"
+        "number": 748,
+        "title": "fix(cards): 현장할인 피킹률 제외 경로 보강",
+        "mergedAt": "2026-12-01T13:48:21Z",
+        "mergedAtKST": "2026-12-01 22:48"
       },
       "runs": [
         {
@@ -473,15 +473,49 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-01T16:05:00+09:00",
+      "updatedAt": "2026-12-02T04:25:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 735,
-        "title": "docs(picking): terms-plans 재생성 차이 리포트·사유 기록 (Pickle)",
-        "mergedAt": "2026-12-01T07:14:43Z",
-        "mergedAtKST": "2026-12-01 16:14"
+        "number": 751,
+        "title": "fix(picking): 우체국 건설올패스 통합 캐시백 한도 반영, A14 잔여 5건 기록 (Pickle)",
+        "mergedAt": "2026-12-01T17:43:35Z",
+        "mergedAtKST": "2026-12-02 02:43"
       },
       "runs": [
+        {
+          "at": "2026-12-02T02:35:00+09:00",
+          "kind": "brand-services",
+          "pr": 749,
+          "summary": "BC 플래티늄 Visa·Mastercard 선택 서비스 2026년판 2건 — 공식 브랜드서비스 약관(선택) 46_platinum_261023_brand_choice.pdf(심의필 2026-C1a-15783·2026-10-19). 국내 발렛파킹 호텔·공항 통합 월 3회(직전 3개월 국내 신판 30만원), VISA 서울 26·기타 13·공항 3, MASTER 서울 26·기타 15·공항 2 + 국내 라운지 통합 연 2회. 호텔별 영수증 최소금액·JW 메리어트 서울 월 1회 제한 hotelRules 반영",
+          "queueKeys": [
+            "bc-visa-platinum",
+            "bc-mastercard-platinum"
+          ]
+        },
+        {
+          "at": "2026-12-02T03:45:00+09:00",
+          "kind": "audit",
+          "pr": 750,
+          "summary": "브랜드·선택 서비스 102개 전수 점검 — 유효기간 2025-12-31 종료 6건(NH 5·BC 인피니트 1, 2026년판 미게시), 병합 로그 서울 호텔 못 찾음 5건 중 4건을 hotels/valet.json 별칭으로 해결(노보텔 앰버서더·르 메르디앙 3표기·반얀트리 &·노보텔 용산), 남은 1건은 대전 호텔 오노마. BC 브랜드 안내장 PDF 경로·이벤트 중복 조사(자동 병합 안 함) 기록",
+          "skipped": [
+            {
+              "target": "NH 2026년판 브랜드 안내 5건(Visa Platinum·Signature·MC World·Titanium·UnionPay Diamond)",
+              "reason": "card.nonghyup.com/file/ebank/form/pdf/*_260101.pdf 5건 모두 302(없음), 251001만 200",
+              "retry": "카드 상세 '채움특별서비스(해외브랜드)' 링크에서 2026년판 실제 주소 확인"
+            }
+          ]
+        },
+        {
+          "at": "2026-12-02T04:15:00+09:00",
+          "kind": "audit",
+          "pr": 751,
+          "summary": "A14(통합 한도 그룹 누락) 6건 검수 — 우체국 건설올패스(post-allpass)는 정리본 limits의 통합 캐시백 한도(5천/1만/1.5만원, 전월 20·50·80만원)를 cardOverrides 계획으로 반영해 한도 없이 2.71%로 계산되던 값을 1.67%로 정정. 나머지 5건은 한도 금액이 정리본에 없어 기록만",
+          "picking": {
+            "checked": 1579,
+            "newIssues": 0,
+            "note": "A14 6→5, A1 6·A3 29 유지, A2·A4·A8·A9·A10·A11·A15·C1·C2 0건"
+          }
+        },
         {
           "at": "2026-12-01T13:20:00+09:00",
           "kind": "audit",
@@ -4181,7 +4215,7 @@
           ]
         }
       ],
-      "openIssues": 193
+      "openIssues": 197
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -4189,10 +4223,10 @@
       "updatedAt": "2026-12-01T18:55:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 745,
-        "title": "data: 수집 2026-12-01 (Grok · 롯데 재수집 정리본 73장)",
-        "mergedAt": "2026-12-01T09:50:55Z",
-        "mergedAtKST": "2026-12-01 18:50"
+        "number": 746,
+        "title": "chore(agent): Grok 롯데 재수집 기록·잠금 해제",
+        "mergedAt": "2026-12-01T09:57:27Z",
+        "mergedAtKST": "2026-12-01 18:57"
       },
       "runs": [
         {
@@ -4541,7 +4575,7 @@
       "agent": "ChatGPT",
       "branch": "ai/chatgpt/crash-trough-returns",
       "createdAtKST": "2026-11-28 12:49",
-      "area": "4파일 · assets/ 2 · data/ 1 · 루트 1",
+      "area": "4파일 · assets/ 2 · tools/ungjup 1 · 루트 1",
       "url": "https://github.com/uio412-source/my-website/pull/312",
       "draft": false
     },
@@ -4577,6 +4611,90 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 751,
+      "title": "fix(picking): 우체국 건설올패스 통합 캐시백 한도 반영, A14 잔여 5건 기록 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/picking-allpass-cap",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T17:43:35Z",
+      "mergedAtKST": "2026-12-02 02:43",
+      "createdAt": "2026-12-01T17:42:46Z",
+      "createdAtKST": "2026-12-02 02:42",
+      "area": "2파일 · docs/ 1 · paymorevent/ 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/751"
+    },
+    {
+      "number": 750,
+      "title": "fix(valet): 브랜드 안내서 호텔 표기 4건 연결 + BC 브랜드 안내장 경로·유효기간 점검 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/brand-audit-2026-12-02",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T17:43:28Z",
+      "mergedAtKST": "2026-12-02 02:43",
+      "createdAt": "2026-12-01T17:40:25Z",
+      "createdAtKST": "2026-12-02 02:40",
+      "area": "3파일 · docs/ 2 · hotels/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/750"
+    },
+    {
+      "number": 749,
+      "title": "data(brand-services): BC 플래티늄 Visa·Mastercard 선택 서비스 2026년판 2건 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-12-02-pickle",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T17:42:07Z",
+      "mergedAtKST": "2026-12-02 02:42",
+      "createdAt": "2026-12-01T17:38:26Z",
+      "createdAtKST": "2026-12-02 02:38",
+      "area": "1파일 · data/inbox/brand-services 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/749"
+    },
+    {
+      "number": 748,
+      "title": "fix(cards): 현장할인 피킹률 제외 경로 보강",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/onsite-picking-exclusion",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T13:48:21Z",
+      "mergedAtKST": "2026-12-01 22:48",
+      "createdAt": "2026-12-01T13:47:43Z",
+      "createdAtKST": "2026-12-01 22:47",
+      "area": "10파일 · paymorevent/ 6 · tools/data 3 · docs/ 1",
+      "files": 10,
+      "url": "https://github.com/uio412-source/my-website/pull/748"
+    },
+    {
+      "number": 747,
+      "title": "fix(cards): 광주 카카오 체크 과대 피킹률 보류 · 다이소엔로카 누락 정정",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/kj-daiso-cross-review",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T10:06:11Z",
+      "mergedAtKST": "2026-12-01 19:06",
+      "createdAt": "2026-12-01T10:05:46Z",
+      "createdAtKST": "2026-12-01 19:05",
+      "area": "5파일 · data/inbox/card-terms 2 · docs/ 1 · paymorevent/ 1 외 1곳",
+      "files": 5,
+      "url": "https://github.com/uio412-source/my-website/pull/747"
+    },
+    {
+      "number": 746,
+      "title": "chore(agent): Grok 롯데 재수집 기록·잠금 해제",
+      "agent": "Grok",
+      "branch": "ai/grok/lotte-recollect-wrapup",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T09:57:27Z",
+      "mergedAtKST": "2026-12-01 18:57",
+      "createdAt": "2026-12-01T09:56:12Z",
+      "createdAtKST": "2026-12-01 18:56",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/746"
+    },
     {
       "number": 745,
       "title": "data: 수집 2026-12-01 (Grok · 롯데 재수집 정리본 73장)",
@@ -5038,94 +5156,10 @@
       "area": "12파일 · paymorevent/ 6 · docs/ 2 · tools/data 2 외 2곳",
       "files": 12,
       "url": "https://github.com/uio412-source/my-website/pull/712"
-    },
-    {
-      "number": 711,
-      "title": "data: 수집 2026-12-01 (Pickle · 롯데 브랜드 선택서비스 2프로그램)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/brand-pdf-bypass",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T23:02:00Z",
-      "mergedAtKST": "2026-12-01 08:02",
-      "createdAt": "2026-11-30T23:01:10Z",
-      "createdAtKST": "2026-12-01 08:01",
-      "area": "1파일 · data/inbox/brand-services 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/711"
-    },
-    {
-      "number": 710,
-      "title": "data: 수집 2026-12-01 (Pickle · 신한 브랜드 선택서비스 PDF 우회 3프로그램)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/brand-pdf-bypass",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T22:59:13Z",
-      "mergedAtKST": "2026-12-01 07:59",
-      "createdAt": "2026-11-30T22:58:16Z",
-      "createdAtKST": "2026-12-01 07:58",
-      "area": "1파일 · data/inbox/brand-services 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/710"
-    },
-    {
-      "number": 708,
-      "title": "data: 수집 2026-12-01 (Grok · 카드 이벤트 16 · 롯데 브랜드 서비스 4)",
-      "agent": "Grok",
-      "branch": "ai/chatgpt/data-2026-12-01-grok",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T22:46:59Z",
-      "mergedAtKST": "2026-12-01 07:46",
-      "createdAt": "2026-11-30T22:36:39Z",
-      "createdAtKST": "2026-12-01 07:36",
-      "area": "4파일 · data/inbox/card-events 3 · data/inbox/brand-services 1",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/708"
-    },
-    {
-      "number": 709,
-      "title": "notes(grok): 2026-12-01 평일 점검 기록·현황판 갱신",
-      "agent": "Grok",
-      "branch": "ai/grok/notes-2026-12-01",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T22:38:45Z",
-      "mergedAtKST": "2026-12-01 07:38",
-      "createdAt": "2026-11-30T22:37:25Z",
-      "createdAtKST": "2026-12-01 07:37",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/709"
-    },
-    {
-      "number": 707,
-      "title": "fix(cards): 정리본보다 적던 8장 혜택 보완 — B2 595→540 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-1201-5",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T17:55:58Z",
-      "mergedAtKST": "2026-12-01 02:55",
-      "createdAt": "2026-11-30T17:55:36Z",
-      "createdAtKST": "2026-12-01 02:55",
-      "area": "5파일 · data/ 2 · docs/ 2 · paymorevent/ 1",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/707"
-    },
-    {
-      "number": 706,
-      "title": "fix(cards): 정리본보다 적던 16장 혜택 보완 — B2 595→548 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-1201-4",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T17:55:13Z",
-      "mergedAtKST": "2026-12-01 02:55",
-      "createdAt": "2026-11-30T17:54:52Z",
-      "createdAtKST": "2026-12-01 02:54",
-      "area": "5파일 · data/ 2 · docs/ 2 · paymorevent/ 1",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/706"
     }
   ],
   "queue": {
-    "built": "2026-12-01",
+    "built": "2026-12-02",
     "nextStart": {
       "cards": "kb-09084",
       "brandPrograms": "shinhan-mastercard-titanium"
@@ -5137,9 +5171,9 @@
         "total": 1463
       },
       "brandPrograms": {
-        "done": 61,
+        "done": 63,
         "valetOnly": 1,
-        "todo": 26,
+        "todo": 24,
         "total": 88
       },
       "eventSources": {
@@ -5148,15 +5182,51 @@
       }
     },
     "lastCollected": {
-      "card-terms": "2026-11-30",
-      "brand-services": "2026-12-01",
+      "card-terms": "2026-12-01",
+      "brand-services": "2026-12-02",
       "card-events": "2026-12-01",
       "hotel-events": "2026-12-01",
       "travel-events": "2026-11-30",
-      "card-products": "2026-11-30"
+      "card-products": "2026-12-01"
     }
   },
   "skipped": [
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "A14 잔여 5건 — samsung-abp1689·woori-102861·mg-104064·woori-500102·shinhan-201910140001",
+      "status": "open",
+      "reason": "통합 한도 이름(shared)만 있고 금액(cap·limits)이 정리본에 없어 그룹만 묶으면 계산이 0이 됨. 자동 계획이 예산의 3~7배 결제를 가정(1.33·0.75·4.17·3.75·4.17%). docs/picking-audit-2026-12-02.md",
+      "retry": "상품설명서 표의 통합 한도 금액을 card-terms로 수집한 뒤 plans 그룹 반영",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "BC 대기열 bc-mastercard-titanium·world·world-elite 3건",
+      "status": "open",
+      "reason": "BC VIP 브랜드 라인업은 플래티늄·e플래티늄·다이아몬드·시그니처·인피니트 축으로 확인돼 해당 등급 안내장이 없음",
+      "retry": "BC 고객센터(1566-7890) 또는 상품공시실에서 등급 운영 여부 확인 후 대기열에서 내리기",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "BC 인피니트·시그니처·다이아몬드 브랜드 안내장",
+      "status": "open",
+      "reason": "bccard.com/down/individual/customer/에 플래티늄(46_261023)·e플래티늄(60_260101) 계열만 확인. VIP 브랜드 페이지(vip0162·vip0163)는 본문 스크립트 렌더",
+      "retry": "BC 서비스 변경안내(notice_*.pdf) 첨부나 상품공시실에서 등급별 안내장 주소 확인",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "NH농협 국제브랜드 안내 2026년판 5건",
+      "status": "open",
+      "reason": "VISA_Platinum/Signature·Mastercard_WorldElite/Titanium·UnionPay_Diamond_260101.pdf 모두 302. 2025년판(251001 등)만 게시",
+      "retry": "카드 상세 채움특별서비스(해외브랜드) 링크에서 2026년판 주소 확인",
+      "ref": ""
+    },
     {
       "date": "2026-12-01",
       "agent": "Pickle",
