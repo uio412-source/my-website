@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T17:33:18+09:00",
+  "generatedAt": "2026-12-01T17:44:43+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -4186,13 +4186,13 @@
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
       "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-      "updatedAt": "2026-12-01T19:30:00+09:00",
+      "updatedAt": "2026-12-01T17:35:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 739,
-        "title": "피킹률: 쿠폰형 % 할인·현장할인형 제외 + 카카오뱅크 롯데 터치카드 부가카드 정리",
-        "mergedAt": "2026-12-01T08:11:05Z",
-        "mergedAtKST": "2026-12-01 17:11"
+        "number": 742,
+        "title": "data(lotte): Grok 롯데카드 전수 점검 정리본·발급 중단 (2026-12-01)",
+        "mergedAt": "2026-12-01T08:43:12Z",
+        "mergedAtKST": "2026-12-01 17:43"
       },
       "runs": [
         {
@@ -4426,7 +4426,7 @@
           "queueKeys": []
         },
         {
-          "at": "2026-12-01T19:30:00+09:00",
+          "at": "2026-12-01T17:35:00+09:00",
           "kind": "audit",
           "pr": 741,
           "summary": "Ahn 17:08 롯데카드 143장 전수 점검 + 17:12 면세점 할인 제외. 공식 상품 페이지·상품설명서·공지로 대조: 연회비 금액·브랜드 오기 12장(16장 정정), 브랜드 누락 61장(목록), 정리본 없음 11장, 문서 개정 10장, 혜택 구조 수정 9장(LOCA 100 Life·LIKIT·Shopping·Coffee·BUSAN·Auto·비즈니스 체크·The CJ·Monaco), 규칙 3장(LOCA MONEY·비즈니스 특별 2% 대출 조건, 쌍용 AUTO 생어거스틴). 면세점 할인 전 카드사 제외(duty_free_place ↔ dutyFreePlace), 생어거스틴 지정 외식 추가. 롯데 5% 이상 8→1장(The CJ, 원문대로), 전체 5% 초과 20→20, 피킹률 카드 1,149→1,146. inbox는 #742(자동 머지). 보고서 docs/lotte-audit-2026-12-01.md",
@@ -4438,26 +4438,6 @@
   },
   "locks": [],
   "openPRs": [
-    {
-      "number": 742,
-      "title": "data(lotte): Grok 롯데카드 전수 점검 정리본·발급 중단 (2026-12-01)",
-      "agent": "Grok",
-      "branch": "ai/chatgpt/data-2026-12-01-grok-lotte",
-      "createdAtKST": "2026-12-01 17:32",
-      "area": "2파일 · data/inbox/card-products 1 · data/inbox/card-terms 1",
-      "url": "https://github.com/uio412-source/my-website/pull/742",
-      "draft": false
-    },
-    {
-      "number": 741,
-      "title": "롯데카드 전수 점검 + 면세점 할인 피킹률 제외 (Grok · Ahn 12/01 17:08·17:12)",
-      "agent": "Grok",
-      "branch": "ai/grok/lotte-audit-2026-12-01",
-      "createdAtKST": "2026-12-01 17:20",
-      "area": "1파일 · data/ 1",
-      "url": "https://github.com/uio412-source/my-website/pull/741",
-      "draft": true
-    },
     {
       "number": 734,
       "title": "fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정",
@@ -4590,6 +4570,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 742,
+      "title": "data(lotte): Grok 롯데카드 전수 점검 정리본·발급 중단 (2026-12-01)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-12-01-grok-lotte",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T08:43:12Z",
+      "mergedAtKST": "2026-12-01 17:43",
+      "createdAt": "2026-12-01T08:32:55Z",
+      "createdAtKST": "2026-12-01 17:32",
+      "area": "2파일 · data/inbox/card-products 1 · data/inbox/card-terms 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/742"
+    },
+    {
+      "number": 741,
+      "title": "fix(cards): 롯데카드 143장 전수 점검 + 면세점 할인 피킹률 제외",
+      "agent": "Grok",
+      "branch": "ai/grok/lotte-audit-2026-12-01",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T08:34:41Z",
+      "mergedAtKST": "2026-12-01 17:34",
+      "createdAt": "2026-12-01T08:20:25Z",
+      "createdAtKST": "2026-12-01 17:20",
+      "area": "12파일 · paymorevent/ 4 · docs/ 3 · data/ 2 외 2곳",
+      "files": 12,
+      "url": "https://github.com/uio412-source/my-website/pull/741"
+    },
     {
       "number": 740,
       "title": "fix(cards): 독립 검수로 NH zgm living·CLUB SK 피킹률 정정",
