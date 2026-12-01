@@ -1,5 +1,691 @@
 {
   "cardOverrides": {
+    "nh-90010007": {
+      "spendingPlans": [
+        {
+          "label": "페이·쇼핑 통합 · 실적 40만원",
+          "minimumSpend": 400000,
+          "budget": 400000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shop",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "pay",
+              "label": "페이 결제",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shop"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010007",
+              "spendExcluded": false,
+              "note": ""
+            },
+            {
+              "id": "shop",
+              "label": "쇼핑",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shop"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010007",
+              "spendExcluded": false,
+              "note": ""
+            },
+            {
+              "id": "basic",
+              "label": "기타 가맹점 기본할인",
+              "ratePercent": 0.5,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010007",
+              "spendExcluded": false,
+              "note": ""
+            }
+          ],
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010007",
+          "notes": [
+            "페이와 쇼핑은 월 한도를 함께 사용하고 할인은 중복하지 않습니다. 공식 전월실적 제외 목록에 이 적격 결제는 없습니다. 나머지는 0.5% 기본할인."
+          ]
+        },
+        {
+          "label": "페이·쇼핑 통합 · 실적 80만원",
+          "minimumSpend": 800000,
+          "budget": 800000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shop",
+              "cap": 20000
+            }
+          ],
+          "rules": [
+            {
+              "id": "pay",
+              "label": "페이 결제",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shop"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010007",
+              "spendExcluded": false,
+              "note": ""
+            },
+            {
+              "id": "shop",
+              "label": "쇼핑",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shop"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010007",
+              "spendExcluded": false,
+              "note": ""
+            },
+            {
+              "id": "basic",
+              "label": "기타 가맹점 기본할인",
+              "ratePercent": 0.5,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010007",
+              "spendExcluded": false,
+              "note": ""
+            }
+          ],
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010007",
+          "notes": [
+            "페이와 쇼핑은 월 한도를 함께 사용하고 할인은 중복하지 않습니다. 공식 전월실적 제외 목록에 이 적격 결제는 없습니다. 나머지는 0.5% 기본할인."
+          ]
+        },
+        {
+          "label": "페이·쇼핑 통합 · 실적 120만원",
+          "minimumSpend": 1200000,
+          "budget": 1200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shop",
+              "cap": 30000
+            }
+          ],
+          "rules": [
+            {
+              "id": "pay",
+              "label": "페이 결제",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shop"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010007",
+              "spendExcluded": false,
+              "note": ""
+            },
+            {
+              "id": "shop",
+              "label": "쇼핑",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shop"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010007",
+              "spendExcluded": false,
+              "note": ""
+            },
+            {
+              "id": "basic",
+              "label": "기타 가맹점 기본할인",
+              "ratePercent": 0.5,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010007",
+              "spendExcluded": false,
+              "note": ""
+            }
+          ],
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010007",
+          "notes": [
+            "페이와 쇼핑은 월 한도를 함께 사용하고 할인은 중복하지 않습니다. 공식 전월실적 제외 목록에 이 적격 결제는 없습니다. 나머지는 0.5% 기본할인."
+          ]
+        }
+      ],
+      "rewardRates": [
+        {
+          "label": "전 가맹점 기본할인",
+          "spendUnit": 100,
+          "rewardUnits": 0.5,
+          "rewardUnit": "원",
+          "unitValue": 1,
+          "minimumSpend": 0,
+          "monthlyCapValue": null,
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010007",
+          "note": "페이·쇼핑과 같은 결제에 중복 안 됨.",
+          "verified": true
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardCoverageNote": "페이·쇼핑 월 1/2/3만원 공유, 기본할인은 별도."
+    },
+    "shinhan-202103160001": {
+      "spendingPlans": [
+        {
+          "label": "이케아 매장·점외 통합 · 실적 30만원",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "ikea",
+              "cap": 30000
+            },
+            {
+              "id": "offsite",
+              "cap": 7000
+            }
+          ],
+          "rules": [
+            {
+              "id": "ikea",
+              "label": "IKEA 매장 쇼핑",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "ikea"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1201005_2207.html",
+              "spendExcluded": true,
+              "note": "건당 5만원 이상, 상품권·푸드 제외."
+            },
+            {
+              "id": "shops",
+              "label": "점외 쇼핑 할인",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "offsite"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1201005_2207.html",
+              "spendExcluded": true,
+              "note": "오프라인·건당 5만원 이상."
+            },
+            {
+              "id": "life",
+              "label": "점외 생활 할인",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "offsite"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1201005_2207.html",
+              "spendExcluded": true,
+              "note": ""
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1201005_2207.html",
+          "notes": [
+            "IKEA 매장과 푸드는 한도 3만원을 공유. 대표 피킹률은 지정 식당을 제외하므로 IKEA 푸드 15%는 상세 혜택에만 유지.",
+            "점외 쇼핑·생활은 별도 한도 공유. 해당 카드로 할인받은 결제 전액은 실적 제외."
+          ]
+        },
+        {
+          "label": "이케아 매장·점외 통합 · 실적 60만원",
+          "minimumSpend": 600000,
+          "budget": 600000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "ikea",
+              "cap": 30000
+            },
+            {
+              "id": "offsite",
+              "cap": 12000
+            }
+          ],
+          "rules": [
+            {
+              "id": "ikea",
+              "label": "IKEA 매장 쇼핑",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "ikea"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1201005_2207.html",
+              "spendExcluded": true,
+              "note": "건당 5만원 이상, 상품권·푸드 제외."
+            },
+            {
+              "id": "shops",
+              "label": "점외 쇼핑 할인",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "offsite"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1201005_2207.html",
+              "spendExcluded": true,
+              "note": "오프라인·건당 5만원 이상."
+            },
+            {
+              "id": "life",
+              "label": "점외 생활 할인",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "offsite"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1201005_2207.html",
+              "spendExcluded": true,
+              "note": ""
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1201005_2207.html",
+          "notes": [
+            "IKEA 매장과 푸드는 한도 3만원을 공유. 대표 피킹률은 지정 식당을 제외하므로 IKEA 푸드 15%는 상세 혜택에만 유지.",
+            "점외 쇼핑·생활은 별도 한도 공유. 해당 카드로 할인받은 결제 전액은 실적 제외."
+          ]
+        },
+        {
+          "label": "이케아 매장·점외 통합 · 실적 120만원",
+          "minimumSpend": 1200000,
+          "budget": 1200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "ikea",
+              "cap": 30000
+            },
+            {
+              "id": "offsite",
+              "cap": 20000
+            }
+          ],
+          "rules": [
+            {
+              "id": "ikea",
+              "label": "IKEA 매장 쇼핑",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "ikea"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1201005_2207.html",
+              "spendExcluded": true,
+              "note": "건당 5만원 이상, 상품권·푸드 제외."
+            },
+            {
+              "id": "shops",
+              "label": "점외 쇼핑 할인",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "offsite"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1201005_2207.html",
+              "spendExcluded": true,
+              "note": "오프라인·건당 5만원 이상."
+            },
+            {
+              "id": "life",
+              "label": "점외 생활 할인",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "offsite"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1201005_2207.html",
+              "spendExcluded": true,
+              "note": ""
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1201005_2207.html",
+          "notes": [
+            "IKEA 매장과 푸드는 한도 3만원을 공유. 대표 피킹률은 지정 식당을 제외하므로 IKEA 푸드 15%는 상세 혜택에만 유지.",
+            "점외 쇼핑·생활은 별도 한도 공유. 해당 카드로 할인받은 결제 전액은 실적 제외."
+          ]
+        }
+      ],
+      "rewardRates": [],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardCoverageNote": "이케아 월 3만원과 점외 월 7천/1.2만/2만원을 각각 계산."
+    },
+    "im-311692": {
+      "spendingPlans": [],
+      "rewardRates": [],
+      "pickingScenarios": [],
+      "rewardModelComplete": false,
+      "rewardCoveragePending": true,
+      "rewardCoverageNote": "구간별 월 5천·1만·1만5천점 특화 통합한도 확인. 기본과 특화 혜택 중복 및 후불교통·생활요금 조합 검증 전 최고값을 표시하지 않습니다."
+    },
+    "hyundai-smecn": {
+      "spendingPlans": [
+        {
+          "label": "전월 50만원 · 기본 적립 H-Coin",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "sourceUrl": "https://www.hyundaicard.com/upload/card/T_A3W-20260423-1535-68_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_MB_%EC%BA%90%EC%8B%9C%EB%85%B8%ED%8A%B8_V3_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf",
+          "groups": [],
+          "rules": [
+            {
+              "id": "ordinary",
+              "label": "일반 적격 국내 결제",
+              "ratePercent": 0.6666666666666666,
+              "monthlyCap": null,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.hyundaicard.com/upload/card/T_A3W-20260423-1535-68_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_MB_%EC%BA%90%EC%8B%9C%EB%85%B8%ED%8A%B8_V3_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf",
+              "note": "기본 적립 대상 결제만."
+            }
+          ],
+          "notes": [
+            "적격 일반 50만원 → 5,000 M포인트, 약 3,333원(0.67%).",
+            "1.5 M포인트 = 1 H-Coin 환산. 연회비·바우처·프로모션 제외.",
+            "같은 적격 소비를 매달 반복하는 기준. 거래별 반올림으로 생기는 소액 차이 제외."
+          ]
+        },
+        {
+          "label": "전월 100만원 · 5개 영역+기본 H-Coin",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "sourceUrl": "https://www.hyundaicard.com/upload/card/T_A3W-20260423-1535-68_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_MB_%EC%BA%90%EC%8B%9C%EB%85%B8%ED%8A%B8_V3_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf",
+          "groups": [
+            {
+              "id": "plus-0",
+              "cap": 3333.3333333333335
+            },
+            {
+              "id": "plus-1",
+              "cap": 3333.3333333333335
+            },
+            {
+              "id": "plus-2",
+              "cap": 3333.3333333333335
+            },
+            {
+              "id": "plus-3",
+              "cap": 3333.3333333333335
+            },
+            {
+              "id": "plus-4",
+              "cap": 3333.3333333333335
+            },
+            {
+              "id": "business-total",
+              "cap": 16666.666666666668
+            }
+          ],
+          "rules": [
+            {
+              "id": "plus-0",
+              "label": "캐시노트 자체 적격 서비스",
+              "ratePercent": 3.3333333333333335,
+              "monthlyCap": 3333.3333333333335,
+              "maxSpend": 100000,
+              "groupIds": [
+                "plus-0",
+                "business-total"
+              ],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.hyundaicard.com/upload/card/T_A3W-20260423-1535-68_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_MB_%EC%BA%90%EC%8B%9C%EB%85%B8%ED%8A%B8_V3_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf",
+              "note": "적격 대상점 월 한도. 기본 적립과 중복하지 않음."
+            },
+            {
+              "id": "plus-1",
+              "label": "구매 경비",
+              "ratePercent": 3.3333333333333335,
+              "monthlyCap": 3333.3333333333335,
+              "maxSpend": 100000,
+              "groupIds": [
+                "plus-1",
+                "business-total"
+              ],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.hyundaicard.com/upload/card/T_A3W-20260423-1535-68_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_MB_%EC%BA%90%EC%8B%9C%EB%85%B8%ED%8A%B8_V3_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf",
+              "note": "적격 대상점 월 한도. 기본 적립과 중복하지 않음."
+            },
+            {
+              "id": "plus-2",
+              "label": "운영 경비",
+              "ratePercent": 3.3333333333333335,
+              "monthlyCap": 3333.3333333333335,
+              "maxSpend": 100000,
+              "groupIds": [
+                "plus-2",
+                "business-total"
+              ],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.hyundaicard.com/upload/card/T_A3W-20260423-1535-68_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_MB_%EC%BA%90%EC%8B%9C%EB%85%B8%ED%8A%B8_V3_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf",
+              "note": "적격 대상점 월 한도. 기본 적립과 중복하지 않음."
+            },
+            {
+              "id": "plus-3",
+              "label": "광고 홍보비",
+              "ratePercent": 3.3333333333333335,
+              "monthlyCap": 3333.3333333333335,
+              "maxSpend": 100000,
+              "groupIds": [
+                "plus-3",
+                "business-total"
+              ],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.hyundaicard.com/upload/card/T_A3W-20260423-1535-68_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_MB_%EC%BA%90%EC%8B%9C%EB%85%B8%ED%8A%B8_V3_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf",
+              "note": "적격 대상점 월 한도. 기본 적립과 중복하지 않음."
+            },
+            {
+              "id": "plus-4",
+              "label": "이동 경비",
+              "ratePercent": 3.3333333333333335,
+              "monthlyCap": 3333.3333333333335,
+              "maxSpend": 100000,
+              "groupIds": [
+                "plus-4",
+                "business-total"
+              ],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.hyundaicard.com/upload/card/T_A3W-20260423-1535-68_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_MB_%EC%BA%90%EC%8B%9C%EB%85%B8%ED%8A%B8_V3_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf",
+              "note": "적격 대상점 월 한도. 기본 적립과 중복하지 않음."
+            },
+            {
+              "id": "ordinary",
+              "label": "일반 적격 국내 결제",
+              "ratePercent": 0.6666666666666666,
+              "monthlyCap": null,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.hyundaicard.com/upload/card/T_A3W-20260423-1535-68_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_MB_%EC%BA%90%EC%8B%9C%EB%85%B8%ED%8A%B8_V3_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf",
+              "note": "기본 적립 대상 결제만."
+            }
+          ],
+          "notes": [
+            "각 영역 적격 10만원 × 5%, 5천 M씩 합계 2만 5천 M. 일반 50만원 기본 5천 M, 총 3만 M(2.00%).",
+            "다섯 특별 영역에서 각각 적격 10만원 지출이 가능한 경우. 캐시노트 멤버십 M포인트 사용은 적립이 아니며, 바로입금 수수료 쿠폰도 합산하지 않음.",
+            "1.5 M포인트 = 1 H-Coin 환산. 연회비·바우처·프로모션 제외.",
+            "같은 적격 소비를 매달 반복하는 기준. 거래별 반올림으로 생기는 소액 차이 제외.",
+            "사업성 경비 5개 영역 합산 25,000 M포인트 및 개별 5,000 M포인트 한도. H-Coin 환산하여 합산도 별도로 강제."
+          ]
+        }
+      ]
+    },
+    "internet-10": {
+      "pickingScenarios": [],
+      "spendingPlans": [
+        {
+          "label": "KT 통신요금 자동납부 · 실적 20만원",
+          "minimumSpend": 200000,
+          "budget": 200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "kt",
+              "label": "KT 통신요금 자동납부",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.kbanknow.com/web/product/card/kt-membership-card",
+              "spendExcluded": false,
+              "note": "당월 처음 접수된 적격 자동결제 1건. 10만원 청구일 때 해당 구간 한도 도달."
+            }
+          ],
+          "sourceUrl": "https://www.kbanknow.com/web/product/card/kt-membership-card",
+          "notes": [
+            "원문 국내 이용실적 제외 항목에 해당 자동납부가 포함되지 않습니다.",
+            "영화·외식 및 편의점·쇼핑의 KT멤버십 실제 할인액 연동 캐시백은 별도 조건부입니다. 전월 100만원의 6만원은 세 한도를 모두 채운 월 상한이지 보장된 일반 요율이 아닙니다."
+          ]
+        },
+        {
+          "label": "KT 통신요금 자동납부 · 실적 50만원",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "kt",
+              "label": "KT 통신요금 자동납부",
+              "ratePercent": 10,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://www.kbanknow.com/web/product/card/kt-membership-card",
+              "spendExcluded": false,
+              "note": "당월 처음 접수된 적격 자동결제 1건. 10만원 청구일 때 해당 구간 한도 도달."
+            }
+          ],
+          "sourceUrl": "https://www.kbanknow.com/web/product/card/kt-membership-card",
+          "notes": [
+            "원문 국내 이용실적 제외 항목에 해당 자동납부가 포함되지 않습니다.",
+            "영화·외식 및 편의점·쇼핑의 KT멤버십 실제 할인액 연동 캐시백은 별도 조건부입니다. 전월 100만원의 6만원은 세 한도를 모두 채운 월 상한이지 보장된 일반 요율이 아닙니다."
+          ]
+        },
+        {
+          "label": "KT 통신요금 자동납부 · 실적 100만원",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "kt",
+              "label": "KT 통신요금 자동납부",
+              "ratePercent": 20,
+              "monthlyCap": 20000,
+              "groupIds": [],
+              "sourceUrl": "https://www.kbanknow.com/web/product/card/kt-membership-card",
+              "spendExcluded": false,
+              "note": "당월 처음 접수된 적격 자동결제 1건. 10만원 청구일 때 해당 구간 한도 도달."
+            }
+          ],
+          "sourceUrl": "https://www.kbanknow.com/web/product/card/kt-membership-card",
+          "notes": [
+            "원문 국내 이용실적 제외 항목에 해당 자동납부가 포함되지 않습니다.",
+            "영화·외식 및 편의점·쇼핑의 KT멤버십 실제 할인액 연동 캐시백은 별도 조건부입니다. 전월 100만원의 6만원은 세 한도를 모두 채운 월 상한이지 보장된 일반 요율이 아닙니다."
+          ]
+        }
+      ],
+      "rewardRates": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "minimumSpend": 200000,
+      "rewardCoverageNote": "대표 피킹률은 통신 자동납부만 계산. KT멤버십 할인액 연동 두 영역은 가맹점·사용액에 따른 조건부로 별도 표시."
+    },
+    "lotte-C01278-A01278": {
+      "pickingScenarios": [
+        {
+          "label": "전전월 20만원 · 롯데슈퍼와 일반 외식",
+          "minimumEligibleSpend": 200000,
+          "monthlySpend": 400000,
+          "totalSpend": 400000,
+          "monthlyBenefit": 10000,
+          "annualFee": 0,
+          "sourceUrl": "https://www.lottecard.co.kr/app/LPCDAEB_V100.lc?vtCdKndC=C01278-A01278",
+          "verified": true,
+          "maximumVerified": true,
+          "basis": "minimum-tier",
+          "calculation": "tier-cap",
+          "benefitScope": "롯데슈퍼·일반 외식",
+          "assumptions": [
+            "두 달 전 인정 이용액은 당월 캐시백률을 정합니다. 반복 사용 기준으로 각 영역 10만원과 실적 비용을 합산했습니다.",
+            "각 영역 건당 2만원 이상, 캐시백 적용 매출 전액 실적 제외. 연회비와 가입 초기 유예 제외."
+          ],
+          "components": [
+            {
+              "label": "롯데슈퍼",
+              "amount": 5000,
+              "cap": "개별 월 한도"
+            },
+            {
+              "label": "일반음식점",
+              "amount": 5000,
+              "cap": "개별 월 한도"
+            }
+          ]
+        },
+        {
+          "label": "전전월 40만원 · 롯데슈퍼와 일반 외식",
+          "minimumEligibleSpend": 400000,
+          "monthlySpend": 600000,
+          "totalSpend": 600000,
+          "monthlyBenefit": 20000,
+          "annualFee": 0,
+          "sourceUrl": "https://www.lottecard.co.kr/app/LPCDAEB_V100.lc?vtCdKndC=C01278-A01278",
+          "verified": true,
+          "maximumVerified": true,
+          "basis": "minimum-tier",
+          "calculation": "tier-cap",
+          "benefitScope": "롯데슈퍼·일반 외식",
+          "assumptions": [
+            "두 달 전 인정 이용액은 당월 캐시백률을 정합니다. 반복 사용 기준으로 각 영역 10만원과 실적 비용을 합산했습니다.",
+            "각 영역 건당 2만원 이상, 캐시백 적용 매출 전액 실적 제외. 연회비와 가입 초기 유예 제외."
+          ],
+          "components": [
+            {
+              "label": "롯데슈퍼",
+              "amount": 10000,
+              "cap": "개별 월 한도"
+            },
+            {
+              "label": "일반음식점",
+              "amount": 10000,
+              "cap": "개별 월 한도"
+            }
+          ]
+        }
+      ],
+      "spendingPlans": [],
+      "rewardRates": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "minimumSpend": null,
+      "pickingSpendBasis": "two-month-lag"
+    },
     "im-311621": {
       "spendingPlans": [
         {

@@ -64,9 +64,13 @@ FLAT_PLACE = re.compile(
     r"키즈\s*(?:파크|카페)|아쿠아|수족관|키자니아|찜질|사우나", re.I
 )
 GENERIC_AREA = re.compile(r"외식|문화|여가|놀이|엔터")
-FLAT_FORM_LABEL = re.compile(r"무료|동반|1\s*\+\s*1|바우처|웰컴|연\s*\d+\s*회")
+# 연 1~2회만 제공하는 부가 혜택 (Ahn 결정 2026-12-01, docs/data-update.md 14장) — catalog-model.ts ANNUAL_ONLY 와 같은 식
+ANNUAL_ONLY = re.compile(
+    r"(?:연|년|매년|연간|1년)\s*(?:최대\s*)?(?:하\s*)?(?:1|2)\s*(?:[~∼-]\s*[12]\s*)?회|반기\s*(?:1|2)\s*회"
+)
+FLAT_FORM_LABEL = re.compile(r"무료|동반|1\s*\+\s*1|바우처|웰컴|(?:연|년|매년|연간|1년)\s*(?:최대\s*)?\d+\s*(?:[~∼-]\s*\d+\s*)?회")
 FLAT_FORM_NOTE = re.compile(
-    r"연\s*\d+\s*회|동반\s*(?:\d\s*인|자)?\s*(?:까지\s*)?(?:할인|무료|포함)|무료\s*(?:입장|관람|음료|커피|증정)|1\s*\+\s*1"
+    r"(?:연|년|매년|연간|1년)\s*(?:최대\s*)?\d+\s*(?:[~∼-]\s*\d+\s*)?회|동반\s*(?:\d\s*인|자)?\s*(?:까지\s*)?(?:할인|무료|포함)|무료\s*(?:입장|관람|음료|커피|증정)|1\s*\+\s*1"
 )
 FLAT_COUPON_PERCENT = 0  # 쿠폰형 건당 정액은 비율과 관계없이 모두 뺌 (Ahn 결정 2026-12-01 08:17)
 
@@ -369,6 +373,9 @@ def picking_exclusion(label=None, scope=None, note=None, override=None, summary=
     head = re.split(r"[/;]", note or "")[0]
     if GENERIC_AREA.search(main) and flat_place(head):
         return "정액·입장형 업종"
+    # 연 1~2회 부가 혜택은 월간 피킹률이 아닙니다 — 자동납부 영역이어도 뺍니다.
+    if ANNUAL_ONLY.search(main) or ANNUAL_ONLY.search(note or ""):
+        return "연 1~2회 부가 혜택"
     if RECURRING.search(main):  # 매달 같은 금액이 청구되는 자동납부 정액은 남김
         return None
     if (not summary and FLAT_FORM_LABEL.search(label or "")) or FLAT_FORM_NOTE.search(note or ""):
@@ -589,10 +596,12 @@ def best(options):
     return max(options, key=lambda o: o["value"]) if options else None
 
 
+from model_scope_audit import scope_findings
+
 # --- 검수 -------------------------------------------------------------------------
 def audit(cards: list[dict], terms: dict, detail: bool):
     term_by_id = {c.get("cardId"): c for c in terms.get("cards", [])}
-    findings = {k: [] for k in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "A10", "B1", "B2", "C1", "C2")}
+    findings = {k: [] for k in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "A10", "A11", "A12", "A13", "A14", "B1", "B2", "C1", "C2")}
     stats = {"cards": len(cards), "withPicking": 0, "withRates": 0, "withTerms": 0, "pending": 0}
 
     for card in cards:
@@ -607,6 +616,9 @@ def audit(cards: list[dict], terms: dict, detail: bool):
             stats["pending"] += 1
         if cid in term_by_id:
             stats["withTerms"] += 1
+
+        for key, evidence in scope_findings(card, term_by_id.get(cid, {})):
+            findings[key].append({"id": cid, "name": card["name"], "picking": bool(options), **evidence})
 
         # A1 수수료 면제가 적립률에 더해짐
         for r in rates:
@@ -771,6 +783,41 @@ def audit(cards: list[dict], terms: dict, detail: bool):
                 findings["A10"].append({"id": cid, "name": card["name"], "kind": "rate",
                                         "label": (r.get("label") or "")[:40], "rate": round(rate_pct, 2)})
 
+        # A11 연 1~2회만 제공하는 부가 혜택이 월간 피킹률 계산에 남음 (Ahn 결정 2026-12-01)
+        #     계산에 실제로 쓰이는 요율·배분 규칙·시나리오를 보고, 같은 이름의 정리본 혜택 줄에
+        #     '연 1회'·'년 2회'·'연 1~2회' 같은 횟수가 적혀 있으면(적용처에만 적힌 경우 포함) 같이 잡습니다.
+        counted = []
+        for r in rates:
+            if r.get("verified") and not rate_out(r):
+                counted.append(("rate", r.get("label") or "", r.get("note") or ""))
+        for p in card.get("spendingPlans") or []:
+            for r in p.get("rules") or []:
+                if not rule_out(r):
+                    counted.append(("plan", r.get("label") or "", r.get("note") or ""))
+        for s in card.get("pickingScenarios") or []:
+            if scenario_out(s):
+                continue
+            parts = " ".join(str(p.get("label") or "") for p in s.get("components") or [])
+            counted.append(("scenario", s.get("label") or "", parts + " " + str(s.get("benefitScope") or "")))
+        annual_rows = []
+        for tb in (term_by_id.get(cid, {}).get("benefits") or []):
+            tl = (tb.get("label") or tb.get("group") or "").strip()
+            text = " ".join(str(tb.get(k) or "") for k in ("label", "place", "value", "limits", "conditions", "cap"))
+            found = ANNUAL_ONLY.search(text)
+            if tl and found:
+                annual_rows.append((tl, found.group(0)))
+        for kind, label, note in counted:
+            found = ANNUAL_ONLY.search(label + " " + note)
+            why = found.group(0) if found else None
+            if not why:
+                for tl, expr in annual_rows:
+                    if label and (label == tl or label.startswith(tl + " ")):
+                        why = f"정리본 {tl} — {expr}"
+                        break
+            if why:
+                findings["A11"].append({"id": cid, "name": card["name"], "kind": kind,
+                                        "label": label[:40], "evidence": why})
+
         # B1 정리본은 있는데 요율 모델 없음
         if cid in term_by_id and not options:
             t = term_by_id[cid]
@@ -830,6 +877,10 @@ def summarize(findings, stats, detail: bool) -> str:
         "A8": "A8 정리본 적용처가 정액·입장형인데 계산에 남은 혜택(pickingExclude 누락)",
         "A9": "A9 '최대 N원' 시나리오가 실적 구간 한도와 어긋남(최고 한도를 최저 구간에 붙임)",
         "A10": "A10 가맹점·브랜드 공통 제휴 적립(BC TOP가맹점 등)이 혜택·피킹률에 남음",
+        "A11": "A11 연 1~2회만 제공하는 부가 혜택이 월간 피킹률 계산에 남음(0건 유지)",
+        "A12": "A12 실적기간·조건부 연동·독립 한도 원문 재검수 후보",
+        "A13": "A13 모델 실적보다 높은 혜택별 실적 조건 후보",
+        "A14": "A14 동일 한도 혜택 간 모델 그룹 누락 후보",
         "B1": "B1 상품설명서 정리본은 있는데 피킹률이 비는 카드",
         "B2": "B2 정리본 혜택 표가 카드 DB보다 자세한 카드",
         "C1": "C1 혜택 줄이 추상 문구만 있는 카드(대상 업종·가맹점 없음)",

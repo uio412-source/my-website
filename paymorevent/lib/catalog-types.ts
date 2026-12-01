@@ -21,7 +21,7 @@ export type NetworkService = {
 };
 export type Card = {
   sourceReviewPending?:boolean;
-  pickingSpendBasis?: 'weekly';
+  pickingSpendBasis?: 'weekly' | 'two-month-lag';
   spendingPlans?:import('./spending-allocation').AllocationPlan[];
   normalizationExceptions?:('no_spend_requirement'|'no_benefit_exclusions')[];
   calculationValidation?:{passed:boolean;checkedAt:string;evidence:string[]};

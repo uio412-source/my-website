@@ -36,12 +36,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "paymorevent" / "data"
 PCT = re.compile(r"^(\d+(?:\.\d+)?)\s*%$")
-from qualification_period import has_weekly_qualification  # noqa: E402
+from qualification_period import auto_review_reason  # noqa: E402
 
 MONEY_TYPES = {"할인", "적립", "캐시백"}
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from picking_audit import apply_verified_rules, best, flat_place, picking_exclusion, picking_options  # noqa: E402
+from picking_audit import ANNUAL_ONLY, apply_verified_rules, best, flat_place, picking_exclusion, picking_options  # noqa: E402
 
 
 def load_terms() -> dict:
@@ -66,8 +66,8 @@ def cap_at_min_tier(benefit: dict, minimum_spend: int):
 
 def conversion_rates(card: dict):
     """카드 하나의 상품설명서 정리본 → 요율 목록. 못 옮기면 (None, 이유)."""
-    if has_weekly_qualification(card):
-        return None, "주 단위 실적: 별도 검수"
+    if reason := auto_review_reason(card):
+        return None, reason
     if card.get("minimumSpend") is None:
         return None, "전월실적 없음(미확인)"
     rates = []
@@ -82,6 +82,11 @@ def conversion_rates(card: dict):
             "group", "label", "place", "value", "limits", "conditions", "shared"))
         if re.search(r"(?<![A-Za-z])M\s*포인트", proof_text, re.I):
             return None, "M포인트 원화 환산 검수 필요"
+        # 연 1~2회만 제공하는 부가 혜택(생일·기념일 이벤트, 연간 바우처·기프트)은 월간 피킹률이 아닙니다
+        # (Ahn 결정 2026-12-01, docs/data-update.md 14장).
+        annual = ANNUAL_ONLY.search(proof_text)
+        if annual:
+            return None, f"연 1~2회 부가 혜택({annual.group(0)})"
         if benefit.get("valueType") == "적립" and re.search(r"포인트\s*(?:자동\s*)?(?:사용|차감)", proof_text):
             return None, "포인트 사용 혜택은 신규 적립이 아님"
         if benefit.get("shared"):

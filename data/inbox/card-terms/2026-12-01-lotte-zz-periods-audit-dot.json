@@ -1,0 +1,201 @@
+{
+  "type": "card-terms",
+  "issuer": "롯데카드",
+  "collectedAt": "2026-12-01",
+  "collector": "ChatGPT",
+  "cards": [
+    {
+      "cardId": null,
+      "queueKey": "lotte-C01278-A01278",
+      "name": "SUPER PLUS 체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDAEB_V100.lc?vtCdKndC=C01278-A01278",
+      "termsUrl": null,
+      "docDate": "2025-06-23",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 3000
+        }
+      ],
+      "brands": [
+        "국내전용"
+      ],
+      "minimumSpend": null,
+      "spendBasis": "전전월(두 달 전) 일시불·할부 인정 이용액. 두 서비스 캐시백 적용 매출 전액 제외. 본인·가족 합산.",
+      "grace": "최초 발급월 포함 3개월간 기본 20만원 구간, 해당 기간 전전월 이용액 40만원 이상이면 상위 구간",
+      "spendExclusions": [
+        "SUPER10 캐시백 적용 매출 전액",
+        "PLUS10 캐시백 적용 매출 전액"
+      ],
+      "benefitExclusions": [
+        "건당 2만원 미만 결제"
+      ],
+      "brandPrograms": [],
+      "benefits": [
+        {
+          "group": "캐시백",
+          "label": "롯데슈퍼",
+          "place": "전국 롯데슈퍼 전점",
+          "value": "5~10%",
+          "valueType": "캐시백",
+          "minimumSpend": null,
+          "tiers": null,
+          "cap": null,
+          "capScope": "월",
+          "shared": null,
+          "limits": "구간별 각 월 5천원 또는 1만원",
+          "conditions": [
+            "전전월 20만원 이상 40만원 미만: 5%, 월 5천원",
+            "전전월 40만원 이상: 10%, 월 1만원",
+            "건당 2만원 이상. 본인·가족 합산. 다른 영역 한도와 별도"
+          ]
+        },
+        {
+          "group": "캐시백",
+          "label": "외식업종",
+          "place": "일반음식점, 패스트푸드, 패밀리레스토랑, 커피전문점, 제과점, 아이스크림점",
+          "value": "5~10%",
+          "valueType": "캐시백",
+          "minimumSpend": null,
+          "tiers": null,
+          "cap": null,
+          "capScope": "월",
+          "shared": null,
+          "limits": "구간별 각 월 5천원 또는 1만원",
+          "conditions": [
+            "전전월 20만원 이상 40만원 미만: 5%, 월 5천원",
+            "전전월 40만원 이상: 10%, 월 1만원",
+            "건당 2만원 이상. 본인·가족 합산. 다른 영역 한도와 별도"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": null,
+      "queueKey": "lotte-C02860-A02860",
+      "name": "롯데 체크플러스 카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=C02860-A02860",
+      "termsUrl": null,
+      "docDate": "2025-08-27",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용"
+      ],
+      "minimumSpend": null,
+      "spendBasis": "혜택별 산정 기간이 다릅니다. SK주유는 이용일 2일 전부터 92일, 영화·제휴외식은 전월 1일~말일.",
+      "grace": null,
+      "spendExclusions": [
+        "모든 무이자할부 이용금액",
+        "국세·지방세",
+        "건강보험·국민연금·고용보험·산재보험",
+        "초·중·고교 납입금·대학(대학원) 등록금",
+        "LH·SH 공사 공공임대료·부동산 임대료",
+        "아파트관리비·도시가스·전기·수도요금·공과금",
+        "기프트·선불카드 충전 및 구매·포인트 충전",
+        "상품권(모바일 상품권 포함) 구매",
+        "단기카드대출(현금서비스)·장기카드대출(카드론)",
+        "연회비·이자·각종 수수료"
+      ],
+      "benefitExclusions": [
+        "해당 카드가 아닌 롯데카드 이용금액",
+        "모든 무이자할부 이용금액",
+        "취소·정정 매출",
+        "국세·지방세",
+        "건강보험·국민연금·고용보험·산재보험",
+        "공과금·아파트관리비·TV 수신료",
+        "기프트·선불카드 충전 및 구매·포인트 충전",
+        "상품권(모바일 상품권 포함) 구매",
+        "택시·고속버스·고속도로 통행료·대중교통",
+        "무승인전표·관세·벌금·과태료",
+        "단기카드대출·장기카드대출·연회비·이자·각종 수수료"
+      ],
+      "brandPrograms": [],
+      "benefits": [
+        {
+          "group": "적립",
+          "label": "L.POINT 더블적립",
+          "place": "L.POINT 제휴사 현장 적립 가맹점",
+          "value": "2배",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "tiers": null,
+          "cap": null,
+          "capScope": "월",
+          "shared": null,
+          "limits": "현장 적립분만큼 1회 추가",
+          "conditions": [
+            "L.POINT 외 가맹점 번호를 쓰는 임대매장은 제외"
+          ]
+        },
+        {
+          "group": "적립",
+          "label": "SK주유포인트",
+          "place": "SK주유소(휘발유·등유·경유)",
+          "value": "리터당 50P",
+          "valueType": "적립",
+          "minimumSpend": null,
+          "tiers": null,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "주유 결제액 일 30만원·월 100만원",
+          "conditions": [
+            "이용일 2일 전을 기준으로 최근 92일 월평균 이용금액 30만원 이상",
+            "SK주유소 휘발유 기준유가로 환산; LPG 제외",
+            "최초 1만 포인트 이상 적립 후 사용 가능"
+          ]
+        },
+        {
+          "group": "소액신용",
+          "label": "소액신용서비스",
+          "place": "계좌 잔액 부족 시 신용결제",
+          "value": "30만원",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "tiers": null,
+          "cap": null,
+          "capScope": "월",
+          "shared": null,
+          "limits": "일시불 30만원 한도",
+          "conditions": [
+            "계좌 잔액 부족 시 전액 신용카드 결제"
+          ]
+        },
+        {
+          "group": "문화",
+          "label": "롯데시네마",
+          "place": "롯데시네마 현장",
+          "value": "1,500원",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "capScope": "건",
+          "cap": 1500,
+          "limits": "일 1회·월 5회·연 12회"
+        },
+        {
+          "group": "외식",
+          "label": "생어거스틴",
+          "place": "생어거스틴",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "capScope": "건",
+          "cap": 20000,
+          "limits": "일 1회, 이용액 20만원까지",
+          "conditions": [
+            "백화점·대형마트·호텔 입점 점포 제외"
+          ]
+        }
+      ]
+    }
+  ]
+}
