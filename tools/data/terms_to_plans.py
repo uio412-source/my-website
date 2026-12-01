@@ -582,7 +582,25 @@ def build_rates(card: dict, db_card: dict) -> tuple[list[dict], list[str]]:
     return rates, skipped
 
 
-def build(dry_run: bool = False) -> int:
+class SkipLog(dict):
+    """건너뛴 사유를 카드 id별로도 남깁니다(`tools/data/terms_plans_diff.py` 차이 리포트가 읽음)."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.by_card: dict[str, str] = {}
+
+    def __setitem__(self, key, value):
+        super().__setitem__(key, value)
+        card_id = _CURRENT_CARD[0]
+        if card_id:
+            self.by_card[card_id] = key
+
+
+_CURRENT_CARD: list[str | None] = [None]
+
+
+def build(dry_run: bool = False, report: dict | None = None) -> int:
+    """report를 주면 정한 패치와 카드별 건너뜀 사유를 그 dict에 담습니다(저장은 dry_run과 같이 안 함)."""
     terms = load_terms()
     snapshot = json.loads((DATA / "catalog-snapshot.json").read_text(encoding="utf-8"))
     built = {c["id"]: c for c in apply_verified_rules(snapshot["cards"], include_plans=False)}
@@ -590,11 +608,12 @@ def build(dry_run: bool = False) -> int:
         (DATA / "verified-card-rules.json.gz").read_bytes()).decode()).get("patches", {}).items()
         if patch.get("rewardRates") or patch.get("spendingPlans")}
     patches: dict[str, dict] = {}
-    skipped = {}
+    skipped = SkipLog()
     made, examples = 0, []
 
     for card in terms.get("cards") or []:
         cid = card.get("cardId")
+        _CURRENT_CARD[0] = cid
         if not cid or cid not in built:
             continue
         db_card = built[cid]
@@ -710,6 +729,11 @@ def build(dry_run: bool = False) -> int:
         print(f"  건너뜀 {reason}: {n}장")
     print("  높은 순:", ", ".join(f"{n}({v}%)" for _, n, v, _, _ in sorted(examples, key=lambda x: -x[2])[:10]))
     print("  낮은 순:", ", ".join(f"{n}({v}%)" for _, n, v, _, _ in sorted(examples, key=lambda x: x[2])[:10]))
+    _CURRENT_CARD[0] = None
+    if report is not None:
+        report["patches"] = patches
+        report["skippedByCard"] = dict(skipped.by_card)
+        report["skippedCounts"] = dict(skipped)
     if dry_run:
         return 0
     out = {

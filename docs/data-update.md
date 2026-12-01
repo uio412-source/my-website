@@ -694,6 +694,7 @@ python3 tools/data/terms_to_rules.py --dry-run # 기계 변환 몇 장·어떤 �
 python3 tools/data/terms_to_rules.py           # terms-rules.json.gz 갱신(단순 비율 카드)
 python3 tools/data/terms_to_plans.py --dry-run # 혜택 표 → 배분 계획 미리보기(한도·건당·정액 카드)
 python3 tools/data/terms_to_plans.py           # terms-plans.json.gz 갱신
+python3 tools/data/terms_plans_diff.py --md docs/terms-plans-drift.md   # 전체 재생성하면 무엇이 달라지는지(저장 안 함)
 cd paymorevent && node scripts/label-audit.mjs # 화면 라벨·적용처·추상 문구·`?` 남은 카드 (실제 benefitRow)
 node scripts/label-audit.mjs --card samsung-aap1452 --all    # 카드 하나 · 문제 줄 전부
 ```
@@ -726,6 +727,7 @@ node scripts/label-audit.mjs --card samsung-aap1452 --all    # 카드 하나 · 
 - `월 20만원 이용금액까지 할인`처럼 **결제금액 한도**인 금액은 할인액으로 보지 않고 `이용금액 × 비율`을 월 한도로 바꿉니다.
 - **횟수는 `월 N회`를 먼저 읽습니다.** `통합 1일 1회·월 3회`는 **월 3회**입니다(앞의 '1일 1회'를 월 횟수로 읽으면 한도가 3분의 1로 줄어듭니다). `1회 이용금액 2만원 한도`처럼 **건(capScope 건) 한도**의 '1회 N원'은 결제금액 한도라서 비율을 곱해 건당 할인액으로 바꿉니다(10%×2만원=2,000원, 월 3회면 6,000원). 월 한도 줄의 '1회 N원까지'(할인액 한도일 수 있음)는 그대로 둡니다.
 - 결과는 `paymorevent/data/terms-plans.json.gz`이고, 빌드 때 손 검수 계획이 없는 카드에만 덮어씁니다(`scripts/verified-card-rules.mjs`). 만들어도 계산값이 20%를 넘거나 규칙이 하나도 안 남으면 그 카드는 넣지 않습니다.
+- **전체 재생성은 지금 안전하지 않습니다(2026-12-01).** 커밋된 계획은 마지막 전체 재생성 때의 코드·정리본 결과이고, 그 뒤 변환기가 통합 한도 근거(`sharedTiers`·`sharedCap`)·무실적·실적 기간 가드를 엄격하게 바꿔서 지금 코드로 다시 만들면 930장 → 600장, 화면 피킹률 1,153장 → 831장이 됩니다(2026-12-01 16:13 기준). 영향받은 카드만 패치로 바꾸고, 차이와 사유는 `python3 tools/data/terms_plans_diff.py --md docs/terms-plans-drift.md`로 남깁니다. 정리본이 통합 한도를 `sharedTiers`·`sharedCap`으로 적어 주면 빠지는 카드가 줄어듭니다.
 - 남은 미표시 카드(B1) 목록은 `picking_audit.py`로 확인하고, 마일리지·리터당·정액 위주 카드는 원문을 읽어 손으로 채웁니다.
 
 ### 새 카드 요율 모델을 넣는 길
