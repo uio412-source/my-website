@@ -535,7 +535,7 @@ def check_card_terms(doc: dict, where: str, p: Problems):
             continue
         for j, b in enumerate(bens):
             bw = f"{w} benefits[{j}]"
-            if not _keys(p, bw, b, {"label", "place", "value", "valueType"}, {"group", "minimumSpend", "tiers", "cap", "capScope", "shared", "limits", "conditions"}):
+            if not _keys(p, bw, b, {"label", "place", "value", "valueType"}, {"group", "minimumSpend", "tiers", "cap", "capScope", "shared", "sharedCap", "sharedTiers", "limits", "conditions"}):
                 continue
             if not _text(b.get("label"), 1, 20):
                 p.add(bw, "label은 구분 칸(20자 이내, 예: 커피·대중교통·해외)")
@@ -554,6 +554,20 @@ def check_card_terms(doc: dict, where: str, p: Problems):
                 p.add(bw, "tiers는 실적 구간별 한도 [{spend: 30만원 이상이면 300000, cap: 원}] 배열")
             if not _int_or_none(b.get("cap")):
                 p.add(bw, "cap은 한도 금액(원) 또는 null")
+            pool, pool_tiers = b.get("sharedCap"), b.get("sharedTiers")
+            if pool is not None or pool_tiers is not None:
+                if not b.get("shared"):
+                    p.add(bw, "통합 한도 금액에는 shared 그룹 이름 필요")
+                if pool is not None and (not _int_or_none(pool) or pool_tiers is not None):
+                    p.add(bw, "sharedCap은 월 통합 금액(원), sharedTiers와 동시에 사용 불가")
+                if pool_tiers is not None and (
+                    not isinstance(pool_tiers, list) or not pool_tiers
+                    or not all(isinstance(t, dict) and set(t) == {"spend", "cap"}
+                               and type(t["spend"]) is int and t["spend"] >= 0
+                               and type(t["cap"]) is int and t["cap"] >= 0 for t in pool_tiers)
+                    or len({t["spend"] for t in pool_tiers}) != len(pool_tiers)
+                ):
+                    p.add(bw, "sharedTiers는 중복 없는 실적별 월 통합 한도([{spend,cap}])")
             if "capScope" in b and b["capScope"] not in ("일", "월", "연", "건", None):
                 p.add(bw, "capScope는 일·월·연·건 또는 null")
             for k in ("shared", "limits"):

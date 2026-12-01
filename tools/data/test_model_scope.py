@@ -13,7 +13,7 @@ class ScopeTest(unittest.TestCase):
         rows = [{'label': label, 'valueType': '할인', 'value': '5%', 'shared': '쇼핑 공유',
                  'minimumSpend': 300000} for label in ('마트', '쇼핑')]
         self.assertIsNone(build_plan({'benefits': rows}, {}, 300000))
-        rows[1].update(cap=10000, capScope='월')
+        rows[1].update(sharedCap=10000, capScope='월')
         p = build_plan({'benefits': rows}, {}, 300000)
         self.assertEqual(p['groups'][0]['cap'], 10000)
         self.assertEqual(len(p['rules']), 2)

@@ -63,3 +63,14 @@ def auto_review_reason(card):
     if any(CONDITIONAL_REWARD.search(t) for t in term_text(card)):
         return "제휴 할인액·포인트 연동: 검증된 지출 모델 필요"
     return None
+
+
+def explicit_shared_cap(row, spend):
+    """Only fields naming the shared pool can supply its monthly limit."""
+    tiers = row.get("sharedTiers") or []
+    if tiers:
+        eligible = [t for t in tiers if t["spend"] <= spend]
+        if not eligible:
+            return None
+        return max(eligible, key=lambda t: t["spend"]).get("cap")
+    return row.get("sharedCap")

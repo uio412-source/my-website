@@ -42,7 +42,7 @@ DATA = ROOT / "paymorevent" / "data"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from picking_audit import RECURRING, apply_verified_rules, best, flat_place, picking_exclusion, picking_options  # noqa: E402
 from terms_to_rules import load_terms, same_card  # noqa: E402
-from qualification_period import auto_review_reason  # noqa: E402
+from qualification_period import auto_review_reason, explicit_shared_cap  # noqa: E402
 
 MONEY_TYPES = {"할인", "적립", "캐시백"}
 SUBSCRIPTION_RX = re.compile(r"넷플릭스|유튜브|티빙|왜치|디즈니|왓챠|멜론|FLO|스트리밍|OTT|구독|정기결제", re.I)
@@ -209,14 +209,14 @@ def benefit_rate(benefit: dict) -> tuple[float | None, str, int | None]:
 def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
     benefits = card.get("benefits") or []
     rules, skipped, shared_caps = [], [], {}
-    # A shared cap is not an individual purchase/benefit cap. A structured
-    # monthly amount must exist somewhere in the group before using it.
+    # Member-level cap/tiers, including per-booking amounts, cannot prove a shared pool.
+    evidence = {}
     for b in benefits:
         group = b.get("shared")
-        cap, available = tier_cap(b, spend)
-        if group and b.get("capScope") == "월" and available and cap is not None:
-            if not isinstance(b.get("minimumSpend"), (int, float)) or b["minimumSpend"] <= spend:
-                shared_caps[group] = min(cap, shared_caps.get(group, cap))
+        cap = explicit_shared_cap(b, spend)
+        if group and cap is not None and (b.get("minimumSpend") or 0) <= spend:
+            evidence.setdefault(group, set()).add(cap)
+    shared_caps = {group: next(iter(caps)) for group, caps in evidence.items() if len(caps) == 1}
     if any(b.get("shared") and b["shared"] not in shared_caps and b.get("valueType") in MONEY_TYPES
            and ((b.get("minimumSpend") or 0) <= spend) for b in benefits):
         return None  # don't publish a partial plan as a maximum when a live group has no bound
@@ -575,7 +575,7 @@ def build(dry_run: bool = False) -> int:
             continue
         spends = {base_spend}
         for b in card.get("benefits") or []:
-            for t in b.get("tiers") or []:
+            for t in (b.get("tiers") or []) + (b.get("sharedTiers") or []):
                 if isinstance(t.get("spend"), (int, float)) and 0 < t["spend"] <= 2_000_000:
                     spends.add(int(t["spend"]))
         tiers = sorted(s for s in spends if s >= base_spend)[:3] or [base_spend]
