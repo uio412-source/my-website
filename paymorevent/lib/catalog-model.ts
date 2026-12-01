@@ -50,10 +50,13 @@ export function flatCouponPercent(label?:string,note?:string){
  return a&&b&&wonNumber(b[1])>0?wonNumber(a[1])/wonNumber(b[1])*100:null;
 }
 /** 쿠폰으로 주는 % 할인·현장할인형 (Ahn 결정 2026-12-01 17:01, docs/data-update.md 14장). picking_audit.py 와 같은 식.
- * e쿠폰·할인쿠폰·모바일쿠폰처럼 받아 써야 하는 할인과 매장 '현장할인'은 피킹률에서 뺍니다. 청구할인과 헷갈리지 않게 '현장할인' 표기만 봅니다. */
-const ONSITE_DISCOUNT=/현장\s*(?:즉시\s*)?할인/;
+ * 쿠폰과 명시된 매장 즉시 할인만 제외합니다. 현장결제라는 채널 조건 자체는 할인 방식이 아닙니다. */
+const ONSITE_DISCOUNT=/현장\s*(?:(?:에서|\(\s*즉시\s*\))\s*)?(?:즉시\s*)?(?:(?:최대\s*)?[\d,.]+\s*(?:%|(?:만\s*|천\s*)?원)\s*)?할인|현장\s*(?:결제|제시)\s*시\s*즉시\s*(?:[\d,.]+\s*%\s*)?할인/;
 const COUPON_FORM=/(?:[eE]\s*-?\s*|전자\s*(?:할인\s*)?|모바일\s*|할인\s*|전용\s*|에누리\s*)쿠폰|쿠폰\s*\d*\s*(?:매|장)|(?:매|장)\s*(?:[eE]\s*-?\s*)?쿠폰|쿠폰\s*(?:발행|발급|지급|제공|다운|등록)/;
-const CLAUSE_SKIP=/제외|청구\s*할인|중복\s*적용/;
+const CLAUSE_SKIP=/제외|(?:청구|결제일)\s*할인|중복\s*적용/;
+// A local restriction (e.g. '일부 매장 제외') does not negate the discount itself.
+const localRestriction=/\([^()]*?(?:매장|품목|지점|상품|브랜드)\s*제외\s*\)/g;
+const isOnsite=(clause:string)=>ONSITE_DISCOUNT.test(clause)&&!CLAUSE_SKIP.test(clause.replace(localRestriction,''));
 /** 면세점 할인 (Ahn 결정 2026-12-01 17:12 '면세점 할인도 빼'). 모든 카드사 공통, picking_audit.py duty_free_place()와 같은 식.
  * 혜택 이름·적용처의 업종 조각이 모두 면세점(또는 면세점 운영사 이름)일 때만 빼고 '해외·면세점'처럼 섞인 줄은 남깁니다. */
 const DUTY_FREE=/면세/;
@@ -66,13 +69,12 @@ function dutyFreePlace(text:string){
 }
 function couponOnsite(label?:string,note?:string,summary=false):string|null{
  const main=label??'';
- if(main.includes('쿠폰'))return '쿠폰형 할인(e쿠폰 등)';
- if(ONSITE_DISCOUNT.test(main)&&!CLAUSE_SKIP.test(main))return '현장할인형';
+ if(main.includes('쿠폰')&&!CLAUSE_SKIP.test(main.replace(localRestriction,'')))return '쿠폰형 할인(e쿠폰 등)';
+ if(isOnsite(main))return '현장할인형';
  if(summary)return null;
  for(const clause of (note??'').split(/[/;]/)){
-  if(CLAUSE_SKIP.test(clause))continue;
-  if(COUPON_FORM.test(clause))return '쿠폰형 할인(e쿠폰 등)';
-  if(ONSITE_DISCOUNT.test(clause))return '현장할인형';
+  if(isOnsite(clause))return '현장할인형';
+  if(!CLAUSE_SKIP.test(clause)&&COUPON_FORM.test(clause))return '쿠폰형 할인(e쿠폰 등)';
  }
  return null;
 }
@@ -106,11 +108,14 @@ export function pickingExclusion(label?:string,scope?:string,note?:string,overri
 }
 const rateOut=(r:RewardRate)=>pickingExclusion(r.label,r.serviceTitle,r.note,r.pickingExclude);
 const ruleOut=(r:{label:string;note?:string;pickingExclude?:string|false})=>pickingExclusion(r.label,undefined,r.note,r.pickingExclude);
+const componentOut=(p:NonNullable<PickingScenario['components']>[number])=>pickingExclusion(p.label,undefined,undefined,p.pickingExclude);
 const scenarioOut=(s:PickingScenario)=>pickingExclusion(s.label,s.benefitScope,(s.components??[]).map(p=>p.label).join(' / '),s.pickingExclude,true);
 /** 손 검수 시나리오의 구성 항목 중 정액·입장형(예: taptap O의 '영화' 1만원)은 합계에서 뺍니다. */
 function withoutFlatParts(s:PickingScenario):PickingScenario{
- const out=(s.components??[]).filter(p=>pickingExclusion(p.label));
- if(!out.length||s.monthlyBenefit===null)return s;
+ const out=(s.components??[]).filter(componentOut);
+ if(!out.length)return s;
+ // A standalone unit rate cannot be split by subtracting a cash component.
+ if(s.calculation==='unit-rate'||s.monthlyBenefit===null)return {...s,verified:false};
  const cut=out.reduce((n,p)=>n+p.amount,0),rest=s.monthlyBenefit-cut;
  return {...s,monthlyBenefit:rest>0?rest:null,components:s.components!.filter(p=>!out.includes(p)),excluded:[...(s.excluded??[]),...out.map(p=>p.label)],
   assumptions:[`정액·입장형인 ${out.map(p=>p.label).join(', ')}(${wonText(cut)})은 계산에서 뺐어요.`,...s.assumptions]};
@@ -124,13 +129,14 @@ const wonText=(n:number)=>Math.round(n).toLocaleString('ko-KR')+'원';
 function rateCap(r:RewardRate){return r.monthlyCapUnits!==undefined?r.monthlyCapUnits*r.unitValue:r.monthlyCapValue;}
 /** 피킹률에서 뺀 혜택 이름 (화면 안내용) */
 export function pickingExcluded(c:Card){
- const names=[...(c.pickingScenarios??[]).filter(scenarioOut).map(s=>s.benefitScope||s.label),...(c.pickingScenarios??[]).filter(s=>!scenarioOut(s)).flatMap(s=>(s.components??[]).filter(p=>pickingExclusion(p.label)).map(p=>p.label)),...(c.spendingPlans??[]).flatMap(p=>p.rules.filter(ruleOut).map(r=>r.label)),...(c.rewardRates??[]).filter(r=>r.verified&&rateOut(r)).map(r=>r.label)];
+ const names=[...(c.pickingScenarios??[]).filter(scenarioOut).map(s=>s.benefitScope||s.label),...(c.pickingScenarios??[]).filter(s=>!scenarioOut(s)).flatMap(s=>(s.components??[]).filter(componentOut).map(p=>p.label)),...(c.spendingPlans??[]).flatMap(p=>p.rules.filter(ruleOut).map(r=>r.label)),...(c.rewardRates??[]).filter(r=>r.verified&&rateOut(r)).map(r=>r.label)];
  return [...new Set(names.filter(Boolean))];
 }
 /** 혜택 표 한 줄이 피킹률에서 빠지는 혜택인지 (표에는 그대로 보이고 '피킹률 제외'만 붙음) */
-export function benefitRowExcluded(r:{label:string;place?:string}){
+export function benefitRowExcluded(r:{label:string;place?:string;name?:string;group?:string|null;value?:{main:string;sub:string};extras?:string[];lines?:string[]}){
  // 표 한 줄에는 금액 형태(정액·무료)만으로 붙이지 않습니다. 라운지·무이자할부처럼 원래 피킹률 밖인 줄까지 표시되기 때문.
- return flatPlace(r.label)||(!!r.place&&flatPlace(r.place));
+ return flatPlace(r.label)||!!r.place&&flatPlace(r.place)||dutyFreePlace(r.label)||dutyFreePlace(r.place??'')
+  ||!!couponOnsite([r.name??r.label,r.value?.main,r.value?.sub].filter(Boolean).join(' '),[r.place,r.group,...(r.extras??[]),...(r.lines??[])].filter(Boolean).join(' / '));
 }
 export function pickingOptions(c:Card){
  c=applyRewardValuations(c);

@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from picking_audit import (CARD_DATA, apply_verified_rules, load, rate_out, rule_out, same_benefit,  # noqa: E402
+from picking_audit import (CARD_DATA, apply_verified_rules, component_out, load, rate_out, rule_out, same_benefit,  # noqa: E402
                            scenario_out, terms_coupon_onsite)
 
 
@@ -76,6 +76,8 @@ def main() -> int:
                      if same_benefit(r.get("label") or "", name) and not rule_out(r)]
             live += [s for s in card.get("pickingScenarios") or []
                      if (s.get("benefitScope") == name or same_benefit(s.get("label") or "", name)) and not scenario_out(s)]
+            live += [p for s in card.get("pickingScenarios") or [] if not scenario_out(s)
+                     for p in s.get("components") or [] if same_benefit(p.get("label") or "", name) and not component_out(p)]
             kept = [x for x in live if x.get("pickingExclude") is False]
             if kept:
                 ambiguous.append({"card": cid, "label": name, "why": "손 검수에서 pickingExclude:false(남김)"})

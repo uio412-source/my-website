@@ -269,6 +269,21 @@ class CouponOnsiteTest(unittest.TestCase):
         self.assertIsNone(picking_exclusion("편의점", note="편의점 오프라인 현장결제 5%, 건당 1만원 이상"))
         self.assertIsNone(picking_exclusion("NH pay 국내 온라인", note="상품권(모바일상품권/쿠폰 포함) 구매는 적립 제외"))
 
+    def test_onsite_wording_preserves_separate_statement_discount(self):
+        from picking_audit import picking_exclusion
+        for text in ("현장(즉시)할인", "현장에서 5% 할인", "현장 결제 시 즉시 10% 할인", "현장할인(일부 매장 제외)"):
+            self.assertEqual(picking_exclusion("가맹점", note=text), "현장할인형")
+        for text in ("현장할인 적용 후 결제일 할인", "현장결제에 한해 5% 할인", "현장할인 대상 제외"):
+            self.assertIsNone(picking_exclusion("가맹점", note=text))
+
+    def test_terms_amount_removed_without_removing_statement_discount(self):
+        from picking_audit import mark_terms_exclusion
+        card = {"pickingScenarios":[{"label":"합산", "calculation":"tier-cap", "basis":"minimum-tier",
+            "verified":True, "maximumVerified":True, "totalSpend":400000, "minimumEligibleSpend":300000,
+            "monthlyBenefit":20000, "components":[{"label":"제휴점","amount":15000},{"label":"청구할인","amount":5000}]}]}
+        fixed = mark_terms_exclusion(card, "제휴점", "현장할인형")
+        self.assertAlmostEqual(picking_options(fixed)[0]["value"], 1.25)
+
     def test_terms_line(self):
         from picking_audit import terms_coupon_onsite
         lotte = {"label": "롯데백화점", "value": "5%", "valueType": "할인", "place": "롯데백화점 전점",

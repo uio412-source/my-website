@@ -23,7 +23,7 @@ import {nameAndValue} from '@/components/event-row';
 const MARK = {allowed: ['✓', 'ok', '인정'], excluded: ['✕', 'no', '제외'], unknown: ['?', 'na', '미확인'], na: ['–', 'na', '해당 없음']} as const;
 
 /** 카드사 상품설명서처럼: 구분 | 적용처 | 혜택 | 한도. 묶음([일상] 등)은 가로 머리줄, 통합 한도는 세로로 합친 칸 */
-function BenefitGrid({rows, common, extra, narrow, markExcluded = false}: {rows: BenefitRow[]; common: string | null; extra: ReactNode; narrow: boolean; markExcluded?: boolean}) {
+function BenefitGrid({rows, common, extra, narrow, markExcluded = true}: {rows: BenefitRow[]; common: string | null; extra: ReactNode; narrow: boolean; markExcluded?: boolean}) {
   const groups: {name: string | null; rows: BenefitRow[]}[] = [];
   for (const r of rows) { const last = groups[groups.length - 1]; if (last && last.name === r.group) last.rows.push(r); else groups.push({name: r.group, rows: [r]}); }
   // 세로로 합친 한도 칸(span)에는 묶음 공통 한도만, 줄마다 다른 조건(횟수·건당 최소)은 그 줄의 구분·적용처 칸에
@@ -51,7 +51,7 @@ function BenefitGrid({rows, common, extra, narrow, markExcluded = false}: {rows:
     </Fragment>)}{extra}</tbody>
   </table>;
   function cells(r: BenefitRow, withLimit: boolean, span = 1, inSpan = false) {
-    const own = <>{inSpan && r.extras.length ? <small className="cd-g-place">{r.extras.join(' · ')}</small> : null}{markExcluded && benefitRowExcluded(r) ? <small className="cd-g-ex" title="건당 정액·입장형 혜택은 피킹률 계산에서 뺍니다">피킹률 제외</small> : null}</>;
+    const own = <>{inSpan && r.extras.length ? <small className="cd-g-place">{r.extras.join(' · ')}</small> : null}{markExcluded && benefitRowExcluded(r) ? <small className="cd-g-ex" title="현장할인·쿠폰·건당 정액·입장형 등은 혜택 안내에 남기고 피킹률에서는 뺍니다">피킹률 제외</small> : null}</>;
     return <>
       {narrow ? <th scope="row" className="wide">{r.label}{r.place && <small className="cd-g-place">{r.place}</small>}{own}</th>
         : r.place ? <><th scope="row">{r.label}</th><td>{r.place}{own}</td></> : <th scope="row" colSpan={2} className="wide">{r.label}{own}</th>}
@@ -152,7 +152,7 @@ function Calculator({picks, card}: {picks: ReturnType<typeof pickingOptions>; ca
         <tr className="cd-calc-net"><th scope="row">1년 남는 돈</th><td className="cd-t-num"><b className={net >= 0 ? 'plus' : 'minus'}>{signedWon(net)}</b></td></tr>
       </tbody>
     </table>
-    <p className="cd-foot">한 달 {won(spend)}을 혜택 한도에 맞춰 나눠 쓸 때 받을 수 있는 최대치예요. 바우처·라운지 같은 서비스는 뺐어요.</p>
+    <p className="cd-foot">한 달 {won(spend)}을 혜택 한도에 맞춰 나눠 쓸 때 받을 수 있는 최대치예요. 현장할인·쿠폰과 바우처·라운지 같은 서비스는 뺐어요.</p>
   </section>;
 }
 
@@ -265,7 +265,7 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
 
     <section className="cd-sec">
       <h2>혜택<small>{allRows.length}</small></h2>
-      {allRows.length ? <BenefitGrid rows={rows} common={common} narrow={narrow} markExcluded={picks.length > 0} extra={<>
+      {allRows.length ? <BenefitGrid rows={rows} common={common} narrow={narrow} extra={<>
           {services.map(s => <tr key={s.id}>
             <th scope="row" colSpan={narrow ? 1 : 2} className="wide">{s.title}</th>
             <td className="cd-g-val"><b>{s.benefitMode === 'discount' ? '할인' : s.benefitMode === 'paid' ? '유료' : '무료'}</b></td>
