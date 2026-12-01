@@ -1,7 +1,7 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-12-01T19:30:00+09:00",
+  "updatedAt": "2026-12-01T17:35:00+09:00",
   "lock": null,
   "runs": [
     {
@@ -235,7 +235,7 @@
       "queueKeys": []
     },
     {
-      "at": "2026-12-01T19:30:00+09:00",
+      "at": "2026-12-01T17:35:00+09:00",
       "kind": "audit",
       "pr": 741,
       "summary": "Ahn 17:08 롯데카드 143장 전수 점검 + 17:12 면세점 할인 제외. 공식 상품 페이지·상품설명서·공지로 대조: 연회비 금액·브랜드 오기 12장(16장 정정), 브랜드 누락 61장(목록), 정리본 없음 11장, 문서 개정 10장, 혜택 구조 수정 9장(LOCA 100 Life·LIKIT·Shopping·Coffee·BUSAN·Auto·비즈니스 체크·The CJ·Monaco), 규칙 3장(LOCA MONEY·비즈니스 특별 2% 대출 조건, 쌍용 AUTO 생어거스틴). 면세점 할인 전 카드사 제외(duty_free_place ↔ dutyFreePlace), 생어거스틴 지정 외식 추가. 롯데 5% 이상 8→1장(The CJ, 원문대로), 전체 5% 초과 20→20, 피킹률 카드 1,149→1,146. inbox는 #742(자동 머지). 보고서 docs/lotte-audit-2026-12-01.md",

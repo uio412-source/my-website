@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-01 17:33 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-01 17:44 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,8 @@ _자동 생성 2026-12-01 17:33 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#742](https://github.com/uio412-source/my-website/pull/742) | Grok | data(lotte): Grok 롯데카드 전수 점검 정리본·발급 중단 (2026-12-01) | 2026-12-01 17:43 | 2파일 · data/inbox/card-products 1 · data/inbox/c… | 머지 |
+| [#741](https://github.com/uio412-source/my-website/pull/741) | Grok | fix(cards): 롯데카드 143장 전수 점검 + 면세점 할인 피킹률 제외 | 2026-12-01 17:34 | 12파일 · paymorevent/ 4 · docs/ 3 · data/ 2 외 2곳 | 머지 |
 | [#740](https://github.com/uio412-source/my-website/pull/740) | ChatGPT | fix(cards): 독립 검수로 NH zgm living·CLUB SK 피킹률 정정 | 2026-12-01 17:17 | 8파일 · paymorevent/ 3 · docs/ 2 · tools/data 2 외… | 머지 |
 | [#739](https://github.com/uio412-source/my-website/pull/739) | Grok | 피킹률: 쿠폰형 % 할인·현장할인형 제외 + 카카오뱅크 롯데 터치카드 부가카드 정리 | 2026-12-01 17:11 | 15파일 · tools/data 5 · paymorevent/ 4 · docs/ 3 … | 머지 |
 | [#738](https://github.com/uio412-source/my-website/pull/738) | ChatGPT | feat(cards): 카드 목록에 커뮤니티 추천카드 배지 추가 | 2026-12-01 17:03 | 4파일 · paymorevent/ 3 · docs/ 1 | 머지 |
@@ -59,8 +61,6 @@ _자동 생성 2026-12-01 17:33 KST · `python tools/data/agent_sync.py` · 기�
 | [#719](https://github.com/uio412-source/my-website/pull/719) | Pickle | fix(cards): '최대 N원'을 최저 실적 구간에 붙이던 피킹률 사고 수정 (이마트 신한카드 12.5… | 2026-12-01 08:29 | 10파일 · docs/ 3 · paymorevent/ 3 · tools/data 3 … | 머지 |
 | [#718](https://github.com/uio412-source/my-website/pull/718) | Grok | feat(cards): 피킹률 둘째 달 기준(혜택 결제 실적 제외) + 쿠폰형 전부 제외 + zgm liv… | 2026-12-01 08:26 | 17파일 · paymorevent/ 7 · docs/ 4 · tools/data 3 … | 머지 |
 | [#717](https://github.com/uio412-source/my-website/pull/717) | Pickle | chore(sync): 2026-12-01 Pickle 수집·검수 기록·현황판 갱신 | 2026-12-01 08:17 | 3파일 · data/ 2 · docs/ 1 | 머지 |
-| [#716](https://github.com/uio412-source/my-website/pull/716) | Pickle | chore(sync): 2026-12-01 Pickle 수집·검수 기록·대기열 갱신 | 2026-12-01 08:15 | 4파일 · data/ 3 · docs/ 1 | 닫힘 |
-| [#715](https://github.com/uio412-source/my-website/pull/715) | Grok | feat(cards): 정리본 적용처 기반 정액·입장형 제외 + 피킹률 전수 검수 리포트 (Grok · A… | 2026-12-01 08:14 | 15파일 · docs/ 4 · tools/data 4 · data/ 3 외 2곳 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -74,8 +74,6 @@ _지금 잠근 영역이 없습니다._
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#742](https://github.com/uio412-source/my-website/pull/742) | Grok | `ai/chatgpt/data-2026-12-01-grok-l…` | 2026-12-01 17:32 | 2파일 · data/inbox/card-products 1 · data… | data(lotte): Grok 롯데카드 전수 점검 정리본·발급 중단 (2026-12-0… |
-| [#741](https://github.com/uio412-source/my-website/pull/741) (초안) | Grok | `ai/grok/lotte-audit-2026-12-01` | 2026-12-01 17:20 | 1파일 · data/ 1 | 롯데카드 전수 점검 + 면세점 할인 피킹률 제외 (Grok · Ahn 12/01 17:0… |
 | [#734](https://github.com/uio412-source/my-website/pull/734) | ChatGPT | `ai/chatgpt/fix-issuance-december-…` | 2026-12-01 16:01 | 7파일 · paymorevent/ 5 · tools/data 2 | fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
 | [#688](https://github.com/uio412-source/my-website/pull/688) | ChatGPT | `ai/chatgpt/fix-generated-picking-…` | 2026-11-30 13:08 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호 |
@@ -105,7 +103,7 @@ _지금 잠근 영역이 없습니다._
 | ChatGPT | `data/agent-notes/chatgpt.json` | #740 fix(cards): 독립 검수로 NH zgm living·… | 2026-12-01 17:17 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
 | Pickle | `data/agent-notes/pickle.json` | #735 docs(picking): terms-plans 재생성 차이… | 2026-12-01 16:14 | 193건 |
-| Grok | `data/agent-notes/grok.json` | #739 피킹률: 쿠폰형 % 할인·현장할인형 제외 + 카카오뱅크 롯데… | 2026-12-01 17:11 | 46건 |
+| Grok | `data/agent-notes/grok.json` | #742 data(lotte): Grok 롯데카드 전수 점검 정리본·… | 2026-12-01 17:43 | 46건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
