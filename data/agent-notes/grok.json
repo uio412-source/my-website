@@ -1,12 +1,8 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-12-02T07:56:00+09:00",
-  "lock": {
-    "area": "신한 Ahn 결정 반영(아모레퍼시픽·모바일 Tmoney·B.Big·Splendor Plus, picking-review)",
-    "branch": "ai/grok/shinhan-decisions-2026-12-02",
-    "since": "2026-12-02T07:56:00+09:00"
-  },
+  "updatedAt": "2026-12-02T08:00:00+09:00",
+  "lock": null,
   "runs": [
     {
       "at": "2026-11-29T15:20:19+09:00",
@@ -264,6 +260,18 @@
       "kind": "collect",
       "pr": 756,
       "summary": "일일 수집: KB 이벤트 11건·농협 12월 6건(card-events), 신한 신규 발급 중단 6장 card-terms(discontinued). 네이버페이·카카오페이 신규 0(Pickle 12-01 파일과 동일). 대기열 todo 22장은 이전 막힘 사유 그대로라 0장 처리.",
+      "queueKeys": []
+    },
+    {
+      "at": "2026-12-02T08:00:00+09:00",
+      "kind": "audit",
+      "pr": 759,
+      "summary": "신한 대조 남은 결정(Ahn 2026-12-02) 반영. 아모레퍼시픽 뷰티포인트 12% 인정·적립 결제 실적 포함(5.00→9.67, benefitSpendIncluded). 모바일 Tmoney App 20%만 실적 포함(2.67→2.86). B.Big 2종 버스·지하철 일 정액(200/400/600원·30일)을 피킹률에 포함(1.43→3.38). 노란우산 3.33·S-Line 1.79 유지(추가 적립 제외, 특별적립은 50만 구간만). Splendor Plus 최저 연회비 모바일 전용 2.2만 원(DB 이미 동일, 피킹 2.00 유지). 보고서 docs/shinhan-audit-2026-12-02.md 8장. terms-plans 재생성 안 함. unittest 72 OK, picking_audit A3 28→30(아모레 30만 9.67·50만 6.20 공식 한도).",
+      "picking": {
+        "checked": 1579,
+        "newIssues": 0,
+        "note": "A3 28→30(아모레퍼시픽 30만 9.67%·50만 6.20% 공식 한도 근거). A8 0 유지."
+      },
       "queueKeys": []
     }
   ],
