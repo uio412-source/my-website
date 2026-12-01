@@ -31,7 +31,7 @@ export const NICHE_PICKING=/놀이공원|테마파크|에버랜드|롯데월드|
  *    혜택 이름의 업종이 모두 이 목록일 때만 뺍니다('통신·영화 5%'처럼 일상 업종과 묶인 요율은 남김).
  * ② 형태: 무료·동반·1+1·바우처·웰컴, 연 n회, 건당 정액(쿠폰형)은 비율과 관계없이 모두(Ahn 결정 2026-12-01 08:17).
  *    단 통신·보험·렌탈·구독·교통·공과금처럼 매달 같은 금액이 청구되는 자동납부 정액은 남깁니다. */
-export const FLAT_PLACE=/패밀리\s*레스토랑|아웃백|빕스|VIPS|애슐리|CJ\s*(?:외식|푸드빌)|더\s*플레이스|매드포갈릭|온더보더|계절밥상|TGI|베니건스|토니로마스|(?:특급\s*호텔|공항)\s*(?:레스토랑|뷔페|다이닝)|영화|극장|CGV|메가\s*박스|롯데\s*시네마|씨네|시네마|전시|키즈\s*(?:파크|카페)|아쿠아|수족관|키자니아|찜질|사우나/i;
+export const FLAT_PLACE=/패밀리\s*레스토랑|아웃백|빕스|VIPS|애슐리|CJ\s*(?:외식|푸드빌)|더\s*플레이스|매드포갈릭|온더보더|계절밥상|생어거스틴|TGI|베니건스|토니로마스|(?:특급\s*호텔|공항)\s*(?:레스토랑|뷔페|다이닝)|영화|극장|CGV|메가\s*박스|롯데\s*시네마|씨네|시네마|전시|키즈\s*(?:파크|카페)|아쿠아|수족관|키자니아|찜질|사우나/i;
 const GENERIC_AREA=/외식|문화|여가|놀이|엔터/;
 /** 연 1~2회만 제공하는 부가 혜택 (Ahn 결정 2026-12-01, docs/data-update.md 14장).
  * 생일·기념일 이벤트, 연간 바우처·기프트, 연 1~2회 무료입장처럼 1년에 한두 번 나오는 혜택은
@@ -54,6 +54,16 @@ export function flatCouponPercent(label?:string,note?:string){
 const ONSITE_DISCOUNT=/현장\s*(?:즉시\s*)?할인/;
 const COUPON_FORM=/(?:[eE]\s*-?\s*|전자\s*(?:할인\s*)?|모바일\s*|할인\s*|전용\s*|에누리\s*)쿠폰|쿠폰\s*\d*\s*(?:매|장)|(?:매|장)\s*(?:[eE]\s*-?\s*)?쿠폰|쿠폰\s*(?:발행|발급|지급|제공|다운|등록)/;
 const CLAUSE_SKIP=/제외|청구\s*할인|중복\s*적용/;
+/** 면세점 할인 (Ahn 결정 2026-12-01 17:12 '면세점 할인도 빼'). 모든 카드사 공통, picking_audit.py duty_free_place()와 같은 식.
+ * 혜택 이름·적용처의 업종 조각이 모두 면세점(또는 면세점 운영사 이름)일 때만 빼고 '해외·면세점'처럼 섞인 줄은 남깁니다. */
+const DUTY_FREE=/면세/;
+const DUTY_FREE_BRAND=/^(?:롯데|신라(?:\s*아이파크)?|신세계|현대(?:백화점)?|동화|HDC|SM|그랜드|JDC|제주|부산|인천\s*공항|공항|시내|출국장|인터넷)$/;
+const DUTY_FREE_SKIP=/^(?:오프라인|온라인|인터넷|매장|일부\s*품목\s*제외|\d+)$/;
+function dutyFreePlace(text:string){
+ if(!text||!DUTY_FREE.test(text))return false;
+ const parts=text.replace(RATE_WORDS,' ').split(/[·,/&]|\s및\s/).map(s=>s.trim()).filter(s=>s&&!DUTY_FREE_SKIP.test(s));
+ return parts.length>0&&parts.every(s=>DUTY_FREE.test(s)||DUTY_FREE_BRAND.test(s));
+}
 function couponOnsite(label?:string,note?:string,summary=false):string|null{
  const main=label??'';
  if(main.includes('쿠폰'))return '쿠폰형 할인(e쿠폰 등)';
@@ -79,6 +89,7 @@ export function pickingExclusion(label?:string,scope?:string,note?:string,overri
  if(typeof override==='string'&&override)return override;
  const main=[label,scope].filter(Boolean).join(' ');
  if(NICHE_PICKING.test(main))return '이용률 낮은 업종';
+ if(dutyFreePlace(label??'')||(scope&&dutyFreePlace(scope)))return '면세점 할인';
  if(flatPlace(label??'')||(scope&&flatPlace(scope)))return '정액·입장형 업종';
  const head=(note??'').split(/[/;]/)[0];
  if(GENERIC_AREA.test(main)&&flatPlace(head))return '정액·입장형 업종';

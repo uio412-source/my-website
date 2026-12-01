@@ -222,6 +222,18 @@ class MonthlyFlatNotCouponTest(unittest.TestCase):
         best, = picking_options({"spendingPlans": [plan]})
         self.assertAlmostEqual(best["value"], 1.0)  # 1만원 ÷ (실적 50만 + 할인 대상 50만)
 
+    def test_duty_free_only_is_out(self):
+        from picking_audit import duty_free_place, picking_exclusion
+        for label in ["면세점", "롯데면세점", "JDC 면세점 8%", "온라인 면세점 5%", "국내 면세점 10%", "롯데·신라 면세점", "면세점 할인 5%"]:
+            self.assertTrue(duty_free_place(label), label)
+            self.assertEqual(picking_exclusion(label), "면세점 할인", label)
+        for label in ["백화점·면세점", "쇼핑", "롯데백화점", "공항 라운지"]:
+            self.assertFalse(duty_free_place(label), label)
+
+    def test_saint_augustin_is_named_restaurant(self):
+        from picking_audit import picking_exclusion
+        self.assertIsNotNone(picking_exclusion("생어거스틴"))
+
     def test_per_transaction_coupon_still_out(self):
         from terms_to_plans import build_plan
         card = {"benefits": [{"label": "주유", "valueType": "할인", "value": "3,000원", "limits": "건당 3만원 이상",
