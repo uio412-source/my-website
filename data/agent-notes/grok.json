@@ -223,7 +223,7 @@
     {
       "at": "2026-12-01T16:30:00+09:00",
       "kind": "rules",
-      "pr": null,
+      "pr": 733,
       "summary": "Ahn 15:47 '피킹률 오류' 점검: #712~#722 전후 1,579장 Python·화면(목록·상세) 재계산 비교. 내 회귀 1건 — #718 쿠폰형 전부 제외(FLAT_COUPON_PERCENT=0)가 변환기의 'N원 ÷ 최소 결제 <전월실적>' note를 건당 쿠폰으로 읽어 월 정액을 뺌. terms_to_plans monthly_flat()·min_payment 전월실적 무시로 수정, 영향 카드만 terms-plans 반영: 에스원 안심 신한 없음→1.0%, LG BEST SHOP 486 없음→1.1%, 갤러리아 Platinum 우리 3.75→2.51%('전월 50만원 이상'을 건당 50만원×3회로 읽던 오독). tests 48 OK, 목록·Python 차이 0. 참고: HEAD terms-plans는 #731 코드로 재생성하면 78장이 바뀜(Pickle 담당, 손대지 않음)",
       "queueKeys": []
     }
