@@ -538,6 +538,16 @@ Deal 핫딜알림은 카드/여행 대기열과 별개입니다. Grok 담당 수
 
 | PDF 글자가 깨질 때(신한 국제브랜드 안내 등) | pypdf로 뽑으면 글리프 매핑이 없어 글자가 깨집니다. **PyMuPDF**로 다시 뽑으면 같은 PDF가 정상 추출됩니다: `python3 -c "import pymupdf;d=pymupdf.open('x.pdf');print(''.join(p.get_text() for p in d))"` (예: 신한 `MO_26_00794_amex_platinum_1_bestt.pdf` 8쪽 전부 정상). 표가 이미지인 PDF(KB 상품설명서 등)는 `page.get_pixmap(dpi=140).save(...)`로 페이지를 PNG로 렌더해 눈으로 판독합니다 | 카드사 PDF의 `심의필` 날짜를 `docDate`로 쓰고, 호텔 목록은 안내문 표기 그대로. 렌더 판독 시 텍스트가 0~50자뿐인 PDF는 대부분 표가 이미지입니다 |
 
+**2026-12-02 확인한 경로·주의 (Pickle)**
+
+| 대상 | 방법 | 주의 |
+|---|---|---|
+| BC카드 브랜드(선택) 서비스 안내장 | `https://www.bccard.com/down/individual/customer/<번호>_<상품>_<YYMMDD>_brand_choice.pdf` · `…_brand_basic.pdf` (예: `46_platinum_261023_brand_choice.pdf` = 플래티늄 선택서비스, `60_eplatinum_260101_brand_basic.pdf` = e-플래티늄 기본서비스) | PDF 마지막 장의 **여신금융협회 심의필 번호·날짜**를 `docDate`로 씁니다(46_platinum은 2026-C1a-15783 · 2026-10-19). 파일명 날짜(261023)와 심의필 날짜가 다를 수 있습니다. BC 브랜드 페이지(`ContentsLinkActn.do?pgm_id=vip0162`=VISA·`vip0163`=MASTER)는 본문을 스크립트로 그려 셸에서 등급 표가 오지 않으므로 PDF를 직접 받습니다 |
+| NH농협 국제브랜드 2026년판 | `card.nonghyup.com/file/ebank/form/pdf/<등급>.pdf` | 2026-12-02 확인: `VISA_Platinum_260101`·`VISA_Signature_260101`·`Mastercard_WorldElite_260101`·`Mastercard_Titanium_260101`·`UnionPay_Diamond_260101` 모두 302(없음), `VISA_Platinum_251001`만 200. 2025년판으로 남은 5개 프로그램은 2026년판 주소를 카드 상세의 '채움특별서비스(해외브랜드)' 링크에서 찾아 교체해야 합니다 |
+| 호텔 이름이 안 맞을 때 | `inbox.py merge` 로그의 "발레파킹: 서울 호텔 이름을 hotels/valet.json에서 못 찾음" 목록을 확인 | 카드사 안내문은 같은 호텔을 `르 메르디앙/르 메리디앙`, `앰배서더/앰버서더`, `앤/&`로 섞어 씁니다. **호텔 이름을 고치지 말고 `hotels/valet.json`의 `aliases`에 안내문 표기를 추가**합니다. 서울 밖 호텔(예: 호텔 오노마·대전)은 발레파킹 화면 대상이 아니라 실패가 아닙니다 |
+
+- **2026-12-02 막힌 곳**: NH 2026년판 브랜드 PDF(위), BC 인피니트·시그니처·다이아몬드 안내장. BC 브랜드 페이지 본문은 스크립트 렌더라 등급 표를 셸에서 읽지 못합니다.
+
 - **2026-12-01 막힌 곳**: Marriott `offers.mi`는 국내 패키지·상시 안내만(`/offers/promotions/` 403, `/loyalty/promotions.mi` 404), IHG `content/kr/ko/offers`는 기간 없는 상시 콘텐츠만, 에어부산 `airbusan.com`·신세계면세점 `ssgdfs.com`·현대면세점 `hddfs.com`은 403·406·404, 인천공항 `ap/ko/evnt/evntList.do`는 메인 리다이렉트. 신한카드 목록(`MOBFW11011C02.shc`)은 `{{=$data…}}` 템플릿+AJAX, 삼성카드 목록(`UHPPBE1403M0.jsp`)은 500 오류로 목록 파싱이 안 됩니다.
 
 - **같은 행사를 다른 제목으로 다시 담지 않습니다.** 합치기는 `id` → 정규화 제목 → 상세 URL 순으로 보는데, 제목이 조금만 달라도 새 행이 남습니다(2026-11-30 기준 같은 상세 URL에 최대 130행, 하나·롯데·KB에서 중복 확인). 행사 번호·이벤트 코드가 있으면 그 값을 `id`에 넣어 같은 행사는 항상 같은 `id`를 씁니다.
