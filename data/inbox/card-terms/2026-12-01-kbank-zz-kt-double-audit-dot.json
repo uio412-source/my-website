@@ -1,0 +1,146 @@
+{
+  "type": "card-terms",
+  "issuer": "케이뱅크",
+  "collectedAt": "2026-12-01",
+  "collector": "ChatGPT",
+  "cards": [
+    {
+      "cardId": "internet-10",
+      "queueKey": "internet-10",
+      "name": "KT멤버십 더블혜택 체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.kbanknow.com/web/product/card/kt-membership-card",
+      "termsUrl": null,
+      "docDate": "2026-09-21",
+      "annualFee": [
+        {
+          "brand": "Visa",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Visa"
+      ],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 이용액. 적격 통신 자동납부 및 멤버십 카드 잔액 결제도 국내 실적 제외 목록에 없음.",
+      "grace": "사용등록일부터 다음 달 말일까지 실적 미달 시 최저 20만원 구간 적용",
+      "spendExclusions": [
+        "대학 등록금",
+        "아파트 관리비",
+        "상품권 및 기프트카드 결제금액",
+        "제세공과금",
+        "사회보험료",
+        "교통카드 이용금액"
+      ],
+      "benefitExclusions": [
+        "카드 잔액 결제가 동반되지 않은 KT멤버십 할인",
+        "쿠폰 할인",
+        "첫 KT 자동이체 이후의 다른 통신요금 자동납부 건"
+      ],
+      "brandPrograms": [],
+      "benefits": [
+        {
+          "group": "KT멤버십 조건부",
+          "label": "KT멤버십 영화·외식",
+          "place": "영화·음식·베이커리·카페",
+          "value": "실제 멤버십 할인액",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 1000000,
+              "cap": 20000
+            }
+          ],
+          "capScope": "월",
+          "limits": "전월 20만/50만/100만원별 월 5천/1만/2만원",
+          "conditions": [
+            "같은 거래에서 더블혜택 카드로 KT멤버십 할인 및 잔액 결제",
+            "쿠폰 및 결제를 동반하지 않는 할인 제외",
+            "영역별 멤버십 할인 실제 사용액에 따라 결정"
+          ]
+        },
+        {
+          "group": "KT멤버십 조건부",
+          "label": "KT멤버십 편의점·쇼핑",
+          "place": "편의점·쇼핑·문화·레저",
+          "value": "실제 멤버십 할인액",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 1000000,
+              "cap": 20000
+            }
+          ],
+          "capScope": "월",
+          "limits": "전월 20만/50만/100만원별 월 5천/1만/2만원",
+          "conditions": [
+            "같은 거래에서 더블혜택 카드로 KT멤버십 할인 및 잔액 결제",
+            "쿠폰 및 결제를 동반하지 않는 할인 제외",
+            "영역별 멤버십 할인 실제 사용액에 따라 결정"
+          ]
+        },
+        {
+          "group": "통신",
+          "label": "KT 통신요금 자동납부",
+          "place": "KT 유·무선 자동납부 중 처음 접수된 1건",
+          "value": "5% / 10% / 20%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 1000000,
+              "cap": 20000
+            }
+          ],
+          "capScope": "월",
+          "limits": "전월 20만/50만/100만원별 월 5천/1만/2만원",
+          "conditions": [
+            "전월 20만/50만/100만원 구간별 각각 5%/10%/20%",
+            "월 1건만 적용, 할인 한도에 도달하려면 대상 청구 10만원"
+          ]
+        },
+        {
+          "group": "해외",
+          "label": "해외 이용·ATM 인출 무료",
+          "place": "해외 가맹점, 해외 ATM",
+          "value": "면제",
+          "valueType": "면제",
+          "minimumSpend": 0,
+          "tiers": null,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": "수수료 무료",
+          "conditions": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "type": "card-terms",
+  "issuer": "NH농협카드",
+  "collectedAt": "2026-12-01",
+  "collector": "ChatGPT",
+  "cards": [
+    {
+      "cardId": "nh-90010007",
+      "queueKey": "nh-90010007",
+      "name": "쇼핑조아카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010007",
+      "termsUrl": null,
+      "docDate": "2026-06-29",
+      "annualFee": [
+        {
+          "brand": "우량",
+          "amount": 13000
+        },
+        {
+          "brand": "우량",
+          "amount": 15000
+        }
+      ],
+      "brands": [
+        "우량",
+        "우량"
+      ],
+      "minimumSpend": 400000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": "최초 카드사용등록일로부터 다음 달 말일까지 최소 실적구간(1만원) 할인한도 제공",
+      "spendExclusions": [
+        "상품권 및 기프트카드 구매(충전 포함)",
+        "대학등록금",
+        "제세공과금(국세·지방세·우체국 우편요금)"
+      ],
+      "benefitExclusions": [
+        "상품권 및 기프트카드 구매(충전 포함)",
+        "대학등록금",
+        "제세공과금(국세·지방세·우체국 우편요금)"
+      ],
+      "benefits": [
+        {
+          "label": "페이 결제",
+          "place": "삼성페이·네이버페이·카카오페이·페이코",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "cap": null,
+          "capScope": null,
+          "shared": "페이·쇼핑 통합 할인한도",
+          "conditions": [
+            "페이와 온·오프라인 쇼핑 할인은 같은 월 통합한도를 공유"
+          ],
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1200000,
+              "cap": 30000
+            }
+          ]
+        },
+        {
+          "label": "쇼핑",
+          "place": "11번가·G마켓·옥션·쿠팡·티몬·롯데홈쇼핑, 올리브영·롭스·랄라블라, 롯데·신세계·현대백화점(오프라인)",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "cap": null,
+          "capScope": null,
+          "shared": "페이·쇼핑 통합 할인한도",
+          "conditions": [
+            "페이와 온·오프라인 쇼핑 할인은 같은 월 통합한도를 공유"
+          ],
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1200000,
+              "cap": 30000
+            }
+          ]
+        },
+        {
+          "label": "기본할인",
+          "place": "전 가맹점",
+          "value": "0.5%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "전월실적·할인한도 없음",
+            "페이·쇼핑 할인 가맹점은 기본할인 제외"
+          ]
+        }
+      ]
+    }
+  ]
+}

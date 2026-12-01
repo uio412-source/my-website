@@ -11,7 +11,7 @@ class WeeklyQualificationTest(unittest.TestCase):
             card = {'minimumSpend': 50000, 'benefits': [{'label': '캐시백',
                      'value': '2%', 'valueType': '캐시백', 'conditions': [text]}]}
             self.assertTrue(has_weekly_qualification(card), text)
-            self.assertEqual(conversion_rates(card), (None, '주 단위 실적: 별도 검수'))
+            self.assertEqual(conversion_rates(card), (None, '전월 외 또는 혼합 실적 기간: 별도 검수'))
 
     def test_weekly_payout_or_weekend_eligibility_is_not_weekly_spend(self):
         self.assertFalse(has_weekly_qualification({'spendBasis': '전월 40만원 이상',
