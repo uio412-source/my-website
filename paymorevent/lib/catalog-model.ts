@@ -49,6 +49,23 @@ export function flatCouponPercent(label?:string,note?:string){
  const a=/([\d,]+)\s*원(?!\s*당)/.exec(label??''),b=/건당\s*([\d,]+)\s*원\s*결제\s*가정/.exec(note??'');
  return a&&b&&wonNumber(b[1])>0?wonNumber(a[1])/wonNumber(b[1])*100:null;
 }
+/** 쿠폰으로 주는 % 할인·현장할인형 (Ahn 결정 2026-12-01 17:01, docs/data-update.md 14장). picking_audit.py 와 같은 식.
+ * e쿠폰·할인쿠폰·모바일쿠폰처럼 받아 써야 하는 할인과 매장 '현장할인'은 피킹률에서 뺍니다. 청구할인과 헷갈리지 않게 '현장할인' 표기만 봅니다. */
+const ONSITE_DISCOUNT=/현장\s*(?:즉시\s*)?할인/;
+const COUPON_FORM=/(?:[eE]\s*-?\s*|전자\s*(?:할인\s*)?|모바일\s*|할인\s*|전용\s*|에누리\s*)쿠폰|쿠폰\s*\d*\s*(?:매|장)|(?:매|장)\s*(?:[eE]\s*-?\s*)?쿠폰|쿠폰\s*(?:발행|발급|지급|제공|다운|등록)/;
+const CLAUSE_SKIP=/제외|청구\s*할인|중복\s*적용/;
+function couponOnsite(label?:string,note?:string,summary=false):string|null{
+ const main=label??'';
+ if(main.includes('쿠폰'))return '쿠폰형 할인(e쿠폰 등)';
+ if(ONSITE_DISCOUNT.test(main)&&!CLAUSE_SKIP.test(main))return '현장할인형';
+ if(summary)return null;
+ for(const clause of (note??'').split(/[/;]/)){
+  if(CLAUSE_SKIP.test(clause))continue;
+  if(COUPON_FORM.test(clause))return '쿠폰형 할인(e쿠폰 등)';
+  if(ONSITE_DISCOUNT.test(clause))return '현장할인형';
+ }
+ return null;
+}
 const RECURRING=/통신|휴대폰|핸드폰|알뜰폰|공과금|관리비|보험|렌탈|구독|자동\s*납부|자동\s*이체|정기\s*결제|교통|OTT|넷플릭스|유튜브|멤버십|전기|가스|수도|학습지|학원|아파트/;
 const RATE_WORDS=/\[[^\]]*\]|\([^)]*\)|\d[\d,.]*\s*(?:%|만\s*원|천\s*원|원)|할인|캐시백|적립|최대|청구|현장|결제|서비스|우대|특별|이용/g;
 /** 혜택 이름의 업종 조각이 모두 정액·입장형 업종인지 ('CJ 외식 20%' 예, '영화·외식·편의점' 아니오) */
@@ -67,6 +84,8 @@ export function pickingExclusion(label?:string,scope?:string,note?:string,overri
  if(GENERIC_AREA.test(main)&&flatPlace(head))return '정액·입장형 업종';
  // 연 1~2회 부가 혜택은 월간 피킹률이 아닙니다 — 자동납부 영역이어도 뺍니다.
  if(ANNUAL_ONLY.test(main)||ANNUAL_ONLY.test(note??''))return '연 1~2회 부가 혜택';
+ // 쿠폰형 할인·현장할인형은 자동납부 판정보다 먼저 뺍니다(Ahn 결정 2026-12-01 17:01).
+ const form=couponOnsite(main,note,summary);if(form)return form;
  // 매달 같은 금액이 청구되는 자동납부 정액(통신·렌탈·구독 등)은 남깁니다.
  if(RECURRING.test(main))return null;
  // 시나리오 이름은 합계라 이름의 금액·단어로 형태를 판정하지 않습니다.

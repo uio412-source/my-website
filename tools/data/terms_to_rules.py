@@ -41,7 +41,8 @@ from qualification_period import auto_review_reason  # noqa: E402
 MONEY_TYPES = {"할인", "적립", "캐시백"}
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from picking_audit import ANNUAL_ONLY, apply_verified_rules, best, flat_place, picking_exclusion, picking_options  # noqa: E402
+from picking_audit import (ANNUAL_ONLY, apply_verified_rules, best, flat_place, picking_exclusion,  # noqa: E402
+                           picking_options, terms_coupon_onsite)
 
 
 def load_terms() -> dict:
@@ -133,6 +134,10 @@ def conversion_rates(card: dict):
         if place and not picking_exclusion(label) and flat_place(place):
             # 라벨은 '외식'인데 적용처가 아웃백·빕스 같은 정액·입장형이면 피킹률에서 뺌 (data-update.md 14장)
             rates[-1]["pickingExclude"] = f"적용처 {place[:40]} — 정액·입장형 업종"
+        form, _ = terms_coupon_onsite(benefit)
+        if form and "pickingExclude" not in rates[-1]:
+            # e쿠폰·할인쿠폰으로 주는 할인, 원문 '현장할인' 혜택은 피킹률에서 뺌 (Ahn 결정 2026-12-01 17:01)
+            rates[-1]["pickingExclude"] = f"정리본 {form}"
     return (rates or None), ("혜택 줄 없음" if not rates else "")
 
 
