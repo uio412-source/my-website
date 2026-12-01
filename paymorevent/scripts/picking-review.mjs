@@ -27,6 +27,8 @@ export function applyPickingReview(cards, review) {
       return {...card, rewardRates};
     });
   }
+  // 정리본에서 쿠폰형·현장할인형으로 판정한 혜택 줄 (tools/data/coupon_onsite.py, Ahn 결정 2026-12-01 17:01).
+  for (const fix of review.termsExclusions ?? []) edit(fix.card, card => markTermsExclusion(card, fix.label, fix.reason));
   for (const fix of review.plans) edit(fix.card, card => {
     let hit = false;
     const spendingPlans = (card.spendingPlans ?? []).map(plan => {
@@ -42,5 +44,17 @@ export function applyPickingReview(cards, review) {
     if (!hit) throw new Error(`picking-review.json: no plan "${fix.plan}" on ${fix.card}`);
     return {...card, spendingPlans};
   });
+  return out;
+}
+
+// picking_audit.py mark_terms_exclusion 과 같은 동작: 같은 이름의 요율·배분 규칙·시나리오에 pickingExclude.
+// 손 검수로 pickingExclude:false(남김)를 적은 줄은 그대로 둡니다.
+const sameBenefit = (label, name) => !!label && (label === name || label.startsWith(name + ' '));
+export function markTermsExclusion(card, name, reason) {
+  const mark = item => item.pickingExclude === false ? item : {...item, pickingExclude: reason};
+  const out = {...card};
+  if (card.rewardRates) out.rewardRates = card.rewardRates.map(r => sameBenefit(r.label, name) ? mark(r) : r);
+  if (card.spendingPlans) out.spendingPlans = card.spendingPlans.map(p => ({...p, rules: p.rules.map(r => sameBenefit(r.label, name) ? mark(r) : r)}));
+  if (card.pickingScenarios) out.pickingScenarios = card.pickingScenarios.map(s => s.benefitScope === name || sameBenefit(s.label, name) ? mark(s) : s);
   return out;
 }
