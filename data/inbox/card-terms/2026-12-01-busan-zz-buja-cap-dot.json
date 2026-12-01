@@ -1,0 +1,159 @@
+{
+  "type": "card-terms",
+  "issuer": "부산은행",
+  "collectedAt": "2026-12-01",
+  "collector": "ChatGPT",
+  "cards": [
+    {
+      "cardId": "busan-0600000031",
+      "queueKey": "busan-0600000031",
+      "name": "BNK 부자되세요 홈쇼핑카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail",
+      "termsUrl": "https://www.busanbank.co.kr/SSPCTS/CARD/4926/3/3.%20%EB%B6%80%EC%9E%90%EB%90%98%EC%84%B8%EC%9A%94%ED%99%88%EC%87%BC%ED%95%91%EC%B9%B4%EB%93%9C%20%EC%83%81%ED%92%88%EC%95%88%EB%82%B4%EC%9E%A5%280805%29.pdf",
+      "docDate": "2026-08-12",
+      "annualFee": [
+        {
+          "brand": "UnionPay",
+          "amount": 2000
+        },
+        {
+          "brand": "Visa",
+          "amount": 5000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 5000
+        }
+      ],
+      "brands": [
+        "UnionPay",
+        "Visa",
+        "Mastercard"
+      ],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 국내 가맹점 이용액. 6대 홈쇼핑 구매 전액 실적 제외. 다른 쇼핑 월 합산은 별도.",
+      "grace": "최초 수령일부터 다음 달 말까지 홈쇼핑 6% 및 별도 쇼핑 최저 1만원 한도 적용",
+      "spendExclusions": [
+        "6대 홈쇼핑 이용금액",
+        "제세공과금",
+        "대학등록금",
+        "상품권 구매",
+        "교통 이용금액"
+      ],
+      "benefitExclusions": [
+        "6대 홈쇼핑 상품권 구매·오프라인 매장 이용",
+        "상품권 구매",
+        "백화점·마트·아울렛 입점 매장(제외될 수 있음)"
+      ],
+      "benefits": [
+        {
+          "label": "홈쇼핑",
+          "place": "CJ오쇼핑·GS홈쇼핑·현대홈쇼핑·롯데홈쇼핑·홈앤쇼핑·NS홈쇼핑(TV·온라인·모바일)",
+          "value": "6%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "cap": 50000,
+          "capScope": "월",
+          "limits": "각 업체 월 5만원·6사 합산 월 30만원",
+          "conditions": [
+            "건당 5만원 이상 승인건"
+          ],
+          "shared": "홈쇼핑 6사 합산",
+          "sharedCap": 300000
+        },
+        {
+          "label": "백화점",
+          "place": "전국 백화점(BC 업종 '백화점')",
+          "value": "평일 5% / 주말 10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 10000,
+          "capScope": "월",
+          "shared": "쇼핑 통합 한도",
+          "limits": "월 최대 1만원",
+          "conditions": [
+            "건당 5만원 이상",
+            "공휴일·대체휴일도 주말 요율",
+            "백화점·온라인·소셜 합산 월 1만/2만원"
+          ],
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 20000
+            }
+          ]
+        },
+        {
+          "label": "온라인쇼핑",
+          "place": "G마켓·11번가·옥션",
+          "value": "평일 5% / 주말 10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 2000,
+          "capScope": "건",
+          "shared": "쇼핑 통합 한도",
+          "limits": "할인 건당 2천원·월 2회",
+          "conditions": [
+            "건당 3만원 이상",
+            "공휴일·대체휴일도 주말 요율",
+            "백화점·온라인·소셜 합산 월 1만/2만원"
+          ],
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 20000
+            }
+          ]
+        },
+        {
+          "label": "소셜커머스",
+          "place": "쿠팡 등 대상 소셜커머스",
+          "value": "평일 5% / 주말 10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 2000,
+          "capScope": "건",
+          "shared": "쇼핑 통합 한도",
+          "limits": "할인 건당 2천원·월 2회",
+          "conditions": [
+            "건당 3만원 이상",
+            "공휴일·대체휴일도 주말 요율",
+            "백화점·온라인·소셜 합산 월 1만/2만원",
+            "나머지 제휴처는 부산은행 설명서 확인. BC 안내와 일부 가맹점 표기 차이."
+          ],
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 20000
+            }
+          ]
+        },
+        {
+          "label": "전용몰",
+          "place": "부자되세요 홈쇼핑카드 전용 홈페이지(BC카드 FAMILY SITE) 모바일쿠폰·쇼핑",
+          "value": "할인",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "실적 무관",
+          "conditions": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,385 @@
 {
   "cardOverrides": {
+    "busan-0600000031": {
+      "spendingPlans": [
+        {
+          "label": "전월 국내실적 20만원 · 홈쇼핑·쇼핑 한도 분리",
+          "minimumSpend": 200000,
+          "budget": 200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "home",
+              "cap": 300000
+            }
+          ],
+          "rules": [
+            {
+              "id": "home-0",
+              "label": "CJ오쇼핑",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "note": "TV·온라인·모바일 홈쇼핑의 최종 결제 건당 5만원 이상. 업체별 월 5만원.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail"
+            },
+            {
+              "id": "home-1",
+              "label": "GS홈쇼핑",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "note": "TV·온라인·모바일 홈쇼핑의 최종 결제 건당 5만원 이상. 업체별 월 5만원.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail"
+            },
+            {
+              "id": "home-2",
+              "label": "현대홈쇼핑",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "note": "TV·온라인·모바일 홈쇼핑의 최종 결제 건당 5만원 이상. 업체별 월 5만원.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail"
+            },
+            {
+              "id": "home-3",
+              "label": "롯데홈쇼핑",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "note": "TV·온라인·모바일 홈쇼핑의 최종 결제 건당 5만원 이상. 업체별 월 5만원.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail"
+            },
+            {
+              "id": "home-4",
+              "label": "홈앤쇼핑",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "note": "TV·온라인·모바일 홈쇼핑의 최종 결제 건당 5만원 이상. 업체별 월 5만원.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail"
+            },
+            {
+              "id": "home-5",
+              "label": "NS쇼핑",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "note": "TV·온라인·모바일 홈쇼핑의 최종 결제 건당 5만원 이상. 업체별 월 5만원.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail"
+            }
+          ],
+          "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail",
+          "notes": [
+            "6대 홈쇼핑 결제는 전월실적 밖입니다. 쇼핑 결제는 다른 제외 사유가 없는 한 국내 실적에 포함됩니다.",
+            "쇼핑 풀 월 2만원은 상한입니다. 백화점 1만원 + 온라인 4천원 + 소셜커머스 4천원으로 합계 최대 1만8천원만 가능합니다. 첫 발급 유예 및 연회비 제외."
+          ]
+        },
+        {
+          "label": "전월 국내실적 30만원 · 홈쇼핑·쇼핑 한도 분리",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "home",
+              "cap": 300000
+            },
+            {
+              "id": "shopping",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "home-0",
+              "label": "CJ오쇼핑",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "note": "TV·온라인·모바일 홈쇼핑의 최종 결제 건당 5만원 이상. 업체별 월 5만원.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail"
+            },
+            {
+              "id": "home-1",
+              "label": "GS홈쇼핑",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "note": "TV·온라인·모바일 홈쇼핑의 최종 결제 건당 5만원 이상. 업체별 월 5만원.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail"
+            },
+            {
+              "id": "home-2",
+              "label": "현대홈쇼핑",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "note": "TV·온라인·모바일 홈쇼핑의 최종 결제 건당 5만원 이상. 업체별 월 5만원.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail"
+            },
+            {
+              "id": "home-3",
+              "label": "롯데홈쇼핑",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "note": "TV·온라인·모바일 홈쇼핑의 최종 결제 건당 5만원 이상. 업체별 월 5만원.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail"
+            },
+            {
+              "id": "home-4",
+              "label": "홈앤쇼핑",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "note": "TV·온라인·모바일 홈쇼핑의 최종 결제 건당 5만원 이상. 업체별 월 5만원.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail"
+            },
+            {
+              "id": "home-5",
+              "label": "NS쇼핑",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "note": "TV·온라인·모바일 홈쇼핑의 최종 결제 건당 5만원 이상. 업체별 월 5만원.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail"
+            },
+            {
+              "id": "department",
+              "label": "백화점",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "shopping"
+              ],
+              "spendExcluded": false,
+              "note": "평일 기준 5%, 적격 결제 각 5만원 이상. 주말·공휴일은 10%, 월 한도는 동일.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail",
+              "maxSpend": 200000
+            },
+            {
+              "id": "online",
+              "label": "온라인 쇼핑",
+              "ratePercent": 5,
+              "monthlyCap": 4000,
+              "groupIds": [
+                "shopping"
+              ],
+              "spendExcluded": false,
+              "note": "평일 기준으로 4만원씩 두 번 결제. 각 3만원 이상, 할인 건당 2천원, 월 2회. 주말·공휴일 10%는 같은 한도.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail",
+              "maxSpend": 80000,
+              "transactionCap": 2000,
+              "splitTransactionsVerified": true
+            },
+            {
+              "id": "social",
+              "label": "소셜커머스",
+              "ratePercent": 5,
+              "monthlyCap": 4000,
+              "groupIds": [
+                "shopping"
+              ],
+              "spendExcluded": false,
+              "note": "평일 기준으로 4만원씩 두 번 결제. 각 3만원 이상, 할인 건당 2천원, 월 2회. 주말·공휴일 10%는 같은 한도.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail",
+              "maxSpend": 80000,
+              "transactionCap": 2000,
+              "splitTransactionsVerified": true
+            }
+          ],
+          "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail",
+          "notes": [
+            "6대 홈쇼핑 결제는 전월실적 밖입니다. 쇼핑 결제는 다른 제외 사유가 없는 한 국내 실적에 포함됩니다.",
+            "쇼핑 풀 월 2만원은 상한입니다. 백화점 1만원 + 온라인 4천원 + 소셜커머스 4천원으로 합계 최대 1만8천원만 가능합니다. 첫 발급 유예 및 연회비 제외."
+          ]
+        },
+        {
+          "label": "전월 국내실적 70만원 · 홈쇼핑·쇼핑 한도 분리",
+          "minimumSpend": 700000,
+          "budget": 700000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "home",
+              "cap": 300000
+            },
+            {
+              "id": "shopping",
+              "cap": 20000
+            }
+          ],
+          "rules": [
+            {
+              "id": "home-0",
+              "label": "CJ오쇼핑",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "note": "TV·온라인·모바일 홈쇼핑의 최종 결제 건당 5만원 이상. 업체별 월 5만원.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail"
+            },
+            {
+              "id": "home-1",
+              "label": "GS홈쇼핑",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "note": "TV·온라인·모바일 홈쇼핑의 최종 결제 건당 5만원 이상. 업체별 월 5만원.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail"
+            },
+            {
+              "id": "home-2",
+              "label": "현대홈쇼핑",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "note": "TV·온라인·모바일 홈쇼핑의 최종 결제 건당 5만원 이상. 업체별 월 5만원.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail"
+            },
+            {
+              "id": "home-3",
+              "label": "롯데홈쇼핑",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "note": "TV·온라인·모바일 홈쇼핑의 최종 결제 건당 5만원 이상. 업체별 월 5만원.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail"
+            },
+            {
+              "id": "home-4",
+              "label": "홈앤쇼핑",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "note": "TV·온라인·모바일 홈쇼핑의 최종 결제 건당 5만원 이상. 업체별 월 5만원.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail"
+            },
+            {
+              "id": "home-5",
+              "label": "NS쇼핑",
+              "ratePercent": 6,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "home"
+              ],
+              "spendExcluded": true,
+              "note": "TV·온라인·모바일 홈쇼핑의 최종 결제 건당 5만원 이상. 업체별 월 5만원.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail"
+            },
+            {
+              "id": "department",
+              "label": "백화점",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "shopping"
+              ],
+              "spendExcluded": false,
+              "note": "평일 기준 5%, 적격 결제 각 5만원 이상. 주말·공휴일은 10%, 월 한도는 동일.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail",
+              "maxSpend": 200000
+            },
+            {
+              "id": "online",
+              "label": "온라인 쇼핑",
+              "ratePercent": 5,
+              "monthlyCap": 4000,
+              "groupIds": [
+                "shopping"
+              ],
+              "spendExcluded": false,
+              "note": "평일 기준으로 4만원씩 두 번 결제. 각 3만원 이상, 할인 건당 2천원, 월 2회. 주말·공휴일 10%는 같은 한도.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail",
+              "maxSpend": 80000,
+              "transactionCap": 2000,
+              "splitTransactionsVerified": true
+            },
+            {
+              "id": "social",
+              "label": "소셜커머스",
+              "ratePercent": 5,
+              "monthlyCap": 4000,
+              "groupIds": [
+                "shopping"
+              ],
+              "spendExcluded": false,
+              "note": "평일 기준으로 4만원씩 두 번 결제. 각 3만원 이상, 할인 건당 2천원, 월 2회. 주말·공휴일 10%는 같은 한도.",
+              "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail",
+              "maxSpend": 80000,
+              "transactionCap": 2000,
+              "splitTransactionsVerified": true
+            }
+          ],
+          "sourceUrl": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023583&exec=cardDetail",
+          "notes": [
+            "6대 홈쇼핑 결제는 전월실적 밖입니다. 쇼핑 결제는 다른 제외 사유가 없는 한 국내 실적에 포함됩니다.",
+            "쇼핑 풀 월 2만원은 상한입니다. 백화점 1만원 + 온라인 4천원 + 소셜커머스 4천원으로 합계 최대 1만8천원만 가능합니다. 첫 발급 유예 및 연회비 제외."
+          ]
+        }
+      ],
+      "rewardRates": [],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "minimumSpend": 200000,
+      "rewardCoverageNote": "쇼핑의 공통 월 1만/2만원과 개별한도 1만/4천/4천원을 모두 적용."
+    },
     "im-311651": {
       "spendingPlans": [
         {
