@@ -4811,7 +4811,7 @@
               "ratePercent": 20,
               "monthlyCap": 5000,
               "groupIds": [],
-              "spendExcluded": true,
+              "spendExcluded": false,
               "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188402_2207.html"
             },
             {
@@ -4839,8 +4839,10 @@
           ],
           "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188402_2207.html",
           "notes": [
-            "특화(Tmoney App 20%)와 일반 서비스 통합할인한도가 각각 30만 5천/50만 1만/100만 1.5만입니다. Tmoney App 이용액은 브로셔상 실적에 포함되지만 피킹 기준(할인 결제 실적 제외)에 따라 바깥으로 계산.",
-            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+            "특화(Tmoney App 20%)와 일반 서비스 통합할인한도가 각각 30만 5천/50만 1만/100만 1.5만입니다.",
+            "Tmoney App 이용액은 원문('할인적용과 무관하게 전월 이용금액에 포함')과 Ahn 결정(2026-12-02)에 따라 실적에 포함(spendExcluded: false). 일반 할인(홈쇼핑·서점·통신)은 기존처럼 실적 제외.",
+            "스타벅스 사이렌오더·CGV는 피킹률 제외(유명 브랜드·영화). 일반 할인은 기존 모형(5%·통합한도)을 유지.",
+            "Grok 2026-12-02 Ahn 결정 반영: 앱 결제 실적 포함."
           ]
         },
         {
@@ -4862,7 +4864,7 @@
               "ratePercent": 20,
               "monthlyCap": 10000,
               "groupIds": [],
-              "spendExcluded": true,
+              "spendExcluded": false,
               "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188402_2207.html"
             },
             {
@@ -4890,8 +4892,10 @@
           ],
           "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188402_2207.html",
           "notes": [
-            "특화(Tmoney App 20%)와 일반 서비스 통합할인한도가 각각 30만 5천/50만 1만/100만 1.5만입니다. Tmoney App 이용액은 브로셔상 실적에 포함되지만 피킹 기준(할인 결제 실적 제외)에 따라 바깥으로 계산.",
-            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+            "특화(Tmoney App 20%)와 일반 서비스 통합할인한도가 각각 30만 5천/50만 1만/100만 1.5만입니다.",
+            "Tmoney App 이용액은 원문('할인적용과 무관하게 전월 이용금액에 포함')과 Ahn 결정(2026-12-02)에 따라 실적에 포함(spendExcluded: false). 일반 할인(홈쇼핑·서점·통신)은 기존처럼 실적 제외.",
+            "스타벅스 사이렌오더·CGV는 피킹률 제외(유명 브랜드·영화). 일반 할인은 기존 모형(5%·통합한도)을 유지.",
+            "Grok 2026-12-02 Ahn 결정 반영: 앱 결제 실적 포함."
           ]
         },
         {
@@ -4913,7 +4917,7 @@
               "ratePercent": 20,
               "monthlyCap": 15000,
               "groupIds": [],
-              "spendExcluded": true,
+              "spendExcluded": false,
               "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188402_2207.html"
             },
             {
@@ -4941,8 +4945,10 @@
           ],
           "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188402_2207.html",
           "notes": [
-            "특화(Tmoney App 20%)와 일반 서비스 통합할인한도가 각각 30만 5천/50만 1만/100만 1.5만입니다. Tmoney App 이용액은 브로셔상 실적에 포함되지만 피킹 기준(할인 결제 실적 제외)에 따라 바깥으로 계산.",
-            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+            "특화(Tmoney App 20%)와 일반 서비스 통합할인한도가 각각 30만 5천/50만 1만/100만 1.5만입니다.",
+            "Tmoney App 이용액은 원문('할인적용과 무관하게 전월 이용금액에 포함')과 Ahn 결정(2026-12-02)에 따라 실적에 포함(spendExcluded: false). 일반 할인(홈쇼핑·서점·통신)은 기존처럼 실적 제외.",
+            "스타벅스 사이렌오더·CGV는 피킹률 제외(유명 브랜드·영화). 일반 할인은 기존 모형(5%·통합한도)을 유지.",
+            "Grok 2026-12-02 Ahn 결정 반영: 앱 결제 실적 포함."
           ]
         }
       ]
@@ -4960,6 +4966,17 @@
           "groups": [],
           "rules": [
             {
+              "id": "transit",
+              "label": "버스·지하철 후불교통 일 200원",
+              "ratePercent": 100,
+              "monthlyCap": 6000,
+              "maxSpend": 6000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "pickingExclude": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187938_2207.html"
+            },
+            {
               "id": "taxi",
               "label": "택시·KTX 10%(일1회·건당 5만)",
               "ratePercent": 10,
@@ -4971,8 +4988,10 @@
           ],
           "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187938_2207.html",
           "notes": [
-            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다. 버스·지하철 일 정액 할인과 영화 정액 할인은 피킹률에서 제외.",
-            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다.",
+            "버스·지하철 정액 할인은 원문 일 한도(30만 일 200/50만 일 400/100만 이상 일 600원), 월 한도 없음·이용 일수 기준. Ahn 결정(2026-12-02)으로 피킹률에 포함. 매일 일 한도 이상 이용(30일)로 월 6,000원. 당일 이용액이 일 한도보다 작으면 이용액만큼만 할인(200원 미만은 제외)이라 일 한도를 채우는 최소 결제(일 200원)로 계산.",
+            "영화 정액 할인·통합할인(백화점·편의점·커피 브랜드·통신)은 이번 결정 범위가 아니라 넣지 않음.",
+            "Grok 2026-12-02 Ahn 결정 반영: B.Big 버스·지하철 정액 할인을 피킹률에 포함."
           ]
         },
         {
@@ -4983,6 +5002,17 @@
           "exclusiveStreamsVerified": true,
           "groups": [],
           "rules": [
+            {
+              "id": "transit",
+              "label": "버스·지하철 후불교통 일 400원",
+              "ratePercent": 100,
+              "monthlyCap": 12000,
+              "maxSpend": 12000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "pickingExclude": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187938_2207.html"
+            },
             {
               "id": "taxi",
               "label": "택시·KTX 10%(일1회·건당 5만)",
@@ -4995,8 +5025,10 @@
           ],
           "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187938_2207.html",
           "notes": [
-            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다. 버스·지하철 일 정액 할인과 영화 정액 할인은 피킹률에서 제외.",
-            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다.",
+            "버스·지하철 정액 할인은 원문 일 한도(30만 일 200/50만 일 400/100만 이상 일 600원), 월 한도 없음·이용 일수 기준. Ahn 결정(2026-12-02)으로 피킹률에 포함. 매일 일 한도 이상 이용(30일)로 월 12,000원. 당일 이용액이 일 한도보다 작으면 이용액만큼만 할인(200원 미만은 제외)이라 일 한도를 채우는 최소 결제(일 400원)로 계산.",
+            "영화 정액 할인·통합할인(백화점·편의점·커피 브랜드·통신)은 이번 결정 범위가 아니라 넣지 않음.",
+            "Grok 2026-12-02 Ahn 결정 반영: B.Big 버스·지하철 정액 할인을 피킹률에 포함."
           ]
         },
         {
@@ -5007,6 +5039,17 @@
           "exclusiveStreamsVerified": true,
           "groups": [],
           "rules": [
+            {
+              "id": "transit",
+              "label": "버스·지하철 후불교통 일 600원",
+              "ratePercent": 100,
+              "monthlyCap": 18000,
+              "maxSpend": 18000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "pickingExclude": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187938_2207.html"
+            },
             {
               "id": "taxi",
               "label": "택시·KTX 10%(일1회·건당 5만)",
@@ -5019,8 +5062,10 @@
           ],
           "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187938_2207.html",
           "notes": [
-            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다. 버스·지하철 일 정액 할인과 영화 정액 할인은 피킹률에서 제외.",
-            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다.",
+            "버스·지하철 정액 할인은 원문 일 한도(30만 일 200/50만 일 400/100만 이상 일 600원), 월 한도 없음·이용 일수 기준. Ahn 결정(2026-12-02)으로 피킹률에 포함. 매일 일 한도 이상 이용(30일)로 월 18,000원. 당일 이용액이 일 한도보다 작으면 이용액만큼만 할인(200원 미만은 제외)이라 일 한도를 채우는 최소 결제(일 600원)로 계산.",
+            "영화 정액 할인·통합할인(백화점·편의점·커피 브랜드·통신)은 이번 결정 범위가 아니라 넣지 않음.",
+            "Grok 2026-12-02 Ahn 결정 반영: B.Big 버스·지하철 정액 할인을 피킹률에 포함."
           ]
         },
         {
@@ -5031,6 +5076,17 @@
           "exclusiveStreamsVerified": true,
           "groups": [],
           "rules": [
+            {
+              "id": "transit",
+              "label": "버스·지하철 후불교통 일 600원",
+              "ratePercent": 100,
+              "monthlyCap": 18000,
+              "maxSpend": 18000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "pickingExclude": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187938_2207.html"
+            },
             {
               "id": "taxi",
               "label": "택시·KTX 10%(일1회·건당 5만)",
@@ -5043,8 +5099,10 @@
           ],
           "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187938_2207.html",
           "notes": [
-            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다. 버스·지하철 일 정액 할인과 영화 정액 할인은 피킹률에서 제외.",
-            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다.",
+            "버스·지하철 정액 할인은 원문 일 한도(30만 일 200/50만 일 400/100만 이상 일 600원), 월 한도 없음·이용 일수 기준. Ahn 결정(2026-12-02)으로 피킹률에 포함. 매일 일 한도 이상 이용(30일)로 월 18,000원. 당일 이용액이 일 한도보다 작으면 이용액만큼만 할인(200원 미만은 제외)이라 일 한도를 채우는 최소 결제(일 600원)로 계산.",
+            "영화 정액 할인·통합할인(백화점·편의점·커피 브랜드·통신)은 이번 결정 범위가 아니라 넣지 않음.",
+            "Grok 2026-12-02 Ahn 결정 반영: B.Big 버스·지하철 정액 할인을 피킹률에 포함."
           ]
         }
       ]
@@ -5062,6 +5120,17 @@
           "groups": [],
           "rules": [
             {
+              "id": "transit",
+              "label": "버스·지하철 후불교통 일 200원",
+              "ratePercent": 100,
+              "monthlyCap": 6000,
+              "maxSpend": 6000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "pickingExclude": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188255_2207.html"
+            },
+            {
               "id": "taxi",
               "label": "택시·KTX 10%(일1회·건당 5만)",
               "ratePercent": 10,
@@ -5073,8 +5142,10 @@
           ],
           "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188255_2207.html",
           "notes": [
-            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다. 버스·지하철 일 정액 할인과 영화 정액 할인은 피킹률에서 제외.",
-            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다.",
+            "버스·지하철 정액 할인은 원문 일 한도(30만 일 200/50만 일 400/100만 이상 일 600원), 월 한도 없음·이용 일수 기준. Ahn 결정(2026-12-02)으로 피킹률에 포함. 매일 일 한도 이상 이용(30일)로 월 6,000원. 당일 이용액이 일 한도보다 작으면 이용액만큼만 할인(200원 미만은 제외)이라 일 한도를 채우는 최소 결제(일 200원)로 계산.",
+            "영화 정액 할인·통합할인(백화점·편의점·커피 브랜드·통신)은 이번 결정 범위가 아니라 넣지 않음.",
+            "Grok 2026-12-02 Ahn 결정 반영: B.Big 버스·지하철 정액 할인을 피킹률에 포함."
           ]
         },
         {
@@ -5085,6 +5156,17 @@
           "exclusiveStreamsVerified": true,
           "groups": [],
           "rules": [
+            {
+              "id": "transit",
+              "label": "버스·지하철 후불교통 일 400원",
+              "ratePercent": 100,
+              "monthlyCap": 12000,
+              "maxSpend": 12000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "pickingExclude": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188255_2207.html"
+            },
             {
               "id": "taxi",
               "label": "택시·KTX 10%(일1회·건당 5만)",
@@ -5097,8 +5179,10 @@
           ],
           "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188255_2207.html",
           "notes": [
-            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다. 버스·지하철 일 정액 할인과 영화 정액 할인은 피킹률에서 제외.",
-            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다.",
+            "버스·지하철 정액 할인은 원문 일 한도(30만 일 200/50만 일 400/100만 이상 일 600원), 월 한도 없음·이용 일수 기준. Ahn 결정(2026-12-02)으로 피킹률에 포함. 매일 일 한도 이상 이용(30일)로 월 12,000원. 당일 이용액이 일 한도보다 작으면 이용액만큼만 할인(200원 미만은 제외)이라 일 한도를 채우는 최소 결제(일 400원)로 계산.",
+            "영화 정액 할인·통합할인(백화점·편의점·커피 브랜드·통신)은 이번 결정 범위가 아니라 넣지 않음.",
+            "Grok 2026-12-02 Ahn 결정 반영: B.Big 버스·지하철 정액 할인을 피킹률에 포함."
           ]
         },
         {
@@ -5109,6 +5193,17 @@
           "exclusiveStreamsVerified": true,
           "groups": [],
           "rules": [
+            {
+              "id": "transit",
+              "label": "버스·지하철 후불교통 일 600원",
+              "ratePercent": 100,
+              "monthlyCap": 18000,
+              "maxSpend": 18000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "pickingExclude": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188255_2207.html"
+            },
             {
               "id": "taxi",
               "label": "택시·KTX 10%(일1회·건당 5만)",
@@ -5121,8 +5216,10 @@
           ],
           "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188255_2207.html",
           "notes": [
-            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다. 버스·지하철 일 정액 할인과 영화 정액 할인은 피킹률에서 제외.",
-            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다.",
+            "버스·지하철 정액 할인은 원문 일 한도(30만 일 200/50만 일 400/100만 이상 일 600원), 월 한도 없음·이용 일수 기준. Ahn 결정(2026-12-02)으로 피킹률에 포함. 매일 일 한도 이상 이용(30일)로 월 18,000원. 당일 이용액이 일 한도보다 작으면 이용액만큼만 할인(200원 미만은 제외)이라 일 한도를 채우는 최소 결제(일 600원)로 계산.",
+            "영화 정액 할인·통합할인(백화점·편의점·커피 브랜드·통신)은 이번 결정 범위가 아니라 넣지 않음.",
+            "Grok 2026-12-02 Ahn 결정 반영: B.Big 버스·지하철 정액 할인을 피킹률에 포함."
           ]
         },
         {
@@ -5133,6 +5230,17 @@
           "exclusiveStreamsVerified": true,
           "groups": [],
           "rules": [
+            {
+              "id": "transit",
+              "label": "버스·지하철 후불교통 일 600원",
+              "ratePercent": 100,
+              "monthlyCap": 18000,
+              "maxSpend": 18000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "pickingExclude": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188255_2207.html"
+            },
             {
               "id": "taxi",
               "label": "택시·KTX 10%(일1회·건당 5만)",
@@ -5145,8 +5253,10 @@
           ],
           "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188255_2207.html",
           "notes": [
-            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다. 버스·지하철 일 정액 할인과 영화 정액 할인은 피킹률에서 제외.",
-            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다.",
+            "버스·지하철 정액 할인은 원문 일 한도(30만 일 200/50만 일 400/100만 이상 일 600원), 월 한도 없음·이용 일수 기준. Ahn 결정(2026-12-02)으로 피킹률에 포함. 매일 일 한도 이상 이용(30일)로 월 18,000원. 당일 이용액이 일 한도보다 작으면 이용액만큼만 할인(200원 미만은 제외)이라 일 한도를 채우는 최소 결제(일 600원)로 계산.",
+            "영화 정액 할인·통합할인(백화점·편의점·커피 브랜드·통신)은 이번 결정 범위가 아니라 넣지 않음.",
+            "Grok 2026-12-02 Ahn 결정 반영: B.Big 버스·지하철 정액 할인을 피킹률에 포함."
           ]
         }
       ]
@@ -5258,6 +5368,117 @@
           ]
         }
       ]
+    },
+    "shinhan-202102250002": {
+      "pickingScenarios": [],
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 30만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "amore",
+              "label": "아모레퍼시픽 뷰티포인트 12%",
+              "ratePercent": 12,
+              "monthlyCap": 24000,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200730_2207.html"
+            },
+            {
+              "id": "special",
+              "label": "특별가맹점 뷰티포인트 5%(할인점·백화점·학원·커피·이미용·주유)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200730_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200730_2207.html",
+          "notes": [
+            "뷰티포인트 12%는 월 최대 2.4만P(전월 30만원 이상). 특별가맹점 5% 한도는 30만 5천/50만 7천/100만 1만P. 두 한도는 서비스별 별도.",
+            "Ahn 결정(2026-12-02): 뷰티포인트 12%를 인정하고, 이 카드의 적립 결제는 실적에 포함(benefitSpendIncluded). 카드 원문에 포인트 환산율이 없어 1P=1원으로 계산.",
+            "특별가맹점의 면세점은 전 카드사 면세점 할인 제외 기준에 따라 적용처에서 뺌. 할인점·백화점 오프라인·학원·커피·이미용·주유로 한도를 채움.",
+            "Grok 2026-12-02 Ahn 결정 반영."
+          ]
+        },
+        {
+          "label": "전월 50만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "amore",
+              "label": "아모레퍼시픽 뷰티포인트 12%",
+              "ratePercent": 12,
+              "monthlyCap": 24000,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200730_2207.html"
+            },
+            {
+              "id": "special",
+              "label": "특별가맹점 뷰티포인트 5%(할인점·백화점·학원·커피·이미용·주유)",
+              "ratePercent": 5,
+              "monthlyCap": 7000,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200730_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200730_2207.html",
+          "notes": [
+            "뷰티포인트 12%는 월 최대 2.4만P(전월 30만원 이상). 특별가맹점 5% 한도는 30만 5천/50만 7천/100만 1만P. 두 한도는 서비스별 별도.",
+            "Ahn 결정(2026-12-02): 뷰티포인트 12%를 인정하고, 이 카드의 적립 결제는 실적에 포함(benefitSpendIncluded). 카드 원문에 포인트 환산율이 없어 1P=1원으로 계산.",
+            "특별가맹점의 면세점은 전 카드사 면세점 할인 제외 기준에 따라 적용처에서 뺌. 할인점·백화점 오프라인·학원·커피·이미용·주유로 한도를 채움.",
+            "Grok 2026-12-02 Ahn 결정 반영."
+          ]
+        },
+        {
+          "label": "전월 100만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "amore",
+              "label": "아모레퍼시픽 뷰티포인트 12%",
+              "ratePercent": 12,
+              "monthlyCap": 24000,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200730_2207.html"
+            },
+            {
+              "id": "special",
+              "label": "특별가맹점 뷰티포인트 5%(할인점·백화점·학원·커피·이미용·주유)",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200730_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200730_2207.html",
+          "notes": [
+            "뷰티포인트 12%는 월 최대 2.4만P(전월 30만원 이상). 특별가맹점 5% 한도는 30만 5천/50만 7천/100만 1만P. 두 한도는 서비스별 별도.",
+            "Ahn 결정(2026-12-02): 뷰티포인트 12%를 인정하고, 이 카드의 적립 결제는 실적에 포함(benefitSpendIncluded). 카드 원문에 포인트 환산율이 없어 1P=1원으로 계산.",
+            "특별가맹점의 면세점은 전 카드사 면세점 할인 제외 기준에 따라 적용처에서 뺌. 할인점·백화점 오프라인·학원·커피·이미용·주유로 한도를 채움.",
+            "Grok 2026-12-02 Ahn 결정 반영."
+          ]
+        }
+      ]
     }
   },
   "reviewedAt": "2026-12-01",
@@ -5303,13 +5524,14 @@
     ]
   },
   "benefitSpendIncluded": {
-    "why": "둘째 달 기준(Ahn 결정 2026-12-01 08:17)에서는 혜택받은 결제를 전월실적에서 빼는 것이 기본입니다. 원문에 할인·캐시백 적용 금액도 실적에 포함한다고 적힌 카드만 예외로 둡니다. LIKIT 5종은 롯데카드 상품 페이지 전월실적 기준이 '지난달 1일~말일(캐시백 적용 금액 포함)'입니다(정리본 spendBasis).",
+    "why": "둘째 달 기준(Ahn 결정 2026-12-01 08:17)에서는 혜택받은 결제를 전월실적에서 빼는 것이 기본입니다. 원문에 할인·캐시백 적용 금액도 실적에 포함한다고 적힌 카드, 또는 Ahn이 카드 단위 예외로 정한 카드만 예외로 둡니다. 롯데 LIKIT 5종은 상품 페이지 전월실적 기준이 '지난달 1일~말일(캐시백 적용 금액 포함)'입니다(정리본 spendBasis). 아모레퍼시픽 신한카드(shinhan-202102250002)는 Ahn 결정(2026-12-02): 뷰티포인트 12%(월 2.4만P)를 인정하고, 그 결제를 포함해 이 카드의 적립 결제를 실적에 넣습니다. 모바일 Tmoney 앱 결제는 카드 전체가 아니라 해당 규칙에 spendExcluded: false(원문 '할인적용과 무관하게 전월 이용금액에 포함', Ahn 2026-12-02).",
     "cards": [
       "lotte-C15817-A15817",
       "lotte-C12667-A12667",
       "lotte-C12807-A12807",
       "lotte-C12794-A12794",
-      "lotte-C12758-A12758"
+      "lotte-C12758-A12758",
+      "shinhan-202102250002"
     ]
   },
   "rules": [
