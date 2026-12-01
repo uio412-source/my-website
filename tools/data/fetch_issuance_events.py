@@ -140,8 +140,10 @@ def months_between(a: dt.date, b: dt.date) -> int:
 
 def clean(s: str, limit: int = 220) -> str:
     s = flat(strip_tags(s))
-    s = re.sub(r"^[\s·•\-*.\u3000\d)\(]+(?=\s|[가-힣])", "", s)
-    s = re.sub(r"^(?:\d{1,3})\s*[).]\s*", "", s)
+    # 목록 기호·번호만 걷어 낸다. '11.5만원'처럼 숫자가 금액에 붙은 경우는 남긴다.
+    s = re.sub(r"^[\s·•\-*.\u3000]+(?=\s|[가-힣])", "", s)
+    s = re.sub(r"^(?:\d{1,3})\s*[.)]\s+", "", s)
+    s = re.sub(r"^[\(\[]\s*\d{1,3}\s*[\)\]]\s*", "", s)
     return s.strip()[:limit]
 
 
