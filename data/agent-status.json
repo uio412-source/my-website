@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T13:04:38+09:00",
+  "generatedAt": "2026-12-01T15:56:13+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-11-25T19:40:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 723,
-        "title": "fix(cards): 롯데 위클리 3종 동일 주 실적·월 통합한도 피킹률 정정",
-        "mergedAt": "2026-11-30T23:53:10Z",
-        "mergedAtKST": "2026-12-01 08:53"
+        "number": 725,
+        "title": "fix(cards): 통합한도·실적 조건 전수검수 및 KT 더블혜택 등 10종 정정",
+        "mergedAt": "2026-12-01T06:51:41Z",
+        "mergedAtKST": "2026-12-01 15:51"
       },
       "runs": [
         {
@@ -476,10 +476,10 @@
       "updatedAt": "2026-12-01T13:20:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 730,
-        "title": "fix(issuance): '2023년'을 3년으로 읽던 수령 제한 오판 수정 (Pickle)",
-        "mergedAt": "2026-12-01T00:37:03Z",
-        "mergedAtKST": "2026-12-01 09:37"
+        "number": 731,
+        "title": "fix(picking): 이용금액 한도 오독·구간 한도 누락·연 한도 피킹률 수정 (Pickle)",
+        "mergedAt": "2026-12-01T04:05:02Z",
+        "mergedAtKST": "2026-12-01 13:05"
       },
       "runs": [
         {
@@ -4168,8 +4168,17 @@
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
       "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-      "updatedAt": "2026-12-01T08:43:05+09:00",
-      "lock": null,
+      "updatedAt": "2026-12-01T16:05:00+09:00",
+      "lock": {
+        "areas": [
+          "tools/data/terms_to_plans.py",
+          "paymorevent/data/terms-plans.json.gz"
+        ],
+        "branch": "ai/grok/picking-monthly-flat-not-coupon",
+        "pr": null,
+        "since": "2026-12-01T16:05:00+09:00",
+        "note": "Ahn 15:47 '피킹률 오류' 점검 — 월 정액(전월실적 조건)을 건당 쿠폰형으로 오분류해 빠지던 회귀 수정"
+      },
       "lastMergedPR": {
         "number": 722,
         "title": "fix(cards): 렌탈·자동납부 정액 피킹률 보수 기준 + 변환 시나리오 구간 한도 정정 (Grok · Ahn 결정 12/01 08:38)",
@@ -4397,26 +4406,30 @@
       "openIssues": 41
     }
   },
-  "locks": [],
+  "locks": [
+    {
+      "agent": "Grok",
+      "areas": [
+        "tools/data/terms_to_plans.py",
+        "paymorevent/data/terms-plans.json.gz"
+      ],
+      "branch": "ai/grok/picking-monthly-flat-not-coupon",
+      "pr": null,
+      "since": "2026-12-01 16:05",
+      "sinceRaw": "2026-12-01T16:05:00+09:00",
+      "ageHours": -0.1,
+      "note": "Ahn 15:47 '피킹률 오류' 점검 — 월 정액(전월실적 조건)을 건당 쿠폰형으로 오분류해 빠지던 회귀 수정"
+    }
+  ],
   "openPRs": [
     {
-      "number": 731,
-      "title": "fix(picking): 이용금액 한도 오독·구간 한도 누락·연 한도 피킹률 수정 (Pickle)",
+      "number": 732,
+      "title": "fix(cards): 건(capScope) 한도 오매핑 전수 수정 — 올마이쇼핑 카드 (해외) 3.64→2.5% (Pickle)",
       "agent": "Pickle",
-      "branch": "ai/pickle/picking-audit-20261201",
-      "createdAtKST": "2026-12-01 13:04",
-      "area": "7파일 · paymorevent/ 3 · docs/ 2 · tools/data 2",
-      "url": "https://github.com/uio412-source/my-website/pull/731",
-      "draft": false
-    },
-    {
-      "number": 725,
-      "title": "fix(cards): 통합한도·실적 조건 전수검수 및 KT 더블혜택 등 10종 정정",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/fix-im-buja-shared-caps-1201",
-      "createdAtKST": "2026-12-01 08:58",
-      "area": "23파일 · tools/data 10 · data/inbox/card-terms 8 · paymorevent/ 3 외 1곳",
-      "url": "https://github.com/uio412-source/my-website/pull/725",
+      "branch": "ai/pickle/cap-scope-audit-1201",
+      "createdAtKST": "2026-12-01 15:55",
+      "area": "16파일 · data/inbox/card-terms 7 · docs/ 4 · data/ 2 외 3곳",
+      "url": "https://github.com/uio412-source/my-website/pull/732",
       "draft": false
     },
     {
@@ -4541,6 +4554,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 725,
+      "title": "fix(cards): 통합한도·실적 조건 전수검수 및 KT 더블혜택 등 10종 정정",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/fix-im-buja-shared-caps-1201",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T06:51:41Z",
+      "mergedAtKST": "2026-12-01 15:51",
+      "createdAt": "2026-11-30T23:58:22Z",
+      "createdAtKST": "2026-12-01 08:58",
+      "area": "23파일 · tools/data 10 · data/inbox/card-terms 8 · paymorevent/ 3 외 1곳",
+      "files": 23,
+      "url": "https://github.com/uio412-source/my-website/pull/725"
+    },
+    {
+      "number": 731,
+      "title": "fix(picking): 이용금액 한도 오독·구간 한도 누락·연 한도 피킹률 수정 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/picking-audit-20261201",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T04:05:02Z",
+      "mergedAtKST": "2026-12-01 13:05",
+      "createdAt": "2026-12-01T04:04:29Z",
+      "createdAtKST": "2026-12-01 13:04",
+      "area": "10파일 · docs/ 3 · paymorevent/ 3 · data/ 2 외 1곳",
+      "files": 10,
+      "url": "https://github.com/uio412-source/my-website/pull/731"
+    },
     {
       "number": 730,
       "title": "fix(issuance): '2023년'을 3년으로 읽던 수령 제한 오판 수정 (Pickle)",
@@ -5044,20 +5085,6 @@
       "area": "3파일 · paymorevent/ 2 · docs/ 1",
       "files": 3,
       "url": "https://github.com/uio412-source/my-website/pull/693"
-    },
-    {
-      "number": 692,
-      "title": "data: 3차 수집 — 수협 4·부산 1·전북 12·하나 키움·롯데 터치·우체국 2 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle3",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T04:53:15Z",
-      "mergedAtKST": "2026-11-30 13:53",
-      "createdAt": "2026-11-30T04:51:09Z",
-      "createdAtKST": "2026-11-30 13:51",
-      "area": "11파일 · data/inbox/card-terms 6 · data/ 3 · docs/ 2",
-      "files": 11,
-      "url": "https://github.com/uio412-source/my-website/pull/692"
     }
   ],
   "queue": {

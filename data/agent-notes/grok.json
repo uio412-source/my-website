@@ -1,8 +1,17 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-12-01T08:43:05+09:00",
-  "lock": null,
+  "updatedAt": "2026-12-01T16:05:00+09:00",
+  "lock": {
+    "areas": [
+      "tools/data/terms_to_plans.py",
+      "paymorevent/data/terms-plans.json.gz"
+    ],
+    "branch": "ai/grok/picking-monthly-flat-not-coupon",
+    "pr": null,
+    "since": "2026-12-01T16:05:00+09:00",
+    "note": "Ahn 15:47 '피킹률 오류' 점검 — 월 정액(전월실적 조건)을 건당 쿠폰형으로 오분류해 빠지던 회귀 수정"
+  },
   "runs": [
     {
       "at": "2026-11-29T15:20:19+09:00",
