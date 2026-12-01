@@ -170,7 +170,7 @@ function Row({e, v}: {e: IssuanceEvent; v: ReturnType<typeof judge>}) {
       {e.cardName && e.title && !e.title.startsWith(e.cardName) && <small>{e.title}</small>}
       {e.period && <small className="is-period">{ymd(e.startsAt)}~{ymd(e.endsAt)}</small>}
     </span>
-    <span className="is-c-benefit" role="cell" data-label="혜택"><b>{e.benefitAmount ? won(e.benefitAmount) : e.benefitText ?? '업체 문의'}</b></span>
+    <span className="is-c-benefit" role="cell" data-label="혜택"><b>{e.rewardHistoryFrom || e.rewardHistoryEventMonthFrom ? e.benefitText : e.benefitAmount ? won(e.benefitAmount) : e.benefitText ?? '업체 문의'}</b></span>
     <span className="is-c-spend" role="cell" data-label="이용조건">{e.spendCondition ?? '—'}</span>
     <span className="is-c-rule" role="cell" data-label="무실적 기준">
       <button type="button" className="is-rule" aria-expanded={openRule} onClick={() => setOpenRule(o => !o)} disabled={!rule}>
@@ -178,6 +178,7 @@ function Row({e, v}: {e: IssuanceEvent; v: ReturnType<typeof judge>}) {
       </button>
       {openRule && <span className="is-rule-more">
         {e.eligibilityRuleText || e.note || '원문에서 확인해 주세요.'}
+        {e.eligibilityRuleText && e.note && (e.rewardHistoryFrom || e.rewardHistoryEventMonthFrom) && <i>{e.note}</i>}
         {e.spendCondition && <i>이용조건 · {e.spendCondition}</i>}
       </span>}
     </span>
@@ -185,7 +186,7 @@ function Row({e, v}: {e: IssuanceEvent; v: ReturnType<typeof judge>}) {
       <span className={'is-badge s-' + v.status}>{ICON[v.status]}{v.label}</span>
       {v.status === 'wait' && v.from && <small>{shortDate(v.from)}부터{v.days !== undefined ? ` (D-${v.days})` : ''}</small>}
       {v.status === 'blocked' && v.reasons.length > 0 && <small>{v.reasons[0]}</small>}
-      {v.status === 'unknown' && v.missing?.length ? <small>{v.missing.join('·')} 입력</small> : null}
+      {v.status === 'unknown' && v.missing?.length ? <small>{v.missing.join(' · ')}{v.manualReview ? '' : ' 입력'}</small> : null}
       {v.status === 'target' && <small>내 카드 미사용이면 가능</small>}
       {v.status === 'ok' && v.reasons.length > 0 && <small>{v.reasons[0]}</small>}
     </span>
