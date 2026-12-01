@@ -1,5 +1,397 @@
 {
   "cardOverrides": {
+    "shinhan-201910140001": {
+      "pickingExampleOnly": true,
+      "pickingScenarios": [],
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "일요일 적격 온라인 쇼핑 월 30만원 예시",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shared",
+              "cap": 30000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-online",
+              "label": "일요일 국내 온라인 쇼핑 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188312_2207.html",
+              "note": "일요일 PC·모바일의 국내 온라인 쇼핑 직접 결제. 통합 월 3만점. 조건에 맞는 일반 구매는 전월실적에도 포함.",
+              "spendExcluded": false
+            },
+            {
+              "id": "2-beauty",
+              "label": "토요일 뷰티 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188312_2207.html",
+              "note": "토요일 신한카드 지정 미용업종. 백화점 등 일부 입점 매장 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "3-food",
+              "label": "금요일 일반 요식업종 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188312_2207.html",
+              "note": "금요일 카드사 등록 일반 요식업종.",
+              "spendExcluded": false
+            },
+            {
+              "id": "4-store",
+              "label": "월~수 오프라인 편의점 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188312_2207.html",
+              "note": "월~수 지정 편의점 오프라인 직접 결제.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188312_2207.html",
+          "notes": [
+            "Day 5%의 적격 일반 구매는 포인트를 받아도 전월실적에 포함됩니다. 다른 할인서비스를 받은 매출에는 Day 포인트가 중복 적립되지 않습니다.",
+            "월 한도 3만점은 Day 전 영역 합계이며, 별도 스타벅스·구독 할인, 영화, 라운지, 연간 항공권은 이 예시에서 합산하지 않았습니다."
+          ]
+        },
+        {
+          "label": "일요일 적격 온라인 쇼핑 월 60만원 예시",
+          "minimumSpend": 300000,
+          "budget": 600000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shared",
+              "cap": 30000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-online",
+              "label": "일요일 국내 온라인 쇼핑 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188312_2207.html",
+              "note": "일요일 PC·모바일의 국내 온라인 쇼핑 직접 결제. 통합 월 3만점. 조건에 맞는 일반 구매는 전월실적에도 포함.",
+              "spendExcluded": false
+            },
+            {
+              "id": "2-beauty",
+              "label": "토요일 뷰티 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188312_2207.html",
+              "note": "토요일 신한카드 지정 미용업종. 백화점 등 일부 입점 매장 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "3-food",
+              "label": "금요일 일반 요식업종 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188312_2207.html",
+              "note": "금요일 카드사 등록 일반 요식업종.",
+              "spendExcluded": false
+            },
+            {
+              "id": "4-store",
+              "label": "월~수 오프라인 편의점 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188312_2207.html",
+              "note": "월~수 지정 편의점 오프라인 직접 결제.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188312_2207.html",
+          "notes": [
+            "Day 5%의 적격 일반 구매는 포인트를 받아도 전월실적에 포함됩니다. 다른 할인서비스를 받은 매출에는 Day 포인트가 중복 적립되지 않습니다.",
+            "월 한도 3만점은 Day 전 영역 합계이며, 별도 스타벅스·구독 할인, 영화, 라운지, 연간 항공권은 이 예시에서 합산하지 않았습니다."
+          ]
+        }
+      ],
+      "rewardCoveragePending": false
+    },
+    "mg-104064": {
+      "pickingExampleOnly": true,
+      "pickingScenarios": [],
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 20만원 · 국내 캐시백 배분 예시",
+          "minimumSpend": 200000,
+          "budget": 200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shared",
+              "cap": 5000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-life",
+              "label": "편의·생활 5% 사후 캐시백",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://mgcheck.kfcc.co.kr/plcc/guid/plccLifeFitGuid.do",
+              "note": "지정 오프라인 가맹점 직접 결제, 일 1회·월 5회. 예시에서 한 건으로 한도까지 받을 수 있는 적격 구매 가정.",
+              "spendExcluded": false
+            },
+            {
+              "id": "2-coffee",
+              "label": "커피전문점 5% 사후 캐시백",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://mgcheck.kfcc.co.kr/plcc/guid/plccLifeFitGuid.do",
+              "note": "직접 결제·브랜드 전용 앱, 일 1회·월 5회.",
+              "spendExcluded": false
+            },
+            {
+              "id": "3-phone",
+              "label": "휴대전화 자동납부 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://mgcheck.kfcc.co.kr/plcc/guid/plccLifeFitGuid.do",
+              "note": "SKT·KT·LG U+·KT엠모바일, 월 1회.",
+              "spendExcluded": false
+            },
+            {
+              "id": "4-auto",
+              "label": "공과금 등 자동납부 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://mgcheck.kfcc.co.kr/plcc/guid/plccLifeFitGuid.do",
+              "note": "월 1회. 관리비·전기 등 전월실적 제외 대상은 별도 결제.",
+              "spendExcluded": true
+            },
+            {
+              "id": "5-photo",
+              "label": "포토 5% 사후 캐시백",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://mgcheck.kfcc.co.kr/plcc/guid/plccLifeFitGuid.do",
+              "note": "지정 브랜드 오프라인 직접 결제, 일 1회·월 5회.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://mgcheck.kfcc.co.kr/plcc/guid/plccLifeFitGuid.do",
+          "notes": [
+            "편의·생활 직접 결제 등 원문의 전월실적 인정 결제로 5% 한도를 먼저 채우는 예시입니다.",
+            "다섯 영역 한도는 합산입니다. 자동납부 등 전월실적 제외 결제만으로는 실적을 채울 수 없고, 해외 수수료 절감은 합산하지 않습니다."
+          ]
+        },
+        {
+          "label": "전월 40만원 · 국내 캐시백 배분 예시",
+          "minimumSpend": 400000,
+          "budget": 400000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shared",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-life",
+              "label": "편의·생활 5% 사후 캐시백",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://mgcheck.kfcc.co.kr/plcc/guid/plccLifeFitGuid.do",
+              "note": "지정 오프라인 가맹점 직접 결제, 일 1회·월 5회. 예시에서 한 건으로 한도까지 받을 수 있는 적격 구매 가정.",
+              "spendExcluded": false
+            },
+            {
+              "id": "2-coffee",
+              "label": "커피전문점 5% 사후 캐시백",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://mgcheck.kfcc.co.kr/plcc/guid/plccLifeFitGuid.do",
+              "note": "직접 결제·브랜드 전용 앱, 일 1회·월 5회.",
+              "spendExcluded": false
+            },
+            {
+              "id": "3-phone",
+              "label": "휴대전화 자동납부 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://mgcheck.kfcc.co.kr/plcc/guid/plccLifeFitGuid.do",
+              "note": "SKT·KT·LG U+·KT엠모바일, 월 1회.",
+              "spendExcluded": false
+            },
+            {
+              "id": "4-auto",
+              "label": "공과금 등 자동납부 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://mgcheck.kfcc.co.kr/plcc/guid/plccLifeFitGuid.do",
+              "note": "월 1회. 관리비·전기 등 전월실적 제외 대상은 별도 결제.",
+              "spendExcluded": true
+            },
+            {
+              "id": "5-photo",
+              "label": "포토 5% 사후 캐시백",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://mgcheck.kfcc.co.kr/plcc/guid/plccLifeFitGuid.do",
+              "note": "지정 브랜드 오프라인 직접 결제, 일 1회·월 5회.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://mgcheck.kfcc.co.kr/plcc/guid/plccLifeFitGuid.do",
+          "notes": [
+            "편의·생활 직접 결제 등 원문의 전월실적 인정 결제로 5% 한도를 먼저 채우는 예시입니다.",
+            "다섯 영역 한도는 합산입니다. 자동납부 등 전월실적 제외 결제만으로는 실적을 채울 수 없고, 해외 수수료 절감은 합산하지 않습니다."
+          ]
+        },
+        {
+          "label": "전월 60만원 · 국내 캐시백 배분 예시",
+          "minimumSpend": 600000,
+          "budget": 600000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shared",
+              "cap": 15000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-life",
+              "label": "편의·생활 5% 사후 캐시백",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://mgcheck.kfcc.co.kr/plcc/guid/plccLifeFitGuid.do",
+              "note": "지정 오프라인 가맹점 직접 결제, 일 1회·월 5회. 예시에서 한 건으로 한도까지 받을 수 있는 적격 구매 가정.",
+              "spendExcluded": false
+            },
+            {
+              "id": "2-coffee",
+              "label": "커피전문점 5% 사후 캐시백",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://mgcheck.kfcc.co.kr/plcc/guid/plccLifeFitGuid.do",
+              "note": "직접 결제·브랜드 전용 앱, 일 1회·월 5회.",
+              "spendExcluded": false
+            },
+            {
+              "id": "3-phone",
+              "label": "휴대전화 자동납부 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://mgcheck.kfcc.co.kr/plcc/guid/plccLifeFitGuid.do",
+              "note": "SKT·KT·LG U+·KT엠모바일, 월 1회.",
+              "spendExcluded": false
+            },
+            {
+              "id": "4-auto",
+              "label": "공과금 등 자동납부 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://mgcheck.kfcc.co.kr/plcc/guid/plccLifeFitGuid.do",
+              "note": "월 1회. 관리비·전기 등 전월실적 제외 대상은 별도 결제.",
+              "spendExcluded": true
+            },
+            {
+              "id": "5-photo",
+              "label": "포토 5% 사후 캐시백",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "sourceUrl": "https://mgcheck.kfcc.co.kr/plcc/guid/plccLifeFitGuid.do",
+              "note": "지정 브랜드 오프라인 직접 결제, 일 1회·월 5회.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://mgcheck.kfcc.co.kr/plcc/guid/plccLifeFitGuid.do",
+          "notes": [
+            "편의·생활 직접 결제 등 원문의 전월실적 인정 결제로 5% 한도를 먼저 채우는 예시입니다.",
+            "다섯 영역 한도는 합산입니다. 자동납부 등 전월실적 제외 결제만으로는 실적을 채울 수 없고, 해외 수수료 절감은 합산하지 않습니다."
+          ]
+        }
+      ],
+      "rewardCoveragePending": false
+    },
     "post-allpass": {
       "spendingPlans": [
         {
