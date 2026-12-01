@@ -1,0 +1,167 @@
+{
+  "type": "card-terms",
+  "issuer": "신한카드",
+  "collectedAt": "2026-12-02",
+  "collector": "ChatGPT",
+  "cards": [
+    {
+      "cardId": "shinhan-201910140001",
+      "queueKey": "shinhan-201910140001",
+      "name": "신한카드 D-day",
+      "cardType": "credit",
+      "status": "discontinued",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188312_2207.html",
+      "termsUrl": null,
+      "docDate": "2026-09-22",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 18000
+        },
+        {
+          "brand": "Visa",
+          "amount": 18000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Visa"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 승인 기준(해외 매입일). 실물 후불교통은 전전월, 모바일 후불교통은 전월 반영. 본인+가족 합산",
+      "grace": "사용등록월+1개월까지 더라운지멤버스 본인·동반인 입장을 제외한 서비스 제공",
+      "spendExclusions": [
+        "단기카드대출",
+        "장기카드대출",
+        "연회비",
+        "각종 수수료·이자(할부수수료·SMS·연체이자)",
+        "거래 취소금액",
+        "기프트카드 구매금액",
+        "선불카드 충전금액"
+      ],
+      "benefitExclusions": [
+        "포인트 사용 거래 중 포인트 금액",
+        "무이자할부 이용거래",
+        "D-day카드로 할인서비스를 받은 모든 거래(해당 거래금액 전체)",
+        "간편결제명으로 표시되는 결제",
+        "백화점·할인점·면세점 입점 매장(요식·뷰티)",
+        "백화점·할인점 입점 매장 및 해외 스타벅스·상품권·선물하기·선불카드(스타벅스)",
+        "기프티콘·상품권·온라인 매점(영화 예매 외)",
+        "통신사 앱 등 타 사이트 영화 예매",
+        "고속버스·공항리무진(버스/지하철)",
+        "에어서울 간편결제·여행사·대행사 결제",
+        "무이자할부 거래(Day 적립 제외)",
+        "포인트 사용액(Day 적립 제외)",
+        "D-day 할인 적용 거래 전액(Day 적립 제외)"
+      ],
+      "benefits": [
+        {
+          "group": "요일",
+          "label": "편의점",
+          "place": "월~수요일 GS25·CU·세븐일레븐·이마트24 오프라인 결제",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "shared": "Day 적립",
+          "limits": "해당 요일에만 적용",
+          "sharedCap": 30000
+        },
+        {
+          "group": "교통",
+          "label": "버스·지하철",
+          "place": "월~수요일 버스·지하철(시외버스 포함, 고속·공항리무진 제외)",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "shared": "Day 적립",
+          "sharedCap": 30000
+        },
+        {
+          "group": "문화",
+          "label": "영화",
+          "place": "목요일 CGV 온라인 예매(직접 접속·앱)",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "shared": "Day 적립",
+          "sharedCap": 30000
+        },
+        {
+          "group": "외식",
+          "label": "요식업종",
+          "place": "금요일 한식·일식·중식·양식·일반대중음식점·뷔페·패스트푸드·커피전문점·제과점 업종",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "shared": "Day 적립",
+          "sharedCap": 30000
+        },
+        {
+          "group": "뷰티",
+          "label": "뷰티업종",
+          "place": "토요일 미용·피부미용실·안마업·스포츠마사지·체형관리 업종",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "shared": "Day 적립",
+          "sharedCap": 30000
+        },
+        {
+          "group": "쇼핑",
+          "label": "온라인 쇼핑",
+          "place": "일요일 PC·모바일 온라인 결제(국내 거래)",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "shared": "Day 적립",
+          "limits": "월 통합 3만 포인트",
+          "sharedCap": 30000
+        },
+        {
+          "group": "카페",
+          "label": "스타벅스",
+          "place": "매주 월요일 오전 7~10시 스타벅스 이용금액(최대 2,000원)",
+          "value": "최대 2,000원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 2000,
+          "capScope": "건",
+          "limits": "입점 매장·해외·상품권·선불카드 제외"
+        },
+        {
+          "group": "구독",
+          "label": "멜론·아마존프라임비디오",
+          "place": "멜론·아마존프라임비디오 홈페이지 정기 결제(최대 2,000원)",
+          "value": "최대 2,000원",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 2000,
+          "capScope": "건",
+          "limits": "앱 내 결제 제외"
+        },
+        {
+          "group": "여행",
+          "label": "공항 라운지",
+          "place": "더라운지멤버스 공항 라운지 본인+동반자",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 500000,
+          "limits": "연 1회(1~12월)"
+        },
+        {
+          "group": "여행",
+          "label": "에어서울",
+          "place": "에어서울 공식 홈페이지·앱 항공권 결제(할인 전 10만원 이상, 국내출발·원화 결제)",
+          "value": "20,000원",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 20000,
+          "capScope": "건",
+          "limits": "연 3회"
+        }
+      ],
+      "discontinuedAt": null,
+      "discontinuationSourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188312_2207.html"
+    }
+  ]
+}

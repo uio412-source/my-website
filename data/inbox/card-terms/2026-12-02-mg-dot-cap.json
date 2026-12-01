@@ -1,0 +1,183 @@
+{
+  "type": "card-terms",
+  "issuer": "MG새마을금고",
+  "collectedAt": "2026-12-02",
+  "collector": "ChatGPT",
+  "cards": [
+    {
+      "cardId": "mg-104064",
+      "queueKey": "mg-104064",
+      "name": "라이프핏 체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://mbank.kfcc.co.kr/CARD/06/PMWCARD060201?PRDT_CD=104064",
+      "termsUrl": null,
+      "docDate": "2026-11-25",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Mastercard"
+      ],
+      "minimumSpend": 200000,
+      "spendExclusions": [
+        "해외 가맹점 이용금액(CD/ATM 인출 포함)",
+        "소액신용결제(+후불교통) 이용금액",
+        "국세·지방세·관세·공과금(수도·전기·도시가스 등)",
+        "우편요금",
+        "상품권·포인트·선불카드 구매·충전·이용액",
+        "공공기관운영시설·대학(대학원) 등록금",
+        "아파트관리비",
+        "4대보험료",
+        "범칙금"
+      ],
+      "benefitExclusions": [
+        "상품권·선불카드·기프트카드 구입 및 충전금액",
+        "백화점·할인점·아울렛·쇼핑몰·공항·호텔 등 입점·임대 매장",
+        "간편결제(카카오페이·네이버페이·PAYCO 등) 결제",
+        "자동차판매 업종"
+      ],
+      "benefits": [
+        {
+          "label": "자동납부",
+          "place": "도시가스·전기요금·아파트관리비·사립유치원 교육경비·초중고 학부모부담금 자동납부",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "limits": "월 1회",
+          "shared": "통합할인한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 400000,
+              "cap": 10000
+            },
+            {
+              "spend": 600000,
+              "cap": 15000
+            }
+          ]
+        },
+        {
+          "label": "통신비",
+          "place": "SKT·KT·LG U+·KT엠모바일 자동납부",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "limits": "월 1회",
+          "shared": "통합할인한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 400000,
+              "cap": 10000
+            },
+            {
+              "spend": 600000,
+              "cap": 15000
+            }
+          ]
+        },
+        {
+          "label": "커피전문점",
+          "place": "스타벅스, 커피빈, 투썸플레이스, 메가커피, 컴포즈커피, 빽다방, 매머드커피(앱결제 포함)",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "limits": "일 1회·월 5회",
+          "shared": "통합할인한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 400000,
+              "cap": 10000
+            },
+            {
+              "spend": 600000,
+              "cap": 15000
+            }
+          ],
+          "conditions": [
+            "직영 매장 및 브랜드 자체 앱 결제. 입점 매장, 상품권·카드·포인트 구매와 충전 제외"
+          ]
+        },
+        {
+          "label": "편의점·생활",
+          "place": "GS25, CU, 세븐일레븐, 이마트24, 다이소, 올리브영",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "limits": "일 1회·월 5회",
+          "shared": "통합할인한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 400000,
+              "cap": 10000
+            },
+            {
+              "spend": 600000,
+              "cap": 15000
+            }
+          ],
+          "conditions": [
+            "오프라인 직접 결제에 한함. 매장에서 즉시 할인하는 혜택이 아니라 사후 캐시백"
+          ]
+        },
+        {
+          "label": "포토",
+          "place": "인생네컷, 포토이즘, 포토시그니처, 하루필름",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "limits": "일 1회·월 5회",
+          "shared": "통합할인한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 400000,
+              "cap": 10000
+            },
+            {
+              "spend": 600000,
+              "cap": 15000
+            }
+          ],
+          "conditions": [
+            "오프라인 직접 결제에 한함. 매장에서 즉시 할인하는 혜택이 아니라 사후 캐시백"
+          ]
+        },
+        {
+          "label": "해외 수수료",
+          "place": "해외 이용",
+          "value": "면제",
+          "valueType": "면제",
+          "limits": "해외 이용 수수료 면제",
+          "conditions": [
+            "해외 가맹점 결제 해외서비스 수수료 0.25% 면제, Mastercard 1% 별도"
+          ]
+        }
+      ],
+      "grace": "발급월 포함 2개월은 전월실적과 관계없이 월 통합 5,000원",
+      "spendBasis": "전월 라이프핏 정상 이용금액. 캐시백은 매입 후 결제계좌 입금. 자동납부 등 실적 제외 항목과 캐시백 대상은 별개"
+    }
+  ]
+}
