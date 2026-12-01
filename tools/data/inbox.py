@@ -119,6 +119,8 @@ HOTEL_PROGRAMS = ("marriott", "hilton", "ihg", "accor", "hotelux", "other")
 HOTEL_KINDS = ("포인트", "할인", "서울 패키지", "무료 숙박", "기타")
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+# 카드 DB id. 롯데카드는 상품 코드에 대문자가 들어갑니다(lotte-P15667-A15667).
+CARD_ID = re.compile(r"^[a-z0-9]+(?:-[A-Za-z0-9]+)*$")
 HANGUL = re.compile(r"[가-힣]")
 
 
@@ -484,7 +486,7 @@ def check_card_terms(doc: dict, where: str, p: Problems):
         if not _keys(p, w, c, {"name", "cardType", "url", "termsUrl", "docDate", "annualFee", "brands", "minimumSpend", "spendExclusions", "benefitExclusions", "benefits"},
                      {"cardId", "queueKey", "spendBasis", "grace", "brandPrograms", "status", "discontinuedAt", "discontinuationSourceUrl"}):
             continue
-        if "cardId" in c and c["cardId"] is not None and not (isinstance(c["cardId"], str) and ID.match(c["cardId"])):
+        if "cardId" in c and c["cardId"] is not None and not (isinstance(c["cardId"], str) and CARD_ID.match(c["cardId"])):
             p.add(w, "cardId는 catalog-snapshot의 id 또는 null")
         if not _text(c.get("name"), 2, 60):
             p.add(w, "name은 카드사 표기 그대로")
@@ -502,7 +504,7 @@ def check_card_terms(doc: dict, where: str, p: Problems):
         ended = c.get("discontinuedAt")
         if c.get("status") == "discontinued":
             cid = c.get("cardId")
-            if not isinstance(cid, str) or not ID.fullmatch(cid):
+            if not isinstance(cid, str) or not CARD_ID.fullmatch(cid):
                 p.add(w, "status가 discontinued이면 정확한 기존 cardId 필요")
             if not _url(evidence, OFFICIAL_CARD):
                 p.add(w, "discontinuationSourceUrl은 신규 발급 중단 시행의 카드사 공식 상세 공지 https")
@@ -757,7 +759,8 @@ def merge(docs) -> None:
                 kept, dropped = drop_partner_common(c.get("benefits") or [])
                 if dropped:
                     partner_dropped.append((c.get("name"), dropped))
-                terms[(doc["issuer"], norm(c["name"]))] = {**c, "benefits": kept, "cardId": cid, "issuer": doc["issuer"],
+                # 이름이 같은 발급 버전(예: Trip to 로카 5종)은 cardId로 나눕니다. cardId가 없으면 예전처럼 이름의 첫 카드.
+                terms[(doc["issuer"], norm(c["name"]), cid)] = {**c, "benefits": kept, "cardId": cid, "issuer": doc["issuer"],
                                                                 "collectedAt": doc["collectedAt"], "collector": doc["collector"]}
         elif folder == "card-products":
             queued += len(doc["changes"])

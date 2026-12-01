@@ -295,3 +295,13 @@ class CouponOnsiteTest(unittest.TestCase):
         from terms_to_plans import place_exclusion
         self.assertEqual(place_exclusion({"label": "롯데백화점", "value": "5%", "limits": "월 2매 e-쿠폰"}),
                          "정리본 쿠폰형 할인(e쿠폰 등)")
+
+
+class SubscriptionWordTest(unittest.TestCase):
+    def test_lotte_is_not_ott(self):
+        # 'LOTTE ON'의 OTT를 구독(OTT)으로 읽어 월 3만원 상한을 걸던 문제 (2026-12-01 롯데 재수집)
+        from picking_audit import RECURRING, SUBSCRIPTION
+        self.assertIsNone(SUBSCRIPTION.search("LOTTE ON 특별 적립 3%"))
+        self.assertIsNone(RECURRING.search("LOTTE ON 특별 적립"))
+        self.assertIsNotNone(SUBSCRIPTION.search("OTT 30%"))
+        self.assertIsNotNone(SUBSCRIPTION.search("넷플릭스·OTT"))

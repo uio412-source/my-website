@@ -76,7 +76,7 @@ function couponOnsite(label?:string,note?:string,summary=false):string|null{
  }
  return null;
 }
-const RECURRING=/통신|휴대폰|핸드폰|알뜰폰|공과금|관리비|보험|렌탈|구독|자동\s*납부|자동\s*이체|정기\s*결제|교통|OTT|넷플릭스|유튜브|멤버십|전기|가스|수도|학습지|학원|아파트/;
+const RECURRING=/통신|휴대폰|핸드폰|알뜰폰|공과금|관리비|보험|렌탈|구독|자동\s*납부|자동\s*이체|정기\s*결제|교통|(?<![A-Z])OTT(?![A-Z])|넷플릭스|유튜브|멤버십|전기|가스|수도|학습지|학원|아파트/;
 const RATE_WORDS=/\[[^\]]*\]|\([^)]*\)|\d[\d,.]*\s*(?:%|만\s*원|천\s*원|원)|할인|캐시백|적립|최대|청구|현장|결제|서비스|우대|특별|이용/g;
 /** 혜택 이름의 업종 조각이 모두 정액·입장형 업종인지 ('CJ 외식 20%' 예, '영화·외식·편의점' 아니오) */
 function flatPlace(text:string){
@@ -116,7 +116,7 @@ function withoutFlatParts(s:PickingScenario):PickingScenario{
   assumptions:[`정액·입장형인 ${out.map(p=>p.label).join(', ')}(${wonText(cut)})은 계산에서 뺐어요.`,...s.assumptions]};
 }
 /** 구독·멤버십 영역은 한 달에 쓸 수 있는 돈이 정해져 있어, 이 금액까지만 쓴다고 봅니다. */
-const SUBSCRIPTION=/멤버십|MEMBERSHIP|OTT|스트리밍|디지털\s*(?:구독|콘텐츠)|넷플릭스|유튜브|유료앱|티빙|웨이브/i;
+const SUBSCRIPTION=/멤버십|MEMBERSHIP|(?<![A-Z])OTT(?![A-Z])|스트리밍|디지털\s*(?:구독|콘텐츠)|넷플릭스|유튜브|유료앱|티빙|웨이브/i;
 export const SUBSCRIPTION_SPEND=30000;
 /** 전월실적 조건은 없지만 월 한도가 작은 혜택은 이 금액을 쓸 때로 계산합니다. */
 export const REFERENCE_SPEND=300000;

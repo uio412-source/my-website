@@ -48,3 +48,13 @@ class IssuanceIntakeTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LotteCardIdTest(unittest.TestCase):
+    def test_uppercase_product_code_is_card_id(self):
+        # 롯데카드 id(lotte-P15667-A15667)도 정리본 cardId로 쓸 수 있어야 같은 이름의 발급 버전을 나눕니다.
+        from inbox import CARD_ID
+        self.assertTrue(CARD_ID.fullmatch("lotte-P15667-A15667"))
+        self.assertTrue(CARD_ID.fullmatch("kb-09206"))
+        self.assertFalse(CARD_ID.fullmatch("Lotte-P1"))
+        self.assertFalse(CARD_ID.fullmatch("lotte P1"))
