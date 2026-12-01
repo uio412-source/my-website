@@ -1,0 +1,5840 @@
+{
+  "type": "card-terms",
+  "issuer": "롯데카드",
+  "collectedAt": "2026-12-01",
+  "collector": "Grok",
+  "cards": [
+    {
+      "cardId": "lotte-P15672-A15672",
+      "queueKey": "lotte-P15672-A15672",
+      "name": "DIGILOCA SKYPASS",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15672-A15672",
+      "termsUrl": null,
+      "docDate": "2026-08-18",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "국내 마일리지",
+          "place": "국내 가맹점",
+          "value": "1,000원당 1마일리지",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "실적·한도 없음"
+        },
+        {
+          "label": "해외 마일리지(AMEX)",
+          "place": "해외 가맹점(AMEX 카드)",
+          "value": "1,000원당 2마일리지",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "한도 없음"
+        },
+        {
+          "label": "해외 마일리지(MASTER)",
+          "place": "해외 가맹점(MASTER 카드)",
+          "value": "1,000원당 2마일리지",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": 2000,
+          "capScope": "월",
+          "limits": "월 2,000마일리지(초과 시 1,000원당 1)"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15673-A15673",
+      "queueKey": "lotte-P15673-A15673",
+      "name": "DIGILOCA SKYPASS",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15673-A15673",
+      "termsUrl": null,
+      "annualFee": [
+        {
+          "brand": "American Express",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "American Express"
+      ],
+      "docDate": "2026-08-10",
+      "minimumSpend": 0,
+      "benefits": [
+        {
+          "label": "국내 마일리지",
+          "place": "국내 가맹점",
+          "value": "1,000원당 1마일리지",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "실적·한도 없음"
+        },
+        {
+          "label": "해외 마일리지(AMEX)",
+          "place": "해외 가맹점(AMEX 카드)",
+          "value": "1,000원당 2마일리지",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "한도 없음"
+        },
+        {
+          "label": "해외 마일리지(MASTER)",
+          "place": "해외 가맹점(MASTER 카드)",
+          "value": "1,000원당 2마일리지",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": 2000,
+          "capScope": "월",
+          "limits": "월 2,000마일리지(초과 시 1,000원당 1)"
+        }
+      ],
+      "spendExclusions": [
+        "DIGILOCA SKYPASS 가 아닌 롯데카드 이용금액",
+        "모든 무이자할부 이용금액",
+        "거래 취소금액",
+        "국세",
+        "지방세",
+        "건강보험",
+        "국민연금",
+        "고용보험",
+        "산재보험",
+        "초·중·고교 납입금",
+        "대학(대학원)등록금",
+        "정부지원금(보육료, 육아학비 등)",
+        "LH·SH 공사 공공임대료",
+        "월세",
+        "부동산 임대료",
+        "장애인 고용부담금",
+        "도시가스요금",
+        "전기요금",
+        "수도요금",
+        "공과금",
+        "아파트관리비",
+        "TV 수신료",
+        "오토·스마트 캐시백 신청 이용금액",
+        "기프트·선불카드 충전 및 구매",
+        "포인트 충전",
+        "상품권(모바일 상품권 포함)구매",
+        "택시",
+        "고속버스",
+        "고속도로 통행요금",
+        "대중교통(시내·광역·시외버스, 지하철)",
+        "무승인전표(자판기, 터널통행료, 항공 기내 이용 등)",
+        "관세납부",
+        "벌금",
+        "과태료",
+        "민원 발급 수수료",
+        "인지세",
+        "송달료",
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비"
+      ],
+      "benefitExclusions": [
+        "DIGILOCA SKYPASS 가 아닌 롯데카드 이용금액",
+        "모든 무이자할부 이용금액",
+        "거래 취소금액",
+        "국세",
+        "지방세",
+        "건강보험",
+        "국민연금",
+        "고용보험",
+        "산재보험",
+        "초·중·고교 납입금",
+        "대학(대학원)등록금",
+        "정부지원금(보육료, 육아학비 등)",
+        "LH·SH 공사 공공임대료",
+        "월세",
+        "부동산 임대료",
+        "장애인 고용부담금",
+        "도시가스요금",
+        "전기요금",
+        "수도요금",
+        "공과금",
+        "아파트관리비",
+        "TV 수신료",
+        "오토·스마트 캐시백 신청 이용금액",
+        "기프트·선불카드 충전 및 구매",
+        "포인트 충전",
+        "상품권(모바일 상품권 포함)구매",
+        "택시",
+        "고속버스",
+        "고속도로 통행요금",
+        "대중교통(시내·광역·시외버스, 지하철)",
+        "무승인전표(자판기, 터널통행료, 항공 기내 이용 등)",
+        "관세납부",
+        "벌금",
+        "과태료",
+        "민원 발급 수수료",
+        "인지세",
+        "송달료",
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비"
+      ]
+    },
+    {
+      "cardId": "lotte-P14430-A14430",
+      "queueKey": "lotte-P14430-A14430",
+      "name": "Trip to 로카",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14430-A14430",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P14430-A14430.pdf",
+      "docDate": "2026-10-02",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "American Express",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "국내 가맹점",
+          "place": "국내 가맹점",
+          "value": "1.2%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "limits": "지난달 30만원 이상 · 한도 없음"
+        },
+        {
+          "label": "해외 가맹점",
+          "place": "해외 가맹점",
+          "value": "2.0%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "limits": "지난달 30만원 이상 · 한도 없음"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15667-A15667",
+      "queueKey": "lotte-P15667-A15667",
+      "name": "Trip to 로카",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15667-A15667",
+      "termsUrl": null,
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard"
+      ],
+      "docDate": "2026-08-31",
+      "minimumSpend": 300000,
+      "benefits": [
+        {
+          "label": "국내 가맹점",
+          "place": "국내 가맹점",
+          "value": "1.2%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "limits": "지난달 30만원 이상 · 한도 없음"
+        },
+        {
+          "label": "해외 가맹점",
+          "place": "해외 가맹점",
+          "value": "2.0%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "limits": "지난달 30만원 이상 · 한도 없음"
+        }
+      ],
+      "spendExclusions": [
+        "Trip to 로카가 아닌 롯데카드 이용금액",
+        "모든 무이자할부 이용금액",
+        "거래 취소금액",
+        "국세",
+        "지방세",
+        "건강보험",
+        "국민연금",
+        "고용보험",
+        "산재보험",
+        "초·중·고교 납입금",
+        "대학(대학원)등록금",
+        "정부지원금(보육료, 육아학비 등)",
+        "LH·SH 공사 공공임대료",
+        "월세",
+        "부동산 임대료",
+        "장애인 고용부담금",
+        "도시가스요금",
+        "전기요금",
+        "수도세",
+        "공과금",
+        "아파트관리비",
+        "오토·스마트 캐시백 신청 이용금액",
+        "기프트·선불카드 충전 및 구매",
+        "포인트충전",
+        "상품권(모바일 상품권 포함)구매",
+        "택시",
+        "고속버스",
+        "고속도로 통행요금",
+        "대중교통(시내·광역·시외버스, 지하철)",
+        "무승인전표(자판기, 터널통행료, 항공 기내 이용 등)",
+        "관세납부",
+        "벌금",
+        "과태료",
+        "민원 발급 수수료",
+        "인지세",
+        "송달료",
+        "단기카드대출 (현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "이자 및 각종 수수료"
+      ],
+      "benefitExclusions": [
+        "Trip to 로카가 아닌 롯데카드 이용금액",
+        "모든 무이자할부 이용금액",
+        "거래 취소금액",
+        "국세",
+        "지방세",
+        "건강보험",
+        "국민연금",
+        "고용보험",
+        "산재보험",
+        "초·중·고교 납입금",
+        "대학(대학원)등록금",
+        "정부지원금(보육료, 육아학비 등)",
+        "LH·SH 공사 공공임대료",
+        "월세",
+        "부동산 임대료",
+        "장애인 고용부담금",
+        "도시가스요금",
+        "전기요금",
+        "수도세",
+        "공과금",
+        "아파트관리비",
+        "오토·스마트 캐시백 신청 이용금액",
+        "기프트·선불카드 충전 및 구매",
+        "포인트충전",
+        "상품권(모바일 상품권 포함)구매",
+        "택시",
+        "고속버스",
+        "고속도로 통행요금",
+        "대중교통(시내·광역·시외버스, 지하철)",
+        "무승인전표(자판기, 터널통행료, 항공 기내 이용 등)",
+        "관세납부",
+        "벌금",
+        "과태료",
+        "민원 발급 수수료",
+        "인지세",
+        "송달료",
+        "단기카드대출 (현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "이자 및 각종 수수료"
+      ]
+    },
+    {
+      "cardId": "lotte-P15668-A15668",
+      "queueKey": "lotte-P15668-A15668",
+      "name": "Trip to 로카",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15668-A15668",
+      "termsUrl": null,
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard"
+      ],
+      "docDate": "2026-08-31",
+      "minimumSpend": 300000,
+      "benefits": [
+        {
+          "label": "국내 가맹점",
+          "place": "국내 가맹점",
+          "value": "1.2%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "limits": "지난달 30만원 이상 · 한도 없음"
+        },
+        {
+          "label": "해외 가맹점",
+          "place": "해외 가맹점",
+          "value": "2.0%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "limits": "지난달 30만원 이상 · 한도 없음"
+        }
+      ],
+      "spendExclusions": [
+        "Trip to 로카가 아닌 롯데카드 이용금액",
+        "모든 무이자할부 이용금액",
+        "거래 취소금액",
+        "국세",
+        "지방세",
+        "건강보험",
+        "국민연금",
+        "고용보험",
+        "산재보험",
+        "초·중·고교 납입금",
+        "대학(대학원)등록금",
+        "정부지원금(보육료, 육아학비 등)",
+        "LH·SH 공사 공공임대료",
+        "월세",
+        "부동산 임대료",
+        "장애인 고용부담금",
+        "도시가스요금",
+        "전기요금",
+        "수도세",
+        "공과금",
+        "아파트관리비",
+        "오토·스마트 캐시백 신청 이용금액",
+        "기프트·선불카드 충전 및 구매",
+        "포인트충전",
+        "상품권(모바일 상품권 포함)구매",
+        "택시",
+        "고속버스",
+        "고속도로 통행요금",
+        "대중교통(시내·광역·시외버스, 지하철)",
+        "무승인전표(자판기, 터널통행료, 항공 기내 이용 등)",
+        "관세납부",
+        "벌금",
+        "과태료",
+        "민원 발급 수수료",
+        "인지세",
+        "송달료",
+        "단기카드대출 (현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "이자 및 각종 수수료"
+      ],
+      "benefitExclusions": [
+        "Trip to 로카가 아닌 롯데카드 이용금액",
+        "모든 무이자할부 이용금액",
+        "거래 취소금액",
+        "국세",
+        "지방세",
+        "건강보험",
+        "국민연금",
+        "고용보험",
+        "산재보험",
+        "초·중·고교 납입금",
+        "대학(대학원)등록금",
+        "정부지원금(보육료, 육아학비 등)",
+        "LH·SH 공사 공공임대료",
+        "월세",
+        "부동산 임대료",
+        "장애인 고용부담금",
+        "도시가스요금",
+        "전기요금",
+        "수도세",
+        "공과금",
+        "아파트관리비",
+        "오토·스마트 캐시백 신청 이용금액",
+        "기프트·선불카드 충전 및 구매",
+        "포인트충전",
+        "상품권(모바일 상품권 포함)구매",
+        "택시",
+        "고속버스",
+        "고속도로 통행요금",
+        "대중교통(시내·광역·시외버스, 지하철)",
+        "무승인전표(자판기, 터널통행료, 항공 기내 이용 등)",
+        "관세납부",
+        "벌금",
+        "과태료",
+        "민원 발급 수수료",
+        "인지세",
+        "송달료",
+        "단기카드대출 (현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "이자 및 각종 수수료"
+      ]
+    },
+    {
+      "cardId": "lotte-P15669-A15669",
+      "queueKey": "lotte-P15669-A15669",
+      "name": "Trip to 로카",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15669-A15669",
+      "termsUrl": null,
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard"
+      ],
+      "docDate": "2026-08-31",
+      "minimumSpend": 300000,
+      "benefits": [
+        {
+          "label": "국내 가맹점",
+          "place": "국내 가맹점",
+          "value": "1.2%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "limits": "지난달 30만원 이상 · 한도 없음"
+        },
+        {
+          "label": "해외 가맹점",
+          "place": "해외 가맹점",
+          "value": "2.0%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "limits": "지난달 30만원 이상 · 한도 없음"
+        }
+      ],
+      "spendExclusions": [
+        "Trip to 로카가 아닌 롯데카드 이용금액",
+        "모든 무이자할부 이용금액",
+        "거래 취소금액",
+        "국세",
+        "지방세",
+        "건강보험",
+        "국민연금",
+        "고용보험",
+        "산재보험",
+        "초·중·고교 납입금",
+        "대학(대학원)등록금",
+        "정부지원금(보육료, 육아학비 등)",
+        "LH·SH 공사 공공임대료",
+        "월세",
+        "부동산 임대료",
+        "장애인 고용부담금",
+        "도시가스요금",
+        "전기요금",
+        "수도세",
+        "공과금",
+        "아파트관리비",
+        "오토·스마트 캐시백 신청 이용금액",
+        "기프트·선불카드 충전 및 구매",
+        "포인트충전",
+        "상품권(모바일 상품권 포함)구매",
+        "택시",
+        "고속버스",
+        "고속도로 통행요금",
+        "대중교통(시내·광역·시외버스, 지하철)",
+        "무승인전표(자판기, 터널통행료, 항공 기내 이용 등)",
+        "관세납부",
+        "벌금",
+        "과태료",
+        "민원 발급 수수료",
+        "인지세",
+        "송달료",
+        "단기카드대출 (현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "이자 및 각종 수수료"
+      ],
+      "benefitExclusions": [
+        "Trip to 로카가 아닌 롯데카드 이용금액",
+        "모든 무이자할부 이용금액",
+        "거래 취소금액",
+        "국세",
+        "지방세",
+        "건강보험",
+        "국민연금",
+        "고용보험",
+        "산재보험",
+        "초·중·고교 납입금",
+        "대학(대학원)등록금",
+        "정부지원금(보육료, 육아학비 등)",
+        "LH·SH 공사 공공임대료",
+        "월세",
+        "부동산 임대료",
+        "장애인 고용부담금",
+        "도시가스요금",
+        "전기요금",
+        "수도세",
+        "공과금",
+        "아파트관리비",
+        "오토·스마트 캐시백 신청 이용금액",
+        "기프트·선불카드 충전 및 구매",
+        "포인트충전",
+        "상품권(모바일 상품권 포함)구매",
+        "택시",
+        "고속버스",
+        "고속도로 통행요금",
+        "대중교통(시내·광역·시외버스, 지하철)",
+        "무승인전표(자판기, 터널통행료, 항공 기내 이용 등)",
+        "관세납부",
+        "벌금",
+        "과태료",
+        "민원 발급 수수료",
+        "인지세",
+        "송달료",
+        "단기카드대출 (현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "이자 및 각종 수수료"
+      ]
+    },
+    {
+      "cardId": "lotte-P15678-A15678",
+      "queueKey": "lotte-P15678-A15678",
+      "name": "Trip to 로카",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15678-A15678",
+      "termsUrl": null,
+      "annualFee": [
+        {
+          "brand": "American Express",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "American Express"
+      ],
+      "docDate": "2026-08-31",
+      "minimumSpend": 300000,
+      "benefits": [
+        {
+          "label": "국내 가맹점",
+          "place": "국내 가맹점",
+          "value": "1.2%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "limits": "지난달 30만원 이상 · 한도 없음"
+        },
+        {
+          "label": "해외 가맹점",
+          "place": "해외 가맹점",
+          "value": "2.0%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "limits": "지난달 30만원 이상 · 한도 없음"
+        }
+      ],
+      "spendExclusions": [
+        "Trip to 로카가 아닌 롯데카드 이용금액",
+        "모든 무이자할부 이용금액",
+        "거래 취소금액",
+        "국세",
+        "지방세",
+        "건강보험",
+        "국민연금",
+        "고용보험",
+        "산재보험",
+        "초·중·고교 납입금",
+        "대학(대학원)등록금",
+        "정부지원금(보육료, 육아학비 등)",
+        "LH·SH 공사 공공임대료",
+        "월세",
+        "부동산 임대료",
+        "장애인 고용부담금",
+        "도시가스요금",
+        "전기요금",
+        "수도세",
+        "공과금",
+        "아파트관리비",
+        "오토·스마트 캐시백 신청 이용금액",
+        "기프트·선불카드 충전 및 구매",
+        "포인트충전",
+        "상품권(모바일 상품권 포함)구매",
+        "택시",
+        "고속버스",
+        "고속도로 통행요금",
+        "대중교통(시내·광역·시외버스, 지하철)",
+        "무승인전표(자판기, 터널통행료, 항공 기내 이용 등)",
+        "관세납부",
+        "벌금",
+        "과태료",
+        "민원 발급 수수료",
+        "인지세",
+        "송달료",
+        "단기카드대출 (현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "이자 및 각종 수수료"
+      ],
+      "benefitExclusions": [
+        "Trip to 로카가 아닌 롯데카드 이용금액",
+        "모든 무이자할부 이용금액",
+        "거래 취소금액",
+        "국세",
+        "지방세",
+        "건강보험",
+        "국민연금",
+        "고용보험",
+        "산재보험",
+        "초·중·고교 납입금",
+        "대학(대학원)등록금",
+        "정부지원금(보육료, 육아학비 등)",
+        "LH·SH 공사 공공임대료",
+        "월세",
+        "부동산 임대료",
+        "장애인 고용부담금",
+        "도시가스요금",
+        "전기요금",
+        "수도세",
+        "공과금",
+        "아파트관리비",
+        "오토·스마트 캐시백 신청 이용금액",
+        "기프트·선불카드 충전 및 구매",
+        "포인트충전",
+        "상품권(모바일 상품권 포함)구매",
+        "택시",
+        "고속버스",
+        "고속도로 통행요금",
+        "대중교통(시내·광역·시외버스, 지하철)",
+        "무승인전표(자판기, 터널통행료, 항공 기내 이용 등)",
+        "관세납부",
+        "벌금",
+        "과태료",
+        "민원 발급 수수료",
+        "인지세",
+        "송달료",
+        "단기카드대출 (현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "이자 및 각종 수수료"
+      ]
+    },
+    {
+      "cardId": "lotte-P15861-A15861",
+      "queueKey": "lotte-P15861-A15861",
+      "name": "YBM X 디지로카_와옹(블랙)",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15861-A15861",
+      "termsUrl": null,
+      "annualFee": [
+        {
+          "brand": "Visa",
+          "amount": 30000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 30000
+        }
+      ],
+      "brands": [
+        "Visa",
+        "국내전용"
+      ],
+      "docDate": "2026-05-19",
+      "minimumSpend": 500000,
+      "benefits": [
+        {
+          "label": "YBM",
+          "place": "YBM 주관 어학·IT시험, YBM어학원·인강·연수원 등",
+          "value": "20%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 7000
+            },
+            {
+              "spend": 1000000,
+              "cap": 12000
+            },
+            {
+              "spend": 1500000,
+              "cap": 35000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 50만원 이상 · 월 7천/1.2만/3.5만원"
+        },
+        {
+          "label": "편의점",
+          "place": "세븐일레븐·GS25·CU·이마트24(오프라인)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 7000
+            },
+            {
+              "spend": 1500000,
+              "cap": 10000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 50만원 이상 · 월 5천/7천/1만원"
+        },
+        {
+          "label": "쇼핑",
+          "place": "쿠팡·네이버스마트스토어·올리브영·다이소·무신사",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 7000
+            },
+            {
+              "spend": 1500000,
+              "cap": 10000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 50만원 이상 · 월 5천/7천/1만원"
+        }
+      ],
+      "spendExclusions": [
+        "YBM X 디지로카 카드 할인 혜택이 적용된 YBM 이용금액(할인 혜택이 적용된 전체 이용 금액)",
+        "YBM X 디지로카 카드가 아닌 롯데카드 이용금액",
+        "모든 무이자할부 이용금액",
+        "거래 취소금액",
+        "국세",
+        "지방세",
+        "건강보험",
+        "국민연금",
+        "고용보험",
+        "산재보험",
+        "초·중·고교 납입금",
+        "대학(대학원)등록금",
+        "정부지원금(보육료, 육아학비 등)",
+        "LH·SH 공사공공임대료",
+        "월세",
+        "부동산 임대료",
+        "장애인 고용부담금",
+        "도시가스요금",
+        "전기요금",
+        "수도요금",
+        "공과금",
+        "아파트관리비",
+        "TV 수신료",
+        "오토·스마트 캐시백 신청 이용금액",
+        "기프트·선불카드 충전 및 구매",
+        "포인트 충전",
+        "상품권(모바일 상품권 포함)구매",
+        "택시",
+        "고속버스",
+        "고속도로 통행요금",
+        "대중교통(시내·광역·시외버스, 지하철)",
+        "무승인전표(자판기, 터널통행료, 항공 기내 이용 등)",
+        "관세납부",
+        "벌금",
+        "과태료",
+        "민원 발급수수료",
+        "인지세",
+        "송달료",
+        "단기 카드대출(현금서비스)",
+        "장기카드대출(카드론)"
+      ],
+      "benefitExclusions": []
+    },
+    {
+      "cardId": "lotte-P15862-A15862",
+      "queueKey": "lotte-P15862-A15862",
+      "name": "YBM X 디지로카_와옹(데님)",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15862-A15862",
+      "termsUrl": null,
+      "docDate": "2026-06-25",
+      "annualFee": [
+        {
+          "brand": "Visa",
+          "amount": 30000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 30000
+        }
+      ],
+      "brands": [
+        "Visa",
+        "국내전용"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "YBM",
+          "place": "YBM 주관 어학·IT시험, YBM어학원·인강·연수원 등",
+          "value": "20%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 7000
+            },
+            {
+              "spend": 1000000,
+              "cap": 12000
+            },
+            {
+              "spend": 1500000,
+              "cap": 35000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 50만원 이상 · 월 7천/1.2만/3.5만원"
+        },
+        {
+          "label": "편의점",
+          "place": "세븐일레븐·GS25·CU·이마트24(오프라인)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 7000
+            },
+            {
+              "spend": 1500000,
+              "cap": 10000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 50만원 이상 · 월 5천/7천/1만원"
+        },
+        {
+          "label": "쇼핑",
+          "place": "쿠팡·네이버스마트스토어·올리브영·다이소·무신사",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 7000
+            },
+            {
+              "spend": 1500000,
+              "cap": 10000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 50만원 이상 · 월 5천/7천/1만원"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15754-A15754",
+      "queueKey": "lotte-P15754-A15754",
+      "name": "에듀윌X디지로카",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15754-A15754",
+      "termsUrl": null,
+      "docDate": "2025-08-13",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 400000,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "교육",
+          "place": "에듀윌·독서실·서점·문구점",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 15000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 40만원 이상 · 월 1만/1.5만원"
+        },
+        {
+          "label": "커피",
+          "place": "스타벅스·투썸·할리스·이디야·메가MGC커피",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 4000
+            },
+            {
+              "spend": 800000,
+              "cap": 8000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 40만원 이상 · 월 4천/8천원"
+        },
+        {
+          "label": "편의점",
+          "place": "세븐일레븐·GS25·CU·이마트24(오프라인)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 4000
+            },
+            {
+              "spend": 800000,
+              "cap": 8000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 40만원 이상 · 월 4천/8천원"
+        },
+        {
+          "label": "쇼핑",
+          "place": "쿠팡·네이버페이·올리브영·다이소",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 4000
+            },
+            {
+              "spend": 800000,
+              "cap": 8000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 40만원 이상 · 월 4천/8천원"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15756-A15756",
+      "queueKey": "lotte-P15756-A15756",
+      "name": "에듀윌X디지로카",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15756-A15756",
+      "termsUrl": null,
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "docDate": "2025-08-01",
+      "minimumSpend": 400000,
+      "benefits": [
+        {
+          "label": "교육",
+          "place": "에듀윌·독서실·서점·문구점",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 15000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 40만원 이상 · 월 1만/1.5만원"
+        },
+        {
+          "label": "커피",
+          "place": "스타벅스·투썸·할리스·이디야·메가MGC커피",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 4000
+            },
+            {
+              "spend": 800000,
+              "cap": 8000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 40만원 이상 · 월 4천/8천원"
+        },
+        {
+          "label": "편의점",
+          "place": "세븐일레븐·GS25·CU·이마트24(오프라인)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 4000
+            },
+            {
+              "spend": 800000,
+              "cap": 8000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 40만원 이상 · 월 4천/8천원"
+        },
+        {
+          "label": "쇼핑",
+          "place": "쿠팡·네이버페이·올리브영·다이소",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 4000
+            },
+            {
+              "spend": 800000,
+              "cap": 8000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 40만원 이상 · 월 4천/8천원"
+        }
+      ],
+      "spendExclusions": [
+        "에듀윌X디지로카 카드 할인 혜택이 적용된 이용금액(할인 혜택이 적용된 전체 이용금액)",
+        "에듀윌X디지로카 카드가 아닌 롯데카드 이용금액",
+        "모든 무이자할부 이용금액",
+        "거래 취소금액",
+        "국세",
+        "지방세",
+        "건강보험",
+        "국민연금",
+        "고용보험",
+        "산재보험",
+        "초·중·고교납입금",
+        "대학(대학원)등록금",
+        "정부지원금(보육료, 육아학비 등)",
+        "LH·SH 공사공공임대료",
+        "월세",
+        "부동산 임대료",
+        "장애인 고용부담금",
+        "도시가스요금",
+        "전기요금",
+        "수도요금",
+        "공과금",
+        "아파트관리비",
+        "TV 수신료",
+        "오토·스마트 캐시백 신청 이용금액",
+        "기프트·선불카드 충전 및 구매",
+        "포인트 충전",
+        "상품권(모바일 상품권 포함)구매",
+        "택시",
+        "고속버스",
+        "고속도로 통행요금",
+        "대중교통(시내·광역·시외버스, 지하철)",
+        "무승인전표(자판기, 터널통행료, 항공 기내 이용 등)",
+        "관세납부",
+        "벌금",
+        "과태료",
+        "민원 발급수수료",
+        "인지세",
+        "송달료",
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)"
+      ],
+      "benefitExclusions": []
+    },
+    {
+      "cardId": "lotte-P15758-A15758",
+      "queueKey": "lotte-P15758-A15758",
+      "name": "에듀윌X디지로카",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15758-A15758",
+      "termsUrl": null,
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "docDate": "2025-08-01",
+      "minimumSpend": 400000,
+      "benefits": [
+        {
+          "label": "교육",
+          "place": "에듀윌·독서실·서점·문구점",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 15000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 40만원 이상 · 월 1만/1.5만원"
+        },
+        {
+          "label": "커피",
+          "place": "스타벅스·투썸·할리스·이디야·메가MGC커피",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 4000
+            },
+            {
+              "spend": 800000,
+              "cap": 8000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 40만원 이상 · 월 4천/8천원"
+        },
+        {
+          "label": "편의점",
+          "place": "세븐일레븐·GS25·CU·이마트24(오프라인)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 4000
+            },
+            {
+              "spend": 800000,
+              "cap": 8000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 40만원 이상 · 월 4천/8천원"
+        },
+        {
+          "label": "쇼핑",
+          "place": "쿠팡·네이버페이·올리브영·다이소",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 4000
+            },
+            {
+              "spend": 800000,
+              "cap": 8000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 40만원 이상 · 월 4천/8천원"
+        }
+      ],
+      "spendExclusions": [
+        "에듀윌X디지로카 카드 할인 혜택이 적용된 이용금액(할인 혜택이 적용된 전체 이용금액)",
+        "에듀윌X디지로카 카드가 아닌 롯데카드 이용금액",
+        "모든 무이자할부 이용금액",
+        "거래 취소금액",
+        "국세",
+        "지방세",
+        "건강보험",
+        "국민연금",
+        "고용보험",
+        "산재보험",
+        "초·중·고교납입금",
+        "대학(대학원)등록금",
+        "정부지원금(보육료, 육아학비 등)",
+        "LH·SH 공사공공임대료",
+        "월세",
+        "부동산 임대료",
+        "장애인 고용부담금",
+        "도시가스요금",
+        "전기요금",
+        "수도요금",
+        "공과금",
+        "아파트관리비",
+        "TV 수신료",
+        "오토·스마트 캐시백 신청 이용금액",
+        "기프트·선불카드 충전 및 구매",
+        "포인트 충전",
+        "상품권(모바일 상품권 포함)구매",
+        "택시",
+        "고속버스",
+        "고속도로 통행요금",
+        "대중교통(시내·광역·시외버스, 지하철)",
+        "무승인전표(자판기, 터널통행료, 항공 기내 이용 등)",
+        "관세납부",
+        "벌금",
+        "과태료",
+        "민원 발급수수료",
+        "인지세",
+        "송달료",
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)"
+      ],
+      "benefitExclusions": []
+    },
+    {
+      "cardId": "lotte-C00041-B13358",
+      "queueKey": "lotte-C00041-B13358",
+      "name": "롯데체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=C00041-B13358",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/C00041-B13358.pdf",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용"
+      ],
+      "docDate": "2025-06-20",
+      "minimumSpend": 0,
+      "benefits": [
+        {
+          "label": "L.POINT 적립",
+          "place": "전국 가맹점",
+          "value": "0.2%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "실적·한도 없음"
+        },
+        {
+          "label": "SK주유",
+          "place": "SK주유소(LPG 제외)",
+          "value": "리터당 50포인트",
+          "valueType": "적립",
+          "minimumSpend": 0
+        }
+      ],
+      "spendExclusions": [],
+      "benefitExclusions": []
+    },
+    {
+      "cardId": "lotte-P10351-A10351",
+      "queueKey": "lotte-P10351-A10351",
+      "name": "다이아몬드 위버스카이 SKYPASS 카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P10351-A10351",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P10351-A10351.pdf",
+      "docDate": "2026-08-28",
+      "annualFee": [
+        {
+          "brand": "UnionPay",
+          "amount": 200000
+        }
+      ],
+      "brands": [
+        "UnionPay"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "AIR마일 적립",
+          "place": "국내·해외 가맹점",
+          "value": "1,000원당 1마일",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "실적·한도 없음, 대한항공 스카이패스 1:1 전환"
+        },
+        {
+          "label": "스페셜기프트",
+          "place": "롯데호텔·면세점 상품권·명품 바우처·골프용품 중 택1",
+          "value": "8~10만원 상당",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "limits": "연 1회",
+          "conditions": [
+            "발급 후 12개월 내 10만원 이용",
+            "국내선 동반자 무료 항공권과 택1"
+          ]
+        },
+        {
+          "label": "국내선 동반자 항공권",
+          "place": "대한항공 국내선 일반석 왕복",
+          "value": "동반자 무료",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "limits": "연 1회"
+        },
+        {
+          "label": "공항 라운지",
+          "place": "스카이허브·마티나 라운지",
+          "value": "무료 입장",
+          "valueType": "무료",
+          "minimumSpend": 100000,
+          "limits": "연 3회 · 지난달 10만원 이상"
+        },
+        {
+          "label": "Concierge",
+          "place": "인천공항·KTX VIP 의전, 건강검진 예약·상담",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 100000,
+          "cap": null,
+          "capScope": "연",
+          "limits": "통합 연 1회"
+        },
+        {
+          "label": "해외 호텔",
+          "place": "해외특급호텔",
+          "value": "2박 결제 시 1박 무료",
+          "valueType": "무료",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": "연",
+          "limits": "연 1회",
+          "conditions": [
+            "1박당 10만원 상당"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P02914-A02914",
+      "queueKey": "lotte-P02914-A02914",
+      "name": "플래티넘 위버스카이 SKYPASS 카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P02914-A02914",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P02914-A02914.pdf",
+      "docDate": "2026-08-28",
+      "annualFee": [
+        {
+          "brand": "American Express",
+          "amount": 200000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 195000
+        }
+      ],
+      "brands": [
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "AIR마일 적립",
+          "place": "국내·해외 가맹점",
+          "value": "1,000원당 1마일",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "실적·한도 없음, 대한항공 스카이패스 1:1 전환"
+        },
+        {
+          "label": "스페셜기프트",
+          "place": "롯데호텔·면세점 상품권·명품 바우처·골프용품 중 택1",
+          "value": "8~10만원 상당",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "limits": "연 1회",
+          "conditions": [
+            "발급 후 12개월 내 10만원 이용",
+            "국내선 동반자 무료 항공권과 택1"
+          ]
+        },
+        {
+          "label": "국내선 동반자 항공권",
+          "place": "대한항공 국내선 일반석 왕복",
+          "value": "동반자 무료",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "limits": "연 1회"
+        },
+        {
+          "label": "공항 라운지",
+          "place": "스카이허브·마티나 라운지",
+          "value": "무료 입장",
+          "valueType": "무료",
+          "minimumSpend": 100000,
+          "limits": "연 3회 · 지난달 10만원 이상"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P00201-A00201",
+      "queueKey": "lotte-P00201-A00201",
+      "name": "롯데 플래티넘 카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P00201-A00201",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P00201-A00201.pdf",
+      "docDate": "2026-08-28",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 100000
+        },
+        {
+          "brand": "Visa",
+          "amount": 100000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "Visa"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "L.POINT 적립",
+          "place": "국내·해외 가맹점",
+          "value": "0.2%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "실적·한도 없음"
+        },
+        {
+          "label": "국내선 동반자 항공권",
+          "place": "대한항공·아시아나 국내선 왕복(롯데카드 여행센터 발권)",
+          "value": "동반 1인 무료",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "limits": "연 1회"
+        },
+        {
+          "label": "공항 라운지",
+          "place": "스카이허브·마티나 라운지",
+          "value": "무료 입장",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "limits": "연 3회"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15651-A15651",
+      "queueKey": "lotte-P15651-A15651",
+      "name": "롯데멤버스 카드 프리미엄",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15651-A15651",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P15651-A15651.pdf",
+      "docDate": "2026-08-06",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 150000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 150000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "기본 적립",
+          "place": "국내외 가맹점",
+          "value": "0.7%",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "limits": "지난달 50만원 이상 · 한도 없음"
+        },
+        {
+          "label": "롯데멤버스 브랜드 특별 적립",
+          "place": "롯데백화점·마트·슈퍼·세븐일레븐·하이마트·롯데온 등 20개 브랜드",
+          "value": "1~5%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": 100000,
+          "capScope": "월",
+          "limits": "이용 브랜드 1~2개 1%·3~4개 3%·5개+ 5% · 월 10만P",
+          "conditions": [
+            "이용 브랜드 개수 조건"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P13512-A13512",
+      "queueKey": "lotte-P13512-A13512",
+      "name": "롯데백화점 Flex 카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13512-A13512",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P13512-A13512.pdf",
+      "docDate": "2026-09-07",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 100000
+        },
+        {
+          "brand": "American Express",
+          "amount": 100000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 100000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "L.POINT 적립",
+          "place": "국내외 가맹점",
+          "value": "0.5%",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "limits": "지난달 50만원 이상 · 한도 없음"
+        },
+        {
+          "label": "스트리밍",
+          "place": "넷플릭스·유튜브·왓챠·멜론·지니뮤직 정기결제",
+          "value": "30%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "지난달 50만원 이상 · 월 5천원"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P14735-A14735",
+      "queueKey": "lotte-P14735-A14735",
+      "name": "힐튼 아너스 아멕스 프리미엄",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14735-A14735",
+      "termsUrl": null,
+      "docDate": "2026-08-25",
+      "annualFee": [
+        {
+          "brand": "American Express",
+          "amount": 500000
+        }
+      ],
+      "brands": [
+        "American Express"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "국내 적립",
+          "place": "국내 모든 가맹점",
+          "value": "1,500원당 2 힐튼 아너스 포인트",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "실적·한도 없음"
+        },
+        {
+          "label": "면세점·항공 적립",
+          "place": "오프라인 면세점, 대한항공·아시아나 홈페이지/앱 항공권",
+          "value": "1,500원당 6 힐튼 아너스 포인트",
+          "valueType": "적립",
+          "minimumSpend": 0
+        },
+        {
+          "label": "해외·힐튼 적립",
+          "place": "해외 이용금액, 국내외 힐튼 호텔",
+          "value": "1,500원당 8 힐튼 아너스 포인트",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "conditions": [
+            "국내전용 카드는 해외 적립 없음"
+          ]
+        },
+        {
+          "label": "힐튼 주말 숙박권",
+          "place": "전세계 힐튼 호텔 주말",
+          "value": "숙박권 2매",
+          "valueType": "무료",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        },
+        {
+          "label": "힐튼 멤버십",
+          "place": "힐튼 아너스",
+          "value": "골드 등급+다이아몬드 업그레이드",
+          "valueType": "제공",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        },
+        {
+          "label": "공항 라운지",
+          "place": "국내·외 공항 라운지",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": "연",
+          "limits": "연 4회",
+          "conditions": [
+            "1인"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P02117-A02117",
+      "queueKey": "lotte-P02117-A02117",
+      "name": "B롯데카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P02117-A02117",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P02117-A02117.pdf",
+      "docDate": "2025-07-31",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 10000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 5000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "SK브로드밴드 통신료",
+          "place": "SK브로드밴드 통신요금 자동이체",
+          "value": "1만~2만원",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 1000000,
+              "cap": 20000
+            }
+          ],
+          "capScope": "월",
+          "limits": "전월 청구 50만원 1만원·100만원 2만원"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P00276-B01417",
+      "queueKey": "lotte-P00276-B01417",
+      "name": "DC Sweet 롯데카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P00276-B01417",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P00276-B01417.pdf",
+      "docDate": "2021-09-30",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 5000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 5000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 200000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "Sweet 할인 10%",
+          "place": "롯데리아·엔제리너스·TGIF·크리스피크림도넛·나뚜루·보네스뻬",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "cap": 120000,
+          "capScope": "연",
+          "limits": "전월 20만원 이상 · 건당 1만원 이상, 건당 1.5만원·연 12만원"
+        },
+        {
+          "label": "Sweet 할인 20%",
+          "place": "롯데리아·엔제리너스·TGIF·크리스피크림도넛·나뚜루·보네스뻬",
+          "value": "20%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "cap": 120000,
+          "capScope": "연",
+          "limits": "전월 40만원 이상 · 건당 1만원 이상, 건당 1.5만원·연 12만원"
+        },
+        {
+          "label": "Sweet 할인 30%",
+          "place": "롯데리아·엔제리너스·TGIF·크리스피크림도넛·나뚜루·보네스뻬",
+          "value": "30%",
+          "valueType": "할인",
+          "minimumSpend": 600000,
+          "cap": 120000,
+          "capScope": "연",
+          "limits": "전월 60만원 이상 · 건당 1만원 이상, 건당 1.5만원·연 12만원"
+        },
+        {
+          "label": "L.POINT 더블 적립",
+          "place": "Sweet 할인 가맹점·L.POINT 제휴사",
+          "value": "제휴사 적립만큼 한 번 더",
+          "valueType": "적립",
+          "minimumSpend": 0
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P13212-A13212",
+      "queueKey": "lotte-P13212-A13212",
+      "name": "E-POINT 롯데카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13212-A13212",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P13212-A13212.pdf",
+      "docDate": "2026-11-05",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 15000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 15000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "E-POINT 적립",
+          "place": "국내 가맹점(이랜드리테일 포함)",
+          "value": "1천원당 10포인트",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": 150000,
+          "capScope": "월",
+          "limits": "실적 조건 없음 · 월 15만P"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15644-A15644",
+      "queueKey": "lotte-P15644-A15644",
+      "name": "모두의카드엔로카",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15644-A15644",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P15644-A15644.pdf",
+      "docDate": "2026-10-30",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "American Express",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 400000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "대중교통 10%",
+          "place": "버스·지하철",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 0
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 40만원 이상 80만원 이상 미만 · 월 10,000원"
+        },
+        {
+          "label": "대중교통 15%",
+          "place": "버스·지하철",
+          "value": "15%",
+          "valueType": "할인",
+          "minimumSpend": 800000,
+          "tiers": [
+            {
+              "spend": 800000,
+              "cap": 15000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 80만원 이상 · 월 15,000원"
+        },
+        {
+          "label": "커피 10%",
+          "place": "스타벅스·폴바셋·할리스·투썸플레이스",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 3000
+            },
+            {
+              "spend": 800000,
+              "cap": 0
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 40만원 이상 80만원 이상 미만 · 월 3,000원"
+        },
+        {
+          "label": "커피 15%",
+          "place": "스타벅스·폴바셋·할리스·투썸플레이스",
+          "value": "15%",
+          "valueType": "할인",
+          "minimumSpend": 800000,
+          "tiers": [
+            {
+              "spend": 800000,
+              "cap": 6000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 80만원 이상 · 월 6,000원"
+        },
+        {
+          "label": "편의점 10%",
+          "place": "GS25·CU·세븐일레븐",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 3000
+            },
+            {
+              "spend": 800000,
+              "cap": 0
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 40만원 이상 80만원 이상 미만 · 월 3,000원"
+        },
+        {
+          "label": "편의점 15%",
+          "place": "GS25·CU·세븐일레븐",
+          "value": "15%",
+          "valueType": "할인",
+          "minimumSpend": 800000,
+          "tiers": [
+            {
+              "spend": 800000,
+              "cap": 6000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 80만원 이상 · 월 6,000원"
+        },
+        {
+          "label": "온라인쇼핑 10%",
+          "place": "쿠팡·네이버페이",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 3000
+            },
+            {
+              "spend": 800000,
+              "cap": 0
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 40만원 이상 80만원 이상 미만 · 월 3,000원"
+        },
+        {
+          "label": "온라인쇼핑 15%",
+          "place": "쿠팡·네이버페이",
+          "value": "15%",
+          "valueType": "할인",
+          "minimumSpend": 800000,
+          "tiers": [
+            {
+              "spend": 800000,
+              "cap": 6000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 80만원 이상 · 월 6,000원"
+        },
+        {
+          "label": "스트리밍 10%",
+          "place": "넷플릭스·유튜브·왓챠·멜론·지니뮤직·디즈니플러스",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 3000
+            },
+            {
+              "spend": 800000,
+              "cap": 0
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 40만원 이상 80만원 이상 미만 · 월 3,000원"
+        },
+        {
+          "label": "스트리밍 15%",
+          "place": "넷플릭스·유튜브·왓챠·멜론·지니뮤직·디즈니플러스",
+          "value": "15%",
+          "valueType": "할인",
+          "minimumSpend": 800000,
+          "tiers": [
+            {
+              "spend": 800000,
+              "cap": 6000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 80만원 이상 · 월 6,000원"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P14445-A14445",
+      "queueKey": "lotte-P14445-A14445",
+      "name": "KT DC PLUS 롯데카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14445-A14445",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P14445-A14445.pdf",
+      "docDate": "2025-07-03",
+      "annualFee": [
+        {
+          "brand": "American Express",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "American Express"
+      ],
+      "minimumSpend": 400000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "KT 통신요금",
+          "place": "KT 이동통신요금 자동납부",
+          "value": "월 1만~1.3만원",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 13000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 40만원 1만원·80만원 1.3만원"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15912-A15912",
+      "queueKey": "lotte-P15912-A15912",
+      "name": "KT 할부 롯데카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15912-A15912",
+      "termsUrl": null,
+      "docDate": "2026-08-18",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 25000
+        },
+        {
+          "brand": "American Express",
+          "amount": 25000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 25000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "캐시백(장기할부 미이용)",
+          "place": "지난달 이용실적 충족 시 월 캐시백",
+          "value": "월 5,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 50만원 이상 · 월 5천원"
+        },
+        {
+          "label": "캐시백(KT 장기할부 이용)",
+          "place": "KT 단말기 장기할부 잔액이 있는 회원",
+          "value": "8,000~10,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 8000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            }
+          ],
+          "capScope": "월",
+          "limits": "장기할부 잔액 조건 · 50만 8천·100만 1만원",
+          "conditions": [
+            "전월 말일 기준 KT 장기할부(이자 5.9~7.0%) 잔액 보유"
+          ]
+        },
+        {
+          "label": "KT 장기할부",
+          "place": "KT 매장(직영·위탁대리점·판매점) 통신기기",
+          "value": "장기할부",
+          "valueType": "제공",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "전월 말일 기준 장기할부 잔액 유무로 적용"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P13464-A13464",
+      "queueKey": "lotte-P13464-A13464",
+      "name": "L.pay 롯데카드 Ⅱ",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13464-A13464",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P13464-A13464.pdf",
+      "docDate": "2026-10-14",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 10000
+        },
+        {
+          "brand": "Visa",
+          "amount": 10000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 10000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "Visa",
+        "국내전용"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "L.pay 플러스 가맹점",
+          "place": "L.pay 결제(롯데백화점·마트 등 플러스 가맹점)",
+          "value": "1.5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": 200000,
+          "capScope": "월",
+          "shared": "L.POINT 적립",
+          "sharedCap": 200000,
+          "limits": "지난달 30만원 이상 · 월 20만P"
+        },
+        {
+          "label": "국내외 가맹점",
+          "place": "L.pay 그 외 결제·L.pay 이외 결제",
+          "value": "1.0%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": 200000,
+          "capScope": "월",
+          "shared": "L.POINT 적립",
+          "sharedCap": 200000,
+          "limits": "지난달 30만원 이상 · 월 20만P"
+        },
+        {
+          "label": "기본 적립(실적 미달)",
+          "place": "국내외 가맹점",
+          "value": "0.1%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "지난달 30만원 미만"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P13586-A13586",
+      "queueKey": "lotte-P13586-A13586",
+      "name": "LOCA 100 카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13586-A13586",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P13586-A13586.pdf",
+      "docDate": "2024-11-12",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "American Express",
+          "amount": 20000
+        },
+        {
+          "brand": "Visa",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "Visa",
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "모든 가맹점 0.5%",
+          "place": "국내·해외 모든 가맹점",
+          "value": "0.5%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "limits": "지난달 75만원 미만 · 한도 없음"
+        },
+        {
+          "label": "모든 가맹점 1.0%",
+          "place": "국내·해외 모든 가맹점",
+          "value": "1.0%",
+          "valueType": "할인",
+          "minimumSpend": 750000,
+          "limits": "지난달 75만원 이상 · 한도 없음"
+        },
+        {
+          "label": "온라인 1.5%",
+          "place": "온라인 가맹점",
+          "value": "1.5%",
+          "valueType": "할인",
+          "minimumSpend": 750000,
+          "cap": 10000,
+          "capScope": "월",
+          "limits": "지난달 75만원 이상 · 월 1만원(모든 가맹점 할인과 중복 없음)"
+        },
+        {
+          "label": "Flex Voucher",
+          "place": "100만원 이상 결제 건 결제일 할인",
+          "value": "6만원",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "limits": "연 1회(지난해 1,200만원 이용)"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P14428-A14428",
+      "queueKey": "lotte-P14428-A14428",
+      "name": "LOCA 365",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14428-A14428",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P14428-A14428.pdf",
+      "docDate": "2022-02-23",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "아파트관리비",
+          "place": "아파트관리비 자동납부",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "생활업종",
+          "sharedCap": 35000,
+          "limits": "지난달 50만원 이상 · 건당 2만원 이상 · 각 월 5천원"
+        },
+        {
+          "label": "공과금",
+          "place": "도시가스·전기료 자동납부",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "생활업종",
+          "sharedCap": 35000,
+          "limits": "지난달 50만원 이상 · 건당 2만원 이상 · 각 월 5천원"
+        },
+        {
+          "label": "이동통신",
+          "place": "SKT·KT·LG U+ 자동납부(월 1회)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "생활업종",
+          "sharedCap": 35000,
+          "limits": "지난달 50만원 이상 · 건당 2만원 이상 · 각 월 5천원"
+        },
+        {
+          "label": "대중교통",
+          "place": "버스·지하철",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "생활업종",
+          "sharedCap": 35000,
+          "limits": "지난달 50만원 이상 · 건당 2만원 이상 · 각 월 5천원"
+        },
+        {
+          "label": "보험료",
+          "place": "생명·손해보험 자동납부",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "생활업종",
+          "sharedCap": 35000,
+          "limits": "지난달 50만원 이상 · 건당 2만원 이상 · 각 월 5천원"
+        },
+        {
+          "label": "학습지",
+          "place": "학습지(오프라인)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "생활업종",
+          "sharedCap": 35000,
+          "limits": "지난달 50만원 이상 · 건당 2만원 이상 · 각 월 5천원"
+        },
+        {
+          "label": "배달앱",
+          "place": "배달의민족·요기요·쿠팡이츠",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "생활업종",
+          "sharedCap": 35000,
+          "limits": "지난달 50만원 이상 · 건당 2만원 이상 · 각 월 5천원"
+        },
+        {
+          "label": "스트리밍",
+          "place": "넷플릭스·유튜브·왓챠·멜론·지니뮤직·디즈니플러스",
+          "value": "1,500원",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "limits": "월 1회"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P14028-A14028",
+      "queueKey": "lotte-P14028-A14028",
+      "name": "LOCA 365 카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14028-A14028",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P14028-A14028.pdf",
+      "docDate": "2024-11-13",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "American Express",
+          "amount": 20000
+        },
+        {
+          "brand": "Visa",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "Visa",
+        "국내전용"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "아파트관리비",
+          "place": "아파트관리비 자동납부",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "생활업종",
+          "sharedCap": 35000,
+          "limits": "지난달 50만원 이상 · 건당 2만원 이상 · 각 월 5천원"
+        },
+        {
+          "label": "공과금",
+          "place": "도시가스·전기료 자동납부",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "생활업종",
+          "sharedCap": 35000,
+          "limits": "지난달 50만원 이상 · 건당 2만원 이상 · 각 월 5천원"
+        },
+        {
+          "label": "이동통신",
+          "place": "SKT·KT·LG U+ 자동납부(월 1회)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "생활업종",
+          "sharedCap": 35000,
+          "limits": "지난달 50만원 이상 · 건당 2만원 이상 · 각 월 5천원"
+        },
+        {
+          "label": "대중교통",
+          "place": "버스·지하철",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "생활업종",
+          "sharedCap": 35000,
+          "limits": "지난달 50만원 이상 · 건당 2만원 이상 · 각 월 5천원"
+        },
+        {
+          "label": "보험료",
+          "place": "생명·손해보험 자동납부",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "생활업종",
+          "sharedCap": 35000,
+          "limits": "지난달 50만원 이상 · 건당 2만원 이상 · 각 월 5천원"
+        },
+        {
+          "label": "학습지",
+          "place": "학습지(오프라인)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "생활업종",
+          "sharedCap": 35000,
+          "limits": "지난달 50만원 이상 · 건당 2만원 이상 · 각 월 5천원"
+        },
+        {
+          "label": "배달앱",
+          "place": "배달의민족·요기요·쿠팡이츠",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "생활업종",
+          "sharedCap": 35000,
+          "limits": "지난달 50만원 이상 · 건당 2만원 이상 · 각 월 5천원"
+        },
+        {
+          "label": "스트리밍",
+          "place": "넷플릭스·유튜브·왓챠·멜론·지니뮤직·디즈니플러스",
+          "value": "1,500원",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "limits": "월 1회"
+        },
+        {
+          "label": "무이자 할부",
+          "place": "국내 가맹점",
+          "value": "2~3개월 무이자",
+          "valueType": "면제",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P13379-A13379",
+      "queueKey": "lotte-P13379-A13379",
+      "name": "LOCA CLASSIC",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13379-A13379",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P13379-A13379.pdf",
+      "docDate": "2021-09-30",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "기본할인",
+          "place": "국내외 가맹점",
+          "value": "0.5%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "limits": "지난달 150만원 미만 · 한도 없음"
+        },
+        {
+          "label": "특별할인",
+          "place": "국내외 가맹점",
+          "value": "1.0%",
+          "valueType": "할인",
+          "minimumSpend": 1500000,
+          "limits": "지난달 150만원 이상 · 한도 없음(기본할인과 중복 없음)"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P14345-A14345",
+      "queueKey": "lotte-P14345-A14345",
+      "name": "LOCA CLASSIC 롯데마트",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14345-A14345",
+      "termsUrl": null,
+      "docDate": "2023-04-25",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "기본할인",
+          "place": "국내외 가맹점",
+          "value": "0.5%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "limits": "지난달 100만원 미만 · 한도 없음"
+        },
+        {
+          "label": "특별할인",
+          "place": "국내외 가맹점",
+          "value": "1.0%",
+          "valueType": "할인",
+          "minimumSpend": 1000000,
+          "limits": "지난달 100만원 이상 · 한도 없음(기본할인과 중복 없음)"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15830-A15830",
+      "queueKey": "lotte-P15830-A15830",
+      "name": "LOCA LIKIT 1.5",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15830-A15830",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P15830-A15830.pdf",
+      "docDate": "2026-04-15",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 10000
+        },
+        {
+          "brand": "American Express",
+          "amount": 10000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 10000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "국내 가맹점",
+          "place": "국내 가맹점",
+          "value": "0.8%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "limits": "실적·한도 없음"
+        },
+        {
+          "label": "해외 가맹점",
+          "place": "해외 가맹점(겸용 카드)",
+          "value": "1.5%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "limits": "실적·한도 없음"
+        },
+        {
+          "label": "무이자 할부",
+          "place": "국내 가맹점",
+          "value": "2~3개월 무이자",
+          "valueType": "면제",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P13943-A13943",
+      "queueKey": "lotte-P13943-A13943",
+      "name": "LOCA LIKIT Eat",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13943-A13943",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P13943-A13943.pdf",
+      "docDate": "2024-11-05",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 10000
+        },
+        {
+          "brand": "American Express",
+          "amount": 10000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 10000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 400000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [
+        "할인 혜택 받은 이용금액(이용실적 산정 시 제외)"
+      ],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "음식점",
+          "place": "음식점 업종(주점·커피·베이커리·입점 매장 제외)",
+          "value": "60%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "cap": 13000,
+          "capScope": "월",
+          "shared": "LIKIT 통합",
+          "sharedCap": 13000,
+          "limits": "지난달 40만원 이상 · 모든 혜택 통합 월 1.3만원"
+        },
+        {
+          "label": "배달앱",
+          "place": "배달의민족·쿠팡이츠·요기요",
+          "value": "60%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "cap": 13000,
+          "capScope": "월",
+          "shared": "LIKIT 통합",
+          "sharedCap": 13000,
+          "limits": "지난달 40만원 이상 · 모든 혜택 통합 월 1.3만원"
+        },
+        {
+          "label": "커피",
+          "place": "스타벅스·투썸·할리스·폴바셋",
+          "value": "60%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "cap": 13000,
+          "capScope": "월",
+          "shared": "LIKIT 통합",
+          "sharedCap": 13000,
+          "limits": "지난달 40만원 이상 · 모든 혜택 통합 월 1.3만원"
+        },
+        {
+          "label": "멤버십",
+          "place": "쿠팡 로켓와우·네이버플러스 멤버십",
+          "value": "60%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "cap": 13000,
+          "capScope": "월",
+          "shared": "LIKIT 통합",
+          "sharedCap": 13000,
+          "limits": "지난달 40만원 이상 · 모든 혜택 통합 월 1.3만원"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P13949-A13949",
+      "queueKey": "lotte-P13949-A13949",
+      "name": "LOCA LIKIT Play",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13949-A13949",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P13949-A13949.pdf",
+      "docDate": "2024-11-13",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 10000
+        },
+        {
+          "brand": "American Express",
+          "amount": 10000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 10000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 400000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [
+        "할인 혜택 받은 이용금액(이용실적 산정 시 제외)"
+      ],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "주유",
+          "place": "SK에너지·S-OIL·GS칼텍스·현대오일뱅크(LPG 제외)",
+          "value": "60%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "cap": 13000,
+          "capScope": "월",
+          "shared": "LIKIT 통합",
+          "sharedCap": 13000,
+          "limits": "지난달 40만원 이상 · 모든 혜택 통합 월 1.3만원"
+        },
+        {
+          "label": "영화",
+          "place": "롯데시네마·CGV·메가박스",
+          "value": "60%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "cap": 13000,
+          "capScope": "월",
+          "shared": "LIKIT 통합",
+          "sharedCap": 13000,
+          "limits": "지난달 40만원 이상 · 모든 혜택 통합 월 1.3만원"
+        },
+        {
+          "label": "스트리밍",
+          "place": "넷플릭스·왓챠·유튜브·멜론·지니 정기결제",
+          "value": "60%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "cap": 13000,
+          "capScope": "월",
+          "shared": "LIKIT 통합",
+          "sharedCap": 13000,
+          "limits": "지난달 40만원 이상 · 모든 혜택 통합 월 1.3만원"
+        },
+        {
+          "label": "멤버십",
+          "place": "쿠팡 로켓와우·네이버플러스 멤버십",
+          "value": "60%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "cap": 13000,
+          "capScope": "월",
+          "shared": "LIKIT 통합",
+          "sharedCap": 13000,
+          "limits": "지난달 40만원 이상 · 모든 혜택 통합 월 1.3만원"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P13955-A13955",
+      "queueKey": "lotte-P13955-A13955",
+      "name": "LOCA LIKIT Shop",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13955-A13955",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P13955-A13955.pdf",
+      "docDate": "2026-04-09",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 10000
+        },
+        {
+          "brand": "American Express",
+          "amount": 10000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 10000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 400000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [
+        "할인 혜택 받은 이용금액(이용실적 산정 시 제외)"
+      ],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "온라인 쇼핑",
+          "place": "쿠팡·SSG.COM·티몬",
+          "value": "60%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "cap": 13000,
+          "capScope": "월",
+          "shared": "LIKIT 통합",
+          "sharedCap": 13000,
+          "limits": "지난달 40만원 이상 · 모든 혜택 통합 월 1.3만원"
+        },
+        {
+          "label": "미용실",
+          "place": "미용실 업종(입점 매장 제외)",
+          "value": "60%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "cap": 13000,
+          "capScope": "월",
+          "shared": "LIKIT 통합",
+          "sharedCap": 13000,
+          "limits": "지난달 40만원 이상 · 모든 혜택 통합 월 1.3만원"
+        },
+        {
+          "label": "편의점",
+          "place": "GS25·CU·세븐일레븐",
+          "value": "60%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "cap": 13000,
+          "capScope": "월",
+          "shared": "LIKIT 통합",
+          "sharedCap": 13000,
+          "limits": "지난달 40만원 이상 · 모든 혜택 통합 월 1.3만원"
+        },
+        {
+          "label": "멤버십",
+          "place": "쿠팡 로켓와우·네이버플러스 멤버십",
+          "value": "60%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "cap": 13000,
+          "capScope": "월",
+          "shared": "LIKIT 통합",
+          "sharedCap": 13000,
+          "limits": "지난달 40만원 이상 · 모든 혜택 통합 월 1.3만원"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P13828-A13828",
+      "queueKey": "lotte-P13828-A13828",
+      "name": "LOCA X BS RENTAL",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13828-A13828",
+      "termsUrl": null,
+      "docDate": "2026-09-02",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "American Express",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "렌탈료",
+          "place": "BS렌탈 렌탈료 자동납부",
+          "value": "월 10,000~25,000원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 15000
+            },
+            {
+              "spend": 1500000,
+              "cap": 25000
+            }
+          ],
+          "capScope": "월",
+          "limits": "자동납부 · 30만 1만·70만 1.5만·150만 2.5만원"
+        },
+        {
+          "label": "장기할부 캐시백",
+          "place": "BS렌탈 장기할부 이용 회원",
+          "value": "월 1만원~",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "limits": "장기할부 이용 시 · 렌탈료 할인과 중복 없음",
+          "conditions": [
+            "장기할부 이용"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P13354-A13354",
+      "queueKey": "lotte-P13354-A13354",
+      "name": "LOCA X LG전자",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13354-A13354",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P13354-A13354.pdf",
+      "docDate": "2026-09-04",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "American Express",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 700000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "베스트할부 캐시백",
+          "place": "LG베스트샵 24·36개월 베스트할부 이용 회원",
+          "value": "5,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 700000,
+          "limits": "지난달 70만원 이상 · 월 1회 · 36개월",
+          "conditions": [
+            "LG베스트샵 베스트할부(연 6.9%) 이용"
+          ]
+        },
+        {
+          "label": "베스트할부",
+          "place": "LG베스트샵 할부",
+          "value": "연 6.9%",
+          "valueType": "제공",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "24·36개월, 이용금액 10만원 이상",
+            "원금균등방식, 이용 횟수 제한 없음",
+            "백화점·대리점 등 일부 매장 제외"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15638-A15638",
+      "queueKey": "lotte-P15638-A15638",
+      "name": "LOCA X 기후동행카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15638-A15638",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P15638-A15638.pdf",
+      "docDate": "2026-09-11",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 10000
+        },
+        {
+          "brand": "American Express",
+          "amount": 10000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 10000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "국내 가맹점",
+          "place": "국내 가맹점(온·오프라인)",
+          "value": "0.5%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "limits": "실적·한도 없음"
+        },
+        {
+          "label": "기후동행요금",
+          "place": "기후동행카드 교통(후불) 요금",
+          "value": "월 7천~1.5만원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 7000
+            },
+            {
+              "spend": 700000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 30만 7천·70만 1만·150만 1.5만원"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P13834-A13834",
+      "queueKey": "lotte-P13834-A13834",
+      "name": "LOCA X 웰스",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13834-A13834",
+      "termsUrl": null,
+      "docDate": "2026-09-01",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "American Express",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "렌탈료",
+          "place": "웰스·교원라이프·스마트36 렌탈료·상조납입금 자동납부",
+          "value": "월 10,000~25,000원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 15000
+            },
+            {
+              "spend": 1500000,
+              "cap": 25000
+            }
+          ],
+          "capScope": "월",
+          "limits": "자동납부 · 30만 1만·70만 1.5만·150만 2.5만원"
+        },
+        {
+          "label": "장기할부 캐시백",
+          "place": "제휴사 장기할부 이용 회원",
+          "value": "월 1만~2.5만원",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "limits": "장기할부 이용 시 · 렌탈료 할인과 중복 없음",
+          "conditions": [
+            "장기할부 이용"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P13840-A13840",
+      "queueKey": "lotte-P13840-A13840",
+      "name": "LOCA X 현대큐밍",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13840-A13840",
+      "termsUrl": null,
+      "docDate": "2026-09-01",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "American Express",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "렌탈료",
+          "place": "현대큐밍 렌탈료 자동납부",
+          "value": "월 10,000~25,000원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 15000
+            },
+            {
+              "spend": 1500000,
+              "cap": 25000
+            }
+          ],
+          "capScope": "월",
+          "limits": "자동납부 · 30만 1만·70만 1.5만·150만 2.5만원"
+        },
+        {
+          "label": "장기할부 캐시백",
+          "place": "제휴사 장기할부 이용 회원",
+          "value": "월 1만~2.5만원",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "limits": "장기할부 이용 시 · 렌탈료 할인과 중복 없음",
+          "conditions": [
+            "장기할부 이용"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P13403-A13403",
+      "queueKey": "lotte-P13403-A13403",
+      "name": "LOCA for Edu",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13403-A13403",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P13403-A13403.pdf",
+      "docDate": "2025-01-23",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "국내전용"
+      ],
+      "minimumSpend": 1500000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "교육",
+          "place": "학원·학습지·유치원(오프라인 건당 10만원 이상)",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 1500000,
+          "cap": 25000,
+          "capScope": "월",
+          "limits": "지난달 150만원 이상 · 월 2.5만원"
+        },
+        {
+          "label": "서점·문구",
+          "place": "서점·문구점",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 1500000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "지난달 150만원 이상 · 월 5천원"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P13407-A13407",
+      "queueKey": "lotte-P13407-A13407",
+      "name": "LOCA for Health",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13407-A13407",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P13407-A13407.pdf",
+      "docDate": "2025-01-23",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "국내전용"
+      ],
+      "minimumSpend": 1500000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "병원",
+          "place": "병원·약국·동물병원",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 1500000,
+          "cap": 20000,
+          "capScope": "월",
+          "limits": "지난달 150만원 이상 · 건당 2만원 이상 · 월 2만원"
+        },
+        {
+          "label": "백화점",
+          "place": "백화점(오프라인)",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 1500000,
+          "cap": 10000,
+          "capScope": "월",
+          "limits": "지난달 150만원 이상 · 건당 2만원 이상 · 월 1만원"
+        },
+        {
+          "label": "슈퍼",
+          "place": "슈퍼(오프라인)",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 1500000,
+          "cap": 10000,
+          "capScope": "월",
+          "limits": "지난달 150만원 이상 · 건당 2만원 이상 · 월 1만원"
+        },
+        {
+          "label": "대중교통",
+          "place": "버스·지하철",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 1500000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "지난달 150만원 이상 · 월 5천원"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P14349-A14349",
+      "queueKey": "lotte-P14349-A14349",
+      "name": "LOCA for 롯데마트",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14349-A14349",
+      "termsUrl": null,
+      "docDate": "2026-09-23",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "국내전용"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "롯데마트 5%",
+          "place": "롯데마트·MAXX(오프라인·제타)",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 15000
+            },
+            {
+              "spend": 1000000,
+              "cap": 0
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 50만~100만원 · 건당 5천원 이상 · 일 5천·월 1.5만원"
+        },
+        {
+          "label": "롯데마트 10%",
+          "place": "롯데마트·MAXX(오프라인·제타)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 1000000,
+          "tiers": [
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 100만원 이상 · 건당 5천원 이상 · 일 1만·월 3만원"
+        },
+        {
+          "label": "롯데마트 1천원 미만 할인",
+          "place": "롯데마트·MAXX",
+          "value": "1천원 미만 금액",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "limits": "지난달 50만원 미만 · 일 1회·월 5회"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P14034-A14034",
+      "queueKey": "lotte-P14034-A14034",
+      "name": "LOCA in MEGACITY",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14034-A14034",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P14034-A14034.pdf",
+      "docDate": "2026-09-23",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용"
+      ],
+      "minimumSpend": 1500000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "테마파크",
+          "place": "롯데월드 부산·스카이라인루지 부산",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 1500000,
+          "cap": 10000,
+          "capScope": "월",
+          "limits": "지난달 150만원 이상 · 월 1만원"
+        },
+        {
+          "label": "관람권",
+          "place": "롯데자이언츠",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 1500000,
+          "cap": 3000,
+          "capScope": "월",
+          "limits": "지난달 150만원 이상 · 월 3천원"
+        },
+        {
+          "label": "오프라인 쇼핑",
+          "place": "롯데백화점·롯데마트·메가마트·탑마트·하나로마트(부산·울산·경남 주소)",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 1500000,
+          "cap": 10000,
+          "capScope": "월",
+          "limits": "지난달 150만원 이상 · 일 5천·월 1만원"
+        },
+        {
+          "label": "온라인 쇼핑",
+          "place": "롯데ON·쿠팡·SSG닷컴·마켓컬리",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 1500000,
+          "cap": 10000,
+          "capScope": "월",
+          "limits": "지난달 150만원 이상 · 월 1만원"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P14123-A14123",
+      "queueKey": "lotte-P14123-A14123",
+      "name": "LOCA 나누기 카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14123-A14123",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P14123-A14123.pdf",
+      "docDate": "2022-07-20",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "American Express",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "LOCA 나누기",
+          "place": "일시불 건당 3만원 이상(앱 신청)",
+          "value": "3·6개월 무수수료 분할",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "limits": "실적 조건 없음"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P12921-A12921",
+      "queueKey": "lotte-P12921-A12921",
+      "name": "LOTTE ONers 롯데카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P12921-A12921",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P12921-A12921.pdf",
+      "docDate": "2026-11-09",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 5000
+        },
+        {
+          "brand": "Visa",
+          "amount": 5000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 5000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "Visa",
+        "국내전용"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "LOTTE ON 특별 적립",
+          "place": "LOTTE ON 온라인 결제",
+          "value": "3%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": 20000,
+          "capScope": "월",
+          "shared": "L.POINT",
+          "sharedCap": 100000,
+          "limits": "지난달 30만원 이상 · 건당 2천P · 월 2만P"
+        },
+        {
+          "label": "기본 적립",
+          "place": "일반 가맹점",
+          "value": "0.5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": 100000,
+          "capScope": "월",
+          "shared": "L.POINT",
+          "sharedCap": 100000,
+          "limits": "지난달 30만원 이상 · 총 월 10만P"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P14114-A14114",
+      "queueKey": "lotte-P14114-A14114",
+      "name": "MY RENTAL+ 롯데카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14114-A14114",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P14114-A14114.pdf",
+      "docDate": "2026-11-03",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 18000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 15000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "롯데렌탈 대여료",
+          "place": "롯데렌탈 렌탈 상품 월 대여료 자동결제",
+          "value": "월 5천~3만원",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 15000
+            },
+            {
+              "spend": 1500000,
+              "cap": 30000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 50만 5천·100만 1.5만·150만 3만원(월 1회)"
+        },
+        {
+          "label": "주유",
+          "place": "국내 주유소(LPG 포함)",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "주유·충전",
+          "sharedCap": 5000,
+          "limits": "지난달 50만원 이상 · 월 5천원"
+        },
+        {
+          "label": "전기차 충전",
+          "place": "등록 전기차 충전 가맹점",
+          "value": "50%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "주유·충전",
+          "sharedCap": 5000,
+          "limits": "지난달 50만원 이상 · 월 5천원"
+        },
+        {
+          "label": "대리운전",
+          "place": "카카오 대리운전",
+          "value": "2,000원",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "limits": "월 1회"
+        },
+        {
+          "label": "카셰어링·세차",
+          "place": "G car·세차클링",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "지난달 50만원 이상 · 통합 월 5천원"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P14826-A14826",
+      "queueKey": "lotte-P14826-A14826",
+      "name": "Mobile x LOCA SE",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14826-A14826",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P14826-A14826.pdf",
+      "docDate": "2026-09-09",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "이동통신",
+          "place": "SKT·KT·LG U+·알뜰폰 이동통신요금 자동납부",
+          "value": "월 1만~2만원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 15000
+            },
+            {
+              "spend": 1500000,
+              "cap": 20000
+            }
+          ],
+          "capScope": "월",
+          "limits": "24개월 30만 1만·70만 1.5만·150만 2만 / 이후 7천원"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15883-A15883",
+      "queueKey": "lotte-P15883-A15883",
+      "name": "SK인텔릭스 롯데카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15883-A15883",
+      "termsUrl": null,
+      "docDate": "2026-07-21",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "American Express",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 400000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "SK인텔릭스 구독료",
+          "place": "SK인텔릭스 구독료 자동납부",
+          "value": "월 8천~2.4만원",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 8000
+            },
+            {
+              "spend": 800000,
+              "cap": 12000
+            },
+            {
+              "spend": 1600000,
+              "cap": 24000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 40만 8천·80만 1.2만·160만 2.4만원"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15909-A15909",
+      "queueKey": "lotte-P15909-A15909",
+      "name": "T 라이트 롯데카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15909-A15909",
+      "termsUrl": null,
+      "docDate": "2026-09-17",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 25000
+        },
+        {
+          "brand": "American Express",
+          "amount": 25000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 25000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "캐시백(할부 미이용)",
+          "place": "지난달 이용실적 충족 시 월 캐시백",
+          "value": "월 5,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 50만원 이상 · 월 5천원"
+        },
+        {
+          "label": "캐시백(T 라이트 할부 이용)",
+          "place": "SKT 단말기 T 라이트 할부 잔액이 있는 회원",
+          "value": "8,000~10,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 8000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            }
+          ],
+          "capScope": "월",
+          "limits": "할부 잔액 조건 · 50만 8천·100만 1만원",
+          "conditions": [
+            "전월 말일 기준 T 라이트 할부(이자 5.9~7.0%) 잔액 보유"
+          ]
+        },
+        {
+          "label": "T 라이트 할부",
+          "place": "T 통신기기 할부",
+          "value": "장기할부",
+          "valueType": "제공",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "전월 말일 기준 T 라이트 할부 잔액 유무로 적용"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P14447-A14447",
+      "queueKey": "lotte-P14447-A14447",
+      "name": "Toss Mobile x LOCA",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14447-A14447",
+      "termsUrl": null,
+      "docDate": "2024-10-30",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "통신요금",
+          "place": "통신요금 자동납부",
+          "value": "월 1만~2만원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 15000
+            },
+            {
+              "spend": 1500000,
+              "cap": 20000
+            }
+          ],
+          "capScope": "월",
+          "limits": "24개월 30만 1만·70만 1.5만·150만 2만 / 이후 7천원"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P11881-A11881",
+      "queueKey": "lotte-P11881-A11881",
+      "name": "경차 smart 롯데카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P11881-A11881",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P11881-A11881.pdf",
+      "docDate": "2026-10-29",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 0
+        },
+        {
+          "brand": "국내전용",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "주유",
+          "place": "주유소·가스충전소",
+          "value": "리터당 80원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "shared": "경차 통합",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 15000
+            },
+            {
+              "spend": 500000,
+              "cap": 25000
+            },
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "limits": "통합한도 = 지난달 이용금액의 5%"
+        },
+        {
+          "label": "교통",
+          "place": "시내버스·지하철·택시",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "shared": "경차 통합",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 15000
+            },
+            {
+              "spend": 500000,
+              "cap": 25000
+            },
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "limits": "통합한도 = 지난달 이용금액의 5%"
+        },
+        {
+          "label": "쇼핑",
+          "place": "롯데마트(VIC마켓 포함)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "shared": "경차 통합",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 15000
+            },
+            {
+              "spend": 500000,
+              "cap": 25000
+            },
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "limits": "월 2회 · 건당 5천원"
+        },
+        {
+          "label": "정비",
+          "place": "스피드메이트 엔진오일",
+          "value": "25,000원 현장할인",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "limits": "연 1회"
+        },
+        {
+          "label": "경차 유류세 환급",
+          "place": "경차 주유(1가구 1경차)",
+          "value": "리터당 250원",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "limits": "연 30만원 · LPG 리터당 160.82원 · 정부 환급"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15841-A15841",
+      "queueKey": "lotte-P15841-A15841",
+      "name": "다이소엔로카",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15841-A15841",
+      "termsUrl": null,
+      "docDate": "2026-09-08",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "American Express",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "다이소",
+          "place": "다이소(온·오프, 입점 매장 제외)",
+          "value": "30%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 15000
+            },
+            {
+              "spend": 600000,
+              "cap": 25000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 30만 1.5만·60만 2.5만원"
+        },
+        {
+          "label": "음식점·배달앱",
+          "place": "음식점·배달앱",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 600000,
+              "cap": 5000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 30만 3천·60만 5천원"
+        },
+        {
+          "label": "영화·여행",
+          "place": "영화·여행",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 600000,
+              "cap": 5000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 30만 3천·60만 5천원"
+        },
+        {
+          "label": "병원·약국",
+          "place": "병원·동물병원·약국",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 600000,
+              "cap": 5000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 30만 3천·60만 5천원"
+        },
+        {
+          "label": "OTT",
+          "place": "OTT",
+          "value": "30%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 600000,
+              "cap": 5000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 30만 3천·60만 5천원"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15787-A15787",
+      "queueKey": "lotte-P15787-A15787",
+      "name": "디지로카 Link",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15787-A15787",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P15787-A15787.pdf",
+      "docDate": "2025-12-30",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 30000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 30000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "국내외 가맹점 1.2%",
+          "place": "국내외 가맹점",
+          "value": "1.2%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 10000,
+          "capScope": "월",
+          "limits": "지난달 50만원 이상 · 월 1만원(초과 시 0.5%)"
+        },
+        {
+          "label": "국내외 가맹점 0.5%",
+          "place": "국내외 가맹점",
+          "value": "0.5%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "limits": "지난달 50만원 미만 또는 1.2% 한도 초과 · 한도 없음"
+        },
+        {
+          "label": "마트·슈퍼",
+          "place": "이마트·트레이더스·롯데마트·하나로마트·이마트에브리데이·롯데슈퍼·GS더프레시(오프라인)",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "지난달 50만원 이상 · 월 5천원"
+        },
+        {
+          "label": "커피·편의점",
+          "place": "스타벅스·투썸·메가MGC·할리스·이디야, CU·GS25·세븐일레븐·이마트24",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "지난달 50만원 이상 · 월 5천원"
+        },
+        {
+          "label": "Link 혜택",
+          "place": "리더+멤버(가족카드) 2명 이상 이용 시 상향 구간",
+          "value": "최대 2%",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "limits": "가족회원 수 조건",
+          "conditions": [
+            "지난달 Link 이용회원 2명 이상(가족카드)"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P13473-A13473",
+      "queueKey": "lotte-P13473-A13473",
+      "name": "롤라카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13473-A13473",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P13473-A13473.pdf",
+      "docDate": "2026-10-29",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 15000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 15000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 400000,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "롤라머니 7%",
+          "place": "롯데 그룹사 가맹점",
+          "value": "7%",
+          "valueType": "적립",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 30000
+            },
+            {
+              "spend": 700000,
+              "cap": 50000
+            },
+            {
+              "spend": 1000000,
+              "cap": 70000
+            }
+          ],
+          "capScope": "월",
+          "limits": "비롯데 가맹점 40/70/100만원 · 월 3/5/7만 머니",
+          "conditions": [
+            "실적은 롯데 그룹사가 아닌 가맹점 이용금액"
+          ]
+        },
+        {
+          "label": "SK주유소 1%",
+          "place": "SK주유소",
+          "value": "1%",
+          "valueType": "적립",
+          "minimumSpend": 400000,
+          "cap": 1000,
+          "capScope": "월",
+          "limits": "지난달 40만원 이상 · 월 1천 머니"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15614-A15614",
+      "queueKey": "lotte-P15614-A15614",
+      "name": "디지로카 Edu",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15614-A15614",
+      "termsUrl": null,
+      "docDate": "2026-07-01",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 30000
+        },
+        {
+          "brand": "American Express",
+          "amount": 30000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 30000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "학원·유치원 3%",
+          "place": "학원·유치원(자동차학원·국공립 유치원 제외)",
+          "value": "3%",
+          "valueType": "캐시백",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 30000
+            },
+            {
+              "spend": 1000000,
+              "cap": 0
+            }
+          ],
+          "capScope": "월",
+          "limits": "이번 달 50만~100만원 · 월 3만원"
+        },
+        {
+          "label": "학원·유치원 7%",
+          "place": "학원·유치원(자동차학원·국공립 유치원 제외)",
+          "value": "7%",
+          "valueType": "캐시백",
+          "minimumSpend": 1000000,
+          "tiers": [
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "capScope": "월",
+          "limits": "이번 달 100만원 이상 · 월 5만원"
+        },
+        {
+          "label": "무이자할부",
+          "place": "국내 가맹점",
+          "value": "무이자",
+          "valueType": "면제",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "2~3개월"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15608-A15608",
+      "queueKey": "lotte-P15608-A15608",
+      "name": "디지로카 Golf",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15608-A15608",
+      "termsUrl": null,
+      "docDate": "2026-07-01",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 30000
+        },
+        {
+          "brand": "American Express",
+          "amount": 30000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 30000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "골프장·골프연습장 3%",
+          "place": "골프장·골프연습장(입점 매장 제외)",
+          "value": "3%",
+          "valueType": "캐시백",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 30000
+            },
+            {
+              "spend": 1000000,
+              "cap": 0
+            }
+          ],
+          "capScope": "월",
+          "limits": "이번 달 50만~100만원 · 월 3만원"
+        },
+        {
+          "label": "골프장·골프연습장 7%",
+          "place": "골프장·골프연습장(입점 매장 제외)",
+          "value": "7%",
+          "valueType": "캐시백",
+          "minimumSpend": 1000000,
+          "tiers": [
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "capScope": "월",
+          "limits": "이번 달 100만원 이상 · 월 5만원"
+        },
+        {
+          "label": "무이자할부",
+          "place": "국내 가맹점",
+          "value": "무이자",
+          "valueType": "면제",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "2~3개월"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15596-A15596",
+      "queueKey": "lotte-P15596-A15596",
+      "name": "디지로카 Pet",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15596-A15596",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P15596-A15596.pdf",
+      "docDate": "2026-07-01",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 30000
+        },
+        {
+          "brand": "American Express",
+          "amount": 30000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 30000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "반려동물 3%",
+          "place": "반려동물 센터·동물병원",
+          "value": "3%",
+          "valueType": "캐시백",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 30000
+            },
+            {
+              "spend": 1000000,
+              "cap": 0
+            }
+          ],
+          "capScope": "월",
+          "limits": "이번 달 50만~100만원 · 월 3만원"
+        },
+        {
+          "label": "반려동물 7%",
+          "place": "반려동물 센터·동물병원",
+          "value": "7%",
+          "valueType": "캐시백",
+          "minimumSpend": 1000000,
+          "tiers": [
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "capScope": "월",
+          "limits": "이번 달 100만원 이상 · 월 5만원"
+        },
+        {
+          "label": "무이자할부",
+          "place": "국내 가맹점",
+          "value": "무이자",
+          "valueType": "면제",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "2~3개월"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15602-A15602",
+      "queueKey": "lotte-P15602-A15602",
+      "name": "디지로카 Wellness",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15602-A15602",
+      "termsUrl": null,
+      "docDate": "2026-07-01",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 30000
+        },
+        {
+          "brand": "American Express",
+          "amount": 30000
+        },
+        {
+          "brand": "Visa",
+          "amount": 30000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 30000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "Visa",
+        "국내전용"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "웰니스 3%",
+          "place": "피부과·성형외과·스포츠센터·미용실",
+          "value": "3%",
+          "valueType": "캐시백",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 30000
+            },
+            {
+              "spend": 1000000,
+              "cap": 0
+            }
+          ],
+          "capScope": "월",
+          "limits": "이번 달 50만~100만원 · 월 3만원"
+        },
+        {
+          "label": "웰니스 7%",
+          "place": "피부과·성형외과·스포츠센터·미용실",
+          "value": "7%",
+          "valueType": "캐시백",
+          "minimumSpend": 1000000,
+          "tiers": [
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "capScope": "월",
+          "limits": "이번 달 100만원 이상 · 월 5만원"
+        },
+        {
+          "label": "무이자할부",
+          "place": "국내 가맹점",
+          "value": "무이자",
+          "valueType": "면제",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "2~3개월"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15590-A15590",
+      "queueKey": "lotte-P15590-A15590",
+      "name": "디지로카 Auto",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15590-A15590",
+      "termsUrl": null,
+      "docDate": "2026-07-13",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 30000
+        },
+        {
+          "brand": "American Express",
+          "amount": 30000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 30000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "주유 100원/L",
+          "place": "주유소(오프라인, LPG 제외)",
+          "value": "리터당 100원",
+          "valueType": "캐시백",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 30000
+            },
+            {
+              "spend": 1000000,
+              "cap": 0
+            }
+          ],
+          "capScope": "월",
+          "limits": "이번 달 50만~100만원 · 월 3만원"
+        },
+        {
+          "label": "주유 150원/L",
+          "place": "주유소(오프라인, LPG 제외)",
+          "value": "리터당 150원",
+          "valueType": "캐시백",
+          "minimumSpend": 1000000,
+          "tiers": [
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "capScope": "월",
+          "limits": "이번 달 100만원 이상 · 월 5만원"
+        },
+        {
+          "label": "무이자할부",
+          "place": "국내 가맹점",
+          "value": "무이자",
+          "valueType": "면제",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "2~3개월"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15497-A15497",
+      "queueKey": "lotte-P15497-A15497",
+      "name": "라이나생명 보험엔로카",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15497-A15497",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P15497-A15497.pdf",
+      "docDate": "2026-08-31",
+      "annualFee": [
+        {
+          "brand": "American Express",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "American Express"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "라이나생명 보험료",
+          "place": "라이나생명 보험료 자동이체",
+          "value": "월 1.3만~2.5만원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 13000
+            },
+            {
+              "spend": 700000,
+              "cap": 16000
+            },
+            {
+              "spend": 1500000,
+              "cap": 25000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 30만 1.3만·70만 1.6만·150만 2.5만원"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15630-A15630",
+      "queueKey": "lotte-P15630-A15630",
+      "name": "렉스몬드 X DIGILOCA",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15630-A15630",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P15630-A15630.pdf",
+      "docDate": "2026-04-24",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "국내외 가맹점 0.5%",
+          "place": "국내외 가맹점",
+          "value": "0.5%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "limits": "지난달 40만원 미만 · 한도 없음"
+        },
+        {
+          "label": "국내외 가맹점 1.2%",
+          "place": "국내외 가맹점",
+          "value": "1.2%",
+          "valueType": "할인",
+          "minimumSpend": 400000,
+          "limits": "지난달 40만원 이상 · 한도 없음"
+        },
+        {
+          "label": "렉스몬드 할인 Voucher",
+          "place": "렉스몬드 50만원 이상 결제",
+          "value": "6만원",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "limits": "연 1회(지난해 1,200만원)"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P13734-A13734",
+      "queueKey": "lotte-P13734-A13734",
+      "name": "롯데백화점 AVENUEL BLACK 카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13734-A13734",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P13734-A13734.pdf",
+      "docDate": "2026-10-21",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 50000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 50000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "L.POINT 적립",
+          "place": "국내외 가맹점",
+          "value": "0.5%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "실적·한도 없음"
+        },
+        {
+          "label": "발렛파킹",
+          "place": "공항 및 특급호텔 발렛파킹",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        },
+        {
+          "label": "공항 라운지",
+          "place": "Priority Pass 카드 제공",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P13738-A13738",
+      "queueKey": "lotte-P13738-A13738",
+      "name": "롯데백화점 AVENUEL EMERALD 카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13738-A13738",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P13738-A13738.pdf",
+      "docDate": "2026-10-21",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 50000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 50000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "L.POINT 적립",
+          "place": "국내외 가맹점",
+          "value": "0.5%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "실적·한도 없음"
+        },
+        {
+          "label": "발렛파킹",
+          "place": "공항 및 특급호텔 발렛파킹",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        },
+        {
+          "label": "공항 라운지",
+          "place": "Priority Pass 카드 제공",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P13742-A13742",
+      "queueKey": "lotte-P13742-A13742",
+      "name": "롯데백화점 AVENUEL ORANGE 카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13742-A13742",
+      "termsUrl": null,
+      "docDate": "2026-10-21",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 50000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 50000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "L.POINT 적립",
+          "place": "국내외 가맹점",
+          "value": "0.5%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "실적·한도 없음"
+        },
+        {
+          "label": "발렛파킹",
+          "place": "공항 및 특급호텔 발렛파킹",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        },
+        {
+          "label": "공항 라운지",
+          "place": "국내 공항 라운지 서비스",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P13765-A13765",
+      "queueKey": "lotte-P13765-A13765",
+      "name": "롯데백화점 AVENUEL PURPLE 카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13765-A13765",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P13765-A13765.pdf",
+      "docDate": "2026-10-21",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 50000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 50000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "L.POINT 적립",
+          "place": "국내외 가맹점",
+          "value": "0.5%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "실적·한도 없음"
+        },
+        {
+          "label": "발렛파킹",
+          "place": "공항 및 특급호텔 발렛파킹",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        },
+        {
+          "label": "공항 라운지",
+          "place": "국내 공항 라운지 서비스",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15815-A15815",
+      "queueKey": "lotte-P15815-A15815",
+      "name": "롯데백화점 AVENUEL SAPPHIRE 롯데카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15815-A15815",
+      "termsUrl": null,
+      "docDate": "2026-05-07",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 50000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 50000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "L.POINT 적립",
+          "place": "국내외 가맹점",
+          "value": "0.5%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "실적·한도 없음"
+        },
+        {
+          "label": "발렛파킹",
+          "place": "공항 및 특급호텔 발렛파킹",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        },
+        {
+          "label": "공항 라운지",
+          "place": "Priority Pass 카드 제공",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15517-A15517",
+      "queueKey": "lotte-P15517-A15517",
+      "name": "롯데카드 KaPick",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15517-A15517",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P15517-A15517.pdf",
+      "docDate": "2026-08-07",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "American Express",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 400000,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "카카오톡 선물하기·카카오T",
+          "place": "카카오톡 선물하기·카카오T(대리 포함) 카카오페이 결제",
+          "value": "10%",
+          "valueType": "적립",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 15000
+            },
+            {
+              "spend": 1200000,
+              "cap": 20000
+            }
+          ],
+          "capScope": "월",
+          "shared": "KaPick 통합",
+          "sharedTiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "limits": "개별 1만/1.5만/2만P · 통합 2만/3만/5만P"
+        },
+        {
+          "label": "생활·요식·교통 1.0%",
+          "place": "백화점·마트·온라인쇼핑(건당 5만원 이상), 영화(건당 1만원 이상), 통신비·관리비·보험료·OTT 자동이체, 스타벅스·투썸·편의점·배달앱, 버스·지하철",
+          "value": "1.0%",
+          "valueType": "적립",
+          "minimumSpend": 400000,
+          "tiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 0
+            }
+          ],
+          "capScope": "월",
+          "shared": "KaPick 통합",
+          "sharedTiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "limits": "지난달 40만~80만원 · 통합 2만P"
+        },
+        {
+          "label": "생활·요식·교통 1.2%",
+          "place": "백화점·마트·온라인쇼핑(건당 5만원 이상), 영화(건당 1만원 이상), 통신비·관리비·보험료·OTT 자동이체, 스타벅스·투썸·편의점·배달앱, 버스·지하철",
+          "value": "1.2%",
+          "valueType": "적립",
+          "minimumSpend": 800000,
+          "tiers": [
+            {
+              "spend": 800000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 0
+            }
+          ],
+          "capScope": "월",
+          "shared": "KaPick 통합",
+          "sharedTiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "limits": "지난달 80만~120만원 · 통합 3만P"
+        },
+        {
+          "label": "생활·요식·교통 1.5%",
+          "place": "백화점·마트·온라인쇼핑(건당 5만원 이상), 영화(건당 1만원 이상), 통신비·관리비·보험료·OTT 자동이체, 스타벅스·투썸·편의점·배달앱, 버스·지하철",
+          "value": "1.5%",
+          "valueType": "적립",
+          "minimumSpend": 1200000,
+          "tiers": [
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "capScope": "월",
+          "shared": "KaPick 통합",
+          "sharedTiers": [
+            {
+              "spend": 400000,
+              "cap": 20000
+            },
+            {
+              "spend": 800000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "limits": "지난달 120만원 이상 · 통합 5만P"
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P14357-A14357",
+      "queueKey": "lotte-P14357-A14357",
+      "name": "카버스엔로카",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14357-A14357",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P14357-A14357.pdf",
+      "docDate": "2026-10-30",
+      "annualFee": [
+        {
+          "brand": "American Express",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "카버스 플랜할인",
+          "place": "카버스 30만원 이상 결제(앱 사후 신청)",
+          "value": "최대 120만원 선할인",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "limits": "1인 1회 · 월 목표금액 미달 시 월 혜택금액 청구",
+          "conditions": [
+            "24~48개월 상환 약정형 선할인(목표금액 30~150만원)"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P13870-A13870",
+      "queueKey": "lotte-P13870-A13870",
+      "name": "하나은행 밀리언달러 카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13870-A13870",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P13870-A13870.pdf",
+      "docDate": "2026-10-21",
+      "annualFee": [
+        {
+          "brand": "Visa",
+          "amount": 15000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 15000
+        }
+      ],
+      "brands": [
+        "Visa",
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "국내 기본 할인",
+          "place": "국내 일반 가맹점",
+          "value": "0.5%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "limits": "실적·한도 없음"
+        },
+        {
+          "label": "스트리밍",
+          "place": "넷플릭스·유튜브 프리미엄·왓챠·멜론 정기결제",
+          "value": "50%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 10000,
+          "capScope": "월",
+          "limits": "지난달 50만원 이상 · 월 1만원"
+        },
+        {
+          "label": "배달앱",
+          "place": "배달의민족·요기요·쿠팡이츠",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "지난달 50만원 이상 · 월 5천원"
+        },
+        {
+          "label": "온라인 쇼핑",
+          "place": "쿠팡·SSG닷컴·롯데ON·마켓컬리",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "지난달 50만원 이상 · 월 5천원"
+        },
+        {
+          "label": "해외 온라인 캐시백",
+          "place": "해외 온라인 가맹점(USD 체크결제)",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "지난달 50만원 이상 · 월 5천원"
+        },
+        {
+          "label": "해외 일반 캐시백",
+          "place": "해외 일반 가맹점",
+          "value": "0.2%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "limits": "한도 없음"
+        },
+        {
+          "label": "해외 수수료 면제",
+          "place": "해외 결제(국제브랜드 1.1%·해외서비스 0.2%·ATM $3)",
+          "value": "전액 면제",
+          "valueType": "면제",
+          "minimumSpend": 0
+        },
+        {
+          "label": "해외 수수료",
+          "place": "해외 이용 수수료",
+          "value": "면제",
+          "valueType": "면제",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "전액 면제"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P14426-A14426",
+      "queueKey": "lotte-P14426-A14426",
+      "name": "한샘 X LOCA 플랜+카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14426-A14426",
+      "termsUrl": null,
+      "docDate": "2026-11-09",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "한샘 플랜할인",
+          "place": "한샘(한샘몰 등) 50만원 이상 결제",
+          "value": "20/30만원 선할인",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "limits": "20/30개월 · 지난달 30만원 미달 달은 1만원 청구",
+          "conditions": [
+            "약정형 선할인"
+          ]
+        },
+        {
+          "label": "추가 포인트",
+          "place": "지난달 실적 충족 시 L.POINT",
+          "value": "3천~1만P",
+          "valueType": "적립",
+          "minimumSpend": 700000,
+          "tiers": [
+            {
+              "spend": 700000,
+              "cap": 3000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            }
+          ],
+          "capScope": "월",
+          "limits": "플랜할인 상환 기간 · 70만 3천P·100만 1만P",
+          "conditions": [
+            "플랜할인 이용 회원"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15769-A15769",
+      "queueKey": "lotte-P15769-A15769",
+      "name": "LOCA Biz+",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15769-A15769",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P15769-A15769.pdf",
+      "docDate": "2026-05-07",
+      "annualFee": [
+        {
+          "brand": "American Express",
+          "amount": 200000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 200000
+        }
+      ],
+      "brands": [
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "기본 할인",
+          "place": "국내외 가맹점",
+          "value": "1%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "limits": "실적·한도 없음"
+        },
+        {
+          "label": "사업경비 3%",
+          "place": "4대 사회보험·도시가스·전기 자동납부·이동통신 자동납부·온라인쇼핑·마트·주유",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 1000000,
+          "cap": 30000,
+          "capScope": "월",
+          "limits": "지난달 100만원 이상 · 월 3만원(기본 할인과 중복 없음)"
+        },
+        {
+          "label": "사업경비 5%(금융 잔액)",
+          "place": "사업경비 영역",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 1000000,
+          "cap": 50000,
+          "capScope": "월",
+          "limits": "지난달 금융 이용잔액 300만원 이상 · 월 5만원",
+          "conditions": [
+            "현금서비스·카드론 월평균 잔액 300만원 이상"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15732-A15732",
+      "queueKey": "lotte-P15732-A15732",
+      "name": "트래블월렛 하이브리드 롯데카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15732-A15732",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P15732-A15732.pdf",
+      "docDate": "2025-06-10",
+      "annualFee": [
+        {
+          "brand": "Visa",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Visa",
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "트래블 포인트",
+          "place": "국내·해외 가맹점(트래블페이 이용금액 제외)",
+          "value": "1.0%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "실적·한도 없음 (1P=1원)"
+        },
+        {
+          "label": "해외 이용 수수료 면제",
+          "place": "해외 신용결제·트래블페이 결제",
+          "value": "1.3%",
+          "valueType": "면제",
+          "minimumSpend": 0
+        },
+        {
+          "label": "해외 이용 수수료",
+          "place": "선불·신용결제 해외 이용",
+          "value": "면제",
+          "valueType": "면제",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        }
+      ]
+    }
+  ]
+}
