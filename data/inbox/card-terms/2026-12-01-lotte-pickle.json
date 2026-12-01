@@ -1,0 +1,99 @@
+{
+ "type": "card-terms",
+ "issuer": "롯데카드",
+ "collectedAt": "2026-12-01",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": null,
+   "queueKey": "lotte-P11024-A11024",
+   "name": "올마이쇼핑 카드 (해외)",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P11024-A11024",
+   "termsUrl": null,
+   "docDate": "2026-04-08",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 15000
+    },
+    {
+     "brand": "Visa",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "Visa"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 롯데카드에 접수된 이용금액(본인·가족카드 합산)",
+   "grace": "최초 사용등록월 포함 2개월간 '다'·'더' 할인 각 월 5천원(총 1만원) 한도",
+   "spendExclusions": [
+    "모든 무이자할부 이용금액",
+    "국세·지방세",
+    "건강보험·국민연금·고용보험·산재보험",
+    "초·중·고교 납입금·대학(대학원) 등록금",
+    "LH·SH 공사 공공임대료·부동산 임대료",
+    "아파트관리비·도시가스·전기·수도요금·공과금",
+    "기프트·선불카드 충전 및 구매·포인트 충전",
+    "상품권(모바일 상품권 포함) 구매",
+    "단기카드대출(현금서비스)·장기카드대출(카드론)",
+    "연회비·이자·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "해당 카드가 아닌 롯데카드 이용금액",
+    "모든 무이자할부 이용금액",
+    "취소·정정 매출",
+    "국세·지방세",
+    "건강보험·국민연금·고용보험·산재보험",
+    "공과금·아파트관리비·TV 수신료",
+    "기프트·선불카드 충전 및 구매·포인트 충전",
+    "상품권(모바일 상품권 포함) 구매",
+    "택시·고속버스·고속도로 통행료·대중교통",
+    "무승인전표·관세·벌금·과태료",
+    "단기카드대출·장기카드대출·연회비·이자·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "할인",
+     "label": "쇼핑업종",
+     "place": "백화점·마트·슈퍼·아울렛·면세점·편의점, 홈쇼핑 6곳, 온라인쇼핑몰 8곳",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "지난달 쇼핑업종 외 이용금액의 5%",
+     "conditions": [
+      "지난달 이용금액 50만원 이상",
+      "건당 2만원 이상 결제 건",
+      "무이자할부 이용 건 제외"
+     ]
+    },
+    {
+     "group": "할인",
+     "label": "해외이용",
+     "place": "해외 가맹점(해외직구 포함, 온·오프라인)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "지난달 쇼핑업종 이용금액의 5%",
+     "conditions": [
+      "지난달 이용금액 50만원 이상",
+      "건당 5만원 이상 결제 건",
+      "무이자할부 이용 건 제외"
+     ]
+    }
+   ]
+  }
+ ]
+}

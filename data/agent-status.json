@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T13:04:38+09:00",
+  "generatedAt": "2026-12-01T15:55:03+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-11-25T19:40:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 723,
-        "title": "fix(cards): 롯데 위클리 3종 동일 주 실적·월 통합한도 피킹률 정정",
-        "mergedAt": "2026-11-30T23:53:10Z",
-        "mergedAtKST": "2026-12-01 08:53"
+        "number": 725,
+        "title": "fix(cards): 통합한도·실적 조건 전수검수 및 KT 더블혜택 등 10종 정정",
+        "mergedAt": "2026-12-01T06:51:41Z",
+        "mergedAtKST": "2026-12-01 15:51"
       },
       "runs": [
         {
@@ -473,13 +473,13 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-01T13:20:00+09:00",
+      "updatedAt": "2026-12-01T15:58:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 730,
-        "title": "fix(issuance): '2023년'을 3년으로 읽던 수령 제한 오판 수정 (Pickle)",
-        "mergedAt": "2026-12-01T00:37:03Z",
-        "mergedAtKST": "2026-12-01 09:37"
+        "number": 731,
+        "title": "fix(picking): 이용금액 한도 오독·구간 한도 누락·연 한도 피킹률 수정 (Pickle)",
+        "mergedAt": "2026-12-01T04:05:02Z",
+        "mergedAtKST": "2026-12-01 13:05"
       },
       "runs": [
         {
@@ -4161,6 +4161,24 @@
             "newIssues": 0,
             "note": "A3 30·A7 161·A8 0·A9 0·A10 0·A11 0 유지"
           }
+        },
+        {
+          "at": "2026-12-01T15:58:00+09:00",
+          "kind": "audit",
+          "pr": null,
+          "summary": "상품설명서 정리본(card-terms)의 건(capScope '건') 한도 오매핑 전수 수정 — 올마이쇼핑 카드 (해외)의 '건당 2만원'은 공식 약관에 없는 한도(실제는 '다'/'더' 각각 지난달 이용금액의 5% 월 한도, 건당 할인 한도 없음)라 cap null·capScope '월'로 고치고 picking-review cardOverrides로 3.64%→2.5%(전월 50만원·두 한도 합 2만5천원 가정). 결제금액 한도를 건당 할인 한도로 적은 9줄(The CJ-현대카드M Edition2 CJ 외식 20% 20만→4만, AK IBK 체크 베이커리·커피 2만→2,000, Hola ISIC 커피 2만→4,000, 대구단디 주유 10만→2,000, 현대백화점 체크·대백-iM·키스해링·공무원연금 주유는 cap null) 수정, KB 직장인보너스체크 3줄은 1회 최대 할인금액 조건 추가. picking_audit.py에 검사 A12 신설(A12 11건→0건), im-554129 주유 월 한도를 40만→8,000원으로 정정. 변환기 dry-run 결과 terms-rules 변화 0장, terms-plans는 기존 산출물이 낡아 358장이 달라져 이번 PR에서는 재생성하지 않고 해당 카드만 손 검수로 고침",
+          "picking": {
+            "checked": 1579,
+            "newIssues": 0,
+            "note": "A12 신설(수정 전 11줄→0건), A1 6·A2 0·A4 0·A8 0·A9 0·A10 0·A11 0 유지, A3 19·B1 301 변동 없음. 올마이쇼핑 카드 (해외) 3.64→2.50%"
+          },
+          "skipped": [
+            {
+              "target": "terms-plans.json.gz 재생성",
+              "reason": "현재 커밋된 산출물이 최신 card-terms와 358장 달라(이번 수정과 무관한 낡은 값) 전수 재생성은 별도 검수 PR 필요",
+              "retry": "Ahn 확인 뒤 별도 PR로 재생성·A3 재검수"
+            }
+          ]
         }
       ],
       "openIssues": 193
@@ -4400,26 +4418,6 @@
   "locks": [],
   "openPRs": [
     {
-      "number": 731,
-      "title": "fix(picking): 이용금액 한도 오독·구간 한도 누락·연 한도 피킹률 수정 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/picking-audit-20261201",
-      "createdAtKST": "2026-12-01 13:04",
-      "area": "7파일 · paymorevent/ 3 · docs/ 2 · tools/data 2",
-      "url": "https://github.com/uio412-source/my-website/pull/731",
-      "draft": false
-    },
-    {
-      "number": 725,
-      "title": "fix(cards): 통합한도·실적 조건 전수검수 및 KT 더블혜택 등 10종 정정",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/fix-im-buja-shared-caps-1201",
-      "createdAtKST": "2026-12-01 08:58",
-      "area": "23파일 · tools/data 10 · data/inbox/card-terms 8 · paymorevent/ 3 외 1곳",
-      "url": "https://github.com/uio412-source/my-website/pull/725",
-      "draft": false
-    },
-    {
       "number": 695,
       "title": "fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정",
       "agent": "ChatGPT",
@@ -4541,6 +4539,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 725,
+      "title": "fix(cards): 통합한도·실적 조건 전수검수 및 KT 더블혜택 등 10종 정정",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/fix-im-buja-shared-caps-1201",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T06:51:41Z",
+      "mergedAtKST": "2026-12-01 15:51",
+      "createdAt": "2026-11-30T23:58:22Z",
+      "createdAtKST": "2026-12-01 08:58",
+      "area": "23파일 · tools/data 10 · data/inbox/card-terms 8 · paymorevent/ 3 외 1곳",
+      "files": 23,
+      "url": "https://github.com/uio412-source/my-website/pull/725"
+    },
+    {
+      "number": 731,
+      "title": "fix(picking): 이용금액 한도 오독·구간 한도 누락·연 한도 피킹률 수정 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/picking-audit-20261201",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T04:05:02Z",
+      "mergedAtKST": "2026-12-01 13:05",
+      "createdAt": "2026-12-01T04:04:29Z",
+      "createdAtKST": "2026-12-01 13:04",
+      "area": "10파일 · docs/ 3 · paymorevent/ 3 · data/ 2 외 1곳",
+      "files": 10,
+      "url": "https://github.com/uio412-source/my-website/pull/731"
+    },
     {
       "number": 730,
       "title": "fix(issuance): '2023년'을 3년으로 읽던 수령 제한 오판 수정 (Pickle)",
