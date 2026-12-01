@@ -1,0 +1,177 @@
+{
+  "type": "card-terms",
+  "issuer": "롯데카드",
+  "collectedAt": "2026-12-01",
+  "collector": "ChatGPT",
+  "cards": [
+    {
+      "cardId": "lotte-P15841-A15841",
+      "queueKey": "lotte-P15841-A15841",
+      "name": "다이소엔로카",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15841-A15841",
+      "termsUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15841-A15841",
+      "docDate": "2026-09-08",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "American Express",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 국내외 가맹점 승인 일시불·유이자할부, 본인카드 합산. 이 카드로 할인받은 거래는 결제액 전액 실적 제외.",
+      "grace": "최초 사용등록월부터 다음 달 말일까지 최저 구간 제공. 해당 기간에도 전월 실적 60만원 이상이면 상위 구간.",
+      "spendExclusions": [
+        "할인 적용 거래 전액",
+        "다른 롯데카드 이용액",
+        "무이자할부·취소",
+        "국세·지방세·관세",
+        "4대보험 및 장애인 고용부담금",
+        "학교 납입금·대학등록금·정부지원금",
+        "공공·부동산 임대료 및 월세",
+        "관리비·전기·가스·수도·공과금·TV 수신료",
+        "오토·스마트 캐시백 신청액",
+        "상품권 구매·선불/기프트/포인트 충전",
+        "대중교통·택시·고속버스·통행료·기후동행카드",
+        "무승인전표·과태료·공공 수수료",
+        "카드대출·연회비·이자·수수료"
+      ],
+      "benefitExclusions": [
+        "무이자할부",
+        "입점 매장(백화점·마트·역사·휴게소 등)",
+        "가맹점명이 PG·간편결제로만 확인되는 결제",
+        "다른 롯데 결제일 할인과 중복 시 큰 할인만 적용"
+      ],
+      "benefits": [
+        {
+          "label": "다이소",
+          "place": "다이소(온·오프, 입점 매장 제외)",
+          "value": "30%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 15000
+            },
+            {
+              "spend": 600000,
+              "cap": 25000
+            }
+          ],
+          "capScope": "월",
+          "limits": "건당 5,000원 이상 · 월 5회",
+          "conditions": [
+            "다이소몰 또는 적격 오프라인 매장",
+            "건당 5,000원 이상, 월 5회"
+          ]
+        },
+        {
+          "label": "음식점·배달앱",
+          "place": "음식점·배달앱",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 600000,
+              "cap": 5000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 30만 3천·60만 5천원",
+          "conditions": [
+            "주점·유흥·커피·베이커리 등 제외",
+            "배달앱 공식 홈페이지·앱을 통한 주문만"
+          ]
+        },
+        {
+          "label": "영화·여행",
+          "place": "영화·여행",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 600000,
+              "cap": 5000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 30만 3천·60만 5천원",
+          "conditions": [
+            "지정 영화관·여행 가맹점",
+            "영화는 직접 예매, 기프티콘·상품권 제외"
+          ]
+        },
+        {
+          "label": "병원·약국",
+          "place": "병원·동물병원·약국",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 600000,
+              "cap": 5000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 30만 3천·60만 5천원",
+          "conditions": [
+            "지정 병원·약국 업종, 한의원·요양병원 등 제외"
+          ]
+        },
+        {
+          "label": "OTT",
+          "place": "OTT",
+          "value": "30%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 600000,
+              "cap": 5000
+            }
+          ],
+          "capScope": "월",
+          "limits": "지난달 30만 3천·60만 5천원",
+          "conditions": [
+            "지정 가맹점 공식 홈페이지·앱에서 직접 신청한 정기결제만",
+            "1회성 구매·통신 합산 청구·앱마켓·유튜브 채널 구독 제외"
+          ]
+        }
+      ]
+    }
+  ]
+}
