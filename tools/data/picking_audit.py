@@ -22,6 +22,7 @@ Node 없이 돌릴 수 있게 두었으니, 배포 전 검수나 에이전트 �
         피킹률에서 자동으로 뺀 카드 (Ahn 결정 2026-12-01, 표에는 남고 '피킹률 제외' 표시)
      A8 정리본 적용처(place)가 모두 정액·입장형인데(예: 라벨 '외식', 적용처 '아웃백·빕스') 계산에 남은
         혜택 — 규칙에 pickingExclude를 달거나 terms_to_plans.py를 다시 돌릴 대상
+     A15 건(capScope '건') 한도 칸에 결제금액 한도('1회 이용금액 2만원 한도')·이용금액의 % 한도를 적은 카드(0건 유지)
   B. 누락된 혜택·피킹률
      B1 상품설명서 정리본(card-terms.json)은 있는데 카드 DB 요율 모델이 없는 카드
      B2 카드 DB 혜택 표와 정리본 혜택 표의 줄 수가 크게 다른 카드(정리본이 더 자세함)
@@ -141,6 +142,42 @@ OTHER_AREA_SPEND = re.compile(
     r"국내\s*(?:전월\s*)?실적|전월실적\s*조건|실적\s*조건|국내\s*이용\s*실적|국내\s*가맹점"
 )
 FOREIGN_AREA = re.compile(r"해외|외화|해외겸용|해외\s*이용")
+
+# A15 건(capScope '건') 한도 칸에 넣으면 안 되는 값 — 결제금액 한도·이용금액의 % 한도·리터당 요율의 큰 금액
+# (2026-12-01 올마이쇼핑 카드 (해외): '건당 2만원 한도'를 할인 한도로 적어 화면이 '건당 2만원'을 할인한도로
+#  보여 주던 문제. 공식 약관은 건당 할인 한도 없이 지난달 이용금액의 5%가 월 할인한도입니다.)
+VISIT_PAY_LIMIT = re.compile(
+    r"(?:1회|건당|건별|매출\s*건당)\s*(이용금액|결제금액|승인금액|주유매출|매출|이용|결제|승인)\s*"
+    r"([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*(?:한도|까지|이내)")
+SPEND_PERCENT_LIMIT = re.compile(r"(?:이용|사용|결제|승인)금액의\s*\d+(?:\.\d+)?\s*%|금액의\s*\d+(?:\.\d+)?\s*%")
+PER_VISIT_LIMIT = re.compile(r"(?:1회|건당|건별)\s*([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*한도")
+
+
+def cap_scope_mismatch(b: dict) -> str | None:
+    """capScope '건' 줄의 cap이 건당 혜택 한도가 아니면 그 이유. 맞으면 None."""
+    if b.get("capScope") != "건":
+        return None
+    cap = b.get("cap")
+    if not isinstance(cap, (int, float)):
+        return None
+    text = " ".join(str(b.get(k) or "") for k in ("limits", "conditions", "place"))
+    for match in VISIT_PAY_LIMIT.finditer(text):
+        number = match.group(2).replace(",", "")
+        unit = match.group(3)
+        value = float(number) * {"만": 10000, "천": 1000}.get(unit or "", 1)
+        if int(round(value)) == int(cap):
+            return f"'1회 {match.group(1)} {match.group(0).split(match.group(1))[-1].strip()}'는 결제금액 한도"
+    if SPEND_PERCENT_LIMIT.search(text):
+        return "월 한도가 이용금액의 %로 정해져 건당 한도로 적을 수 없음"
+    for match in PER_VISIT_LIMIT.finditer(text):
+        number = match.group(1).replace(",", "")
+        value = float(number) * {"만": 10000, "천": 1000}.get(match.group(2) or "", 1)
+        if int(round(value)) == int(cap):
+            return f"'{match.group(0)}'는 결제금액 한도(할인 한도로 쓰면 금액이 부풀려짐)"
+    if "리터당" in str(b.get("value") or "") and cap >= 50000:
+        return "리터당 요율의 건당 할인 한도로 보기 어려운 금액(5만원 이상)"
+    return None
+
 
 # C1 혜택 줄이 추상 문구만 있는 경우 (대상 업종·가맹점이 없어 화면에서 뜻이 없음)
 ABSTRACT_ONLY = re.compile(r"^(?:선택\s*)?(?:옵션\s*)?(?:대상\s*)?(?:업종|가맹점)(?:\s*(?:및|·|/)\s*(?:업종|가맹점))?\s*(?:안내|제공)?$")
@@ -637,10 +674,13 @@ def best(options):
     return max(options, key=lambda o: o["value"]) if options else None
 
 
+from model_scope_audit import scope_findings
+
 # --- 검수 -------------------------------------------------------------------------
 def audit(cards: list[dict], terms: dict, detail: bool):
     term_by_id = {c.get("cardId"): c for c in terms.get("cards", [])}
-    findings = {k: [] for k in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "A10", "A11", "B1", "B2", "C1", "C2")}
+    findings = {k: [] for k in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "A10", "A11", "A12", "A13", "A14",
+                                "A15", "B1", "B2", "C1", "C2")}
     stats = {"cards": len(cards), "withPicking": 0, "withRates": 0, "withTerms": 0, "pending": 0}
 
     for card in cards:
@@ -655,6 +695,9 @@ def audit(cards: list[dict], terms: dict, detail: bool):
             stats["pending"] += 1
         if cid in term_by_id:
             stats["withTerms"] += 1
+
+        for key, evidence in scope_findings(card, term_by_id.get(cid, {})):
+            findings[key].append({"id": cid, "name": card["name"], "picking": bool(options), **evidence})
 
         # A1 수수료 면제가 적립률에 더해짐
         for r in rates:
@@ -694,6 +737,14 @@ def audit(cards: list[dict], terms: dict, detail: bool):
                 findings["A3"].append({"id": cid, "name": card["name"], "label": o.get("label"),
                                        "value": round(o["value"], 2), "spend": o.get("spend"),
                                        "kind": o.get("kind"), "cap": rated_cap})
+
+        # A15 건(capScope) 한도 오매핑 — 결제금액 한도·이용금액의 %를 건당 혜택 한도로 적은 줄
+        for b in (term_by_id.get(cid) or {}).get("benefits") or []:
+            why = cap_scope_mismatch(b)
+            if why:
+                findings["A15"].append({"id": cid, "name": card["name"], "label": b.get("label"),
+                                        "value": b.get("value"), "cap": b.get("cap"),
+                                        "limits": b.get("limits"), "why": why})
 
         # A4 요율 일부만 있고 모델 미완성
         if rates and not card.get("rewardModelComplete") and not card.get("rewardCoveragePending"):
@@ -914,6 +965,10 @@ def summarize(findings, stats, detail: bool) -> str:
         "A9": "A9 '최대 N원' 시나리오가 실적 구간 한도와 어긋남(최고 한도를 최저 구간에 붙임)",
         "A10": "A10 가맹점·브랜드 공통 제휴 적립(BC TOP가맹점 등)이 혜택·피킹률에 남음",
         "A11": "A11 연 1~2회만 제공하는 부가 혜택이 월간 피킹률 계산에 남음(0건 유지)",
+        "A12": "A12 실적기간·조건부 연동·독립 한도 원문 재검수 후보",
+        "A13": "A13 모델 실적보다 높은 혜택별 실적 조건 후보",
+        "A14": "A14 동일 한도 혜택 간 모델 그룹 누락 후보",
+        "A15": "A15 건(capScope '건') 한도 오매핑 — 결제금액 한도·이용금액의 % 한도를 건당 혜택 한도로 적음(0건 유지)",
         "B1": "B1 상품설명서 정리본은 있는데 피킹률이 비는 카드",
         "B2": "B2 정리본 혜택 표가 카드 DB보다 자세한 카드",
         "C1": "C1 혜택 줄이 추상 문구만 있는 카드(대상 업종·가맹점 없음)",

@@ -43,7 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from picking_audit import (RECURRING, apply_verified_rules, best, flat_place, picking_exclusion,  # noqa: E402
                            picking_options, usage_limit_amount)
 from terms_to_rules import load_terms, same_card  # noqa: E402
-from qualification_period import has_weekly_qualification  # noqa: E402
+from qualification_period import auto_review_reason, explicit_shared_cap  # noqa: E402
 
 MONEY_TYPES = {"할인", "적립", "캐시백"}
 SUBSCRIPTION_RX = re.compile(r"넷플릭스|유튜브|티빙|왜치|디즈니|왓챠|멜론|FLO|스트리밍|OTT|구독|정기결제", re.I)
@@ -198,9 +198,11 @@ def tier_cap(benefit: dict, spend: int) -> tuple[int | None, bool]:
     """
     tiers = [t for t in benefit.get("tiers") or [] if isinstance(t.get("spend"), (int, float))]
     if tiers:
-        reached = [t for t in tiers if (t.get("spend") or 0) <= spend and isinstance(t.get("cap"), (int, float))]
+        reached = [t for t in tiers if (t.get("spend") or 0) <= spend]
         if reached:
-            return int(max(reached, key=lambda t: t["spend"])["cap"]), True
+            cap = max(reached, key=lambda t: t["spend"]).get("cap")
+            if isinstance(cap, (int, float)):
+                return int(cap), True
         return None, False
     if isinstance(benefit.get("cap"), (int, float)):
         return int(benefit["cap"]), True
@@ -237,6 +239,17 @@ def benefit_rate(benefit: dict, monthly: bool = False) -> tuple[float | None, st
 def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
     benefits = card.get("benefits") or []
     rules, skipped, shared_caps = [], [], {}
+    # Member-level cap/tiers, including per-booking amounts, cannot prove a shared pool.
+    evidence = {}
+    for b in benefits:
+        group = b.get("shared")
+        cap = explicit_shared_cap(b, spend)
+        if group and cap is not None and (b.get("minimumSpend") or 0) <= spend:
+            evidence.setdefault(group, set()).add(cap)
+    shared_caps = {group: next(iter(caps)) for group, caps in evidence.items() if len(caps) == 1}
+    if any(b.get("shared") and b["shared"] not in shared_caps and b.get("valueType") in MONEY_TYPES
+           and ((b.get("minimumSpend") or 0) <= spend) for b in benefits):
+        return None  # don't publish a partial plan as a maximum when a live group has no bound
     for benefit in benefits:
         label = (benefit.get("label") or benefit.get("group") or "").strip()
         if not label or benefit.get("valueType") not in MONEY_TYPES:
@@ -260,6 +273,9 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
             skipped.append(f"{label}(비율 범위 {pct:.2f}%)")
             continue
         cap, has_tier = tier_cap(benefit, spend)
+        if not has_tier:
+            skipped.append(f"{label}(해당 실적 구간 한도 미확인)")
+            continue
         if cap is None:
             cap = limit_cap(benefit.get("limits") or "")
         if cap is None and note.startswith("월 정액"):
@@ -300,8 +316,9 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
             if count_for_cap and count_for_cap > 1:
                 cap = cap * count_for_cap
         shared = benefit.get("shared")
-        if shared and cap is not None:
-            shared_caps[shared] = min(cap, shared_caps.get(shared, cap))
+        if shared and shared not in shared_caps:
+            skipped.append(f"{label}(월 통합한도 근거 없음)")
+            continue
         max_spend = benefit.get("_spend_limit")
         count = times_per_month(benefit)
         pay = min_payment(benefit)
@@ -349,6 +366,8 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
         if shared and shared in group_ids:
             rule["groupIds"] = [group_ids[shared]]
         final_rules.append(rule)
+    if not final_rules:
+        return None
     label = f"전월 {spend // 10000}만원 · 혜택 영역 한도 배분" if spend % 10000 == 0 else f"전월 {spend:,}원 · 혜택 영역 한도 배분"
     plan = {
         "label": label,
@@ -387,8 +406,8 @@ def build_scenarios(card: dict, spends: list[int]) -> list[dict]:
     out = []
     floor = min([s for s in spends if s > 0], default=0)
     for benefit in card.get("benefits") or []:
-        if benefit.get("valueType") not in MONEY_TYPES:
-            continue
+        if benefit.get("valueType") not in MONEY_TYPES or benefit.get("shared"):
+            continue  # 통합 한도는 전용 배분 계획에서만, 개별 최대 시나리오 금지.
         label = (benefit.get("label") or benefit.get("group") or "").strip()
         if not label:
             continue
@@ -479,6 +498,9 @@ def build_rates(card: dict, db_card: dict) -> tuple[list[dict], list[str]]:
     for benefit in card.get("benefits") or []:
         label = (benefit.get("label") or benefit.get("group") or "").strip()
         if not label or benefit.get("valueType") not in MONEY_TYPES:
+            continue
+        if benefit.get("shared") or benefit.get("tiers") or (benefit.get("minimumSpend") or 0) > 0:
+            skipped.append(f"{label}(실적 구간 또는 통합 한도는 배분 계산 필요)")
             continue
         proof = proof_text(benefit)
         annual = annual_limit(benefit)
@@ -579,8 +601,8 @@ def build(dry_run: bool = False) -> int:
         if not same_card(card, db_card):
             skipped["카드 이름·신용/체크 불일치"] = skipped.get("카드 이름·신용/체크 불일치", 0) + 1
             continue
-        if has_weekly_qualification(card):
-            skipped["주 단위 실적: 별도 검수"] = skipped.get("주 단위 실적: 별도 검수", 0) + 1
+        if reason := auto_review_reason(card):
+            skipped[reason] = skipped.get(reason, 0) + 1
             continue
         if db_card.get("sourceReviewPending"):
             skipped["원문 재검토 필요 카드"] = skipped.get("원문 재검토 필요 카드", 0) + 1
@@ -602,6 +624,10 @@ def build(dry_run: bool = False) -> int:
             continue
         base_spend = int(base_spend)
         if base_spend <= 0:
+            if any(b.get("shared") or b.get("tiers") or (b.get("minimumSpend") or 0) > 0
+                   for b in card.get("benefits") or [] if b.get("valueType") in MONEY_TYPES):
+                skipped["무실적 기본과 조건부 혜택 구분 검수"] = skipped.get("무실적 기본과 조건부 혜택 구분 검수", 0) + 1
+                continue
             # 무실적 카드: 배분 계획(예산)을 만들 수 없어 요율 + 월 한도로 계산합니다.
             rates, dropped = build_rates(card, db_card)
             if not rates:
@@ -629,7 +655,7 @@ def build(dry_run: bool = False) -> int:
             continue
         spends = {base_spend}
         for b in card.get("benefits") or []:
-            for t in b.get("tiers") or []:
+            for t in (b.get("tiers") or []) + (b.get("sharedTiers") or []):
                 if isinstance(t.get("spend"), (int, float)) and 0 < t["spend"] <= 2_000_000:
                     spends.add(int(t["spend"]))
         tiers = sorted(s for s in spends if s >= base_spend)[:3] or [base_spend]
@@ -638,7 +664,13 @@ def build(dry_run: bool = False) -> int:
             plan = build_plan(card, db_card, spend)
             if plan:
                 plans.append(plan)
-        scenarios = build_scenarios(card, tiers)
+        # When a group is present, standalone scenarios cannot substitute for
+        # full allocation or bypass unmodeled applicable tiers.
+        has_shared = any(b.get("shared") for b in card.get("benefits") or [] if b.get("valueType") in MONEY_TYPES)
+        if has_shared and len(plans) != len(tiers):
+            skipped["실적 구간별 통합 한도 근거 부족"] = skipped.get("실적 구간별 통합 한도 근거 부족", 0) + 1
+            continue
+        scenarios = [] if has_shared else build_scenarios(card, tiers)
         if not plans and not scenarios:
             skipped["옮길 수 있는 혜택 줄 없음"] = skipped.get("옮길 수 있는 혜택 줄 없음", 0) + 1
             continue

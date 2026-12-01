@@ -195,7 +195,8 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
       ? discontinuedBadge('discontinued', terms.discontinuedAt)
       : null;
   const termTable = terms?.table ? termRows(terms) : null;
-  const weeklyPicking = card.pickingSpendBasis === 'weekly';
+  const specialPicking = card.pickingSpendBasis;
+  const weeklyPicking = specialPicking === 'weekly';
   const termSpend = terms?.minimumSpend ?? null;
   // 카드 값보다 혜택별 조건이 실제에 가까움: 혜택에 전월실적이 걸려 있으면 그 최소값을 보여 줌
   const benefitSpends = (termSpend !== null ? terms!.benefits : card.benefits).map(b => b.minimumSpend).filter((v): v is number => typeof v === 'number');
@@ -252,11 +253,12 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
       <tbody>
         <tr><th scope="row">종류</th><td>{typeLabel(card.type)}</td></tr>
         <tr><th scope="row">연회비</th><td><b>{fee.main}</b>{fee.sub && <small>{fee.sub}</small>}</td></tr>
-        <tr><th scope="row">{weeklyPicking ? '캐시백 실적' : '전월실적'}</th><td>{weeklyPicking
-          ? <><b>주 단위</b>{terms?.spendBasis && <small>{terms.spendBasis}</small>}</>
+        <tr><th scope="row">{specialPicking ? '캐시백 실적' : '전월실적'}</th><td>{specialPicking
+          ? <><b>{weeklyPicking ? '주 단위' : '전전월'}</b>{terms?.spendBasis && <small>{terms.spendBasis}</small>}</>
           : <><b>{spendInfo.main}</b>{spendInfo.sub && <small>{spendInfo.sub}</small>}</>}</td></tr>
-        {best && <tr><th scope="row">최고 피킹률</th><td><b className="up">{formatPicking(best.value)}%</b></td></tr>}
-        {top && <tr><th scope="row">월 최대 혜택</th><td><b>{won(Math.round(top.benefit))}</b><small>월 {won(top.spend)} 쓰고 한도를 다 채울 때</small></td></tr>}
+        {best && <tr><th scope="row">{card.conditionalPickingCap ? '대표 피킹률' : '최고 피킹률'}</th><td><b className="up">{formatPicking(best.value)}%</b>{card.conditionalPickingCap && <small>아래 조건부 혜택은 제외한 예시</small>}</td></tr>}
+        {card.conditionalPickingCap ? <tr><th scope="row">조건부 월 최대</th><td><b>{won(card.conditionalPickingCap.monthlyCap)}</b><small>전월 실적 {won(card.conditionalPickingCap.minimumSpend)} 이상 · 같은 달 적격 지출도 {won(card.conditionalPickingCap.minimumSpend)}이고 세 한도를 채우면 {formatPicking(card.conditionalPickingCap.monthlyCap / card.conditionalPickingCap.minimumSpend * 100)}%</small><small>{card.conditionalPickingCap.conditions}</small></td></tr>
+          : top && <tr><th scope="row">월 최대 혜택</th><td><b>{won(Math.round(top.benefit))}</b><small>월 {won(top.spend)} 쓰고 한도를 다 채울 때</small></td></tr>}
       </tbody>
     </table>
 
@@ -299,13 +301,13 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
       <p className="cd-foot">한 달 혜택 ÷ 쓴 금액{dropped.length > 0 && ` · 제외: ${dropped.join(', ')}`}</p>
     </section>}
 
-    {best && !weeklyPicking && <Calculator picks={picks} card={card}/>}
-    {best && weeklyPicking && <p className="cd-foot">{best.scenario.assumptions.join(' ')}</p>}
+    {best && !specialPicking && <Calculator picks={picks} card={card}/>}
+    {best && specialPicking && <p className="cd-foot">{best.scenario.assumptions.join(' ')}</p>}
 
     {checks.length > 0 && <section className="cd-sec">
       <h2>결제별 인정</h2>
       <table className="cd-t cd-pay">
-        <thead><tr><th scope="col">결제</th><th scope="col">{weeklyPicking ? '실적 인정' : '전월실적'}</th><th scope="col">혜택</th></tr></thead>
+        <thead><tr><th scope="col">결제</th><th scope="col">{specialPicking ? '실적 인정' : '전월실적'}</th><th scope="col">혜택</th></tr></thead>
         <tbody>{checks.map(({key, label, check}) => <PayTr key={key} label={label} check={check}/>)}</tbody>
       </table>
       <p className="cd-foot">✓ 인정 · ✕ 제외 · ? 원문 미확인{spendFreeCard(card) && <> · 실적 조건이 없는 카드는 전월실적 칸을 ✓로 표시해요</>}</p>

@@ -1,0 +1,174 @@
+{
+  "type": "card-terms",
+  "issuer": "iM뱅크",
+  "collectedAt": "2026-12-01",
+  "collector": "ChatGPT",
+  "cards": [
+    {
+      "cardId": "im-311651",
+      "queueKey": "im-311651",
+      "name": "부자되세요 홈쇼핑카드(체크)",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=1000023579",
+      "termsUrl": null,
+      "docDate": "2021-09-14",
+      "annualFee": [
+        {
+          "brand": "UnionPay",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "UnionPay"
+      ],
+      "minimumSpend": 100000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 이용액. 6대 홈쇼핑 구매 전액 전월실적 제외.",
+      "grace": "카드 사용등록일부터 다음 달 말일까지 실적 미달 시 최저 한도 기준 할인 제공",
+      "spendExclusions": [
+        "6대 홈쇼핑 이용금액",
+        "제세공과금",
+        "대학 등록금",
+        "상품권",
+        "후불교통 이용금액"
+      ],
+      "benefitExclusions": [
+        "6대 홈쇼핑 상품권 구매금액",
+        "6대 홈쇼핑 오프라인 매장 이용금액",
+        "백화점·마트·할인점(아울렛) 입점 매장",
+        "상품권 구매",
+        "특정 제휴 사이트 링크를 통한 영화 예매"
+      ],
+      "benefits": [
+        {
+          "group": "쇼핑",
+          "label": "6대 홈쇼핑",
+          "place": "CJ오쇼핑·GS홈쇼핑·현대홈쇼핑·롯데홈쇼핑·홈앤쇼핑·NS쇼핑(TV·온라인·모바일, 건당 5만원 이상)",
+          "value": "6%",
+          "valueType": "할인",
+          "minimumSpend": 100000,
+          "cap": 30000,
+          "capScope": "월",
+          "shared": "홈쇼핑 통합",
+          "limits": "업체별 월 3만원·6곳 월 통합 18만원",
+          "sharedCap": 180000,
+          "conditions": [
+            "최종 결제 건당 5만원 이상",
+            "BC 체크 상품 본문·카드 공시로 확인; 해당 표의 신용 표기는 원문 오기 추정"
+          ]
+        },
+        {
+          "group": "외식",
+          "label": "패밀리레스토랑",
+          "place": "아웃백·TGIF·VIPS",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "capScope": "월",
+          "shared": "생활 통합",
+          "limits": "상품권·입점 점포 제외",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 700000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 20000
+            }
+          ],
+          "conditions": [
+            "패밀리레스토랑·커피·베이커리·영화는 전월 30/70/150만원별 월 5천/1만/2만원 공유"
+          ]
+        },
+        {
+          "group": "카페",
+          "label": "베이커리",
+          "place": "파리바게뜨·뚜레쥬르·던킨도너츠·배스킨라빈스",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "shared": "생활 통합",
+          "limits": "상품권·입점 점포 제외",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 700000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 20000
+            }
+          ],
+          "conditions": [
+            "패밀리레스토랑·커피·베이커리·영화는 전월 30/70/150만원별 월 5천/1만/2만원 공유"
+          ]
+        },
+        {
+          "group": "카페",
+          "label": "커피",
+          "place": "스타벅스·커피빈·카페베네·탐앤탐스·투썸플레이스·엔제리너스·할리스",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "shared": "생활 통합",
+          "limits": "상품 구매·입점 점포 제외",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 700000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 20000
+            }
+          ],
+          "conditions": [
+            "패밀리레스토랑·커피·베이커리·영화는 전월 30/70/150만원별 월 5천/1만/2만원 공유"
+          ]
+        },
+        {
+          "group": "문화",
+          "label": "영화",
+          "place": "CGV·메가박스·롯데시네마(현장·온라인 예매)",
+          "value": "3,000원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 3000,
+          "capScope": "건",
+          "shared": "생활 통합",
+          "limits": "할인 3천원·생활 통합 한도 내",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 700000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 20000
+            }
+          ],
+          "conditions": [
+            "패밀리레스토랑·커피·베이커리·영화는 전월 30/70/150만원별 월 5천/1만/2만원 공유"
+          ]
+        }
+      ]
+    }
+  ]
+}

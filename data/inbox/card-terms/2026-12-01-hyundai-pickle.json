@@ -1,0 +1,181 @@
+{
+ "type": "card-terms",
+ "issuer": "현대카드",
+ "collectedAt": "2026-12-01",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "hyundai-mcje2",
+   "queueKey": "hyundai-mcje2",
+   "name": "The CJ-현대카드M Edition2",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MCJE2",
+   "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=01026",
+   "docDate": "2026-05-19",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 15000
+    },
+    {
+     "brand": "국내외겸용",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "국내외겸용"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 The CJ-현대카드M Edition2(본인+가족) 일시불·할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "장기카드대출(카드론)",
+    "단기카드대출(현금서비스)",
+    "연회비",
+    "제수수료",
+    "이자",
+    "국세·관세·지방세 등 공과금",
+    "전기요금",
+    "도시가스요금",
+    "아파트 관리비",
+    "초·중·고교 학교납입금",
+    "대학·대학원 등록금",
+    "자동납부서비스 이용수수료",
+    "상품권 등 현금성 유가증권 구매",
+    "선불카드 구매·충전금액",
+    "건강보험·국민연금·고용보험·산재보험",
+    "고속도로 통행요금",
+    "당사 할인서비스 이용금액",
+    "무이자할부 이용금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액"
+   ],
+   "benefits": [
+    {
+     "label": "기본 적립",
+     "place": "버스·지하철·택시·영화·공연·서점·커피·베이커리·편의점·외식·백화점·할인점 등 업종",
+     "value": "0.5~2%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "limits": "1회·연간 적립한도 무제한",
+     "conditions": [
+      "당월 이용금액 100만원 이상 시 1.5배 적립(0.75~3%)",
+      "버스·지하철·택시·영화·커피·베이커리 2%, 편의점·보험·화장품 1%, 외식·온라인쇼핑 0.7% 등"
+     ]
+    },
+    {
+     "label": "The CJ적립금",
+     "place": "VIPS·더플레이스·더스테이크하우스·빕스버거·제일제면소·푸드월드·한쿡·더방",
+     "value": "2%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "conditions": [
+      "CJmall 회원에 한해 사용 가능",
+      "M포인트와 별도 적립"
+     ]
+    },
+    {
+     "label": "The CJ적립금",
+     "place": "CJ올리브영",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "conditions": [
+      "CJmall 회원에 한해 사용 가능"
+     ]
+    },
+    {
+     "label": "CJ 외식",
+     "place": "VIPS·더플레이스·더스테이크하우스·빕스버거·제일제면소·푸드월드·한쿡",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "cap": 40000,
+     "capScope": "건",
+     "limits": "일 1회·1회 이용금액 20만원 한도",
+     "conditions": [
+      "현장 할인"
+     ]
+    },
+    {
+     "label": "CJ 쇼핑",
+     "place": "CJ올리브영·투썸플레이스·뚜레쥬르",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "cap": null,
+     "limits": "현장 할인",
+     "conditions": [
+      "백화점·할인점 내 입점매장 제외"
+     ]
+    },
+    {
+     "label": "CJ 쇼핑",
+     "place": "CJ ONSTYLE",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "cap": 30000,
+     "capScope": "월",
+     "limits": "월 3만원 한도",
+     "conditions": [
+      "청구 할인"
+     ]
+    },
+    {
+     "label": "CJ 외식",
+     "place": "더방",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "cap": null,
+     "limits": "현장 할인"
+    },
+    {
+     "label": "영화",
+     "place": "CGV 영화티켓",
+     "value": "3,000원 할인",
+     "valueType": "할인",
+     "minimumSpend": 100000,
+     "cap": null,
+     "limits": "월 1회·연간 8회 한도",
+     "conditions": [
+      "청구 할인"
+     ]
+    },
+    {
+     "label": "하이패스",
+     "place": "하이패스 이용금액",
+     "value": "2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "일 2회, 1회 10만원 한도, LPG 제외"
+    },
+    {
+     "label": "주유",
+     "place": "GS칼텍스 주유",
+     "value": "리터당 60 M포인트",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "일 2회, 1회 10만원 한도, LPG 제외"
+    },
+    {
+     "label": "신차 구매",
+     "place": "현대자동차·기아 신차 구매",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null
+    }
+   ]
+  }
+ ]
+}
