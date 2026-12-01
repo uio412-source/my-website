@@ -637,10 +637,12 @@ def best(options):
     return max(options, key=lambda o: o["value"]) if options else None
 
 
+from model_scope_audit import scope_findings
+
 # --- 검수 -------------------------------------------------------------------------
 def audit(cards: list[dict], terms: dict, detail: bool):
     term_by_id = {c.get("cardId"): c for c in terms.get("cards", [])}
-    findings = {k: [] for k in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "A10", "A11", "B1", "B2", "C1", "C2")}
+    findings = {k: [] for k in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "A10", "A11", "A12", "A13", "A14", "B1", "B2", "C1", "C2")}
     stats = {"cards": len(cards), "withPicking": 0, "withRates": 0, "withTerms": 0, "pending": 0}
 
     for card in cards:
@@ -655,6 +657,9 @@ def audit(cards: list[dict], terms: dict, detail: bool):
             stats["pending"] += 1
         if cid in term_by_id:
             stats["withTerms"] += 1
+
+        for key, evidence in scope_findings(card, term_by_id.get(cid, {})):
+            findings[key].append({"id": cid, "name": card["name"], "picking": bool(options), **evidence})
 
         # A1 수수료 면제가 적립률에 더해짐
         for r in rates:
@@ -914,6 +919,9 @@ def summarize(findings, stats, detail: bool) -> str:
         "A9": "A9 '최대 N원' 시나리오가 실적 구간 한도와 어긋남(최고 한도를 최저 구간에 붙임)",
         "A10": "A10 가맹점·브랜드 공통 제휴 적립(BC TOP가맹점 등)이 혜택·피킹률에 남음",
         "A11": "A11 연 1~2회만 제공하는 부가 혜택이 월간 피킹률 계산에 남음(0건 유지)",
+        "A12": "A12 실적기간·조건부 연동·독립 한도 원문 재검수 후보",
+        "A13": "A13 모델 실적보다 높은 혜택별 실적 조건 후보",
+        "A14": "A14 동일 한도 혜택 간 모델 그룹 누락 후보",
         "B1": "B1 상품설명서 정리본은 있는데 피킹률이 비는 카드",
         "B2": "B2 정리본 혜택 표가 카드 DB보다 자세한 카드",
         "C1": "C1 혜택 줄이 추상 문구만 있는 카드(대상 업종·가맹점 없음)",

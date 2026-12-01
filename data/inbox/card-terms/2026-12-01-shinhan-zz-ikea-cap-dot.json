@@ -1,0 +1,116 @@
+{
+  "type": "card-terms",
+  "issuer": "신한카드",
+  "collectedAt": "2026-12-01",
+  "collector": "ChatGPT",
+  "cards": [
+    {
+      "cardId": "shinhan-202103160001",
+      "queueKey": "shinhan-202103160001",
+      "name": "IKEA Family with 신한카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1201005_2207.html",
+      "termsUrl": null,
+      "docDate": "2021-04-20",
+      "annualFee": [
+        {
+          "brand": "Local",
+          "amount": 15000
+        },
+        {
+          "brand": "Visa",
+          "amount": 18000
+        }
+      ],
+      "brands": [
+        "Local",
+        "Visa"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [
+        "신한카드 할인서비스(이벤트 포함) 적용 매출 전액"
+      ],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "IKEA 특별 할인",
+          "place": "IKEA 매장(푸드 제외, 국내 한정)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 30000,
+          "capScope": "월",
+          "conditions": [
+            "할인 전 이용금액 5만원 이상 결제 건",
+            "상품권·주차 등 비쇼핑·임대매장 제외"
+          ],
+          "shared": "IKEA 특별 할인 한도"
+        },
+        {
+          "label": "IKEA 푸드 할인",
+          "place": "IKEA 매장 내 레스토랑·카페·비스트로",
+          "value": "15%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 30000,
+          "capScope": "월",
+          "shared": "IKEA 특별 할인 한도",
+          "conditions": [
+            "할인 전 이용금액 1만원 이상 결제 건"
+          ]
+        },
+        {
+          "label": "쇼핑 할인",
+          "place": "백화점(현대·신세계·롯데), 프리미엄 아울렛(현대·롯데·신세계), 대형 할인점",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "점외 통합할인 한도",
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 7000
+            },
+            {
+              "spend": 600000,
+              "cap": 12000
+            },
+            {
+              "spend": 1200000,
+              "cap": 20000
+            }
+          ]
+        },
+        {
+          "label": "생활 할인",
+          "place": "생활 가맹점",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "점외 통합할인 한도",
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 7000
+            },
+            {
+              "spend": 600000,
+              "cap": 12000
+            },
+            {
+              "spend": 1200000,
+              "cap": 20000
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
