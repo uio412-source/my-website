@@ -28,7 +28,6 @@ export function applyPickingReview(cards, review) {
     });
   }
   // 정리본에서 쿠폰형·현장할인형으로 판정한 혜택 줄 (tools/data/coupon_onsite.py, Ahn 결정 2026-12-01 17:01).
-  for (const fix of review.termsExclusions ?? []) edit(fix.card, card => markTermsExclusion(card, fix.label, fix.reason));
   for (const fix of review.plans) edit(fix.card, card => {
     let hit = false;
     const spendingPlans = (card.spendingPlans ?? []).map(plan => {
@@ -44,6 +43,7 @@ export function applyPickingReview(cards, review) {
     if (!hit) throw new Error(`picking-review.json: no plan "${fix.plan}" on ${fix.card}`);
     return {...card, spendingPlans};
   });
+  for (const fix of review.termsExclusions ?? []) edit(fix.card, card => markTermsExclusion(card, fix.label, fix.reason));
   return out;
 }
 
@@ -55,6 +55,8 @@ export function markTermsExclusion(card, name, reason) {
   const out = {...card};
   if (card.rewardRates) out.rewardRates = card.rewardRates.map(r => sameBenefit(r.label, name) ? mark(r) : r);
   if (card.spendingPlans) out.spendingPlans = card.spendingPlans.map(p => ({...p, rules: p.rules.map(r => sameBenefit(r.label, name) ? mark(r) : r)}));
-  if (card.pickingScenarios) out.pickingScenarios = card.pickingScenarios.map(s => s.benefitScope === name || sameBenefit(s.label, name) ? mark(s) : s);
+  if (card.pickingScenarios) out.pickingScenarios = card.pickingScenarios.map(s => s.components?.some(part => sameBenefit(part.label, name))
+    ? {...s, components: s.components.map(part => sameBenefit(part.label, name) ? mark(part) : part)}
+    : s.benefitScope === name || sameBenefit(s.label, name) ? mark(s) : s);
   return out;
 }

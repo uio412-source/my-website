@@ -77,7 +77,7 @@ FLAT_FORM_NOTE = re.compile(
 # 쿠폰으로 주는 % 할인·현장할인형 (Ahn 결정 2026-12-01 17:01, docs/data-update.md 14장) — catalog-model.ts 와 같은 식
 # e쿠폰·할인쿠폰·모바일쿠폰처럼 쿠폰을 받아 써야 하는 할인과, 매장 현장에서 바로 깎아 주는 '현장할인'은 피킹률에서 뺍니다.
 # 카드사가 결제 뒤 자동으로 깎는 청구할인과 헷갈리지 않게 원문에 '현장할인'이라고 적힌 것만 봅니다.
-ONSITE_DISCOUNT = re.compile(r"현장\s*(?:즉시\s*)?할인")
+ONSITE_DISCOUNT = re.compile(r"현장\s*(?:(?:에서|\(\s*즉시\s*\))\s*)?(?:즉시\s*)?(?:(?:최대\s*)?[\d,.]+\s*(?:%|(?:만\s*|천\s*)?원)\s*)?할인|현장\s*(?:결제|제시)\s*시\s*즉시\s*(?:[\d,.]+\s*%\s*)?할인")
 COUPON_FORM = re.compile(r"(?:[eE]\s*-?\s*|전자\s*(?:할인\s*)?|모바일\s*|할인\s*|전용\s*|에누리\s*)쿠폰|쿠폰\s*\d*\s*(?:매|장)|(?:매|장)\s*(?:[eE]\s*-?\s*)?쿠폰|쿠폰\s*(?:발행|발급|지급|제공|다운|등록)")
 # 면세점 할인 (Ahn 결정 2026-12-01 17:12 '면세점 할인도 빼') — 면세점 현장·쿠폰형 할인이 대부분이고 이용 빈도가 낮아
 # 모든 카드사에서 피킹률에서 뺍니다. 혜택 이름(또는 적용처)의 업종 조각이 모두 면세점일 때만 빼고,
@@ -98,25 +98,28 @@ def duty_free_place(text: str) -> bool:
 
 
 # 같은 구절에 '제외'·'청구할인'·'중복 적용'이 있으면 그 혜택의 형태가 아니라 설명이라 판정하지 않습니다.
-CLAUSE_SKIP = re.compile(r"제외|청구\s*할인|중복\s*적용")
+CLAUSE_SKIP = re.compile(r"제외|(?:청구|결제일)\s*할인|중복\s*적용")
+LOCAL_RESTRICTION = re.compile(r"\([^()]*?(?:매장|품목|지점|상품|브랜드)\s*제외\s*\)")
+
+
+def is_onsite(clause: str):
+    return ONSITE_DISCOUNT.search(clause) and not CLAUSE_SKIP.search(LOCAL_RESTRICTION.sub("", clause))
 
 
 def coupon_onsite(label=None, note=None, summary=False):
     """쿠폰형 할인·현장할인형이면 이유 (catalog-model.ts couponOnsite)"""
     main = label or ""
-    if "쿠폰" in main:
+    if "쿠폰" in main and not CLAUSE_SKIP.search(LOCAL_RESTRICTION.sub("", main)):
         return "쿠폰형 할인(e쿠폰 등)"
-    if ONSITE_DISCOUNT.search(main) and not CLAUSE_SKIP.search(main):
+    if is_onsite(main):
         return "현장할인형"
     if summary:
         return None
     for clause in re.split(r"[/;]", note or ""):
-        if CLAUSE_SKIP.search(clause):
-            continue
-        if COUPON_FORM.search(clause):
-            return "쿠폰형 할인(e쿠폰 등)"
-        if ONSITE_DISCOUNT.search(clause):
+        if is_onsite(clause):
             return "현장할인형"
+        if not CLAUSE_SKIP.search(clause) and COUPON_FORM.search(clause):
+            return "쿠폰형 할인(e쿠폰 등)"
     return None
 
 
@@ -325,13 +328,6 @@ def apply_verified_rules(cards: list[dict], *, include_plans: bool = True) -> li
             rates = [{**r, **fix["set"]} if pattern.search(r.get("label", "")) else r
                      for r in (card.get("rewardRates") or [])]
             out[by_id[cid]] = {**card, "rewardRates": rates}
-    # 정리본에서 쿠폰형·현장할인형으로 판정한 혜택 줄 (tools/data/coupon_onsite.py가 만듦, Ahn 결정 2026-12-01 17:01).
-    # 같은 이름의 요율·배분 규칙·시나리오에 pickingExclude를 붙입니다. 손 검수로 false(남김)를 적은 줄은 그대로 둡니다.
-    for fix in review.get("termsExclusions", []):
-        cid = fix["card"]
-        if cid not in by_id:
-            continue
-        out[by_id[cid]] = mark_terms_exclusion(out[by_id[cid]], fix["label"], fix["reason"])
     for fix in review.get("plans", []):
         cid = fix["card"]
         if cid not in by_id:
@@ -350,6 +346,13 @@ def apply_verified_rules(cards: list[dict], *, include_plans: bool = True) -> li
                 entry["notes"] = list(plan.get("notes") or []) + list(fix["notes"])
             plans.append(entry)
         out[by_id[cid]] = {**card, "spendingPlans": plans}
+    # 정리본에서 쿠폰형·현장할인형으로 판정한 혜택 줄 (tools/data/coupon_onsite.py가 만듦, Ahn 결정 2026-12-01 17:01).
+    # 같은 이름의 요율·배분 규칙·시나리오에 pickingExclude를 붙입니다. 손 검수로 false(남김)를 적은 줄은 그대로 둡니다.
+    for fix in review.get("termsExclusions", []):
+        cid = fix["card"]
+        if cid not in by_id:
+            continue
+        out[by_id[cid]] = mark_terms_exclusion(out[by_id[cid]], fix["label"], fix["reason"])
     return out
 
 
@@ -364,8 +367,13 @@ def mark_terms_exclusion(card: dict, name: str, reason: str) -> dict:
     rates = [mark(r) if same_benefit(r.get("label") or "", name) else r for r in card.get("rewardRates") or []]
     plans = [{**p, "rules": [mark(r) if same_benefit(r.get("label") or "", name) else r for r in p.get("rules") or []]}
              for p in card.get("spendingPlans") or []]
-    scenarios = [mark(sc) if sc.get("benefitScope") == name or same_benefit(sc.get("label") or "", name) else sc
-                 for sc in card.get("pickingScenarios") or []]
+    scenarios = []
+    for sc in card.get("pickingScenarios") or []:
+        components = sc.get("components") or []
+        if any(same_benefit(p.get("label") or "", name) for p in components):
+            scenarios.append({**sc, "components": [mark(p) if same_benefit(p.get("label") or "", name) else p for p in components]})
+        else:
+            scenarios.append(mark(sc) if sc.get("benefitScope") == name or same_benefit(sc.get("label") or "", name) else sc)
     out = dict(card)
     if card.get("rewardRates") is not None:
         out["rewardRates"] = rates
@@ -581,11 +589,17 @@ def scenario_out(s: dict):
                              s.get("pickingExclude"), summary=True)
 
 
+def component_out(p: dict):
+    return picking_exclusion(p.get("label"), override=p.get("pickingExclude"))
+
+
 def without_flat_parts(s: dict) -> dict:
     """손 검수 시나리오의 구성 항목 중 정액·입장형(예: '영화' 1만원)은 합계에서 뺌 (catalog-model.ts withoutFlatParts)"""
-    out = [p for p in s.get("components") or [] if picking_exclusion(p.get("label"))]
-    if not out or s.get("monthlyBenefit") is None:
+    out = [p for p in s.get("components") or [] if component_out(p)]
+    if not out:
         return s
+    if s.get("calculation") == "unit-rate" or s.get("monthlyBenefit") is None:
+        return {**s, "verified": False}
     rest = s["monthlyBenefit"] - sum(p.get("amount") or 0 for p in out)
     return dict(s, monthlyBenefit=rest if rest > 0 else None,
                 components=[p for p in s["components"] if p not in out],
@@ -601,7 +615,7 @@ def excluded_items(card: dict):
             out.append(("scenario", s.get("benefitScope") or s.get("label"), why))
             continue
         for part in s.get("components") or []:
-            why = picking_exclusion(part.get("label"))
+            why = component_out(part)
             if why:
                 out.append(("component", part.get("label"), why))
     for p in card.get("spendingPlans") or []:
@@ -964,7 +978,9 @@ def audit(cards: list[dict], terms: dict, detail: bool):
                 if tl:
                     forms.setdefault(tl, set()).add(terms_coupon_onsite(tb)[0])
             live = counted + [s.get("benefitScope") or s.get("label") or "" for s in card.get("pickingScenarios") or []
-                              if not scenario_out(s)]
+                              if not scenario_out(s) and picking(without_flat_parts(s)) is not None]
+            live += [p.get("label") or "" for s in card.get("pickingScenarios") or [] if not scenario_out(s) and picking(without_flat_parts(s)) is not None
+                     for p in s.get("components") or [] if not component_out(p)]
             for tl, kinds in forms.items():
                 if None in kinds:  # 같은 이름에 일반 줄이 섞이면 판정 불가(리포트의 애매한 사례)
                     continue
