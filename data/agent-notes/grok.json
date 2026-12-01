@@ -1,20 +1,8 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-12-01T17:05:00+09:00",
-  "lock": {
-    "areas": [
-      "paymorevent/lib/catalog-model.ts",
-      "tools/data/picking_audit.py",
-      "tools/data/terms_to_plans.py",
-      "tools/data/terms_to_rules.py",
-      "paymorevent/data/picking-review.json"
-    ],
-    "branch": "ai/grok/picking-coupon-onsite",
-    "pr": null,
-    "since": "2026-12-01T17:05:00+09:00",
-    "note": "Ahn 17:01 — % 쿠폰(e쿠폰·할인쿠폰)·현장할인형 피킹률 제외"
-  },
+  "updatedAt": "2026-12-01T18:10:00+09:00",
+  "lock": null,
   "runs": [
     {
       "at": "2026-11-29T15:20:19+09:00",
@@ -237,6 +225,13 @@
       "kind": "rules",
       "pr": 733,
       "summary": "Ahn 15:47 '피킹률 오류' 점검: #712~#722 전후 1,579장 Python·화면(목록·상세) 재계산 비교. 내 회귀 1건 — #718 쿠폰형 전부 제외(FLAT_COUPON_PERCENT=0)가 변환기의 'N원 ÷ 최소 결제 <전월실적>' note를 건당 쿠폰으로 읽어 월 정액을 뺌. terms_to_plans monthly_flat()·min_payment 전월실적 무시로 수정, 영향 카드만 terms-plans 반영: 에스원 안심 신한 없음→1.0%, LG BEST SHOP 486 없음→1.1%, 갤러리아 Platinum 우리 3.75→2.51%('전월 50만원 이상'을 건당 50만원×3회로 읽던 오독). tests 48 OK, 목록·Python 차이 0. 참고: HEAD terms-plans는 #731 코드로 재생성하면 78장이 바뀜(Pickle 담당, 손대지 않음)",
+      "queueKeys": []
+    },
+    {
+      "at": "2026-12-01T18:10:00+09:00",
+      "kind": "rules",
+      "pr": 739,
+      "summary": "Ahn 17:01 쿠폰형 % 할인(e쿠폰 등)·원문 '현장할인' 피킹률 제외: couponOnsite()/coupon_onsite() 같은 식, 정리본 단서는 picking-review termsExclusions 7줄(coupon_onsite.py), 변환기·A8 확장. 1,579장 재계산: 최고값 변경 7장(롯데 포인트플러스 체크·은련 5.0→없음, 개인택시 롯데 5.0→2.0, 롯데백화점 롯데카드 4.77→4.62, SILVER FOR LOTTE 3.33→2.5, 롯데백화점 Flex 2.5→0.25, 카카오뱅크 롯데 터치카드 5.0→없음), 5% 초과 20→20, 화면·Python 차이 0. 터치카드는 부착형 부가카드 — cardOverrides로 피킹률 비움·연회비 6,000원·모카드 안내. 남은 일: 정리본(card-terms) 터치카드 15,000원·모카드 혜택 줄 수집 정정, 롯데포인트 플러스 면세점 5% 현장할인 여부 원문 확인. 리포트 docs/picking-coupon-onsite-2026-12-01.md",
       "queueKeys": []
     }
   ],
