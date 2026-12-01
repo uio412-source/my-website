@@ -86,6 +86,43 @@ def flat_coupon_percent(label=None, note=None):
     return num(a.group(1)) / num(b.group(1)) * 100 if a and b and num(b.group(1)) > 0 else None
 
 
+# 한도로 적힌 금액이 **결제금액(이용금액) 한도**인지 읽는 식 (2026-12-01 Ahn 지적 — 신한 Deep Oil).
+# '주유서비스 월 이용금액 한도 30만원', '월 20만원 이용 금액까지', '월 이용액 100만원까지'처럼
+# 적힌 금액은 할인액 한도가 아닙니다. 할인액으로 쓰면 10%×30만원=3만원이 30만원이 되어 네 배로 부풀려집니다.
+USAGE_LIMIT_PATTERNS = (
+    # '이용금액 한도 30만원' · '이용금액 20만원까지'
+    re.compile(r"(?:이용|사용|결제|승인|충전)\s*금액\s*(?:한도|까지)?[^0-9]{0,6}([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원"),
+    # '20만원 이용 금액까지' · '100만원 이용금액 한도'
+    re.compile(r"([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*(?:이용|사용|결제|승인|충전)\s*(?:금액|액)\s*(?:까지|한도)"),
+    # '월 이용액 100만원까지'
+    re.compile(r"(?:월|1개월)\s*(?:이용|사용|결제|승인)\s*(?:금액|액)\s*([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*까지"),
+    # '월 이용금액 한도 30만원(전월 30만~70만원은 15만원)' — 괄호 안 구간 금액도 같은 한도
+    re.compile(r"\([^)]*?전월[^)]*?([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\)"),
+)
+
+
+def usage_limit_amount(text: str) -> int | None:
+    """결제금액(이용금액) 한도로 적힌 금액 중 가장 작은 값. 없으면 None.
+
+    구간별로 금액이 다르게 적힌 줄(예: '월 이용금액 한도 30만원(전월 30만~70만원은 15만원)')은
+    가장 작은 값을 씁니다(보수적). 이 금액은 할인액이 아니라 혜택을 받을 수 있는 결제금액이라
+    월 한도는 `금액 × 요율`로 바꾸고, 결제 배분 상한(`maxSpend`)도 이 금액으로 둡니다.
+    """
+    if not text:
+        return None
+    found: list[int] = []
+    for pattern in USAGE_LIMIT_PATTERNS:
+        for match in pattern.finditer(text):
+            number = (match.group(1) or "").replace(",", "")
+            if not number:
+                continue
+            unit = match.group(2) if match.lastindex and match.lastindex >= 2 else None
+            value = float(number) * {"만": 10000, "천": 1000}.get(unit or "", 1)
+            if value > 0:
+                found.append(int(round(value)))
+    return min(found) if found else None
+
+
 RECURRING = re.compile(
     r"통신|휴대폰|핸드폰|알뜰폰|공과금|관리비|보험|렌탈|구독|자동\s*납부|자동\s*이체|정기\s*결제|교통|OTT|넷플릭스|유튜브|"
     r"멤버십|전기|가스|수도|학습지|학원|아파트"
@@ -193,7 +230,11 @@ def apply_verified_rules(cards: list[dict], *, include_plans: bool = True) -> li
                 continue
             rules = [{**r, **(fix.get("rules", {}).get(r["id"]) or {})} for r in plan["rules"]]
             groups = [g for g in plan.get("groups") or [] if g["id"] not in {n["id"] for n in fix.get("groups", [])}]
-            plans.append({**plan, "groups": groups + (fix.get("groups") or []), "rules": rules + (fix.get("add") or [])})
+            entry = {**plan, "groups": groups + (fix.get("groups") or []), "rules": rules + (fix.get("add") or [])}
+            if fix.get("notes"):
+                # 계산 가정·5% 초과 근거를 계획 notes에 덧붙입니다(계산값은 그대로).
+                entry["notes"] = list(plan.get("notes") or []) + list(fix["notes"])
+            plans.append(entry)
         out[by_id[cid]] = {**card, "spendingPlans": plans}
     return out
 

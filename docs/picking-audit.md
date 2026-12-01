@@ -3,7 +3,7 @@
 > `python3 tools/data/picking_audit.py --md docs/picking-audit.md`가 만든 검사 결과입니다. 손으로 고치지 말고 다시 생성하세요.
 > 화면과 같은 순서(`catalog-snapshot.json` → `verified-card-rules.json.gz` → `terms-rules.json.gz` → `picking-review.json`)로 계산하고, `pickingOptions()`(lib/catalog-model.ts)를 그대로 옮겨 쓴 사본입니다.
 
-- 검사일 2026-12-01 09:21 · 카드 1,579장 · 요율 모델 있음 486장 · 피킹률 계산됨 1,152장 · 상품설명서 정리본 1,439장 · 요율 확인 대기(rewardCoveragePending) 185장
+- 검사일 2026-12-01 13:03 · 카드 1,579장 · 요율 모델 있음 486장 · 피킹률 계산됨 1,152장 · 상품설명서 정리본 1,439장 · 요율 확인 대기(rewardCoveragePending) 185장
 
 ## A1 수수료 면제를 요율에 더한 카드(가정과 원문 확인) — 6건
 
@@ -18,34 +18,23 @@
 
 없음.
 
-## A3 피킹률 5% 초과(한도·근거 확인) — 30건
+## A3 피킹률 5% 초과(한도·근거 확인) — 19건
 
-- I-어디로든그린카드 (`ibk-103214`) {"label": "친환경 자동차 충전", "value": 6.67, "spend": 300000, "kind": "rate", "cap": 20000}
-- I-어디로든그린카드 (`ibk-103214`) {"label": "친환경 자동차 충전", "value": 6.67, "spend": 300000, "kind": "rate", "cap": 20000}
-- Biz Prime 카드 (`kb-09106`) {"label": "일상생활 월 200,000원 (전월 100만원)", "value": 10.0, "spend": 2000000, "kind": "scenario", "cap": null}
-- Biz Prime 카드 (`kb-09106`) {"label": "일상생활 월 300,000원 (전월 200만원)", "value": 7.5, "spend": 4000000, "kind": "scenario", "cap": null}
 - CHALLENGE BAG KB국민카드 (`kb-04409`) {"label": "11번가 SK Pay 11% OK캐쉬백 적립", "value": 5.85, "spend": 854545.4545454546, "kind": "rate", "cap": 50000}
 - Youth Club 체크카드 (`kb-04124`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 240000.0, "kind": "plan", "cap": null}
-- 국방멤버쉽카드 (`kb-00996`) {"label": "국군복지단", "value": 10.0, "spend": null, "kind": "rate", "cap": 200000}
+- 국방멤버쉽카드 (`kb-00996`) {"label": "국군복지단", "value": 6.67, "spend": 300000, "kind": "rate", "cap": 20000}
 - 어디로든 그린카드 (`nh-90010490`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 5.56, "spend": 450000.0, "kind": "plan", "cap": null}
 - 올바른FLEX카드 (`nh-90010051`) {"label": "전월 30만원 최적 배분", "value": 5.28, "spend": 416428.5714285714, "kind": "plan", "cap": null}
 - 히어로즈 체크카드 (`nh-90010518`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 5.33, "spend": 375000.0, "kind": "plan", "cap": null}
-- 대백-iM 뱅크카드(공통) (`im-554132`) {"label": "커피 10%", "value": 10.0, "spend": null, "kind": "rate", "cap": null}
-- 부자되세요 홈쇼핑카드(신용) (`im-311621`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 600000.0, "kind": "plan", "cap": null}
+- 부자되세요 홈쇼핑카드(신용) (`im-311621`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 5.33, "spend": 600000.0, "kind": "plan", "cap": null}
 - 카카오페이 체크카드 (`kj-CDR20171202013`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 6.0, "spend": 333333.3333333334, "kind": "plan", "cap": null}
-- LOCA in BUSAN (`lotte-P13719-A13719`) {"label": "아울렛·이케아 할인", "value": 10.0, "spend": null, "kind": "rate", "cap": 30000}
-- 쌍용자동차 AUTO 롯데카드 (`lotte-P02387-A02387`) {"label": "외식", "value": 6.67, "spend": 300000, "kind": "rate", "cap": 20000}
 - 모니모카드 (`samsung-aap1742`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 5.85, "spend": 684285.7142857143, "kind": "plan", "cap": null}
 - 삼성 모바일플러스카드 (`samsung-aap1724`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 5.36, "spend": 560000.0, "kind": "plan", "cap": null}
 - 다이소 신한카드 (`shinhan-201711100001`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 6.0, "spend": 500000.0, "kind": "plan", "cap": null}
-- 신한카드 Deep Oil (`shinhan-201802130001`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 900000.0, "kind": "plan", "cap": null}
-- 신한카드 The ACE BLUE LABEL (`shinhan-201707170003`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 5.43, "spend": 700000.0, "kind": "plan", "cap": null}
 - 카드의정석 EVERY MILE SKYPASS (`woori-102488`) {"label": "해외 기본+추가 적립 · 월 100만원까지", "value": 5.3, "spend": null, "kind": "rate", "cap": null}
-- KT멤버십 더블혜택 체크카드 (`internet-10`) {"label": "KT 통신요금 캐시백", "value": 6.67, "spend": 300000, "kind": "rate", "cap": 20000}
 - MOVING카드 PLAY모드 (`hana-19161`) {"label": "전월 50만원 · 혜택 영역 한도 배분", "value": 5.11, "spend": 763333.3333333334, "kind": "plan", "cap": null}
 - 원더 2.0 HEALTH (`hana-17130`) {"label": "전월 40만원 · 혜택 영역 한도 배분", "value": 5.09, "spend": 706666.6666666667, "kind": "plan", "cap": null}
 - 하나증권 캐시백 투자 카드 (`hana-16937`) {"label": "전월 30만원 · 월 30만원 최대 배분", "value": 6.67, "spend": 300000.0, "kind": "plan", "cap": null}
-- The CJ-현대카드M Edition2 (`hyundai-mcje2`) {"label": "CJ 쇼핑 10%", "value": 10.0, "spend": null, "kind": "rate", "cap": null}
 - 케이뱅크 BUSINESS 현대카드 (`hyundai-smekbnk`) {"label": "전월 50만원 충족 · H-Coin 환산", "value": 5.47, "spend": 500000.0, "kind": "plan", "cap": null}
 - MG+ BLACK 하나카드 (`mg-15273`) {"label": "전월 50만원 · 혜택 영역 한도 배분", "value": 6.25, "spend": 1120000.0, "kind": "plan", "cap": null}
 - MG+ BLACK 하나카드 (`mg-15273`) {"label": "전월 100만원 · 혜택 영역 한도 배분", "value": 6.25, "spend": 2240000.0, "kind": "plan", "cap": null}
@@ -65,7 +54,7 @@
 - REXⅡ(TOP포인트형) (`kn-0000211223`) {"benefitMinSpend": 400000, "rateMinSpend": 0, "rates": 1, "benefitLines": 9}
 - 요즘쇼핑카드 (`kn-0000203120`) {"benefitMinSpend": 400000, "rateMinSpend": 400000, "rates": 1, "benefitLines": 9}
 - 키스해링 체크카드 (`kn-0000209893`) {"benefitMinSpend": 200000, "rateMinSpend": 0, "rates": 1, "benefitLines": 8}
-- 쌍용자동차 AUTO 롯데카드 (`lotte-P02387-A02387`) {"benefitMinSpend": 200000, "rateMinSpend": 0, "rates": 1, "benefitLines": 6}
+- 쌍용자동차 AUTO 롯데카드 (`lotte-P02387-A02387`) {"benefitMinSpend": 200000, "rateMinSpend": 200000, "rates": 1, "benefitLines": 6}
 - 신한카드 The CLASSIC Air (`shinhan-202603060001`) {"benefitMinSpend": 500000, "rateMinSpend": 0, "rates": 1, "benefitLines": 6}
 - #tag1카드 Navy (`hana-8554`) {"benefitMinSpend": 400000, "rateMinSpend": 400000, "rates": 1, "benefitLines": 11}
 - #tag1카드 Orange (`hana-8552`) {"benefitMinSpend": 300000, "rateMinSpend": 300000, "rates": 1, "benefitLines": 11}
@@ -76,7 +65,7 @@
 - 현대카드MY BUSINESS Summit (`hyundai-spmmb`) {"benefitMinSpend": 500000, "rateMinSpend": 500000, "rates": 1, "benefitLines": 9}
 - 현대카드MY BUSINESS ZERO Up(포인트형) (`hyundai-mbmzrup`) {"benefitMinSpend": 0, "rateMinSpend": 0, "rates": 1, "benefitLines": 7}
 
-## A6 (검토 후보) 적립 한도 누락·M포인트 환산·포인트 사용 오인 — 53건
+## A6 (검토 후보) 적립 한도 누락·M포인트 환산·포인트 사용 오인 — 46건
 
 - I-기후동행카드 (`ibk-104073`) {"label": "LIVING", "note": "공식 혜택 쪽 한도와 요율 월 한도 대조"}
 - I-기후동행카드 (`ibk-104073`) {"label": "LIVING", "note": "공식 혜택 쪽 한도와 요율 월 한도 대조"}
@@ -106,11 +95,6 @@
 - 삼성 BIZ iD SELECT 카드 (`samsung-aap1919`) {"label": "해외 가맹점 3%", "note": "공식 혜택 쪽 한도와 요율 월 한도 대조"}
 - 신한카드 Hi-Point MyShop (`shinhan-201309240002`) {"label": "사업성경비 적립", "note": "공식 혜택 쪽 한도와 요율 월 한도 대조"}
 - 신협-신한카드 Love Platinum# (`cu-credit-5`) {"label": "쇼핑", "note": "공식 혜택 쪽 한도와 요율 월 한도 대조"}
-- 카드의정석 EVERY MILE SKYPASS (`woori-102488`) {"label": "해외 기본+추가 적립 · 월 100만원까지", "note": "공식 혜택 쪽 한도와 요율 월 한도 대조"}
-- KT멤버십 더블혜택 체크카드 (`internet-10`) {"label": "영화·외식·편의점 캐시백", "note": "공식 혜택 쪽 한도와 요율 월 한도 대조"}
-- 원더카드 2.0 FREE+ (`hana-16948`) {"label": "딜리버리", "note": "공식 혜택 쪽 한도와 요율 월 한도 대조"}
-- 원더카드 2.0 FREE+ (`hana-16948`) {"label": "온라인·오픈마켓·택시", "note": "공식 혜택 쪽 한도와 요율 월 한도 대조"}
-- 원더카드 2.0 HAPPY+ (`hana-16950`) {"label": "간편결제", "note": "공식 혜택 쪽 한도와 요율 월 한도 대조"}
 - Kia Members 신용카드 Edition2 (`hyundai-mrded2`) {"label": "기본 적립 0.5~1%", "note": "M포인트 1:1 원화 환산 여부 확인"}
 - Kia Members 신용카드 Edition2 (`hyundai-mrded2`) {"label": "Kia Members 제휴처 0.5~2%", "note": "공식 혜택 쪽 한도와 요율 월 한도 대조"}
 - SC제일은행-현대카드 ZERO Edition3(포인트형) (`hyundai-mzrosce3`) {"label": "국내외 가맹점", "note": "M포인트 1:1 원화 환산 여부 확인"}
@@ -129,8 +113,6 @@
 - 현대카드MY BUSINESS the Orange (`hyundai-mbto`) {"label": "테크 10%", "note": "M포인트 1:1 원화 환산 여부 확인"}
 - 현대카드MY BUSINESS the Orange (`hyundai-mbto`) {"label": "이동 경비 10%", "note": "M포인트 1:1 원화 환산 여부 확인"}
 - 현대카드ZERO Edition3(포인트형) (`hyundai-mzroe3`) {"label": "국내외 가맹점", "note": "M포인트 1:1 원화 환산 여부 확인"}
-- GOAT BC 바로카드 (`bc-100008`) {"label": "국내 가맹점", "note": "공식 혜택 쪽 한도와 요율 월 한도 대조"}
-- GOAT BC 바로카드 (`bc-100008`) {"label": "국외 가맹점", "note": "공식 혜택 쪽 한도와 요율 월 한도 대조"}
 
 ## A7 (자동 제외) 정액·입장형 혜택을 피킹률에서 뺀 카드 — 외식 지정 브랜드·영화관·입장형·쿠폰형 정액·연 n회 — 161건
 
@@ -193,7 +175,7 @@
 - 국민행복카드(체크) (`im-311786`) {"excluded": ["패밀리레스토랑 5%(정액·입장형 업종)", "키즈파크 3%(정액·입장형 업종)"], "picking": 1.64}
 - 그린카드 v2 (`im-311692`) {"excluded": ["영화 20%(정액·입장형 업종)"], "picking": 4.44}
 - 대구단디 신용카드 (`im-554077`) {"excluded": ["패밀리레스토랑 10%(정액·입장형 업종)"], "picking": 0.6}
-- 대백-iM 뱅크카드(공통) (`im-554132`) {"excluded": ["패밀리레스토랑 10%(정액·입장형 업종)", "놀이공원 최대 50%(이용률 낮은 업종)", "테마파크 최대 40%(이용률 낮은 업종)"], "picking": 10.0}
+- 대백-iM 뱅크카드(공통) (`im-554132`) {"excluded": ["패밀리레스토랑 10%(정액·입장형 업종)", "대구백화점 쿠폰 5%(대구백화점 5% 전자쿠폰 월 3장 — 쿠폰형)", "놀이공원 최대 50%(이용률 낮은 업종)", "테마파크 최대 40%(이용률 낮은 업종)"], "picking": 5.0}
 - … 외 101건 (--detail 로 전체 표)
 
 ## A8 정리본 적용처가 정액·입장형인데 계산에 남은 혜택(pickingExclude 누락) — 0건

@@ -1,9 +1,32 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-01T09:45:00+09:00",
+ "updatedAt": "2026-12-01T13:20:00+09:00",
  "lock": null,
  "runs": [
+  {
+   "at": "2026-12-01T13:20:00+09:00",
+   "kind": "audit",
+   "pr": 731,
+   "summary": "규칙서(14·15장) 기준 피킹률 전수 검수 — A3 30→19, A6 53→46. 이용금액 한도를 할인 한도로 읽던 오독(Deep Oil·국방멤버쉽), 무실적 카드 요율의 실적·구간 한도 누락(어디로든그린·원더 2.0 2종·KT멤버십), 비율 줄 구간 cap 오해(Biz Prime), 통합 한도 미적용(대백-iM 커피), 한도 없는 CJ 쇼핑 10% 제외, LOCA 일 한도, ACE 의료비 연 한도 수정. terms_to_plans.py에 usage_limit_amount 판독·구간별 요율 추가",
+   "picking": {
+    "checked": 1579,
+    "newIssues": 0,
+    "note": "A3 30→19(고친 카드 13장), A6 53→46, A1 6·A2 0·A4 0·A8 0·A11 0 유지, B1 301(변동 없음)"
+   },
+   "skipped": [
+    {
+     "target": "B1 301장",
+     "reason": "마일리지·리터당·정액·입장권 위주(196장)와 전월실적 미확인(17장)·카드명 불일치(16장) 등 — % 요율 줄이 없어 자동 변환 대상 아님",
+     "retry": "상품설명서 원문을 읽어 손 검수"
+    },
+    {
+     "target": "A3 19건",
+     "reason": "원문 월 한도가 걸린 최대 배분(청년·모니모·MG+ BLACK 등) 또는 한도 있는 카테고리 요율 — 값이 아니라 한도 근거를 게획 notes에 남김",
+     "retry": "한도 변경 시 재검수"
+    }
+   ]
+  },
   {
    "at": "2026-12-01T04:22:00+09:00",
    "kind": "audit",
