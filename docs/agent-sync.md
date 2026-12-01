@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-01 18:55 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-02 02:44 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,12 @@ _자동 생성 2026-12-01 18:55 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#751](https://github.com/uio412-source/my-website/pull/751) | Pickle | fix(picking): 우체국 건설올패스 통합 캐시백 한도 반영, A14 잔여 5건 기록 (Pickle) | 2026-12-02 02:43 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
+| [#750](https://github.com/uio412-source/my-website/pull/750) | Pickle | fix(valet): 브랜드 안내서 호텔 표기 4건 연결 + BC 브랜드 안내장 경로·유효기간 점검 (Pi… | 2026-12-02 02:43 | 3파일 · docs/ 2 · hotels/ 1 | 머지 |
+| [#749](https://github.com/uio412-source/my-website/pull/749) | Pickle | data(brand-services): BC 플래티늄 Visa·Mastercard 선택 서비스 2026년판… | 2026-12-02 02:42 | 1파일 · data/inbox/brand-services 1 | 머지 |
+| [#748](https://github.com/uio412-source/my-website/pull/748) | ChatGPT | fix(cards): 현장할인 피킹률 제외 경로 보강 | 2026-12-01 22:48 | 10파일 · paymorevent/ 6 · tools/data 3 · docs/ 1 | 머지 |
+| [#747](https://github.com/uio412-source/my-website/pull/747) | ChatGPT | fix(cards): 광주 카카오 체크 과대 피킹률 보류 · 다이소엔로카 누락 정정 | 2026-12-01 19:06 | 5파일 · data/inbox/card-terms 2 · docs/ 1 · paymo… | 머지 |
+| [#746](https://github.com/uio412-source/my-website/pull/746) | Grok | chore(agent): Grok 롯데 재수집 기록·잠금 해제 | 2026-12-01 18:57 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#745](https://github.com/uio412-source/my-website/pull/745) | Grok | data: 수집 2026-12-01 (Grok · 롯데 재수집 정리본 73장) | 2026-12-01 18:50 | 1파일 · data/inbox/card-terms 1 | 머지 |
 | [#744](https://github.com/uio412-source/my-website/pull/744) | Grok | fix(cards): 롯데 재수집 계산 반영 + Ahn 18:16 결정 1~3 (단종 3장·모두의카드엔로카… | 2026-12-01 18:40 | 16파일 · paymorevent/ 7 · tools/data 6 · docs/ 2 … | 머지 |
 | [#743](https://github.com/uio412-source/my-website/pull/743) | Grok | chore(agent): Grok 롯데 점검 기록 시각 정정 | 2026-12-01 17:45 | 3파일 · data/ 2 · docs/ 1 | 머지 |
@@ -55,12 +61,6 @@ _자동 생성 2026-12-01 18:55 KST · `python tools/data/agent_sync.py` · 기�
 | [#728](https://github.com/uio412-source/my-website/pull/728) | Pickle | data(issuance): 12월 발급 지원금 이벤트 76건 갱신 (Pickle · 매월 정기) | 2026-12-01 09:27 | 2파일 · paymorevent/ 1 · tools/data 1 | 머지 |
 | [#729](https://github.com/uio412-source/my-website/pull/729) | Pickle | chore: 실수로 커밋된 drafts/ 초안 파일 정리 | 2026-12-01 09:26 | 3파일 · drafts/ 3 | 머지 |
 | [#727](https://github.com/uio412-source/my-website/pull/727) | Pickle | fix(cards): '1일 1회·월 3회'를 월 3회로 읽도록 횟수 판정 수정 (Pickle · Hola… | 2026-12-01 09:22 | 10파일 · docs/ 3 · drafts/ 3 · data/ 2 외 2곳 | 머지 |
-| [#726](https://github.com/uio412-source/my-website/pull/726) | Pickle | fix(cards): 연 1~2회 부가 혜택을 월간 피킹률에서 제외 + AK IBK 통합한도 정정 (Pic… | 2026-12-01 09:17 | 14파일 · docs/ 4 · tools/data 4 · paymorevent/ 3 … | 머지 |
-| [#723](https://github.com/uio412-source/my-website/pull/723) | ChatGPT | fix(cards): 롯데 위클리 3종 동일 주 실적·월 통합한도 피킹률 정정 | 2026-12-01 08:53 | 13파일 · paymorevent/ 5 · tools/data 5 · docs/ 2 … | 머지 |
-| [#724](https://github.com/uio412-source/my-website/pull/724) | Pickle | chore(sync): A10 공통 제휴 적립 제외 기록 (Pickle) | 2026-12-01 08:47 | 3파일 · data/ 2 · docs/ 1 | 머지 |
-| [#722](https://github.com/uio412-source/my-website/pull/722) | Grok | fix(cards): 렌탈·자동납부 정액 피킹률 보수 기준 + 변환 시나리오 구간 한도 정정 (Grok ·… | 2026-12-01 08:45 | 11파일 · docs/ 4 · tools/data 3 · data/ 2 외 2곳 | 머지 |
-| [#721](https://github.com/uio412-source/my-website/pull/721) | Pickle | fix(cards): BC TOP가맹점 공통 적립을 카드 혜택·피킹률에서 제외 (The Gallery Ca… | 2026-12-01 08:41 | 10파일 · paymorevent/ 4 · docs/ 3 · tools/data 2 … | 머지 |
-| [#720](https://github.com/uio412-source/my-website/pull/720) | Pickle | chore(sync): A9 실적 구간 한도 수정 기록 (Pickle) | 2026-12-01 08:34 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -83,34 +83,46 @@ _지금 잠근 영역이 없습니다._
 | [#530](https://github.com/uio412-source/my-website/pull/530) | ChatGPT | `ai/chatgpt/curated-my-benefit-sug…` | 2026-11-29 21:57 | 7파일 · paymorevent/ 6 · docs/ 1 | 내 혜택 상단: 카드 + 이벤트 큐레이션 제안 |
 | [#392](https://github.com/uio412-source/my-website/pull/392) | ChatGPT | `ai/chatgpt/agent-handoffs-391` | 2026-11-28 23:53 | 1파일 · docs/ 1 | 에이전트 예약 작업에서 공용 검수 요청 확인 |
 | [#322](https://github.com/uio412-source/my-website/pull/322) | ChatGPT | `ai/chatgpt/fix-issuance-eligibili…` | 2026-11-28 13:38 | 10파일 · paymorevent/ 6 · data/ 2 · docs/… | fix(issuance): 발급 지원금 판정의 기준일과 카드 범위 구분 |
-| [#312](https://github.com/uio412-source/my-website/pull/312) | ChatGPT | `ai/chatgpt/crash-trough-returns` | 2026-11-28 12:49 | 4파일 · assets/ 2 · data/ 1 · 루트 1 | fix(stocks): 주요 하락장 수익률을 기간 최저 종가로 계산 |
+| [#312](https://github.com/uio412-source/my-website/pull/312) | ChatGPT | `ai/chatgpt/crash-trough-returns` | 2026-11-28 12:49 | 4파일 · assets/ 2 · tools/ungjup 1 · 루트 1 | fix(stocks): 주요 하락장 수익률을 기간 최저 종가로 계산 |
 | [#286](https://github.com/uio412-source/my-website/pull/286) | ChatGPT | `ai/chatgpt/fix-terms-reward-conve…` | 2026-11-28 11:39 | 4파일 · tools/data 3 · paymorevent/ 1 | fix(cards): 피킹률 자동 변환의 조건 누락과 오래된 요율 재사용 방지 |
 | [#277](https://github.com/uio412-source/my-website/pull/277) (초안) | Claude | `ai/claude/data-2026-11-28` | 2026-11-28 05:05 | 6파일 · data/ 3 · data/inbox/card-terms 2… | data: 수집 2026-11-28 (Claude · 상품설명서 7종) |
 | [#173](https://github.com/uio412-source/my-website/pull/173) | ChatGPT | `ai/chatgpt/fix-accor-meapac-booki…` | 2026-11-27 08:46 | 1파일 · hotels/ 1 | fix(hotels): 아코르 아태 세일 예약 마감 정정 |
 
-### 수집 대기열 (`data/collect-queue.json`, built 2026-12-01)
+### 수집 대기열 (`data/collect-queue.json`, built 2026-12-02)
 
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
 - **다음 시작점** — cards `kb-09084` · brandPrograms `shinhan-mastercard-titanium`
-- **남은 카드** 22 / 1463종 · **브랜드 프로그램** todo 26 · valet-only 1 / 88개 · **이벤트 출처** 한 번이라도 모은 곳 23 / 30곳
-- **최근 수집일** — card-terms 2026-11-30 · brand-services 2026-12-01 · card-events 2026-12-01 · hotel-events 2026-12-01 · travel-events 2026-11-30 · card-products 2026-11-30
+- **남은 카드** 22 / 1463종 · **브랜드 프로그램** todo 24 · valet-only 1 / 88개 · **이벤트 출처** 한 번이라도 모은 곳 23 / 30곳
+- **최근 수집일** — card-terms 2026-12-01 · brand-services 2026-12-02 · card-events 2026-12-01 · hotel-events 2026-12-01 · travel-events 2026-11-30 · card-products 2026-12-01
 
 ### 에이전트별 마지막 반영
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
-| ChatGPT | `data/agent-notes/chatgpt.json` | #740 fix(cards): 독립 검수로 NH zgm living·… | 2026-12-01 17:17 | 0건 |
+| ChatGPT | `data/agent-notes/chatgpt.json` | #748 fix(cards): 현장할인 피킹률 제외 경로 보강 | 2026-12-01 22:48 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #735 docs(picking): terms-plans 재생성 차이… | 2026-12-01 16:14 | 193건 |
-| Grok | `data/agent-notes/grok.json` | #745 data: 수집 2026-12-01 (Grok · 롯데 재수… | 2026-12-01 18:50 | 46건 |
+| Pickle | `data/agent-notes/pickle.json` | #751 fix(picking): 우체국 건설올패스 통합 캐시백 한도… | 2026-12-02 02:43 | 197건 |
+| Grok | `data/agent-notes/grok.json` | #746 chore(agent): Grok 롯데 재수집 기록·잠금 해제 | 2026-12-01 18:57 | 46건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 233건
+### 다시 볼 것 (open) — 237건
 
+- **2026-12-02 · Pickle · A14 잔여 5건 — samsung-abp1689·woori-102861·mg-104064·woori-500102·shinhan-201910140001**
+  - 사유: 통합 한도 이름(shared)만 있고 금액(cap·limits)이 정리본에 없어 그룹만 묶으면 계산이 0이 됨. 자동 계획이 예산의 3~7배 결제를 가정(1.33·0.75·4.17·3.75·4.17%). docs/picking-audit-2026-12-02.md
+  - 재시도: 상품설명서 표의 통합 한도 금액을 card-terms로 수집한 뒤 plans 그룹 반영
+- **2026-12-02 · Pickle · BC 대기열 bc-mastercard-titanium·world·world-elite 3건**
+  - 사유: BC VIP 브랜드 라인업은 플래티늄·e플래티늄·다이아몬드·시그니처·인피니트 축으로 확인돼 해당 등급 안내장이 없음
+  - 재시도: BC 고객센터(1566-7890) 또는 상품공시실에서 등급 운영 여부 확인 후 대기열에서 내리기
+- **2026-12-02 · Pickle · BC 인피니트·시그니처·다이아몬드 브랜드 안내장**
+  - 사유: bccard.com/down/individual/customer/에 플래티늄(46_261023)·e플래티늄(60_260101) 계열만 확인. VIP 브랜드 페이지(vip0162·vip0163)는 본문 스크립트 렌더
+  - 재시도: BC 서비스 변경안내(notice_*.pdf) 첨부나 상품공시실에서 등급별 안내장 주소 확인
+- **2026-12-02 · Pickle · NH농협 국제브랜드 안내 2026년판 5건**
+  - 사유: VISA_Platinum/Signature·Mastercard_WorldElite/Titanium·UnionPay_Diamond_260101.pdf 모두 302. 2025년판(251001 등)만 게시
+  - 재시도: 카드 상세 채움특별서비스(해외브랜드) 링크에서 2026년판 주소 확인
 - **2026-12-01 · Pickle · brand-services 나머지 대기열 22건(삼성3·현대4·우리3·하나3·NH2·BC7, KB MC Titanium valet-only)**
   - 사유: 이번 런에서 처리하지 못했습니다. 하나·KB의 World Elite·AMEX Gold·The Platinum은 앞선 확인에서 안내장이 없는 것으로 기록됐고(PR #713으로 대기열 6건 제거), BC·현대·삼성·우리는 안내장 경로 확인부터 필요합니다
   - 재시도: 발급사별 브랜드 안내장 목록 페이지에서 등급별 PDF URL을 먼저 확보한 뒤 pymupdf로 추출(이미지 PDF는 PNG 렌더 판독)

@@ -1,9 +1,43 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-01T16:05:00+09:00",
+ "updatedAt": "2026-12-02T04:25:00+09:00",
  "lock": null,
  "runs": [
+  {
+   "at": "2026-12-02T02:35:00+09:00",
+   "kind": "brand-services",
+   "pr": 749,
+   "summary": "BC 플래티늄 Visa·Mastercard 선택 서비스 2026년판 2건 — 공식 브랜드서비스 약관(선택) 46_platinum_261023_brand_choice.pdf(심의필 2026-C1a-15783·2026-10-19). 국내 발렛파킹 호텔·공항 통합 월 3회(직전 3개월 국내 신판 30만원), VISA 서울 26·기타 13·공항 3, MASTER 서울 26·기타 15·공항 2 + 국내 라운지 통합 연 2회. 호텔별 영수증 최소금액·JW 메리어트 서울 월 1회 제한 hotelRules 반영",
+   "queueKeys": [
+    "bc-visa-platinum",
+    "bc-mastercard-platinum"
+   ]
+  },
+  {
+   "at": "2026-12-02T03:45:00+09:00",
+   "kind": "audit",
+   "pr": 750,
+   "summary": "브랜드·선택 서비스 102개 전수 점검 — 유효기간 2025-12-31 종료 6건(NH 5·BC 인피니트 1, 2026년판 미게시), 병합 로그 서울 호텔 못 찾음 5건 중 4건을 hotels/valet.json 별칭으로 해결(노보텔 앰버서더·르 메르디앙 3표기·반얀트리 &·노보텔 용산), 남은 1건은 대전 호텔 오노마. BC 브랜드 안내장 PDF 경로·이벤트 중복 조사(자동 병합 안 함) 기록",
+   "skipped": [
+    {
+     "target": "NH 2026년판 브랜드 안내 5건(Visa Platinum·Signature·MC World·Titanium·UnionPay Diamond)",
+     "reason": "card.nonghyup.com/file/ebank/form/pdf/*_260101.pdf 5건 모두 302(없음), 251001만 200",
+     "retry": "카드 상세 '채움특별서비스(해외브랜드)' 링크에서 2026년판 실제 주소 확인"
+    }
+   ]
+  },
+  {
+   "at": "2026-12-02T04:15:00+09:00",
+   "kind": "audit",
+   "pr": 751,
+   "summary": "A14(통합 한도 그룹 누락) 6건 검수 — 우체국 건설올패스(post-allpass)는 정리본 limits의 통합 캐시백 한도(5천/1만/1.5만원, 전월 20·50·80만원)를 cardOverrides 계획으로 반영해 한도 없이 2.71%로 계산되던 값을 1.67%로 정정. 나머지 5건은 한도 금액이 정리본에 없어 기록만",
+   "picking": {
+    "checked": 1579,
+    "newIssues": 0,
+    "note": "A14 6→5, A1 6·A3 29 유지, A2·A4·A8·A9·A10·A11·A15·C1·C2 0건"
+   }
+  },
   {
    "at": "2026-12-01T13:20:00+09:00",
    "kind": "audit",
@@ -3704,6 +3738,34 @@
   }
  ],
  "skipped": [
+  {
+   "at": "2026-12-02",
+   "target": "A14 잔여 5건 — samsung-abp1689·woori-102861·mg-104064·woori-500102·shinhan-201910140001",
+   "status": "open",
+   "reason": "통합 한도 이름(shared)만 있고 금액(cap·limits)이 정리본에 없어 그룹만 묶으면 계산이 0이 됨. 자동 계획이 예산의 3~7배 결제를 가정(1.33·0.75·4.17·3.75·4.17%). docs/picking-audit-2026-12-02.md",
+   "retry": "상품설명서 표의 통합 한도 금액을 card-terms로 수집한 뒤 plans 그룹 반영"
+  },
+  {
+   "at": "2026-12-02",
+   "target": "NH농협 국제브랜드 안내 2026년판 5건",
+   "status": "open",
+   "reason": "VISA_Platinum/Signature·Mastercard_WorldElite/Titanium·UnionPay_Diamond_260101.pdf 모두 302. 2025년판(251001 등)만 게시",
+   "retry": "카드 상세 채움특별서비스(해외브랜드) 링크에서 2026년판 주소 확인"
+  },
+  {
+   "at": "2026-12-02",
+   "target": "BC 인피니트·시그니처·다이아몬드 브랜드 안내장",
+   "status": "open",
+   "reason": "bccard.com/down/individual/customer/에 플래티늄(46_261023)·e플래티늄(60_260101) 계열만 확인. VIP 브랜드 페이지(vip0162·vip0163)는 본문 스크립트 렌더",
+   "retry": "BC 서비스 변경안내(notice_*.pdf) 첨부나 상품공시실에서 등급별 안내장 주소 확인"
+  },
+  {
+   "at": "2026-12-02",
+   "target": "BC 대기열 bc-mastercard-titanium·world·world-elite 3건",
+   "status": "open",
+   "reason": "BC VIP 브랜드 라인업은 플래티늄·e플래티늄·다이아몬드·시그니처·인피니트 축으로 확인돼 해당 등급 안내장이 없음",
+   "retry": "BC 고객센터(1566-7890) 또는 상품공시실에서 등급 운영 여부 확인 후 대기열에서 내리기"
+  },
   {
    "target": "hotel-events:Marriott",
    "reason": "ko/offers.mi는 국내 패키지·상시 안내만, /offers/promotions/ 403·/loyalty/promotions.mi 404",
