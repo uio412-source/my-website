@@ -277,3 +277,127 @@ Ahn 지시(17:08) "롯데카드류에 이런오류가 많네 / 상세하게 뎁�
 | 부착형·부가카드 자체 혜택 없음 | 다른 카드사 '터치'·'스티커'·'미니' 카드 | 모카드 혜택을 그대로 옮겨 적었는지 확인 필요 |
 | 정리본 연회비 브랜드 오기 | 정리본이 '해외겸용'·'국내전용'만 적은 카드 | 공식 표와 대조 필요 |
 | 화면 피킹률 없음(미검증 수수료 면제) | 롯데 트래블월렛 하이브리드 등 60장 | 빌드 때 붙는 미검증 `feeWaivers` 때문에 화면은 비고 검사 스크립트(스냅숏 기준)는 값이 있음 — 이번 변경과 무관, 별도 확인 |
+
+## 8. 재수집 (Ahn 18:16 지시, 같은 날 18:20~ KST)
+
+### 결정 1~3 반영
+| 항목 | 반영 | 근거 |
+|---|---|---|
+| 1. 로카코인 = 1원 | 계산 기준 유지(현금성 포인트 1원), `docs/data-update.md` 14장에 명시 | Ahn 18:16 |
+| 2. SK인텔릭스·코웨이·쿠쿠 X LOCA = DB 'SK인텔릭스·코웨이·쿠쿠 롯데카드' | `verified-issuance-status.json`에 3장 단종, `discontinuedAt` 2026-12-31(그날부터 화면 반영) | [공지 3670](https://www.lottecard.co.kr/app/LPEVNCA_V200.lc?newsSeq=3670) |
+| 3. K-패스엔로카 → 모두의카드엔로카 | `catalog-snapshot.json`·`cards.json.gz` 이름 변경, 옛 이름은 `searchAliases`로 검색 유지 | [상품 페이지](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15644-A15644) |
+| (추가) LOCA X 기후동행카드 | 상품 페이지 '신규 발급이 중단되었습니다' → 단종(`discontinuedAt` null) | [상품 페이지](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15638-A15638) |
+
+### 집계 (롯데 143장)
+| | 전(main 275e188) | 후 |
+|---|---|---|
+| 피킹률 있는 카드 | 82 | 115 |
+| 피킹률 5% 이상 | 1 | 2 |
+| 전 카드사 피킹률 5% 이상 | 65 | 66 (+다이소엔로카 6.0%) |
+| 정리본 없음 | 11 | 2 (막힌 2장) |
+| 정리본 전월실적 없음 | 20 | 5 (위클리 3·체크플러스는 원문 확인 후 유지, C01278은 오늘 ChatGPT 수집분이라 손대지 않음) |
+
+재수집 73장 작성, 6장 근거 있어 유지·보류, 2장 막힘.
+
+### 계산 규칙·코드 변경
+- 무실적 기본 + 전월실적 조건 혜택이 섞인 카드 8장(LOCA CLASSIC·LOCA 100·밀리언달러·Biz+·Link 등): 무실적 줄은 요율, 조건 줄은 조건 실적별 배분 계획으로 변환(변환기 함수 그대로).
+- 장기할부·대출 잔액·플랜할인 이용 조건 혜택은 `termsExclusions`(손 검수)로 피킹률에서 뺌. `coupon_onsite.py`가 다시 돌아도 남도록 고침.
+- 'LOTTE ON'의 OTT를 구독(OTT)으로 읽어 월 3만원 상한을 걸던 정규식 오류 수정(파이썬·화면 같이). 다른 카드사 영향 0장.
+- 정리본 `cardId`에 대문자 상품 코드 허용, 합칠 때 이름+cardId로 나눔(같은 이름 발급 버전 Trip to 로카 5종·DIGILOCA SKYPASS 2종·에듀윌 3종). 부수 효과: 삼성 iD SELECT UP(aap1914) 정리본도 따로 붙음(피킹률 변화 없음).
+- 밀리언달러·트래블월렛 해외 수수료 면제 줄을 원문으로 확인해 `verified` 처리 → 화면(상세)과 Python 값 일치.
+
+### 카드별 전후
+| 카드 | 항목 | 전 | 후 | 근거 URL | 상태 · 피킹률 |
+|---|---|---|---|---|---|
+| DIGILOCA SKYPASS (`P15672-A15672`) | 혜택 표 | 정리본 얇음/없음 | 국내 1·해외 2마일리지(MASTER 월 2천) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15672-A15672) | 수정 · 피킹률 — → — |
+| DIGILOCA SKYPASS (`P15673-A15673`) | 혜택 표 | 정리본 얇음/없음 | 국내 1·해외 2마일리지(MASTER 월 2천) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15673-A15673) | 수정 · 피킹률 — → — |
+| Trip to 로카 (`P14430-A14430`) | 전월실적 | 0 또는 정리본 없음 | 30만원 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14430-A14430) | 수정 · 피킹률 2.0% → 2.0% |
+| Trip to 로카 (`P15667-A15667`) | 전월실적 | 0 또는 정리본 없음 | 30만원 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15667-A15667) | 수정 · 피킹률 2.0% → 2.0% |
+| Trip to 로카 (`P15668-A15668`) | 전월실적 | 0 또는 정리본 없음 | 30만원 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15668-A15668) | 수정 · 피킹률 2.0% → 2.0% |
+| Trip to 로카 (`P15669-A15669`) | 전월실적 | 0 또는 정리본 없음 | 30만원 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15669-A15669) | 수정 · 피킹률 2.0% → 2.0% |
+| Trip to 로카 (`P15678-A15678`) | 전월실적 | 0 또는 정리본 없음 | 30만원 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15678-A15678) | 수정 · 피킹률 2.0% → 2.0% |
+| YBM X 디지로카_와옹(블랙) (`P15861-A15861`) | 전월실적 | 정리본 없음/얇음 | 50만원(구간 50·100·150만원) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15861-A15861) | 수정 · 피킹률 — → 2.93% |
+| YBM X 디지로카_와옹(데님) (`P15862-A15862`) | 전월실적 | 정리본 없음/얇음 | 50만원(구간 50·100·150만원) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15862-A15862) | 수정 · 피킹률 1.31% → 2.93% |
+| 에듀윌X디지로카 (`P15754-A15754`) | 전월실적 | 정리본 없음/얇음 | 40만원(구간 40·80만원) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15754-A15754) | 수정 · 피킹률 — → 3.55% |
+| 에듀윌X디지로카 (`P15756-A15756`) | 전월실적 | 정리본 없음/얇음 | 40만원(구간 40·80만원) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15756-A15756) | 수정 · 피킹률 — → 3.55% |
+| 에듀윌X디지로카 (`P15758-A15758`) | 전월실적 | 정리본 없음/얇음 | 40만원(구간 40·80만원) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15758-A15758) | 수정 · 피킹률 — → 3.55% |
+| 롯데체크카드 (`C00041-B13358`) | 정리본 | 없음 | L.POINT 0.2%·SK주유 리터당 50P | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=C00041-B13358) | 수정 · 피킹률 — → 0.2% |
+| 다이아몬드 위버스카이 SKYPASS 카드 (`P10351-A10351`) | 혜택 표 | 얇음 | AIR마일 1,000원당 1마일·연간 혜택 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P10351-A10351) | 수정 · 피킹률 — → — |
+| 플래티넘 위버스카이 SKYPASS 카드 (`P02914-A02914`) | 혜택 표 | 얇음 | AIR마일 1,000원당 1마일·연간 혜택 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P02914-A02914) | 수정 · 피킹률 — → — |
+| 롯데 플래티넘 카드 (`P00201-A00201`) | 혜택 표 | 얇음 | L.POINT 0.2%·연간 혜택 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P00201-A00201) | 확인 · 피킹률 0.2% → 0.2% |
+| 롯데멤버스 카드 프리미엄 (`P15651-A15651`) | 기본 적립 | 실적 없음 | 지난달 50만원 이상 0.7% | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15651-A15651) | 수정 · 피킹률 0.57% → 0.57% |
+| 롯데백화점 Flex 카드 (`P13512-A13512`) | L.POINT 0.5% | 무실적 | 지난달 50만원 이상 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13512-A13512) | 수정 · 피킹률 0.25% → 0.97% |
+| 힐튼 아너스 아멕스 프리미엄 (`P14735-A14735`) | 혜택 표 | 얇음 | 1,500원당 2/6/8 힐튼 포인트(실적·한도 없음) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14735-A14735) | 수정 · 피킹률 — → — |
+| B롯데카드 (`P02117-A02117`) | SK브로드밴드 | 구간 없음 | 전월 50만 1만원·100만 2만원 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P02117-A02117) | 수정 · 피킹률 — → 1.0% |
+| DC Sweet 롯데카드 (`P00276-B01417`) | Sweet 할인 | 얇음 | 전월 20/40/60만원 10/20/30%, 건당 1.5만·연 12만원 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P00276-B01417) | 수정 · 피킹률 — → — |
+| E-POINT 롯데카드 (`P13212-A13212`) | 혜택 | 얇음 | 1천원당 E-POINT 10P·월 15만P | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13212-A13212) | 수정 · 피킹률 — → — |
+| 모두의카드엔로카 (`P15644-A15644`) | 카드 이름 | K-패스엔로카 | 모두의카드엔로카 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15644-A15644) | 수정(Ahn 18:16) · 피킹률 — → 3.57% |
+| KT DC PLUS 롯데카드 (`P14445-A14445`) | 결제일 할인 | 얇음 | 지난달 40만 1만원·80만 1.3만원(자동납부) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14445-A14445) | 수정 · 피킹률 1.25% → 1.25% |
+| KT 할부 롯데카드 (`P15912-A15912`) | 캐시백 | 얇음 | 지난달 50만원 5천원(장기할부 이용 시 8천/1만원) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15912-A15912) | 수정 · 피킹률 — → 0.5% |
+| L.pay 롯데카드 Ⅱ (`P13464-A13464`) | L.POINT 적립 | 얇음 | 지난달 30만원 1.0~1.5%(월 20만P), 미달 0.1% | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13464-A13464) | 수정 · 피킹률 0.5% → 0.83% |
+| LOCA 100 카드 (`P13586-A13586`) | 할인 | 얇음 | 0.5%(무실적)·75만원 1.0%·온라인 1.5% 월 1만원 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13586-A13586) | 수정 · 피킹률 0.5% → 0.81% |
+| LOCA 365 (`P14428-A14428`) | 생활업종 | 얇음 | 지난달 50만원 · 7개 영역 10% 각 월 5천원(통합 3.5만원) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14428-A14428) | 수정 · 피킹률 — → 4.12% |
+| LOCA 365 카드 (`P14028-A14028`) | 생활업종 | 얇음 | 지난달 50만원 · 7개 영역 10% 각 월 5천원(통합 3.5만원) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14028-A14028) | 수정 · 피킹률 — → 4.12% |
+| LOCA CLASSIC (`P13379-A13379`) | 할인 | 얇음 | 0.5%·150만원 이상 1.0% | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13379-A13379) | 수정 · 피킹률 1.0% → 0.5% |
+| LOCA CLASSIC 롯데마트 (`P14345-A14345`) | 할인 | 얇음 | 0.5%·100만원 이상 1.0% | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14345-A14345) | 수정 · 피킹률 1.0% → 0.5% |
+| LOCA LIKIT 1.5 (`P15830-A15830`) | 할인 | 얇음 | 국내 0.8%·해외 1.5%(실적·한도 없음) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15830-A15830) | 확인 · 피킹률 1.5% → 1.5% |
+| LOCA LIKIT Eat (`P13943-A13943`) | 할인 | 얇음 | 음식점·배달·커피·멤버십 60% · 지난달 40만원 · 통합 월 1.3만원(할인분 실적 제외) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13943-A13943) | 수정 · 피킹률 — → 3.08% |
+| LOCA LIKIT Play (`P13949-A13949`) | 할인 | 얇음 | 주유·영화·스트리밍·멤버십 60% · 지난달 40만원 · 통합 월 1.3만원(할인분 실적 제외) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13949-A13949) | 수정 · 피킹률 — → 3.08% |
+| LOCA LIKIT Shop (`P13955-A13955`) | 할인 | 얇음 | 온라인쇼핑·미용실·편의점·멤버십 60% · 지난달 40만원 · 통합 월 1.3만원(할인분 실적 제외) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13955-A13955) | 수정 · 피킹률 — → 3.08% |
+| LOCA X BS RENTAL (`P13828-A13828`) | 렌탈료 할인 | 얇음 | 지난달 30/70/150만원 1만/1.5만/2.5만원 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13828-A13828) | 수정 · 피킹률 1.67% → 1.67% |
+| LOCA X LG전자 (`P13354-A13354`) | 캐시백 | 얇음 | 베스트할부 이용 시 지난달 70만원 5천원 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13354-A13354) | 수정 · 피킹률 — → — |
+| LOCA X 기후동행카드 (`P15638-A15638`) | 혜택 | 얇음 | 국내 0.5%·기후동행요금 30/70/150만원 7천/1만/1.5만원 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15638-A15638) | 수정 · 피킹률 — → 1.17% |
+| LOCA X 웰스 (`P13834-A13834`) | 렌탈료 할인 | 얇음 | 지난달 30/70/150만원 1만/1.5만/2.5만원 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13834-A13834) | 수정 · 피킹률 — → 1.67% |
+| LOCA X 현대큐밍 (`P13840-A13840`) | 렌탈료 할인 | 얇음 | 지난달 30/70/150만원 1만/1.5만/2.5만원 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13840-A13840) | 수정 · 피킹률 — → 1.67% |
+| LOCA for Edu (`P13403-A13403`) | 전월실적 | 0 | 150만원 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13403-A13403) | 수정 · 피킹률 1.25% → 1.46% |
+| LOCA for Health (`P13407-A13407`) | 전월실적 | 0 | 150만원 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13407-A13407) | 수정 · 피킹률 1.18% → 2.09% |
+| LOCA for 롯데마트 (`P14349-A14349`) | 롯데마트 할인 | 얇음 | 50만 5%(1.5만)·100만 10%(3만) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14349-A14349) | 수정 · 피킹률 1.88% → 2.31% |
+| LOCA in MEGACITY (`P14034-A14034`) | 전월실적 | 0 | 150만원 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14034-A14034) | 수정 · 피킹률 1.0% → 1.19% |
+| LOCA 나누기 카드 (`P14123-A14123`) | 혜택 | 얇음 | LOCA 나누기(분할납부)만 — 할인·적립 없음 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14123-A14123) | 확인 · 피킹률 — → — |
+| LOTTE ONers 롯데카드 (`P12921-A12921`) | 적립 | 얇음 | 지난달 30만원 · LOTTE ON 3%(월 2만P)·기본 0.5%(총 10만P) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P12921-A12921) | 수정 · 피킹률 2.07% → 1.5% |
+| MY RENTAL+ 롯데카드 (`P14114-A14114`) | 혜택 | 얇음 | 렌탈 대여료 50/100/150만 5천/1.5만/3만원 등 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14114-A14114) | 수정 · 피킹률 — → 1.79% |
+| Mobile x LOCA SE (`P14826-A14826`) | 이동통신 할인 | 얇음 | 지난달 30/70/150만원 1만/1.5만/2만원(25개월부터 7천원) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14826-A14826) | 수정 · 피킹률 — → 1.67% |
+| SK인텔릭스 롯데카드 (`P15883-A15883`) | 구독료 할인 | 얇음 | 지난달 40/80/160만원 8천/1.2만/2.4만원 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15883-A15883) | 수정 · 피킹률 — → 1.0% |
+| T 라이트 롯데카드 (`P15909-A15909`) | 캐시백 | 얇음 | 지난달 50만원 5천원(할부 이용 시 8천/1만원) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15909-A15909) | 수정 · 피킹률 — → 0.5% |
+| Toss Mobile x LOCA (`P14447-A14447`) | 통신요금 할인 | 얇음 | 지난달 30/70/150만원 1만/1.5만/2만원(25개월부터 7천원) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14447-A14447) | 수정 · 피킹률 — → 1.67% |
+| 경차 smart 롯데카드 (`P11881-A11881`) | 할인 | 얇음 | 지난달 30만원 · 주유 리터당 80원·교통·롯데마트 10%, 통합한도 = 지난달 이용금액 5% | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P11881-A11881) | 수정 · 피킹률 2.5% → 3.33% |
+| 다이소엔로카 (`P15841-A15841`) | 할인 | 얇음 | 지난달 30/60만원 구간별 한도 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15841-A15841) | 수정 · 피킹률 4.29% → 6.0% |
+| 디지로카 Link (`P15787-A15787`) | 혜택 표 | 라벨 깨짐("150만원 이상"·"3만원") | 기본 1.2%(50만·월 1만)/0.5%, 마트·슈퍼 3%, 커피·편의점 5% | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15787-A15787) | 수정 · 피킹률 2.5% → 1.3% |
+| 롤라카드 (`P13473-A13473`) | 적립 | 얇음 | 롤라머니 7%(롯데 그룹사, 비롯데 실적 40/70/100만원 3/5/7만) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13473-A13473) | 수정 · 피킹률 0.5% → 3.5% |
+| 디지로카 Edu (`P15614-A15614`) | 캐시백 | 얇음 | 이번 달 50만 3%(3만)·100만 7%(5만), 혜택 업종 이용금액 실적 제외 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15614-A15614) | 수정 · 피킹률 — → 2.92% |
+| 디지로카 Golf (`P15608-A15608`) | 캐시백 | 얇음 | 이번 달 50만 3%(3만)·100만 7%(5만), 혜택 업종 이용금액 실적 제외 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15608-A15608) | 수정 · 피킹률 — → — |
+| 디지로카 Pet (`P15596-A15596`) | 캐시백 | 얇음 | 이번 달 50만 3%(3만)·100만 7%(5만), 혜택 업종 이용금액 실적 제외 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15596-A15596) | 수정 · 피킹률 — → 2.92% |
+| 디지로카 Wellness (`P15602-A15602`) | 캐시백 | 얇음 | 이번 달 50만 3%(3만)·100만 7%(5만), 혜택 업종 이용금액 실적 제외 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15602-A15602) | 수정 · 피킹률 — → 2.92% |
+| 디지로카 Auto (`P15590-A15590`) | 캐시백 | 얇음 | 이번 달 50만 리터당 100원(3만)·100만 150원(5만), 주유 실적 제외 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15590-A15590) | 수정 · 피킹률 — → 3.0% |
+| 라이나생명 보험엔로카 (`P15497-A15497`) | 보험료 할인 | 얇음 | 지난달 30/70/150만원 1.3만/1.6만/2.5만원 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15497-A15497) | 수정 · 피킹률 — → 2.17% |
+| 렉스몬드 X DIGILOCA (`P15630-A15630`) | 할인 | 얇음 | 0.5%·40만원 이상 1.2%(한도 없음) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15630-A15630) | 수정 · 피킹률 — → 0.6% |
+| 롯데백화점 AVENUEL BLACK 카드 (`P13734-A13734`) | 적립 | 얇음 | L.POINT 0.5%(실적·한도 없음) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13734-A13734) | 확인 · 피킹률 — → 0.5% |
+| 롯데백화점 AVENUEL EMERALD 카드 (`P13738-A13738`) | 적립 | 얇음 | L.POINT 0.5%(실적·한도 없음) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13738-A13738) | 확인 · 피킹률 — → 0.5% |
+| 롯데백화점 AVENUEL ORANGE 카드 (`P13742-A13742`) | 적립 | 얇음 | L.POINT 0.5%(실적·한도 없음) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13742-A13742) | 확인 · 피킹률 — → 0.5% |
+| 롯데백화점 AVENUEL PURPLE 카드 (`P13765-A13765`) | 적립 | 얇음 | L.POINT 0.5%(실적·한도 없음) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13765-A13765) | 확인 · 피킹률 — → 0.5% |
+| 롯데백화점 AVENUEL SAPPHIRE 롯데카드 (`P15815-A15815`) | 적립 | 얇음 | L.POINT 0.5%(실적·한도 없음) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15815-A15815) | 확인 · 피킹률 — → 0.5% |
+| 롯데카드 KaPick (`P15517-A15517`) | 적립 | 얇음 | 카카오 10%(개별 1/1.5/2만P)·생활 1.0/1.2/1.5%, 통합 2/3/5만P | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15517-A15517) | 수정 · 피킹률 0.75% → 2.0% |
+| 카버스엔로카 (`P14357-A14357`) | 혜택 | 얇음 | 플랜할인(약정형 선할인)만 — 피킹률 대상 아님 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14357-A14357) | 확인 · 피킹률 — → — |
+| 하나은행 밀리언달러 카드 (`P13870-A13870`) | 혜택 | 얇음 | 국내 0.5%·스트리밍 50%·배달/온라인 5%·해외 캐시백 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13870-A13870) | 수정 · 피킹률 — → 3.05% |
+| 한샘 X LOCA 플랜+카드 (`P14426-A14426`) | 혜택 | 얇음 | 플랜할인 + 70/100만원 추가 3천/1만P(플랜할인 이용자) | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14426-A14426) | 수정 · 피킹률 — → — |
+| LOCA Biz+ (`P15769-A15769`) | 혜택 | 얇음 | 기본 1%·사업경비 3%(100만·3만), 5%는 대출 잔액 조건 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15769-A15769) | 수정 · 피킹률 2.5% → 1.5% |
+| 트래블월렛 하이브리드 롯데카드 (`P15732-A15732`) | 혜택 | 얇음 | 트래블 포인트 1.0%·해외 수수료 면제 | [원문](https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15732-A15732) | 확인 · 피킹률 1.0% → 1.0% |
+
+### 유지·보류
+| 카드 | 이유 |
+|---|---|
+| 롯데 체크플러스 카드 (`C02860-A02860`) | 원문 혜택이 L.POINT 제휴사 더블 적립(제휴사별 적립률)뿐 — 정리본 유지 |
+| 롯데 국민행복카드 (`P10989-A10989`) | 월 통합할인한도 구간표가 페이지 본문 텍스트에 없음(신규 2개월 1.5만원만 확인) — 구간 값 미확인으로 보류 |
+| 롯데 국민행복 체크카드 (`C10991-A10991`) | 월 통합할인한도 구간표가 페이지 본문 텍스트에 없음(신규 2개월 1.5만원만 확인) — 구간 값 미확인으로 보류 |
+| 위클리 체크카드 (`C10343-A10343`) | 오늘 다른 에이전트 검수(weekly-audit-dot) 반영본 — 원문(평일 실적별 주말 0.5~2.0%·월 2만원)과 같아 유지 |
+| 위클리 VISA 롯데체크카드 (`C10343-B10347`) | 오늘 다른 에이전트 검수(weekly-audit-dot) 반영본 — 원문(평일 실적별 주말 0.5~2.0%·월 2만원)과 같아 유지 |
+| 위클리 체크카드 은련 (`C10343-B10576`) | 오늘 다른 에이전트 검수(weekly-audit-dot) 반영본 — 원문(평일 실적별 주말 0.5~2.0%·월 2만원)과 같아 유지 |
+
+### 막힌 원문 (우회하지 않음)
+| 카드 | 이유 |
+|---|---|
+| 롯데카드 P11162-A11162 | 상품 페이지가 '존재하지 않는 상품' |
+| 롯데카드 P10636-A10636 | 상품 페이지가 '존재하지 않는 상품' |
+
+### 화면 = Python
+빌드 후 `dist/card-data` 1,579장을 `catalog-model.ts bestPicking`으로 다시 계산해 Python(`picking_audit.py`)과 비교: 롯데 143장 모두 같음(다른 카드사 67장 차이는 이번 작업 전과 같은 기존 차이).

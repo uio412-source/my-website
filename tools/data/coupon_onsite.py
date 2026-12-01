@@ -55,7 +55,9 @@ def main() -> int:
     review_path = CARD_DATA / "picking-review.json"
     review = json.loads(review_path.read_text(encoding="utf-8"))
     # 이미 있는 목록을 빼고 계산해야 '아직 계산에 남은 줄'만 고릅니다.
-    base_review = {**review, "termsExclusions": []}
+    # 손 검수로 적은 줄(이유가 '정리본 '으로 시작하지 않음)은 그대로 두고 계산에도 반영합니다.
+    manual = [e for e in review.get("termsExclusions") or [] if not str(e.get("reason", "")).startswith("정리본 ")]
+    base_review = {**review, "termsExclusions": manual}
     import picking_audit as pa
     original = pa.load
     pa.load = lambda name: base_review if name == "picking-review.json" else original(name)
@@ -83,7 +85,7 @@ def main() -> int:
     if args.dry_run:
         print(json.dumps({"entries": entries, "ambiguous": ambiguous}, ensure_ascii=False, indent=1))
         return 0
-    review["termsExclusions"] = entries
+    review["termsExclusions"] = manual + entries
     review_path.write_text(json.dumps(review, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     Path("/tmp/coupon_onsite_ambiguous.json").write_text(json.dumps(ambiguous, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{review_path.relative_to(CARD_DATA.parents[1])} termsExclusions {len(entries)}개 저장")

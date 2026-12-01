@@ -2376,6 +2376,34 @@
       "rewardModelComplete": true,
       "rewardCoveragePending": false,
       "reviewNote": "Grok 2026-12-01 롯데 전수 점검: CJ온스타일 5% 월 한도 3만원 누락(한도 없음으로 저장). 올리브영·CJ푸드빌·뚜레쥬르는 현장할인이라 제외"
+    },
+    "lotte-P13870-A13870": {
+      "feeWaivers": [
+        {
+          "label": "해외 결제 수수료 면제",
+          "rate": 1.3,
+          "minimumSpend": 0,
+          "channel": "해외 가맹점 결제(USD 체크거래)",
+          "sourceUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13870-A13870",
+          "note": "원문: 국제브랜드 수수료(1.1%)·해외서비스 수수료(0.2%) 전액 면제, 실적 조건 없음(해외ATM $3 면제는 결제가 아니라 제외)",
+          "verified": true
+        }
+      ],
+      "reviewNote": "Grok 2026-12-01 롯데 전수 점검: 상세 페이지 자동 추출 수수료 면제 줄이 미확인이라 화면 피킹률이 비었음 — 원문 해외 혜택 표로 확인"
+    },
+    "lotte-P15732-A15732": {
+      "feeWaivers": [
+        {
+          "label": "해외 결제 수수료 면제",
+          "rate": 1.3,
+          "minimumSpend": 0,
+          "channel": "해외 신용결제·트래블페이 결제",
+          "sourceUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15732-A15732",
+          "note": "원문: 해외서비스 수수료(0.2%)·국제브랜드 수수료(1.1%) 면제",
+          "verified": true
+        }
+      ],
+      "reviewNote": "Grok 2026-12-01 롯데 전수 점검: 상세 페이지 자동 추출 수수료 면제 줄이 미확인이라 화면 피킹률이 비었음 — 원문 해외 이용 수수료 면제 표로 확인"
     }
   },
   "reviewedAt": "2026-12-01",
@@ -2412,7 +2440,12 @@
       "hyundai-chhhc",
       "hyundai-cwyhc",
       "hyundai-cckhc",
-      "hyundai-hdqhc"
+      "hyundai-hdqhc",
+      "lotte-P15614-A15614",
+      "lotte-P15608-A15608",
+      "lotte-P15596-A15596",
+      "lotte-P15602-A15602",
+      "lotte-P15590-A15590"
     ]
   },
   "benefitSpendIncluded": {
@@ -3183,6 +3216,51 @@
     }
   ],
   "termsExclusions": [
+    {
+      "card": "lotte-P15912-A15912",
+      "label": "캐시백(KT 장기할부 이용)",
+      "reason": "장기할부 잔액 조건(결제 실적 아님) (Grok 2026-12-01 롯데 재수집)"
+    },
+    {
+      "card": "lotte-P13828-A13828",
+      "label": "장기할부 캐시백",
+      "reason": "장기할부 이용 조건(결제 실적 아님) (Grok 2026-12-01 롯데 재수집)"
+    },
+    {
+      "card": "lotte-P13354-A13354",
+      "label": "베스트할부 캐시백",
+      "reason": "장기할부 이용 조건(결제 실적 아님) (Grok 2026-12-01 롯데 재수집)"
+    },
+    {
+      "card": "lotte-P13354-A13354",
+      "label": "베스트할부",
+      "reason": "장기할부 이용 조건(결제 실적 아님) (Grok 2026-12-01 롯데 재수집)"
+    },
+    {
+      "card": "lotte-P13834-A13834",
+      "label": "장기할부 캐시백",
+      "reason": "장기할부 이용 조건(결제 실적 아님) (Grok 2026-12-01 롯데 재수집)"
+    },
+    {
+      "card": "lotte-P13840-A13840",
+      "label": "장기할부 캐시백",
+      "reason": "장기할부 이용 조건(결제 실적 아님) (Grok 2026-12-01 롯데 재수집)"
+    },
+    {
+      "card": "lotte-P15909-A15909",
+      "label": "캐시백(T 라이트 할부 이용)",
+      "reason": "장기할부 이용 조건(결제 실적 아님) (Grok 2026-12-01 롯데 재수집)"
+    },
+    {
+      "card": "lotte-P14426-A14426",
+      "label": "추가 포인트",
+      "reason": "플랜할인(약정형 선할인) 이용 조건 (Grok 2026-12-01 롯데 재수집)"
+    },
+    {
+      "card": "lotte-P15769-A15769",
+      "label": "사업경비 5%(금융 잔액)",
+      "reason": "대출 잔액 조건(결제 실적 아님) (Grok 2026-12-01 롯데 재수집)"
+    },
     {
       "card": "kj-CDR20250319001",
       "label": "입장료",

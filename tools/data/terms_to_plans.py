@@ -46,7 +46,7 @@ from terms_to_rules import load_terms, same_card  # noqa: E402
 from qualification_period import auto_review_reason, explicit_shared_cap  # noqa: E402
 
 MONEY_TYPES = {"할인", "적립", "캐시백"}
-SUBSCRIPTION_RX = re.compile(r"넷플릭스|유튜브|티빙|왜치|디즈니|왓챠|멜론|FLO|스트리밍|OTT|구독|정기결제", re.I)
+SUBSCRIPTION_RX = re.compile(r"넷플릭스|유튜브|티빙|왜치|디즈니|왓챠|멜론|FLO|스트리밍|(?<![A-Z])OTT(?![A-Z])|구독|정기결제", re.I)
 PCT = re.compile(r"(?:최대\s*)?(\d+(?:\.\d+)?)\s*%")
 RANGE_PCT = re.compile(r"(\d+(?:\.\d+)?)\s*%\s*[~∼-]\s*(\d+(?:\.\d+)?)\s*%|(\d+(?:\.\d+)?)\s*[~∼-]\s*(\d+(?:\.\d+)?)\s*%")
 PER_UNIT = re.compile(r"(?:원|리터|L|ℓ)\s*당")

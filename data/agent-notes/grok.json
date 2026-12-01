@@ -1,17 +1,24 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-12-01T18:20:00+09:00",
+  "updatedAt": "2026-12-01T18:38:00+09:00",
   "lock": {
     "areas": [
-      "data/inbox/card-terms/*lotte-grok*",
       "data/inbox/card-products/*lotte-grok*",
+      "data/inbox/card-terms/*lotte-grok*",
+      "docs/data-update.md",
+      "docs/lotte-audit-2026-12-01.md",
+      "paymorevent/data/cards.json.gz",
+      "paymorevent/data/catalog-snapshot.json",
       "paymorevent/data/picking-review.json",
       "paymorevent/data/terms-plans.json.gz",
       "paymorevent/data/terms-rules.json.gz",
-      "paymorevent/data/catalog-snapshot.json",
       "paymorevent/data/verified-issuance-status.json",
-      "docs/lotte-audit-2026-12-01.md"
+      "paymorevent/lib/catalog-model.ts",
+      "tools/data/coupon_onsite.py",
+      "tools/data/inbox.py",
+      "tools/data/picking_audit.py",
+      "tools/data/terms_to_plans.py"
     ],
     "branch": "ai/grok/lotte-recollect-2026-12-01",
     "pr": null,
@@ -616,16 +623,34 @@
       "target": "SK인텔릭스·코웨이·쿠쿠 롯데카드 2026-12-31 발급 중단",
       "reason": "공지 3670 상품명(… X LOCA)과 DB 이름이 달라 같은 상품 확인 필요 — card-products 검토 대기열",
       "retry": "2027-01-01 이후 상품 페이지 발급 중단 표시 확인",
-      "status": "open",
-      "ref": "#741"
+      "status": "done",
+      "ref": "#741",
+      "resolution": "Ahn 18:16 같은 상품으로 확정 → verified-issuance-status 2026-12-31 단종"
     },
     {
       "date": "2026-12-01",
       "target": "롯데 전월실적 누락 약 45장·얇은 정리본 23장·정리본 없음 11장",
       "reason": "정리본 재수집 필요(이번 PR은 피킹률 상위·구조 오류 카드만 손 검수)",
       "retry": "docs/lotte-audit-2026-12-01.md 5장 목록",
+      "status": "done",
+      "ref": "#741",
+      "resolution": "재수집 73장 작성·6장 유지/보류·2장 막힘 (docs/lotte-audit-2026-12-01.md 8장)"
+    },
+    {
+      "date": "2026-12-01",
+      "target": "롯데국민행복카드(P10989)·롯데국민행복 체크(C10991) 월 통합할인한도 구간",
+      "reason": "공식 상품 페이지 본문에 구간 표가 없음(신규 2개월 1.5만원만 확인) — 값 미확인으로 정리본 유지",
+      "retry": "상품설명서 PDF 또는 페이지 이미지 표 확인",
       "status": "open",
-      "ref": "#741"
+      "ref": "lotte-recollect"
+    },
+    {
+      "date": "2026-12-01",
+      "target": "DC Sweet 롯데카드(P00276-B01417) Sweet 할인 10~30%",
+      "reason": "한도가 연 12만원(건당 1.5만원) — 연 주기 한도는 월 피킹률 규칙상 계산에서 뺌",
+      "retry": "Ahn 판단 필요 시 월 환산 규칙 결정",
+      "status": "open",
+      "ref": "lotte-recollect"
     }
   ]
 }
