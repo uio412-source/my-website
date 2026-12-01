@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-02 07:56 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-02 08:00 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,8 @@ _자동 생성 2026-12-02 07:56 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#759](https://github.com/uio412-source/my-website/pull/759) | Grok | fix(cards): 신한 Ahn 결정 반영 — 아모레퍼시픽·Tmoney·B.Big 피킹률 | 2026-12-02 08:00 | 3파일 · docs/ 2 · paymorevent/ 1 | 머지 |
+| [#758](https://github.com/uio412-source/my-website/pull/758) | Grok | chore(agent): Grok 작업 잠금(신한 Ahn 결정 반영) | 2026-12-02 07:57 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#756](https://github.com/uio412-source/my-website/pull/756) | Grok | data: 수집 2026-12-02 (Grok · KB 11·농협 6 이벤트, 신한 발급 중단 6장) | 2026-12-02 07:54 | 3파일 · data/inbox/card-events 2 · data/inbox/car… | 머지 |
 | [#757](https://github.com/uio412-source/my-website/pull/757) | Grok | chore(agent): Grok 2026-12-02 기록·잠금 해제 | 2026-12-02 07:47 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#755](https://github.com/uio412-source/my-website/pull/755) | Grok | fix(cards): 신한 전수 대조 — 통합할인한도 누락 피킹률 14장 정정 | 2026-12-02 07:44 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
@@ -59,8 +61,6 @@ _자동 생성 2026-12-02 07:56 KST · `python tools/data/agent_sync.py` · 기�
 | [#737](https://github.com/uio412-source/my-website/pull/737) | ChatGPT | data(cards): 에브리마일 스카이패스 해외 5.3% 자막 추가 | 2026-12-01 16:58 | 1파일 · paymorevent/ 1 | 머지 |
 | [#736](https://github.com/uio412-source/my-website/pull/736) | ChatGPT | feat(cards): 카드 검색 결과에 주요 특징 뉴스 자막 추가 | 2026-12-01 16:53 | 5파일 · paymorevent/ 4 · docs/ 1 | 머지 |
 | [#735](https://github.com/uio412-source/my-website/pull/735) | Pickle | docs(picking): terms-plans 재생성 차이 리포트·사유 기록 (Pickle) | 2026-12-01 16:14 | 4파일 · docs/ 2 · tools/data 2 | 머지 |
-| [#733](https://github.com/uio412-source/my-website/pull/733) | Grok | fix(cards): 월 정액을 건당 쿠폰형으로 오분류하던 #718 회귀 수정 (Grok · Ahn 12/… | 2026-12-01 16:01 | 7파일 · data/ 2 · docs/ 2 · tools/data 2 외 1곳 | 머지 |
-| [#732](https://github.com/uio412-source/my-website/pull/732) | Pickle | fix(cards): 건(capScope) 한도 오매핑 전수 수정 — 올마이쇼핑 카드 (해외) 3.64→2… | 2026-12-01 15:59 | 16파일 · data/inbox/card-terms 7 · docs/ 4 · data… | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -68,11 +68,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 ### 잠금 (작업 중인 영역 — 끝나면 `lock`을 `null`로 비웁니다)
 
-| 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
-|---|---|---|---|---|---|---|
-| Grok | - | `ai/grok/shinhan-decisions-2026-12-02` | - | 2026-12-02 07:56 | 1시간 안 |  |
-
-_6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
+_지금 잠근 영역이 없습니다._
 
 ### 열린 PR
 
@@ -107,7 +103,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | ChatGPT | `data/agent-notes/chatgpt.json` | #753 fix(cards): 신한 D-day·MG 라이프핏 공식 통… | 2026-12-02 07:12 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
 | Pickle | `data/agent-notes/pickle.json` | #752 chore(agent): Pickle 야간 수집·검수 기록·… | 2026-12-02 02:44 | 197건 |
-| Grok | `data/agent-notes/grok.json` | #756 data: 수집 2026-12-02 (Grok · KB 11… | 2026-12-02 07:54 | 56건 |
+| Grok | `data/agent-notes/grok.json` | #759 fix(cards): 신한 Ahn 결정 반영 — 아모레퍼시픽… | 2026-12-02 08:00 | 56건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 

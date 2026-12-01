@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T07:56:52+09:00",
+  "generatedAt": "2026-12-02T08:00:27+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -4220,17 +4220,13 @@
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
       "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-      "updatedAt": "2026-12-02T07:56:00+09:00",
-      "lock": {
-        "area": "신한 Ahn 결정 반영(아모레퍼시픽·모바일 Tmoney·B.Big·Splendor Plus, picking-review)",
-        "branch": "ai/grok/shinhan-decisions-2026-12-02",
-        "since": "2026-12-02T07:56:00+09:00"
-      },
+      "updatedAt": "2026-12-02T08:00:00+09:00",
+      "lock": null,
       "lastMergedPR": {
-        "number": 756,
-        "title": "data: 수집 2026-12-02 (Grok · KB 11·농협 6 이벤트, 신한 발급 중단 6장)",
-        "mergedAt": "2026-12-01T22:54:56Z",
-        "mergedAtKST": "2026-12-02 07:54"
+        "number": 759,
+        "title": "fix(cards): 신한 Ahn 결정 반영 — 아모레퍼시픽·Tmoney·B.Big 피킹률",
+        "mergedAt": "2026-12-01T23:00:00Z",
+        "mergedAtKST": "2026-12-02 08:00"
       },
       "runs": [
         {
@@ -4490,23 +4486,24 @@
           "pr": 756,
           "summary": "일일 수집: KB 이벤트 11건·농협 12월 6건(card-events), 신한 신규 발급 중단 6장 card-terms(discontinued). 네이버페이·카카오페이 신규 0(Pickle 12-01 파일과 동일). 대기열 todo 22장은 이전 막힘 사유 그대로라 0장 처리.",
           "queueKeys": []
+        },
+        {
+          "at": "2026-12-02T08:00:00+09:00",
+          "kind": "audit",
+          "pr": 759,
+          "summary": "신한 대조 남은 결정(Ahn 2026-12-02) 반영. 아모레퍼시픽 뷰티포인트 12% 인정·적립 결제 실적 포함(5.00→9.67, benefitSpendIncluded). 모바일 Tmoney App 20%만 실적 포함(2.67→2.86). B.Big 2종 버스·지하철 일 정액(200/400/600원·30일)을 피킹률에 포함(1.43→3.38). 노란우산 3.33·S-Line 1.79 유지(추가 적립 제외, 특별적립은 50만 구간만). Splendor Plus 최저 연회비 모바일 전용 2.2만 원(DB 이미 동일, 피킹 2.00 유지). 보고서 docs/shinhan-audit-2026-12-02.md 8장. terms-plans 재생성 안 함. unittest 72 OK, picking_audit A3 28→30(아모레 30만 9.67·50만 6.20 공식 한도).",
+          "picking": {
+            "checked": 1579,
+            "newIssues": 0,
+            "note": "A3 28→30(아모레퍼시픽 30만 9.67%·50만 6.20% 공식 한도 근거). A8 0 유지."
+          },
+          "queueKeys": []
         }
       ],
       "openIssues": 56
     }
   },
-  "locks": [
-    {
-      "agent": "Grok",
-      "areas": [],
-      "branch": "ai/grok/shinhan-decisions-2026-12-02",
-      "pr": null,
-      "since": "2026-12-02 07:56",
-      "sinceRaw": "2026-12-02T07:56:00+09:00",
-      "ageHours": 0.0,
-      "note": ""
-    }
-  ],
+  "locks": [],
   "openPRs": [
     {
       "number": 734,
@@ -4640,6 +4637,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 759,
+      "title": "fix(cards): 신한 Ahn 결정 반영 — 아모레퍼시픽·Tmoney·B.Big 피킹률",
+      "agent": "Grok",
+      "branch": "ai/grok/shinhan-decisions-2026-12-02",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T23:00:00Z",
+      "mergedAtKST": "2026-12-02 08:00",
+      "createdAt": "2026-12-01T22:59:35Z",
+      "createdAtKST": "2026-12-02 07:59",
+      "area": "3파일 · docs/ 2 · paymorevent/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/759"
+    },
+    {
+      "number": 758,
+      "title": "chore(agent): Grok 작업 잠금(신한 Ahn 결정 반영)",
+      "agent": "Grok",
+      "branch": "ai/grok/shinhan-decisions-2026-12-02",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T22:57:56Z",
+      "mergedAtKST": "2026-12-02 07:57",
+      "createdAt": "2026-12-01T22:57:13Z",
+      "createdAtKST": "2026-12-02 07:57",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/758"
+    },
     {
       "number": 756,
       "title": "data: 수집 2026-12-02 (Grok · KB 11·농협 6 이벤트, 신한 발급 중단 6장)",
@@ -5157,34 +5182,6 @@
       "area": "3파일 · data/ 2 · docs/ 1",
       "files": 3,
       "url": "https://github.com/uio412-source/my-website/pull/720"
-    },
-    {
-      "number": 719,
-      "title": "fix(cards): '최대 N원'을 최저 실적 구간에 붙이던 피킹률 사고 수정 (이마트 신한카드 12.5%→5.0%) + A9 검사",
-      "agent": "Pickle",
-      "branch": "ai/pickle/tier-fix-1201",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T23:29:46Z",
-      "mergedAtKST": "2026-12-01 08:29",
-      "createdAt": "2026-11-30T23:27:13Z",
-      "createdAtKST": "2026-12-01 08:27",
-      "area": "10파일 · docs/ 3 · paymorevent/ 3 · tools/data 3 외 1곳",
-      "files": 10,
-      "url": "https://github.com/uio412-source/my-website/pull/719"
-    },
-    {
-      "number": 718,
-      "title": "feat(cards): 피킹률 둘째 달 기준(혜택 결제 실적 제외) + 쿠폰형 전부 제외 + zgm living·카카오페이 체크·CLUB SK 정정 (Grok · Ahn 결정 12/01 08:17)",
-      "agent": "Grok",
-      "branch": "ai/grok/picking-second-month",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T23:26:53Z",
-      "mergedAtKST": "2026-12-01 08:26",
-      "createdAt": "2026-11-30T23:25:43Z",
-      "createdAtKST": "2026-12-01 08:25",
-      "area": "17파일 · paymorevent/ 7 · docs/ 4 · tools/data 3 외 2곳",
-      "files": 17,
-      "url": "https://github.com/uio412-source/my-website/pull/718"
     }
   ],
   "queue": {
