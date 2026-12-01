@@ -21,7 +21,8 @@ Node 없이 돌릴 수 있게 두었으니, 배포 전 검수나 에이전트 �
      A7 정액·입장형 혜택(패밀리레스토랑·영화관·입장형, 무료·동반·연 n회, 쿠폰형 건당 정액)을
         피킹률에서 자동으로 뺀 카드 (Ahn 결정 2026-12-01, 표에는 남고 '피킹률 제외' 표시)
      A8 정리본 적용처(place)가 모두 정액·입장형인데(예: 라벨 '외식', 적용처 '아웃백·빕스') 계산에 남은
-        혜택 — 규칙에 pickingExclude를 달거나 terms_to_plans.py를 다시 돌릴 대상
+        혜택, 또는 정리본이 쿠폰형 할인(e쿠폰 등)·현장할인형인데 계산에 남은 혜택(Ahn 결정 2026-12-01 17:01)
+        — 규칙에 pickingExclude를 달거나 coupon_onsite.py·terms_to_plans.py를 다시 돌릴 대상
      A15 건(capScope '건') 한도 칸에 결제금액 한도('1회 이용금액 2만원 한도')·이용금액의 % 한도를 적은 카드(0건 유지)
   B. 누락된 혜택·피킹률
      B1 상품설명서 정리본(card-terms.json)은 있는데 카드 DB 요율 모델이 없는 카드
@@ -73,6 +74,55 @@ FLAT_FORM_LABEL = re.compile(r"무료|동반|1\s*\+\s*1|바우처|웰컴|(?:연|
 FLAT_FORM_NOTE = re.compile(
     r"(?:연|년|매년|연간|1년)\s*(?:최대\s*)?\d+\s*(?:[~∼-]\s*\d+\s*)?회|동반\s*(?:\d\s*인|자)?\s*(?:까지\s*)?(?:할인|무료|포함)|무료\s*(?:입장|관람|음료|커피|증정)|1\s*\+\s*1"
 )
+# 쿠폰으로 주는 % 할인·현장할인형 (Ahn 결정 2026-12-01 17:01, docs/data-update.md 14장) — catalog-model.ts 와 같은 식
+# e쿠폰·할인쿠폰·모바일쿠폰처럼 쿠폰을 받아 써야 하는 할인과, 매장 현장에서 바로 깎아 주는 '현장할인'은 피킹률에서 뺍니다.
+# 카드사가 결제 뒤 자동으로 깎는 청구할인과 헷갈리지 않게 원문에 '현장할인'이라고 적힌 것만 봅니다.
+ONSITE_DISCOUNT = re.compile(r"현장\s*(?:즉시\s*)?할인")
+COUPON_FORM = re.compile(r"(?:[eE]\s*-?\s*|전자\s*(?:할인\s*)?|모바일\s*|할인\s*|전용\s*|에누리\s*)쿠폰|쿠폰\s*\d*\s*(?:매|장)|(?:매|장)\s*(?:[eE]\s*-?\s*)?쿠폰|쿠폰\s*(?:발행|발급|지급|제공|다운|등록)")
+# 같은 구절에 '제외'·'청구할인'·'중복 적용'이 있으면 그 혜택의 형태가 아니라 설명이라 판정하지 않습니다.
+CLAUSE_SKIP = re.compile(r"제외|청구\s*할인|중복\s*적용")
+
+
+def coupon_onsite(label=None, note=None, summary=False):
+    """쿠폰형 할인·현장할인형이면 이유 (catalog-model.ts couponOnsite)"""
+    main = label or ""
+    if "쿠폰" in main:
+        return "쿠폰형 할인(e쿠폰 등)"
+    if ONSITE_DISCOUNT.search(main) and not CLAUSE_SKIP.search(main):
+        return "현장할인형"
+    if summary:
+        return None
+    for clause in re.split(r"[/;]", note or ""):
+        if CLAUSE_SKIP.search(clause):
+            continue
+        if COUPON_FORM.search(clause):
+            return "쿠폰형 할인(e쿠폰 등)"
+        if ONSITE_DISCOUNT.search(clause):
+            return "현장할인형"
+    return None
+
+
+AMBIGUOUS_FORM = re.compile(r"(?<!현장\s)(?<!현장)즉시\s*할인|현장\s*(?:적립|리터)")
+
+
+def terms_coupon_onsite(benefit: dict):
+    """정리본 혜택 한 줄이 쿠폰형 할인·현장할인형인지 (이유, 애매한 단서).
+
+    라벨·값에 '쿠폰'이 있거나, 한도·적용처·조건 구절에 'e-쿠폰'·'월 2매 쿠폰'·'현장할인'이 있으면 뺍니다.
+    '즉시할인'(현장 표기 없음)·'현장 적립'·'현장 리터당'은 애매한 단서로만 돌려줍니다. '현장결제'는 결제 채널 조건이라 보지 않습니다.
+    """
+    label = " ".join(str(benefit.get(k) or "") for k in ("label", "value"))
+    clauses = [str(benefit.get(k) or "") for k in ("limits", "place", "group")]
+    clauses += [str(c) for c in benefit.get("conditions") or []]
+    reason = coupon_onsite(label, " / ".join(clauses))
+    if reason:
+        return reason, None
+    hint = next((m.group(0) for t in [label] + clauses for m in [AMBIGUOUS_FORM.search(t)] if m), None)
+    if not hint:
+        hint = next((t for t in [label] + clauses if ONSITE_DISCOUNT.search(t) and CLAUSE_SKIP.search(t)), None)
+    return None, hint
+
+
 FLAT_COUPON_PERCENT = 0  # 쿠폰형 건당 정액은 비율과 관계없이 모두 뺌 (Ahn 결정 2026-12-01 08:17)
 
 
@@ -255,6 +305,13 @@ def apply_verified_rules(cards: list[dict], *, include_plans: bool = True) -> li
             rates = [{**r, **fix["set"]} if pattern.search(r.get("label", "")) else r
                      for r in (card.get("rewardRates") or [])]
             out[by_id[cid]] = {**card, "rewardRates": rates}
+    # 정리본에서 쿠폰형·현장할인형으로 판정한 혜택 줄 (tools/data/coupon_onsite.py가 만듦, Ahn 결정 2026-12-01 17:01).
+    # 같은 이름의 요율·배분 규칙·시나리오에 pickingExclude를 붙입니다. 손 검수로 false(남김)를 적은 줄은 그대로 둡니다.
+    for fix in review.get("termsExclusions", []):
+        cid = fix["card"]
+        if cid not in by_id:
+            continue
+        out[by_id[cid]] = mark_terms_exclusion(out[by_id[cid]], fix["label"], fix["reason"])
     for fix in review.get("plans", []):
         cid = fix["card"]
         if cid not in by_id:
@@ -273,6 +330,29 @@ def apply_verified_rules(cards: list[dict], *, include_plans: bool = True) -> li
                 entry["notes"] = list(plan.get("notes") or []) + list(fix["notes"])
             plans.append(entry)
         out[by_id[cid]] = {**card, "spendingPlans": plans}
+    return out
+
+
+def same_benefit(label: str, name: str) -> bool:
+    """계산 항목 이름이 정리본 혜택 이름에서 나온 것인지 (변환기는 '<이름> 5%'·'<이름> · 전월 30만원'·'<이름> 월 N원'으로 적음)"""
+    return bool(label) and (label == name or label.startswith(name + " "))
+
+
+def mark_terms_exclusion(card: dict, name: str, reason: str) -> dict:
+    """scripts/picking-review.mjs markTermsExclusion 과 같은 동작"""
+    mark = lambda item: {**item, "pickingExclude": reason} if item.get("pickingExclude") is not False else item
+    rates = [mark(r) if same_benefit(r.get("label") or "", name) else r for r in card.get("rewardRates") or []]
+    plans = [{**p, "rules": [mark(r) if same_benefit(r.get("label") or "", name) else r for r in p.get("rules") or []]}
+             for p in card.get("spendingPlans") or []]
+    scenarios = [mark(sc) if sc.get("benefitScope") == name or same_benefit(sc.get("label") or "", name) else sc
+                 for sc in card.get("pickingScenarios") or []]
+    out = dict(card)
+    if card.get("rewardRates") is not None:
+        out["rewardRates"] = rates
+    if card.get("spendingPlans") is not None:
+        out["spendingPlans"] = plans
+    if card.get("pickingScenarios") is not None:
+        out["pickingScenarios"] = scenarios
     return out
 
 
@@ -454,6 +534,9 @@ def picking_exclusion(label=None, scope=None, note=None, override=None, summary=
     # 연 1~2회 부가 혜택은 월간 피킹률이 아닙니다 — 자동납부 영역이어도 뺍니다.
     if ANNUAL_ONLY.search(main) or ANNUAL_ONLY.search(note or ""):
         return "연 1~2회 부가 혜택"
+    form = coupon_onsite(main, note, summary)
+    if form:
+        return form
     if RECURRING.search(main):  # 매달 같은 금액이 청구되는 자동납부 정액은 남김
         return None
     if (not summary and FLAT_FORM_LABEL.search(label or "")) or FLAT_FORM_NOTE.search(note or ""):
@@ -851,6 +934,23 @@ def audit(cards: list[dict], terms: dict, detail: bool):
                         hits.append(label)
                         findings["A8"].append({"id": cid, "name": card["name"], "label": label,
                                                "place": places[0][0][:60]})
+            # 정리본이 쿠폰형 할인(e쿠폰 등)·현장할인형이라고 적은 줄이 계산에 남음 (Ahn 결정 2026-12-01 17:01)
+            #   → tools/data/coupon_onsite.py 로 picking-review.json termsExclusions 를 다시 만듭니다.
+            forms = {}
+            for tb in term_by_id[cid].get("benefits") or []:
+                tl = (tb.get("label") or tb.get("group") or "").strip()
+                if tl:
+                    forms.setdefault(tl, set()).add(terms_coupon_onsite(tb)[0])
+            live = counted + [s.get("benefitScope") or s.get("label") or "" for s in card.get("pickingScenarios") or []
+                              if not scenario_out(s)]
+            for tl, kinds in forms.items():
+                if None in kinds:  # 같은 이름에 일반 줄이 섞이면 판정 불가(리포트의 애매한 사례)
+                    continue
+                for label in live:
+                    if same_benefit(label, tl) and label not in hits:
+                        hits.append(label)
+                        findings["A8"].append({"id": cid, "name": card["name"], "label": label,
+                                               "place": f"정리본 {next(iter(kinds))}"})
         # A10 가맹점·브랜드 공통 제휴 적립(예: BC TOP가맹점 최대 10% TOP포인트)이 혜택·피킹률에 남음
         #     카드 상품이 아니라 가맹점이 회원 전체에게 주는 안내라 넣으면 카드가 10%짜리로 보입니다.
         partner_rx = re.compile(r"TOP\s*가맹점|가맹점\s*공통\s*적립")
@@ -961,7 +1061,7 @@ def summarize(findings, stats, detail: bool) -> str:
         "A5": "A5 (참고) 혜택별 실적이 달라 요율 모델이 일부 영역만 덮는 카드",
         "A6": "A6 (검토 후보) 적립 한도 누락·M포인트 환산·포인트 사용 오인",
         "A7": "A7 (자동 제외) 정액·입장형 혜택을 피킹률에서 뺀 카드 — 외식 지정 브랜드·영화관·입장형·쿠폰형 정액·연 n회",
-        "A8": "A8 정리본 적용처가 정액·입장형인데 계산에 남은 혜택(pickingExclude 누락)",
+        "A8": "A8 정리본 적용처가 정액·입장형이거나 쿠폰형·현장할인형인데 계산에 남은 혜택(pickingExclude 누락)",
         "A9": "A9 '최대 N원' 시나리오가 실적 구간 한도와 어긋남(최고 한도를 최저 구간에 붙임)",
         "A10": "A10 가맹점·브랜드 공통 제휴 적립(BC TOP가맹점 등)이 혜택·피킹률에 남음",
         "A11": "A11 연 1~2회만 제공하는 부가 혜택이 월간 피킹률 계산에 남음(0건 유지)",

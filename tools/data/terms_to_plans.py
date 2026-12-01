@@ -41,7 +41,7 @@ DATA = ROOT / "paymorevent" / "data"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from picking_audit import (RECURRING, apply_verified_rules, best, flat_place, picking_exclusion,  # noqa: E402
-                           picking_options, usage_limit_amount)
+                           picking_options, terms_coupon_onsite, usage_limit_amount)
 from terms_to_rules import load_terms, same_card  # noqa: E402
 from qualification_period import auto_review_reason, explicit_shared_cap  # noqa: E402
 
@@ -388,8 +388,14 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
 def place_exclusion(benefit: dict) -> str | None:
     """적용처가 모두 정액·입장형 업종(아웃백·빕스·영화관·키즈파크 …)이면 피킹률 제외 이유.
     라벨('외식' 등)만으로는 계산이 알 수 없어 규칙에 `pickingExclude`로 남깁니다(2026-12-01 Ahn 결정, data-update.md 14장)."""
+    if picking_exclusion(benefit.get("label")):
+        return None  # 라벨로 이미 빠짐
+    # e쿠폰·할인쿠폰으로 주는 할인, 원문 '현장할인' 혜택 (Ahn 결정 2026-12-01 17:01)
+    form, _ = terms_coupon_onsite(benefit)
+    if form:
+        return f"정리본 {form}"
     place = str(benefit.get("place") or "").strip()
-    if not place or picking_exclusion(benefit.get("label")) or not flat_place(place):
+    if not place or not flat_place(place):
         return None
     return f"적용처 {place[:40]} — 정액·입장형 업종"
 

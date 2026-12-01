@@ -31,7 +31,7 @@ const pick = (record, fields) => Object.fromEntries(fields.filter(field => recor
 const withoutProse = record => Object.fromEntries(Object.entries(record).filter(([field]) => !PROSE_FIELDS.has(field)));
 // 정액·입장형 제외(lib/catalog-model.ts pickingExclusion)는 요율 note의 '연 n회'·'N원 ÷ 최소 결제'·적용처를 읽습니다.
 // 목록과 상세가 같은 피킹률을 내도록 그런 단서가 있는 note만 남깁니다(판정보다 넓은 단서).
-const FLAT_NOTE_HINT = /÷|결제\s*가정|연\s*\d+\s*회|동반|무료|1\s*\+\s*1|패밀리|아웃백|빕스|VIPS|애슐리|CJ|플레이스|매드포갈릭|온더보더|계절밥상|TGI|베니건스|토니로마스|레스토랑|뷔페|다이닝|영화|극장|CGV|메가|시네마|씨네|전시|키즈|아쿠아|수족관|키자니아|찜질|사우나/i;
+const FLAT_NOTE_HINT = /÷|쿠폰|현장|결제\s*가정|연\s*\d+\s*회|동반|무료|1\s*\+\s*1|패밀리|아웃백|빕스|VIPS|애슐리|CJ|플레이스|매드포갈릭|온더보더|계절밥상|TGI|베니건스|토니로마스|레스토랑|뷔페|다이닝|영화|극장|CGV|메가|시네마|씨네|전시|키즈|아쿠아|수족관|키자니아|찜질|사우나/i;
 
 // The filters only compare spend/benefit verdicts. Sources and notes are shown
 // in the detail page's eligibility table, which uses the full card.

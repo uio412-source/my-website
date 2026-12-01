@@ -127,7 +127,8 @@ class FlatBenefitExclusionTest(unittest.TestCase):
 
         def ts_regex(name):
             return re.search(rf"const {name}=/(.+?)/[a-z]*;\n", ts).group(1)
-        for name in ("NICHE_PICKING", "FLAT_PLACE", "GENERIC_AREA", "ANNUAL_ONLY", "FLAT_FORM_LABEL", "FLAT_FORM_NOTE", "RECURRING", "RATE_WORDS"):
+        for name in ("NICHE_PICKING", "FLAT_PLACE", "GENERIC_AREA", "ANNUAL_ONLY", "FLAT_FORM_LABEL", "FLAT_FORM_NOTE", "RECURRING", "RATE_WORDS",
+                     "ONSITE_DISCOUNT", "COUPON_FORM", "CLAUSE_SKIP"):
             self.assertEqual(ts_regex(name).replace("\\/", "/"), getattr(pa, name).pattern, name)
         self.assertIn(f"FLAT_COUPON_PERCENT={pa.FLAT_COUPON_PERCENT};", ts)
 
@@ -239,3 +240,46 @@ class MonthlyFlatNotCouponTest(unittest.TestCase):
         from terms_to_plans import min_payment
         self.assertIsNone(min_payment({"conditions": ["전월 50만원 이상"], "limits": "월 3회"}))
         self.assertEqual(min_payment({"limits": "건당 2만원 이상", "conditions": ["전월 30만원 이상"]}), 20_000)
+
+
+class CouponOnsiteTest(unittest.TestCase):
+    """쿠폰으로 주는 % 할인·현장할인형 제외 (Ahn 결정 2026-12-01 17:01)"""
+
+    def test_text_rules(self):
+        from picking_audit import picking_exclusion
+        self.assertEqual(picking_exclusion("e-쿠폰 5%"), "쿠폰형 할인(e쿠폰 등)")
+        self.assertEqual(picking_exclusion("신세계백화점 5%", note="이용실적에 따라 전자할인쿠폰 월 2~5매 / 정상가 상품만"), "쿠폰형 할인(e쿠폰 등)")
+        self.assertEqual(picking_exclusion("CU 10%", note=" / 현장할인, 국군의날 30%"), "현장할인형")
+        self.assertEqual(picking_exclusion("메가박스 현장할인 30%"), "정액·입장형 업종")  # 업종 판정이 먼저
+        # 청구할인과 함께 적힌 설명, '제외' 문장 속 쿠폰, 결제 채널 '현장결제'는 빼지 않음
+        self.assertIsNone(picking_exclusion("갤러리아", note="갤러리아 현장할인과 중복 적용(현장할인 적용 후 금액의 5% 청구할인)"))
+        self.assertIsNone(picking_exclusion("한 주만 2% 구간", note="백화점 e-쿠폰·영화 정액할인은 대표 피킹률에서 제외"))
+        self.assertIsNone(picking_exclusion("편의점", note="편의점 오프라인 현장결제 5%, 건당 1만원 이상"))
+        self.assertIsNone(picking_exclusion("NH pay 국내 온라인", note="상품권(모바일상품권/쿠폰 포함) 구매는 적립 제외"))
+
+    def test_terms_line(self):
+        from picking_audit import terms_coupon_onsite
+        lotte = {"label": "롯데백화점", "value": "5%", "valueType": "할인", "place": "롯데백화점 전점",
+                 "conditions": ["쿠폰 발행월 직전 6개월간 롯데백화점 30만원 이상 이용 회원"], "limits": "월 2매 e-쿠폰"}
+        self.assertEqual(terms_coupon_onsite(lotte)[0], "쿠폰형 할인(e쿠폰 등)")
+        self.assertEqual(terms_coupon_onsite({"label": "헤어살롱", "value": "15~20%", "limits": "현장할인"})[0], "현장할인형")
+        reason, hint = terms_coupon_onsite({"label": "AK플라자", "value": "5%", "limits": "즉시할인"})
+        self.assertIsNone(reason)
+        self.assertEqual(hint, "즉시할인")
+        self.assertIsNone(terms_coupon_onsite({"label": "KT멤버십", "value": "할인",
+                                               "conditions": ["쿠폰 및 결제를 동반하지 않는 할인 제외"]})[0])
+
+    def test_terms_exclusion_marks_items(self):
+        from picking_audit import mark_terms_exclusion
+        card = {"rewardModelComplete": True, "rewardRates": [
+            {"label": "롯데백화점", "verified": True, "spendUnit": 100, "rewardUnits": 5, "unitValue": 1, "minimumSpend": 0,
+             "monthlyCapValue": None, "rewardUnit": "원"}]}
+        self.assertAlmostEqual(picking_options(card)[0]["value"], 5.0)
+        self.assertEqual(picking_options(mark_terms_exclusion(card, "롯데백화점", "정리본 쿠폰형 할인(e쿠폰 등)")), [])
+        kept = {**card, "rewardRates": [{**card["rewardRates"][0], "pickingExclude": False}]}
+        self.assertEqual(len(picking_options(mark_terms_exclusion(kept, "롯데백화점", "x"))), 1)
+
+    def test_converter_marks_rule(self):
+        from terms_to_plans import place_exclusion
+        self.assertEqual(place_exclusion({"label": "롯데백화점", "value": "5%", "limits": "월 2매 e-쿠폰"}),
+                         "정리본 쿠폰형 할인(e쿠폰 등)")
