@@ -2832,6 +2832,2432 @@
       "spendingPlans": [],
       "pickingScenarios": [],
       "rewardRates": []
+    },
+    "shinhan-201711100001": {
+      "pickingScenarios": [],
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 30만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shared",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "daiso",
+              "label": "다이소 30%",
+              "ratePercent": 30,
+              "monthlyCap": 15000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188413_2207.html"
+            },
+            {
+              "id": "movie",
+              "label": "영화 20%",
+              "ratePercent": 20,
+              "monthlyCap": 7000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188413_2207.html"
+            },
+            {
+              "id": "cvs",
+              "label": "편의점 10%",
+              "ratePercent": 10,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188413_2207.html"
+            },
+            {
+              "id": "coffee",
+              "label": "커피 10%",
+              "ratePercent": 10,
+              "monthlyCap": 7000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188413_2207.html"
+            },
+            {
+              "id": "bakery",
+              "label": "베이커리 10%",
+              "ratePercent": 10,
+              "monthlyCap": 7000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188413_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188413_2207.html",
+          "notes": [
+            "영역별 월 한도(다이소 1.5만·영화 7천·편의점 5천·커피 7천·베이커리 7천)와 별도로 통합할인한도(30만 1만/70만 2만/150만 4만)가 함께 적용됩니다.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 70만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 700000,
+          "budget": 700000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shared",
+              "cap": 20000
+            }
+          ],
+          "rules": [
+            {
+              "id": "daiso",
+              "label": "다이소 30%",
+              "ratePercent": 30,
+              "monthlyCap": 15000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188413_2207.html"
+            },
+            {
+              "id": "movie",
+              "label": "영화 20%",
+              "ratePercent": 20,
+              "monthlyCap": 7000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188413_2207.html"
+            },
+            {
+              "id": "cvs",
+              "label": "편의점 10%",
+              "ratePercent": 10,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188413_2207.html"
+            },
+            {
+              "id": "coffee",
+              "label": "커피 10%",
+              "ratePercent": 10,
+              "monthlyCap": 7000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188413_2207.html"
+            },
+            {
+              "id": "bakery",
+              "label": "베이커리 10%",
+              "ratePercent": 10,
+              "monthlyCap": 7000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188413_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188413_2207.html",
+          "notes": [
+            "영역별 월 한도(다이소 1.5만·영화 7천·편의점 5천·커피 7천·베이커리 7천)와 별도로 통합할인한도(30만 1만/70만 2만/150만 4만)가 함께 적용됩니다.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 150만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 1500000,
+          "budget": 1500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shared",
+              "cap": 40000
+            }
+          ],
+          "rules": [
+            {
+              "id": "daiso",
+              "label": "다이소 30%",
+              "ratePercent": 30,
+              "monthlyCap": 15000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188413_2207.html"
+            },
+            {
+              "id": "movie",
+              "label": "영화 20%",
+              "ratePercent": 20,
+              "monthlyCap": 7000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188413_2207.html"
+            },
+            {
+              "id": "cvs",
+              "label": "편의점 10%",
+              "ratePercent": 10,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188413_2207.html"
+            },
+            {
+              "id": "coffee",
+              "label": "커피 10%",
+              "ratePercent": 10,
+              "monthlyCap": 7000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188413_2207.html"
+            },
+            {
+              "id": "bakery",
+              "label": "베이커리 10%",
+              "ratePercent": 10,
+              "monthlyCap": 7000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188413_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188413_2207.html",
+          "notes": [
+            "영역별 월 한도(다이소 1.5만·영화 7천·편의점 5천·커피 7천·베이커리 7천)와 별도로 통합할인한도(30만 1만/70만 2만/150만 4만)가 함께 적용됩니다.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        }
+      ]
+    },
+    "shinhan-201804090001": {
+      "pickingScenarios": [],
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 30만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shared",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "ridi",
+              "label": "리디 20%",
+              "ratePercent": 20,
+              "monthlyCap": 20000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188437_2207.html"
+            },
+            {
+              "id": "coffee",
+              "label": "커피 20%",
+              "ratePercent": 20,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188437_2207.html"
+            },
+            {
+              "id": "spa",
+              "label": "SPA 10%",
+              "ratePercent": 10,
+              "monthlyCap": 15000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188437_2207.html"
+            },
+            {
+              "id": "hb",
+              "label": "H&B 10%",
+              "ratePercent": 10,
+              "monthlyCap": 15000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188437_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188437_2207.html",
+          "notes": [
+            "리디 20%(월 2만)·쇼핑·커피 할인은 모두 통합할인한도(30만 1만/60만 2만/90만 3만/120만 4만) 안에서 제공됩니다. 영화 정액 할인은 피킹률에서 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 60만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 600000,
+          "budget": 600000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shared",
+              "cap": 20000
+            }
+          ],
+          "rules": [
+            {
+              "id": "ridi",
+              "label": "리디 20%",
+              "ratePercent": 20,
+              "monthlyCap": 20000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188437_2207.html"
+            },
+            {
+              "id": "coffee",
+              "label": "커피 20%",
+              "ratePercent": 20,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188437_2207.html"
+            },
+            {
+              "id": "spa",
+              "label": "SPA 10%",
+              "ratePercent": 10,
+              "monthlyCap": 15000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188437_2207.html"
+            },
+            {
+              "id": "hb",
+              "label": "H&B 10%",
+              "ratePercent": 10,
+              "monthlyCap": 15000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188437_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188437_2207.html",
+          "notes": [
+            "리디 20%(월 2만)·쇼핑·커피 할인은 모두 통합할인한도(30만 1만/60만 2만/90만 3만/120만 4만) 안에서 제공됩니다. 영화 정액 할인은 피킹률에서 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 90만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 900000,
+          "budget": 900000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shared",
+              "cap": 30000
+            }
+          ],
+          "rules": [
+            {
+              "id": "ridi",
+              "label": "리디 20%",
+              "ratePercent": 20,
+              "monthlyCap": 20000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188437_2207.html"
+            },
+            {
+              "id": "coffee",
+              "label": "커피 20%",
+              "ratePercent": 20,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188437_2207.html"
+            },
+            {
+              "id": "spa",
+              "label": "SPA 10%",
+              "ratePercent": 10,
+              "monthlyCap": 15000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188437_2207.html"
+            },
+            {
+              "id": "hb",
+              "label": "H&B 10%",
+              "ratePercent": 10,
+              "monthlyCap": 15000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188437_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188437_2207.html",
+          "notes": [
+            "리디 20%(월 2만)·쇼핑·커피 할인은 모두 통합할인한도(30만 1만/60만 2만/90만 3만/120만 4만) 안에서 제공됩니다. 영화 정액 할인은 피킹률에서 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 120만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 1200000,
+          "budget": 1200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shared",
+              "cap": 40000
+            }
+          ],
+          "rules": [
+            {
+              "id": "ridi",
+              "label": "리디 20%",
+              "ratePercent": 20,
+              "monthlyCap": 20000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188437_2207.html"
+            },
+            {
+              "id": "coffee",
+              "label": "커피 20%",
+              "ratePercent": 20,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188437_2207.html"
+            },
+            {
+              "id": "spa",
+              "label": "SPA 10%",
+              "ratePercent": 10,
+              "monthlyCap": 15000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188437_2207.html"
+            },
+            {
+              "id": "hb",
+              "label": "H&B 10%",
+              "ratePercent": 10,
+              "monthlyCap": 15000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188437_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188437_2207.html",
+          "notes": [
+            "리디 20%(월 2만)·쇼핑·커피 할인은 모두 통합할인한도(30만 1만/60만 2만/90만 3만/120만 4만) 안에서 제공됩니다. 영화 정액 할인은 피킹률에서 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        }
+      ]
+    },
+    "shinhan-202102250001": {
+      "pickingScenarios": [],
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 50만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "dept",
+              "label": "신세계백화점 5%",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            },
+            {
+              "id": "emart",
+              "label": "이마트 5%(월2회·회 5천)",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            },
+            {
+              "id": "coffee",
+              "label": "커피 5%(월10회·회 1천)",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            },
+            {
+              "id": "book",
+              "label": "온라인서점 5%(월2회·회 3천)",
+              "ratePercent": 5,
+              "monthlyCap": 6000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            },
+            {
+              "id": "oil",
+              "label": "주유 5%(월2회·회 5천)",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            },
+            {
+              "id": "srt",
+              "label": "SRT 3%(월 5만원 요금까지)",
+              "ratePercent": 3,
+              "monthlyCap": 1500,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            },
+            {
+              "id": "bus",
+              "label": "버스·지하철 3%(월 5만원 요금까지)",
+              "ratePercent": 3,
+              "monthlyCap": 1500,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html",
+          "notes": [
+            "백화점 5%(50만 1만/100만 2만/150만 3만)와 생활 5% 통합(50만 1만/100만 1.5만/150만 2만)은 각각 한도가 있습니다. 테마파크(연 3회), 영화 정액, 해외 캐시백(연 1천만원 조건)은 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 100만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 15000
+            }
+          ],
+          "rules": [
+            {
+              "id": "dept",
+              "label": "신세계백화점 5%",
+              "ratePercent": 5,
+              "monthlyCap": 20000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            },
+            {
+              "id": "emart",
+              "label": "이마트 5%(월2회·회 5천)",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            },
+            {
+              "id": "coffee",
+              "label": "커피 5%(월10회·회 1천)",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            },
+            {
+              "id": "book",
+              "label": "온라인서점 5%(월2회·회 3천)",
+              "ratePercent": 5,
+              "monthlyCap": 6000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            },
+            {
+              "id": "oil",
+              "label": "주유 5%(월2회·회 5천)",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            },
+            {
+              "id": "srt",
+              "label": "SRT 3%(월 5만원 요금까지)",
+              "ratePercent": 3,
+              "monthlyCap": 1500,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            },
+            {
+              "id": "bus",
+              "label": "버스·지하철 3%(월 5만원 요금까지)",
+              "ratePercent": 3,
+              "monthlyCap": 1500,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html",
+          "notes": [
+            "백화점 5%(50만 1만/100만 2만/150만 3만)와 생활 5% 통합(50만 1만/100만 1.5만/150만 2만)은 각각 한도가 있습니다. 테마파크(연 3회), 영화 정액, 해외 캐시백(연 1천만원 조건)은 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 150만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 1500000,
+          "budget": 1500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 20000
+            }
+          ],
+          "rules": [
+            {
+              "id": "dept",
+              "label": "신세계백화점 5%",
+              "ratePercent": 5,
+              "monthlyCap": 30000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            },
+            {
+              "id": "emart",
+              "label": "이마트 5%(월2회·회 5천)",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            },
+            {
+              "id": "coffee",
+              "label": "커피 5%(월10회·회 1천)",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            },
+            {
+              "id": "book",
+              "label": "온라인서점 5%(월2회·회 3천)",
+              "ratePercent": 5,
+              "monthlyCap": 6000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            },
+            {
+              "id": "oil",
+              "label": "주유 5%(월2회·회 5천)",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            },
+            {
+              "id": "srt",
+              "label": "SRT 3%(월 5만원 요금까지)",
+              "ratePercent": 3,
+              "monthlyCap": 1500,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            },
+            {
+              "id": "bus",
+              "label": "버스·지하철 3%(월 5만원 요금까지)",
+              "ratePercent": 3,
+              "monthlyCap": 1500,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200588_2207.html",
+          "notes": [
+            "백화점 5%(50만 1만/100만 2만/150만 3만)와 생활 5% 통합(50만 1만/100만 1.5만/150만 2만)은 각각 한도가 있습니다. 테마파크(연 3회), 영화 정액, 해외 캐시백(연 1천만원 조건)은 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        }
+      ]
+    },
+    "shinhan-201405080001": {
+      "pickingScenarios": [],
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 30만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shared",
+              "cap": 5000
+            }
+          ],
+          "rules": [
+            {
+              "id": "food",
+              "label": "요식 5%(건당 1천·월5회)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1188362_2206.html"
+            },
+            {
+              "id": "transit",
+              "label": "대중교통 5%(월 5천)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1188362_2206.html"
+            },
+            {
+              "id": "hs",
+              "label": "홈쇼핑 5%(월2회·회 2,500)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1188362_2206.html"
+            },
+            {
+              "id": "abroad",
+              "label": "해외 5%(월2회·회 2,500)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1188362_2206.html"
+            },
+            {
+              "id": "pt",
+              "label": "마이신한포인트 적립",
+              "ratePercent": 0.2,
+              "monthlyCap": null,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1188362_2206.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1188362_2206.html",
+          "notes": [
+            "할인은 통합할인한도(30만 5천/60만 1만/100만 2만) 안에서 제공됩니다. 기본 0.2% + 특별 0.3%(3개월 연속 50만원 이상 조건, 50만원 이상 구간에서만 반영).",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 60만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 600000,
+          "budget": 600000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shared",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "food",
+              "label": "요식 5%(건당 1천·월5회)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1188362_2206.html"
+            },
+            {
+              "id": "transit",
+              "label": "대중교통 5%(월 5천)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1188362_2206.html"
+            },
+            {
+              "id": "hs",
+              "label": "홈쇼핑 5%(월2회·회 2,500)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1188362_2206.html"
+            },
+            {
+              "id": "abroad",
+              "label": "해외 5%(월2회·회 2,500)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1188362_2206.html"
+            },
+            {
+              "id": "pt",
+              "label": "마이신한포인트 적립",
+              "ratePercent": 0.5,
+              "monthlyCap": null,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1188362_2206.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1188362_2206.html",
+          "notes": [
+            "할인은 통합할인한도(30만 5천/60만 1만/100만 2만) 안에서 제공됩니다. 기본 0.2% + 특별 0.3%(3개월 연속 50만원 이상 조건, 50만원 이상 구간에서만 반영).",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 100만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shared",
+              "cap": 20000
+            }
+          ],
+          "rules": [
+            {
+              "id": "food",
+              "label": "요식 5%(건당 1천·월5회)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1188362_2206.html"
+            },
+            {
+              "id": "transit",
+              "label": "대중교통 5%(월 5천)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1188362_2206.html"
+            },
+            {
+              "id": "hs",
+              "label": "홈쇼핑 5%(월2회·회 2,500)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1188362_2206.html"
+            },
+            {
+              "id": "abroad",
+              "label": "해외 5%(월2회·회 2,500)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1188362_2206.html"
+            },
+            {
+              "id": "pt",
+              "label": "마이신한포인트 적립",
+              "ratePercent": 0.5,
+              "monthlyCap": null,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1188362_2206.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1188362_2206.html",
+          "notes": [
+            "할인은 통합할인한도(30만 5천/60만 1만/100만 2만) 안에서 제공됩니다. 기본 0.2% + 특별 0.3%(3개월 연속 50만원 이상 조건, 50만원 이상 구간에서만 반영).",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        }
+      ]
+    },
+    "shinhan-202210270005": {
+      "pickingScenarios": [],
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 30만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shared",
+              "cap": 5000
+            }
+          ],
+          "rules": [
+            {
+              "id": "food",
+              "label": "요식 5%(건당 1천·월5회)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1219453_2206.html"
+            },
+            {
+              "id": "transit",
+              "label": "대중교통 5%(월 5천)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1219453_2206.html"
+            },
+            {
+              "id": "hs",
+              "label": "홈쇼핑 5%(월2회·회 2,500)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1219453_2206.html"
+            },
+            {
+              "id": "pt",
+              "label": "마이신한포인트 적립",
+              "ratePercent": 0.2,
+              "monthlyCap": null,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1219453_2206.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1219453_2206.html",
+          "notes": [
+            "S-Line 체크와 같은 구조이나 해외 할인이 없습니다. 통합할인한도 30만 5천/60만 1만/100만 2만. 특별 0.3%는 S-Line과 같은 연속 실적 조건으로 50만원 이상 구간에서만 반영.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 60만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 600000,
+          "budget": 600000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shared",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "food",
+              "label": "요식 5%(건당 1천·월5회)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1219453_2206.html"
+            },
+            {
+              "id": "transit",
+              "label": "대중교통 5%(월 5천)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1219453_2206.html"
+            },
+            {
+              "id": "hs",
+              "label": "홈쇼핑 5%(월2회·회 2,500)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1219453_2206.html"
+            },
+            {
+              "id": "pt",
+              "label": "마이신한포인트 적립",
+              "ratePercent": 0.5,
+              "monthlyCap": null,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1219453_2206.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1219453_2206.html",
+          "notes": [
+            "S-Line 체크와 같은 구조이나 해외 할인이 없습니다. 통합할인한도 30만 5천/60만 1만/100만 2만. 특별 0.3%는 S-Line과 같은 연속 실적 조건으로 50만원 이상 구간에서만 반영.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 100만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shared",
+              "cap": 20000
+            }
+          ],
+          "rules": [
+            {
+              "id": "food",
+              "label": "요식 5%(건당 1천·월5회)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1219453_2206.html"
+            },
+            {
+              "id": "transit",
+              "label": "대중교통 5%(월 5천)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1219453_2206.html"
+            },
+            {
+              "id": "hs",
+              "label": "홈쇼핑 5%(월2회·회 2,500)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1219453_2206.html"
+            },
+            {
+              "id": "pt",
+              "label": "마이신한포인트 적립",
+              "ratePercent": 0.5,
+              "monthlyCap": null,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1219453_2206.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1219453_2206.html",
+          "notes": [
+            "S-Line 체크와 같은 구조이나 해외 할인이 없습니다. 통합할인한도 30만 5천/60만 1만/100만 2만. 특별 0.3%는 S-Line과 같은 연속 실적 조건으로 50만원 이상 구간에서만 반영.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        }
+      ]
+    },
+    "shinhan-202401040001": {
+      "pickingScenarios": [],
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 30만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shared",
+              "cap": 7000
+            }
+          ],
+          "rules": [
+            {
+              "id": "transit",
+              "label": "대중교통 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1225543_2207.html"
+            },
+            {
+              "id": "pay",
+              "label": "간편결제 5%(건당 2만원 이상)",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1225543_2207.html"
+            },
+            {
+              "id": "life",
+              "label": "생활 5%(건당 2만원 이상)",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1225543_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1225543_2207.html",
+          "notes": [
+            "대중교통·간편결제·생활 할인은 통합할인한도(30만 7천/60만 1.5만) 안에서 제공됩니다. K-패스 환급은 정부 사업이라 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 60만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 600000,
+          "budget": 600000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shared",
+              "cap": 15000
+            }
+          ],
+          "rules": [
+            {
+              "id": "transit",
+              "label": "대중교통 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1225543_2207.html"
+            },
+            {
+              "id": "pay",
+              "label": "간편결제 5%(건당 2만원 이상)",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1225543_2207.html"
+            },
+            {
+              "id": "life",
+              "label": "생활 5%(건당 2만원 이상)",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shared"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1225543_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1225543_2207.html",
+          "notes": [
+            "대중교통·간편결제·생활 할인은 통합할인한도(30만 7천/60만 1.5만) 안에서 제공됩니다. K-패스 환급은 정부 사업이라 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        }
+      ]
+    },
+    "shinhan-202507040001": {
+      "pickingScenarios": [],
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 50만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "ess",
+              "label": "사업 필수 경비 5%",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "note": "필수 경비 결제액 전체가 전월 실적에서 제외",
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1234666_2207.html"
+            },
+            {
+              "id": "npay",
+              "label": "Npay 온라인 간편결제 1.5%",
+              "ratePercent": 1.5,
+              "monthlyCap": null,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1234666_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1234666_2207.html",
+          "notes": [
+            "사업 필수 경비 5%는 통합 적립한도(50만 1만/100만 2만/150만 3만P)가 있고, 해당 결제액은 전월 실적에서 빠집니다. Npay 온라인 1.5%는 한도 없음.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 100만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "ess",
+              "label": "사업 필수 경비 5%",
+              "ratePercent": 5,
+              "monthlyCap": 20000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "note": "필수 경비 결제액 전체가 전월 실적에서 제외",
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1234666_2207.html"
+            },
+            {
+              "id": "npay",
+              "label": "Npay 온라인 간편결제 1.5%",
+              "ratePercent": 1.5,
+              "monthlyCap": null,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1234666_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1234666_2207.html",
+          "notes": [
+            "사업 필수 경비 5%는 통합 적립한도(50만 1만/100만 2만/150만 3만P)가 있고, 해당 결제액은 전월 실적에서 빠집니다. Npay 온라인 1.5%는 한도 없음.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 150만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 1500000,
+          "budget": 1500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "ess",
+              "label": "사업 필수 경비 5%",
+              "ratePercent": 5,
+              "monthlyCap": 30000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "note": "필수 경비 결제액 전체가 전월 실적에서 제외",
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1234666_2207.html"
+            },
+            {
+              "id": "npay",
+              "label": "Npay 온라인 간편결제 1.5%",
+              "ratePercent": 1.5,
+              "monthlyCap": null,
+              "groupIds": [],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1234666_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1234666_2207.html",
+          "notes": [
+            "사업 필수 경비 5%는 통합 적립한도(50만 1만/100만 2만/150만 3만P)가 있고, 해당 결제액은 전월 실적에서 빠집니다. Npay 온라인 1.5%는 한도 없음.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        }
+      ]
+    },
+    "shinhan-201802280001": {
+      "pickingScenarios": [],
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 50만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "pt",
+              "cap": 50000
+            }
+          ],
+          "rules": [
+            {
+              "id": "biz",
+              "label": "사업성 경비 적립(영역별 이용금액 상한 합계 85만원)",
+              "ratePercent": 2.0,
+              "monthlyCap": 17000,
+              "groupIds": [
+                "pt"
+              ],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188471_2207.html"
+            },
+            {
+              "id": "gen",
+              "label": "일반 가맹점 0.15%",
+              "ratePercent": 0.15,
+              "monthlyCap": null,
+              "groupIds": [
+                "pt"
+              ],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188471_2207.html"
+            },
+            {
+              "id": "hosp",
+              "label": "병원·약국 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188471_2207.html"
+            },
+            {
+              "id": "transit",
+              "label": "대중교통 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188471_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188471_2207.html",
+          "notes": [
+            "사업성 경비 적립률은 전월 50만/100만/150만 구간에 2%/3.5%/5%이며 영역별 월 이용금액 상한(할인점 15만, 전자상거래·통신·손보·세무 각 10만, 나머지 각 5만)이 있습니다. A+B 월 5만P.",
+            "보너스 C(가맹점 대금 신한은행 입금 시 10%)는 별도 계좌 조건이라 제외. 주유 리터당 할인은 기준 유가 미정으로 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 100만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "pt",
+              "cap": 50000
+            }
+          ],
+          "rules": [
+            {
+              "id": "biz",
+              "label": "사업성 경비 적립(영역별 이용금액 상한 합계 85만원)",
+              "ratePercent": 3.5,
+              "monthlyCap": 29750,
+              "groupIds": [
+                "pt"
+              ],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188471_2207.html"
+            },
+            {
+              "id": "gen",
+              "label": "일반 가맹점 0.15%",
+              "ratePercent": 0.15,
+              "monthlyCap": null,
+              "groupIds": [
+                "pt"
+              ],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188471_2207.html"
+            },
+            {
+              "id": "hosp",
+              "label": "병원·약국 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188471_2207.html"
+            },
+            {
+              "id": "transit",
+              "label": "대중교통 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188471_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188471_2207.html",
+          "notes": [
+            "사업성 경비 적립률은 전월 50만/100만/150만 구간에 2%/3.5%/5%이며 영역별 월 이용금액 상한(할인점 15만, 전자상거래·통신·손보·세무 각 10만, 나머지 각 5만)이 있습니다. A+B 월 5만P.",
+            "보너스 C(가맹점 대금 신한은행 입금 시 10%)는 별도 계좌 조건이라 제외. 주유 리터당 할인은 기준 유가 미정으로 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 150만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 1500000,
+          "budget": 1500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "pt",
+              "cap": 50000
+            }
+          ],
+          "rules": [
+            {
+              "id": "biz",
+              "label": "사업성 경비 적립(영역별 이용금액 상한 합계 85만원)",
+              "ratePercent": 5.0,
+              "monthlyCap": 42500,
+              "groupIds": [
+                "pt"
+              ],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188471_2207.html"
+            },
+            {
+              "id": "gen",
+              "label": "일반 가맹점 0.15%",
+              "ratePercent": 0.15,
+              "monthlyCap": null,
+              "groupIds": [
+                "pt"
+              ],
+              "spendExcluded": false,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188471_2207.html"
+            },
+            {
+              "id": "hosp",
+              "label": "병원·약국 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188471_2207.html"
+            },
+            {
+              "id": "transit",
+              "label": "대중교통 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188471_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188471_2207.html",
+          "notes": [
+            "사업성 경비 적립률은 전월 50만/100만/150만 구간에 2%/3.5%/5%이며 영역별 월 이용금액 상한(할인점 15만, 전자상거래·통신·손보·세무 각 10만, 나머지 각 5만)이 있습니다. A+B 월 5만P.",
+            "보너스 C(가맹점 대금 신한은행 입금 시 10%)는 별도 계좌 조건이라 제외. 주유 리터당 할인은 기준 유가 미정으로 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        }
+      ]
+    },
+    "shinhan-202410040001": {
+      "pickingScenarios": [],
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 20만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 200000,
+          "budget": 200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "on",
+              "label": "온라인 5%(건당 1천)",
+              "ratePercent": 5,
+              "monthlyCap": 3000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1230302_2206.html"
+            },
+            {
+              "id": "off",
+              "label": "오프라인 5%(건당 1천)",
+              "ratePercent": 5,
+              "monthlyCap": 3000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1230302_2206.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1230302_2206.html",
+          "notes": [
+            "온·오프라인 5%는 각각 20만 3천/40만 4천/60만 5천 한도, 건당 1천원까지.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 40만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 400000,
+          "budget": 400000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "on",
+              "label": "온라인 5%(건당 1천)",
+              "ratePercent": 5,
+              "monthlyCap": 4000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1230302_2206.html"
+            },
+            {
+              "id": "off",
+              "label": "오프라인 5%(건당 1천)",
+              "ratePercent": 5,
+              "monthlyCap": 4000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1230302_2206.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1230302_2206.html",
+          "notes": [
+            "온·오프라인 5%는 각각 20만 3천/40만 4천/60만 5천 한도, 건당 1천원까지.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 60만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 600000,
+          "budget": 600000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "on",
+              "label": "온라인 5%(건당 1천)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1230302_2206.html"
+            },
+            {
+              "id": "off",
+              "label": "오프라인 5%(건당 1천)",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1230302_2206.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1230302_2206.html",
+          "notes": [
+            "온·오프라인 5%는 각각 20만 3천/40만 4천/60만 5천 한도, 건당 1천원까지.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        }
+      ]
+    },
+    "shinhan-202404220001": {
+      "pickingScenarios": [],
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 40만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 400000,
+          "budget": 400000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "ak",
+              "label": "AK PLAZA·디지털AK플라자 7%",
+              "ratePercent": 7,
+              "monthlyCap": 20000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html"
+            },
+            {
+              "id": "mart",
+              "label": "할인점 5%",
+              "ratePercent": 5,
+              "monthlyCap": 12000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html"
+            },
+            {
+              "id": "hs",
+              "label": "홈쇼핑 5%",
+              "ratePercent": 5,
+              "monthlyCap": 12000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html"
+            },
+            {
+              "id": "deliv",
+              "label": "배달앱 5%",
+              "ratePercent": 5,
+              "monthlyCap": 12000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html"
+            },
+            {
+              "id": "oil",
+              "label": "주유 5%",
+              "ratePercent": 5,
+              "monthlyCap": 12000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html"
+            },
+            {
+              "id": "transit",
+              "label": "대중교통 5%",
+              "ratePercent": 5,
+              "monthlyCap": 3000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html",
+          "notes": [
+            "AK 7%(40만 2만/80만 3만/120만 6만), 생활 통합(1만/1.5만/2만, 영역별 월4회·회 3천), 대중교통(3천/5천/7천) 한도가 각각 있습니다. AK멤버스 마일리지는 제휴사 제공이라 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 80만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 800000,
+          "budget": 800000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 15000
+            }
+          ],
+          "rules": [
+            {
+              "id": "ak",
+              "label": "AK PLAZA·디지털AK플라자 7%",
+              "ratePercent": 7,
+              "monthlyCap": 30000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html"
+            },
+            {
+              "id": "mart",
+              "label": "할인점 5%",
+              "ratePercent": 5,
+              "monthlyCap": 12000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html"
+            },
+            {
+              "id": "hs",
+              "label": "홈쇼핑 5%",
+              "ratePercent": 5,
+              "monthlyCap": 12000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html"
+            },
+            {
+              "id": "deliv",
+              "label": "배달앱 5%",
+              "ratePercent": 5,
+              "monthlyCap": 12000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html"
+            },
+            {
+              "id": "oil",
+              "label": "주유 5%",
+              "ratePercent": 5,
+              "monthlyCap": 12000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html"
+            },
+            {
+              "id": "transit",
+              "label": "대중교통 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html",
+          "notes": [
+            "AK 7%(40만 2만/80만 3만/120만 6만), 생활 통합(1만/1.5만/2만, 영역별 월4회·회 3천), 대중교통(3천/5천/7천) 한도가 각각 있습니다. AK멤버스 마일리지는 제휴사 제공이라 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 120만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 1200000,
+          "budget": 1200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 20000
+            }
+          ],
+          "rules": [
+            {
+              "id": "ak",
+              "label": "AK PLAZA·디지털AK플라자 7%",
+              "ratePercent": 7,
+              "monthlyCap": 60000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html"
+            },
+            {
+              "id": "mart",
+              "label": "할인점 5%",
+              "ratePercent": 5,
+              "monthlyCap": 12000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html"
+            },
+            {
+              "id": "hs",
+              "label": "홈쇼핑 5%",
+              "ratePercent": 5,
+              "monthlyCap": 12000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html"
+            },
+            {
+              "id": "deliv",
+              "label": "배달앱 5%",
+              "ratePercent": 5,
+              "monthlyCap": 12000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html"
+            },
+            {
+              "id": "oil",
+              "label": "주유 5%",
+              "ratePercent": 5,
+              "monthlyCap": 12000,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html"
+            },
+            {
+              "id": "transit",
+              "label": "대중교통 5%",
+              "ratePercent": 5,
+              "monthlyCap": 7000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227109_2207.html",
+          "notes": [
+            "AK 7%(40만 2만/80만 3만/120만 6만), 생활 통합(1만/1.5만/2만, 영역별 월4회·회 3천), 대중교통(3천/5천/7천) 한도가 각각 있습니다. AK멤버스 마일리지는 제휴사 제공이라 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        }
+      ]
+    },
+    "shinhan-201707240001": {
+      "pickingScenarios": [],
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 30만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "gen",
+              "cap": 5000
+            }
+          ],
+          "rules": [
+            {
+              "id": "tmoney",
+              "label": "모바일 Tmoney 20%",
+              "ratePercent": 20,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188402_2207.html"
+            },
+            {
+              "id": "hs",
+              "label": "홈쇼핑·서점 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "gen"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188402_2207.html"
+            },
+            {
+              "id": "tel",
+              "label": "통신 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "gen"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188402_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188402_2207.html",
+          "notes": [
+            "특화(Tmoney App 20%)와 일반 서비스 통합할인한도가 각각 30만 5천/50만 1만/100만 1.5만입니다. Tmoney App 이용액은 브로셔상 실적에 포함되지만 피킹 기준(할인 결제 실적 제외)에 따라 바깥으로 계산.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 50만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "gen",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "tmoney",
+              "label": "모바일 Tmoney 20%",
+              "ratePercent": 20,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188402_2207.html"
+            },
+            {
+              "id": "hs",
+              "label": "홈쇼핑·서점 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "gen"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188402_2207.html"
+            },
+            {
+              "id": "tel",
+              "label": "통신 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "gen"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188402_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188402_2207.html",
+          "notes": [
+            "특화(Tmoney App 20%)와 일반 서비스 통합할인한도가 각각 30만 5천/50만 1만/100만 1.5만입니다. Tmoney App 이용액은 브로셔상 실적에 포함되지만 피킹 기준(할인 결제 실적 제외)에 따라 바깥으로 계산.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 100만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "gen",
+              "cap": 15000
+            }
+          ],
+          "rules": [
+            {
+              "id": "tmoney",
+              "label": "모바일 Tmoney 20%",
+              "ratePercent": 20,
+              "monthlyCap": 15000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188402_2207.html"
+            },
+            {
+              "id": "hs",
+              "label": "홈쇼핑·서점 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "gen"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188402_2207.html"
+            },
+            {
+              "id": "tel",
+              "label": "통신 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "gen"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188402_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188402_2207.html",
+          "notes": [
+            "특화(Tmoney App 20%)와 일반 서비스 통합할인한도가 각각 30만 5천/50만 1만/100만 1.5만입니다. Tmoney App 이용액은 브로셔상 실적에 포함되지만 피킹 기준(할인 결제 실적 제외)에 따라 바깥으로 계산.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        }
+      ]
+    },
+    "shinhan-201502100001": {
+      "pickingScenarios": [],
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 30만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "taxi",
+              "label": "택시·KTX 10%(일1회·건당 5만)",
+              "ratePercent": 10,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187938_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187938_2207.html",
+          "notes": [
+            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다. 버스·지하철 일 정액 할인과 영화 정액 할인은 피킹률에서 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 50만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "taxi",
+              "label": "택시·KTX 10%(일1회·건당 5만)",
+              "ratePercent": 10,
+              "monthlyCap": 8000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187938_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187938_2207.html",
+          "notes": [
+            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다. 버스·지하철 일 정액 할인과 영화 정액 할인은 피킹률에서 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 100만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "taxi",
+              "label": "택시·KTX 10%(일1회·건당 5만)",
+              "ratePercent": 10,
+              "monthlyCap": 12000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187938_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187938_2207.html",
+          "notes": [
+            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다. 버스·지하철 일 정액 할인과 영화 정액 할인은 피킹률에서 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 150만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 1500000,
+          "budget": 1500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "taxi",
+              "label": "택시·KTX 10%(일1회·건당 5만)",
+              "ratePercent": 10,
+              "monthlyCap": 15000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187938_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187938_2207.html",
+          "notes": [
+            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다. 버스·지하철 일 정액 할인과 영화 정액 할인은 피킹률에서 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        }
+      ]
+    },
+    "shinhan-201806290001": {
+      "pickingScenarios": [],
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 30만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "taxi",
+              "label": "택시·KTX 10%(일1회·건당 5만)",
+              "ratePercent": 10,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188255_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188255_2207.html",
+          "notes": [
+            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다. 버스·지하철 일 정액 할인과 영화 정액 할인은 피킹률에서 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 50만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "taxi",
+              "label": "택시·KTX 10%(일1회·건당 5만)",
+              "ratePercent": 10,
+              "monthlyCap": 8000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188255_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188255_2207.html",
+          "notes": [
+            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다. 버스·지하철 일 정액 할인과 영화 정액 할인은 피킹률에서 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 100만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "taxi",
+              "label": "택시·KTX 10%(일1회·건당 5만)",
+              "ratePercent": 10,
+              "monthlyCap": 12000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188255_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188255_2207.html",
+          "notes": [
+            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다. 버스·지하철 일 정액 할인과 영화 정액 할인은 피킹률에서 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 150만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 1500000,
+          "budget": 1500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "taxi",
+              "label": "택시·KTX 10%(일1회·건당 5만)",
+              "ratePercent": 10,
+              "monthlyCap": 15000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188255_2207.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188255_2207.html",
+          "notes": [
+            "택시·KTX 10% 한도는 30만 5천/50만 8천/100만 1.2만/150만 1.5만입니다. 버스·지하철 일 정액 할인과 영화 정액 할인은 피킹률에서 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        }
+      ]
+    },
+    "shinhan-202401040002": {
+      "pickingScenarios": [],
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 20만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 200000,
+          "budget": 200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 2000
+            }
+          ],
+          "rules": [
+            {
+              "id": "transit",
+              "label": "대중교통 10%",
+              "ratePercent": 10,
+              "monthlyCap": 2000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1225544_2206.html"
+            },
+            {
+              "id": "pay",
+              "label": "간편결제 2%(건당 1만원 이상)",
+              "ratePercent": 2,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1225544_2206.html"
+            },
+            {
+              "id": "life",
+              "label": "생활 2%(건당 1만원 이상)",
+              "ratePercent": 2,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1225544_2206.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1225544_2206.html",
+          "notes": [
+            "대중교통 10%는 간편결제·생활과 별도 한도(20만 2천/50만 5천), 간편결제·생활 2%는 통합 한도(20만 2천/50만 5천)입니다. K-패스 환급은 정부 사업이라 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        },
+        {
+          "label": "전월 50만원 구간 · 공식 한도표 수작업 배분",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 5000
+            }
+          ],
+          "rules": [
+            {
+              "id": "transit",
+              "label": "대중교통 10%",
+              "ratePercent": 10,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1225544_2206.html"
+            },
+            {
+              "id": "pay",
+              "label": "간편결제 2%(건당 1만원 이상)",
+              "ratePercent": 2,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1225544_2206.html"
+            },
+            {
+              "id": "life",
+              "label": "생활 2%(건당 1만원 이상)",
+              "ratePercent": 2,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "spendExcluded": true,
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1225544_2206.html"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1225544_2206.html",
+          "notes": [
+            "대중교통 10%는 간편결제·생활과 별도 한도(20만 2천/50만 5천), 간편결제·생활 2%는 통합 한도(20만 2천/50만 5천)입니다. K-패스 환급은 정부 사업이라 제외.",
+            "Grok 2026-12-02 신한 전수 대조: 공식 상품 페이지 한도표 기준 수작업 확인."
+          ]
+        }
+      ]
     }
   },
   "reviewedAt": "2026-12-01",
