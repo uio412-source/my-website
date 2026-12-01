@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T07:46:33+09:00",
+  "generatedAt": "2026-12-02T07:56:52+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -4220,13 +4220,17 @@
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
       "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-      "updatedAt": "2026-12-02T07:46:00+09:00",
-      "lock": null,
+      "updatedAt": "2026-12-02T07:56:00+09:00",
+      "lock": {
+        "area": "신한 Ahn 결정 반영(아모레퍼시픽·모바일 Tmoney·B.Big·Splendor Plus, picking-review)",
+        "branch": "ai/grok/shinhan-decisions-2026-12-02",
+        "since": "2026-12-02T07:56:00+09:00"
+      },
       "lastMergedPR": {
-        "number": 755,
-        "title": "fix(cards): 신한 전수 대조 — 통합할인한도 누락 피킹률 14장 정정",
-        "mergedAt": "2026-12-01T22:44:23Z",
-        "mergedAtKST": "2026-12-02 07:44"
+        "number": 756,
+        "title": "data: 수집 2026-12-02 (Grok · KB 11·농협 6 이벤트, 신한 발급 중단 6장)",
+        "mergedAt": "2026-12-01T22:54:56Z",
+        "mergedAtKST": "2026-12-02 07:54"
       },
       "runs": [
         {
@@ -4491,18 +4495,19 @@
       "openIssues": 56
     }
   },
-  "locks": [],
-  "openPRs": [
+  "locks": [
     {
-      "number": 756,
-      "title": "data: 수집 2026-12-02 (Grok · KB 11·농협 6 이벤트, 신한 발급 중단 6장)",
       "agent": "Grok",
-      "branch": "ai/chatgpt/data-2026-12-02-grok",
-      "createdAtKST": "2026-12-02 07:44",
-      "area": "3파일 · data/inbox/card-events 2 · data/inbox/card-terms 1",
-      "url": "https://github.com/uio412-source/my-website/pull/756",
-      "draft": false
-    },
+      "areas": [],
+      "branch": "ai/grok/shinhan-decisions-2026-12-02",
+      "pr": null,
+      "since": "2026-12-02 07:56",
+      "sinceRaw": "2026-12-02T07:56:00+09:00",
+      "ageHours": 0.0,
+      "note": ""
+    }
+  ],
+  "openPRs": [
     {
       "number": 734,
       "title": "fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정",
@@ -4635,6 +4640,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 756,
+      "title": "data: 수집 2026-12-02 (Grok · KB 11·농협 6 이벤트, 신한 발급 중단 6장)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-12-02-grok",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T22:54:56Z",
+      "mergedAtKST": "2026-12-02 07:54",
+      "createdAt": "2026-12-01T22:44:41Z",
+      "createdAtKST": "2026-12-02 07:44",
+      "area": "3파일 · data/inbox/card-events 2 · data/inbox/card-terms 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/756"
+    },
+    {
+      "number": 757,
+      "title": "chore(agent): Grok 2026-12-02 기록·잠금 해제",
+      "agent": "Grok",
+      "branch": "ai/grok/wrapup-2026-12-02",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T22:47:19Z",
+      "mergedAtKST": "2026-12-02 07:47",
+      "createdAt": "2026-12-01T22:46:45Z",
+      "createdAtKST": "2026-12-02 07:46",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/757"
+    },
     {
       "number": 755,
       "title": "fix(cards): 신한 전수 대조 — 통합할인한도 누락 피킹률 14장 정정",
@@ -5152,20 +5185,6 @@
       "area": "17파일 · paymorevent/ 7 · docs/ 4 · tools/data 3 외 2곳",
       "files": 17,
       "url": "https://github.com/uio412-source/my-website/pull/718"
-    },
-    {
-      "number": 717,
-      "title": "chore(sync): 2026-12-01 Pickle 수집·검수 기록·현황판 갱신",
-      "agent": "Pickle",
-      "branch": "ai/pickle/sync-1201b",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T23:17:40Z",
-      "mergedAtKST": "2026-12-01 08:17",
-      "createdAt": "2026-11-30T23:16:52Z",
-      "createdAtKST": "2026-12-01 08:16",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/717"
     }
   ],
   "queue": {
