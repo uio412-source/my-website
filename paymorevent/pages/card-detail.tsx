@@ -8,7 +8,7 @@ import {CardArt} from '@/components/mc-ui';
 import {CompareDock, CompareToggle} from '@/components/compare';
 import {MineToggle} from '@/components/mine';
 import {benefitAt, firstSpend, monthlyMax} from '@/lib/card-value';
-import {activeOffer, cardFamilyKey, dedupeOffers, eventPath, formatPicking, linkedOffers, pickingExcluded, pickingOptions, rewardValue} from '@/lib/catalog-model';
+import {activeOffer, benefitRowExcluded, cardFamilyKey, dedupeOffers, eventPath, formatPicking, linkedOffers, pickingExcluded, pickingOptions, rewardValue} from '@/lib/catalog-model';
 import {PAYMENT_CHECKS, paymentCheck, spendFreeCard, type PaymentCheck} from '@/lib/card-themes';
 import {annualFeeRows, cardPath, networkBrands} from '@/lib/card-presentation';
 import {customerLines, uniqueLines} from '@/lib/customer-copy';
@@ -23,7 +23,7 @@ import {nameAndValue} from '@/components/event-row';
 const MARK = {allowed: ['✓', 'ok', '인정'], excluded: ['✕', 'no', '제외'], unknown: ['?', 'na', '미확인'], na: ['–', 'na', '해당 없음']} as const;
 
 /** 카드사 상품설명서처럼: 구분 | 적용처 | 혜택 | 한도. 묶음([일상] 등)은 가로 머리줄, 통합 한도는 세로로 합친 칸 */
-function BenefitGrid({rows, common, extra, narrow}: {rows: BenefitRow[]; common: string | null; extra: ReactNode; narrow: boolean}) {
+function BenefitGrid({rows, common, extra, narrow, markExcluded = false}: {rows: BenefitRow[]; common: string | null; extra: ReactNode; narrow: boolean; markExcluded?: boolean}) {
   const groups: {name: string | null; rows: BenefitRow[]}[] = [];
   for (const r of rows) { const last = groups[groups.length - 1]; if (last && last.name === r.group) last.rows.push(r); else groups.push({name: r.group, rows: [r]}); }
   // 세로로 합친 한도 칸(span)에는 묶음 공통 한도만, 줄마다 다른 조건(횟수·건당 최소)은 그 줄의 구분·적용처 칸에
@@ -51,7 +51,7 @@ function BenefitGrid({rows, common, extra, narrow}: {rows: BenefitRow[]; common:
     </Fragment>)}{extra}</tbody>
   </table>;
   function cells(r: BenefitRow, withLimit: boolean, span = 1, inSpan = false) {
-    const own = inSpan && r.extras.length ? <small className="cd-g-place">{r.extras.join(' · ')}</small> : null;
+    const own = <>{inSpan && r.extras.length ? <small className="cd-g-place">{r.extras.join(' · ')}</small> : null}{markExcluded && benefitRowExcluded(r) ? <small className="cd-g-ex" title="건당 정액·입장형 혜택은 피킹률 계산에서 뺍니다">피킹률 제외</small> : null}</>;
     return <>
       {narrow ? <th scope="row" className="wide">{r.label}{r.place && <small className="cd-g-place">{r.place}</small>}{own}</th>
         : r.place ? <><th scope="row">{r.label}</th><td>{r.place}{own}</td></> : <th scope="row" colSpan={2} className="wide">{r.label}{own}</th>}
@@ -104,7 +104,7 @@ function CardShare({title, id}: {title: string; id: string}) {
     setManual('');
     if (typeof navigator.share !== 'function') return copy(true);
     try {
-      await navigator.share({title: title + ' | Mr. Cards', url: cardUrl()});
+      await navigator.share({title: title + ' | Mr.Cards & Pay', url: cardUrl()});
     } catch (error) {
       if (!(error instanceof DOMException && error.name === 'AbortError')) await copy(true);
     }
@@ -195,6 +195,8 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
       ? discontinuedBadge('discontinued', terms.discontinuedAt)
       : null;
   const termTable = terms?.table ? termRows(terms) : null;
+  const specialPicking = card.pickingSpendBasis;
+  const weeklyPicking = specialPicking === 'weekly';
   const termSpend = terms?.minimumSpend ?? null;
   // 카드 값보다 혜택별 조건이 실제에 가까움: 혜택에 전월실적이 걸려 있으면 그 최소값을 보여 줌
   const benefitSpends = (termSpend !== null ? terms!.benefits : card.benefits).map(b => b.minimumSpend).filter((v): v is number => typeof v === 'number');
@@ -251,15 +253,19 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
       <tbody>
         <tr><th scope="row">종류</th><td>{typeLabel(card.type)}</td></tr>
         <tr><th scope="row">연회비</th><td><b>{fee.main}</b>{fee.sub && <small>{fee.sub}</small>}</td></tr>
-        <tr><th scope="row">전월실적</th><td><b>{spendInfo.main}</b>{spendInfo.sub && <small>{spendInfo.sub}</small>}</td></tr>
-        {best && <tr><th scope="row">최고 피킹률</th><td><b className="up">{formatPicking(best.value)}%</b></td></tr>}
-        {top && <tr><th scope="row">월 최대 혜택</th><td><b>{won(Math.round(top.benefit))}</b><small>월 {won(top.spend)} 쓰고 한도를 다 채울 때</small></td></tr>}
+        <tr><th scope="row">{specialPicking ? '캐시백 실적' : '전월실적'}</th><td>{specialPicking
+          ? <><b>{weeklyPicking ? '주 단위' : '전전월'}</b>{terms?.spendBasis && <small>{terms.spendBasis}</small>}</>
+          : <><b>{spendInfo.main}</b>{spendInfo.sub && <small>{spendInfo.sub}</small>}</>}</td></tr>
+        {best && <tr><th scope="row">{card.pickingExampleOnly ? '배분 예시 피킹률' : card.conditionalPickingCap ? '대표 피킹률' : '최고 피킹률'}</th><td><b className="up">{formatPicking(best.value)}%</b>{card.conditionalPickingCap && <small>아래 조건부 혜택은 제외한 예시</small>}</td></tr>}
+        {!best && card.pickingAuditNote && <tr><th scope="row">피킹률</th><td><b>검수 중</b><small>{card.pickingAuditNote}</small></td></tr>}
+        {card.conditionalPickingCap ? <tr><th scope="row">조건부 월 최대</th><td><b>{won(card.conditionalPickingCap.monthlyCap)}</b><small>전월 실적 {won(card.conditionalPickingCap.minimumSpend)} 이상 · 같은 달 적격 지출도 {won(card.conditionalPickingCap.minimumSpend)}이고 세 한도를 채우면 {formatPicking(card.conditionalPickingCap.monthlyCap / card.conditionalPickingCap.minimumSpend * 100)}%</small><small>{card.conditionalPickingCap.conditions}</small></td></tr>
+          : top && <tr><th scope="row">{card.pickingExampleOnly ? '예시 월 혜택' : '월 최대 혜택'}</th><td><b>{won(Math.round(top.benefit))}</b><small>월 {won(top.spend)} 쓰고 한도를 다 채울 때</small></td></tr>}
       </tbody>
     </table>
 
     <section className="cd-sec">
       <h2>혜택<small>{allRows.length}</small></h2>
-      {allRows.length ? <BenefitGrid rows={rows} common={common} narrow={narrow} extra={<>
+      {allRows.length ? <BenefitGrid rows={rows} common={common} narrow={narrow} markExcluded={picks.length > 0} extra={<>
           {services.map(s => <tr key={s.id}>
             <th scope="row" colSpan={narrow ? 1 : 2} className="wide">{s.title}</th>
             <td className="cd-g-val"><b>{s.benefitMode === 'discount' ? '할인' : s.benefitMode === 'paid' ? '유료' : '무료'}</b></td>
@@ -296,12 +302,14 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
       <p className="cd-foot">한 달 혜택 ÷ 쓴 금액{dropped.length > 0 && ` · 제외: ${dropped.join(', ')}`}</p>
     </section>}
 
-    {best && <Calculator picks={picks} card={card}/>}
+    {best && !specialPicking && !card.pickingExampleOnly && <Calculator picks={picks} card={card}/>}
+    {best && card.pickingExampleOnly && <p className="cd-foot">{best.scenario.assumptions.join(' ')}</p>}
+    {best && specialPicking && <p className="cd-foot">{best.scenario.assumptions.join(' ')}</p>}
 
     {checks.length > 0 && <section className="cd-sec">
       <h2>결제별 인정</h2>
       <table className="cd-t cd-pay">
-        <thead><tr><th scope="col">결제</th><th scope="col">전월실적</th><th scope="col">혜택</th></tr></thead>
+        <thead><tr><th scope="col">결제</th><th scope="col">{specialPicking ? '실적 인정' : '전월실적'}</th><th scope="col">혜택</th></tr></thead>
         <tbody>{checks.map(({key, label, check}) => <PayTr key={key} label={label} check={check}/>)}</tbody>
       </table>
       <p className="cd-foot">✓ 인정 · ✕ 제외 · ? 원문 미확인{spendFreeCard(card) && <> · 실적 조건이 없는 카드는 전월실적 칸을 ✓로 표시해요</>}</p>

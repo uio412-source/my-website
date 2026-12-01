@@ -1,0 +1,346 @@
+{
+  "type": "card-terms",
+  "issuer": "우리카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "woori-500107",
+      "queueKey": "woori-500107",
+      "name": "카드의정석2 SOLID",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500107",
+      "docDate": "2026-09-22",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 15000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 15000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월 1일~말일 국내외 가맹점 이용실적(매출 승인일 기준)",
+      "spendExclusions": [
+        "무이자할부금액(부분무이자 포함)",
+        "정부지원금(보육료·유치원보조비·바우처)",
+        "아파트 관리비",
+        "LH·SH 등 공공임대료와 부동산임대료",
+        "초·중·고 학교 납부금·대학 등록금",
+        "국세·지방세·관세·공공요금",
+        "상품권·선불카드·기프트카드 구매 및 충전",
+        "교통카드 구매·충전과 시외·고속버스 요금",
+        "신차구매금액·의약품 전용몰",
+        "단기·장기카드대출, 각종 수수료와 이자, 연회비, 매출취소"
+      ],
+      "benefitExclusions": [
+        "무이자할부금액(부분무이자 포함)",
+        "정부지원금(보육료·유치원보조비·바우처)",
+        "아파트 관리비·공공임대료·부동산임대료",
+        "국세·지방세·관세·공공요금",
+        "상품권·선불카드·기프트카드 구매·충전",
+        "교통카드 구매·충전, 시외·고속버스 요금",
+        "신차구매금액·의약품 전용몰·환금성 업종"
+      ],
+      "benefits": [
+        {
+          "group": "기본",
+          "label": "국내외 1.2%",
+          "place": "국내·해외 가맹점",
+          "value": "1.2%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "tiers": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "전월 실적 조건 없음, 할인한도 제한 없음",
+          "conditions": [
+            "청구할인"
+          ]
+        },
+        {
+          "group": "기본",
+          "label": "투인원 체크 0.3%",
+          "place": "Two-in-One 결제서비스 국내 체크 매출",
+          "value": "0.3%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "tiers": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "국내 체크 매출에 추가 청구할인",
+          "conditions": [
+            "사전 지정 금액 이하는 체크, 초과분은 신용으로 결제"
+          ]
+        },
+        {
+          "group": "부가",
+          "label": "무이자 할부",
+          "place": "국내 가맹점",
+          "value": "2~3개월",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "tiers": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "건당 5만원 이상, 전월 실적 조건 없음",
+          "conditions": [
+            "일시불 건의 할부 전환·개월수 변경은 제외"
+          ]
+        }
+      ],
+      "termsUrl": null
+    },
+    {
+      "cardId": "woori-500045",
+      "queueKey": "woori-500045",
+      "name": "카드의정석2 ROUTINE",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500045",
+      "docDate": "2026-05-22",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 28000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 28000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "국내전용"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": "전월 1일~말일 카드별 국내외 가맹점 이용실적(매출 승인일 기준)",
+      "grace": "카드 수령(사용)등록일과 사용개시일 중 빠른 날부터 다음 달 말일까지 최저 구간 혜택",
+      "spendExclusions": [
+        "무이자할부금액(부분무이자 포함)",
+        "정부지원금(보육료·유치원보조비·바우처)",
+        "LH·SH 등 공공임대료와 부동산임대료",
+        "초·중·고 학교 납부금·대학 등록금",
+        "국세·지방세·관세·공공요금",
+        "상품권·선불카드·기프트카드 구매 및 충전",
+        "교통카드 구매·충전과 시외·고속버스 요금",
+        "신차구매금액·의약품 전용몰",
+        "각종 수수료와 이자, 연회비, 단기·장기카드대출, 매출취소"
+      ],
+      "benefitExclusions": [
+        "무이자할부 혜택을 받은 결제 건",
+        "인앱결제(구글 플레이·앱스토어)와 간편결제로 결제한 구독",
+        "일반결제(1회성 단순결제)·서비스 업그레이드·취소수수료",
+        "인터넷·집전화 등 통신 결합상품",
+        "PG·간편결제 가맹점으로 분류된 결제"
+      ],
+      "benefits": [
+        {
+          "group": "정기결제",
+          "label": "생활",
+          "place": "아파트관리비·전기료·도시가스비 자동납부",
+          "value": "15%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            }
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "정기결제 청구할인 한도",
+          "limits": "영역별 한도(안내장 표기)",
+          "conditions": [
+            "자동납부 건에 한함"
+          ]
+        },
+        {
+          "group": "정기결제",
+          "label": "통신",
+          "place": "SKT·KT·LG U+ 및 우리WON모바일·KT M모바일·U+유모바일·SK세븐모바일",
+          "value": "15%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            }
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "정기결제 청구할인 한도",
+          "limits": "영역별 한도, 통합 월 1회",
+          "conditions": [
+            "휴대전화 요금 자동납부 건, 인터넷·집전화 결합상품 제외"
+          ]
+        },
+        {
+          "group": "정기결제",
+          "label": "교육·도서",
+          "place": "결제선생(학원업종)·학습지업종, 밀리의서재·교보문고 sam·YES24 크레마클럽",
+          "value": "15%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            }
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "정기결제 청구할인 한도",
+          "limits": "영역별 한도",
+          "conditions": [
+            "결제선생은 우리WON페이 간편결제·자동결제 건만, 학습지는 오프라인 결제만"
+          ]
+        },
+        {
+          "group": "정기결제",
+          "label": "렌탈",
+          "place": "코웨이·SK인텔릭스·LG전자 가전구독",
+          "value": "15%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            }
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "정기결제 청구할인 한도",
+          "limits": "영역별 한도",
+          "conditions": [
+            "매월 청구되는 렌탈 자동납부 건만"
+          ]
+        },
+        {
+          "group": "정기결제",
+          "label": "디지털구독",
+          "place": "유튜브 프리미엄·넷플릭스·디즈니플러스·티빙, ChatGPT",
+          "value": "30%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            }
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "정기결제 청구할인 한도",
+          "limits": "영역별 한도",
+          "conditions": [
+            "공식 홈페이지·앱에서 카드를 등록한 정기결제 건만, 인앱결제·간편결제 제외",
+            "ChatGPT는 USD 결제 건"
+          ]
+        },
+        {
+          "group": "정기결제",
+          "label": "멤버십",
+          "place": "쿠팡 와우멤버십·네이버플러스 멤버십·배민클럽·컬리멤버스·T우주패스",
+          "value": "30%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            }
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "정기결제 청구할인 한도",
+          "limits": "영역별 한도",
+          "conditions": [
+            "공식 홈페이지·앱에서 카드를 등록한 정기결제 건만, 인앱결제·간편결제 제외"
+          ]
+        },
+        {
+          "group": "간편결제",
+          "label": "간편결제",
+          "place": "우리WON페이·네이버페이·카카오페이 온라인 결제",
+          "value": "1,000원",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": null,
+          "capScope": "월",
+          "limits": "통합 월 3회, 건당 5만원 이상",
+          "conditions": [
+            "매장 내 QR·바코드·NFC 등 오프라인 결제는 제외",
+            "정기결제 할인과 중복 시 혜택이 큰 쪽만"
+          ]
+        },
+        {
+          "group": "해외",
+          "label": "해외 1.5%",
+          "place": "해외 온·오프라인 가맹점",
+          "value": "1.5%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "tiers": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "반기별(1~6월·7~12월) 각 6만원",
+          "conditions": [
+            "해외 결제 수수료 별도"
+          ]
+        },
+        {
+          "group": "부가",
+          "label": "무이자 할부",
+          "place": "국내 가맹점",
+          "value": "2~3개월",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "tiers": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "건당 5만원 이상, 전월 실적 조건 없음",
+          "conditions": [
+            "무이자 할부 결제 건은 정기결제·간편결제 청구할인 제외"
+          ]
+        }
+      ],
+      "termsUrl": null
+    }
+  ]
+}

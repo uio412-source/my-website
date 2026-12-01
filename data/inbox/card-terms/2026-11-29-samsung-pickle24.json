@@ -1,0 +1,587 @@
+{
+ "type": "card-terms",
+ "issuer": "삼성카드",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "samsung-aap1865",
+   "queueKey": "samsung-aap1865",
+   "name": "삼성라이온즈카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1865",
+   "termsUrl": null,
+   "docDate": "2026-05-13",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "초·중·고 학교납입금",
+    "대학 등록금",
+    "대중교통",
+    "택시",
+    "고속버스(차내 단말기·앱)",
+    "고속도로 통행요금",
+    "부동산 임대료",
+    "기프트·선불카드 구매·충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "삼성라이온즈 입장권·팀스토어",
+     "place": "삼성라이온즈 홈경기 입장권, 삼성라이온즈몰·팀스토어",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 20000
+      }
+     ]
+    },
+    {
+     "label": "라온즈파크 식음매장",
+     "place": "대구삼성라이온즈파크 식음매장",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 20000
+      }
+     ]
+    },
+    {
+     "label": "디지털콘텐츠",
+     "place": "넷플릭스, 디즈니+, 웨이브, 유튜브, 티빙, 멜론",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월"
+    },
+    {
+     "label": "커피·편의점",
+     "place": "스타벅스·이디야커피·투썸플레이스·커피빈·블루보틀, CU·GS25·세븐일레븐·이마트24",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ]
+    },
+    {
+     "label": "대중교통·택시",
+     "place": "버스, 지하철, 택시",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월"
+    },
+    {
+     "label": "철도",
+     "place": "철도(KTX·SRT 포함)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ]
+    },
+    {
+     "label": "온라인쇼핑몰·배달앱",
+     "place": "쿠팡·네이버플러스 스토어·SSG.COM·G마켓·옥션·삼성카드 쇼핑, 배달의민족·요기요·쿠팡이츠",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월"
+    },
+    {
+     "label": "여행플랫폼",
+     "place": "NOL(놀), 여기어때",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-aap1899",
+   "queueKey": "samsung-aap1899",
+   "name": "삼성생명 삼성카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1899",
+   "termsUrl": null,
+   "docDate": "2026-01-22",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 30000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 30000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "초·중·고 학교납입금",
+    "대학 등록금",
+    "대중교통",
+    "택시",
+    "고속버스(차내 단말기·앱)",
+    "고속도로 통행요금",
+    "부동산 임대료",
+    "기프트·선불카드 구매·충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "보험 이용",
+     "place": "삼성생명 보험 이용(유지)",
+     "value": "7,000~17,000원",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 1000000,
+       "cap": 17000
+      }
+     ],
+     "limits": "통합 월 1회"
+    },
+    {
+     "label": "보험 미이용",
+     "place": "국내외 가맹점",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "limits": "적립한도 없음",
+     "conditions": [
+      "삼성생명 보험 미이용(미유지) 시"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-aap1705",
+   "queueKey": "samsung-aap1705",
+   "name": "삼성스토어 BENEFIT 삼성카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1705",
+   "termsUrl": null,
+   "docDate": "2026-01-28",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "초·중·고 학교납입금",
+    "대학 등록금",
+    "대중교통",
+    "택시",
+    "고속버스(차내 단말기·앱)",
+    "고속도로 통행요금",
+    "부동산 임대료",
+    "기프트·선불카드 구매·충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "라이트할부 혜택",
+     "place": "삼성스토어 라이트할부(24·36개월, 연 6.5%)",
+     "value": "10,000~20,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 14000
+      },
+      {
+       "spend": 1500000,
+       "cap": 20000
+      }
+     ],
+     "limits": "월 1회"
+    },
+    {
+     "label": "생활요금 자동납부",
+     "place": "통신(SKT·SK브로드밴드·KT·LG U+), 렌탈(코웨이·SK매직), 아파트 관리비, 도시가스, 4대 사회보험, 전기요금",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 700000,
+       "cap": 12000
+      },
+      {
+       "spend": 1500000,
+       "cap": 18000
+      }
+     ],
+     "conditions": [
+      "라이트할부 이용 중이면 5%·3,000~8,000원"
+     ]
+    },
+    {
+     "label": "주유·온라인쇼핑몰",
+     "place": "모든 주유소, 삼성카드 쇼핑·G마켓·옥션·11번가·NOL 인터파크·쿠팡·티몬·위메프·SSG.COM·롯데ON",
+     "value": "6%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 700000,
+       "cap": 12000
+      },
+      {
+       "spend": 1500000,
+       "cap": 18000
+      }
+     ],
+     "conditions": [
+      "라이트할부 이용 중이면 3%·3,000~8,000원"
+     ]
+    },
+    {
+     "label": "삼성닷컴",
+     "place": "삼성닷컴",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 30000,
+     "capScope": "연"
+    },
+    {
+     "label": "삼성케어플러스",
+     "place": "삼성케어플러스 월 자동납부금액",
+     "value": "3,000~5,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 3000
+      },
+      {
+       "spend": 700000,
+       "cap": 4000
+      },
+      {
+       "spend": 1500000,
+       "cap": 5000
+      }
+     ],
+     "conditions": [
+      "라이트할부 이용 시"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-aap1841",
+   "queueKey": "samsung-aap1841",
+   "name": "삼성전자 AI 구독 삼성카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1841",
+   "termsUrl": null,
+   "docDate": "2026-11-04",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "초·중·고 학교납입금",
+    "대학 등록금",
+    "대중교통",
+    "택시",
+    "고속버스(차내 단말기·앱)",
+    "고속도로 통행요금",
+    "부동산 임대료",
+    "기프트·선불카드 구매·충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "삼성전자 구독요금",
+     "place": "삼성전자 구독요금 정기결제",
+     "value": "13,000~23,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 13000
+      },
+      {
+       "spend": 700000,
+       "cap": 17000
+      },
+      {
+       "spend": 1200000,
+       "cap": 23000
+      }
+     ],
+     "limits": "통합 월 할인한도"
+    },
+    {
+     "label": "디지털콘텐츠",
+     "place": "넷플릭스, 디즈니+, 웨이브, 유튜브 프리미엄, 티빙, 멜론, FLO",
+     "value": "30%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": 5000,
+     "capScope": "월"
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-aap1482",
+   "queueKey": "samsung-aap1482",
+   "name": "삼성카드 taptap S",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1482",
+   "termsUrl": null,
+   "docDate": "2018-12-03",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 10000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 10000
+    },
+    {
+     "brand": "JCB",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "초·중·고 학교납입금",
+    "대학 등록금",
+    "대중교통",
+    "택시",
+    "고속버스(차내 단말기·앱)",
+    "고속도로 통행요금",
+    "부동산 임대료",
+    "기프트·선불카드 구매·충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "국내외 가맹점",
+     "place": "국내외 가맹점",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "적립한도 없음"
+    },
+    {
+     "label": "주유",
+     "place": "주유소, LPG충전소",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "limits": "5만원 이상 결제 · 일 1회, 월 4회"
+    },
+    {
+     "label": "영화",
+     "place": "영화관 현장 결제",
+     "value": "5,000원",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "limits": "1만원 이상 결제 · 월 2회, 연 12회"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,310 @@
+{
+  "type": "card-terms",
+  "issuer": "iM뱅크",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "im-311919",
+      "queueKey": "im-311919",
+      "name": "NEW 현대백화점 체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=311919&mbkNo=031",
+      "termsUrl": null,
+      "docDate": "2021-09-14",
+      "annualFee": [
+        {
+          "brand": "BC Global",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "BC Global"
+      ],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일(승인시점 기준) 카드별 국내 가맹점 이용실적",
+      "grace": "카드 발급 등록월 다음 달 말까지 전월실적 20만원으로 간주",
+      "spendExclusions": [
+        "해외 이용금액",
+        "현대오일뱅크 이용금액",
+        "후불교통",
+        "제세공과금",
+        "대학등록금",
+        "매출 취소금액"
+      ],
+      "benefitExclusions": [
+        "현대백화점 명품관·식당가·식품매장 등 일부 매장",
+        "백화점·대형마트·역사·쇼핑몰 입점 점포(커피·패밀리레스토랑)",
+        "커피 브랜드 상품권·선불카드 구입·충전",
+        "상품권(선불카드) 구매",
+        "진에어 특별 할인 행사기간(슬림한진·진마켓 등)"
+      ],
+      "benefits": [
+        {
+          "group": "백화점",
+          "label": "현대백화점",
+          "place": "현대백화점 매장(명품관·식당가·식품매장 등 일부 제외)",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "limits": "월 3회·이용금액·전월실적 조건 없음"
+        },
+        {
+          "group": "백화점",
+          "label": "현대아울렛",
+          "place": "현대아울렛 이용금액",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 10000
+            },
+            {
+              "spend": 500000,
+              "cap": 30000
+            }
+          ],
+          "capScope": "월",
+          "shared": "현대아울렛·부가서비스 통합",
+          "limits": "월 3회"
+        },
+        {
+          "group": "여행",
+          "label": "진에어",
+          "place": "진에어 홈페이지·모바일(웹·앱) 항공권 결제",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "limits": "한도·횟수·전월실적 조건 없음"
+        },
+        {
+          "group": "캐시백",
+          "label": "연간 보너스 캐시백",
+          "place": "연간 국내외 가맹점 1,000만원 이상 이용 시(최근 1년, 카드 수령월 1일부터)",
+          "value": "30,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": 30000,
+          "capScope": "연"
+        },
+        {
+          "group": "주유",
+          "label": "현대오일뱅크",
+          "place": "현대오일뱅크(LPG 포함, 건당 5만원 이상)",
+          "value": "리터당 40원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": 100000,
+          "capScope": "건",
+          "limits": "1일 1회·월 4회·건당 10만원까지"
+        },
+        {
+          "group": "카페",
+          "label": "커피",
+          "place": "스타벅스·커피빈·엔제리너스",
+          "value": "10%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": 3000,
+          "capScope": "월",
+          "limits": "통합 일 1회·월 2회·월 3천원까지"
+        },
+        {
+          "group": "문화",
+          "label": "영화",
+          "place": "CGV 현장 발권(건당 1만원↑ 3천원·2만원↑ 6천원)",
+          "value": "최대 6,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": 6000,
+          "capScope": "건",
+          "limits": "연 최대 6회·인터넷 예매 제외"
+        },
+        {
+          "group": "도서",
+          "label": "서점·토익",
+          "place": "교보문고 오프라인(건당 4만원↑)·토익 응시료(ybmsisa.com)",
+          "value": "2,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": 2000,
+          "capScope": "건",
+          "limits": "합산 연 최대 4회"
+        },
+        {
+          "group": "외식",
+          "label": "패밀리레스토랑",
+          "place": "아웃백스테이크하우스·TGIF(건당 5만원 이상)",
+          "value": "10,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": 10000,
+          "capScope": "월",
+          "limits": "통합 월 1회·연 4회"
+        }
+      ]
+    },
+    {
+      "cardId": "im-101868",
+      "queueKey": "im-101868",
+      "name": "Z체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=101868&mbkNo=031",
+      "termsUrl": null,
+      "docDate": "2022-03-02",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월 실적 조건 없음",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [
+        "상품권(선불카드 포함) 구입 및 충전",
+        "후불교통 이용금액",
+        "각종 수수료·이자",
+        "무이자할부 이용금액",
+        "매출 취소금액"
+      ],
+      "benefits": [
+        {
+          "group": "기본",
+          "label": "국내 가맹점",
+          "place": "국내 가맹점 이용금액(캐시백, 월 결제일 주결제계좌 입금)",
+          "value": "0.2%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "limits": "전월 실적·횟수·한도 제한 없음"
+        }
+      ]
+    },
+    {
+      "cardId": "im-554792",
+      "queueKey": "im-554792",
+      "name": "iM 해피포인트 체크카드(일반형)",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=554792&mbkNo=031",
+      "termsUrl": null,
+      "docDate": "2021-09-14",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용"
+      ],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일 이용금액(해피포인트 가맹점 이용금액 제외)",
+      "grace": "신규 발급월 포함 3개월간 전월실적 제한 없이 최소구간(월 5천원) 서비스 제공",
+      "spendExclusions": [
+        "해피포인트 가맹점 이용금액",
+        "매출 취소금액"
+      ],
+      "benefitExclusions": [
+        "백화점·할인점·지하철 역사 등 입점 점포"
+      ],
+      "benefits": [
+        {
+          "group": "카페",
+          "label": "해피포인트 가맹점 캐시백",
+          "place": "파리크라상·파리바게뜨·파스쿠찌·배스킨라빈스·던킨도너츠 등(건당 5천원 이상)",
+          "value": "20%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "tiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            }
+          ],
+          "capScope": "월",
+          "limits": "일 1회·월 4회"
+        },
+        {
+          "group": "카페",
+          "label": "해피포인트 적립",
+          "place": "해피포인트 가맹점 이용금액(1천원 이상, 더월드바인·SPC eshop은 1%)",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 0
+        },
+        {
+          "group": "교육",
+          "label": "토익 응시료",
+          "place": "토익 응시료",
+          "value": "2,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": 2000,
+          "capScope": "월",
+          "limits": "월 1회·연 6회"
+        },
+        {
+          "group": "생활",
+          "label": "이동통신",
+          "place": "이동통신요금 자동이체(등록 고객)",
+          "value": "3%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": 1500,
+          "capScope": "월",
+          "limits": "월 1회·최대 1,500원"
+        },
+        {
+          "group": "문화",
+          "label": "영화",
+          "place": "인터넷 영화 예매(건당 8천원 이상)",
+          "value": "2,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": 2000,
+          "capScope": "월",
+          "limits": "월 1회·연 6회"
+        },
+        {
+          "group": "레저",
+          "label": "놀이공원",
+          "place": "주요 놀이공원 무료입장 또는 자유이용권 50%",
+          "value": "최대 50%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "limits": "통합 월 1회·연 6회"
+        },
+        {
+          "group": "여행",
+          "label": "국내 면세점",
+          "place": "비씨카드 홈페이지 할인쿠폰 출력 후 이용",
+          "value": "5~15%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "limits": "쿠폰 출력 필요"
+        },
+        {
+          "group": "포인트",
+          "label": "TOP포인트",
+          "place": "TOP 가맹점 이용금액",
+          "value": "0.1~10%",
+          "valueType": "적립",
+          "minimumSpend": 0
+        }
+      ]
+    }
+  ]
+}

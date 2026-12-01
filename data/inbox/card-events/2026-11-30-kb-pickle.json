@@ -1,0 +1,147 @@
+{
+ "type": "card-events",
+ "issuer": "KB국민카드",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001"
+ ],
+ "events": [
+  {
+   "kind": "card",
+   "entryRequired": false,
+   "cards": [
+    "KT 할부 Plus KB국민카드"
+   ],
+   "conditions": [
+    "행사 직전 6개월(2026.5.1~10.31) 모든 KB국민 개인 신용카드 이용 실적이 없는 고객",
+    "KT 할부 Plus KB국민카드로 통신단말기 장기할부 결제 완료 고객",
+    "전월 이용실적 30만원 이상 시 상품할인+행사할인 최대 27,000원",
+    "추가 할인은 2026.12~2028.11 중 24개월, 회원별 최초 1회",
+    "모바일 상품권 캐시백 최대 10만원은 별도 조건"
+   ],
+   "cashbackAmount": 100000,
+   "channel": "카드사 공식",
+   "id": "kb-202611-kt-installment-cashback",
+   "title": "KT 단말기 구매 시 추가할인 + 캐시백",
+   "summary": "24개월 최대 17,000원 추가 할인 · 최대 10만원 캐시백",
+   "category": "통신사 등 제휴",
+   "startsAt": "2026-11-01",
+   "endsAt": "2026-11-30",
+   "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002502",
+   "cashbackIsMaximum": true
+  },
+  {
+   "kind": "card",
+   "entryRequired": false,
+   "cards": [
+    "LGU+ 라이트할부II KB국민카드"
+   ],
+   "conditions": [
+    "행사 직전 6개월(2026.5.1~10.31) 모든 KB국민 개인 신용카드 이용 실적이 없는 고객",
+    "LGU+ 라이트할부II KB국민카드로 통신단말기 라이트할부 결제 완료 고객",
+    "전월 이용실적 30만원 이상 시 상품할인+추가할인 최대 27,000원",
+    "추가 할인은 2026.12~2028.11 중 24개월, 회원별 최초 1회",
+    "60만원 이상 약정 시 8만원 캐시백 등 최대 10만원"
+   ],
+   "cashbackAmount": 100000,
+   "channel": "카드사 공식",
+   "id": "kb-202611-lgu-installment-cashback",
+   "title": "LGU+ 단말기 라이트할부 추가할인 + 캐시백",
+   "summary": "24개월 최대 17,000원 추가 할인 · 최대 10만원 캐시백",
+   "category": "통신사 등 제휴",
+   "startsAt": "2026-11-01",
+   "endsAt": "2026-11-30",
+   "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002442",
+   "cashbackIsMaximum": true
+  },
+  {
+   "kind": "card",
+   "entryRequired": false,
+   "cards": [
+    "T라이트 KB국민카드"
+   ],
+   "conditions": [
+    "프로모션 직전 6개월(2026.5.1~10.31) 모든 KB국민 개인 신용카드 이용 실적이 없는 고객",
+    "T라이트 KB국민카드로 휴대폰 라이트할부 결제 완료 고객",
+    "전월 이용실적 30만원 이상 시 상품할인+추가할인 최대 27,000원",
+    "추가 할인은 2026.12~2028.11 중 24개월, 회원별 최초 1회",
+    "SKT 부가서비스(스마트 콜키퍼) 추가할인 별도"
+   ],
+   "cashbackAmount": null,
+   "channel": "카드사 공식",
+   "id": "kb-202611-skt-installment-discount",
+   "title": "SKT T라이트 할부 단말기 추가할인",
+   "summary": "24개월 최대 17,000원 추가 할인",
+   "category": "통신사 등 제휴",
+   "startsAt": "2026-11-01",
+   "endsAt": "2026-11-30",
+   "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002416"
+  },
+  {
+   "kind": "card",
+   "entryRequired": true,
+   "cards": [
+    "TMAP KB국민카드"
+   ],
+   "conditions": [
+    "행사 직전 6개월(2026.5~10) KB국민 개인 신용카드 이용실적이 없는 고객",
+    "행사 페이지에서 응모 필수(미응모 시 제외)",
+    "대상카드로 6만원 이상 이용 시 6만원 캐시백(이용기간 11.1~12.10)",
+    "행사 1 충족 후 대상카드를 KB Pay에 등록해 2만원 이상 이용 시 2만원 캐시백",
+    "2027.1.29까지 본인 신용카드 결제계좌로 지급"
+   ],
+   "cashbackAmount": 80000,
+   "channel": "카드사 공식",
+   "id": "kb-202611-tmap-cashback-80000",
+   "title": "TMAP KB국민카드 최대 8만원 캐시백",
+   "summary": "6만원 이상 이용 시 6만원 캐시백 + KB Pay 2만원",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-11-01",
+   "endsAt": "2026-11-30",
+   "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002370"
+  },
+  {
+   "kind": "card",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "응모 후 KB국민 Visa 개인 신용·체크카드로 챗GPT·클로드 AI 구독료 결제",
+    "누적 40달러 이상 1만원, 100달러 이상 3만원, 400달러 이상 12만원",
+    "누적 1,000달러 이상 쿠팡캐시 교환권 30만원",
+    "2026.1.1 이후 대상 AI 해외 결제 이력 없는 고객 첫 20달러 결제 시 신세계상품권 1만원 추가",
+    "2027.1.29까지 제공 예정"
+   ],
+   "cashbackAmount": null,
+   "channel": "카드사 공식",
+   "id": "kb-202611-visa-ai-subscription",
+   "title": "챗GPT·클로드 구독료 결제 캐시백 (Visa)",
+   "summary": "누적 결제액 따라 쿠팡캐시 교환권 최대 30만원",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-09-18",
+   "endsAt": "2026-12-31",
+   "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002105"
+  },
+  {
+   "kind": "card",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "응모 후 KB국민 Mastercard 개인 신용·체크카드로 AI 플랫폼 해외 구독 결제",
+    "대상 AI: 챗GPT·클로드·퍼플렉시티·그록·미드저니·커서·깃허브·클링AI·수노",
+    "누적 50달러 이상 1만원, 100달러 이상 3만원, 300달러 이상 7만원",
+    "500달러 이상 15만원, 1,000달러 이상 신세계상품권 30만원",
+    "2026.1.1 이후 대상 AI 해외 결제 이력 없는 고객 첫 20달러 결제 시 1만원 추가"
+   ],
+   "cashbackAmount": null,
+   "channel": "카드사 공식",
+   "id": "kb-202611-master-ai-subscription",
+   "title": "AI 구독료 결제 캐시백 (Mastercard)",
+   "summary": "누적 결제액 따라 신세계상품권 최대 30만원",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-09-18",
+   "endsAt": "2026-12-31",
+   "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002104"
+  }
+ ]
+}

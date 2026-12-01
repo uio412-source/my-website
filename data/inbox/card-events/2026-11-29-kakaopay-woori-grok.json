@@ -1,0 +1,43 @@
+{
+  "type": "card-events",
+  "issuer": "우리카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Grok",
+  "listUrls": [
+    "https://card-hub.kakaopay.com/events/current/credit"
+  ],
+  "events": [
+    {
+      "id": "woori-202611-kakaopay-4df5df",
+      "kind": "cashback",
+      "title": "카카오페이 우리카드 신규 회원 연회비 100% 캐시백 이벤트",
+      "summary": "우리WON페이 쓰면 연회비 캐시백",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-11-01",
+      "endsAt": "2026-11-30",
+      "entryRequired": true,
+      "cards": [
+        "카드의정석2 SUPER",
+        "카드의정석2 ROUTINE",
+        "카드의정석2 DAILY",
+        "카드의정석2 SHOPPER",
+        "카드의정석2 원더라이프",
+        "카드의정석2 SHOPPING+",
+        "카드의정석2 MILE&POINT",
+        "카드의정석2 7CORE",
+        "카드의정석2",
+        "D4카드의정석Ⅱ"
+      ],
+      "conditions": [
+        "우리WON페이 쓰면 연회비 캐시백 · 1. 대상 : 우리카드 온라인 신규 발급 회원 2. 조건: 기간 내 대상카드 발급 후 아래 조건 모두 충족 ① 우리WON페이에 대상카드…",
+        "결제계좌로 입금 *발급월 및 발급월 기준 직전 6개월 이내 탈회이력 미보유 필수 *연회비 캐시백 대상카드 발급 필수 *ARS 신청 건 및 가족카드 발급 건은 대상 제외 연회비…",
+        "이벤트 응모 필수(카카오페이 카드연구소 이벤트 페이지)",
+        "추가: 응모 및 약관 전체 동의 필수"
+      ],
+      "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6adaeec9a560eb51804df5df?cardCorp=WOORI&from=1793458800000&to=1796050799999",
+      "cashbackAmount": 75000,
+      "cashbackIsMaximum": false,
+      "channel": "카카오페이"
+    }
+  ]
+}

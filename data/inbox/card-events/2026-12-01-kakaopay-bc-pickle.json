@@ -1,0 +1,63 @@
+{
+ "type": "card-events",
+ "issuer": "BC카드",
+ "collectedAt": "2026-12-01",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card-hub.kakaopay.com/events/current/credit"
+ ],
+ "events": [
+  {
+   "id": "bc-202612-kakaopay-d4357d",
+   "kind": "cashback",
+   "title": "[26년12월] BC 바로 KaPick 최대 16.5만원 이벤트",
+   "summary": "20만원 이상 이용 시 12만 페이북 머니 적립",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": true,
+   "cards": [
+    "BC 바로 KaPick"
+   ],
+   "conditions": [
+    "20만원 이상 이용 시 12만 페이북 머니 적립",
+    "리볼빙 신규 가입시 1만 페이북 머니 적립",
+    "생활비 자동납부 최대 3.5만원 결제일 할인",
+    "이벤트 대상(아래 요건 모두 충족)",
+    "① 응모 기간 중 [응모하기] 버튼 클릭 후 응모 완료하기",
+    "② 이벤트기간 직전 6개월(26. 6. 1. ~ 26. 11. 30.)동안 모든 BC바로 신용카드 결제 및 탈회 이력이 없으며, 온라인 채널을 통해 대상카드를 보유한 회원"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b079769580dfd5209d4357d?cardCorp=BC&from=1796050800000&to=1798729199000",
+   "cashbackAmount": null,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  },
+  {
+   "id": "bc-202612-kakaopay-019430",
+   "kind": "cashback",
+   "title": "[26년12월] BC 바로 연회비캐시백 이벤트",
+   "summary": "가입 첫 해 연회비 100% 결제일 할인",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "BC 바로 ZONE 카드",
+    "BC바로 MACAO 카드",
+    "BC 바로 On&Off 카드",
+    "BC 바로에어 마스터"
+   ],
+   "conditions": [
+    "가입 첫 해 연회비 100% 결제일 할인",
+    "･ 기간 내 온라인으로 대상카드 신규 발급",
+    "･ BC바로 개인 신용카드를 보유하지 않은 최초 신규 고객 대상",
+    "이벤트 시작일 이후 기존 카드 탈회/해지 후 신청하는 경우 혜택 대상에서 제외",
+    "･ 마케팅 활용을 위한 개인(신용)정보 수집,이용,제공 및 장기카드대출(카드론) 이용 모든 항목 동의(혜택 제공 시점까지 동의 상태 유지 필수)"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6af6bc357b893d7cdc019430?cardCorp=BC&from=1796050800000&to=1798729199000",
+   "cashbackAmount": 29000,
+   "cashbackIsMaximum": false,
+   "channel": "카카오페이"
+  }
+ ]
+}

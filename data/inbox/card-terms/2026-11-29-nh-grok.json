@@ -1,0 +1,153 @@
+{
+  "type": "card-terms",
+  "issuer": "NH농협카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Grok",
+  "cards": [
+    {
+      "cardId": "nh-90010461",
+      "queueKey": "nh-90010461",
+      "name": "zgm.고향으로체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010461&WRS_TUP_C=F20513",
+      "termsUrl": null,
+      "docDate": "2026-07-01",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월(승인일 1일~말일) 국내외 일시불·할부",
+      "grace": "카드사용등록일~다음 달 말일 실적 미달 시에도 기본 서비스",
+      "spendExclusions": [
+        "대학(대학원)등록금",
+        "교육비(학부모부담금)",
+        "임대료",
+        "각종 세금 및 공과금",
+        "상하수도요금",
+        "과태료(범칙금)",
+        "우체국 우편요금",
+        "사회보험(국민건강·국민연금·고용·산재)"
+      ],
+      "benefitExclusions": [
+        "상품권 구매(선불카드 구입·충전 포함)",
+        "전월실적 산정 제외 대상과 동일"
+      ],
+      "benefits": [
+        {
+          "label": "기본",
+          "place": "국내·해외 가맹점",
+          "value": "0.2%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "실적·한도 없음",
+          "conditions": [
+            "NH포인트"
+          ]
+        },
+        {
+          "label": "주말",
+          "place": "주말(토·일) 국내 가맹점",
+          "value": "0.2%",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "cap": null,
+          "capScope": null,
+          "limits": "추가 적립·한도 없음"
+        },
+        {
+          "label": "고향사랑 우대",
+          "place": "주말(토·일) 전국 오프라인 가맹점",
+          "value": "0.2%",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "cap": 3000,
+          "capScope": "월",
+          "conditions": [
+            "고향사랑기부제 참여 고객, 기부월~다음 해 12월",
+            "인터넷쇼핑몰·홈쇼핑·전자상거래·전화요금 제외"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "nh-90010003",
+      "queueKey": "nh-90010003",
+      "name": "강원 청년 카드(채움)",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010003&WRS_TUP_C=F20002",
+      "termsUrl": null,
+      "docDate": "2026-07-01",
+      "annualFee": [
+        {
+          "brand": "체크",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Mastercard"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월 1일~말일 일시불·할부",
+      "grace": "카드사용등록일~다음 달 말일 실적 미달 시에도 제공",
+      "spendExclusions": [],
+      "benefitExclusions": [
+        "상품권·기프트카드",
+        "대학등록금",
+        "제세공과금(국세·지방세·우체국 우편요금 등)"
+      ],
+      "benefits": [
+        {
+          "label": "평일",
+          "place": "평일(월~토) 국내·외 가맹점",
+          "value": "0.2%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "건당 2만원 이상"
+          ]
+        },
+        {
+          "label": "일요일",
+          "place": "일요일 국내·외 가맹점(전월 50만원 미만)",
+          "value": "0.2%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "건당 2만원 이상"
+          ]
+        },
+        {
+          "label": "일요일",
+          "place": "일요일 국내 가맹점(전월 50만원 이상, 국외 0.2%)",
+          "value": "0.3%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "건당 2만원 이상"
+          ]
+        }
+      ]
+    }
+  ]
+}

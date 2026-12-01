@@ -1,0 +1,1110 @@
+{
+ "type": "card-terms",
+ "issuer": "전북은행",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "jb-credit-2",
+   "queueKey": "jb-credit-2",
+   "name": "K패스 신용카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.jbbank.co.kr/scmanuallist.act",
+   "termsUrl": "https://www.jbbank.co.kr/jsp/bbs/BBSFILEDOWN.jsp",
+   "docDate": "2026-11-09",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 8000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 100000,
+   "spendBasis": "전월 1일~말일 승인 거래 금액(가족카드 포함)",
+   "grace": null,
+   "spendExclusions": [
+    "무이자할부 이용금액",
+    "상품권·선불카드 구매·충전금액",
+    "제세공과금·국세·지방세·관세",
+    "과태료·범칙금·4대보험(건강보험·국민연금·고용·산재)",
+    "LH·SH공사 임대료",
+    "도시가스·대학교(원)등록금",
+    "각종 이자·기프트·선불카드 구매·충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "KB국민카드에 등록된 가맹점 업종과 다른 경우",
+    "상품권·선불카드 구매·충전"
+   ],
+   "benefits": [
+    {
+     "label": "대중교통",
+     "place": "버스·지하철",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 100000,
+     "tiers": [
+      {
+       "spend": 100000,
+       "cap": 10000
+      },
+      {
+       "spend": 300000,
+       "cap": 20000
+      }
+     ],
+     "cap": null,
+     "capScope": null,
+     "limits": "월 15일 캐시백 지급",
+     "conditions": [
+      "전월 실적 10만원 미만이면 캐시백 없음",
+      "지하철 고속버스·시외버스·공항버스·택시는 제외"
+     ]
+    },
+    {
+     "label": "생활",
+     "place": "병원·약국·이동통신·편의점·커피전문점·온라인쇼핑(11번가·G마켓·옥션·SSG.COM)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 15000
+      }
+     ],
+     "cap": null,
+     "capScope": null,
+     "limits": "커피는 스타벅스·할리스·탐앤탐스·투썸·엔제리너스·카페베네",
+     "conditions": [
+      "전월 30만원 이상부터 제공"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "jb-credit-3",
+   "queueKey": "jb-credit-3",
+   "name": "4TRACK 신용카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.jbbank.co.kr/scmanuallist.act",
+   "termsUrl": "https://www.jbbank.co.kr/jsp/bbs/BBSFILEDOWN.jsp",
+   "docDate": "2024-12-11",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 5000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 6000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 승인 거래 금액(가족카드 포함)",
+   "grace": "카드드림족보 2개월간 전월실적 30만원 미달 시 30만원 기준 서비스 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "단기·장기카드대출(현금서비스·카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험·산재보험",
+    "아파트관리비·도시가스",
+    "대학(원)등록금",
+    "이자·기프트·선불카드 구매·충전금액",
+    "상품권(모바일상품권 포함) 구매",
+    "거래취소·연회비·수수료·SMS수수료"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "KB국민카드 등록 가맹점 업종과 다른 경우"
+   ],
+   "benefits": [
+    {
+     "label": "기본적립",
+     "place": "전 가맹점(건별 승인금액 기준)",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": 40000,
+     "capScope": "월",
+     "limits": "월 통합 4만점",
+     "conditions": [
+      "건별 5만원 미만 0.2%·5만~10만원 0.5%·10만~20만원 1.0%·20만원 이상 1.5%",
+      "J머니 포인트 적립",
+      "J머니 전액 1점 이상 보유 시 캐시백 1만원 이상이면 상품권 신청 가능"
+     ]
+    },
+    {
+     "label": "놀이동산",
+     "place": "에버랜드·캐리비안베이·롯데월드(서울·부산)·오션월드·아쿠아플라넷(여수·일산·제주)",
+     "value": "50%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 50000,
+     "capScope": "연",
+     "limits": "월 1회·연 2회, 1회 3만점·연 5만점",
+     "conditions": [
+      "전월실적 30만원 이상",
+      "1점 적립한도 3만점 이내"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "jb-credit-4",
+   "queueKey": "jb-credit-4",
+   "name": "원프렌즈 개인신용",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.jbbank.co.kr/scmanuallist.act",
+   "termsUrl": "https://www.jbbank.co.kr/jsp/bbs/BBSFILEDOWN.jsp",
+   "docDate": "2024-12-11",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 9000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": null,
+   "grace": null,
+   "spendExclusions": [
+    "무이자할부",
+    "단기·장기카드대출(현금서비스·카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험·산재보험",
+    "아파트관리비·도시가스",
+    "대학(원)등록금",
+    "이자·기프트·선불카드 구매·충전금액",
+    "상품권(모바일상품권 포함) 구매",
+    "거래취소·연회비·수수료·SMS수수료"
+   ],
+   "benefitExclusions": [
+    "기업회원은 부가서비스 없음"
+   ],
+   "benefits": [
+    {
+     "label": "기본적립",
+     "place": "개인회원 신용판매 사용금액 전체",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "결제일에 결제금액 완납 시 J머니 적립",
+     "conditions": []
+    }
+   ]
+  },
+  {
+   "cardId": "jb-credit-6",
+   "queueKey": "jb-credit-6",
+   "name": "JB 골든에이지",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.jbbank.co.kr/scmanuallist.act",
+   "termsUrl": "https://www.jbbank.co.kr/jsp/bbs/BBSFILEDOWN.jsp",
+   "docDate": "2024-12-11",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 15000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인 기준 일시불·할부 정상 매입금액(가족카드 포함)",
+   "grace": null,
+   "spendExclusions": [
+    "무이자할부",
+    "단기·장기카드대출(현금서비스·카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험·산재보험",
+    "아파트관리비·도시가스",
+    "대학(원)등록금",
+    "이자·기프트·선불카드 구매·충전금액",
+    "상품권(모바일상품권 포함) 구매",
+    "거래취소·연회비·수수료·SMS수수료"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "할인 매출 취소 시 한도 복원 안 됨"
+   ],
+   "benefits": [
+    {
+     "group": "공통",
+     "label": "병원",
+     "place": "일반병원·동물병원 업종",
+     "value": "7%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 20000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "건당 최대 5천원"
+    },
+    {
+     "group": "공통",
+     "label": "약국",
+     "place": "약국 업종",
+     "value": "7%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "shared": "월 통합 할인한도",
+     "limits": "건당 최대 5천원"
+    },
+    {
+     "group": "공통",
+     "label": "대중교통",
+     "place": "대중교통·이동통신 업종(경도비스·택시·이동통신안심 할인 제외)",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "shared": "월 통합 할인한도",
+     "limits": "건당 최대 5천원"
+    },
+    {
+     "group": "공통",
+     "label": "편의점",
+     "place": "GS25·CU·이마트24 업종",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "shared": "월 통합 할인한도",
+     "limits": "건당 최대 1만원"
+    },
+    {
+     "group": "선택1",
+     "label": "대형마트",
+     "place": "홈플러스·이마트·롯데마트(BC가맹점)·슈퍼마켓 업종",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "shared": "월 통합 할인한도",
+     "limits": "건당 1만원 이상, 최대 1만원"
+    },
+    {
+     "group": "선택1",
+     "label": "온라인쇼핑",
+     "place": "SSG.COM·GS FRESH·쿠팡·티몬·위메프·11번가·G마켓·옥션",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "shared": "월 통합 할인한도",
+     "limits": "건당 1만원 이상, 최대 1만원"
+    },
+    {
+     "group": "선택2",
+     "label": "영유아",
+     "place": "아동복·유치원·유아원 업종",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "shared": "월 통합 할인한도",
+     "limits": "최대 1만원"
+    },
+    {
+     "group": "선택2",
+     "label": "레저·스포츠",
+     "place": "골프·테니스·수영장·헬스클럽·당구장·볼링장·기타 레저업종",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "shared": "월 통합 할인한도",
+     "limits": "최대 1만원"
+    }
+   ]
+  },
+  {
+   "cardId": "jb-credit-7",
+   "queueKey": "jb-credit-7",
+   "name": "SK OIL n LPG",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.jbbank.co.kr/scmanuallist.act",
+   "termsUrl": "https://www.jbbank.co.kr/jsp/bbs/BBSFILEDOWN.jsp",
+   "docDate": "2024-12-11",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 10000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인 기준 일시불·할부 정상 매입금액(가족카드 포함)",
+   "grace": "카드드림족보 2개월간 전월실적 30만원 미달 시 30만원 기준 서비스 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "단기·장기카드대출(현금서비스·카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험·산재보험",
+    "아파트관리비·도시가스",
+    "대학(원)등록금",
+    "이자·기프트·선불카드 구매·충전금액",
+    "상품권(모바일상품권 포함) 구매",
+    "거래취소·연회비·수수료·SMS수수료",
+    "후불교통 이용대금·후불하이패스 이용금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "KB국민카드 등록 가맹점 업종과 다른 경우"
+   ],
+   "benefits": [
+    {
+     "label": "주유",
+     "place": "SK주유소·충전소(전국 리터당 50원, 전북지역 70원 추가)",
+     "value": "리터당 최대 120원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "주유소·충전소 월 3회, 1회 주유금액 10만원 한도",
+     "conditions": [
+      "SK에너지 고시 휘발유가 기준 한산여 차감"
+     ]
+    },
+    {
+     "label": "생활",
+     "place": "주차장(주차장 법용)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      }
+     ],
+     "shared": "생활서비스 통합 할인한도",
+     "limits": "월 2회"
+    },
+    {
+     "label": "생활",
+     "place": "세차장·자동차정비(세차장·자동차정비 법용)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "shared": "생활서비스 통합 할인한도",
+     "limits": "건당 1만원 이상, 월 5천원"
+    },
+    {
+     "label": "생활",
+     "place": "약국(약국 법용)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "shared": "생활서비스 통합 할인한도",
+     "limits": "건당 5천원 이상, 월 5천원"
+    },
+    {
+     "label": "생활",
+     "place": "대형마트(롯데마트·이마트·홈플러스)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "shared": "생활서비스 통합 할인한도",
+     "limits": "건당 1만원 이상, 월 5천원"
+    },
+    {
+     "label": "생활",
+     "place": "커피(스타벅스·할리스·투썸플레이스)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "shared": "생활서비스 통합 할인한도",
+     "limits": "건당 1만원 이상, 월 5천원"
+    }
+   ]
+  },
+  {
+   "cardId": "jb-credit-8",
+   "queueKey": "jb-credit-8",
+   "name": "1st Link On",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.jbbank.co.kr/scmanuallist.act",
+   "termsUrl": "https://www.jbbank.co.kr/jsp/bbs/BBSFILEDOWN.jsp",
+   "docDate": "2024-12-11",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 19000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 승인 기준 일시불·할부 정상 매입금액(가족카드 포함)",
+   "grace": "카드사용등록(홍보물) 2개월간 전월실적 50만원 미달이어도 월 3천원 한도 할인",
+   "spendExclusions": [
+    "무이자할부",
+    "단기·장기카드대출(현금서비스·카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험·산재보험",
+    "아파트관리비·도시가스",
+    "대학(원)등록금",
+    "이자·기프트·선불카드 구매·충전금액",
+    "상품권(모바일상품권 포함) 구매",
+    "거래취소·연회비·수수료·SMS수수료"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "통신요금 할인 상품·별도 요금제 가입분",
+    "가맹점 업종이 다른 경우"
+   ],
+   "benefits": [
+    {
+     "label": "디지털 스트리밍",
+     "place": "유튜브프리미엄·넷플릭스·멜론·지니·넥스",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": [
+      {
+       "spend": 500000,
+       "cap": 3000
+      },
+      {
+       "spend": 1000000,
+       "cap": 7000
+      }
+     ],
+     "shared": "월 통합 할인한도",
+     "limits": "월 1회·1회 1만원",
+     "conditions": [
+      "전월 50만원 이상 시 제공",
+      "YouTube Premium·넷플릭스·NEFLIX 가격인상 요금은 해당 요금 기준 할인"
+     ]
+    },
+    {
+     "label": "온라인 결제",
+     "place": "네이버페이·SSGPAY·페이코·쿠팡·스마일페이(간편결제)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "shared": "월 통합 할인한도",
+     "limits": "1일 1회, 1회 1만원"
+    },
+    {
+     "label": "온라인 결제",
+     "place": "요기요·배달의민족·배달통",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "shared": "월 통합 할인한도",
+     "limits": "1일 1회, 1회 1만원"
+    },
+    {
+     "label": "온라인 결제",
+     "place": "SSG.COM·GS FRESH·쿠팡·티몬·위메프·11번가·G마켓·옥션(온라인쇼핑)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "shared": "월 통합 할인한도",
+     "limits": "1일 1회, 1회 1만원"
+    }
+   ]
+  },
+  {
+   "cardId": "jb-credit-10",
+   "queueKey": "jb-credit-10",
+   "name": "1st TRIPLE PLATINUM",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.jbbank.co.kr/scmanuallist.act",
+   "termsUrl": "https://www.jbbank.co.kr/jsp/bbs/BBSFILEDOWN.jsp",
+   "docDate": "2024-12-11",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 30000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 33000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 승인 기준 일시불·할부 정상 매입금액(가족카드 포함)",
+   "grace": "카드사용등록 2개월간 전월실적 관계없이 JUST LIFE 적립 제공",
+   "spendExclusions": [
+    "제세공과금(국세·지방세·공과금)",
+    "아파트관리비",
+    "대학(원)등록금",
+    "무이자할부·현금서비스·카드론",
+    "각종 수수료·SMS수수료·할부수수료",
+    "이자·상품권·선불카드 구매금액",
+    "연회비"
+   ],
+   "benefitExclusions": [
+    "Special·Top 적립은 Basic 적립과 중복 안 됨"
+   ],
+   "benefits": [
+    {
+     "group": "Triple",
+     "label": "기본적립",
+     "place": "국내 전 가맹점",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "한도 없음"
+    },
+    {
+     "group": "Triple",
+     "label": "선택적립",
+     "place": "선택 타입 업종(Special·Top)",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "타입별 업종 1.0~1.5%",
+     "conditions": [
+      "Great·Diamond·Signature 중 1개 선택(월 1회 변경)",
+      "Special 15%·1.5%, Top 1.0%"
+     ]
+    },
+    {
+     "group": "JUST LIFE",
+     "label": "대중교통",
+     "place": "후불교통(버스·지하철) 이용요금",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "cap": 3000,
+     "capScope": "월",
+     "limits": "월 최대 3천원"
+    },
+    {
+     "group": "JUST LIFE",
+     "label": "커피",
+     "place": "스타벅스(사이렌 오더 포함)·커피빈·카페베네·탐앤탐스·투썸플레이스·엔제리너스·할리스·드롭탑",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "cap": 4000,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 월 최대 4천원"
+    },
+    {
+     "group": "JUST LIFE",
+     "label": "베이커리",
+     "place": "파리바게트·뚜레쥬르·단델리온·파스쿠찌한스",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "cap": 4000,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 월 최대 4천원"
+    },
+    {
+     "group": "JUST LIFE",
+     "label": "영화관",
+     "place": "전국 영화관(가맹점 업종 기준)",
+     "value": "3,000원",
+     "valueType": "할인",
+     "minimumSpend": 100000,
+     "cap": 3000,
+     "capScope": "월",
+     "limits": "건당 8천원 이상, 월 1회"
+    }
+   ]
+  },
+  {
+   "cardId": "jb-credit-12",
+   "queueKey": "jb-credit-12",
+   "name": "1st플래티늄",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.jbbank.co.kr/scmanuallist.act",
+   "termsUrl": "https://www.jbbank.co.kr/jsp/bbs/BBSFILEDOWN.jsp",
+   "docDate": "2024-12-11",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 28000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 30000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 승인 기준 일시불·할부 이용금액(가족카드 포함)",
+   "grace": "최초 카드사용 등록일부터 2개월간 전월실적 미달에도 골프장·영화관·ATM 서비스 제공",
+   "spendExclusions": [
+    "단기카드대출(현금서비스)·장기카드대출(카드론)",
+    "(부분)무이자할부 이용금액",
+    "제세공과금·등록금·각종 수수료·상품권·선불카드 구매액",
+    "거래 취소·부가서비스 혜택을 받은 이용금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액은 적립·캐시백 제외",
+    "할인받은 매출 취소 시 한도 복원 안 됨"
+   ],
+   "benefits": [
+    {
+     "label": "기본적립",
+     "place": "모든 가맹점(건당 결제금액 기준)",
+     "value": "1.2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "건당 10만원 미만 0.7%",
+      "건당 10만원 이상 결제 시 0.5% 추가(합계 1.2%)"
+     ]
+    },
+    {
+     "label": "골프장",
+     "place": "전국 모든 골프장",
+     "value": "10,000원",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "월 1회, 1회 최대 1만원",
+     "conditions": [
+      "건당 10만원당 5천원, 20만원 이상 1만원",
+      "건당 10만원 미만 미제공"
+     ]
+    },
+    {
+     "label": "영화관",
+     "place": "전국 모든 영화관",
+     "value": "3,000원",
+     "valueType": "할인",
+     "minimumSpend": 100000,
+     "cap": null,
+     "capScope": null,
+     "limits": "일 1회, 월 2회, 연 8회",
+     "conditions": [
+      "건당 8천원 이상 이용 시",
+      "예매 대행사 이용 건은 영화관 업종 중복 시 3D·IMAX만 2천원 적립"
+     ]
+    },
+    {
+     "label": "ATM 출금",
+     "place": "전북은행 ATM 출금 수수료",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 100000,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 5회 이내"
+    }
+   ]
+  },
+  {
+   "cardId": "jb-credit-13",
+   "queueKey": "jb-credit-13",
+   "name": "내사랑 전주카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.jbbank.co.kr/scmanuallist.act",
+   "termsUrl": "https://www.jbbank.co.kr/jsp/bbs/BBSFILEDOWN.jsp",
+   "docDate": "2024-12-11",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 9000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인 기준 일시불·할부 정상 매입금액(가족카드 포함)",
+   "grace": "카드사용등록일로부터 2개월간 전월실적 30만원 미달이어도 월 5천원 한도 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "단기·장기카드대출(현금서비스·카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험·산재보험",
+    "아파트관리비·도시가스",
+    "대학(원)등록금",
+    "이자·기프트·선불카드 구매·충전금액",
+    "상품권(모바일상품권 포함) 구매",
+    "거래취소·연회비·수수료·SMS수수료"
+   ],
+   "benefitExclusions": [
+    "기본서비스는 전주 삼색 서비스와 중복 적용 안 됨"
+   ],
+   "benefits": [
+    {
+     "group": "전주삼색",
+     "label": "음식점",
+     "place": "전주시내 음식점",
+     "value": "2%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "월 3회, 최대 5천원",
+     "conditions": [
+      "전월실적 30만원 이상"
+     ]
+    },
+    {
+     "group": "전주삼색",
+     "label": "동물원·경진",
+     "place": "전주동물원·전주경진",
+     "value": "50%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "최대 5천원",
+     "conditions": [
+      "전월실적 30만원 이상"
+     ]
+    },
+    {
+     "group": "전주삼색",
+     "label": "한옥마을",
+     "place": "전북한대·드림랜드·한옥마을바이크(현장 발권)",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 700000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "최대 1만원",
+     "conditions": [
+      "전월실적 70만원 이상"
+     ]
+    },
+    {
+     "group": "전주삼색",
+     "label": "영화관",
+     "place": "전주시내 영화관(현장 발권)",
+     "value": "3,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 1회·월 2회·연 12회",
+     "conditions": [
+      "8천원 이상 승인 건"
+     ]
+    },
+    {
+     "group": "기본",
+     "label": "기본적립",
+     "place": "전주시내 가맹점",
+     "value": "0.6%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": 30000,
+     "capScope": "월",
+     "limits": "월 최대 3만원"
+    },
+    {
+     "group": "기본",
+     "label": "기본적립",
+     "place": "철도·고속버스·아파트관리비·도시가스",
+     "value": "0.6%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": 30000,
+     "capScope": "월",
+     "limits": "월 최대 3만원"
+    },
+    {
+     "group": "기본",
+     "label": "기본적립",
+     "place": "전 가맹점",
+     "value": "0.3%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": 30000,
+     "capScope": "월",
+     "limits": "월 최대 3만원"
+    }
+   ]
+  },
+  {
+   "cardId": "jb-credit-14",
+   "queueKey": "jb-credit-14",
+   "name": "LG전자베스트케어",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.jbbank.co.kr/scmanuallist.act",
+   "termsUrl": "https://www.jbbank.co.kr/jsp/bbs/BBSFILEDOWN.jsp",
+   "docDate": "2024-12-11",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 14000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인 기준 일시불·할부 정상 매입금액(가족카드 포함)",
+   "grace": "카드사용 등록일로부터 2개월간 전월실적 30만원 미달이어도 8,000원 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "단기·장기카드대출(현금서비스·카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험·산재보험",
+    "아파트관리비·도시가스",
+    "대학(원)등록금",
+    "이자·기프트·선불카드 구매·충전금액",
+    "상품권(모바일상품권 포함) 구매",
+    "거래취소·연회비·수수료·SMS수수료"
+   ],
+   "benefitExclusions": [
+    "렌탈료와 장기할부 할인은 중복 적용 안 됨"
+   ],
+   "benefits": [
+    {
+     "label": "LG전자 렌탈료",
+     "place": "LG전자 렌탈료(케어스 포함) 자동이체",
+     "value": "20,000원",
+     "valueType": "할인",
+     "minimumSpend": 1000000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "cap": null,
+     "capScope": null,
+     "limits": "횟수 제한 없음",
+     "conditions": [
+      "LG전자 렌탈요금 자동이체 또는 장기할부 필수",
+      "렌탈료는 청구할인, 장기할부는 캐시백으로 제공"
+     ]
+    },
+    {
+     "label": "LG전자 장기할부",
+     "place": "LG전자 베스트케어·LG베스트샵 40만원 이상 상품 24·36개월 할부",
+     "value": "5.5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "완금등상환 방식 할부수수료",
+     "conditions": [
+      "24개월·36개월 할부수수료 5.5%"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "jb-credit-15",
+   "queueKey": "jb-credit-15",
+   "name": "신세계TV쇼핑",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.jbbank.co.kr/scmanuallist.act",
+   "termsUrl": "https://www.jbbank.co.kr/jsp/bbs/BBSFILEDOWN.jsp",
+   "docDate": "2024-12-11",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 14000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인 기준 일시불·할부 정상 매입금액(가족카드 포함)",
+   "grace": "카드사용 등록일로부터 2개월간 전월실적 30만원 미달이어도 8,000원 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "단기·장기카드대출(현금서비스·카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험·산재보험",
+    "아파트관리비·도시가스",
+    "대학(원)등록금",
+    "이자·기프트·선불카드 구매·충전금액",
+    "상품권(모바일상품권 포함) 구매",
+    "거래취소·연회비·수수료·SMS수수료"
+   ],
+   "benefitExclusions": [
+    "렌탈료 캐시백은 신세계TV쇼핑 방송·홈페이지에서 렌탈 상품 구매 시 제공"
+   ],
+   "benefits": [
+    {
+     "label": "렌탈료",
+     "place": "신세계TV쇼핑 방송·홈페이지 렌탈 상품 자동이체",
+     "value": "18,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 1200000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 700000,
+       "cap": 12000
+      },
+      {
+       "spend": 1200000,
+       "cap": 18000
+      }
+     ],
+     "cap": null,
+     "capScope": null,
+     "limits": "렌탈 자동이체 건 합산",
+     "conditions": [
+      "렌탈료 캐시백은 결제계좌로 지급",
+      "카드 실적은 신세계TV쇼핑 렌탈·상품 구매 포함"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "jb-credit-1",
+   "queueKey": "jb-credit-1",
+   "name": "1st플래티늄+",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.jbbank.co.kr/scmanuallist.act",
+   "termsUrl": "https://www.jbbank.co.kr/jsp/bbs/BBSFILEDOWN.jsp",
+   "docDate": "2024-12-11",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 118000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 120000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 120000,
+   "spendBasis": "바우처는 전월 이용금액 12만원 이상 시 1만원 이상 지급(전월실적·한도 산정 제외)",
+   "grace": null,
+   "spendExclusions": [
+    "무이자할부",
+    "단기·장기카드대출(현금서비스·카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험·산재보험",
+    "아파트관리비·도시가스",
+    "대학(원)등록금",
+    "이자·기프트·선불카드 구매·충전금액",
+    "상품권(모바일상품권 포함) 구매",
+    "거래취소·연회비·수수료·SMS수수료"
+   ],
+   "benefitExclusions": [
+    "바우처는 발급 후 첫년도 본인회원 신규 사용자에게 지급"
+   ],
+   "benefits": [
+    {
+     "label": "바우처",
+     "place": "외식상품권·롯데시네마 관람권·호텔상품권·SK주유상품권·백화점상품권 중 선택",
+     "value": "연 최대 120만원",
+     "valueType": "제공",
+     "minimumSpend": 120000,
+     "cap": 1200000,
+     "capScope": "연",
+     "limits": "매월 12만원 이상 사용 시 1만원 이상 지급",
+     "conditions": [
+      "카드 발급 후 첫년도 연간 제공",
+      "연회비 청구 시부터 1년간",
+      "각 상품권 선택 신청"
+     ]
+    }
+   ]
+  }
+ ]
+}

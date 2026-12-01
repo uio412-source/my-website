@@ -1,0 +1,36 @@
+{
+  "type": "card-terms",
+  "issuer": "iM뱅크",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "im-554077",
+      "queueKey": "im-554077",
+      "name": "대구단디 신용카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=554077&mbkNo=031",
+      "termsUrl": null,
+      "docDate": "2021-09-14",
+      "annualFee": [
+        {"brand": "국내전용", "amount": 9000},
+        {"brand": "Mastercard", "amount": 12000},
+        {"brand": "Visa", "amount": 12000}
+      ],
+      "brands": ["국내전용", "Mastercard", "Visa"],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일 카드당 국내 신용판매 이용실적(GS칼텍스 주유금액 제외)",
+      "grace": null,
+      "spendExclusions": ["GS칼텍스 주유금액"],
+      "benefitExclusions": ["LPG 충전소", "대형마트·백화점 입점 점포(패밀리레스토랑)", "국세·지방세 납부", "일시불·해외매출 할부전환(무이자할부)"],
+      "benefits": [
+        {"group": "주유", "label": "주유", "place": "GS칼텍스(LPG 충전소 제외)", "value": "리터당 60원", "valueType": "할인", "minimumSpend": 200000, "cap": null, "limits": "1일 1회·월 4회 · 회당 주유매출 10만원까지"},
+        {"group": "통신", "label": "통신", "place": "SKT·KT·LG U+ 이동통신요금 자동이체", "value": "3%", "valueType": "할인", "minimumSpend": 200000, "cap": 1500, "capScope": "월", "limits": "매월 최초 청구 이동통신요금"},
+        {"group": "외식", "label": "패밀리레스토랑", "place": "패밀리레스토랑", "value": "10%", "valueType": "할인", "minimumSpend": 200000, "cap": 10000, "capScope": "월", "limits": "월 1회 · 최대 1만원"},
+        {"group": "문화", "label": "놀이공원", "place": "주요 놀이공원·경상도 특화 테마파크", "value": "50%", "valueType": "할인", "minimumSpend": 200000, "cap": null, "limits": "통합 월 1회 · 무료입장 또는 자유이용권 50% 현장할인"},
+        {"group": "할부", "label": "무이자할부", "place": "전 가맹점", "value": "면제", "valueType": "면제", "minimumSpend": 0, "cap": null, "limits": "2~3개월"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,851 @@
+{
+ "type": "card-terms",
+ "issuer": "신협",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "cu-credit-1",
+   "queueKey": "cu-credit-1",
+   "name": "신협-신한카드 Shopping",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1199060_2207.html",
+   "termsUrl": null,
+   "docDate": "2020-09-18",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 23000
+    },
+    {
+     "brand": "S&",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "S&"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 일시불·할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "단기카드대출·장기카드대출",
+    "연회비·수수료·이자",
+    "선불카드 충전·기프트카드 구매",
+    "거래취소금액",
+    "무이자할부"
+   ],
+   "benefitExclusions": [
+    "단기카드대출·장기카드대출",
+    "연회비·수수료·이자",
+    "선불카드 충전·기프트카드 구매",
+    "거래취소금액",
+    "무이자할부"
+   ],
+   "benefits": [
+    {
+     "label": "쇼핑",
+     "place": "백화점(롯데·현대·신세계·갤러리아·AK), 프리미엄 아울렛(롯데·현대·신세계 사이먼), 마트(이마트·홈플러스·롯데마트·메가마트·탑마트), 창고형(트레이더스·VIC마켓·IKEA), 홈쇼핑, 소셜커머스",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 500000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 35000
+      },
+      {
+       "spend": 1500000,
+       "cap": 50000
+      }
+     ],
+     "shared": "쇼핑 통합 월 할인한도"
+    },
+    {
+     "label": "생활",
+     "place": "커피전문점, 잡화(올리브영·다이소), 온라인서점, 주유(리터당 60원)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      },
+      {
+       "spend": 1500000,
+       "cap": 20000
+      }
+     ],
+     "shared": "생활 통합 월 할인한도"
+    },
+    {
+     "label": "해외이용 캐시백",
+     "place": "해외 일시불 이용금액",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 50000,
+     "capScope": "연",
+     "conditions": [
+      "전년도 국내 이용금액 1천만원 이상 · 연 1회"
+     ]
+    },
+    {
+     "label": "제휴 할인",
+     "place": "마켓컬리, 하이프레시, 집반찬연구소",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null
+    }
+   ]
+  },
+  {
+   "cardId": "cu-credit-2",
+   "queueKey": "cu-credit-2",
+   "name": "신협-신한카드 B.Big(삑)",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1192661_2207.html",
+   "termsUrl": null,
+   "docDate": "2020-03-09",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 13000
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불·할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "단기카드대출·장기카드대출",
+    "연회비·수수료·이자",
+    "선불카드 충전·기프트카드 구매",
+    "거래취소금액",
+    "무이자할부"
+   ],
+   "benefitExclusions": [
+    "단기카드대출·장기카드대출",
+    "연회비·수수료·이자",
+    "선불카드 충전·기프트카드 구매",
+    "거래취소금액",
+    "무이자할부"
+   ],
+   "benefits": [
+    {
+     "label": "대중교통",
+     "place": "버스, 지하철(후불교통)",
+     "value": "일 200~600원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "이용일 기준",
+     "conditions": [
+      "30만 200원·50만 400원·100만원 이상 600원"
+     ]
+    },
+    {
+     "label": "택시·KTX",
+     "place": "택시, KTX",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 8000
+      },
+      {
+       "spend": 1000000,
+       "cap": 12000
+      },
+      {
+       "spend": 1500000,
+       "cap": 15000
+      }
+     ],
+     "limits": "일 1회 · 건당 5만원까지"
+    },
+    {
+     "label": "영화",
+     "place": "CGV, 메가박스",
+     "value": "4,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "CGV 월 1회 · 온라인 9천원 이상"
+    },
+    {
+     "label": "이용금액 캐시백",
+     "place": "전기요금, 통신요금, 해외이용금액",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 50000,
+     "capScope": "연",
+     "conditions": [
+      "전년도 이용금액 1천만원 이상 · 연 1회"
+     ]
+    },
+    {
+     "label": "백화점",
+     "place": "롯데·현대·신세계·갤러리아",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 12000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      },
+      {
+       "spend": 1500000,
+       "cap": 20000
+      }
+     ],
+     "shared": "통합할인한도",
+     "limits": "일 1회, 월 2회 · 건당 10만원까지"
+    },
+    {
+     "label": "편의점",
+     "place": "편의점",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 12000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      },
+      {
+       "spend": 1500000,
+       "cap": 20000
+      }
+     ],
+     "shared": "통합할인한도",
+     "limits": "일 1회, 월 5회 · 건당 1만원까지"
+    },
+    {
+     "label": "커피전문점",
+     "place": "스타벅스, 커피빈, 엔젤리너스, 카페베네",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 12000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      },
+      {
+       "spend": 1500000,
+       "cap": 20000
+      }
+     ],
+     "shared": "통합할인한도",
+     "limits": "일 1회, 월 8회 · 건당 1만원까지"
+    },
+    {
+     "label": "통신요금",
+     "place": "SKT, KT, LG U+ 이동통신요금",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 12000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      },
+      {
+       "spend": 1500000,
+       "cap": 20000
+      }
+     ],
+     "shared": "통합할인한도",
+     "limits": "월 2건 · 건당 5만원까지"
+    }
+   ]
+  },
+  {
+   "cardId": "cu-credit-3",
+   "queueKey": "cu-credit-3",
+   "name": "신한카드 Simple+",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1232190_2207.html",
+   "termsUrl": null,
+   "docDate": "2019-09-02",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 13000
+    },
+    {
+     "brand": "S&",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "S&"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 일시불·할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "단기카드대출·장기카드대출",
+    "연회비·수수료·이자",
+    "선불카드 충전·기프트카드 구매",
+    "거래취소금액",
+    "무이자할부"
+   ],
+   "benefitExclusions": [
+    "단기카드대출·장기카드대출",
+    "연회비·수수료·이자",
+    "선불카드 충전·기프트카드 구매",
+    "거래취소금액",
+    "무이자할부"
+   ],
+   "benefits": [
+    {
+     "label": "전 가맹점",
+     "place": "전 가맹점",
+     "value": "0.7%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "한도 없음"
+    },
+    {
+     "label": "이동통신",
+     "place": "SKT, KT, LG U+ 자동이체",
+     "value": "0.7%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "기본 0.7%에 추가(총 1.4%)"
+     ]
+    },
+    {
+     "label": "잔돈 할인",
+     "place": "생활친화가맹점(음식점·편의점·할인점·슈퍼·병원·약국·커피·베이커리)",
+     "value": "1,000원 미만",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "건당 2만~10만원 · 월 10회",
+     "conditions": [
+      "Coin-Save 적용 건은 캐시백 제외"
+     ]
+    },
+    {
+     "label": "영화",
+     "place": "CGV, 메가박스 온라인 예매",
+     "value": "1,500~3,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 4회, 연 12회 · 9천원 이상"
+    }
+   ]
+  },
+  {
+   "cardId": "cu-credit-4",
+   "queueKey": "cu-credit-4",
+   "name": "신협-신한카드 RPM+ Platinum#",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187945_2207.html",
+   "termsUrl": null,
+   "docDate": "2026-06-24",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 35000
+    },
+    {
+     "brand": "UPI",
+     "amount": 32000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "UPI"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 일시불·할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "단기카드대출·장기카드대출",
+    "연회비·수수료·이자",
+    "선불카드 충전·기프트카드 구매",
+    "거래취소금액",
+    "무이자할부"
+   ],
+   "benefitExclusions": [
+    "단기카드대출·장기카드대출",
+    "연회비·수수료·이자",
+    "선불카드 충전·기프트카드 구매",
+    "거래취소금액",
+    "무이자할부"
+   ],
+   "benefits": [
+    {
+     "label": "주유소",
+     "place": "국내 주유소",
+     "value": "리터당 40~150P",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "limits": "주유·충전 월 30만원까지",
+     "conditions": [
+      "실적 구간별 40/80/100/150P"
+     ]
+    },
+    {
+     "label": "충전소",
+     "place": "국내 충전소",
+     "value": "리터당 10~50P",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "limits": "주유·충전 월 30만원까지"
+    },
+    {
+     "label": "특별 적립",
+     "place": "백화점·할인점·전자상거래·편의점·택시·홈쇼핑·온라인몰·정비소",
+     "value": "1~5%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 최대 5만 포인트",
+     "conditions": [
+      "실적 구간별 1.0/2.0/3.5/5.0%"
+     ]
+    },
+    {
+     "label": "일반 적립",
+     "place": "국내외 가맹점",
+     "value": "0.2~2%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "실적 구간별 0.2/0.5/1.0/2.0%"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "cu-credit-5",
+   "queueKey": "cu-credit-5",
+   "name": "신협-신한카드 Love Platinum#",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188301_2207.html",
+   "termsUrl": null,
+   "docDate": "2024-11-15",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 50000
+    }
+   ],
+   "brands": [
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 일시불·할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "단기카드대출·장기카드대출",
+    "연회비·수수료·이자",
+    "선불카드 충전·기프트카드 구매",
+    "거래취소금액",
+    "무이자할부"
+   ],
+   "benefitExclusions": [
+    "단기카드대출·장기카드대출",
+    "연회비·수수료·이자",
+    "선불카드 충전·기프트카드 구매",
+    "거래취소금액",
+    "무이자할부"
+   ],
+   "benefits": [
+    {
+     "label": "쇼핑",
+     "place": "백화점(현대·롯데·신세계·갤러리아), 할인점(이마트·롯데마트·홈플러스), 홈쇼핑",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "shared": "통합할인한도",
+     "limits": "건당 10만원까지"
+    },
+    {
+     "label": "주유",
+     "place": "GS칼텍스(휘발유·경유·등유)",
+     "value": "리터당 60원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "일 2회·회당 10만원·월 30만원까지"
+    },
+    {
+     "label": "패밀리레스토랑·스타벅스",
+     "place": "서가앤쿡·제일제면소 30%, 아웃백·파리크라상·스타벅스 20%",
+     "value": "20~30%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "레스토랑 건당 10만원, 스타벅스 건당 1만원"
+    },
+    {
+     "label": "영화",
+     "place": "CGV, 메가박스",
+     "value": "7,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "통합 월 1회"
+    },
+    {
+     "label": "LG계열",
+     "place": "LG전자(하이프라자·전문점) 5%, 뷰티플렉스 10%",
+     "value": "5~10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "일 1회, 월 2회 · 건당 10만원"
+    },
+    {
+     "label": "Love포인트",
+     "place": "전 가맹점",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "신한은행·신한투자증권 CMA 결제계좌 연결 시"
+     ]
+    },
+    {
+     "label": "테마파크",
+     "place": "에버랜드·롯데월드·서울랜드 자유이용권 50%, 캐리비안베이 30%",
+     "value": "50%·30%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "일 1회, 연 3회"
+    }
+   ]
+  },
+  {
+   "cardId": "cu-credit-6",
+   "queueKey": "cu-credit-6",
+   "name": "신협-신한카드 Air One",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187901_2207.html",
+   "termsUrl": null,
+   "docDate": "2026-11-12",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 49000
+    },
+    {
+     "brand": "AMEX",
+     "amount": 51000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "AMEX"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 일시불·할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "단기카드대출·장기카드대출",
+    "연회비·수수료·이자",
+    "선불카드 충전·기프트카드 구매",
+    "거래취소금액",
+    "무이자할부"
+   ],
+   "benefitExclusions": [
+    "단기카드대출·장기카드대출",
+    "연회비·수수료·이자",
+    "선불카드 충전·기프트카드 구매",
+    "거래취소금액",
+    "무이자할부"
+   ],
+   "benefits": [
+    {
+     "label": "기본 적립",
+     "place": "국내 일시불·할부, 해외 일시불",
+     "value": "1,000원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 적립한도 없음"
+    },
+    {
+     "label": "항공·면세 추가 적립",
+     "place": "국내 항공·면세 업종",
+     "value": "1,000원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 2000,
+     "capScope": "월",
+     "limits": "월 2,000마일"
+    },
+    {
+     "label": "해외 추가 적립",
+     "place": "해외 일시불",
+     "value": "1,000원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 2000,
+     "capScope": "월",
+     "limits": "월 2,000마일"
+    },
+    {
+     "label": "신라면세점 추가 적립",
+     "place": "신라면세점 온라인·앱",
+     "value": "1,000원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 한도 없음"
+    },
+    {
+     "label": "해외 포인트",
+     "place": "해외 일시불 이용금액",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 한도 없음"
+    },
+    {
+     "label": "공항 라운지 동반자",
+     "place": "인천공항 마티나 라운지",
+     "value": "무료",
+     "valueType": "제공",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "연 2회",
+     "conditions": [
+      "AMEX 브랜드 한정"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "cu-credit-7",
+   "queueKey": "cu-credit-7",
+   "name": "신협-신한카드 The CLASSIC+",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.shinhancard.com/pconts/html/card/apply/premium/1187949_2205.html",
+   "termsUrl": null,
+   "docDate": "2024-10-24",
+   "annualFee": [
+    {
+     "brand": "URS",
+     "amount": 120000
+    },
+    {
+     "brand": "AMEX",
+     "amount": 125000
+    }
+   ],
+   "brands": [
+    "URS",
+    "AMEX"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불·할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "단기카드대출·장기카드대출",
+    "연회비·수수료·이자",
+    "선불카드 충전·기프트카드 구매",
+    "거래취소금액",
+    "무이자할부"
+   ],
+   "benefitExclusions": [
+    "단기카드대출·장기카드대출",
+    "연회비·수수료·이자",
+    "선불카드 충전·기프트카드 구매",
+    "거래취소금액",
+    "무이자할부"
+   ],
+   "benefits": [
+    {
+     "label": "Gift Option",
+     "place": "신세계 상품권 9만·패밀리레스토랑 11만·호텔 11만·LG전자 12만·마이신한포인트 7만점",
+     "value": "택1",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "연 1회"
+    },
+    {
+     "label": "항공 마일리지",
+     "place": "대한항공 1,500원당 1마일 또는 아시아나 1,000원당 1마일",
+     "value": "1,500원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "전월 200만원 이상이면 50% 추가 적립"
+     ]
+    },
+    {
+     "label": "제주 JDC 면세점",
+     "place": "제주 JDC 면세점",
+     "value": "8%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 600000,
+       "cap": 32000
+      }
+     ]
+    },
+    {
+     "label": "공항 라운지",
+     "place": "해외 공항 라운지(더라운지)",
+     "value": "무료",
+     "valueType": "제공",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "횟수 제한 없음 · AMEX",
+     "conditions": [
+      "국내 라운지 제외"
+     ]
+    },
+    {
+     "label": "주유",
+     "place": "GS칼텍스",
+     "value": "리터당 40원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "일 2회·회당 15만원·월 40만원까지"
+    },
+    {
+     "label": "스타벅스",
+     "place": "스타벅스(7천원 이상)",
+     "value": "3,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 1회, 연 6회"
+    }
+   ]
+  }
+ ]
+}

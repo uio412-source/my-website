@@ -1,0 +1,149 @@
+{
+ "type": "card-terms",
+ "issuer": "경남은행",
+ "collectedAt": "2026-12-01",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "kn-0000210069",
+   "queueKey": "kn-0000210069",
+   "name": "키스해링 신용카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.knbank.co.kr/ib20/mnu/FPMCRD060101000?FNC_PRD_DIS_CD=05&FNC_PRD_NO=0000210069&ib20_wc=FPMCRD210LSTV00M%3AFPMCRD220DETV00M",
+   "termsUrl": null,
+   "docDate": "2025-05-20",
+   "annualFee": [
+    {
+     "brand": "BC Global",
+     "amount": 2000
+    },
+    {
+     "brand": "UnionPay",
+     "amount": 2000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 5000
+    },
+    {
+     "brand": "American Express",
+     "amount": 5000
+    }
+   ],
+   "brands": [
+    "BC Global",
+    "UnionPay",
+    "Mastercard",
+    "American Express"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 국내 신판 이용금액(국내외겸용 포함 국내 가맹점 기준)",
+   "grace": "신규 발급 시 카드 수령월 포함 2개월간 이용금액과 관계없이 서비스 제공",
+   "spendExclusions": [
+    "후불교통요금",
+    "대학등록금·초중고 학교 납입금",
+    "제세공과금(전기·도시가스·아파트관리비·상하수도·공공요금, 지방세·국세·부가세·관세)",
+    "상품권·기프트카드 구매",
+    "주유업종(할인형)",
+    "해외 이용금액",
+    "취소금액"
+   ],
+   "benefitExclusions": [
+    "상품권 구매(백화점·할인점)",
+    "결제대행업체(PG)·간편결제 전용 가맹점 분류 매출"
+   ],
+   "benefits": [
+    {
+     "group": "금융",
+     "label": "금융상품 캐시백",
+     "place": "국내 신판 이용액(일부업종 제외) · 정기예금/적금·스마트폰뱅킹·급여이체·자동이체 우대통장 가입 시 각 0.1%",
+     "value": "0.3% 이내",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "limits": "가입 상품 수에 따라 최대 0.3%"
+    },
+    {
+     "group": "주유",
+     "label": "주유 할인형",
+     "place": "전 주유소(LPG 포함) · SK주유소 고시 휘발유가 기준 환산",
+     "value": "리터당 60원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "건",
+     "limits": "1일 1회·월 4회·1회 이용금액 10만원 이내"
+    },
+    {
+     "group": "쇼핑",
+     "label": "백화점·할인점·학원 할인형",
+     "place": "백화점(현대·롯데·신세계·갤러리아·대동)·대형마트(홈플러스·이마트·롯데마트·메가마트·TOP마트)·학원",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "월 3회 · 매출표 접수 순"
+    },
+    {
+     "group": "생활",
+     "label": "이동통신 자동이체 할인형",
+     "place": "이동통신요금 자동이체(본 카드 신청분)",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 1500,
+     "capScope": "월",
+     "limits": "월 1회(최초 승인일 기준)"
+    },
+    {
+     "group": "외식",
+     "label": "패밀리레스토랑 할인형",
+     "place": "아웃백·VIPS·온더보더",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "건",
+     "limits": "월 1회·연 6회·1회 1만원까지"
+    },
+    {
+     "group": "문화",
+     "label": "영화 인터넷 예매 할인형",
+     "place": "메가박스·CGV·롯데시네마 인터넷 예매",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 2000,
+     "capScope": "건",
+     "limits": "1일 1회·월 1회·연 12회"
+    },
+    {
+     "group": "레저",
+     "label": "놀이공원 할인형",
+     "place": "에버랜드·롯데월드·한국민속촌·이월드·경주월드·서울랜드(50%), 통도환타지아(무료입장 또는 50%), 캐리비안베이·캘리포니아비치(입장료 30%)",
+     "value": "최대 50%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "limits": "통합 월 1회·본인"
+    },
+    {
+     "group": "쇼핑",
+     "label": "기본 캐시백형",
+     "place": "플러스알파_캐시백형 · 국내 신용판매 이용액(일부업종 제외)",
+     "value": "0.5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000
+    },
+    {
+     "group": "쇼핑",
+     "label": "쇼핑업종 추가 캐시백형",
+     "place": "플러스알파_캐시백형 · 백화점·대형할인점·TV홈쇼핑·해외 이용액",
+     "value": "0.5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000
+    }
+   ]
+  }
+ ]
+}

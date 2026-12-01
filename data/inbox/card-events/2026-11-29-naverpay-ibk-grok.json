@@ -1,0 +1,35 @@
+{
+  "type": "card-events",
+  "issuer": "IBK기업은행",
+  "collectedAt": "2026-11-29",
+  "collector": "Grok",
+  "listUrls": [
+    "https://card.pay.naver.com/home/promotion"
+  ],
+  "events": [
+    {
+      "id": "ibk-202611-naverpay-302468",
+      "kind": "cashback",
+      "title": "네이버페이 IBK 국민행복카드 발급 이벤트 최대 12.5만원",
+      "summary": "20만원 쓰고 9만원 받기",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-11-01",
+      "endsAt": "2026-11-30",
+      "entryRequired": true,
+      "cards": [
+        "IBK 국민행복카드"
+      ],
+      "conditions": [
+        "20만원 쓰고 9만원 받기 (네이버페이포인트) · 결제 기간 : 2026.11.01~2026.12.31",
+        "2026.05.01~2026.10.31 까지 기간 동안 IBK 신용카드 결제이력이 없으며 온라인채널을 통해 대상카드 보유한 고객 대상 이벤트 시작일 기준 직전 2년 내 IBK의…",
+        "기간 내 이벤트 응모 필수(네이버페이 이벤트 페이지)",
+        "지급: 2027년 1월 말경 네이버페이포인트 지급 (LMS로 쿠폰번호 발송: 등록 유효기간 5개월(기간 내에 등록하지 않으면 연장, 재발급 불가))",
+        "추가: 생활요금 자동납부 신청 및 납부 시 최대 3.5만원 청구할인"
+      ],
+      "url": "https://card.pay.naver.com/home/promotion?cardCompanyId=CCBC&cardIssuerCode=0003&promotionId=20260929002623302468",
+      "cashbackAmount": 125000,
+      "cashbackIsMaximum": true,
+      "channel": "네이버페이"
+    }
+  ]
+}

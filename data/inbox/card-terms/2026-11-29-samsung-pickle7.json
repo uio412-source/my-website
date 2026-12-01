@@ -1,0 +1,173 @@
+{
+ "type": "card-terms",
+ "issuer": "삼성카드",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "samsung-aap1864",
+   "queueKey": "samsung-aap1864",
+   "name": "KTX 삼성카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1864",
+   "termsUrl": null,
+   "docDate": "2025-07-22",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 400000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 40만원 미만이어도 40만~80만원 구간 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "부동산 임대료",
+    "유치원·초·중·고 학교납입금",
+    "대학 등록금",
+    "대중교통(후불교통·모바일교통)",
+    "고속버스(차내단말기·앱)",
+    "고속도로 통행요금",
+    "기프트·선불카드 구매·충전",
+    "문자알림서비스·스마트오토서비스"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "기본 적립",
+     "place": "국내외 가맹점",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "적립한도 없음",
+     "conditions": [
+      "KTX 마일리지 포인트"
+     ]
+    },
+    {
+     "label": "한국철도공사",
+     "place": "한국철도공사 가맹점(KTX)",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ],
+     "shared": "통합 월 적립한도",
+     "conditions": [
+      "기본 0.5%에 추가 적립"
+     ]
+    },
+    {
+     "label": "생활필수영역",
+     "place": "커피전문점(스타벅스·이디야·투썸·커피빈·블루보틀), 편의점(CU·GS25·세븐일레븐·이마트24·StoryWay), 할인점(이마트·트레이더스·롯데마트·농협 하나로마트), 택시",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "적립한도 없음"
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-aap1663",
+   "queueKey": "samsung-aap1663",
+   "name": "LG U+ 삼성카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1663",
+   "termsUrl": null,
+   "docDate": "2020-06-12",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 20000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 30만원 미만이어도 30만~70만원 구간 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "라이트할부",
+     "place": "LG U+ 대상 단말기",
+     "value": "24개월",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "10만원 이상, 월 2회·연 5회",
+     "conditions": [
+      "할부수수료 연 5.9%"
+     ]
+    },
+    {
+     "label": "LG U+ 통신요금",
+     "place": "LG U+ 통신요금 자동납부",
+     "value": "7,000~16,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 16000,
+     "capScope": "월",
+     "limits": "전월 생활요금 자동납부 건수별 차등, 월 1회",
+     "conditions": [
+      "자동납부 대상: 아파트 관리비, 4대 사회보험, 생명·손해보험료",
+      "실적 30만·70만·120만원 구간별 한도"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1398 @@
+{
+ "type": "card-terms",
+ "issuer": "현대카드",
+ "collectedAt": "2026-11-28",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "hyundai-smekbnk",
+   "queueKey": "hyundai-smekbnk",
+   "name": "케이뱅크 BUSINESS 현대카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=SMEKBNK",
+   "termsUrl": "https://www.hyundaicard.com/upload/card/T_A3W-20260424-1650-26_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EC%BC%80%EC%9D%B4%EB%B1%85%ED%81%AC%20BUSINESS_V11_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A91.pdf",
+   "docDate": "2026-05-29",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 30000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 30000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 일시불·할부(본인·가족 카드)",
+   "grace": "신규 카드 수령 등록월의 다음 달 이용분까지 전월실적 무관",
+   "spendExclusions": [
+    "카드론·현금서비스",
+    "연회비·제수수료·이자",
+    "국제브랜드·해외서비스 수수료",
+    "국세·관세·지방세·지방세외수입",
+    "수도요금·벌과금·과태료·인지세·송달료·민원 발급 수수료·TV 수신료",
+    "상품권 등 현금성 유가증권 구매",
+    "선불카드 구매·충전",
+    "다른 카드 이용금액",
+    "매출 취소(국내 승인월·해외 취소 발생월에서 차감)"
+   ],
+   "benefitExclusions": [
+    "카드론·현금서비스",
+    "연회비·제수수료·이자",
+    "국제브랜드·해외서비스 수수료",
+    "국세·관세·지방세·지방세외수입",
+    "수도요금·벌과금·과태료·인지세·송달료·민원 발급 수수료·TV 수신료",
+    "상품권 등 현금성 유가증권 구매",
+    "선불카드 구매·충전",
+    "아파트 관리비·부동산 임대료(월세)",
+    "자동납부 서비스 이용 수수료",
+    "사립유치원·초중고·대학(원) 등록금",
+    "고속도로 통행료·후불하이패스·고속버스",
+    "이 카드 혜택 외 현대카드 할인 또는 전액 무이자할부 적용된 결제 전액"
+   ],
+   "benefits": [
+    {
+     "group": null,
+     "label": "국내외 기본 적립",
+     "place": "국내외 모든 가맹점",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "추가 적립 한도 초과분도 1%",
+      "적격 전기·도시가스 적립 인정",
+      "부분무이자는 유이자 회차만 적립"
+     ]
+    },
+    {
+     "group": null,
+     "label": "온라인쇼핑",
+     "place": "네이버플러스 스토어·쿠팡·컬리·G마켓·옥션·11번가·SSG.COM·롯데온·톡딜·식봄",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 40000,
+     "capScope": "월",
+     "shared": "온라인쇼핑·멤버십·디지털 콘텐츠 통합 월 4만 M포인트",
+     "limits": "본인·가족 대상점 통합 월 4만 M포인트, 초과 기본 1%",
+     "conditions": [
+      "공식 홈페이지·앱 직접결제",
+      "PG·간편결제 가맹점명 제외",
+      "네이버플러스 스토어는 naver.com으로 확인되는 가맹점만 추가 적립",
+      "쿠팡이츠 결제는 추가 적립 제외"
+     ]
+    },
+    {
+     "group": null,
+     "label": "멤버십",
+     "place": "네이버플러스 멤버십·쿠팡 로켓와우·컬리멤버스",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 40000,
+     "capScope": "월",
+     "shared": "온라인쇼핑·멤버십·디지털 콘텐츠 통합 월 4만 M포인트",
+     "limits": "본인·가족 대상점 통합 월 4만 M포인트, 초과 기본 1%",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "디지털 콘텐츠",
+     "place": "유튜브 프리미엄·넷플릭스·티빙",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 40000,
+     "capScope": "월",
+     "shared": "온라인쇼핑·멤버십·디지털 콘텐츠 통합 월 4만 M포인트",
+     "limits": "본인·가족 대상점 통합 월 4만 M포인트, 초과 기본 1%",
+     "conditions": [
+      "공식 홈페이지·앱 직접결제",
+      "인앱·통신요금 합산 제외"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "hyundai-smekkob",
+   "queueKey": "hyundai-smekkob",
+   "name": "카카오뱅크 BUSINESS 현대카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=SMEKKOB",
+   "termsUrl": "https://www.hyundaicard.com/upload/card/T_A3W-20260126-1719-59_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_MB%20%EC%B9%B4%EC%B9%B4%EC%98%A4%EB%B1%85%ED%81%AC_V2.pdf",
+   "docDate": "2026-01-26",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 30000
+    },
+    {
+     "brand": "American Express",
+     "amount": 30000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 30000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "American Express",
+    "국내전용"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 일시불·할부(본인·가족 카드)",
+   "grace": "카드 수령 등록월 다음 달 이용분까지 전월 50만원 미만도 제공",
+   "spendExclusions": [
+    "사업성 경비(추가 혜택) 대상점 이용금액",
+    "다른 카드 이용금액",
+    "카드론·현금서비스",
+    "연회비·제수수료·이자",
+    "국제브랜드·해외서비스 수수료",
+    "공과금(국세·관세·지방세·상하수도·벌과금·과태료 등)"
+   ],
+   "benefitExclusions": [
+    "카드론·현금서비스",
+    "연회비·제수수료·이자",
+    "국제브랜드·해외서비스 수수료",
+    "공과금(전기·도시가스 요금은 적립)"
+   ],
+   "benefits": [
+    {
+     "group": null,
+     "label": "국내외 기본 적립",
+     "place": "국내외 모든 가맹점",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "추가 혜택과 중복 없음"
+     ]
+    },
+    {
+     "group": "사업성 경비",
+     "label": "온라인쇼핑",
+     "place": "네이버쇼핑·쿠팡·G마켓·옥션·SSG.COM",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": "사업성 경비 통합 월 3만 M포인트",
+     "limits": null,
+     "conditions": [
+      "공식 홈페이지·앱 결제",
+      "네이버는 naver.com 가맹점만",
+      "쿠팡이츠 제외"
+     ]
+    },
+    {
+     "group": "사업성 경비",
+     "label": "해외",
+     "place": "해외 온·오프라인 가맹점",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": "사업성 경비 통합 월 3만 M포인트",
+     "limits": null,
+     "conditions": [
+      "국제브랜드·해외서비스 수수료 제외"
+     ]
+    },
+    {
+     "group": "사업성 경비",
+     "label": "전기·도시가스",
+     "place": "전기요금·도시가스요금",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": "사업성 경비 통합 월 3만 M포인트",
+     "limits": null,
+     "conditions": [
+      "공과금이어도 적립"
+     ]
+    },
+    {
+     "group": "사업성 경비",
+     "label": "4대 보험",
+     "place": "건강보험·국민연금·고용보험·산재보험",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": "사업성 경비 통합 월 3만 M포인트",
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "개인사업자 신용대출 금리",
+     "place": "카카오뱅크 개인사업자 신용대출(카드 등록 후 신규 실행)",
+     "value": "연 0.2% 우대",
+     "valueType": "제공",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": []
+    }
+   ]
+  },
+  {
+   "cardId": "hyundai-smekkobp",
+   "queueKey": "hyundai-smekkobp",
+   "name": "카카오뱅크 BUSINESS 현대카드 PRIME",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=SMEKKOBP",
+   "termsUrl": "https://www.hyundaicard.com/upload/card/T_A3W-20260319-1715-01_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_MB_%EC%B9%B4%EC%B9%B4%EC%98%A4%EB%B1%85%ED%81%AC_%ED%94%84%EB%A6%AC%EB%AF%B8%EC%97%84_V2_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf",
+   "docDate": "2026-03-19",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 150000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 150000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 일시불·할부(본인·가족 카드)",
+   "grace": "카드 수령 등록월 다음 달 이용분까지 전월 50만원 미만도 제공",
+   "spendExclusions": [
+    "사업성 경비·여행·골프·호텔(추가 혜택) 대상점 이용금액",
+    "다른 카드 이용금액",
+    "카드론·현금서비스",
+    "연회비·제수수료·이자",
+    "국제브랜드·해외서비스 수수료"
+   ],
+   "benefitExclusions": [
+    "카드론·현금서비스",
+    "연회비·제수수료·이자",
+    "국제브랜드·해외서비스 수수료",
+    "공과금(전기·도시가스 요금은 적립)"
+   ],
+   "benefits": [
+    {
+     "group": null,
+     "label": "국내외 기본 적립",
+     "place": "국내외 모든 가맹점",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "추가 혜택과 중복 없음"
+     ]
+    },
+    {
+     "group": "사업성 경비",
+     "label": "온라인쇼핑",
+     "place": "네이버쇼핑·쿠팡·G마켓·옥션·SSG.COM",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": "사업성 경비 통합 월 3만 M포인트",
+     "limits": null,
+     "conditions": [
+      "공식 홈페이지·앱 결제",
+      "네이버는 naver.com 가맹점만",
+      "쿠팡이츠 제외"
+     ]
+    },
+    {
+     "group": "사업성 경비",
+     "label": "해외",
+     "place": "해외 온·오프라인 가맹점",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": "사업성 경비 통합 월 3만 M포인트",
+     "limits": null,
+     "conditions": [
+      "국제브랜드·해외서비스 수수료 제외"
+     ]
+    },
+    {
+     "group": "사업성 경비",
+     "label": "전기·도시가스",
+     "place": "전기요금·도시가스요금",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": "사업성 경비 통합 월 3만 M포인트",
+     "limits": null,
+     "conditions": [
+      "공과금이어도 적립"
+     ]
+    },
+    {
+     "group": "사업성 경비",
+     "label": "4대 보험",
+     "place": "건강보험·국민연금·고용보험·산재보험",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": "사업성 경비 통합 월 3만 M포인트",
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "여행·골프·호텔",
+     "label": "여행",
+     "place": "국내 항공사·여행사·면세점 업종",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": "여행·골프·호텔 통합 월 3만 M포인트",
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "여행·골프·호텔",
+     "label": "골프",
+     "place": "국내 골프장·골프연습장 업종",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": "여행·골프·호텔 통합 월 3만 M포인트",
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "여행·골프·호텔",
+     "label": "호텔",
+     "place": "국내 특급호텔 업종",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": "여행·골프·호텔 통합 월 3만 M포인트",
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "연간 바우처",
+     "place": "롯데·신세계백화점 · 반얀트리 서울·그랜드 워커힐 서울 등 특급호텔 · 더현대트래블(항공·호텔)",
+     "value": "10만원",
+     "valueType": "제공",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "연 1회",
+     "conditions": [
+      "연간 이용 실적에 따라 제공(13개월 차)",
+      "본인 카드"
+     ]
+    },
+    {
+     "group": null,
+     "label": "공항 라운지",
+     "place": "THE LOUNGE 전 세계 1,000여 개 공항 라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "연 5회",
+     "conditions": [
+      "본인만"
+     ]
+    },
+    {
+     "group": null,
+     "label": "발레파킹",
+     "place": "인천공항 T1·T2 공식 주차대행 · 그랜드 워커힐 서울·더 플라자·비스타 워커힐 서울·파크 하얏트 부산",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "공항·호텔 통합 월 5회",
+     "conditions": [
+      "본인만",
+      "주차요금 별도"
+     ]
+    },
+    {
+     "group": null,
+     "label": "개인사업자 신용대출 금리",
+     "place": "카카오뱅크 개인사업자 신용대출(카드 등록 후 신규 실행)",
+     "value": "연 0.2% 우대",
+     "valueType": "제공",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": []
+    }
+   ]
+  },
+  {
+   "cardId": "hyundai-mbto",
+   "queueKey": "hyundai-mbto",
+   "name": "현대카드MY BUSINESS the Orange",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MBTO",
+   "termsUrl": "https://www.hyundaicard.com/upload/card/T_A3W-20260115-1814-95_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_MB%20Sunny_V11_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf",
+   "docDate": "2026-01-15",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 250000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 250000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 일시불·할부(본인·가족 카드)",
+   "grace": "카드 수령 등록월 다음 달 이용분까지 전월 50만·100만원 미만도 제공",
+   "spendExclusions": [
+    "상품권 등 현금성 유가증권·선불카드 구매·충전",
+    "다른 카드 이용금액",
+    "카드론·현금서비스",
+    "연회비·제수수료·이자",
+    "국제브랜드·해외서비스 수수료"
+   ],
+   "benefitExclusions": [
+    "카드론·현금서비스",
+    "연회비·제수수료·이자",
+    "국제브랜드·해외서비스 수수료"
+   ],
+   "benefits": [
+    {
+     "group": null,
+     "label": "국내외 기본 적립",
+     "place": "국내외 모든 가맹점",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "추가 혜택과 중복 없음"
+     ]
+    },
+    {
+     "group": null,
+     "label": "온라인몰",
+     "place": "네이버플러스 스토어·쿠팡·무신사·KREAM·29CM",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "영역별 월 1만 M포인트",
+     "conditions": [
+      "공식 홈페이지·앱 결제"
+     ]
+    },
+    {
+     "group": null,
+     "label": "다이닝",
+     "place": "일반음식점",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "영역별 월 1만 M포인트",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "웰니스",
+     "place": "피부과·헬스장·필라테스·요가·테니스장·수영장",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "영역별 월 1만 M포인트",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "테크",
+     "place": "넷플릭스·유튜브 프리미엄·디즈니+·멜론·지니·ChatGPT·Perplexity·Google One·SKT·KT·LG U+ 이동통신 요금·앱스토어·구글 플레이 결제",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "영역별 월 1만 M포인트",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "이동 경비",
+     "place": "GS칼텍스·SK에너지·HD현대오일뱅크·S-OIL 주유/LPG·전기차 충전·시내버스·지하철·택시",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "영역별 월 1만 M포인트",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "연간 바우처",
+     "place": "쇼핑·호텔·여행 20만원 바우처 또는 25만 M포인트",
+     "value": "20만원",
+     "valueType": "제공",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "연 1회 택1",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "공항 라운지",
+     "place": "THE LOUNGE 전 세계 1,000여 개 공항 라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "연 5회",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "발레파킹",
+     "place": "인천공항 T1·T2 · 그랜드 워커힐 서울·비스타 워커힐 서울",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "공항·호텔 통합 월 5회",
+     "conditions": [
+      "실물 카드 제시",
+      "주차요금 별도"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "hyundai-spmmb",
+   "queueKey": "hyundai-spmmb",
+   "name": "현대카드MY BUSINESS Summit",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=SPMMB",
+   "termsUrl": "https://www.hyundaicard.com/upload/card/T_A3W-20260423-1554-00_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_MB_%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9C%20Summit_V3_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf",
+   "docDate": "2026-04-23",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 250000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 250000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 일시불·할부(본인·가족 카드)",
+   "grace": null,
+   "spendExclusions": [
+    "상품권 등 현금성 유가증권·선불카드 구매·충전",
+    "다른 카드 이용금액",
+    "카드론·현금서비스",
+    "연회비·제수수료·이자",
+    "국제브랜드·해외서비스 수수료"
+   ],
+   "benefitExclusions": [
+    "카드론·현금서비스",
+    "연회비·제수수료·이자",
+    "국제브랜드·해외서비스 수수료"
+   ],
+   "benefits": [
+    {
+     "group": null,
+     "label": "국내외 기본 적립",
+     "place": "국내외 모든 가맹점",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "추가 혜택과 중복 없음"
+     ]
+    },
+    {
+     "group": "일상 소비",
+     "label": "교육",
+     "place": "학원·유치원 업종",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": "일상 소비·사업성 경비 통합 월 3만 M포인트",
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "일상 소비",
+     "label": "병원",
+     "place": "병원·약국 업종",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": "일상 소비·사업성 경비 통합 월 3만 M포인트",
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "일상 소비",
+     "label": "여행",
+     "place": "국내 항공사·여행사·특급호텔 업종",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": "일상 소비·사업성 경비 통합 월 3만 M포인트",
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "일상 소비",
+     "label": "골프",
+     "place": "골프장·골프연습장 업종",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": "일상 소비·사업성 경비 통합 월 3만 M포인트",
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "사업성 경비",
+     "label": "대형마트·식자재몰",
+     "place": "이마트·롯데마트·홈플러스 · 배민상회·식봄",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": "일상 소비·사업성 경비 통합 월 3만 M포인트",
+     "limits": null,
+     "conditions": [
+      "온라인몰·SSM·임대 매장 제외"
+     ]
+    },
+    {
+     "group": "사업성 경비",
+     "label": "운영 경비",
+     "place": "전기요금·가스요금·4대 보험",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": "일상 소비·사업성 경비 통합 월 3만 M포인트",
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "사업성 경비",
+     "label": "광고 홍보비",
+     "place": "네이버·배달의민족·당근",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": "일상 소비·사업성 경비 통합 월 3만 M포인트",
+     "limits": null,
+     "conditions": [
+      "광고용 비즈머니·광고머니 충전만"
+     ]
+    },
+    {
+     "group": null,
+     "label": "연간 바우처",
+     "place": "쇼핑·호텔·여행 20만원 바우처 또는 25만 M포인트",
+     "value": "20만원",
+     "valueType": "제공",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "연 1회 택1",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "공항 라운지",
+     "place": "THE LOUNGE 전 세계 1,000여 개 공항 라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "연 5회",
+     "conditions": [
+      "본인만"
+     ]
+    },
+    {
+     "group": null,
+     "label": "발레파킹",
+     "place": "인천공항 T1·T2 공식 주차대행 · 그랜드 워커힐 서울·레스케이프·비스타 워커힐 서울",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "공항·호텔 통합 월 5회",
+     "conditions": [
+      "본인 탑승 차량만",
+      "주차요금 별도"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "hyundai-mbmzrup",
+   "queueKey": "hyundai-mbmzrup",
+   "name": "현대카드MY BUSINESS ZERO Up(포인트형)",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MBMZRUP",
+   "termsUrl": "https://www.hyundaicard.com/upload/card/T_A3W-20260602-1759-78_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_MB%20Zero%20up%20%ED%8F%AC%EC%9D%B8%ED%8A%B8_V2_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf",
+   "docDate": "2026-06-02",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 40000
+    },
+    {
+     "brand": "American Express",
+     "amount": 40000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 40000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "American Express",
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월실적 조건 없음",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [
+    "카드론·현금서비스",
+    "연회비·제수수료·이자",
+    "국제브랜드·해외서비스 수수료",
+    "간편결제 가맹점명으로 승인된 결제(추가 혜택)"
+   ],
+   "benefits": [
+    {
+     "group": null,
+     "label": "국내외 기본 적립",
+     "place": "국내외 모든 가맹점",
+     "value": "1.2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "실적·한도 없음",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "온라인몰",
+     "place": "네이버플러스 스토어·쿠팡·SSG.COM·G마켓·옥션",
+     "value": "2.4%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "건당 10만원 이상 · 한도 없음",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "대형마트",
+     "place": "이마트·농협하나로마트·롯데마트",
+     "value": "2.4%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "건당 10만원 이상 · 한도 없음",
+     "conditions": [
+      "온라인몰·SSM·임대 매장 제외"
+     ]
+    },
+    {
+     "group": null,
+     "label": "교육",
+     "place": "학원·유치원 업종",
+     "value": "2.4%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "건당 10만원 이상 · 한도 없음",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "주유",
+     "place": "주유 업종",
+     "value": "2.4%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "건당 10만원 이상 · 한도 없음",
+     "conditions": [
+      "LPG·수소·전기차 충전 제외"
+     ]
+    },
+    {
+     "group": null,
+     "label": "이동통신",
+     "place": "SKT·KT·LG U+ 이동통신 요금",
+     "value": "2.4%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "건당 10만원 이상 · 한도 없음",
+     "conditions": [
+      "정기 결제만, 알뜰폰·결합상품 제외"
+     ]
+    },
+    {
+     "group": null,
+     "label": "운영 경비",
+     "place": "전기요금·도시가스요금·4대 보험",
+     "value": "2.4%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "건당 10만원 이상 · 한도 없음",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "M 긴급적립",
+     "place": "M포인트 선지급(10만 단위, 최대 24개월 상환)",
+     "value": "최대 50만 M포인트",
+     "valueType": "제공",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "할인이 아니라 상환할 부채"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "hyundai-mmbrt",
+   "queueKey": "hyundai-mmbrt",
+   "name": "현대카드MY BUSINESS M Retail",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MMBRT",
+   "termsUrl": "https://www.hyundaicard.com/upload/card/T_A3W-20260319-1715-01_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_MB_M%20Retail_V2_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf",
+   "docDate": "2026-03-19",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 50000
+    },
+    {
+     "brand": "American Express",
+     "amount": 50000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 50000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "American Express",
+    "국내전용"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 일시불·할부(본인·가족 카드)",
+   "grace": "카드 수령 등록월 다음 달 이용분까지 전월 50만·100만원 미만도 제공",
+   "spendExclusions": [
+    "상품권 등 현금성 유가증권·선불카드 구매·충전",
+    "다른 카드 이용금액",
+    "카드론·현금서비스",
+    "연회비·제수수료·이자",
+    "국제브랜드·해외서비스 수수료",
+    "학교 납입금·대학 등록금"
+   ],
+   "benefitExclusions": [
+    "카드론·현금서비스",
+    "연회비·제수수료·이자",
+    "국제브랜드·해외서비스 수수료",
+    "간편결제·PG·키오스크 등 별도 가맹점번호 결제(추가 혜택)"
+   ],
+   "benefits": [
+    {
+     "group": null,
+     "label": "국내외 기본 적립",
+     "place": "국내외 모든 가맹점",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "추가 혜택과 중복 없음"
+     ]
+    },
+    {
+     "group": "사업성 경비",
+     "label": "주유",
+     "place": "GS칼텍스·SK에너지·HD현대오일뱅크·S-OIL 주유/LPG",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": "사업성 경비 통합 월 2만 M포인트",
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "사업성 경비",
+     "label": "전기차 충전",
+     "place": "환경부·한국전력·한국전기차충전서비스·지에스차지비·파워큐브·KT·에버온·채비·에스트래픽·GS칼텍스·E-pit·플러그링크 등 전기차 충전",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": "사업성 경비 통합 월 2만 M포인트",
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "사업성 경비",
+     "label": "이동통신",
+     "place": "SKT·KT·LG U+ 이동통신 요금",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": "사업성 경비 통합 월 2만 M포인트",
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "사업성 경비",
+     "label": "전기·도시가스",
+     "place": "전기요금·도시가스요금",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": "사업성 경비 통합 월 2만 M포인트",
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "사업성 경비",
+     "label": "4대 보험",
+     "place": "건강보험·국민연금·고용보험·산재보험",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": "사업성 경비 통합 월 2만 M포인트",
+     "limits": null,
+     "conditions": []
+    }
+   ]
+  },
+  {
+   "cardId": "hyundai-smecn",
+   "queueKey": "hyundai-smecn",
+   "name": "캐시노트 BUSINESS 현대카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=SMECN",
+   "termsUrl": "https://www.hyundaicard.com/upload/card/T_A3W-20251127-1340-86_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EC%BA%90%EC%8B%9C%EB%85%B8%ED%8A%B8%20BUSINESS%20%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9C_M%EB%AA%B0_V2_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf",
+   "docDate": "2025-11-27",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 30000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 30000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 일시불·할부(본인·가족 카드)",
+   "grace": null,
+   "spendExclusions": [
+    "상품권 등 현금성 유가증권·선불카드 구매·충전",
+    "다른 카드 이용금액",
+    "카드론·현금서비스",
+    "연회비·제수수료·이자",
+    "국제브랜드·해외서비스 수수료"
+   ],
+   "benefitExclusions": [
+    "카드론·현금서비스",
+    "연회비·제수수료·이자",
+    "국제브랜드·해외서비스 수수료",
+    "고속도로 통행료·후불하이패스·고속버스",
+    "부동산 임대료(캐시노트 매장월세 결제는 적립)"
+   ],
+   "benefits": [
+    {
+     "group": null,
+     "label": "국내외 기본 적립",
+     "place": "국내외 모든 가맹점",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "한도 없음",
+     "conditions": []
+    },
+    {
+     "group": "사업성 경비",
+     "label": "캐시노트",
+     "place": "캐시노트플러스 멤버십·캐시노트 마켓 등 캐시노트 서비스",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "사업성 경비 5개 영역 합산 월 2만5천 M포인트",
+     "limits": "영역별 월 5천 M포인트",
+     "conditions": []
+    },
+    {
+     "group": "사업성 경비",
+     "label": "구매 경비",
+     "place": "이마트·홈플러스·롯데마트·트레이더스·롯데마트 맥스·슈퍼마켓·정육점·농축수산물·배민상회·식봄·화장품점·미용 재료·서점",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "사업성 경비 5개 영역 합산 월 2만5천 M포인트",
+     "limits": "영역별 월 5천 M포인트",
+     "conditions": []
+    },
+    {
+     "group": "사업성 경비",
+     "label": "운영 경비",
+     "place": "전기요금·도시가스요금·손해보험·4대 보험",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "사업성 경비 5개 영역 합산 월 2만5천 M포인트",
+     "limits": "영역별 월 5천 M포인트",
+     "conditions": []
+    },
+    {
+     "group": "사업성 경비",
+     "label": "광고 홍보비",
+     "place": "네이버·배달의민족·당근",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "사업성 경비 5개 영역 합산 월 2만5천 M포인트",
+     "limits": "영역별 월 5천 M포인트",
+     "conditions": [
+      "광고용 비즈머니·광고머니·광고캐시 충전만"
+     ]
+    },
+    {
+     "group": "사업성 경비",
+     "label": "이동 경비",
+     "place": "주유/LPG 업종·전기차 충전·SKT·KT·LG U+ 이동통신 요금",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "사업성 경비 5개 영역 합산 월 2만5천 M포인트",
+     "limits": "영역별 월 5천 M포인트",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "카드매출 바로입금",
+     "place": "캐시노트 카드매출 바로입금 수수료",
+     "value": "전액 할인 쿠폰",
+     "valueType": "제공",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "월 1매",
+     "conditions": []
+    }
+   ]
+  },
+  {
+   "cardId": "hyundai-slmb",
+   "queueKey": "hyundai-slmb",
+   "name": "현대 소상공인 특례 햇살론카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=SLMB",
+   "termsUrl": "https://www.hyundaicard.com/upload/card/T_A3W-20251127-1341-77_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%ED%98%84%EB%8C%80%20%EC%86%8C%EC%83%81%EA%B3%B5%EC%9D%B8%20%ED%8A%B9%EB%A1%80%20%ED%96%87%EC%82%B4%EB%A1%A0%EC%B9%B4%EB%93%9C_V2_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf",
+   "docDate": "2025-12-18",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불·할부",
+   "grace": "신규 카드 수령 등록월의 다음 달 이용분까지 전월실적 무관",
+   "spendExclusions": [
+    "연회비·제수수료·이자",
+    "국세·관세·지방세·지방세외수입",
+    "상하수도 요금·벌과금·과태료·인지세·송달료·민원 수수료·TV 수신료",
+    "상품권 등 현금성 유가증권 구매·선불카드 구매/충전",
+    "다른 카드 이용금액·승인 취소"
+   ],
+   "benefitExclusions": [
+    "연회비·제수수료·이자",
+    "국세·관세·지방세·지방세외수입",
+    "상하수도 요금·벌과금·과태료·인지세·송달료·민원 수수료·TV 수신료",
+    "상품권 등 현금성 유가증권 구매·선불카드 구매/충전",
+    "아파트 관리비·부동산 임대료·자동납부 수수료",
+    "사립유치원·초중고·대학(원) 등록금",
+    "고속도로 통행료·후불하이패스·고속버스",
+    "현대카드의 할인·무이자할부 서비스 적용 결제 전액"
+   ],
+   "benefits": [
+    {
+     "group": null,
+     "label": "국내 기본 할인",
+     "place": "국내 모든 가맹점",
+     "value": "0.7%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "청구 할인"
+     ]
+    },
+    {
+     "group": "사업성 경비",
+     "label": "온라인몰",
+     "place": "네이버플러스 스토어·쿠팡·G마켓·옥션·11번가",
+     "value": "1.5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": "사업성 경비 통합 월 2만원",
+     "limits": null,
+     "conditions": [
+      "공식 홈페이지·앱 직접결제",
+      "별도 가맹점명·쿠팡이츠 제외"
+     ]
+    },
+    {
+     "group": "사업성 경비",
+     "label": "주유",
+     "place": "주유/LPG 업종",
+     "value": "1.5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": "사업성 경비 통합 월 2만원",
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "사업성 경비",
+     "label": "이동통신",
+     "place": "SKT·KT·LG U+ 이동통신 요금",
+     "value": "1.5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": "사업성 경비 통합 월 2만원",
+     "limits": null,
+     "conditions": [
+      "정기 결제만·알뜰폰/선불폰/결합 제외"
+     ]
+    },
+    {
+     "group": "사업성 경비",
+     "label": "전기·도시가스",
+     "place": "전기요금·도시가스요금",
+     "value": "1.5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": "사업성 경비 통합 월 2만원",
+     "limits": null,
+     "conditions": [
+      "전월 실적 인정"
+     ]
+    },
+    {
+     "group": "사업성 경비",
+     "label": "4대보험",
+     "place": "건강보험·국민연금·고용보험·산재보험",
+     "value": "1.5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": "사업성 경비 통합 월 2만원",
+     "limits": "초과 기본 0.7% 할인",
+     "conditions": []
+    },
+    {
+     "group": "우대",
+     "label": "무이자할부",
+     "place": "국내 가맹점 5만원 이상",
+     "value": "2~3개월",
+     "valueType": "제공",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "2~3개월 무이자",
+     "conditions": [
+      "무이자 거래 청구할인 제외"
+     ]
+    }
+   ]
+  }
+ ]
+}

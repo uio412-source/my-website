@@ -1,0 +1,561 @@
+{
+ "type": "card-terms",
+ "issuer": "우리카드",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": null,
+   "queueKey": "woori-500096",
+   "name": "우리 트래블월렛 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500096",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/8/12/747f5257-181e-489d-9687-199a26034ff3.pdf",
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "포인트",
+     "label": "트래블 포인트",
+     "place": "국내외 전 가맹점",
+     "value": "0.3%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "전월실적 없음"
+     ]
+    },
+    {
+     "group": "해외",
+     "label": "해외 이용 수수료",
+     "place": "해외 가맹점·해외 ATM",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "해외 이용 수수료 면제"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-103490",
+   "name": "위비트래블 J 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103490",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/10/13/57d376d8-fa7c-4ea7-8a77-afa630536414.pdf",
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "캐시백",
+     "label": "일본 편의점",
+     "place": "일본 3대 편의점",
+     "value": "50%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 10000,
+     "capScope": "연",
+     "shared": null,
+     "limits": "반기 5천원·연 1만원",
+     "conditions": [
+      "전월실적 30만원 이상"
+     ]
+    },
+    {
+     "group": "캐시백",
+     "label": "일본 커피·패스트푸드",
+     "place": "일본 커피·패스트푸드 매장",
+     "value": "50%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 10000,
+     "capScope": "연",
+     "shared": null,
+     "limits": "반기 5천원·연 1만원",
+     "conditions": [
+      "전월실적 30만원 이상"
+     ]
+    },
+    {
+     "group": "수수료",
+     "label": "해외 수수료",
+     "place": "해외 온·오프라인 결제",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "건당 US$0.5·1%",
+     "conditions": [
+      "해외서비스 수수료·국제브랜드 수수료 면제(건당 US$0.5·이용금액 1%)"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-103489",
+   "name": "위비트래블 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103489",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/12/12/3acfde70-fa11-45e7-8e61-04b472c70fec.pdf",
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "캐시백",
+     "label": "해외·간편결제",
+     "place": "해외 가맹점, 간편결제",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "상세 실적·한도는 상품설명서 기준"
+     ]
+    },
+    {
+     "group": "캐시백",
+     "label": "쿠팡·배민·스타벅스",
+     "place": "쿠팡, 배달의민족, 스타벅스 사이렌오더",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "상세 실적·한도는 상품설명서 기준"
+     ]
+    },
+    {
+     "group": "수수료",
+     "label": "해외 이용 수수료",
+     "place": "해외 가맹점·해외 ATM",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "해외 가맹점 이용 수수료 면제"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-102490",
+   "name": "카드의정석 K-LIFE CHECK",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102490",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/20/67f7a61a-ca0e-46a1-af55-ba87fd7e25c3.pdf",
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "캐시백",
+     "label": "해외",
+     "place": "해외 온·오프라인",
+     "value": "1%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 50000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 5만원",
+     "conditions": [
+      "상세 실적 조건은 상품설명서 기준"
+     ]
+    },
+    {
+     "group": "캐시백",
+     "label": "간편결제",
+     "place": "우리페이·네이버페이·카카오페이",
+     "value": "2%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 3천원",
+     "conditions": [
+      "상세 실적 조건은 상품설명서 기준"
+     ]
+    },
+    {
+     "group": "캐시백",
+     "label": "일상",
+     "place": "편의점, 영화, 대중교통, 이동통신",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "상세 실적·한도는 상품설명서 기준"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-103116",
+   "name": "카드의정석 LCK 우리체크",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103116",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/6/20/bb2a595f-4da1-45de-973c-d4a1f85c54c3.pdf",
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "적립",
+     "label": "국내외 가맹점",
+     "place": "국내외 전 가맹점",
+     "value": "0.2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "적립한도 없음",
+     "conditions": [
+      "전월실적 조건 없음"
+     ]
+    },
+    {
+     "group": "적립",
+     "label": "실적 추가적립",
+     "place": "국내외 전 가맹점",
+     "value": "최대 3,000원",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 최대 3천원",
+     "conditions": [
+      "30만원 이용할 때마다 1천원 추가적립"
+     ]
+    },
+    {
+     "group": "레저",
+     "label": "4대 일상영역 중 1곳",
+     "place": "공연티켓, 놀이공원·워터파크, 영화관, 여행",
+     "value": "1만원",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1만원",
+     "conditions": [
+      "선택한 영역에서 적립"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-103687",
+   "name": "우리WON모바일 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103687",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/3/31/f9a96b74-afbc-48bc-8ae3-ebc0c3893b63.pdf",
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "통신",
+     "label": "우리WON모바일 통신요금",
+     "place": "우리WON모바일 통신요금 자동납부",
+     "value": "할인",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "연회비 없음",
+      "상세 한도는 상품설명서 기준"
+     ]
+    }
+   ]
+  }
+ ]
+}

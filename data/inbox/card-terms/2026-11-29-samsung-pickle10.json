@@ -1,0 +1,205 @@
+{
+ "type": "card-terms",
+ "issuer": "삼성카드",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "samsung-aap1686",
+   "queueKey": "samsung-aap1686",
+   "name": "SK인텔릭스 삼성카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1686",
+   "termsUrl": null,
+   "docDate": "2025-12-04",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 15000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 30만원 미만이어도 30만~70만원 구간 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "SK인텔릭스 구독료",
+     "place": "SK인텔릭스 구독료",
+     "value": "7,000~13,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1200000,
+       "cap": 13000
+      }
+     ],
+     "limits": "통합 월 1회"
+    },
+    {
+     "label": "생활요금 자동납부",
+     "place": "아파트 관리비, 4대 사회보험(건강보험·국민연금·고용보험·산재보험), 통신(SKT·SK브로드밴드·KT·LG U+)",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 3000,
+     "capScope": "월",
+     "limits": "자동납부 건별, 통합 월 3회"
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-aap1869",
+   "queueKey": "samsung-aap1869",
+   "name": "T PREMIUM 삼성카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1869",
+   "termsUrl": null,
+   "docDate": "2025-05-13",
+   "annualFee": [
+    {
+     "brand": "American Express",
+     "amount": 50000
+    }
+   ],
+   "brands": [
+    "American Express",
+    "국내전용"
+   ],
+   "minimumSpend": 800000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 80만원 미만이어도 80만~160만원 구간 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "라이트할부",
+     "place": "SKT 대상 단말기",
+     "value": "24/36개월",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "50만원 이상, 월 2회·연 5회",
+     "conditions": [
+      "할부수수료 24개월 5.9%·36개월 7.0%"
+     ]
+    },
+    {
+     "group": "라이트할부 이용 시",
+     "label": "결제대금 차감",
+     "place": "SKT 라이트할부 이용건",
+     "value": "25,000~60,000원",
+     "valueType": "할인",
+     "minimumSpend": 800000,
+     "tiers": [
+      {
+       "spend": 800000,
+       "cap": 25000
+      },
+      {
+       "spend": 1600000,
+       "cap": 40000
+      },
+      {
+       "spend": 2500000,
+       "cap": 60000
+      }
+     ],
+     "limits": "월 1회"
+    },
+    {
+     "group": "라이트할부 미이용 시",
+     "label": "통신요금",
+     "place": "통신요금 정기결제(SKT·SK브로드밴드·SK 세븐모바일)",
+     "value": "7,000~20,000원",
+     "valueType": "할인",
+     "minimumSpend": 800000,
+     "tiers": [
+      {
+       "spend": 800000,
+       "cap": 7000
+      },
+      {
+       "spend": 1600000,
+       "cap": 14000
+      },
+      {
+       "spend": 2500000,
+       "cap": 20000
+      }
+     ],
+     "limits": "통합 월 할인한도"
+    },
+    {
+     "label": "해외",
+     "place": "해외 가맹점 및 해외 직접구매",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 1600000,
+     "tiers": [
+      {
+       "spend": 800000,
+       "cap": 50000
+      },
+      {
+       "spend": 1600000,
+       "cap": 70000
+      }
+     ],
+     "limits": "실적 구간별 월 할인한도"
+    },
+    {
+     "label": "여행·항공",
+     "place": "여행·항공",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 800000,
+     "cap": null,
+     "capScope": null,
+     "limits": null
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,120 @@
+{
+ "type": "card-terms",
+ "issuer": "NH농협카드",
+ "collectedAt": "2026-12-01",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "nh-90000081",
+   "queueKey": "nh-90000081",
+   "name": "공무원연금체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000081&WRS_TUP_C=113971",
+   "termsUrl": null,
+   "docDate": "2026-07-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 이용실적(매출 승인일 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "백화점·대형마트 입점 점포",
+    "정부지원금"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "백화점·대형마트 입점 점포",
+    "정부지원금"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "적립",
+     "label": "농협경제사업장",
+     "place": "농협경제사업장",
+     "value": "2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 최대 1만포인트",
+     "conditions": [
+      "OK Cashback 포인트"
+     ]
+    },
+    {
+     "group": "적립",
+     "label": "전 가맹점",
+     "place": "농협경제사업장·주유업종 제외 전 가맹점",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "OK Cashback 포인트"
+     ]
+    },
+    {
+     "group": "영화",
+     "label": "영화 할인",
+     "place": "네이버영화·인터파크·예스24 예매, 전 영화관 현장",
+     "value": "1,500원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 2회",
+     "conditions": [
+      "청구할인·현장할인"
+     ]
+    },
+    {
+     "group": "주유",
+     "label": "SK주유소",
+     "place": "SK주유소",
+     "value": "리터당 40원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "건",
+     "shared": null,
+     "limits": "일 2회·월 6회",
+     "conditions": [
+      "직전 3개월 실적 30만원 이상",
+      "매출 건당 10만원까지 할인 적용"
+     ]
+    }
+   ]
+  }
+ ]
+}

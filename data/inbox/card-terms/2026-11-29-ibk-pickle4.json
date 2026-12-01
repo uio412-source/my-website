@@ -1,0 +1,86 @@
+{
+  "type": "card-terms",
+  "issuer": "IBK기업은행",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "ibk-103944",
+      "queueKey": "ibk-103944",
+      "name": "IBK포인트체크",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=103944&mbkNo=003",
+      "termsUrl": null,
+      "docDate": "2024-11-27",
+      "annualFee": [
+        {"brand": "국내전용", "amount": 0},
+        {"brand": "Mastercard", "amount": 0},
+        {"brand": "Visa", "amount": 0}
+      ],
+      "brands": ["국내전용", "Mastercard", "Visa"],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일 국내·외 가맹점 이용금액(국내는 승인시점, 해외는 매출표 접수일 기준)",
+      "grace": "카드사용 등록일로부터 다음 월말까지 20만원 실적과 동일하게 적립",
+      "spendExclusions": [],
+      "benefitExclusions": ["백화점·대형할인점·아울렛 등 입점 매장(커피)", "커피 브랜드 상품권·MD상품·선불카드 구입·충전"],
+      "benefits": [
+        {"group": "기본", "label": "국내외", "place": "국내·외 가맹점", "value": "0.2%", "valueType": "적립", "minimumSpend": 0, "cap": null, "limits": "전월 실적·한도 제한 없음"},
+        {"group": "추가", "label": "커피", "place": "팀홀튼·스타벅스·투썸플레이스·폴바셋·커피빈·탐앤탐스·할리스·메가MGC·컴포즈·빽다방·더벤티·파스쿠찌·하삼동·이디야·엔제리너스", "value": "6%", "valueType": "적립", "minimumSpend": 200000, "cap": 5000, "capScope": "월", "limits": "20만원↑ 5천P, 50만원↑ 8천P", "conditions": ["공식앱 온라인 결제·현장결제만"]}
+      ]
+    },
+    {
+      "cardId": "ibk-103947",
+      "queueKey": "ibk-103947",
+      "name": "I-ALL 체크",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=103947&mbkNo=003",
+      "termsUrl": null,
+      "docDate": "2024-10-07",
+      "annualFee": [
+        {"brand": "국내전용", "amount": 0},
+        {"brand": "Mastercard", "amount": 0}
+      ],
+      "brands": ["국내전용", "Mastercard"],
+      "minimumSpend": 0,
+      "spendBasis": "전월 이용실적·한도 제한 없음",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {"group": "기본", "label": "국내외", "place": "국내·외 가맹점", "value": "0.2%", "valueType": "할인", "minimumSpend": 0, "cap": null, "limits": "전월 실적·한도 제한 없음"},
+        {"group": "특별", "label": "온라인쇼핑", "place": "쿠팡·G마켓·옥션·11번가", "value": "0.6%", "valueType": "할인", "minimumSpend": 0, "cap": null, "limits": "한도 없음"},
+        {"group": "특별", "label": "커피", "place": "스타벅스·투썸플레이스·폴바셋·이디야·메가MGC·컴포즈커피", "value": "0.6%", "valueType": "할인", "minimumSpend": 0, "cap": null, "limits": "한도 없음"},
+        {"group": "특별", "label": "교통", "place": "대중교통(버스·지하철), 택시", "value": "0.6%", "valueType": "할인", "minimumSpend": 0, "cap": null, "limits": "한도 없음"}
+      ]
+    },
+    {
+      "cardId": "ibk-103109",
+      "queueKey": "ibk-103109",
+      "name": "K-패스(체크)",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=103109&mbkNo=003",
+      "termsUrl": null,
+      "docDate": "2024-04-08",
+      "annualFee": [
+        {"brand": "국내전용", "amount": 0},
+        {"brand": "Mastercard", "amount": 0}
+      ],
+      "brands": ["국내전용", "Mastercard"],
+      "minimumSpend": 0,
+      "spendBasis": "전월 이용실적 조건 없음(서비스별 1회 이용금액 한도 적용)",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": ["커피 브랜드 상품권·선불카드 구입·충전", "백화점·할인점(아울렛) 입점 매장", "상품권 구매", "온라인(간편결제) 결제(편의점)"],
+      "benefits": [
+        {"group": "교통", "label": "버스·지하철", "place": "후불교통카드 이용분(환승요금 제외)", "value": "100원", "valueType": "할인", "minimumSpend": 0, "cap": 1000, "capScope": "월", "limits": "건당 100원 · 월 10회·월 최대 1천원"},
+        {"group": "생활", "label": "커피", "place": "스타벅스·커피빈·카페베네·탐앤탐스·엔제리너스·투썸플레이스·할리스·달.콤", "value": "10%", "valueType": "할인", "minimumSpend": 0, "cap": null, "limits": "통합 1일 1회·월 2회 · 1회 1만원 한도"},
+        {"group": "생활", "label": "쇼핑", "place": "쿠팡·티몬·위메프", "value": "10%", "valueType": "할인", "minimumSpend": 0, "cap": null, "limits": "통합 1일 1회·월 2회 · 1회 1만원 한도"},
+        {"group": "생활", "label": "편의점", "place": "GS25·CU·세븐일레븐·올리브영", "value": "5%", "valueType": "할인", "minimumSpend": 0, "cap": null, "limits": "통합 1일 1회·월 2회 · 1회 1만원 한도"},
+        {"group": "문화", "label": "영화", "place": "영화관", "value": "4,000원", "valueType": "할인", "minimumSpend": 0, "cap": 4000, "capScope": "건"}
+      ]
+    }
+  ]
+}

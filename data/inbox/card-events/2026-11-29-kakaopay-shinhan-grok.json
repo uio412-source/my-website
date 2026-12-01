@@ -1,0 +1,63 @@
+{
+  "type": "card-events",
+  "issuer": "신한카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Grok",
+  "listUrls": [
+    "https://card-hub.kakaopay.com/events/current/credit"
+  ],
+  "events": [
+    {
+      "id": "shinhan-202611-kakaopay-96f8c9",
+      "kind": "cashback",
+      "title": "카카오페이 신한카드 최대 75만원 이벤트",
+      "summary": "마케팅 동의하고 28만원 이상 쓰면 21만원 혜택",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-11-01",
+      "endsAt": "2026-11-30",
+      "entryRequired": true,
+      "cards": [
+        "신한카드 Deep Oil",
+        "신한카드 Mr.Life",
+        "신한카드 Simple Plan+",
+        "신한카드 Discount Plan+",
+        "신한카드 Hi-Point Plan+"
+      ],
+      "conditions": [
+        "마케팅 동의하고 28만원 이상 쓰면 21만원 혜택 · 응모 기간 : 26. 11. 1. ~ 26. 11. 30. 이용 기간 : 26. 11. 1. ~ 26. 12. 31.…",
+        "직전 6개월간 모든 신한 개인신용카드 이용 및 탈회이력 없는 분(26.",
+        "이벤트 응모 필수(카카오페이 카드연구소 이벤트 페이지)",
+        "추가: 생활요금 정기결제하면 최대 4만원 혜택",
+        "추가: 해외 가맹점에서 추가로 더 쓰면 최대 50만원 혜택"
+      ],
+      "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6ae1cf49772af32b2496f8c9?cardCorp=SHINHAN&from=1793458800000&to=1796050799999",
+      "cashbackAmount": 750000,
+      "cashbackIsMaximum": true,
+      "channel": "카카오페이"
+    },
+    {
+      "id": "shinhan-202611-kakaopay-96f8d9",
+      "kind": "cashback",
+      "title": "카카오페이 신한카드 최대 76만원 이벤트",
+      "summary": "마케팅 동의하고 28만원 이상 쓰면 22만원 혜택",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-11-01",
+      "endsAt": "2026-11-30",
+      "entryRequired": true,
+      "cards": [
+        "신한카드 KaPick"
+      ],
+      "conditions": [
+        "마케팅 동의하고 28만원 이상 쓰면 22만원 혜택 · 응모 기간 : 26. 11. 1. ~ 26. 11. 30. 이용 기간 : 26. 11. 1. ~ 26. 12. 31.…",
+        "온라인 채널을 통해 이벤트 카드를 보유한 본인회원 ③ 직전 6개월간 모든 신한 개인신용카드 이용 및 탈회이력 없는 분(26.",
+        "이벤트 응모 필수(카카오페이 카드연구소 이벤트 페이지)",
+        "추가: 생활요금 정기결제 신청 및 납부 시 최대 4만원 혜택",
+        "추가: 해외가맹점(온･오프라인) 이용 시 최대 50만원 혜택"
+      ],
+      "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6ae2f6b7772af32b2496f8d9?cardCorp=SHINHAN&from=1793458800000&to=1796050799999",
+      "cashbackAmount": 760000,
+      "cashbackIsMaximum": true,
+      "channel": "카카오페이"
+    }
+  ]
+}

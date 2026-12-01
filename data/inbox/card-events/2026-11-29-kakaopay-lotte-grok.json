@@ -1,0 +1,40 @@
+{
+  "type": "card-events",
+  "issuer": "롯데카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Grok",
+  "listUrls": [
+    "https://card-hub.kakaopay.com/events/current/credit"
+  ],
+  "events": [
+    {
+      "id": "lotte-202611-kakaopay-1166fb",
+      "kind": "cashback",
+      "title": "카카오페이 롯데카드 LOCA LIKIT 최대 94.9만원 상당 혜택 받기",
+      "summary": "30만원 이상 이용 시 최대 22만원 캐시백",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-11-01",
+      "endsAt": "2026-11-30",
+      "entryRequired": true,
+      "cards": [
+        "롯데카드 LOCA LIKIT 2.0",
+        "롯데카드 LOCA LIKIT 1.5",
+        "롯데카드 LOCA LIKIT Eat",
+        "롯데카드 LOCA LIKIT Play",
+        "롯데카드 LOCA LIKIT Shop"
+      ],
+      "conditions": [
+        "30만원 이상 이용 시 최대 22만원 캐시백 · 이용기간 : 26. 11. 01.(일) ~ 26. 12. 10.(목) 제공일 : 26. 12. 31.(목)까지 ① 30만원 이상…",
+        "응모 참여일 기준 직전 6개월간롯데 개인 신용카드 결제 이력이 없는 회원",
+        "이벤트 응모 필수(카카오페이 카드연구소 이벤트 페이지)",
+        "추가: 해외 가맹점 이용 시 최대 60만원 캐시백",
+        "추가: 롯데 백화점몰(온라인) 쿠폰 3종 제공",
+        "추가: 카카오멤버십 매월 결제일 할인(최대 29,400원 할인)"
+      ],
+      "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6ad6c9e6a3e5837a211166fb?cardCorp=LOTTE&from=1793458800000&to=1796050799999",
+      "cashbackAmount": 949000,
+      "cashbackIsMaximum": true,
+      "channel": "카카오페이"
+    }
+  ]
+}

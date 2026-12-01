@@ -1,0 +1,133 @@
+{
+  "type": "card-terms",
+  "issuer": "경남은행",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "kn-0000017065",
+      "queueKey": "kn-0000017065",
+      "name": "THE CARD 1472(일사천리카드)",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.knbank.co.kr/ib20/mnu/FPMCRD060101000?FNC_PRD_DIS_CD=05&FNC_PRD_NO=0000017065&ib20_wc=FPMCRD210LSTV00M%3AFPMCRD220DETV00M",
+      "termsUrl": null,
+      "docDate": "2025-01-08",
+      "annualFee": [
+        {"brand": "UnionPay", "amount": 12000},
+        {"brand": "Mastercard", "amount": 15000}
+      ],
+      "brands": ["UnionPay", "Mastercard"],
+      "minimumSpend": 400000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 이용실적(철도요금·조세·등록금·주유·취소금액 제외)",
+      "grace": "최초 카드 수령일부터 이용실적 조건 없이 월 통합 할인한도 2만원",
+      "spendExclusions": ["철도요금", "조세", "등록금 업종", "주유 업종", "취소금액"],
+      "benefitExclusions": [],
+      "benefits": [
+        {"group": "교통", "label": "철도", "place": "모든 철도 이용", "value": "10%", "valueType": "할인", "minimumSpend": 400000, "cap": 20000, "capScope": "월", "shared": "월간 통합 할인한도", "limits": "1일 1회·월 4회 · 월 최대 2만원"},
+        {"group": "교통", "label": "항공", "place": "국내 모든 항공사", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": 5000, "capScope": "월", "shared": "월간 통합 할인한도", "limits": "1일 1회·월 2회"},
+        {"group": "교통", "label": "택시", "place": "택시", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": 1000, "capScope": "건", "shared": "월간 통합 할인한도", "limits": "1일 1회·월 3회 · 월 최대 3천원"},
+        {"group": "교통", "label": "대중교통", "place": "버스·지하철·마을버스", "value": "10%", "valueType": "할인", "minimumSpend": 400000, "cap": 2000, "capScope": "월", "shared": "월간 통합 할인한도"},
+        {"group": "생활", "label": "주유", "place": "전국 모든 주유소(LPG 포함)", "value": "리터당 60원", "valueType": "할인", "minimumSpend": 400000, "cap": null, "shared": "월간 통합 할인한도", "limits": "1일 1회·월 3회 · 1회 10만원까지"},
+        {"group": "생활", "label": "음식점", "place": "전국 모든 음식점", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": 4000, "capScope": "월", "shared": "월간 통합 할인한도", "limits": "1일 1회·월 2회"},
+        {"group": "생활", "label": "이동통신", "place": "모든 이동통신 자동이체", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": 3000, "capScope": "월", "shared": "월간 통합 할인한도", "limits": "월 1회"}
+      ]
+    },
+    {
+      "cardId": "kn-0000206116",
+      "queueKey": "kn-0000206116",
+      "name": "The Art Card",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.knbank.co.kr/ib20/mnu/FPMCRD060101000?FNC_PRD_DIS_CD=05&FNC_PRD_NO=0000206116&ib20_wc=FPMCRD210LSTV00M%3AFPMCRD220DETV00M",
+      "termsUrl": null,
+      "docDate": "2025-05-20",
+      "annualFee": [
+        {"brand": "국내전용", "amount": 2000},
+        {"brand": "BC Global", "amount": 2000},
+        {"brand": "UnionPay", "amount": 2000},
+        {"brand": "Mastercard", "amount": 5000},
+        {"brand": "American Express", "amount": 5000}
+      ],
+      "brands": ["국내전용", "BC Global", "UnionPay", "Mastercard", "American Express"],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 이용금액(캐시백형은 해외이용금액도 제외)",
+      "grace": "신규 발급 시 카드 수령월 포함 2개월간 이용금액과 관계없이 제공",
+      "spendExclusions": ["후불교통", "대학등록금", "제세공과금", "상품권(기프트카드) 구매", "취소금액", "해외이용금액", "주유업종(할인형)"],
+      "benefitExclusions": ["후불교통", "대학등록금", "제세공과금", "상품권(기프트카드) 구매", "취소금액", "해외이용금액(기본캐시백)", "주유업종(할인형)", "간편결제 일부"],
+      "benefits": [
+        {"group": "캐시백형", "label": "국내", "place": "국내 가맹점(일부 업종 제외)", "value": "0.5%", "valueType": "캐시백", "minimumSpend": 300000, "cap": null},
+        {"group": "캐시백형", "label": "쇼핑업종", "place": "오프라인 백화점(현대·롯데·신세계·갤러리아·대동)·대형할인점(홈플러스·이마트·롯데마트·메가마트·TOP마트)·VT홈쇼핑·해외 이용", "value": "0.5%", "valueType": "캐시백", "minimumSpend": 300000, "cap": null, "limits": "기본캐시백에 추가"},
+        {"group": "할인형", "label": "주유", "place": "전 주유소(LPG 충전소 포함)", "value": "리터당 60원", "valueType": "할인", "minimumSpend": 300000, "cap": null, "limits": "1일 1회·월 4회 · 1회 10만원까지"},
+        {"group": "할인형", "label": "백화점·마트", "place": "백화점(현대·롯데·신세계·갤러리아·대동)·대형할인점(홈플러스·이마트·롯데마트·메가마트·TOP마트)·학원", "value": "5%", "valueType": "할인", "minimumSpend": 300000, "cap": 5000, "capScope": "월", "limits": "매출표 접수 순 월 3회", "conditions": ["상품권 구매 제외"]},
+        {"group": "할인형", "label": "이동통신", "place": "이동통신요금 자동이체", "value": "3%", "valueType": "할인", "minimumSpend": 300000, "cap": 1500, "capScope": "월", "limits": "매월 최초 승인일 기준"},
+        {"group": "할인형", "label": "패밀리레스토랑", "place": "아웃백·VIPS·온더보더", "value": "10%", "valueType": "할인", "minimumSpend": 300000, "cap": 10000, "capScope": "월", "limits": "월 1회·연 6회 · 1회 1만원"},
+        {"group": "할인형", "label": "영화", "place": "메가박스·CGV·롯데시네마 인터넷 예매", "value": "2,000원", "valueType": "할인", "minimumSpend": 300000, "cap": 2000, "capScope": "월", "limits": "1일 1회·월 1회·연 12회"},
+        {"group": "할인형", "label": "놀이공원", "place": "에버랜드·롯데월드·한국민속촌·이월드·경주월드·서울랜드·통도환타지아·캐리비안베이·캘리포니아비치", "value": "50%", "valueType": "할인", "minimumSpend": 300000, "cap": null, "limits": "통합 월 1회", "conditions": ["캐리비안베이·캘리포니아비치는 입장료 30%"]},
+        {"group": "금융 캐시백", "label": "금융상품", "place": "경남은행 지정 금융상품 가입 유지(예적금·뱅킹·급여이체·자동이체 등)", "value": "0.3%", "valueType": "캐시백", "minimumSpend": 300000, "cap": null, "limits": "항목별 0.1%씩, 매월 25일 기준"}
+      ]
+    },
+    {
+      "cardId": "kn-0000206117",
+      "queueKey": "kn-0000206117",
+      "name": "The Gallery Card",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.knbank.co.kr/ib20/mnu/FPMCRD060101000?FNC_PRD_DIS_CD=05&FNC_PRD_NO=0000206117&ib20_wc=FPMCRD210LSTV00M%3AFPMCRD220DETV00M",
+      "termsUrl": null,
+      "docDate": "2026-06-19",
+      "annualFee": [
+        {"brand": "국내전용", "amount": 2000},
+        {"brand": "BC Global", "amount": 2000},
+        {"brand": "Mastercard", "amount": 5000},
+        {"brand": "American Express", "amount": 5000}
+      ],
+      "brands": ["국내전용", "BC Global", "Mastercard", "American Express"],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 이용금액(주유·해외·무이자할부 등 제외)",
+      "grace": "신규 발급 시 카드 발급월 포함 3개월간 이용금액과 관계없이 제공",
+      "spendExclusions": ["후불교통", "대학등록금", "제세공과금", "상품권(기프트카드) 구매", "주유업종", "취소금액", "해외이용금액", "무이자할부"],
+      "benefitExclusions": ["할인점·백화점 상품권 구매", "간편결제 일부"],
+      "benefits": [
+        {"group": "생활", "label": "할인점·백화점", "place": "전국 할인점·백화점·병·의원·약국·학원 업종", "value": "5%", "valueType": "할인", "minimumSpend": 200000, "cap": 5000, "capScope": "월", "limits": "매출표 접수 순 월 3회"},
+        {"group": "생활", "label": "도시가스·전기", "place": "가정용 도시가스·주택용 전기요금 자동납부", "value": "5%", "valueType": "할인", "minimumSpend": 200000, "cap": 5000, "capScope": "건", "limits": "월 2회 · 월 합산 최대 1만원"},
+        {"group": "생활", "label": "주유", "place": "GS칼텍스(LPG 충전소 포함)", "value": "리터당 60원", "valueType": "할인", "minimumSpend": 200000, "cap": null, "limits": "1일 1회·월 4회 · 1회 10만원 이내"},
+        {"group": "레저", "label": "놀이공원", "place": "에버랜드·롯데월드·한국민속촌·이월드·경주월드·서울랜드·통도환타지아·캐리비안베이·캘리포니아비치", "value": "50%", "valueType": "할인", "minimumSpend": 200000, "cap": null, "limits": "통합 월 1회", "conditions": ["캐리비안베이·캘리포니아비치는 입장료 30%"]},
+        {"group": "레저", "label": "영화", "place": "메가박스·CGV·롯데시네마 인터넷 예매", "value": "2,000원", "valueType": "할인", "minimumSpend": 200000, "cap": 2000, "capScope": "월", "limits": "1일 1회·월 1회·연 12회"},
+        {"group": "그린", "label": "버스·지하철", "place": "전국 시내버스·지하철(후불교통)", "value": "10%", "valueType": "할인", "minimumSpend": 200000, "cap": 100, "capScope": "건", "limits": "1일 1회·월 10회 · 1회 최대 100원"},
+        {"group": "그린", "label": "자전거", "place": "지정 자전거 관련 가맹점", "value": "5%", "valueType": "할인", "minimumSpend": 200000, "cap": 5000, "capScope": "월", "limits": "월 1회"},
+        {"group": "그린", "label": "명세서", "place": "이메일 이용대금명세서 신청", "value": "200원", "valueType": "할인", "minimumSpend": 0, "cap": 200, "capScope": "월", "limits": "신청 후 1년간 12회"},
+        {"group": "적립", "label": "TOP포인트", "place": "TOP가맹점", "value": "10%", "valueType": "적립", "minimumSpend": 0, "cap": null, "limits": "최대 10% TOP포인트"}
+      ]
+    },
+    {
+      "cardId": "kn-0000211632",
+      "queueKey": "kn-0000211632",
+      "name": "경남은행 K패스 카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.knbank.co.kr/ib20/mnu/FPMCRD060101000?FNC_PRD_DIS_CD=05&FNC_PRD_NO=0000211632&ib20_wc=FPMCRD210LSTV00M%3AFPMCRD220DETV00M",
+      "termsUrl": null,
+      "docDate": "2026-01-29",
+      "annualFee": [
+        {"brand": "국내전용", "amount": 8000},
+        {"brand": "Mastercard", "amount": 10000}
+      ],
+      "brands": ["국내전용", "Mastercard"],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 이용실적(승인시점 기준)",
+      "grace": "신규 발급 시 최초 카드 수령일부터 다음 달 말까지 실적과 관계없이 30만원 구간 제공",
+      "spendExclusions": ["후불교통", "초·중·고교 납입금", "대학등록금", "제세공과금", "4대보험", "LH임대료", "상품권·전자지급수단 구매·충전", "무이자할부", "오토서비스", "신차·중고차", "단기카드대출", "장기카드대출", "연회비", "해외이용금액", "각종 수수료·이자"],
+      "benefitExclusions": ["시외·고속버스·공항리무진·공항버스", "티머니·캐시비 충전", "동물병원(병원·약국)", "백화점·할인점·쇼핑몰 임대매장", "알뜰폰·선불폰·결합상품(통신)", "통신요금 합산청구·인앱결제(OTT)"],
+      "benefits": [
+        {"group": "모빌리티", "label": "대중교통", "place": "버스(시내·마을·광역)·지하철·GTX", "value": "15%", "valueType": "할인", "minimumSpend": 300000, "cap": 6000, "capScope": "월", "shared": "모빌리티 통합", "limits": "60만원 이상 월 8천원"},
+        {"group": "모빌리티", "label": "친환경 모빌리티", "place": "누비자(창원)·따릉이(서울)·어울링(세종)·전기차 충전", "value": "10%", "valueType": "할인", "minimumSpend": 300000, "cap": 6000, "capScope": "월", "shared": "모빌리티 통합", "limits": "60만원 이상 월 8천원"},
+        {"group": "생활", "label": "이동통신", "place": "SKT·KT·LG U+ 자동납부", "value": "5%", "valueType": "할인", "minimumSpend": 300000, "cap": 1500, "capScope": "월", "shared": "생활 통합", "limits": "월 1회"},
+        {"group": "생활", "label": "병원·약국", "place": "병원·약국·커피(스타벅스·투썸·폴바셋)·편의점(GS25·CU·세븐일레븐·이마트24)", "value": "10%", "valueType": "할인", "minimumSpend": 300000, "cap": 6000, "capScope": "월", "shared": "생활 통합", "limits": "건당 1만원 이상·월 2회"},
+        {"group": "생활", "label": "온라인쇼핑·배달", "place": "쿠팡·무신사·마켓컬리·SSG닷컴, 배달의민족·요기요", "value": "5%", "valueType": "할인", "minimumSpend": 300000, "cap": 6000, "capScope": "월", "shared": "생활 통합", "limits": "건당 2만원 이상·월 2회"},
+        {"group": "생활", "label": "뷰티", "place": "올리브영·시코르", "value": "5%", "valueType": "할인", "minimumSpend": 300000, "cap": 6000, "capScope": "월", "shared": "생활 통합", "limits": "건당 1만원 이상·월 2회"},
+        {"group": "생활", "label": "OTT 구독", "place": "넷플릭스·유튜브 프리미엄·티빙·디즈니+", "value": "5%", "valueType": "할인", "minimumSpend": 300000, "cap": 6000, "capScope": "월", "shared": "생활 통합", "limits": "건당 1만원 이상·월 1회"}
+      ]
+    }
+  ]
+}

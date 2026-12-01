@@ -1,0 +1,291 @@
+{
+ "type": "card-terms",
+ "issuer": "삼성카드",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "samsung-aap1666",
+   "queueKey": "samsung-aap1666",
+   "name": "taptap DIGITAL",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1666",
+   "termsUrl": null,
+   "docDate": "2026-10-21",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 10000
+    },
+    {
+     "brand": "모바일 Mastercard",
+     "amount": 5000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 30만원 미만이어도 30만~60만원 구간 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "초·중·고 학교납입금",
+    "대학 등록금",
+    "대중교통",
+    "택시",
+    "고속버스(차내 단말기·앱)",
+    "고속도로 통행요금",
+    "부동산 임대료",
+    "기프트·선불카드 구매·충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "온라인 간편결제",
+     "place": "삼성페이, 네이버페이, 카카오페이, PAYCO, 스마일페이, coupay, SSGPAY, L.pay",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 15000
+      },
+      {
+       "spend": 900000,
+       "cap": 20000
+      }
+     ],
+     "shared": "통합 월 할인한도"
+    },
+    {
+     "label": "스트리밍",
+     "place": "스트리밍 이용료 정기결제",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": null
+    },
+    {
+     "label": "편의점·헬스뷰티",
+     "place": "편의점, 헬스&뷰티, 생활잡화",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "통합 월 5,000원"
+    },
+    {
+     "label": "해외",
+     "place": "해외 가맹점",
+     "value": "1.5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": null
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-aap1667",
+   "queueKey": "samsung-aap1667",
+   "name": "taptap DRIVE",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1667",
+   "termsUrl": null,
+   "docDate": "2020-07-09",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 10000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 30만원 미만이어도 30만~60만원 구간 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "주유",
+     "place": "모든 주유소",
+     "value": "리터당 60~150원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 15000,
+     "capScope": "월",
+     "limits": "월 1만 5천원, 회당 10만원까지",
+     "conditions": [
+      "생활요금 자동납부 0건/1건/2건·실적 30만·60만·90만 구간별"
+     ]
+    },
+    {
+     "label": "편의점·커피전문점",
+     "place": "편의점(CU·GS25·세븐일레븐·미니스톱·이마트24), 커피전문점(스타벅스·이디야·투썸·카페베네·탐앤탐스·커피빈·엔제리너스·할리스·파스쿠찌·아티제·폴 바셋·블루보틀)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "통합 월 5,000원"
+    },
+    {
+     "label": "온라인 간편결제·쇼핑몰",
+     "place": "온라인 간편결제, 온라인쇼핑몰",
+     "value": "1%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "한도 없음"
+    },
+    {
+     "label": "해외",
+     "place": "해외 가맹점",
+     "value": "1.5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": null
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-aap1668",
+   "queueKey": "samsung-aap1668",
+   "name": "taptap SHOPPING",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1668",
+   "termsUrl": null,
+   "docDate": "2026-10-21",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 10000
+    },
+    {
+     "brand": "모바일 Mastercard",
+     "amount": 5000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 30만원 미만이어도 30만~60만원 구간 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "온라인 쇼핑",
+     "place": "할인점(이마트몰·롯데마트몰·홈플러스 온라인몰), 온라인쇼핑몰(G마켓·옥션·11번가·쿠팡·티몬·SSG.COM·롯데ON), 인터넷면세점, 홈쇼핑, 마켓컬리",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 13000
+      },
+      {
+       "spend": 900000,
+       "cap": 20000
+      }
+     ],
+     "shared": "통합 월 할인한도",
+     "limits": "생활요금 자동납부 건수에 따라 차등",
+     "conditions": [
+      "면세점은 신라·롯데·신세계·HDC신라 인터넷면세점",
+      "홈쇼핑은 GS SHOP·CJ온스타일·롯데홈쇼핑·현대홈쇼핑"
+     ]
+    },
+    {
+     "label": "오프라인 쇼핑",
+     "place": "할인점, 백화점, 프리미엄 아울렛, 면세점, 슈퍼마켓",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": null
+    },
+    {
+     "label": "스트리밍",
+     "place": "스트리밍 이용료 정기결제",
+     "value": "3,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "건별 6,000원 이상"
+    },
+    {
+     "label": "해외",
+     "place": "해외 가맹점",
+     "value": "1.5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": 500000,
+     "capScope": "월",
+     "limits": "통합 월 50만원"
+    }
+   ]
+  }
+ ]
+}

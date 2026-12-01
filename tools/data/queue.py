@@ -32,6 +32,14 @@ TIERS = {
     "American Express": ["Gold", "Platinum", "PLATINUM ELITE", "The Platinum"],
     "UnionPay": ["Diamond"],
 }
+# 카드사가 실제로 발급하지 않는 등급 — 대기열에서 뺌 (2026-12-01 Ahn 승인. Grok·Pickle 확인:
+# KB 선택서비스 안내장 00121~00140·A0015~A0040에 해당 등급 없음, 롯데 공식 파일·카드 DB에 해당 등급 카드 없음)
+TIER_SKIP = {
+    ("KB국민카드", "Mastercard", "World Elite"), ("KB국민카드", "American Express", "Gold"),
+    ("KB국민카드", "American Express", "The Platinum"),
+    ("롯데카드", "Mastercard", "World Elite"), ("롯데카드", "American Express", "Gold"),
+    ("롯데카드", "American Express", "The Platinum"),
+}
 BRAND_ISSUERS = {
     "신한카드": ["Visa", "Mastercard", "American Express", "UnionPay"], "KB국민카드": ["Visa", "Mastercard", "American Express", "UnionPay"],
     "삼성카드": ["Visa", "Mastercard", "American Express"], "현대카드": ["Visa", "Mastercard", "American Express"],
@@ -63,8 +71,8 @@ EVENT_SOURCES = [
     ("card-events", "롯데카드", "https://www.lottecard.co.kr/app/LPBNFDA_V100.lc"),
     ("card-events", "NH농협카드", "https://card.nonghyup.com/servlet/IpCb0005M.act"),
     ("card-events", "BC카드", "https://bccard.com/app/card/EvntBnftSubMainActn.do"),
-    ("card-events", "발급 캐시백(네이버페이)", "https://card.pay.naver.com/home/promotion"),
-    ("card-events", "발급 캐시백(카카오페이)", "https://card-hub.kakaopay.com"),
+    ("card-events", "간편결제(네이버페이)", "https://card.pay.naver.com/home/promotion"),
+    ("card-events", "간편결제(카카오페이)", "https://card-hub.kakaopay.com/events/current/credit"),
     ("card-events", "발급 캐시백(페이북)", "https://web.paybooc.co.kr"),
     ("hotel-events", "Marriott", "https://www.marriott.com/ko/offers.mi"),
     ("hotel-events", "Hilton", "https://www.hilton.com/en/offers/"),
@@ -166,6 +174,8 @@ def main():
     for issuer, brands in BRAND_ISSUERS.items():
         for b in brands:
             for t in TIERS[b]:
+                if (issuer, b, t) in TIER_SKIP:
+                    continue
                 all_brand.add(f"{SLUG[issuer]}-{re.sub(r'[^a-z0-9]+', '-', (b + ' ' + t).lower()).strip('-')}")
     done = done_keys(all_brand)
     cards = json.loads(CATALOG.read_text(encoding="utf-8"))["cards"]
@@ -198,6 +208,8 @@ def main():
     for issuer, brands in BRAND_ISSUERS.items():
         for b in brands:
             for t in TIERS[b]:
+                if (issuer, b, t) in TIER_SKIP:
+                    continue
                 key = f"{SLUG[issuer]}-{re.sub(r'[^a-z0-9]+', '-', (b + ' ' + t).lower()).strip('-')}"
                 status = "done" if key in done else "valet-only" if (issuer, b.lower(), t.lower()) in have else "todo"
                 progs.append({"key": key, "issuer": issuer, "brand": b, "tier": t, "where": BRAND_HINTS[issuer], "status": status})

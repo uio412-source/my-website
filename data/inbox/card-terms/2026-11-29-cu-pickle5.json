@@ -1,0 +1,175 @@
+{
+  "type": "card-terms",
+  "issuer": "신협",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "cu-1080",
+      "queueKey": "cu-1080",
+      "name": "신협 ㄱㅇㅇ",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.cu.co.kr/product/ad/card/selectCard.do?cardSn=1080&mi=100253",
+      "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82890",
+      "docDate": "2026-06-05",
+      "annualFee": [
+        {
+          "brand": "Visa",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Visa"
+      ],
+      "minimumSpend": 100000,
+      "spendBasis": "전월 1일~말일 국내 이용금액",
+      "grace": "신규 발급 회원은 발급월 포함 익월까지 전월 실적 10만원 미만이어도 최대 월 7회 캐시백 한도 부여",
+      "spendExclusions": [
+        "제세공과금",
+        "대학등록금",
+        "아파트 관리비",
+        "사립 유치원 교육비 자동납부",
+        "상품권·선불카드·포인트 구입 및 충전금액",
+        "코레일(SRT 포함) 승차권 예매취소 수수료 매출"
+      ],
+      "benefitExclusions": [
+        "간편결제로 결제 시 가맹점 업종이 아닌 '간편결제' 영역으로 분류",
+        "상품권 구매 건",
+        "발급·배송 등 제휴 비용"
+      ],
+      "benefits": [
+        {
+          "group": "기본",
+          "label": "생활 업종",
+          "place": "편의점·커피전문점·쇼핑(쿠팡·무신사·올리브영·다이소)·간편결제(삼성·네이버·카카오페이)·정기구독·카카오톡 선물하기",
+          "value": "70~700원",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "cap": 700,
+          "capScope": "건",
+          "limits": "최대 월 7회·700원↑~7천원 미만 70원",
+          "conditions": [
+            "건당 700원 이상~7,000원 미만 70원",
+            "건당 7,000원 이상 700원"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "cu-1140",
+      "queueKey": "cu-1140",
+      "name": "신협 밥 체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.cu.co.kr/product/ad/card/selectCard.do?cardSn=1140&mi=100253",
+      "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82902",
+      "docDate": "2026-08-07",
+      "annualFee": [
+        {
+          "brand": "Visa",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Visa"
+      ],
+      "minimumSpend": 100000,
+      "spendBasis": "전월 1일~말일 국내 이용금액",
+      "grace": "신규 발급 회원은 발급월 포함 익월까지 전월 실적 10만원 미만이어도 통합할인한도 내 최저 캐시백 한도 부여",
+      "spendExclusions": [
+        "국세·지방세",
+        "수도·전기요금·공과금",
+        "도시가스요금",
+        "아파트 관리비",
+        "국민연금·고용보험·산재보험·건강보험료",
+        "스쿨뱅킹·초중고 납입금",
+        "대학·대학원 등록금",
+        "상품권·기프트카드 구매",
+        "선불카드·선불전자지급수단 충전금액",
+        "부동산 임대료",
+        "코레일(SRT 포함) 승차권 예매취소 수수료 매출"
+      ],
+      "benefitExclusions": [
+        "현금 결제 시 적용",
+        "백화점·대형할인점·아울렛 입점매장",
+        "커피 브랜드 상품권·선불카드 구입·충전",
+        "일반 회갑·수연 업종 외"
+      ],
+      "benefits": [
+        {
+          "group": "기본",
+          "label": "기본 서비스",
+          "place": "1만원 이상 결제(전월 10만원 이상 3천원·20만원 이상 7천원 한도)",
+          "value": "1%",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "tiers": [
+            {
+              "spend": 100000,
+              "cap": 3000
+            },
+            {
+              "spend": 200000,
+              "cap": 7000
+            }
+          ],
+          "capScope": "월",
+          "shared": "통합할인한도"
+        },
+        {
+          "group": "시간",
+          "label": "특화 서비스",
+          "place": "점심시간(11~14시)·저녁시간(17~20시) 1만원 이상 결제(전월 30만원 이상 1만원 한도)",
+          "value": "10%",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            }
+          ],
+          "capScope": "월",
+          "shared": "통합할인한도"
+        },
+        {
+          "group": "외식",
+          "label": "일반 회갑·수연 및 제과점",
+          "place": "일반 회갑·수연 및 제과점 업종",
+          "value": "4,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "cap": 4000,
+          "capScope": "건",
+          "shared": "통합할인한도",
+          "limits": "월 4회"
+        },
+        {
+          "group": "생활",
+          "label": "편의점",
+          "place": "GS25·CU·세븐일레븐·이마트24(오프라인)",
+          "value": "3,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "cap": 3000,
+          "capScope": "건",
+          "shared": "통합할인한도",
+          "limits": "월 3회"
+        },
+        {
+          "group": "외식",
+          "label": "배달",
+          "place": "배달의민족·요기요·쿠팡이츠(공식 홈페이지·앱)",
+          "value": "3,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "cap": 3000,
+          "capScope": "건",
+          "shared": "통합할인한도",
+          "limits": "월 3회"
+        }
+      ]
+    }
+  ]
+}

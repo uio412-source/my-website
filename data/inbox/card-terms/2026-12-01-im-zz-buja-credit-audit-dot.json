@@ -1,0 +1,183 @@
+{
+  "type": "card-terms",
+  "issuer": "iM뱅크",
+  "collectedAt": "2026-12-01",
+  "collector": "ChatGPT",
+  "cards": [
+    {
+      "cardId": "im-311621",
+      "queueKey": "im-311621",
+      "name": "부자되세요 홈쇼핑카드(신용)",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://m.bccard.com/app/mobileweb/view/home/CardDetail.do?cardGdsNo=1000023577&exec=cardDetail",
+      "termsUrl": null,
+      "docDate": "2021-09-14",
+      "annualFee": [
+        {
+          "brand": "UnionPay",
+          "amount": 5000
+        },
+        {
+          "brand": "Visa",
+          "amount": 8000
+        }
+      ],
+      "brands": [
+        "UnionPay",
+        "Visa"
+      ],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 일시불·할부 이용금액. 6대 홈쇼핑은 할인 여부와 무관하게 전월실적 제외.",
+      "grace": "사용등록일부터 다음 달 말일까지 실적 미달 시에도 서비스별 최저 한도 적용",
+      "spendExclusions": [
+        "6대 홈쇼핑 이용금액",
+        "제세공과금",
+        "대학 등록금",
+        "상품권",
+        "후불교통 이용금액"
+      ],
+      "benefitExclusions": [
+        "홈쇼핑 오프라인 매장 이용액",
+        "홈쇼핑 상품권 구매",
+        "생활 서비스 상품권 및 백화점·마트·할인점 입점 점포",
+        "영화 특정 제휴 사이트 링크 이용액"
+      ],
+      "benefits": [
+        {
+          "group": "홈쇼핑",
+          "label": "6대 홈쇼핑",
+          "place": "CJ오쇼핑·GS홈쇼핑·현대홈쇼핑·롯데홈쇼핑·홈앤쇼핑·NS쇼핑 TV·온라인·모바일",
+          "value": "6%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "cap": 300000,
+          "capScope": "월",
+          "shared": "홈쇼핑 통합",
+          "limits": "각 홈쇼핑 월 5만원, 6곳 월 통합 30만원",
+          "conditions": [
+            "최종 결제 건당 5만원 이상",
+            "오프라인 점포·상품권 제외",
+            "6대 홈쇼핑 이용액 전액 전월실적 제외"
+          ]
+        },
+        {
+          "group": "외식",
+          "label": "패밀리레스토랑",
+          "place": "아웃백·TGIF·VIPS",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 20000
+            },
+            {
+              "spend": 1500000,
+              "cap": 30000
+            }
+          ],
+          "capScope": "월",
+          "shared": "생활 통합",
+          "limits": "생활 할인 월 1만·2만·3만원 공유",
+          "conditions": [
+            "홈쇼핑과 별도 한도",
+            "상품권 및 입점 점포 등 제외"
+          ]
+        },
+        {
+          "group": "카페",
+          "label": "커피",
+          "place": "스타벅스·커피빈·카페베네·탐앤탐스·투썸플레이스·엔제리너스·할리스",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 20000
+            },
+            {
+              "spend": 1500000,
+              "cap": 30000
+            }
+          ],
+          "capScope": "월",
+          "shared": "생활 통합",
+          "limits": "생활 할인 월 1만·2만·3만원 공유",
+          "conditions": [
+            "홈쇼핑과 별도 한도",
+            "상품권 및 입점 점포 등 제외"
+          ]
+        },
+        {
+          "group": "카페",
+          "label": "베이커리",
+          "place": "파리바게트·뚜레쥬르·던킨도너츠·배스킨라빈스",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 20000
+            },
+            {
+              "spend": 1500000,
+              "cap": 30000
+            }
+          ],
+          "capScope": "월",
+          "shared": "생활 통합",
+          "limits": "생활 할인 월 1만·2만·3만원 공유",
+          "conditions": [
+            "홈쇼핑과 별도 한도",
+            "상품권 및 입점 점포 등 제외"
+          ]
+        },
+        {
+          "group": "문화",
+          "label": "영화",
+          "place": "CGV·메가박스·롯데시네마",
+          "value": "3,000원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 700000,
+              "cap": 20000
+            },
+            {
+              "spend": 1500000,
+              "cap": 30000
+            }
+          ],
+          "capScope": "월",
+          "shared": "생활 통합",
+          "limits": "생활 할인 월 1만·2만·3만원 공유",
+          "conditions": [
+            "홈쇼핑과 별도 한도",
+            "영화 특정 제휴 링크 제외"
+          ]
+        }
+      ]
+    }
+  ]
+}

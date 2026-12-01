@@ -1,32 +1,32 @@
 {
- "built": "2026-11-28",
+ "built": "2026-12-01",
  "how": "status가 todo인 것부터 위에서 아래로. 시작 전에 이 파일·data/inbox/·열린 PR(gh pr list --state open)을 함께 보고 겹치지 않는 항목만 고릅니다(docs/data-update.md 9장 조율 규칙). 수집 파일에 queueKey로 key를 적으면 다음에 done이 됩니다(이 파일은 python tools/data/queue.py로 다시 만듦).",
  "lastCollected": {
-  "card-terms": "2026-11-28",
-  "brand-services": "2026-11-28",
-  "card-events": "2026-11-28",
-  "hotel-events": null,
-  "travel-events": "2026-11-28",
-  "card-products": "2026-11-26"
+  "card-terms": "2026-11-30",
+  "brand-services": "2026-12-01",
+  "card-events": "2026-12-01",
+  "hotel-events": "2026-12-01",
+  "travel-events": "2026-11-30",
+  "card-products": "2026-11-30"
  },
  "nextStart": {
-  "cards": "samsung-aap1483",
+  "cards": "kb-09084",
   "brandPrograms": "shinhan-mastercard-titanium"
  },
  "counts": {
   "cards": {
-   "done": 765,
-   "todo": 698,
+   "done": 1441,
+   "todo": 22,
    "total": 1463
   },
   "brandPrograms": {
-   "done": 43,
-   "valetOnly": 3,
-   "todo": 48,
-   "total": 94
+   "done": 61,
+   "valetOnly": 1,
+   "todo": 26,
+   "total": 88
   },
   "eventSources": {
-   "collected": 11,
+   "collected": 23,
    "total": 30
   }
  },
@@ -43,7 +43,7 @@
    "type": "card-events",
    "name": "KB국민카드",
    "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001",
-   "lastCollected": "2026-11-27"
+   "lastCollected": "2026-12-01"
   },
   {
    "key": "card-events:삼성카드",
@@ -57,35 +57,35 @@
    "type": "card-events",
    "name": "현대카드",
    "url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc",
-   "lastCollected": "2026-11-27"
+   "lastCollected": "2026-11-29"
   },
   {
    "key": "card-events:우리카드",
    "type": "card-events",
    "name": "우리카드",
    "url": "https://pc.wooricard.com/dcpc/yh1/bnf/bnf01/H1BNF201S00.do",
-   "lastCollected": "2026-11-28"
+   "lastCollected": "2026-12-01"
   },
   {
    "key": "card-events:하나카드",
    "type": "card-events",
    "name": "하나카드",
    "url": "https://m.hanacard.co.kr/MPAEVT100M.web",
-   "lastCollected": "2026-11-27"
+   "lastCollected": "2026-12-01"
   },
   {
    "key": "card-events:롯데카드",
    "type": "card-events",
    "name": "롯데카드",
    "url": "https://www.lottecard.co.kr/app/LPBNFDA_V100.lc",
-   "lastCollected": "2026-11-28"
+   "lastCollected": "2026-12-01"
   },
   {
    "key": "card-events:NH농협카드",
    "type": "card-events",
    "name": "NH농협카드",
    "url": "https://card.nonghyup.com/servlet/IpCb0005M.act",
-   "lastCollected": "2026-11-27"
+   "lastCollected": "2026-11-28"
   },
   {
    "key": "card-events:BC카드",
@@ -95,25 +95,25 @@
    "lastCollected": null
   },
   {
-   "key": "card-events:발급 캐시백(네이버페이)",
+   "key": "card-events:간편결제(네이버페이)",
    "type": "card-events",
-   "name": "발급 캐시백(네이버페이)",
+   "name": "간편결제(네이버페이)",
    "url": "https://card.pay.naver.com/home/promotion",
-   "lastCollected": "2026-11-25"
+   "lastCollected": "2026-12-01"
   },
   {
-   "key": "card-events:발급 캐시백(카카오페이)",
+   "key": "card-events:간편결제(카카오페이)",
    "type": "card-events",
-   "name": "발급 캐시백(카카오페이)",
-   "url": "https://card-hub.kakaopay.com",
-   "lastCollected": null
+   "name": "간편결제(카카오페이)",
+   "url": "https://card-hub.kakaopay.com/events/current/credit",
+   "lastCollected": "2026-12-01"
   },
   {
    "key": "card-events:발급 캐시백(페이북)",
    "type": "card-events",
    "name": "발급 캐시백(페이북)",
    "url": "https://web.paybooc.co.kr",
-   "lastCollected": null
+   "lastCollected": "2026-12-01"
   },
   {
    "key": "hotel-events:Marriott",
@@ -127,7 +127,7 @@
    "type": "hotel-events",
    "name": "Hilton",
    "url": "https://www.hilton.com/en/offers/",
-   "lastCollected": null
+   "lastCollected": "2026-11-30"
   },
   {
    "key": "hotel-events:IHG",
@@ -141,14 +141,14 @@
    "type": "hotel-events",
    "name": "Accor",
    "url": "https://all.accor.com/a/ko/deals-corner.html",
-   "lastCollected": null
+   "lastCollected": "2026-11-30"
   },
   {
    "key": "hotel-events:Hyatt",
    "type": "hotel-events",
    "name": "Hyatt",
    "url": "https://world.hyatt.com/content/gp/ko/offers.html",
-   "lastCollected": null
+   "lastCollected": "2026-12-01"
   },
   {
    "key": "travel-events:대한항공",
@@ -162,28 +162,28 @@
    "type": "travel-events",
    "name": "아시아나항공",
    "url": "https://flyasiana.com",
-   "lastCollected": null
+   "lastCollected": "2026-11-29"
   },
   {
    "key": "travel-events:제주항공",
    "type": "travel-events",
    "name": "제주항공",
    "url": "https://www.jejuair.net",
-   "lastCollected": null
+   "lastCollected": "2026-11-29"
   },
   {
    "key": "travel-events:진에어",
    "type": "travel-events",
    "name": "진에어",
    "url": "https://www.jinair.com",
-   "lastCollected": null
+   "lastCollected": "2026-11-30"
   },
   {
    "key": "travel-events:티웨이항공",
    "type": "travel-events",
    "name": "티웨이항공",
    "url": "https://www.twayair.com",
-   "lastCollected": null
+   "lastCollected": "2026-11-30"
   },
   {
    "key": "travel-events:에어부산",
@@ -197,21 +197,21 @@
    "type": "travel-events",
    "name": "에어서울",
    "url": "https://flyairseoul.com",
-   "lastCollected": null
+   "lastCollected": "2026-11-30"
   },
   {
    "key": "travel-events:에어프레미아",
    "type": "travel-events",
    "name": "에어프레미아",
    "url": "https://www.airpremia.com",
-   "lastCollected": null
+   "lastCollected": "2026-11-30"
   },
   {
    "key": "travel-events:롯데면세점",
    "type": "travel-events",
    "name": "롯데면세점",
    "url": "https://kor.lottedfs.com",
-   "lastCollected": null
+   "lastCollected": "2026-11-29"
   },
   {
    "key": "travel-events:신라면세점",
@@ -249,7 +249,7 @@
    "brand": "Visa",
    "tier": "Platinum",
    "where": "카드 상세 > 상품설명서 PDF(www.shinhancard.com/pconts/download/card/…) 또는 'Visa/Mastercard 서비스 안내' PDF",
-   "status": "valet-only"
+   "status": "done"
   },
   {
    "key": "shinhan-visa-signature",
@@ -321,7 +321,7 @@
    "brand": "American Express",
    "tier": "PLATINUM ELITE",
    "where": "카드 상세 > 상품설명서 PDF(www.shinhancard.com/pconts/download/card/…) 또는 'Visa/Mastercard 서비스 안내' PDF",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "shinhan-american-express-the-platinum",
@@ -388,22 +388,6 @@
    "status": "done"
   },
   {
-   "key": "kb-mastercard-world-elite",
-   "issuer": "KB국민카드",
-   "brand": "Mastercard",
-   "tier": "World Elite",
-   "where": "카드 상세(card.kbcard.com/CXPRICAC0076.cms?…) > 상세혜택 > 티타늄/Visa 서비스 탭",
-   "status": "todo"
-  },
-  {
-   "key": "kb-american-express-gold",
-   "issuer": "KB국민카드",
-   "brand": "American Express",
-   "tier": "Gold",
-   "where": "카드 상세(card.kbcard.com/CXPRICAC0076.cms?…) > 상세혜택 > 티타늄/Visa 서비스 탭",
-   "status": "todo"
-  },
-  {
    "key": "kb-american-express-platinum",
    "issuer": "KB국민카드",
    "brand": "American Express",
@@ -420,14 +404,6 @@
    "status": "done"
   },
   {
-   "key": "kb-american-express-the-platinum",
-   "issuer": "KB국민카드",
-   "brand": "American Express",
-   "tier": "The Platinum",
-   "where": "카드 상세(card.kbcard.com/CXPRICAC0076.cms?…) > 상세혜택 > 티타늄/Visa 서비스 탭",
-   "status": "todo"
-  },
-  {
    "key": "kb-unionpay-diamond",
    "issuer": "KB국민카드",
    "brand": "UnionPay",
@@ -441,7 +417,7 @@
    "brand": "Visa",
    "tier": "Platinum",
    "where": "static11.samsungcard.com/wcms/personal/files/ 의 *_MASTER_*·*_AMEX_*·*_VISA_* PDF (2026년 파일명 우선)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-visa-signature",
@@ -449,7 +425,7 @@
    "brand": "Visa",
    "tier": "Signature",
    "where": "static11.samsungcard.com/wcms/personal/files/ 의 *_MASTER_*·*_AMEX_*·*_VISA_* PDF (2026년 파일명 우선)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-visa-infinite",
@@ -457,7 +433,7 @@
    "brand": "Visa",
    "tier": "Infinite",
    "where": "static11.samsungcard.com/wcms/personal/files/ 의 *_MASTER_*·*_AMEX_*·*_VISA_* PDF (2026년 파일명 우선)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-mastercard-platinum",
@@ -465,7 +441,7 @@
    "brand": "Mastercard",
    "tier": "Platinum",
    "where": "static11.samsungcard.com/wcms/personal/files/ 의 *_MASTER_*·*_AMEX_*·*_VISA_* PDF (2026년 파일명 우선)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-mastercard-titanium",
@@ -505,7 +481,7 @@
    "brand": "American Express",
    "tier": "Platinum",
    "where": "static11.samsungcard.com/wcms/personal/files/ 의 *_MASTER_*·*_AMEX_*·*_VISA_* PDF (2026년 파일명 우선)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-american-express-platinum-elite",
@@ -521,7 +497,7 @@
    "brand": "American Express",
    "tier": "The Platinum",
    "where": "static11.samsungcard.com/wcms/personal/files/ 의 *_MASTER_*·*_AMEX_*·*_VISA_* PDF (2026년 파일명 우선)",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-visa-platinum",
@@ -553,7 +529,7 @@
    "brand": "Mastercard",
    "tier": "Platinum",
    "where": "카드 상세 > 상품설명서 · 'Visa/Mastercard/AMEX 프리미엄 서비스' 안내",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-mastercard-titanium",
@@ -593,7 +569,7 @@
    "brand": "American Express",
    "tier": "Platinum",
    "where": "카드 상세 > 상품설명서 · 'Visa/Mastercard/AMEX 프리미엄 서비스' 안내",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-american-express-platinum-elite",
@@ -601,7 +577,7 @@
    "brand": "American Express",
    "tier": "PLATINUM ELITE",
    "where": "카드 상세 > 상품설명서 · 'Visa/Mastercard/AMEX 프리미엄 서비스' 안내",
-   "status": "valet-only"
+   "status": "done"
   },
   {
    "key": "hyundai-american-express-the-platinum",
@@ -641,7 +617,7 @@
    "brand": "Mastercard",
    "tier": "Platinum",
    "where": "pc.wooricard.com 카드 상세 > 상품설명서 · 이벤트(prgevnt) 페이지",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-mastercard-titanium",
@@ -820,28 +796,12 @@
    "status": "done"
   },
   {
-   "key": "lotte-mastercard-world-elite",
-   "issuer": "롯데카드",
-   "brand": "Mastercard",
-   "tier": "World Elite",
-   "where": "image.lottecard.co.kr/webapp/file/ 의 브랜드 서비스 안내 PDF",
-   "status": "todo"
-  },
-  {
-   "key": "lotte-american-express-gold",
-   "issuer": "롯데카드",
-   "brand": "American Express",
-   "tier": "Gold",
-   "where": "image.lottecard.co.kr/webapp/file/ 의 브랜드 서비스 안내 PDF",
-   "status": "todo"
-  },
-  {
    "key": "lotte-american-express-platinum",
    "issuer": "롯데카드",
    "brand": "American Express",
    "tier": "Platinum",
    "where": "image.lottecard.co.kr/webapp/file/ 의 브랜드 서비스 안내 PDF",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-american-express-platinum-elite",
@@ -849,15 +809,7 @@
    "brand": "American Express",
    "tier": "PLATINUM ELITE",
    "where": "image.lottecard.co.kr/webapp/file/ 의 브랜드 서비스 안내 PDF",
-   "status": "todo"
-  },
-  {
-   "key": "lotte-american-express-the-platinum",
-   "issuer": "롯데카드",
-   "brand": "American Express",
-   "tier": "The Platinum",
-   "where": "image.lottecard.co.kr/webapp/file/ 의 브랜드 서비스 안내 PDF",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-unionpay-diamond",
@@ -865,7 +817,7 @@
    "brand": "UnionPay",
    "tier": "Diamond",
    "where": "image.lottecard.co.kr/webapp/file/ 의 브랜드 서비스 안내 PDF",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-visa-platinum",
@@ -873,7 +825,7 @@
    "brand": "Visa",
    "tier": "Platinum",
    "where": "card.nonghyup.com 카드 상세 > 채움특별서비스(해외브랜드) · 상품설명서",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-visa-signature",
@@ -881,7 +833,7 @@
    "brand": "Visa",
    "tier": "Signature",
    "where": "card.nonghyup.com 카드 상세 > 채움특별서비스(해외브랜드) · 상품설명서",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-visa-infinite",
@@ -921,7 +873,7 @@
    "brand": "Mastercard",
    "tier": "World Elite",
    "where": "card.nonghyup.com 카드 상세 > 채움특별서비스(해외브랜드) · 상품설명서",
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-unionpay-diamond",
@@ -1006,7 +958,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 95,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "bc-102040",
@@ -1083,7 +1035,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 85,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "mg-15273",
@@ -1094,7 +1046,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-25",
    "priority": 85,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010058",
@@ -1171,7 +1123,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 85,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20210929001",
@@ -1182,7 +1134,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 85,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P14715-A14715",
@@ -1226,7 +1178,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 85,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1450",
@@ -1237,7 +1189,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 85,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1451",
@@ -1248,7 +1200,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 85,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "shinhan-201707170003",
@@ -1292,7 +1244,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-25",
    "priority": 85,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-tbe4",
@@ -1424,7 +1376,7 @@
    "termsUrl": "https://static11.samsungcard.com/wcms/personal/files/2026_MASTER_W_006.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1887",
@@ -1435,7 +1387,7 @@
    "termsUrl": "https://static11.samsungcard.com/wcms/personal/files/2606_MASTER_W_005_all.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1780",
@@ -1446,7 +1398,7 @@
    "termsUrl": "https://static11.samsungcard.com/wcms/personal/files/2605_MASTER_W_004.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1778",
@@ -1457,7 +1409,7 @@
    "termsUrl": "https://static11.samsungcard.com/wcms/personal/files/2605_VISA_I_003.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1888",
@@ -1468,7 +1420,7 @@
    "termsUrl": "https://static11.samsungcard.com/wcms/personal/files/2604_VISA_I_004.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1886",
@@ -1479,7 +1431,7 @@
    "termsUrl": "https://static11.samsungcard.com/wcms/personal/files/2606_MASTER_W_005_all.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1779",
@@ -1490,7 +1442,7 @@
    "termsUrl": "https://static11.samsungcard.com/wcms/personal/files/2605_MASTER_W_004.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1777",
@@ -1501,7 +1453,7 @@
    "termsUrl": "https://static11.samsungcard.com/wcms/personal/files/2605_VISA_I_003.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "shinhan-202510270001",
@@ -1578,7 +1530,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/9/18/7689d854-bd1f-41ea-9ffe-05e782a40f58.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103188",
@@ -1589,7 +1541,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/9/18/8451d5d4-89a4-4cae-b8e3-b33da02df80b.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102033",
@@ -1600,7 +1552,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/12/13/5ee20992-36c2-47a7-9bc8-13350538b67c.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-833841",
@@ -1611,7 +1563,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/7/1/5a0094bb-f402-4489-a0d0-e25bfcf1a6a0.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500049",
@@ -1622,7 +1574,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/6/18/a0a73d98-1db8-4928-a51c-9866cc748ae8.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103500",
@@ -1633,7 +1585,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/9/22/af51bde2-a0cd-40f4-9d11-cedc129e3ee7.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-9894",
@@ -1644,7 +1596,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-10764",
@@ -1655,7 +1607,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-16910",
@@ -1666,7 +1618,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-16912",
@@ -1677,7 +1629,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-16764",
@@ -1688,7 +1640,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-16762",
@@ -1699,7 +1651,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-16760",
@@ -1710,7 +1662,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-17503",
@@ -1732,7 +1684,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-17766",
@@ -1743,7 +1695,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-19217",
@@ -1754,7 +1706,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-17811",
@@ -1776,7 +1728,7 @@
    "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03186",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-amgle2",
@@ -1787,7 +1739,7 @@
    "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03185",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-amgre2",
@@ -1798,7 +1750,7 @@
    "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03184",
    "lastVerified": "2026-10-05",
    "priority": 75,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-lttdshcp",
@@ -1952,7 +1904,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "bc-100980",
@@ -1963,7 +1915,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-104506",
@@ -2040,7 +1992,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-104073",
@@ -2073,7 +2025,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-037086",
@@ -2084,7 +2036,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-103937",
@@ -2095,7 +2047,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-103991",
@@ -2106,7 +2058,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-103105",
@@ -2117,7 +2069,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-755847",
@@ -2139,7 +2091,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-756273",
@@ -2150,7 +2102,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-757777",
@@ -2183,7 +2135,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-927222",
@@ -2227,7 +2179,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-104376",
@@ -2249,7 +2201,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "mg-15272",
@@ -2260,7 +2212,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-25",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "mg-15486",
@@ -2271,7 +2223,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-25",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "mg-15066",
@@ -2282,7 +2234,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-25",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "mg-15822",
@@ -2293,7 +2245,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-25",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90000233",
@@ -2777,7 +2729,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010166",
@@ -3085,7 +3037,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-310868",
@@ -3096,7 +3048,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-311511",
@@ -3107,7 +3059,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-101070",
@@ -3118,7 +3070,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-102328",
@@ -3129,7 +3081,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-311359",
@@ -3140,7 +3092,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-103995",
@@ -3151,7 +3103,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-311472",
@@ -3162,7 +3114,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-311692",
@@ -3173,7 +3125,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-554077",
@@ -3184,7 +3136,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-554132",
@@ -3195,7 +3147,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-311744",
@@ -3206,7 +3158,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-311621",
@@ -3217,7 +3169,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-311948",
@@ -3228,7 +3180,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kn-0000204104",
@@ -3239,7 +3191,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kn-0000200586",
@@ -3250,7 +3202,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kn-0000205945",
@@ -3261,7 +3213,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kn-0000211223",
@@ -3272,7 +3224,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kn-0000206293",
@@ -3283,7 +3235,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kn-0000017065",
@@ -3294,7 +3246,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kn-0000206116",
@@ -3305,7 +3257,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kn-0000206117",
@@ -3316,7 +3268,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kn-0000211632",
@@ -3327,7 +3279,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kn-0000209313",
@@ -3338,7 +3290,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kn-0000203120",
@@ -3349,7 +3301,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kn-0000210069",
@@ -3360,7 +3312,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20171202003",
@@ -3371,7 +3323,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20171202002",
@@ -3382,7 +3334,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20230613001",
@@ -3393,7 +3345,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20230623001",
@@ -3404,7 +3356,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20190711001",
@@ -3415,7 +3367,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20220817001",
@@ -3426,7 +3378,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20201221001",
@@ -3437,7 +3389,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20180228001",
@@ -3448,7 +3400,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20250319001",
@@ -3459,7 +3411,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20250922003",
@@ -3470,7 +3422,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20210429002",
@@ -3481,7 +3433,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20200910001",
@@ -3492,7 +3444,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20200421001",
@@ -3503,7 +3455,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20220519001",
@@ -3514,7 +3466,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20260417001",
@@ -3525,7 +3477,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20240710002",
@@ -3536,7 +3488,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20240710001",
@@ -3547,7 +3499,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P02117-A02117",
@@ -4097,7 +4049,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P15787-A15787",
@@ -4119,7 +4071,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P14728-A14728",
@@ -4130,7 +4082,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P15596-A15596",
@@ -4196,7 +4148,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P13933-A13933",
@@ -4207,7 +4159,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P00646-B00294",
@@ -4218,7 +4170,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P14312-A14312",
@@ -4229,7 +4181,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P15648-A15648",
@@ -4240,7 +4192,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P13734-A13734",
@@ -4306,7 +4258,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P13679-A13679",
@@ -4317,7 +4269,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P00646-A00646",
@@ -4328,7 +4280,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P15517-A15517",
@@ -4350,7 +4302,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P00276-A00276",
@@ -4361,7 +4313,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P00276-B02573",
@@ -4372,7 +4324,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P15803-A15803",
@@ -4383,7 +4335,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P13571-A13571",
@@ -4394,7 +4346,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P14828-A14828",
@@ -4405,7 +4357,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P15851-A15851",
@@ -4416,7 +4368,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P02387-A02387",
@@ -4427,7 +4379,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P14744-A14744",
@@ -4438,7 +4390,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P15754-A15754",
@@ -4460,7 +4412,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P11864-A11864",
@@ -4471,7 +4423,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P12247-A12247",
@@ -4482,7 +4434,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P15683-A15683",
@@ -4493,7 +4445,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P14357-A14357",
@@ -4515,7 +4467,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P15871-A15871",
@@ -4526,7 +4478,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P15895-A15895",
@@ -4537,7 +4489,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P15732-A15732",
@@ -4559,7 +4511,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P13870-A13870",
@@ -4592,7 +4544,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P14005-A14005",
@@ -4603,7 +4555,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000073",
@@ -4614,7 +4566,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000031",
@@ -4625,7 +4577,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000015",
@@ -4636,7 +4588,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000557",
@@ -4647,7 +4599,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000019",
@@ -4658,7 +4610,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000020",
@@ -4669,7 +4621,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000010",
@@ -4680,7 +4632,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000025",
@@ -4691,7 +4643,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000034",
@@ -4702,7 +4654,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000209",
@@ -4713,7 +4665,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000024",
@@ -4724,7 +4676,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1671",
@@ -4735,7 +4687,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1764",
@@ -4746,7 +4698,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1501",
@@ -4757,7 +4709,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1889",
@@ -4768,7 +4720,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1830",
@@ -4779,7 +4731,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1665",
@@ -4790,7 +4742,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1839",
@@ -4801,7 +4753,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1864",
@@ -4812,7 +4764,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1663",
@@ -4823,7 +4775,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1792",
@@ -4834,7 +4786,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1748",
@@ -4845,7 +4797,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1711",
@@ -4856,7 +4808,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1740",
@@ -4867,7 +4819,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1686",
@@ -4878,7 +4830,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1869",
@@ -4889,7 +4841,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1613",
@@ -4900,7 +4852,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1781",
@@ -4911,7 +4863,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1752",
@@ -4922,7 +4874,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1893",
@@ -4933,7 +4885,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1733",
@@ -4944,7 +4896,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1812",
@@ -4955,7 +4907,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1666",
@@ -4966,7 +4918,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1667",
@@ -4977,7 +4929,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1668",
@@ -4988,7 +4940,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1434",
@@ -4999,7 +4951,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1785",
@@ -5010,7 +4962,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1544",
@@ -5021,7 +4973,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1907",
@@ -5032,7 +4984,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1653",
@@ -5043,7 +4995,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1843",
@@ -5054,7 +5006,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1608",
@@ -5065,7 +5017,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1894",
@@ -5076,7 +5028,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1717",
@@ -5087,7 +5039,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1896",
@@ -5098,7 +5050,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1817",
@@ -5109,7 +5061,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1742",
@@ -5120,7 +5072,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1918",
@@ -5131,7 +5083,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1911",
@@ -5142,7 +5094,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1873",
@@ -5153,7 +5105,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1728",
@@ -5164,7 +5116,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1732",
@@ -5175,7 +5127,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1876",
@@ -5186,7 +5138,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1878",
@@ -5197,7 +5149,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1914",
@@ -5208,7 +5160,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1727",
@@ -5219,7 +5171,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1766",
@@ -5230,7 +5182,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1787",
@@ -5241,7 +5193,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1753",
@@ -5252,7 +5204,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1824",
@@ -5263,7 +5215,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1762",
@@ -5274,7 +5226,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1731",
@@ -5285,7 +5237,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1837",
@@ -5296,7 +5248,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1773",
@@ -5307,7 +5259,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1825",
@@ -5318,7 +5270,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1746",
@@ -5329,7 +5281,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1875",
@@ -5340,7 +5292,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1877",
@@ -5351,7 +5303,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1913",
@@ -5362,7 +5314,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1767",
@@ -5373,7 +5325,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1856",
@@ -5384,7 +5336,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1790",
@@ -5395,7 +5347,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1921",
@@ -5406,7 +5358,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1724",
@@ -5417,7 +5369,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1521",
@@ -5428,7 +5380,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1737",
@@ -5439,7 +5391,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1865",
@@ -5450,7 +5402,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1899",
@@ -5461,7 +5413,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1705",
@@ -5472,7 +5424,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1841",
@@ -5483,7 +5435,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1482",
@@ -5494,7 +5446,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1713",
@@ -5505,7 +5457,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1900",
@@ -5516,7 +5468,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1833",
@@ -5527,7 +5479,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1870",
@@ -5538,7 +5490,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1694",
@@ -5549,7 +5501,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1816",
@@ -5560,7 +5512,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1815",
@@ -5571,7 +5523,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1741",
@@ -5582,7 +5534,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1850",
@@ -5593,7 +5545,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1801",
@@ -5604,7 +5556,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1798",
@@ -5615,7 +5567,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1891",
@@ -5626,7 +5578,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1690",
@@ -5637,7 +5589,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1760",
@@ -5648,7 +5600,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1708",
@@ -5659,7 +5611,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1920",
@@ -5670,7 +5622,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1819",
@@ -5681,7 +5633,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1594",
@@ -5692,7 +5644,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1818",
@@ -5703,7 +5655,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1794",
@@ -5714,7 +5666,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1795",
@@ -5725,7 +5677,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1895",
@@ -5736,7 +5688,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1602",
@@ -5747,7 +5699,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1883",
@@ -5758,7 +5710,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1909",
@@ -5769,7 +5721,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "shinhan-201907220001",
@@ -7155,7 +7107,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-25",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-hehc",
@@ -7166,7 +7118,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-hmhcp",
@@ -7177,7 +7129,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-hmhc",
@@ -7188,7 +7140,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-mrdsc",
@@ -7199,7 +7151,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-mrded2",
@@ -7210,7 +7162,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-mrdev",
@@ -7221,7 +7173,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-mcje2",
@@ -7232,7 +7184,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-mcwye3",
@@ -7243,7 +7195,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-mkte3",
@@ -7254,7 +7206,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-mlsb",
@@ -7265,7 +7217,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-lsbsoilx",
@@ -7276,7 +7228,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 70,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010626",
@@ -7309,7 +7261,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 65,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-tpe4",
@@ -7320,7 +7272,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 65,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "bc-104520",
@@ -7364,7 +7316,7 @@
    "termsUrl": "https://www.bccard.com/down/individual/customer/103132.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "bc-103183",
@@ -7375,7 +7327,7 @@
    "termsUrl": "https://www.bccard.com/down/individual/customer/103183.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "bc-104063",
@@ -7518,7 +7470,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-756147",
@@ -7540,7 +7492,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-10",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-104311",
@@ -7595,7 +7547,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-103944",
@@ -7606,7 +7558,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-10",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-103109",
@@ -7617,7 +7569,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-756228",
@@ -7639,7 +7591,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-756202",
@@ -7738,7 +7690,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-100026",
@@ -7793,7 +7745,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09115__prdctOpmn_20240405.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09116",
@@ -7804,7 +7756,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09116__prdctOpmn_20231129.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-04409",
@@ -7826,7 +7778,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09060__prdctOpmn_20240626.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-04459",
@@ -7859,7 +7811,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09246__prdctOpmn_20231226.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09244",
@@ -7892,7 +7844,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09253__prdctOpmn_20240222.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09064",
@@ -7947,7 +7899,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09114__prdctOpmn_20210923.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09113",
@@ -7958,7 +7910,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09113__prdctOpmn_20211213.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-04131",
@@ -7969,7 +7921,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/_04130__prdctOpmn_20260204.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-04404",
@@ -8046,7 +7998,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09314__prdctOpmn_20221228.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-02083",
@@ -8178,7 +8130,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/04550__prdctOpmn_20241129.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-02245",
@@ -8189,7 +8141,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/_02245__prdctOpmn_20241129.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-04418",
@@ -8211,7 +8163,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/02076__prdctOpmn_20241129.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-01506",
@@ -8255,7 +8207,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/_09389__prdctOpmn_20230829.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-01142",
@@ -8266,7 +8218,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/01142__prdctOpmn_20220615.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09250",
@@ -8277,7 +8229,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09250__prdctOpmn_20250321.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-04367",
@@ -8310,7 +8262,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09570__prdctOpmn_20260922.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09561",
@@ -8354,7 +8306,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09298__prdctOpmn_20260429.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09780",
@@ -8376,7 +8328,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09924__prdctOpmn_20260519.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-04368",
@@ -8409,7 +8361,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09152__prdctOpmn_20231201.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-04491",
@@ -8431,7 +8383,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/04451__prdctOpmn_20241129.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-04417",
@@ -8453,7 +8405,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09063__prdctOpmn_20250813.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-04918",
@@ -8464,7 +8416,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/_04918__prdctOpmn_20241125.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09169",
@@ -8519,7 +8471,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09180__prdctOpmn_20241129.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09821",
@@ -8607,7 +8559,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/02210__prdctOpmn_20221118.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09291",
@@ -8640,7 +8592,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/contents/download/Terms_sheet_persnal.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09283",
@@ -8651,7 +8603,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09283__prdctOpmn_20240104.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-04285",
@@ -8662,7 +8614,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/04285__prdctOpmn_20230921.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-04092",
@@ -8673,7 +8625,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/04092__prdctOpmn_20230912.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-04095",
@@ -8684,7 +8636,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/04095__prdctOpmn_20230912.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-04088",
@@ -8695,7 +8647,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/04088__prdctOpmn_20241129.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-04324",
@@ -8750,7 +8702,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/02171__prdctOpmn_20241127.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-04361",
@@ -8772,7 +8724,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09348__prdctOpmn_20250627.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-04420",
@@ -8860,7 +8812,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/__04351__prdctOpmn_20230926.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09231",
@@ -8871,7 +8823,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09231__prdctOpmn_20231226.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09272",
@@ -8882,7 +8834,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09272__prdctOpmn_20231226.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09563",
@@ -8893,7 +8845,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "mg-104566",
@@ -8904,7 +8856,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-25",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "mg-100754",
@@ -8915,7 +8867,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-25",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "mg-100133",
@@ -8926,7 +8878,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-25",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "mg-103827",
@@ -8937,7 +8889,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-25",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "mg-104064",
@@ -8948,7 +8900,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-25",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "mg-101353",
@@ -8959,7 +8911,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-25",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "mg-105023",
@@ -8970,7 +8922,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-25",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "mg-101488",
@@ -8981,7 +8933,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-25",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "mg-102341",
@@ -8992,7 +8944,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-25",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010186",
@@ -9102,7 +9054,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010003",
@@ -9113,7 +9065,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010033",
@@ -9157,7 +9109,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010029",
@@ -9388,7 +9340,7 @@
    "termsUrl": "https://www.standardchartered.co.kr/hp/file/ap/pd/1218273_S_ShinsegaeEmart.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-311919",
@@ -9399,7 +9351,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-310839",
@@ -9410,7 +9362,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-101868",
@@ -9421,7 +9373,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-554792",
@@ -9432,7 +9384,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-312031",
@@ -9443,7 +9395,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-311605",
@@ -9454,7 +9406,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kn-0000017218",
@@ -9465,7 +9417,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kn-0000017219",
@@ -9476,7 +9428,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kn-0000211612",
@@ -9487,7 +9439,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kn-0000203947",
@@ -9498,7 +9450,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kn-0000017208",
@@ -9509,7 +9461,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kn-0000209893",
@@ -9520,7 +9472,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20191107001",
@@ -9531,7 +9483,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20191107002",
@@ -9542,7 +9494,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20230323001",
@@ -9553,7 +9505,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20260324001",
@@ -9564,7 +9516,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20250922002",
@@ -9575,7 +9527,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20210429001",
@@ -9586,7 +9538,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20220519002",
@@ -9597,7 +9549,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20200623001",
@@ -9608,7 +9560,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20171202013",
@@ -9619,7 +9571,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C15817-A15817",
@@ -9630,7 +9582,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C12667-A12667",
@@ -9641,7 +9593,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C12807-A12807",
@@ -9652,7 +9604,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C12794-A12794",
@@ -9663,7 +9615,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C12758-A12758",
@@ -9674,7 +9626,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C12833-A12833",
@@ -9685,7 +9637,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C12846-A12846",
@@ -9696,7 +9648,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P13387-A13387",
@@ -9707,7 +9659,7 @@
    "termsUrl": "https://image.lottecard.co.kr/webapp/pc/html/card/loca/ex/pc/file/18_6.Master_PLATINUM_01_260514OL.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P13383-A13383",
@@ -9718,7 +9670,7 @@
    "termsUrl": "https://image.lottecard.co.kr/webapp/pc/html/card/loca/ex/pc/file/18_6.Master_PLATINUM_01_260514OL.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C01278-A01278",
@@ -9729,7 +9681,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C00041-B10442",
@@ -9740,7 +9692,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C02860-A02860",
@@ -9751,7 +9703,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C00284-A00284",
@@ -9762,7 +9714,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C00284-B10455",
@@ -9773,7 +9725,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C00041-A00041",
@@ -9784,7 +9736,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C02577-A02577",
@@ -9795,7 +9747,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C10343-B10347",
@@ -9806,7 +9758,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C10343-A10343",
@@ -9817,7 +9769,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C10343-B10576",
@@ -9828,7 +9780,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P13686-A13686",
@@ -9839,7 +9791,7 @@
    "termsUrl": "https://image.lottecard.co.kr/webapp/file/5_VISA_PLATINUM_02_230421_00.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000115",
@@ -9850,7 +9802,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000103",
@@ -9861,7 +9813,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000124",
@@ -9872,7 +9824,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000504",
@@ -9883,7 +9835,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000116",
@@ -9894,7 +9846,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000114",
@@ -9905,7 +9857,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-abp1556",
@@ -9916,7 +9868,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-abp1459",
@@ -9927,7 +9879,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-abp1460",
@@ -9938,7 +9890,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-abp1457",
@@ -9949,7 +9901,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1683",
@@ -9960,7 +9912,7 @@
    "termsUrl": "https://static11.samsungcard.com/wcms/personal/files/2604_MASTER_P_011.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1786",
@@ -9971,7 +9923,7 @@
    "termsUrl": "https://static11.samsungcard.com/wcms/personal/files/260422_MASTER_P_012_iD_NOMAD.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-abp0508",
@@ -9982,7 +9934,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-abp1383",
@@ -9993,7 +9945,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-abp1384",
@@ -10004,7 +9956,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1452",
@@ -10037,7 +9989,7 @@
    "termsUrl": "https://static11.samsungcard.com/wcms/personal/files/2604_AMEX_P_001.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1528",
@@ -10048,7 +10000,7 @@
    "termsUrl": "https://static11.samsungcard.com/wcms/personal/files/2604_MASTER_P_007.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1484",
@@ -10059,7 +10011,7 @@
    "termsUrl": "https://static11.samsungcard.com/wcms/personal/files/2604_AMEX_P_001.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-abp1159",
@@ -10070,7 +10022,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-abp1285",
@@ -10081,7 +10033,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-abp1871",
@@ -10092,7 +10044,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-abp0288",
@@ -10103,7 +10055,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-abp0291",
@@ -10114,7 +10066,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-abp1333",
@@ -10125,7 +10077,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1834",
@@ -10136,7 +10088,7 @@
    "termsUrl": "https://static11.samsungcard.com/wcms/personal/files/2604_VISA_P_007.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "shinhan-201907220002",
@@ -10972,7 +10924,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/2/29/e7f32ba4-5b50-4f45-8bcb-0ac29a5f68b9.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103564",
@@ -10983,7 +10935,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/7/18/1fa469f9-09cd-449c-9efb-1bd48d7b18c6.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102864",
@@ -10994,7 +10946,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/12/23/f6e9ce88-89a5-4e46-8c17-ae46090887e4.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104156",
@@ -11005,7 +10957,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/12/16/2d651a15-d234-445a-ac13-33094a5da64e.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102098",
@@ -11016,7 +10968,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/3/18/92b0e632-d2e5-4443-b469-6c748bb1b2a3.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104168",
@@ -11027,7 +10979,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/29/932d64b8-ad36-4c0a-bafd-8c59df912c08.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104169",
@@ -11038,7 +10990,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/2/332befbe-f34a-4839-ac51-2046088374f8.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102535",
@@ -11049,7 +11001,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2023/12/29/7f867ecd-dd24-47a8-9809-517ec1f13981.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500091",
@@ -11060,7 +11012,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/4/27/3dd3838b-41fe-4f9b-b33c-b78b247e5655.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104173",
@@ -11071,7 +11023,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/2/4e05024b-c23c-438f-ba77-317724555257.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500039",
@@ -11082,7 +11034,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/4/22/2d7603a1-46c0-4a38-ae94-e6c21c27ee58.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104167",
@@ -11093,7 +11045,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/12/8/b6933550-272c-4234-bef0-c0e8a5c36c97.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102859",
@@ -11104,7 +11056,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/10/24/cea71def-4e35-40db-9c96-75f84aec5fa8.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103749",
@@ -11115,7 +11067,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/9/24/7c68fb17-91e0-47b3-9e86-89bea941bf2a.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500056",
@@ -11126,7 +11078,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/4/27/21c3093a-ed86-4faa-99d9-1be85bc89704.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500047",
@@ -11137,7 +11089,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/6/4/d1790b9b-aa93-4940-a0ec-0eb45bd28603.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103483",
@@ -11148,7 +11100,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/7/21/c40cdfc1-ed74-427e-b127-5e8076850601.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103737",
@@ -11159,7 +11111,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/10/2/8eb89ca9-716a-4136-bb95-48663a72618b.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104140",
@@ -11170,7 +11122,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/2/3/24625f40-8bb0-490b-9b9c-9d4b6ccfa2e8.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104176",
@@ -11181,7 +11133,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/29/b1871964-8950-451d-a735-b3cde460ce58.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102724",
@@ -11192,7 +11144,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2023/12/29/428644be-7888-4cb2-bbea-de7360334bdd.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500095",
@@ -11203,7 +11155,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/8/28/d6272721-ff86-447a-895f-17880b12b58f.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102858",
@@ -11214,7 +11166,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2023/12/29/73e974ed-78ac-48d2-942d-e1c521f51a3c.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104123",
@@ -11225,7 +11177,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/8/18/d7c3fd05-e050-4f00-971b-fcf37816e836.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104147",
@@ -11236,7 +11188,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/9/4/c1659c3b-7d6c-4b28-9ed6-e25450ba8c69.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104137",
@@ -11247,7 +11199,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/3/13/8b4189fc-2751-4a21-806e-02eba1ea0528.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104171",
@@ -11258,7 +11210,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/3/25/b00e6ca6-f0c7-475b-806a-7330a477fd2f.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500040",
@@ -11269,7 +11221,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/4/22/01dd5dc9-f316-4c82-8a42-afe626386c09.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104172",
@@ -11280,7 +11232,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/29/eb4506fa-d961-4419-880e-8cada33eee71.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103728",
@@ -11291,7 +11243,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/9/24/6a32b455-a783-43c8-af07-993bca686796.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103443",
@@ -11302,7 +11254,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/8/6/07f06437-a90b-4906-947a-f245a8cf57e7.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103457",
@@ -11313,7 +11265,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/3/31/7fdc7334-d589-433c-92a9-1e4f8dd7aabd.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104153",
@@ -11324,7 +11276,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/21/c542d560-1056-4551-b296-b85e244ea96f.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103458",
@@ -11335,7 +11287,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/9/26/70d3d1bf-745c-4523-b841-46f4ab814aa7.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103725",
@@ -11346,7 +11298,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/8/1/514c636a-4527-49fc-81b0-76add625bd87.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102488",
@@ -11357,7 +11309,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/6/12/dbbcdc41-04b8-4aeb-b3f0-3fe8635e9802.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102717",
@@ -11368,7 +11320,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/2/20/223b35a1-40fa-4cee-bd6c-74fb0b4ece95.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103686",
@@ -11379,7 +11331,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/7/16/df0f6a7c-a16c-4804-98e5-f1030506b3b5.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102997",
@@ -11390,7 +11342,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/20/63bc448a-1b63-4f3a-adc9-e8047ea177db.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103755",
@@ -11401,7 +11353,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/7/3/fe2a7127-407c-448e-8750-1751583ab155.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500010",
@@ -11412,7 +11364,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/3/13/7d5abbb2-1b84-4f0f-9232-372d239ee98a.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500058",
@@ -11423,7 +11375,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/6/2/1255b7f0-6c87-4a73-af55-77d378b4e32c.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104154",
@@ -11434,7 +11386,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/9/1/4850a920-282d-4437-9470-d5f1a0da9b28.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500045",
@@ -11445,7 +11397,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/5/28/faef2f42-3c14-49aa-9672-8dd30bb200de.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104151",
@@ -11456,7 +11408,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/7/1/533b33ca-8a42-4c07-8c32-01748de185cd.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102492",
@@ -11467,7 +11419,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/9/1/d5e60ac1-5e1a-4b74-8e33-cad774e9c661.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500107",
@@ -11478,7 +11430,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/9/29/c1441ee5-c310-4177-b21f-f102d0f414a3.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500103",
@@ -11489,7 +11441,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/9/28/1ee16263-88cb-4b1e-80b8-475a59f1c314.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500044",
@@ -11500,7 +11452,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/4/17/ee67ae9d-e643-45af-9f57-2856844f105a.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500001",
@@ -11511,7 +11463,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/3/20/91264437-affc-4b9c-bf84-115b6fd256c1.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103416",
@@ -11522,7 +11474,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/5/15/419d4300-7e33-42d3-85d5-0435de2d0fcb.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500004",
@@ -11533,7 +11485,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/29/90c8ae77-1767-416b-9aa4-5204e7da26a9.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102857",
@@ -11544,7 +11496,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2023/12/29/fdf0c6fb-d014-436f-8200-1d4bdb2e182b.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102722",
@@ -11555,7 +11507,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2023/8/9/28aa990f-9387-4343-ac6f-810c8b181848.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102734",
@@ -11566,7 +11518,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/4/3/1cfee553-0966-4cb0-b93d-be03a4cd9f4d.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103263",
@@ -11577,7 +11529,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/6/27/ef50e100-ef5b-413a-8b96-f9ad8d53832a.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103738",
@@ -11588,7 +11540,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/10/2/4b426277-1b63-456f-84af-7dd898873b34.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "internet-1",
@@ -11610,7 +11562,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "internet-10",
@@ -11621,7 +11573,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "internet-8",
@@ -11632,7 +11584,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "internet-7",
@@ -11643,7 +11595,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "internet-11",
@@ -11654,7 +11606,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "internet-9",
@@ -11665,7 +11617,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "internet-5",
@@ -11709,7 +11661,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-8552",
@@ -11720,7 +11672,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-7969",
@@ -11731,7 +11683,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-10120",
@@ -11742,7 +11694,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-2572",
@@ -11753,7 +11705,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-17017",
@@ -11764,7 +11716,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-19159",
@@ -11797,7 +11749,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-8321",
@@ -11808,7 +11760,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-16884",
@@ -11830,7 +11782,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-12802",
@@ -11841,7 +11793,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-16729",
@@ -11852,7 +11804,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-9525",
@@ -11863,7 +11815,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-16798",
@@ -11907,7 +11859,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-16773",
@@ -11918,7 +11870,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-16948",
@@ -11962,7 +11914,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-17807",
@@ -12006,7 +11958,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-18370",
@@ -12050,7 +12002,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-12943",
@@ -12061,7 +12013,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-14247",
@@ -12072,7 +12024,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-11747",
@@ -12083,7 +12035,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-4985",
@@ -12094,7 +12046,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-5230",
@@ -12105,7 +12057,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-4987",
@@ -12116,7 +12068,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-16937",
@@ -12127,7 +12079,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-18845",
@@ -12149,7 +12101,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-mdbi",
@@ -12182,7 +12134,7 @@
    "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03410",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-mzrosce3",
@@ -12248,7 +12200,7 @@
    "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03414",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-mimb",
@@ -12314,7 +12266,7 @@
    "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=02845",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-alb",
@@ -12699,7 +12651,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-msce2",
@@ -12710,7 +12662,7 @@
    "termsUrl": "https://www.hyundaicard.com/upload/card/T_ATW-20220506-1601-27_%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9CM-%EA%B2%BD%EC%B0%A8%EC%A0%84%EC%9A%A9%EC%B9%B4%EB%93%9C%20Edition2%20%EC%95%BD%EA%B4%80_V10.pdf",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-mpe4",
@@ -12842,7 +12794,7 @@
    "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03169",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-zoe2",
@@ -12853,7 +12805,7 @@
    "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03173",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-zwe2",
@@ -12875,7 +12827,7 @@
    "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03156",
    "lastVerified": "2026-10-05",
    "priority": 60,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-hdqhc",
@@ -12919,7 +12871,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09138__prdctOpmn_20241128.pdf",
    "lastVerified": "2026-10-05",
    "priority": 55,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09129",
@@ -12963,7 +12915,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09125__prdctOpmn_20241129.pdf",
    "lastVerified": "2026-10-05",
    "priority": 55,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09126",
@@ -12974,7 +12926,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09126__prdctOpmn_20231101.pdf",
    "lastVerified": "2026-10-05",
    "priority": 55,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "shinhan-201410310001",
@@ -12985,7 +12937,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-28",
    "priority": 55,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103726",
@@ -12996,7 +12948,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/6/12/7b816e51-208a-446c-ac08-f4d1dcd693c1.pdf",
    "lastVerified": "2026-10-05",
    "priority": 55,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-225501",
@@ -13007,7 +12959,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/4/30/0c158a5c-eb2e-498e-9aee-10480345d467.pdf",
    "lastVerified": "2026-10-05",
    "priority": 55,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-dear-shopper",
@@ -13018,7 +12970,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-28",
    "priority": 55,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102486",
@@ -13029,7 +12981,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-28",
    "priority": 55,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-17767",
@@ -13040,7 +12992,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
    "lastVerified": "2026-10-05",
    "priority": 55,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-tre6",
@@ -13073,7 +13025,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-28",
    "priority": 55,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-kale2t2",
@@ -13084,7 +13036,7 @@
    "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03210",
    "lastVerified": "2026-10-05",
    "priority": 55,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-kale2t3",
@@ -13095,7 +13047,7 @@
    "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03211",
    "lastVerified": "2026-10-05",
    "priority": 55,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-kale2t4",
@@ -13150,7 +13102,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09322__prdctOpmn_20240424.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09701",
@@ -13194,7 +13146,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/_04919__prdctOpmn_20241125.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-01664",
@@ -13205,7 +13157,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/01664__prdctOpmn_20260818.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-07972",
@@ -13249,7 +13201,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/__09349__prdctOpmn_20250627.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-01690",
@@ -13447,7 +13399,7 @@
    "termsUrl": "https://www.standardchartered.co.kr/hp/file/ap/pd/1218278_S_ch_Global.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "sc-4239",
@@ -13513,7 +13465,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P11162-A11162",
@@ -13546,7 +13498,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-234",
@@ -13557,7 +13509,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-809",
@@ -13568,7 +13520,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-905",
@@ -13579,7 +13531,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-236",
@@ -13590,7 +13542,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-956",
@@ -13601,7 +13553,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-403",
@@ -13623,7 +13575,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-976",
@@ -13656,7 +13608,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-786",
@@ -13667,7 +13619,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-910",
@@ -13678,7 +13630,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "shinhan-202409120001",
@@ -13843,7 +13795,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "cu-1120",
@@ -13854,7 +13806,7 @@
    "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82602",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "cu-1080",
@@ -13865,7 +13817,7 @@
    "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82890",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "cu-1140",
@@ -13876,7 +13828,7 @@
    "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82902",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "cu-credit-6",
@@ -13887,7 +13839,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "cu-credit-2",
@@ -13898,7 +13850,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "cu-credit-5",
@@ -13909,7 +13861,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "cu-credit-4",
@@ -13920,7 +13872,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "cu-credit-1",
@@ -13931,7 +13883,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "cu-credit-7",
@@ -13942,7 +13894,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-835453",
@@ -13953,7 +13905,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2023/11/29/23183e1a-9a4c-4e5d-a925-687164fdaa60.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102865",
@@ -13964,7 +13916,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/12/23/8d856cff-d0a2-4aa9-bab8-b592e6059dc1.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103117",
@@ -13975,7 +13927,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/3/18/148e507d-2f91-4f22-bd68-b64a1bf52e4b.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500101",
@@ -13986,7 +13938,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/7/10/c47bb218-7350-46ac-85e3-4791210acd74.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102861",
@@ -13997,7 +13949,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/9/9/7746308e-01f7-40c3-b5bc-570c75e177f0.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-227977",
@@ -14008,7 +13960,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/7/1/6370efd3-a62d-4689-ab20-3b778c249ec7.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-221287",
@@ -14019,7 +13971,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/clause/2023/12/21/eca36c3a-e60d-4754-9343-04410b20fcf1.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500096",
@@ -14030,7 +13982,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/8/12/747f5257-181e-489d-9687-199a26034ff3.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103444",
@@ -14041,7 +13993,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/8/6/64a64880-8f71-4b69-9de6-cd52878319d1.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103687",
@@ -14052,7 +14004,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/3/31/f9a96b74-afbc-48bc-8ae3-ebc0c3893b63.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103490",
@@ -14063,7 +14015,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/10/13/57d376d8-fa7c-4ea7-8a77-afa630536414.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103489",
@@ -14074,7 +14026,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/12/12/3acfde70-fa11-45e7-8e61-04b472c70fec.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102490",
@@ -14085,7 +14037,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/20/67f7a61a-ca0e-46a1-af55-ba87fd7e25c3.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103116",
@@ -14096,7 +14048,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/6/20/bb2a595f-4da1-45de-973c-d4a1f85c54c3.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500055",
@@ -14107,7 +14059,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/6/12/0e6dcf01-f2ce-40b0-80a6-4ce99c2c0a58.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103496",
@@ -14118,7 +14070,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/7/1/5e993473-406c-4469-aa3f-61169d574b21.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500104",
@@ -14129,7 +14081,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/9/16/c4c06bfb-d72b-498a-b2ea-176f6c739eed.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500053",
@@ -14140,7 +14092,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/9/1/638542ab-eb25-4aaa-a962-5a0fbf244df8.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500054",
@@ -14151,7 +14103,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/6/12/a5c2c306-31bf-4c06-b924-c816311c1e03.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500002",
@@ -14162,7 +14114,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/3/20/a0f36d72-4b11-4acd-a968-8fd56bb66d07.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102482",
@@ -14173,7 +14125,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/5/13/efa3d439-79ad-483c-b748-0ed38194827b.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-2622",
@@ -14184,7 +14136,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-18641",
@@ -14206,7 +14158,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-17034",
@@ -14217,7 +14169,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-10209",
@@ -14239,7 +14191,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-13824",
@@ -14250,7 +14202,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-18901",
@@ -14305,7 +14257,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-9049",
@@ -14316,7 +14268,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-5471",
@@ -14349,7 +14301,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-16736",
@@ -14360,7 +14312,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-10358",
@@ -14382,7 +14334,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-10223",
@@ -14393,7 +14345,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-15428",
@@ -14448,7 +14400,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-10539",
@@ -14459,7 +14411,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-13550",
@@ -14492,7 +14444,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-2620",
@@ -14558,7 +14510,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-18062",
@@ -14624,7 +14576,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-mcsc",
@@ -14657,7 +14609,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 50,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "bc-100008",
@@ -14668,7 +14620,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-28",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-liiv-mate",
@@ -14679,7 +14631,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-28",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09041",
@@ -14690,7 +14642,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-28",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09206",
@@ -14701,7 +14653,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-28",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09061",
@@ -14745,7 +14697,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010599",
@@ -14822,7 +14774,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010044",
@@ -14877,7 +14829,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-554129",
@@ -14888,7 +14840,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "im-311651",
@@ -14899,7 +14851,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20171202016",
@@ -14910,7 +14862,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20241021001",
@@ -14921,7 +14873,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20190319001",
@@ -14932,7 +14884,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P11024-A11024",
@@ -14943,7 +14895,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-28",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-806",
@@ -14954,7 +14906,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-362",
@@ -14965,7 +14917,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-924-11",
@@ -14976,7 +14928,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-924-14",
@@ -14987,7 +14939,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-496",
@@ -15009,7 +14961,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-924-7",
@@ -15020,7 +14972,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-924-8",
@@ -15031,7 +14983,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-924-10",
@@ -15042,7 +14994,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-924-1",
@@ -15053,7 +15005,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-935",
@@ -15064,7 +15016,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-924-2",
@@ -15075,7 +15027,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-924-3",
@@ -15086,7 +15038,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-924-13",
@@ -15097,7 +15049,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-924-12",
@@ -15108,7 +15060,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-924-5",
@@ -15119,7 +15071,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-924-6",
@@ -15130,7 +15082,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-924-9",
@@ -15141,7 +15093,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "shinhan-201106290001",
@@ -15152,7 +15104,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-28",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "shinhan-202410040001",
@@ -15185,7 +15137,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-28",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "shinhan-202011100001",
@@ -15196,7 +15148,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-28",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "shinhan-201703020001",
@@ -15372,7 +15324,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-28",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-nolhc",
@@ -15383,7 +15335,7 @@
    "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03133",
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-sge2",
@@ -15394,7 +15346,7 @@
    "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03060",
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-nve3",
@@ -15416,7 +15368,7 @@
    "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03378",
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-kale2t1",
@@ -15427,7 +15379,7 @@
    "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03209",
    "lastVerified": "2026-10-05",
    "priority": 40,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-gmse4",
@@ -15482,7 +15434,7 @@
    "termsUrl": "https://m.hanacard.co.kr/leaflet/15/15417_20250616.pdf",
    "lastVerified": "2026-11-28",
    "priority": 30,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "mg-deonaun",
@@ -15493,7 +15445,7 @@
    "termsUrl": null,
    "lastVerified": "2026-11-28",
    "priority": 30,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "cu-1040",
@@ -15504,7 +15456,7 @@
    "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82888",
    "lastVerified": "2026-10-05",
    "priority": 30,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "cu-5",
@@ -15515,7 +15467,7 @@
    "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82883",
    "lastVerified": "2026-10-05",
    "priority": 30,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "cu-4",
@@ -15526,7 +15478,7 @@
    "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82886",
    "lastVerified": "2026-10-05",
    "priority": 30,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "cu-3",
@@ -15537,7 +15489,7 @@
    "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82884",
    "lastVerified": "2026-10-05",
    "priority": 30,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "cu-6",
@@ -15548,7 +15500,7 @@
    "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82882",
    "lastVerified": "2026-10-05",
    "priority": 30,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "cu-1060",
@@ -15559,7 +15511,7 @@
    "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82889",
    "lastVerified": "2026-10-05",
    "priority": 30,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "cu-2",
@@ -15570,7 +15522,7 @@
    "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82881",
    "lastVerified": "2026-10-05",
    "priority": 30,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "cu-1",
@@ -15581,7 +15533,7 @@
    "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82885",
    "lastVerified": "2026-10-05",
    "priority": 30,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "cu-1000",
@@ -15592,7 +15544,7 @@
    "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82887",
    "lastVerified": "2026-10-05",
    "priority": 30,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "internet-4",
@@ -15614,7 +15566,7 @@
    "termsUrl": "https://www.hyundaicard.com/upload/card/T_AEI-20260320-1625-35_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%84%A4%EC%9D%B4%EB%B2%84%20Ed2_V1_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9.pdf",
    "lastVerified": "2026-11-28",
    "priority": 30,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "jb-credit-8",
@@ -15625,7 +15577,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 20,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "jb-credit-9",
@@ -15636,7 +15588,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 20,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "jb-credit-10",
@@ -15647,7 +15599,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 20,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "jb-credit-11",
@@ -15658,7 +15610,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 20,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "jb-credit-12",
@@ -15669,7 +15621,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 20,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "jb-credit-1",
@@ -15680,7 +15632,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 20,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "jb-credit-3",
@@ -15691,7 +15643,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 20,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "jb-credit-6",
@@ -15702,7 +15654,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 20,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "jb-credit-2",
@@ -15713,7 +15665,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 20,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "jb-credit-14",
@@ -15724,7 +15676,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 20,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "jb-credit-7",
@@ -15735,7 +15687,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 20,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "jb-credit-13",
@@ -15746,7 +15698,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 20,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "jb-credit-5",
@@ -15757,7 +15709,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 20,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "jb-credit-15",
@@ -15768,7 +15720,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 20,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "jb-credit-4",
@@ -15779,7 +15731,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 20,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09106",
@@ -15790,7 +15742,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09106__prdctOpmn_20260625.pdf",
    "lastVerified": "2026-10-05",
    "priority": 15,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09200",
@@ -15823,7 +15775,7 @@
    "termsUrl": "https://static11.samsungcard.com/wcms/personal/files/2605_MASTER_W_004.pdf",
    "lastVerified": "2026-10-05",
    "priority": 15,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-500007",
@@ -15834,7 +15786,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/3/10/6bbd43a7-b625-4a57-8fc3-42a4c71b6330.pdf",
    "lastVerified": "2026-10-05",
    "priority": 15,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-755999",
@@ -15845,7 +15797,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010172",
@@ -15878,7 +15830,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010570",
@@ -15900,7 +15852,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kj-CDR20240111001",
@@ -15911,7 +15863,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P15766-A15766",
@@ -15922,7 +15874,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P13644-A13644",
@@ -15933,7 +15885,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P11198-A11198",
@@ -15944,7 +15896,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-P10989-A10989",
@@ -15955,7 +15907,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000062",
@@ -15966,7 +15918,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap0013",
@@ -15977,7 +15929,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1688",
@@ -15988,7 +15940,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1758",
@@ -15999,7 +15951,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1919",
@@ -16010,7 +15962,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1441",
@@ -16021,7 +15973,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1395",
@@ -16032,7 +15984,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1716",
@@ -16043,7 +15995,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-aap1656",
@@ -16054,7 +16006,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "shinhan-202207140001",
@@ -16263,7 +16215,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "shinhan-202007270001",
@@ -16285,7 +16237,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "post-650110242401",
@@ -16296,7 +16248,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "post-myallday",
@@ -16307,7 +16259,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "post-mytype-t",
@@ -16318,7 +16270,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "post-650103500101",
@@ -16329,7 +16281,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "post-660109442101",
@@ -16340,7 +16292,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "post-allpass",
@@ -16351,7 +16303,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "post-600107330301",
@@ -16373,7 +16325,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "post-anywhere-plus",
@@ -16384,7 +16336,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "post-660110350801",
@@ -16395,7 +16347,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "post-650108600101",
@@ -16406,7 +16358,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "jb-debit-5",
@@ -16494,7 +16446,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-756053",
@@ -16505,7 +16457,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "ibk-756008",
@@ -16516,7 +16468,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09176",
@@ -16527,7 +16479,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09176__prdctOpmn_20241129.pdf",
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-02065",
@@ -16538,7 +16490,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/02065__prdctOpmn_20260401.pdf",
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-00996",
@@ -16549,7 +16501,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/00996__prdctOpmn_20241128.pdf",
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-09183",
@@ -16560,7 +16512,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/09183__prdctOpmn_20241128.pdf",
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010173",
@@ -16604,7 +16556,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90000320",
@@ -16615,7 +16567,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010569",
@@ -16637,7 +16589,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C10991-A10991",
@@ -16648,7 +16600,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "lotte-C01261-A01261",
@@ -16659,7 +16611,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "busan-0600000128",
@@ -16670,7 +16622,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-abp1542",
@@ -16681,7 +16633,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-abp1689",
@@ -16692,7 +16644,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "samsung-abp1517",
@@ -16703,7 +16655,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "shinhan-201507270002",
@@ -16747,7 +16699,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "shinhan-202511280001",
@@ -16769,7 +16721,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/6/18/274ccd6c-6baf-4cef-8867-d860d4c8f5b8.pdf",
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-101655",
@@ -16780,7 +16732,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/9/9/b115cb0a-0edb-4fa2-8cd8-8c177ac925dc.pdf",
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-103757",
@@ -16791,7 +16743,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/7/31/2be29cf6-2ea0-4484-b374-823066b0143e.pdf",
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-100860",
@@ -16802,7 +16754,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/9/9/8e39a972-2a99-40de-81e8-7d4e92592d6b.pdf",
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-104146",
@@ -16813,7 +16765,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/11/17/73c48415-286c-4250-bd6d-8e6a7a38db7d.pdf",
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102862",
@@ -16824,7 +16776,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/7/31/4f3dd137-4538-4799-8478-a11fc198938c.pdf",
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "internet-6",
@@ -16846,7 +16798,7 @@
    "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03401",
    "lastVerified": "2026-10-05",
    "priority": 0,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "kb-02066",
@@ -16868,7 +16820,7 @@
    "termsUrl": "https://img2.kbcard.com/obj/card/download/_07998__prdctOpmn_20260708.pdf",
    "lastVerified": "2026-10-05",
    "priority": -10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010510",
@@ -16912,7 +16864,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": -10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-239",
@@ -16923,7 +16875,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": -10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "shinhan-202507040001",
@@ -16945,7 +16897,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/9/9/30e1183d-7658-448b-bc8a-cf228cad7dfc.pdf",
    "lastVerified": "2026-10-05",
    "priority": -10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "woori-102863",
@@ -16956,7 +16908,7 @@
    "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/7/31/2722fde9-6cca-44ae-b879-091a2d43d98e.pdf",
    "lastVerified": "2026-10-05",
    "priority": -10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-5545",
@@ -16967,7 +16919,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": -10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-12796",
@@ -16978,7 +16930,7 @@
    "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/checkcard_personal_terms_20260914.pdf",
    "lastVerified": "2026-10-05",
    "priority": -10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hana-18704",
@@ -17000,7 +16952,7 @@
    "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03403",
    "lastVerified": "2026-10-05",
    "priority": -10,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "nh-90010182",
@@ -17033,7 +16985,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": -20,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-841",
@@ -17044,7 +16996,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": -20,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "suhyup-139",
@@ -17055,7 +17007,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": -20,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "hyundai-cstmbe2",
@@ -17077,7 +17029,7 @@
    "termsUrl": null,
    "lastVerified": "2026-10-05",
    "priority": -30,
-   "status": "todo"
+   "status": "done"
   },
   {
    "key": "jb-debit-8",

@@ -1,0 +1,97 @@
+{
+  "type": "card-events",
+  "issuer": "우리카드",
+  "collectedAt": "2026-12-01",
+  "collector": "Grok",
+  "listUrls": [
+    "https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/H1BNF202S00.do"
+  ],
+  "events": [
+    {
+      "id": "woori-202612-super-overseas-cashback-30006512",
+      "kind": "card",
+      "entryRequired": true,
+      "cards": [
+        "카드의정석2 SUPER"
+      ],
+      "conditions": [
+        "응모 필수(본인회원), 해외 온·오프라인 가맹점 원화청구금액 기준 해외 일시불 매입금액",
+        "700만/1,000만/2,000만/3,000만/5,000만원 이상 시 7만/20만/50만/90만/150만원, 구간 중복 없음",
+        "해외서비스수수료·ATM 인출·취소매출 제외",
+        "종료 후 익월 말 또는 결제일에 따라 익익월 말 청구 반영, 예산 소진 시 조기 종료"
+      ],
+      "cashbackAmount": 1500000,
+      "channel": "카드사 공식",
+      "title": "해외에서 SUPER 이용하면 최대 150만원 캐시백",
+      "summary": "해외 700만~5,000만원 이상 이용 시 7만~150만원 캐시백",
+      "category": "해외/여행",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "url": "https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/movePrgEvntDtl.do?evntSrno=30006512",
+      "cashbackIsMaximum": true
+    },
+    {
+      "id": "woori-202612-digital-subscription-30006507",
+      "kind": "card",
+      "entryRequired": true,
+      "cards": [],
+      "conditions": [
+        "우리 개인 신용카드(체크·법인·하이패스·선불/기프트 제외), 응모 필수, 실적기간 응모월~다음달",
+        "쿠팡와우 4천·네이버플러스 3천·배민클럽 2천·넷플릭스 6천·유튜브프리미엄 6천·티빙 3천·ChatGPT 7천·Claude 7천원",
+        "2026-06~11월 6개월간 해당 업체 승인 이력 없는 신규 승인만, 업체별 1건",
+        "PC·모바일웹 결제만(인앱결제·우리WON페이 외 간편결제 제외, 배민클럽·쿠팡와우 예외)",
+        "2027-02 중순 결제계좌로 입금"
+      ],
+      "cashbackAmount": 38000,
+      "channel": "카드사 공식",
+      "title": "디지털 정기결제 캐시백 이벤트",
+      "summary": "멤버십·OTT·AI 정기결제 신규 승인 시 2천~7천원, 최대 3.8만원 캐시백",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "url": "https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/movePrgEvntDtl.do?evntSrno=30006507",
+      "cashbackIsMaximum": true
+    },
+    {
+      "id": "woori-202612-academy-cashback-30006497",
+      "kind": "card",
+      "entryRequired": true,
+      "cards": [],
+      "conditions": [
+        "우리카드 개인 신용·체크카드(법인·하이패스·선불/기프트 제외), 응모 필수 선착순 8천명",
+        "외국어·자동차·입시/보습·예체능 학원, 학습지, 문화센터, 독서실, 유학원 등 국내 일시불·할부 합산",
+        "우리WON페이 외 간편결제 결제분 제외, 우리 365 챌린지 중복 수혜 시 제외",
+        "2027-02 중순 결제계좌로 입금"
+      ],
+      "cashbackAmount": 20000,
+      "channel": "카드사 공식",
+      "title": "겨울방학 맞이 학원비 최대 2만원 캐시백 이벤트",
+      "summary": "학원 업종 100만/200만원 이상 이용 시 1만/2만원 캐시백",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-12-01",
+      "endsAt": "2027-01-31",
+      "url": "https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/movePrgEvntDtl.do?evntSrno=30006497",
+      "cashbackIsMaximum": true
+    },
+    {
+      "id": "woori-202610-visa-tripcom-20-30006401",
+      "kind": "card",
+      "entryRequired": false,
+      "cards": [],
+      "conditions": [
+        "우리-Visa 개인 신용·체크카드(법인·선불/기프트 제외)",
+        "이벤트 전용 사이트에서 할인코드 사용, USD 결제만",
+        "트립닷컴 ID 기준 1인 최대 3회, 숙박·출발 2027-02-28까지",
+        "항공은 세금·유류세 제외 운임에서 할인, 중국 내 노선 제외, 예산 소진 시 종료"
+      ],
+      "cashbackAmount": null,
+      "channel": "카드사 공식",
+      "title": "우리-Visa카드 트립닷컴 20% 즉시할인",
+      "summary": "트립닷컴 호텔 20%·항공 15% 즉시할인(건당 최대 USD 100)",
+      "category": "해외/여행",
+      "startsAt": "2026-10-21",
+      "endsAt": "2026-12-31",
+      "url": "https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/movePrgEvntDtl.do?evntSrno=30006401"
+    }
+  ]
+}

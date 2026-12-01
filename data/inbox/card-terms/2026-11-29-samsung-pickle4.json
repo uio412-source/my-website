@@ -1,0 +1,359 @@
+{
+ "type": "card-terms",
+ "issuer": "삼성카드",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "samsung-aap1777",
+   "queueKey": "samsung-aap1777",
+   "name": "THE iD. TITANIUM (포인트)",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1777",
+   "termsUrl": null,
+   "docDate": "2026-04-10",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 700000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 695000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "적립은 전월 이용금액 조건 없음. 라이프스타일 할인·라운지는 전월 50만원, 기프트는 발급 첫 해 50만원·2차년도부터 전년도 600만원",
+   "grace": "발급월+1개월까지는 전월 이용금액 50만원 미만이어도 할인·라운지 제공",
+   "spendExclusions": [
+    "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "부동산 임대료",
+    "유치원·초·중·고 학교납입금",
+    "대학 등록금",
+    "대중교통·택시",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드의 다른 행사 혜택이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "문자알림서비스·스마트오토서비스"
+   ],
+   "benefits": [
+    {
+     "group": "기프트 서비스(택2)",
+     "label": "호텔",
+     "place": "그랜드 하얏트 서울, 그랜드 인터컨티넨탈 서울 파르나스, 서울신라호텔, 웨스틴 조선 서울, 조선 팰리스, 포시즌스 호텔 서울(다이닝), 파크 하얏트 서울, 파라다이스시티, 그랜드 조선 부산",
+     "value": "250,000원",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": "연",
+     "limits": "객실·다이닝 현장할인, 매년 2가지 선택(중복 가능)",
+     "conditions": [
+      "발급 첫 해 50만원, 2차년도부터 전년도 600만원 이용 시"
+     ]
+    },
+    {
+     "group": "기프트 서비스(택2)",
+     "label": "골프",
+     "place": "가평베네스트·안성베네스트·동래베네스트골프클럽",
+     "value": "250,000원",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": "연",
+     "limits": "주중 부킹 대행+현장할인, 매년 2가지 선택"
+    },
+    {
+     "group": "기프트 서비스(택2)",
+     "label": "패션",
+     "place": "르메르·꼼데가르송·수트서플라이·10 꼬르소 꼬모 서울·ZIP739·란스미어·띠어리·메종 키츠네·비이커(한남·청담·가로수길)",
+     "value": "250,000원",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": "연",
+     "limits": "삼성물산 패션 직영 매장 결제일할인, 매년 2가지 선택"
+    },
+    {
+     "group": "기프트 서비스(택2)",
+     "label": "면세점·상품권",
+     "place": "신라면세점(온·오프라인) 27만원 결제일할인 또는 신세계상품권 25만원",
+     "value": "270,000원",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": "연",
+     "limits": "매년 2가지 선택"
+    },
+    {
+     "group": "빅포인트 적립",
+     "label": "국내 가맹점",
+     "place": "국내 가맹점",
+     "value": "1.2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "적립한도 없음"
+    },
+    {
+     "group": "빅포인트 적립",
+     "label": "특별 가맹점",
+     "place": "해외 가맹점, 신라·롯데·신세계·동화·HDC신라·JDC(제주)·JTO(제주)면세점, 대한항공·아시아나항공·제주항공·진에어·티웨이항공, 호텔·콘도·리조트, 모든 주유소",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "적립한도 없음",
+     "conditions": [
+      "해외는 해외겸용카드만"
+     ]
+    },
+    {
+     "group": "라이프스타일 할인",
+     "label": "공연·골프·온라인몰",
+     "place": "인터파크 티켓, 골프장·골프연습장, 나이키닷컴·SSF SHOP·신세계V 온라인몰·컬리·삼성카드 쇼핑",
+     "value": "50,000원",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "연",
+     "limits": "건별 10만원 이상, 통합 월 1회·연 3회"
+    },
+    {
+     "group": "공항 라운지",
+     "label": "라운지",
+     "place": "국내외 공항 라운지(The Lounge)",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "연",
+     "limits": "본인만 이용"
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-aap1671",
+   "queueKey": "samsung-aap1671",
+   "name": "American Express Blue",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1671",
+   "termsUrl": null,
+   "docDate": "2025-11-18",
+   "annualFee": [
+    {
+     "brand": "American Express",
+     "amount": 15000
+    },
+    {
+     "brand": "모바일 American Express",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "American Express",
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 30만원 미만이어도 30만~60만원 구간 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "초·중·고 학교납입금",
+    "대학 등록금",
+    "택시",
+    "고속버스(차내 단말기·앱 결제)",
+    "고속도로 통행요금",
+    "부동산 임대료",
+    "기프트·선불카드 구매·충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "group": "멤버십리워즈 적립",
+     "label": "해외",
+     "place": "해외 가맹점 및 해외 직접구매",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": 30000,
+     "capScope": "월",
+     "limits": "통합 월 30,000포인트"
+    },
+    {
+     "group": "멤버십리워즈 적립",
+     "label": "편의점·배달앱",
+     "place": "편의점, 배달앱",
+     "value": "7%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      },
+      {
+       "spend": 900000,
+       "cap": 15000
+      }
+     ],
+     "shared": "통합 월 적립한도"
+    },
+    {
+     "group": "멤버십리워즈 적립",
+     "label": "쇼핑",
+     "place": "온라인 간편결제, 프리미엄 아울렛, 트렌디패션",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": null
+    },
+    {
+     "group": "멤버십리워즈 적립",
+     "label": "교통·통신",
+     "place": "대중교통, 이동통신",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": null
+    },
+    {
+     "group": "결제일할인",
+     "label": "커피",
+     "place": "스타벅스, 이디야커피",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "통합 월 5,000원"
+    },
+    {
+     "group": "결제일할인",
+     "label": "스트리밍",
+     "place": "넷플릭스, 웨이브, 티빙, 왓챠, 멜론, FLO",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "건별 6,000원 이상 정기결제"
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-aap1764",
+   "queueKey": "samsung-aap1764",
+   "name": "CJ 삼성 iD 카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1764",
+   "termsUrl": null,
+   "docDate": "2022-05-11",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 10000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 30만원 미만이어도 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "group": "CJ 제휴 할인",
+     "label": "CJ온스타일",
+     "place": "CJ온스타일",
+     "value": "7%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 50000,
+     "capScope": "월",
+     "limits": "월 할인한도 50,000원"
+    },
+    {
+     "group": "CJ 제휴 할인",
+     "label": "올리브영",
+     "place": "올리브영",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "월 할인한도 10,000원"
+    },
+    {
+     "group": "CJ 제휴 할인",
+     "label": "뚜레쥬르",
+     "place": "뚜레쥬르",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": null
+    },
+    {
+     "group": "CJ 제휴 할인",
+     "label": "VIPS",
+     "place": "VIPS",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 40000,
+     "capScope": "월",
+     "limits": "월 할인한도 40,000원"
+    }
+   ]
+  }
+ ]
+}

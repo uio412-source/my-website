@@ -1,0 +1,63 @@
+{
+ "type": "card-terms",
+ "issuer": "롯데카드",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": null,
+   "queueKey": "lotte-P13984-A13984",
+   "name": "카카오뱅크 롯데 터치카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13984-A13984",
+   "termsUrl": null,
+   "docDate": "2023-08-18",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "카카오뱅크 롯데카드 이용실적과 합산, 지난달(1일~말일) 이용금액 기준",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [
+    "카카오뱅크 롯데 터치카드 결제 시 롯데카드 L.POINT 적립 없음"
+   ],
+   "benefits": [
+    {
+     "label": "기본 캐시백",
+     "place": "국내외 온·오프라인 전 가맹점",
+     "value": "0.5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 300000,
+     "capScope": "월",
+     "limits": "월 캐시백 한도 30만원",
+     "conditions": [
+      "실적 조건 없음"
+     ]
+    },
+    {
+     "label": "특별 캐시백",
+     "place": "스페셜 가맹점(건당 1만원 이상 결제)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 400000,
+     "cap": 30000,
+     "capScope": "월",
+     "limits": "그룹별 5천원, 월 3만원",
+     "conditions": [
+      "지난달 이용금액 40만원 이상",
+      "월 캐시백 한도 30만원 내"
+     ]
+    }
+   ]
+  }
+ ]
+}

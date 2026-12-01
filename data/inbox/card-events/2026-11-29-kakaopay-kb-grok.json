@@ -1,0 +1,38 @@
+{
+  "type": "card-events",
+  "issuer": "KB국민카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Grok",
+  "listUrls": [
+    "https://card-hub.kakaopay.com/events/current/credit"
+  ],
+  "events": [
+    {
+      "id": "kb-202611-kakaopay-2e5a1f",
+      "kind": "cashback",
+      "title": "카카오페이 KB국민카드 최대 106만원 이벤트",
+      "summary": "25만원 이상 이용 시 19+3만원 캐시백",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-11-01",
+      "endsAt": "2026-11-30",
+      "entryRequired": true,
+      "cards": [
+        "KB YOU Prime 카드",
+        "KB NEED EDU 카드",
+        "KB국민 My WE:SH 카드",
+        "KB국민 굿데이카드"
+      ],
+      "conditions": [
+        "25만원 이상 이용 시 19+3만원 캐시백 · 이용 기간 : 26.11.1 ~ 26.12.15 ① 25만원 이상 이용시 19만원 캐시백 ※ KB Pay 10,000원 이상 이용…",
+        "이벤트 응모 필수(카카오페이 카드연구소 이벤트 페이지)",
+        "추가: 추가 이용 시 최대 30만원 캐시백",
+        "추가: 해외 이용 이벤트 참여시 최대 50만원 캐시백",
+        "추가: 자동납부 신청 시 최대 4만원 상품권"
+      ],
+      "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6adf25efa1530858502e5a1f?cardCorp=KB&from=1793458800000&to=1796050799999",
+      "cashbackAmount": 1060000,
+      "cashbackIsMaximum": true,
+      "channel": "카카오페이"
+    }
+  ]
+}

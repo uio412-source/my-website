@@ -1,0 +1,227 @@
+{
+  "type": "card-terms",
+  "issuer": "NH농협카드",
+  "collectedAt": "2026-12-01",
+  "collector": "ChatGPT",
+  "cards": [
+    {
+      "cardId": "nh-90010504",
+      "queueKey": "nh-90010504",
+      "name": "zgm living카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010504&WRS_TUP_C=F10775",
+      "termsUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010504",
+      "docDate": "2026-07-06",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 50000
+        },
+        {
+          "brand": "Visa",
+          "amount": 55000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 55000
+        },
+        {
+          "brand": "UnionPay",
+          "amount": 55000
+        },
+        {
+          "brand": "JCB",
+          "amount": 55000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Visa",
+        "Mastercard",
+        "UnionPay",
+        "JCB"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": "전월 국내외 일시불·할부 기준. 적립 대상 주유·통신·보험 100%, 교육 50%, 공과금 0% 실적 인정.",
+      "grace": "최초 사용등록일부터 다음달 말일까지 실적 미달 시 최저 구간; 달성 시 해당 구간.",
+      "spendExclusions": [
+        "대학(대학원)등록금·학부모부담금",
+        "임대료",
+        "세금 및 공과금(상하수도·관리비·가스·전기·사회보험 등)",
+        "과태료·범칙금·우체국 우편",
+        "선불카드 구매 및 충전·상품권(모바일 포함)",
+        "가상화폐 거래소",
+        "카드대출·수수료·이자·연체료·연회비",
+        "거래 취소금액",
+        "후불교통(버스·지하철)·택시",
+        "포인트 사용분",
+        "교육업종 이용금액의 50%"
+      ],
+      "benefitExclusions": [
+        "대학(대학원)등록금·학부모부담금",
+        "임대료",
+        "각종 세금",
+        "상하수도·과태료·범칙금·우체국 우편·사회보험",
+        "선불카드 구매 및 충전·상품권(모바일 포함)",
+        "가상화폐 거래소",
+        "카드대출·수수료·이자·연체료·연회비",
+        "거래 취소금액",
+        "후불교통(버스·지하철)·택시",
+        "포인트 사용분",
+        "무이자할부"
+      ],
+      "benefits": [
+        {
+          "label": "주유 적립",
+          "place": "주유소·충전소(전기차는 환경부 공공급속충전 한정)",
+          "value": "5% / 10% / 15%",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": 15000,
+          "capScope": "월",
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            }
+          ],
+          "conditions": [
+            "전월 50만~100만원 5%, 100만~150만원 10%, 150만원 이상 15%",
+            "수소·등유 제외, 횟수 제한 없음"
+          ],
+          "limits": "구간별 개별 월 5천/1만/1.5만P, 횟수 제한 없음"
+        },
+        {
+          "label": "공과금 적립",
+          "place": "아파트관리비·전기요금(주택용)·도시가스 자동납부",
+          "value": "5% / 10% / 15%",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": 15000,
+          "capScope": "월",
+          "conditions": [
+            "공과금 업종은 전월실적 산정 제외",
+            "주유와 한도 개별 적용"
+          ],
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            }
+          ],
+          "limits": "구간별 개별 월 5천/1만/1.5만P, 횟수 제한 없음"
+        },
+        {
+          "label": "교육 적립",
+          "place": "학원·학습지 업종 오프라인 결제",
+          "value": "5% / 10% / 15%",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": 15000,
+          "capScope": "월",
+          "conditions": [
+            "자동차학원·문화센터·독서실·유치원·유학원 제외",
+            "교육 업종은 이용금액 50%만 전월실적 반영",
+            "PG를 통한 자동납부 등 온라인 결제 제외"
+          ],
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            }
+          ],
+          "limits": "구간별 개별 월 5천/1만/1.5만P, 횟수 제한 없음"
+        },
+        {
+          "label": "통신 적립",
+          "place": "SKT·KT·LGU+ 이동통신요금 자동납부",
+          "value": "5% / 10% / 15%",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": 15000,
+          "capScope": "월",
+          "conditions": [
+            "알뜰폰·TV·인터넷 요금 제외"
+          ],
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            }
+          ],
+          "limits": "구간별 개별 월 5천/1만/1.5만P, 횟수 제한 없음"
+        },
+        {
+          "label": "보험 적립",
+          "place": "생명보험·손해보험 납부",
+          "value": "5% / 10% / 15%",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "cap": 15000,
+          "capScope": "월",
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            }
+          ],
+          "limits": "구간별 개별 월 5천/1만/1.5만P, 횟수 제한 없음"
+        },
+        {
+          "label": "추가 적립",
+          "place": "카드발급월 포함 12개월 1,800만원 이상 이용",
+          "value": "기본적립의 5%",
+          "valueType": "적립",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": "연",
+          "limits": "연 1회",
+          "conditions": [
+            "카드발급월 20일경 추가 적립"
+          ]
+        }
+      ]
+    }
+  ]
+}

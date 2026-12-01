@@ -41,10 +41,11 @@ AGENT_NAME = {
     "pickle": "Pickle",
     "dot": "ChatGPT Dot",
     "gemini": "Gemini",
+    "grok": "Grok",
 }
 
 # 순서는 현황판 표에 그대로 씁니다.
-AGENT_ORDER = ["ChatGPT", "ChatGPT Dot", "Claude", "Pickle"]
+AGENT_ORDER = ["ChatGPT", "ChatGPT Dot", "Claude", "Pickle", "Grok"]
 
 
 def now_kst() -> datetime:
@@ -65,7 +66,7 @@ def fmt_kst(iso: str | None) -> str:
 
 
 def agent_of(branch: str | None) -> str:
-    """브랜치 이름에서 에이전트를 알아냅니다. Pickle의 수집 브랜치는 ai/chatgpt/data-*-pickle*."""
+    """브랜치 이름에서 에이전트를 알아냅니다. Pickle·Grok의 수집 브랜치는 ai/chatgpt/data-*-pickle*·ai/chatgpt/data-*-grok*."""
     branch = branch or ""
     parts = branch.split("/")
     if len(parts) >= 2 and parts[0] == "ai":
@@ -73,6 +74,8 @@ def agent_of(branch: str | None) -> str:
         agent = AGENT_NAME.get(name, name.capitalize() or "기타")
         if agent == "ChatGPT" and "-pickle" in branch:
             return "Pickle"
+        if agent == "ChatGPT" and "-grok" in branch:
+            return "Grok"
         return agent
     return "기타"
 
@@ -141,12 +144,18 @@ def load_previous() -> dict:
         return {}
 
 
-def fetch_prs(limit: int, use_gh: bool) -> list[dict] | None:
-    """gh pr list. 실패하면 None(지난 현황판의 PR 부분을 그대로 씁니다)."""
-    if not use_gh:
-        return None
+def merge_open_prs(prs: list[dict], open_prs: list[dict] | None) -> list[dict]:
+    """최근 PR 목록에 열린 PR을 더합니다(번호로 중복 제거). 최근 N건 밖의 오래된 열린 PR이 현황판에서 빠지지 않게."""
+    if not open_prs:
+        return prs
+    seen = {p.get("number") for p in prs}
+    return prs + [p for p in open_prs if p.get("number") not in seen]
+
+
+def _gh_pr_list(state: str, limit: int) -> list[dict] | None:
+    """gh pr list --state <state>. 실패하면 REST(gh api)로, 그것도 안 되면 None."""
     cmd = [
-        "gh", "pr", "list", "-R", REPO, "--state", "all", "--limit", str(limit),
+        "gh", "pr", "list", "-R", REPO, "--state", state, "--limit", str(limit),
         "--json", "number,title,state,headRefName,createdAt,mergedAt,url,isDraft,files,author",
     ]
     try:
@@ -156,10 +165,10 @@ def fetch_prs(limit: int, use_gh: bool) -> list[dict] | None:
         return None
     if out.returncode != 0:
         # Claude 세션처럼 GraphQL(gh pr list)이 막힌 곳에서는 REST(gh api)로 같은 모양을 만들어 씁니다.
-        rest = fetch_prs_rest(limit)
+        rest = fetch_prs_rest(limit, state)
         if rest is not None:
             return rest
-        print("경고: gh pr list 실패 — 지난 PR 이력을 그대로 씁니다.\n" + out.stderr.strip()[:400], file=sys.stderr)
+        print(f"경고: gh pr list --state {state} 실패 — 지난 PR 이력을 그대로 씁니다.\n" + out.stderr.strip()[:400], file=sys.stderr)
         return None
     try:
         data = json.loads(out.stdout)
@@ -169,7 +178,21 @@ def fetch_prs(limit: int, use_gh: bool) -> list[dict] | None:
     return data if isinstance(data, list) else None
 
 
-def fetch_prs_rest(limit: int) -> list[dict] | None:
+def fetch_prs(limit: int, use_gh: bool) -> list[dict] | None:
+    """최근 PR(--state all, limit건) + 열린 PR 전부(--state open). 최근 목록을 못 읽으면 None(지난 현황판의 PR 부분을 그대로 씁니다)."""
+    if not use_gh:
+        return None
+    prs = _gh_pr_list("all", limit)
+    if prs is None:
+        return None
+    # 최근 limit건 안에 없는 오래된 열린 PR도 '열린 PR'에 나오게 따로 읽습니다.
+    open_prs = _gh_pr_list("open", 100)
+    if open_prs is None:
+        print("경고: 열린 PR 목록을 따로 읽지 못했습니다 — 최근 PR 안의 열린 PR만 씁니다.", file=sys.stderr)
+    return merge_open_prs(prs, open_prs)
+
+
+def fetch_prs_rest(limit: int, state: str = "all") -> list[dict] | None:
     """gh api(REST)로 PR 목록·파일을 읽어 gh pr list --json 과 같은 모양으로. 실패하면 None."""
     def api(path: str):
         out = subprocess.run(["gh", "api", path], capture_output=True, text=True, timeout=60)
@@ -177,7 +200,7 @@ def fetch_prs_rest(limit: int) -> list[dict] | None:
             raise RuntimeError(out.stderr.strip()[:200])
         return json.loads(out.stdout)
     try:
-        pulls = api(f"repos/{REPO}/pulls?state=all&sort=created&direction=desc&per_page={min(max(limit, 1), 100)}")[:limit]
+        pulls = api(f"repos/{REPO}/pulls?state={state}&sort=created&direction=desc&per_page={min(max(limit, 1), 100)}")[:limit]
         # 스레드는 쓰지 않음: 같은 폴더의 tools/data/queue.py가 표준 queue 모듈을 가려 ThreadPoolExecutor가 깨짐
         files = [api(f"repos/{REPO}/pulls/{pr['number']}/files?per_page=100") for pr in pulls]
     except (OSError, subprocess.TimeoutExpired, RuntimeError, json.JSONDecodeError, KeyError, TypeError) as e:
@@ -343,10 +366,11 @@ def render_md(status: dict, notes: dict) -> str:
     add("| **ChatGPT** (예약 작업·Dot) | `data/agent-notes/chatgpt.json` | `ai/chatgpt/data-YYYY-MM-DD` | `YYYY-MM-DD-<출처>.json` (접미사 없음) | 됨(마지막 커밋 10분 뒤) |")
     add("| **Claude** | `data/agent-notes/claude.json` | `ai/claude/<작업내용>` | `YYYY-MM-DD-<출처>-claude.json` | 안 됨(사람·에이전트가 확인 후 머지) |")
     add("| **Pickle** | `data/agent-notes/pickle.json` | 수집 `ai/chatgpt/data-YYYY-MM-DD-pickle*` · 코드·문서 `ai/pickle/<작업내용>` | `YYYY-MM-DD-<출처>-pickle.json`, 같은 날 두 번째부터 `-pickle2`·`-pickle3` | 수집 PR만 됨 |")
+    add("| **Grok** (대안 탐색·반례 검토·수집/검수) | `data/agent-notes/grok.json` | 수집 `ai/chatgpt/data-YYYY-MM-DD-grok*` · 코드·문서·검수 `ai/grok/<작업내용>` | `YYYY-MM-DD-<출처>-grok.json`, 같은 날 두 번째부터 `-grok2`·`-grok3` | 수집 PR만 됨 |")
     add("")
-    add("- **`-pickle`은 Pickle만, `-claude`는 Claude만 씁니다.** 접미사 없는 수집 파일은 ChatGPT 것입니다.")
+    add("- **`-pickle`은 Pickle만, `-claude`는 Claude만, `-grok`은 Grok만 씁니다.** 접미사 없는 수집 파일은 ChatGPT 것입니다.")
     add("- 접미사는 영문 소문자·숫자·하이픈만. 같은 날 같은 출처를 둘이 모아도 파일 이름이 달라 겹치지 않습니다.")
-    add("- Pickle의 수집 브랜치는 `ai/chatgpt/data-`로 시작해야 자동 머지 대상이 됩니다. 커밋을 다 올린 뒤 PR을 엽니다.")
+    add("- Pickle·Grok의 수집 브랜치는 `ai/chatgpt/data-`로 시작해야 자동 머지 대상이 됩니다. 커밋을 다 올린 뒤 PR을 엽니다.")
     add("- 새 에이전트가 들어오면 `ai/<이름>/…` 브랜치와 `data/agent-notes/<이름>.json`을 씁니다(표에 줄을 더하세요).")
     add("")
     add("### 영역 (같은 파일을 둘이 동시에 고치지 않기)")

@@ -1,0 +1,107 @@
+{
+  "type": "card-terms",
+  "issuer": "우리카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "woori-500103",
+      "queueKey": "woori-500103",
+      "name": "카드의정석2 SPIKE",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500103",
+      "termsUrl": null,
+      "docDate": "2026-08-31",
+      "annualFee": [
+        {"brand": "Mastercard", "amount": 22000},
+        {"brand": "국내전용", "amount": 22000}
+      ],
+      "brands": ["Mastercard", "국내전용"],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 카드별 국내외 가맹점 이용실적(매출 승인일 기준)",
+      "spendExclusions": [
+        "무이자할부금액",
+        "정부지원금(보육료·유치원보조비·바우처)",
+        "아파트 관리비·공공임대료·부동산임대료",
+        "대학(대학원) 등록금, 국세·지방세·공공요금",
+        "상품권·선불카드·기프트카드 구매 및 충전",
+        "교통카드 구매·충전, 고속버스 요금",
+        "각종 수수료와 이자, 연회비, 단기·장기카드대출, 매출취소",
+        "신차구매금액·의약품 전용몰"
+      ],
+      "benefitExclusions": [
+        "홈경기장 내 편의점·자판기·푸드트럭·팝업스토어 등 임시매장",
+        "프로배구 입장권 중 권종 미제공 구단",
+        "무이자할부금액·국세·지방세·상품권 구매",
+        "PG·간편결제로 분류된 결제"
+      ],
+      "benefits": [
+        {
+          "group": "시즌(10~4월)",
+          "label": "프로배구 입장권",
+          "place": "한국배구연맹(KOVO) 홈페이지·앱 프로배구 입장권",
+          "value": "50%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {"spend": 300000, "cap": 10000},
+            {"spend": 600000, "cap": 20000}
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "스파이크(SPIKE) 서비스 한도",
+          "limits": "일 할인한도 1만원, 월 한도 1만/2만원",
+          "conditions": ["'카드의정석2 SPIKE' 권종을 선택해 결제한 건만", "시즌 대상 월(10~4월) 승인 건만"]
+        },
+        {
+          "group": "시즌(10~4월)",
+          "label": "홈경기장 식음·MD",
+          "place": "서울 우리카드 우리WON 프로배구단 홈경기장 내 식음매장·MD샵, KOVO STORE",
+          "value": "20~50%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {"spend": 300000, "cap": 5000},
+            {"spend": 600000, "cap": 10000}
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "서브(SERVE) 서비스 한도",
+          "limits": "통합 일 할인한도 5천원",
+          "conditions": ["홈경기장 식음매장·MD샵 50%, KOVO STORE 20%", "임시매장 제외"]
+        },
+        {
+          "group": "시즌(10~4월)",
+          "label": "매치포인트",
+          "place": "KOVO 프로배구 입장권 결제 건수",
+          "value": "최대 5,000원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": null,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "2건 2천·3건 3천·4건 4천·5건 5천원",
+          "conditions": ["1일 1건만 결제 건수로 인정", "다음 달 중순 생성, 다다음 달 결제일에 청구할인"]
+        },
+        {
+          "group": "비시즌 부스터",
+          "label": "시즌 부스터",
+          "place": "비시즌(5~9월) 합산실적에 따라 다음 시즌 월 한도 추가",
+          "value": "월 한도 추가",
+          "valueType": "제공",
+          "minimumSpend": 1500000,
+          "tiers": [
+            {"spend": 1500000, "cap": 10000},
+            {"spend": 3000000, "cap": 20000}
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "스파이크(SPIKE) 서비스 한도",
+          "limits": "비시즌 합산 150~300만 +1만, 300만 이상 +2만(스파이크)",
+          "conditions": ["서브 서비스는 +5천·+1만원", "시즌 전월 실적 30만원 충족 시에만 적용"]
+        }
+      ]
+    }
+  ]
+}

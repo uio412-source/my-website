@@ -1,0 +1,82 @@
+{
+  "type": "card-terms",
+  "issuer": "우리카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "woori-500002",
+      "queueKey": "woori-500002",
+      "name": "카드의정석2 원더라이프 CHECK",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500002",
+      "termsUrl": null,
+      "docDate": "2026-02-27",
+      "annualFee": [
+        {"brand": "Mastercard", "amount": 0}
+      ],
+      "brands": ["Mastercard", "국내전용"],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 카드별 국내외 가맹점 이용실적(매출 승인일 기준)",
+      "spendExclusions": [
+        "무이자할부금액",
+        "정부지원금(보육료·유치원보조비·바우처)",
+        "아파트 관리비·공공임대료·부동산임대료",
+        "대학(대학원) 등록금, 국세·지방세·공공요금",
+        "상품권·선불카드·기프트카드 구매 및 충전",
+        "교통카드 구매·충전, 고속버스 요금",
+        "각종 수수료와 이자, 매출취소"
+      ],
+      "benefitExclusions": [
+        "특별 캐시백은 국내 가맹점 이용금액 기준",
+        "백화점·대형마트·면세점·공항 등 입점·임대 매장",
+        "상품권·선불카드 구매, 가맹점 직접 결제·PG 전환 결제",
+        "동양생명 보험료 중 보험설계사가 아닌 다상품 등 일부"
+      ],
+      "benefits": [
+        {
+          "group": "기본",
+          "label": "국내 0.2%",
+          "place": "국내 가맹점",
+          "value": "0.2%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "tiers": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "실적 조건 없음, 캐시백 한도 없음",
+          "conditions": ["특별 캐시백 우선 적용, 잔여분에만 기본 캐시백"]
+        },
+        {
+          "group": "특별 캐시백 0.5%",
+          "label": "온라인쇼핑·TV홈쇼핑·생활·건강·보험",
+          "place": "쿠팡·지마켓·옥션, CJ온스타일·GS SHOP·현대홈쇼핑·롯데홈쇼핑·신세계쇼핑, 편의점·슈퍼·대형마트, 병원·의원·한방·한의원·동물병원·약국, 동양생명",
+          "value": "0.5%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "tiers": null,
+          "cap": 10000,
+          "capScope": "월",
+          "shared": "특별 캐시백 0.5% 통합 한도",
+          "limits": "통합 월 1만원",
+          "conditions": ["전월 국내 가맹점 30만원 이상"]
+        },
+        {
+          "group": "특별 캐시백 1%",
+          "label": "레저·여가·주유",
+          "place": "헬스장·사우나·필라테스 업종, 주유소·LPG충전소 업종",
+          "value": "1%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "tiers": null,
+          "cap": 20000,
+          "capScope": "월",
+          "shared": "특별 캐시백 1% 통합 한도",
+          "limits": "통합 월 2만원",
+          "conditions": ["전월 국내 가맹점 30만원 이상"]
+        }
+      ]
+    }
+  ]
+}

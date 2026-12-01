@@ -1,0 +1,280 @@
+{
+  "type": "card-terms",
+  "issuer": "신한카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "shinhan-201803300001",
+      "queueKey": "shinhan-201803300001",
+      "name": "신한카드 The PREMIER GOLD EDITION",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/premium/1188306_2205.html",
+      "termsUrl": null,
+      "docDate": "2020-03-10",
+      "annualFee": [
+        {
+          "brand": "UnionPay",
+          "amount": 1900000
+        },
+        {
+          "brand": "Visa",
+          "amount": 2000000
+        }
+      ],
+      "brands": [
+        "UnionPay",
+        "Visa"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월 실적 조건 없음(마일리지 적립·연간 서비스)",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "group": "항공",
+          "label": "항공 마일리지",
+          "place": "일시불+할부 이용금액 기준 · 대한항공 1,500원당 1마일 또는 아시아나항공 1,000원당 1마일(택 1)",
+          "value": "1마일",
+          "valueType": "적립",
+          "minimumSpend": 0
+        },
+        {
+          "group": "항공",
+          "label": "해외 추가 마일리지",
+          "place": "VISA 브랜드 선택 시 해외 이용금액 추가 마일리지",
+          "value": "추가 적립",
+          "valueType": "적립",
+          "minimumSpend": 0
+        },
+        {
+          "group": "항공",
+          "label": "좌석 업그레이드·동반자 항공권",
+          "place": "항공 좌석 업그레이드 또는 동반자 무료 항공권(택 1)",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "limits": "연 1회"
+        },
+        {
+          "group": "호텔",
+          "label": "특급호텔 패키지",
+          "place": "특급호텔 Special Package",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "limits": "연 1회"
+        },
+        {
+          "group": "여행",
+          "label": "공항 라운지",
+          "place": "전 세계 1,800여개 공항 라운지(Priority Pass 또는 LoungeKey, VISA 선택 시)",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 0
+        },
+        {
+          "group": "여행",
+          "label": "공항 의전·의료지원",
+          "place": "해외 주요 공항 의전 및 의료지원 서비스",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 0
+        },
+        {
+          "group": "여행",
+          "label": "리무진",
+          "place": "프리미엄 공항·골프장 리무진(택 1)",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "limits": "연 1회"
+        },
+        {
+          "group": "골프",
+          "label": "골프",
+          "place": "홀인원 기록 시 축하금(연 1회), 제휴 골프장 그린피(연 2회), 골프장 부킹 대행",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 0
+        },
+        {
+          "group": "쇼핑",
+          "label": "국내 면세점",
+          "place": "서비스 대상 면세점 이용금액(법인카드 미제공)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 0
+        }
+      ]
+    },
+    {
+      "cardId": "shinhan-201410310001",
+      "queueKey": "shinhan-201410310001",
+      "name": "신한카드 The CLASSIC-Y",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/premium/1187940_2205.html",
+      "termsUrl": null,
+      "docDate": "2026-07-09",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 100000
+        },
+        {
+          "brand": "Visa",
+          "amount": 105000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 105000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Visa",
+        "Mastercard"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월 실적 조건 없음(포인트 적립), Gift Option은 발급 초년 20만원·2년차부터 전년 300만원",
+      "grace": null,
+      "spendExclusions": [
+        "단기카드대출",
+        "장기카드대출",
+        "연회비",
+        "각종 수수료·이자",
+        "포인트 사용",
+        "선불카드 충전금액"
+      ],
+      "benefitExclusions": [
+        "온라인 면세점(특별 적립)"
+      ],
+      "benefits": [
+        {
+          "group": "기본",
+          "label": "기본 적립",
+          "place": "전 가맹점 일시불·할부 이용금액",
+          "value": "0.7%",
+          "valueType": "적립",
+          "minimumSpend": 0
+        },
+        {
+          "group": "특별",
+          "label": "특별 적립",
+          "place": "해외·명품 아울렛(신세계 여주/파주 등·롯데 파주/김해/이천)·면세점·골프 업종(기본 포함 총 5%)",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": 50000,
+          "capScope": "월",
+          "limits": "월 최대 5만 포인트(본인+가족 합산)"
+        },
+        {
+          "group": "호텔",
+          "label": "호텔 라운지",
+          "place": "파라다이스 부산 등 제휴 호텔 1층 로비라운지",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 0
+        },
+        {
+          "group": "선물",
+          "label": "Gift Option",
+          "place": "연 1회 택 1 · 마이신한포인트 7만점 / 문화상품권 8만원 / 패밀리레스토랑 11만원 이용권 / 호텔 애프터눈티 연 2회",
+          "value": "최대 11만원",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "limits": "가족카드 미제공"
+        }
+      ]
+    },
+    {
+      "cardId": "shinhan-201106290001",
+      "queueKey": "shinhan-201106290001",
+      "name": "CJ ONE 신한카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188421_2207.html",
+      "termsUrl": null,
+      "docDate": "2020-10-30",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 8000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 13000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일 신용판매(일시불·할부) 이용금액(교통카드 전월 이용금액 포함)",
+      "grace": "카드 사용 등록월 익월 말까지 20~50만원 구간 서비스 제공(최초 발급 한정)",
+      "spendExclusions": [
+        "단기카드대출",
+        "장기카드대출",
+        "연회비",
+        "각종 수수료·이자",
+        "포인트 사용",
+        "선불카드(Preⓘ·Maxx 등) 충전금액"
+      ],
+      "benefitExclusions": [
+        "제휴 할인 횟수 초과 시 할인 없이 기본 적립률 2배만 적용"
+      ],
+      "benefits": [
+        {
+          "group": "포인트",
+          "label": "CJ ONE 더블 적립",
+          "place": "CGV·뚜레쥬르·빕스·투썸플레이스·CJ몰·엠넷·올리브영·CJ온마트·Tving·비비고·더플레이스·제일제면소·빕스버거(할인 적용 후 결제금액 기준)",
+          "value": "CJ ONE 2배",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "limits": "적립 한도 없음·올리브영은 5배"
+        },
+        {
+          "group": "포인트",
+          "label": "CJ ONE 추가 적립",
+          "place": "전월 이용실적 기준 익월 20일 적립",
+          "value": "2천 포인트",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "limits": "20만~50만 1천·50만원↑ 3천 포인트"
+        },
+        {
+          "group": "문화",
+          "label": "CGV",
+          "place": "CGV 영화 예매(선할인카드 선택 결제)",
+          "value": "최대 8,000원",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "limits": "20만~50만 4천원·50만원↑ 8천원, 월 1회·연 12회"
+        },
+        {
+          "group": "외식",
+          "label": "VIPS",
+          "place": "빕스(VIPS) 이용금액(할인 전 20만원 한도)",
+          "value": "최대 30%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "limits": "20만~50만 20%·50만원↑ 30%, 1일 1회·연 12회"
+        },
+        {
+          "group": "카페",
+          "label": "뚜레쥬르·투썸 등",
+          "place": "뚜레쥬르·투썸플레이스·비비고·더플레이스·제일제면소·빕스버거(할인 전 20만원 한도)",
+          "value": "15%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "limits": "20만~50만 15%·50만원↑ 15%, 월 5회"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+ "type": "card-terms",
+ "issuer": "삼성카드",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "samsung-aap1733",
+   "queueKey": "samsung-aap1733",
+   "name": "U+알뜰폰 파트너스 삼성카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1733",
+   "termsUrl": null,
+   "docDate": "2021-09-17",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 20000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 30만원 미만이어도 30만~70만원 구간 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "U+알뜰폰 통신요금",
+     "place": "U+알뜰폰 통신요금 정기결제",
+     "value": "7,000~16,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 16000,
+     "capScope": "월",
+     "limits": "생활요금 정기결제 건수·실적 구간별, 통합 월 1회",
+     "conditions": [
+      "생활요금 대상: 아파트 관리비, 4대 사회보험, 생명·손해보험료(일반 결제 포함), 코웨이·SK매직 렌탈"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-aap1544",
+   "queueKey": "samsung-aap1544",
+   "name": "네이버페이 taptap",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1544",
+   "termsUrl": null,
+   "docDate": "2017-11-16",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 15000
+    },
+    {
+     "brand": "Visa",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 이용금액과 관계없이 제공",
+   "spendExclusions": [
+    "무이자할부·다이어트할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "고용·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "대학 등록금",
+    "대중교통",
+    "택시",
+    "고속버스(차내 단말기·앱)",
+    "고속도로 통행요금",
+    "모바일 티머니",
+    "선불카드 충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부·다이어트할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "국세·지방세·공과금",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "group": "일상 패키지",
+     "label": "국내외 가맹점",
+     "place": "국내외 온·오프라인 가맹점",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "네이버페이 포인트"
+    },
+    {
+     "group": "일상 패키지",
+     "label": "커피·편의점·배달앱",
+     "place": "커피전문점(스타벅스·투썸·카페베네·탐앤탐스·커피빈·엔제리너스·할리스·파스쿠찌·아티제·폴 바셋), 편의점(CU·세븐일레븐·GS25·미니스톱), 배달앱",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": null
+    },
+    {
+     "group": "온라인 패키지",
+     "label": "네이버페이 간편결제",
+     "place": "네이버페이 온라인 간편결제",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "월 5,000포인트"
+    }
+   ]
+  }
+ ]
+}

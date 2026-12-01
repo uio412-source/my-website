@@ -1,0 +1,156 @@
+{
+  "type": "card-terms",
+  "issuer": "IBK기업은행",
+  "collectedAt": "2026-11-29",
+  "collector": "Grok",
+  "cards": [
+    {
+      "cardId": "ibk-225021",
+      "queueKey": "ibk-225021",
+      "name": "인피니트 아시아나클럽 카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=225021&mbkNo=003",
+      "termsUrl": null,
+      "docDate": "2025-07-28",
+      "annualFee": [
+        {
+          "brand": "VISA",
+          "amount": 1000000
+        }
+      ],
+      "brands": [
+        "VISA"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": null,
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [
+        "단기카드대출 이용실적"
+      ],
+      "benefits": [
+        {
+          "label": "마일리지",
+          "place": "국내외 가맹점",
+          "value": "1,000원당 1마일",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "개인회원 한도 없음",
+          "conditions": [
+            "아시아나클럽 마일리지",
+            "법인(지정자) 2,500원당 1마일·연 3만마일"
+          ]
+        },
+        {
+          "label": "웰컴 기프트",
+          "place": "신규·5년 후 갱신 회원(국내 50만원 이상 이용 시 신청)",
+          "value": "택1",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "몽블랑 필기구·신라면세점 선불 50만원·BC 해외여행 50만원 중 택1",
+            "골프 그린피 바우처는 IBK기업은행 제외"
+          ]
+        },
+        {
+          "label": "VIP 다이닝",
+          "place": "비씨 VIP 다이닝클럽 가맹점",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null
+        },
+        {
+          "label": "그린피",
+          "place": "국내 정규홀 골프장 1회 6만원 이상",
+          "value": "최대 6만원",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "월 1회·연 6회",
+          "conditions": [
+            "본인회원만"
+          ]
+        },
+        {
+          "label": "골프·호텔",
+          "place": "제주 아덴힐 리조트 앤 골프클럽 18홀 라운딩+1박",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "상·하반기 각 1회(연 2회)",
+          "conditions": [
+            "주중(월~목), 최소 3인 라운딩",
+            "캐디피·카트비 별도"
+          ]
+        },
+        {
+          "label": "홀인원",
+          "place": "골프 홀인원 축하금(보험금 방식)",
+          "value": "최대 1백만원",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "IBK기업은행 기준 최대 1백만원"
+          ]
+        },
+        {
+          "label": "파3 골프",
+          "place": "대상 파3 골프장 9홀",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "월 6회·주 2회·1일 1회"
+        },
+        {
+          "label": "공항 라운지",
+          "place": "더라운지 앱 전 세계 1,000여 개 공항라운지",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "본인+동반 1인"
+        },
+        {
+          "label": "해외 호텔",
+          "place": "해외 호텔 2박째 숙박",
+          "value": "1박 무료",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "연 1회",
+          "conditions": [
+            "본인회원만"
+          ]
+        },
+        {
+          "label": "공항 의전",
+          "place": "프리미엄 공항 리무진·밴 의전(인천·김포·서울역·김해·부산역·제주)",
+          "value": "8만~11만원",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "편도 1회 요금 안내(본인회원)"
+          ]
+        }
+      ]
+    }
+  ]
+}

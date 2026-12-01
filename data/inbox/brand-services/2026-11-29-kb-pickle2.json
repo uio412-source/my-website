@@ -1,0 +1,876 @@
+{
+ "type": "brand-services",
+ "issuer": "KB국민카드",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "programs": [
+  {
+   "id": "kb-american-express-titanium",
+   "queueKey": "kb-american-express-platinum",
+   "brand": "American Express",
+   "tier": "Titanium",
+   "provider": "issuer_selection",
+   "docTitle": "국제브랜드 Amex 카드 티타늄 01 선택서비스약관",
+   "url": "https://img2.kbcard.com/obj/card/download/A0017_stpul_20260511.pdf",
+   "docDate": "2026-05-11",
+   "validThrough": "2026-12-31",
+   "cards": [
+    "Amex 티타늄"
+   ],
+   "services": [
+    {
+     "category": "hotel_valet",
+     "title": "국내 호텔 발레파킹 무료",
+     "minimumSpend": 300000,
+     "monthlyLimit": 3,
+     "annualLimit": 12,
+     "quotaScope": "hotel_shared",
+     "sharedWith": "호텔 통합 월 3회·연 12회(본인+가족 합산)",
+     "freeHours": 3,
+     "holderOnly": true,
+     "useRequired": true,
+     "hotels": [
+      {
+       "name": "AC 호텔 바이 메리어트 서울 강남",
+       "city": "서울"
+      },
+      {
+       "name": "JW 메리어트 동대문스퀘어 서울",
+       "city": "서울"
+      },
+      {
+       "name": "JW 메리어트 호텔 서울",
+       "city": "서울"
+      },
+      {
+       "name": "그랜드 워커힐 서울",
+       "city": "서울"
+      },
+      {
+       "name": "그랜드 하얏트 서울",
+       "city": "서울"
+      },
+      {
+       "name": "글래드 여의도",
+       "city": "서울"
+      },
+      {
+       "name": "노보텔 앰배서더 서울 강남",
+       "city": "서울"
+      },
+      {
+       "name": "노보텔 앰배서더 서울 동대문",
+       "city": "서울"
+      },
+      {
+       "name": "르메르디앙 서울 명동",
+       "city": "서울"
+      },
+      {
+       "name": "메리어트 이그제큐티브 아파트먼트 서울",
+       "city": "서울"
+      },
+      {
+       "name": "메이필드 호텔",
+       "city": "서울"
+      },
+      {
+       "name": "몬드리안 서울 이태원",
+       "city": "서울"
+      },
+      {
+       "name": "반얀트리 클럽 앤 스파 서울",
+       "city": "서울"
+      },
+      {
+       "name": "비스타 워커힐 서울",
+       "city": "서울"
+      },
+      {
+       "name": "서울 드래곤 시티",
+       "city": "서울"
+      },
+      {
+       "name": "서울가든호텔",
+       "city": "서울"
+      },
+      {
+       "name": "서울신라호텔",
+       "city": "서울"
+      },
+      {
+       "name": "안다즈 서울 강남",
+       "city": "서울"
+      },
+      {
+       "name": "앰배서더 서울 풀만",
+       "city": "서울"
+      },
+      {
+       "name": "콘래드 서울",
+       "city": "서울"
+      },
+      {
+       "name": "파크 하얏트 서울",
+       "city": "서울"
+      },
+      {
+       "name": "호텔 나루 서울 엠갤러리",
+       "city": "서울"
+      },
+      {
+       "name": "힐튼 가든 인 서울 강남",
+       "city": "서울"
+      },
+      {
+       "name": "그랜드 조선 제주",
+       "city": "제주"
+      },
+      {
+       "name": "그랜드 하얏트 인천",
+       "city": "인천"
+      },
+      {
+       "name": "소노캄 고양",
+       "city": "고양"
+      },
+      {
+       "name": "소노캄 여수",
+       "city": "여수"
+      },
+      {
+       "name": "인스파이어 엔터테인먼트 리조트",
+       "city": "인천"
+      },
+      {
+       "name": "파크 하얏트 부산",
+       "city": "부산"
+      },
+      {
+       "name": "호텔 오노마",
+       "city": "서울"
+      },
+      {
+       "name": "호텔 인터불고 대구",
+       "city": "대구"
+      },
+      {
+       "name": "힐튼호텔 경주",
+       "city": "경주"
+      }
+     ],
+     "hotelRules": [
+      {
+       "name": "JW 메리어트 호텔 서울",
+       "receiptMin": 50000,
+       "monthlyLimit": 1,
+       "note": "횟수 월 1회 제한"
+      },
+      {
+       "name": "몬드리안 서울 이태원",
+       "receiptMin": 25000,
+       "monthlyLimit": null,
+       "note": null
+      },
+      {
+       "name": "파크 하얏트 서울",
+       "receiptMin": 20000,
+       "monthlyLimit": null,
+       "note": null
+      }
+     ],
+     "conditions": [
+      "전월 이용실적 30만원 이상(실적 유예 없음)",
+      "1일 3시간 이내 무료 주차 포함(일부 호텔 제외)",
+      "호텔 객실·식음료 영업장 이용 본인에 한해 제공(연회장 제외)",
+      "호텔별 영수증 제시"
+     ]
+    },
+    {
+     "category": "airport_valet",
+     "title": "인천공항 발레파킹 무료",
+     "minimumSpend": 300000,
+     "monthlyLimit": 3,
+     "annualLimit": 12,
+     "quotaScope": "shared_group",
+     "sharedWith": "인천공항 월 3회·연 12회",
+     "holderOnly": true,
+     "useRequired": false,
+     "conditions": [
+      "일반 주차대행만 가능(프리미엄 주차대행 제외)",
+      "사전예약 고객 대상",
+      "본인 차량에 한해 제공"
+     ]
+    },
+    {
+     "category": "airport_lounge",
+     "title": "국내 공항 라운지 무료",
+     "minimumSpend": 300000,
+     "annualLimit": 2,
+     "guestCount": 0,
+     "coverage": "인천 T1·T2, 김포, 김해 공항 라운지(본인, 연 2회)",
+     "conditions": [
+      "동일카드 1일 1회",
+      "탑승권과 Amex 티타늄 카드 제시"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kb-mastercard-world-starb",
+   "queueKey": "kb-mastercard-world",
+   "brand": "Mastercard",
+   "tier": "World",
+   "provider": "issuer_selection",
+   "docTitle": "국제브랜드 Mastercard World 03 선택서비스약관(KB Star B)",
+   "url": "https://img2.kbcard.com/obj/card/download/A0018_stpul_20260511.pdf",
+   "docDate": "2026-05-11",
+   "validThrough": "2026-12-31",
+   "cards": [
+    "KB Star B"
+   ],
+   "services": [
+    {
+     "category": "hotel_valet",
+     "title": "국내특급호텔 무료 발레파킹",
+     "minimumSpend": 500000,
+     "monthlyLimit": 5,
+     "annualLimit": 15,
+     "quotaScope": "hotel_shared",
+     "sharedWith": "호텔 통합 월 5회·연 15회(본인+가족 합산)",
+     "freeHours": 3,
+     "holderOnly": true,
+     "useRequired": true,
+     "hotels": [
+      {
+       "name": "그랜드 앰배서더 서울 풀만 호텔",
+       "city": "서울"
+      },
+      {
+       "name": "그랜드 워커힐 서울",
+       "city": "서울"
+      },
+      {
+       "name": "그랜드 하얏트 서울",
+       "city": "서울"
+      },
+      {
+       "name": "노보텔 앰배서더 서울 강남",
+       "city": "서울"
+      },
+      {
+       "name": "노보텔 앰배서더 서울 동대문 호텔 & 레지던스",
+       "city": "서울"
+      },
+      {
+       "name": "더 플라자",
+       "city": "서울"
+      },
+      {
+       "name": "레스케이프 호텔",
+       "city": "서울"
+      },
+      {
+       "name": "르 메르디앙 서울 명동 & 목시 서울 명동",
+       "city": "서울"
+      },
+      {
+       "name": "메리어트 이그제큐티브 아파트먼트 서울",
+       "city": "서울"
+      },
+      {
+       "name": "메이필드 호텔",
+       "city": "서울"
+      },
+      {
+       "name": "몬드리안 서울 이태원",
+       "city": "서울"
+      },
+      {
+       "name": "반얀트리 클럽 앤 스파 서울",
+       "city": "서울"
+      },
+      {
+       "name": "비스타 워커힐 서울",
+       "city": "서울"
+      },
+      {
+       "name": "서울 드래곤 시티",
+       "city": "서울"
+      },
+      {
+       "name": "서울가든호텔",
+       "city": "서울"
+      },
+      {
+       "name": "스위스 그랜드 호텔",
+       "city": "서울"
+      },
+      {
+       "name": "오크우드 프리미어 코엑스센터",
+       "city": "서울"
+      },
+      {
+       "name": "코트야드 서울 타임스퀘어",
+       "city": "서울"
+      },
+      {
+       "name": "콘래드 서울",
+       "city": "서울"
+      },
+      {
+       "name": "파크 하얏트 서울",
+       "city": "서울"
+      },
+      {
+       "name": "신라호텔",
+       "city": "서울"
+      },
+      {
+       "name": "호텔 코리아나",
+       "city": "서울"
+      },
+      {
+       "name": "글래드 강남 코엑스센터",
+       "city": "서울"
+      },
+      {
+       "name": "JW 메리어트 동대문스퀘어 서울",
+       "city": "서울"
+      },
+      {
+       "name": "JW 메리어트 호텔 서울",
+       "city": "서울"
+      },
+      {
+       "name": "JW 메리어트 제주 리조트 & 스파",
+       "city": "제주"
+      },
+      {
+       "name": "그랜드 머큐어 앰배서더 창원",
+       "city": "창원"
+      },
+      {
+       "name": "그랜드 하얏트 인천",
+       "city": "인천"
+      },
+      {
+       "name": "대구 메리어트 호텔",
+       "city": "대구"
+      },
+      {
+       "name": "소노캄 고양",
+       "city": "고양"
+      },
+      {
+       "name": "소노캄 여수",
+       "city": "여수"
+      },
+      {
+       "name": "파라다이스 호텔 부산",
+       "city": "부산"
+      },
+      {
+       "name": "파라다이스 시티",
+       "city": "인천"
+      },
+      {
+       "name": "파크 하얏트 부산",
+       "city": "부산"
+      },
+      {
+       "name": "세인트존스 호텔",
+       "city": "강릉"
+      },
+      {
+       "name": "호텔 오노마",
+       "city": "서울"
+      },
+      {
+       "name": "호텔 인터불고 대구",
+       "city": "대구"
+      },
+      {
+       "name": "힐튼 경주",
+       "city": "경주"
+      }
+     ],
+     "hotelRules": [
+      {
+       "name": "레스케이프 호텔",
+       "receiptMin": 30000,
+       "monthlyLimit": null,
+       "note": null
+      },
+      {
+       "name": "몬드리안 서울 이태원",
+       "receiptMin": 25000,
+       "monthlyLimit": null,
+       "note": null
+      },
+      {
+       "name": "파크 하얏트 서울",
+       "receiptMin": 20000,
+       "monthlyLimit": null,
+       "note": null
+      },
+      {
+       "name": "호텔 코리아나",
+       "receiptMin": 25000,
+       "monthlyLimit": null,
+       "note": null
+      },
+      {
+       "name": "JW 메리어트 동대문스퀘어 서울",
+       "receiptMin": 30000,
+       "monthlyLimit": null,
+       "note": null
+      },
+      {
+       "name": "JW 메리어트 호텔 서울",
+       "receiptMin": 50000,
+       "monthlyLimit": null,
+       "note": null
+      }
+     ],
+     "conditions": [
+      "전월 1일~말일 KB Star B 일시불·할부 승인 50만원 이상",
+      "최초 사용등록일부터 다음 달 말일까지 실적 미달 시에도 제공",
+      "1일 3시간 이내 무료 주차 포함(일부 호텔 제외)",
+      "호텔 객실·식음료 영업장 이용 본인에 한해(연회장 제외)"
+     ]
+    },
+    {
+     "category": "airport_valet",
+     "title": "인천공항 무료 발레파킹",
+     "minimumSpend": 500000,
+     "monthlyLimit": 3,
+     "annualLimit": 5,
+     "quotaScope": "shared_group",
+     "sharedWith": "인천공항 제1·2터미널 통합 월 3회·연 5회",
+     "holderOnly": true,
+     "useRequired": false,
+     "conditions": [
+      "일반 주차대행만 가능",
+      "사전예약 필수",
+      "주차비 별도"
+     ]
+    },
+    {
+     "category": "airport_lounge",
+     "title": "THE LOUNGE 서비스",
+     "minimumSpend": 500000,
+     "annualLimit": 6,
+     "guestCount": 0,
+     "coverage": "전 세계 1,300여 개 공항 라운지(KB Star B 본인+가족 합산 연 6회)",
+     "conditions": [
+      "THE LOUNGE 앱에서 KB Star B 등록 후 이용권 발급",
+      "이용권 발급 후 24시간 내 사용(미사용 시 자동취소·횟수 복구)",
+      "타인 양도 불가"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kb-visa-infinite-heritage",
+   "queueKey": "kb-visa-infinite",
+   "brand": "Visa",
+   "tier": "Infinite",
+   "provider": "issuer_selection",
+   "docTitle": "국제브랜드 Visa 카드 Infinite 02 선택서비스약관(HERITAGE Exclusive)",
+   "url": "https://img2.kbcard.com/obj/card/download/A0022_stpul_20260511.pdf",
+   "docDate": "2026-05-11",
+   "validThrough": "2026-12-31",
+   "cards": [
+    "HERITAGE Exclusive"
+   ],
+   "services": [
+    {
+     "category": "hotel_valet",
+     "title": "국내 호텔 발레파킹 무료",
+     "minimumSpend": 500000,
+     "monthlyLimit": 10,
+     "quotaScope": "hotel_shared",
+     "sharedWith": "호텔 통합 월 10회(본인+가족 합산)",
+     "freeHours": 3,
+     "holderOnly": true,
+     "useRequired": true,
+     "hotels": [
+      {
+       "name": "그랜드 머큐어 임피리얼 팰리스 서울",
+       "city": "서울"
+      },
+      {
+       "name": "그랜드 워커힐 서울",
+       "city": "서울"
+      },
+      {
+       "name": "비스타 워커힐 서울",
+       "city": "서울"
+      },
+      {
+       "name": "그랜드 하얏트 서울",
+       "city": "서울"
+      },
+      {
+       "name": "글래드 강남 코엑스센터",
+       "city": "서울"
+      },
+      {
+       "name": "노보텔 앰배서더 서울 강남",
+       "city": "서울"
+      },
+      {
+       "name": "노보텔 앰배서더 서울 동대문",
+       "city": "서울"
+      },
+      {
+       "name": "더 플라자",
+       "city": "서울"
+      },
+      {
+       "name": "레스케이프 호텔",
+       "city": "서울"
+      },
+      {
+       "name": "르 메르디앙 & 목시 서울 명동",
+       "city": "서울"
+      },
+      {
+       "name": "메리어트 이그제큐티브 아파트먼트 서울",
+       "city": "서울"
+      },
+      {
+       "name": "메이필드 호텔",
+       "city": "서울"
+      },
+      {
+       "name": "몬드리안 서울 이태원",
+       "city": "서울"
+      },
+      {
+       "name": "반얀트리 클럽 앤 스파 서울",
+       "city": "서울"
+      },
+      {
+       "name": "서울가든호텔",
+       "city": "서울"
+      },
+      {
+       "name": "서울 드래곤 시티",
+       "city": "서울"
+      },
+      {
+       "name": "서울신라호텔",
+       "city": "서울"
+      },
+      {
+       "name": "소피텔 앰배서더 서울",
+       "city": "서울"
+      },
+      {
+       "name": "스위스 그랜드 호텔",
+       "city": "서울"
+      },
+      {
+       "name": "안다즈 서울 강남",
+       "city": "서울"
+      },
+      {
+       "name": "앰배서더 서울 풀만 호텔",
+       "city": "서울"
+      },
+      {
+       "name": "오크우드 프리미어 코엑스센터",
+       "city": "서울"
+      },
+      {
+       "name": "코트야드 바이 메리어트 서울 타임스퀘어",
+       "city": "서울"
+      },
+      {
+       "name": "콘래드 서울",
+       "city": "서울"
+      },
+      {
+       "name": "파크 하얏트 서울",
+       "city": "서울"
+      },
+      {
+       "name": "포시즌스 호텔 서울",
+       "city": "서울"
+      },
+      {
+       "name": "호텔 나루 서울 엠갤러리",
+       "city": "서울"
+      },
+      {
+       "name": "호텔 코리아나",
+       "city": "서울"
+      },
+      {
+       "name": "AC 호텔 바이 메리어트 서울 강남",
+       "city": "서울"
+      },
+      {
+       "name": "JW 메리어트 동대문스퀘어 서울",
+       "city": "서울"
+      },
+      {
+       "name": "JW 메리어트 호텔 서울",
+       "city": "서울"
+      },
+      {
+       "name": "그랜드 조선 부산",
+       "city": "부산"
+      },
+      {
+       "name": "웨스틴 조선 부산",
+       "city": "부산"
+      },
+      {
+       "name": "파크 하얏트 부산",
+       "city": "부산"
+      },
+      {
+       "name": "그랜드 머큐어 앰배서더 창원",
+       "city": "창원"
+      },
+      {
+       "name": "그랜드 하얏트 인천",
+       "city": "인천"
+      },
+      {
+       "name": "대구 메리어트 호텔",
+       "city": "대구"
+      },
+      {
+       "name": "세인트존스 호텔",
+       "city": "강릉"
+      },
+      {
+       "name": "소노캄 고양",
+       "city": "고양"
+      },
+      {
+       "name": "소노캄 여수",
+       "city": "여수"
+      },
+      {
+       "name": "인스파이어 엔터테인먼트 리조트",
+       "city": "인천"
+      },
+      {
+       "name": "호텔 오노마 대전 오토그래프 컬렉션",
+       "city": "대전"
+      },
+      {
+       "name": "호텔 인터불고 대구",
+       "city": "대구"
+      },
+      {
+       "name": "힐튼 경주",
+       "city": "경주"
+      },
+      {
+       "name": "JW 메리어트 제주 리조트 & 스파",
+       "city": "제주"
+      }
+     ],
+     "hotelRules": [
+      {
+       "name": "그랜드 머큐어 임피리얼 팰리스 서울",
+       "receiptMin": 20000,
+       "monthlyLimit": null,
+       "note": null
+      },
+      {
+       "name": "레스케이프 호텔",
+       "receiptMin": 30000,
+       "monthlyLimit": null,
+       "note": null
+      },
+      {
+       "name": "몬드리안 서울 이태원",
+       "receiptMin": 25000,
+       "monthlyLimit": null,
+       "note": null
+      },
+      {
+       "name": "파크 하얏트 서울",
+       "receiptMin": 20000,
+       "monthlyLimit": null,
+       "note": null
+      },
+      {
+       "name": "포시즌스 호텔 서울",
+       "receiptMin": 30000,
+       "monthlyLimit": null,
+       "note": null
+      },
+      {
+       "name": "호텔 코리아나",
+       "receiptMin": 25000,
+       "monthlyLimit": null,
+       "note": null
+      },
+      {
+       "name": "JW 메리어트 호텔 서울",
+       "receiptMin": 50000,
+       "monthlyLimit": null,
+       "note": null
+      }
+     ],
+     "conditions": [
+      "전월 1일~말일 HERITAGE Exclusive 일시불·할부 50만원 이상",
+      "최초 발급 카드는 사용등록일부터 다음 달 말일까지 실적 미달 시에도 제공",
+      "1일 3시간 이내 무료 주차 포함"
+     ]
+    },
+    {
+     "category": "airport_valet",
+     "title": "인천공항 발레파킹 무료",
+     "minimumSpend": 500000,
+     "monthlyLimit": 5,
+     "quotaScope": "shared_group",
+     "sharedWith": "인천공항 제1·2터미널 통합 월 5회",
+     "holderOnly": true,
+     "useRequired": false,
+     "conditions": [
+      "일반 주차대행만 가능",
+      "사전예약 필수",
+      "주차비 별도"
+     ]
+    },
+    {
+     "category": "airport_lounge",
+     "title": "국내 공항 라운지 무료",
+     "minimumSpend": 500000,
+     "annualLimit": 6,
+     "guestCount": 0,
+     "coverage": "인천 T1·T2, 김포, 김해 공항 라운지(본인, 연 6회)",
+     "conditions": [
+      "동일카드 1일 1회",
+      "동반자는 별도 비용"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kb-heritage-classic-jcb",
+   "brand": "JCB",
+   "tier": "Platinum",
+   "provider": "issuer_selection",
+   "docTitle": "JCB Platinum 선택서비스안내(HERITAGE Classic)",
+   "url": "https://img2.kbcard.com/obj/card/download/A0024_stpul_20260511.pdf",
+   "docDate": "2026-05-11",
+   "validThrough": "2026-12-31",
+   "cards": [
+    "HERITAGE Classic(할인형)"
+   ],
+   "services": [
+    {
+     "category": "airport_valet",
+     "title": "국내 공항 발레파킹 서비스",
+     "minimumSpend": 500000,
+     "monthlyLimit": 5,
+     "annualLimit": 15,
+     "quotaScope": "shared_group",
+     "sharedWith": "인천·김포 공항 통합 월 5회·연 15회(본인+가족 합산)",
+     "holderOnly": true,
+     "useRequired": false,
+     "conditions": [
+      "사전예약 고객 대상",
+      "일반/프리미엄 주차대행 요금 상이(주차비 고객 부담)"
+     ]
+    },
+    {
+     "category": "hotel_valet",
+     "title": "국내 호텔 발레파킹 서비스",
+     "minimumSpend": 500000,
+     "monthlyLimit": 5,
+     "annualLimit": 15,
+     "quotaScope": "hotel_shared",
+     "sharedWith": "호텔 통합 월 5회·연 15회",
+     "freeHours": 3,
+     "holderOnly": true,
+     "useRequired": true,
+     "hotels": [
+      {
+       "name": "그랜드 머큐어 임피리얼 팰리스 서울 강남",
+       "city": "서울"
+      },
+      {
+       "name": "그랜드 워커힐 서울",
+       "city": "서울"
+      },
+      {
+       "name": "그랜드 하얏트 서울",
+       "city": "서울"
+      },
+      {
+       "name": "노보텔 앰배서더 서울 강남",
+       "city": "서울"
+      },
+      {
+       "name": "더 플라자",
+       "city": "서울"
+      },
+      {
+       "name": "몬드리안 서울 이태원",
+       "city": "서울"
+      },
+      {
+       "name": "앰배서더 서울 풀만 호텔",
+       "city": "서울"
+      },
+      {
+       "name": "코트야드 바이 메리어트 서울 타임스퀘어",
+       "city": "서울"
+      },
+      {
+       "name": "콘래드 서울",
+       "city": "서울"
+      },
+      {
+       "name": "파크 하얏트 서울",
+       "city": "서울"
+      },
+      {
+       "name": "그랜드 하얏트 인천",
+       "city": "인천"
+      },
+      {
+       "name": "인스파이어 엔터테인먼트 리조트",
+       "city": "인천"
+      },
+      {
+       "name": "파라다이스 부산",
+       "city": "부산"
+      }
+     ],
+     "hotelRules": [
+      {
+       "name": "몬드리안 서울 이태원",
+       "receiptMin": 25000,
+       "monthlyLimit": null,
+       "note": null
+      },
+      {
+       "name": "파크 하얏트 서울",
+       "receiptMin": 20000,
+       "monthlyLimit": null,
+       "note": null
+      }
+     ],
+     "conditions": [
+      "전월실적 50만원 이상",
+      "1일 3시간 이내 무료 주차 포함(일부 호텔 제외)",
+      "호텔 객실·식음료 영업장 이용 본인에 한해(연회장 제외)",
+      "호텔별 영수증 제시"
+     ]
+    }
+   ]
+  }
+ ]
+}

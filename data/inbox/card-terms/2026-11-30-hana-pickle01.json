@@ -1,0 +1,516 @@
+{
+ "type": "card-terms",
+ "issuer": "하나카드",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": null,
+   "queueKey": "hana-2622",
+   "name": "CJ ONE 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=2622",
+   "termsUrl": null,
+   "docDate": "2021-09-29",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    },
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 사용금액(매출승인일 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·기프트카드 구매·충전",
+    "선불카드·선불전자지급수단 충전",
+    "아파트관리비 자동이체",
+    "대학 등록금",
+    "도시가스 이용금액",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "캐시백",
+     "label": "CJ ONE 더블캐쉬백",
+     "place": "CJ ONE 제휴가맹점(뚜레쥬르·VIPS 등)",
+     "value": "포인트 2배",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 최대 1만원",
+     "conditions": [
+      "결제금액 1만원 이상 건",
+      "CJ ONE 기본 적립률의 2배를 체크카드 결제계좌로 캐시백",
+      "특별 행사 추가적립은 반영되지 않음"
+     ]
+    },
+    {
+     "group": "캐시백",
+     "label": "2만원당 100원 캐쉬백",
+     "place": "국내 전 가맹점",
+     "value": "2만원당 100원",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "캐쉬백 한도 없음",
+     "conditions": [
+      "결제금액 2만원 이상 건별 계산(소수점 절사)",
+      "해외·국세·지방세·상품권 구매·공과금·보험료 제외",
+      "익월 5영업일 이내 계좌 입금"
+     ]
+    },
+    {
+     "group": "금융",
+     "label": "하나금융그룹 우대서비스",
+     "place": "하나은행 CD/ATM·전자금융",
+     "value": "월 10회 수수료 면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "월 10회",
+     "conditions": [
+      "하나은행 (하나) 연결계좌에 한함",
+      "전월실적 조건 없음"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "hana-17034",
+   "name": "K-패스 하나 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17034",
+   "termsUrl": null,
+   "docDate": "2026-11-16",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    },
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 사용금액(매출승인일 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·기프트카드 구매·충전",
+    "선불카드·선불전자지급수단 충전",
+    "아파트관리비 자동이체",
+    "대학 등록금",
+    "도시가스 이용금액",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "교통",
+     "label": "대중교통 캐시백",
+     "place": "버스·지하철 후불교통 매출",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 3000
+      },
+      {
+       "spend": 600000,
+       "cap": 6000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 3천원(30만원)·월 6천원(60만원)",
+     "conditions": [
+      "시외·고속버스, 교통카드 충전금액 제외"
+     ]
+    },
+    {
+     "group": "생활",
+     "label": "드럭스토어 캐시백",
+     "place": "올리브영·다이소",
+     "value": "1%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "일 1천원·월 1만원",
+     "conditions": [
+      "다이소는 오프라인 결제만",
+      "대형시설물 입점점포·임대매장 제외",
+      "배달앱 주문·상품권·선불카드 충전 제외"
+     ]
+    },
+    {
+     "group": "카페",
+     "label": "커피 캐시백",
+     "place": "스타벅스·커피빈",
+     "value": "1%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 5천원",
+     "conditions": [
+      "대형시설물 입점점포·임대매장 제외"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "hana-11306",
+   "name": "L.PAY 하나 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=11306",
+   "termsUrl": null,
+   "docDate": "2021-09-29",
+   "annualFee": [
+    {
+     "brand": "UnionPay",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "UnionPay"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 사용금액(매출승인일 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·기프트카드 구매·충전",
+    "선불카드·선불전자지급수단 충전",
+    "아파트관리비 자동이체",
+    "대학 등록금",
+    "도시가스 이용금액",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "포인트",
+     "label": "L.POINT 적립",
+     "place": "L.PAY 결제·후불교통",
+     "value": "2.0%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 20000
+      },
+      {
+       "spend": 500000,
+       "cap": 30000
+      }
+     ],
+     "cap": null,
+     "capScope": null,
+     "shared": "L.POINT 통합 한도",
+     "limits": "월 통합 적립한도 1만/2만/3만 Point",
+     "conditions": [
+      "전월 30만원 이상 2만·50만원 이상 3만 Point",
+      "L.PAY 결제 시 2.0%만 적립(롯데가맹점 0.5% 중복 불가)"
+     ]
+    },
+    {
+     "group": "포인트",
+     "label": "롯데가맹점 적립",
+     "place": "롯데백화점·아울렛·마트·롯데ON·롯데시네마 등 L.POINT 제휴사",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": "L.POINT 통합 한도",
+     "limits": "통합 한도 내",
+     "conditions": []
+    },
+    {
+     "group": "포인트",
+     "label": "그 외 가맹점",
+     "place": "상기 외 국내 전 가맹점",
+     "value": "0.1%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": "L.POINT 통합 한도",
+     "limits": "통합 한도 내",
+     "conditions": [
+      "전월실적 조건 없음"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "hana-15005",
+   "name": "HoYoverse 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=15005",
+   "termsUrl": null,
+   "docDate": "2022-05-10",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa",
+    "Mastercard"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 사용금액(매출승인일 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·기프트카드 구매·충전",
+    "선불카드·선불전자지급수단 충전",
+    "아파트관리비 자동이체",
+    "대학 등록금",
+    "도시가스 이용금액",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "포인트",
+     "label": "하나머니 적립",
+     "place": "편의점(CU·GS25·세븐일레븐), 베이커리(파리바게뜨·뚜레쥬르), 커피(스타벅스·커피빈)",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "통합 월 최대 5천 하나머니·업종별 월 5회",
+     "conditions": [
+      "건당 1만원 이상 결제",
+      "1하나머니 = 1원"
+     ]
+    },
+    {
+     "group": "포인트",
+     "label": "대중교통 적립",
+     "place": "버스·지하철·철도(KTX/SRT)",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "통합 월 최대 5천 하나머니",
+     "conditions": [
+      "월 사용금액 5만원 이상 시",
+      "시외·고속버스, 승차권 판매대리점 결제 제외"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "hana-13824",
+   "name": "MULTI Any 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=13824",
+   "termsUrl": null,
+   "docDate": "2024-09-05",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    },
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 사용금액(매출승인일 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·기프트카드 구매·충전",
+    "선불카드·선불전자지급수단 충전",
+    "아파트관리비 자동이체",
+    "대학 등록금",
+    "도시가스 이용금액",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "적립",
+     "label": "국내외 가맹점",
+     "place": "국내외 가맹점",
+     "value": "0.2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "적립 한도 없음",
+     "conditions": [
+      "전월실적 조건 없음"
+     ]
+    },
+    {
+     "group": "적립",
+     "label": "페이결제",
+     "place": "하나페이·삼성페이·네이버페이·카카오페이·쿠페이·SSG페이·페이코 등 등록 결제",
+     "value": "0.4%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "적립 한도 없음",
+     "conditions": []
+    },
+    {
+     "group": "쇼핑",
+     "label": "쇼핑 적립",
+     "place": "마트(이마트·홈플러스·롯데마트), SSM, 백화점(신세계·현대·롯데)",
+     "value": "0.6%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 50000,
+     "capScope": "월",
+     "shared": "쇼핑·딜리버리·대중교통 통합 한도",
+     "limits": "월 통합 5만 하나머니",
+     "conditions": [
+      "창고형 할인매장·마트 온라인몰 제외",
+      "한도 초과 시 페이결제 0.4%·그 외 0.2% 적용"
+     ]
+    },
+    {
+     "group": "적립",
+     "label": "딜리버리 적립",
+     "place": "배달의민족·요기요",
+     "value": "0.8%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 50000,
+     "capScope": "월",
+     "shared": "쇼핑·딜리버리·대중교통 통합 한도",
+     "limits": "월 통합 5만 하나머니",
+     "conditions": []
+    },
+    {
+     "group": "교통",
+     "label": "대중교통 적립",
+     "place": "버스·지하철",
+     "value": "1.0%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 50000,
+     "capScope": "월",
+     "shared": "쇼핑·딜리버리·대중교통 통합 한도",
+     "limits": "월 통합 5만 하나머니",
+     "conditions": []
+    },
+    {
+     "group": "해외",
+     "label": "트래블로그 스위치",
+     "place": "외화 하나머니 결제",
+     "value": "해외 이용 수수료 면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "외화 하나머니 가입·국내외겸용(VISA) 카드 발급 회원"
+     ]
+    }
+   ]
+  }
+ ]
+}

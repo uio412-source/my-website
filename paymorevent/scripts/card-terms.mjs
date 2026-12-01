@@ -19,9 +19,14 @@ export function readCardTerms(file = TERMS_FILE) {
 }
 
 const PREFIX = /^(?:신한카드|신한은행|신한|kb국민카드|kb국민|kb|nh농협카드|nh농협|nh|농협|하나카드|하나|롯데카드|롯데|삼성카드|삼성|현대카드|현대|우리카드|우리|bc\s*바로카드|bc\s*바로|bc카드|bc|sc제일은행|sc제일|광주은행|mg새마을금고)\s*/;
+// Some issuer feeds spell an ampersand as &amp, without the semicolon.
+function nameText(name) {
+  return String(name ?? '').normalize('NFKC').toLowerCase()
+    .replace(/&(?:amp|#0*38|#x0*26)(?:;|(?=\s|$))/g, '&');
+}
 /** 카드사명·괄호·'카드'·'체크'·기호를 뺀 이름 ("KB국민 노리2 체크카드" = "노리2 체크카드(Global)") */
 export function looseName(name) {
-  return String(name ?? '').normalize('NFKC').toLowerCase()
+  return nameText(name)
     .replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(PREFIX, '').replace(/bc\s*바로/g, '')
     .replace(/카드|체크|신용/g, '').replace(/[^0-9a-z가-힣]/g, '');
 }
@@ -59,6 +64,10 @@ export function coverage(terms, card) {
 const positiveSpend = card => [card.minimumSpend, ...(card.benefits ?? []).map(b => b.minimumSpend), ...(card.rewardRates ?? []).filter(r => r.verified).map(r => r.minimumSpend)]
   .some(v => typeof v === 'number' && v > 0);
 
+// A raw zero may mean the collector did not find the threshold. Only an
+// explicit card-wide statement (or an existing canonical zero) confirms it.
+const NO_SPEND = /(?:카드\s*전체\s*실적|전월\s*(?:(?:이용|결제)\s*(?:실적|금액)|실적))\s*(?:(?:조건|제한)\s*)?(?:없음|없습니다|없으며|무관)/;
+
 const KEEP = ['name', 'docDate', 'collectedAt', 'url', 'termsUrl', 'spendBasis', 'grace', 'spendExclusions', 'benefitExclusions', 'benefits'];
 
 /** 카드 상세에 붙일 정리본(없거나 맞지 않으면 null) */
@@ -66,11 +75,11 @@ export function termsFor(card, terms, today = koreaDay()) {
   if (!terms || !sameCard(terms, card) || !Array.isArray(terms.benefits) || !terms.benefits.length) return null;
   const cover = coverage(terms, card);
   const table = cover.rate >= COVER || terms.benefits.length >= 2 * cover.considered;
-  const spend = terms.minimumSpend > 0 ? terms.minimumSpend : terms.minimumSpend === 0 && !positiveSpend(card) ? 0 : null;
+  const spend = terms.minimumSpend > 0 ? terms.minimumSpend : terms.minimumSpend === 0 && !positiveSpend(card) && (card.minimumSpend === 0 || NO_SPEND.test(terms.spendBasis ?? '')) ? 0 : null;
   const out = Object.fromEntries(KEEP.filter(k => terms[k] !== undefined).map(k => [k, terms[k]]));
   // The loose name check above is useful for benefit labels but not for an
   // issuance-end notice: require exact ID and name incl. any variant suffix.
-  const tightName = value => flat(value).replace(PREFIX, '').replace(/[^0-9a-z가-힣]/g, '');
+  const tightName = value => nameText(value).replace(PREFIX, '').replace(/[^0-9a-z가-힣]/g, '');
   const a = tightName(terms.name), b = tightName(card.name);
   const issuance = terms.cardId === card.id && a && a === b
     && terms.issuer === card.issuer

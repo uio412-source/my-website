@@ -1,0 +1,229 @@
+{
+  "type": "card-terms",
+  "issuer": "신한카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "shinhan-202011100001",
+      "queueKey": "shinhan-202011100001",
+      "name": "신한카드 The More(더모아)",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1198942_2207.html",
+      "termsUrl": null,
+      "docDate": "2024-04-15",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 15000
+        },
+        {
+          "brand": "Visa",
+          "amount": 18000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Visa"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 이용금액(일시불+할부)",
+      "grace": null,
+      "spendExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "각종 수수료·이자",
+        "거래취소금액",
+        "기프트카드 구매금액",
+        "선불카드 충전금액",
+        "무이자할부 이용거래"
+      ],
+      "benefitExclusions": [
+        "기프트카드·선불카드·상품권·선불전자지급수단 구매 및 충전",
+        "결제대행(PG) 가맹점 승인 건 중 위 유형",
+        "포인트 사용 거래 중 포인트 금액",
+        "모바일 교통 선불충전 이용거래"
+      ],
+      "benefits": [
+        {
+          "group": "기본",
+          "label": "기본 적립",
+          "place": "전 가맹점 결제금액의 1,000원 미만 금액(건당 5천원 이상, 동일 가맹점 1일 1회)",
+          "value": "1,000원 미만 금액",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "limits": "월 적립한도·횟수 제한 없음"
+        },
+        {
+          "group": "특별",
+          "label": "특별 적립",
+          "place": "배달앱·디지털컨텐츠·이동통신요금·백화점·해외이용·할부 결제금액의 1,000원 미만 금액 2배",
+          "value": "1,000원 미만 금액 2배",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "limits": "예: 요기요 25,600원 → 1,200포인트"
+        },
+        {
+          "group": "추가",
+          "label": "연간 추가 적립",
+          "place": "연간(1~12월) 총 적립 포인트의 10%",
+          "value": "10%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": 50000,
+          "capScope": "연"
+        }
+      ]
+    },
+    {
+      "cardId": "shinhan-201910140001",
+      "queueKey": "shinhan-201910140001",
+      "name": "신한카드 D-day",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188312_2207.html",
+      "termsUrl": null,
+      "docDate": "2026-09-22",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 18000
+        },
+        {
+          "brand": "Visa",
+          "amount": 18000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Visa"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 거래 시점 이용금액(해외는 매입일 기준, 교통카드는 전전월 반영)",
+      "grace": "신규 발급 회원은 사용등록월 익월 말까지 라운지 1회 입장 외 서비스 미제공",
+      "spendExclusions": [
+        "단기카드대출",
+        "장기카드대출",
+        "연회비",
+        "각종 수수료·이자(할부수수료·SMS·연체이자)",
+        "거래 취소금액",
+        "기프트카드 구매금액",
+        "선불카드 충전금액"
+      ],
+      "benefitExclusions": [
+        "포인트 사용 거래 중 포인트 금액",
+        "무이자할부 이용거래",
+        "D-day카드로 할인서비스를 받은 모든 거래(해당 거래금액 전체)",
+        "간편결제명으로 표시되는 결제",
+        "백화점·할인점·면세점 입점 매장(요식·뷰티)",
+        "백화점·할인점 입점 매장 및 해외 스타벅스·상품권·선물하기·선불카드(스타벅스)",
+        "기프티콘·상품권·온라인 매점(영화 예매 외)",
+        "통신사 앱 등 타 사이트 영화 예매",
+        "고속버스·공항리무진(버스/지하철)",
+        "에어서울 간편결제·여행사·대행사 결제"
+      ],
+      "benefits": [
+        {
+          "group": "요일",
+          "label": "편의점",
+          "place": "월~수요일 GS25·CU·세븐일레븐·이마트24 오프라인 결제",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "shared": "Day 적립",
+          "limits": "해당 요일에만 적용"
+        },
+        {
+          "group": "교통",
+          "label": "버스·지하철",
+          "place": "월~수요일 버스·지하철(시외버스 포함, 고속·공항리무진 제외)",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "shared": "Day 적립"
+        },
+        {
+          "group": "문화",
+          "label": "영화",
+          "place": "목요일 CGV 온라인 예매(직접 접속·앱)",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "shared": "Day 적립"
+        },
+        {
+          "group": "외식",
+          "label": "요식업종",
+          "place": "금요일 한식·일식·중식·양식·일반대중음식점·뷔페·패스트푸드·커피전문점·제과점 업종",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "shared": "Day 적립"
+        },
+        {
+          "group": "뷰티",
+          "label": "뷰티업종",
+          "place": "토요일 미용·피부미용실·안마업·스포츠마사지·체형관리 업종",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "shared": "Day 적립"
+        },
+        {
+          "group": "쇼핑",
+          "label": "온라인 쇼핑",
+          "place": "일요일 PC·모바일 온라인 결제(국내 거래)",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "shared": "Day 적립",
+          "limits": "월 통합 3만 포인트"
+        },
+        {
+          "group": "카페",
+          "label": "스타벅스",
+          "place": "매주 월요일 오전 7~10시 스타벅스 이용금액(최대 2,000원)",
+          "value": "최대 2,000원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 2000,
+          "capScope": "건",
+          "limits": "입점 매장·해외·상품권·선불카드 제외"
+        },
+        {
+          "group": "구독",
+          "label": "멜론·아마존프라임비디오",
+          "place": "멜론·아마존프라임비디오 홈페이지 정기 결제(최대 2,000원)",
+          "value": "최대 2,000원",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 2000,
+          "capScope": "건",
+          "limits": "앱 내 결제 제외"
+        },
+        {
+          "group": "여행",
+          "label": "공항 라운지",
+          "place": "더라운지멤버스 공항 라운지 본인+동반자",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 500000,
+          "limits": "연 1회(1~12월)"
+        },
+        {
+          "group": "여행",
+          "label": "에어서울",
+          "place": "에어서울 공식 홈페이지·앱 항공권 결제(할인 전 10만원 이상, 국내출발·원화 결제)",
+          "value": "20,000원",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 20000,
+          "capScope": "건",
+          "limits": "연 3회"
+        }
+      ]
+    }
+  ]
+}

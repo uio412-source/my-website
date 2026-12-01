@@ -14,6 +14,7 @@
   · 카드 DB(catalog-snapshot.json)에 있는 카드이고 아직 요율 모델(rewardRates)이 없다
   · 혜택 줄이 모두 금전 혜택(할인·적립·캐시백)이고 값이 `12%`처럼 단순한 비율이다
     (`최대 2만원`·`0.5~1.0%`·`1.5마일`·`리터당 60원` 같은 혼합 표기는 건너뜀)
+  · M포인트나 잔여 포인트 사용·차감을 원화 적립으로 변환하지 않는다
   · 통합 한도(shared)·건당/횟수 제한(limits)이 없다 — 영역별 한도를 따로 더하면 부풀려지기 때문
   · 한도 주기가 월(또는 없음)이다 (연·일·건 한도는 이 모델로 표현할 수 없음)
   · 실적 구간(tiers)이 있으면 **최저 구간 한도**를 씀 (화면의 '최저 실적 기준'과 같음)
@@ -35,10 +36,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "paymorevent" / "data"
 PCT = re.compile(r"^(\d+(?:\.\d+)?)\s*%$")
+from qualification_period import auto_review_reason  # noqa: E402
+
 MONEY_TYPES = {"할인", "적립", "캐시백"}
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from picking_audit import apply_verified_rules, best, picking_options  # noqa: E402
+from picking_audit import (ANNUAL_ONLY, apply_verified_rules, best, flat_place, picking_exclusion,  # noqa: E402
+                           picking_options, terms_coupon_onsite)
 
 
 def load_terms() -> dict:
@@ -46,18 +50,25 @@ def load_terms() -> dict:
 
 
 def cap_at_min_tier(benefit: dict, minimum_spend: int):
+    """그 실적 구간의 월 한도. 구간(tiers)이 있으면 **구간 한도가 우선**입니다.
+
+    `cap`은 보통 가장 높은 구간의 한도(예: '최대 5만원')라, 최저 구간에 그대로 쓰면
+    한도÷실적이 부풀려집니다(40만원 2만원 / 100만원 5만원 카드에서 5만원÷40만원=12.5%).
+    """
     tier_caps = [t for t in benefit.get("tiers") or [] if isinstance(t.get("cap"), (int, float))]
+    if tier_caps:
+        tier_caps.sort(key=lambda t: t.get("spend") or 0)
+        reached = [t for t in tier_caps if (t.get("spend") or 0) <= minimum_spend]
+        return int((reached[-1] if reached else tier_caps[0])["cap"])
     if benefit.get("cap") is not None:
         return int(benefit["cap"])
-    if not tier_caps:
-        return None
-    tier_caps.sort(key=lambda t: t.get("spend") or 0)
-    reached = [t for t in tier_caps if (t.get("spend") or 0) <= minimum_spend]
-    return int((reached[-1] if reached else tier_caps[0])["cap"])
+    return None
 
 
 def conversion_rates(card: dict):
     """카드 하나의 상품설명서 정리본 → 요율 목록. 못 옮기면 (None, 이유)."""
+    if reason := auto_review_reason(card):
+        return None, reason
     if card.get("minimumSpend") is None:
         return None, "전월실적 없음(미확인)"
     rates = []
@@ -68,6 +79,17 @@ def conversion_rates(card: dict):
             return None, "구분 없는 혜택 줄"
         if benefit.get("valueType") not in MONEY_TYPES:
             return None, f"금전 혜택 아님({benefit.get('valueType')})"
+        proof_text = " ".join(str(benefit.get(key) or "") for key in (
+            "group", "label", "place", "value", "limits", "conditions", "shared"))
+        if re.search(r"(?<![A-Za-z])M\s*포인트", proof_text, re.I):
+            return None, "M포인트 원화 환산 검수 필요"
+        # 연 1~2회만 제공하는 부가 혜택(생일·기념일 이벤트, 연간 바우처·기프트)은 월간 피킹률이 아닙니다
+        # (Ahn 결정 2026-12-01, docs/data-update.md 14장).
+        annual = ANNUAL_ONLY.search(proof_text)
+        if annual:
+            return None, f"연 1~2회 부가 혜택({annual.group(0)})"
+        if benefit.get("valueType") == "적립" and re.search(r"포인트\s*(?:자동\s*)?(?:사용|차감)", proof_text):
+            return None, "포인트 사용 혜택은 신규 적립이 아님"
         if benefit.get("shared"):
             return None, "통합 한도"
         if benefit.get("limits"):
@@ -108,6 +130,14 @@ def conversion_rates(card: dict):
             "note": note[:400],
             "verified": True,
         })
+        place = str(benefit.get("place") or "").strip()
+        if place and not picking_exclusion(label) and flat_place(place):
+            # 라벨은 '외식'인데 적용처가 아웃백·빕스 같은 정액·입장형이면 피킹률에서 뺌 (data-update.md 14장)
+            rates[-1]["pickingExclude"] = f"적용처 {place[:40]} — 정액·입장형 업종"
+        form, _ = terms_coupon_onsite(benefit)
+        if form and "pickingExclude" not in rates[-1]:
+            # e쿠폰·할인쿠폰으로 주는 할인, 원문 '현장할인' 혜택은 피킹률에서 뺌 (Ahn 결정 2026-12-01 17:01)
+            rates[-1]["pickingExclude"] = f"정리본 {form}"
     return (rates or None), ("혜택 줄 없음" if not rates else "")
 
 
@@ -147,7 +177,7 @@ def build(dry_run: bool, limit: int | None):
         if not cid or cid not in built:
             continue
         db_card = built[cid]
-        if db_card.get("rewardRates"):
+        if db_card.get("rewardRates") or any(p.get("verified") for p in db_card.get("spendingPlans") or []):
             continue  # 이미 손으로 검수한 요율 모델이 있음
         if not same_card(card, db_card):
             rejected[cid] = "카드 이름·신용/체크 불일치"

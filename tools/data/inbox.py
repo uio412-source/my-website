@@ -14,6 +14,7 @@ data/inbox/<종류>/YYYY-MM-DD-<출처>.json 파일만 새로 추가합니다(�
 - brand-services → paymorevent/data/brand-services.json (국제브랜드·카드사 선택 서비스 전체)
                    + hotel_valet 서비스는 hotels/valet.json 프로그램으로 (서울 호텔 이름을 id로 연결, 못 찾은 호텔은 보고)
 - card-terms     → paymorevent/data/card-terms.json (상품설명서 표준 정리본, 빌드 때 카드 상세에 붙임: paymorevent/scripts/card-terms.mjs)
+- hot-deals      → pay/hot-deals.json (핫딜, KST 만료·중복 제거, 게임 제외)
 - card-products  → 검토 대기열(신상품·단종 알림). 사이트에는 자동 반영하지 않음
 - 파일 이름 순(= 날짜 순)으로 적용하므로 나중에 수집한 값이 이깁니다.
 """
@@ -28,6 +29,17 @@ from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 
+if __package__:
+    from . import hot_deals
+else:
+    # Automerge runs under python -I (no implicit script directory on sys.path).
+    # Load only this checked-in sibling; never import from a PR data directory.
+    from importlib.util import module_from_spec, spec_from_file_location
+
+    _spec = spec_from_file_location("hot_deals", Path(__file__).resolve().with_name("hot_deals.py"))
+    hot_deals = module_from_spec(_spec)
+    _spec.loader.exec_module(hot_deals)
+
 ROOT = Path(__file__).resolve().parents[2]
 INBOX = ROOT / "data" / "inbox"
 EVENTS = ROOT / "paymorevent" / "data" / "events.json"
@@ -36,8 +48,31 @@ VALET = ROOT / "hotels" / "valet.json"
 VENDOR_EVENTS = ROOT / "travel" / "vendor-events.json"
 BRAND_OUT = ROOT / "paymorevent" / "data" / "brand-services.json"
 TERMS_OUT = ROOT / "paymorevent" / "data" / "card-terms.json"
+HOT_DEALS_OUT = ROOT / "pay" / "hot-deals.json"
 QUEUE = ROOT / "data" / "collect-queue.json"
 CATALOG = ROOT / "paymorevent" / "data" / "catalog-snapshot.json"
+
+# 가맹점·브랜드가 카드사 회원 전체에게 주는 공통 제휴 적립 안내는 카드 고유 혜택이 아닙니다.
+# 예: BC TOP가맹점에서 최대 10% TOP포인트 적립 — 카드 상품과 관계없이 TOP가맹점이 주는 안내라
+# 혜택 표·피킹률에 넣으면 모든 BC 계열 카드가 10%짜리 카드로 보입니다(Ahn 지적 2026-12-01, The Gallery Card).
+PARTNER_COMMON_BENEFIT = re.compile(r"TOP\s*가맹점|TOP\s*포인트\s*가맹점|가맹점\s*공통\s*적립|(?:비씨|BC)카드\s*홈페이지\s*할인쿠폰")
+
+
+def drop_partner_common(benefits: list) -> tuple[list, list]:
+    """가맹점 공통 제휴 적립 안내 줄을 혜택 표에서 뺍니다(카드 고유 적립은 남김).
+
+    `label`·`place`·`limits`에 'TOP가맹점' 같은 **가맹점 측 공통 적립처**가 적힌 줄만 뺍니다.
+    '전 가맹점 0.2~0.4% TOP포인트 적립'처럼 카드가 주는 적립은 그대로 둡니다.
+    """
+    kept, dropped = [], []
+    for b in benefits or []:
+        text = " ".join(str(b.get(k) or "") for k in ("label", "place", "limits"))
+        if PARTNER_COMMON_BENEFIT.search(text):
+            dropped.append(b.get("label") or b.get("place") or "")
+        else:
+            kept.append(b)
+    return kept, dropped
+
 
 # 카드사 이름 → id 앞부분
 ISSUERS = {
@@ -67,7 +102,7 @@ OFFICIAL_CARD = tuple(d for d in CARD_DOMAINS if d not in AGGREGATORS)
 BRAND_DOMAINS = ("mastercard.com", "mastercard.co.kr", "visa.co.kr", "visa.com", "americanexpress.com", "unionpayintl.com", "jcb.co.kr", "jcbcard.co.kr")
 # 항공사·면세점·여행사·공항 공식
 TRAVEL_DOMAINS = (
-    "koreanair.com", "flyasiana.com", "jejuair.net", "jinair.com", "twayair.com", "airbusan.com", "flyairseoul.com", "airpremia.com",
+    "koreanair.com", "flyasiana.com", "jejuair.net", "jinair.com", "twayair.com", "trinityairways.com", "airbusan.com", "flyairseoul.com", "airpremia.com",
     "eastarjet.com", "lottedfs.com", "shilladfs.com", "ssgdfs.com", "hddfs.com", "airport.kr", "airport.co.kr",
     "trip.com", "agoda.com", "hotels.com", "expedia.co.kr", "booking.com", "skyscanner.co.kr", "interpark.com", "hanatour.com", "modetour.com", "yanolja.com", "goodchoice.kr",
 )
@@ -84,6 +119,8 @@ HOTEL_PROGRAMS = ("marriott", "hilton", "ihg", "accor", "hotelux", "other")
 HOTEL_KINDS = ("포인트", "할인", "서울 패키지", "무료 숙박", "기타")
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+# 카드 DB id. 롯데카드는 상품 코드에 대문자가 들어갑니다(lotte-P15667-A15667).
+CARD_ID = re.compile(r"^[a-z0-9]+(?:-[A-Za-z0-9]+)*$")
 HANGUL = re.compile(r"[가-힣]")
 
 
@@ -449,7 +486,7 @@ def check_card_terms(doc: dict, where: str, p: Problems):
         if not _keys(p, w, c, {"name", "cardType", "url", "termsUrl", "docDate", "annualFee", "brands", "minimumSpend", "spendExclusions", "benefitExclusions", "benefits"},
                      {"cardId", "queueKey", "spendBasis", "grace", "brandPrograms", "status", "discontinuedAt", "discontinuationSourceUrl"}):
             continue
-        if "cardId" in c and c["cardId"] is not None and not (isinstance(c["cardId"], str) and ID.match(c["cardId"])):
+        if "cardId" in c and c["cardId"] is not None and not (isinstance(c["cardId"], str) and CARD_ID.match(c["cardId"])):
             p.add(w, "cardId는 catalog-snapshot의 id 또는 null")
         if not _text(c.get("name"), 2, 60):
             p.add(w, "name은 카드사 표기 그대로")
@@ -467,7 +504,7 @@ def check_card_terms(doc: dict, where: str, p: Problems):
         ended = c.get("discontinuedAt")
         if c.get("status") == "discontinued":
             cid = c.get("cardId")
-            if not isinstance(cid, str) or not ID.fullmatch(cid):
+            if not isinstance(cid, str) or not CARD_ID.fullmatch(cid):
                 p.add(w, "status가 discontinued이면 정확한 기존 cardId 필요")
             if not _url(evidence, OFFICIAL_CARD):
                 p.add(w, "discontinuationSourceUrl은 신규 발급 중단 시행의 카드사 공식 상세 공지 https")
@@ -500,7 +537,7 @@ def check_card_terms(doc: dict, where: str, p: Problems):
             continue
         for j, b in enumerate(bens):
             bw = f"{w} benefits[{j}]"
-            if not _keys(p, bw, b, {"label", "place", "value", "valueType"}, {"group", "minimumSpend", "tiers", "cap", "capScope", "shared", "limits", "conditions"}):
+            if not _keys(p, bw, b, {"label", "place", "value", "valueType"}, {"group", "minimumSpend", "tiers", "cap", "capScope", "shared", "sharedCap", "sharedTiers", "limits", "conditions"}):
                 continue
             if not _text(b.get("label"), 1, 20):
                 p.add(bw, "label은 구분 칸(20자 이내, 예: 커피·대중교통·해외)")
@@ -519,6 +556,20 @@ def check_card_terms(doc: dict, where: str, p: Problems):
                 p.add(bw, "tiers는 실적 구간별 한도 [{spend: 30만원 이상이면 300000, cap: 원}] 배열")
             if not _int_or_none(b.get("cap")):
                 p.add(bw, "cap은 한도 금액(원) 또는 null")
+            pool, pool_tiers = b.get("sharedCap"), b.get("sharedTiers")
+            if pool is not None or pool_tiers is not None:
+                if not b.get("shared"):
+                    p.add(bw, "통합 한도 금액에는 shared 그룹 이름 필요")
+                if pool is not None and (not _int_or_none(pool) or pool_tiers is not None):
+                    p.add(bw, "sharedCap은 월 통합 금액(원), sharedTiers와 동시에 사용 불가")
+                if pool_tiers is not None and (
+                    not isinstance(pool_tiers, list) or not pool_tiers
+                    or not all(isinstance(t, dict) and set(t) == {"spend", "cap"}
+                               and type(t["spend"]) is int and t["spend"] >= 0
+                               and type(t["cap"]) is int and t["cap"] >= 0 for t in pool_tiers)
+                    or len({t["spend"] for t in pool_tiers}) != len(pool_tiers)
+                ):
+                    p.add(bw, "sharedTiers는 중복 없는 실적별 월 통합 한도([{spend,cap}])")
             if "capScope" in b and b["capScope"] not in ("일", "월", "연", "건", None):
                 p.add(bw, "capScope는 일·월·연·건 또는 null")
             for k in ("shared", "limits"):
@@ -530,7 +581,8 @@ def check_card_terms(doc: dict, where: str, p: Problems):
 
 
 CHECKS = {"card-events": check_card_events, "hotel-events": check_hotel_events, "card-products": check_card_products,
-          "travel-events": check_travel_events, "brand-services": check_brand_services, "card-terms": check_card_terms}
+          "travel-events": check_travel_events, "brand-services": check_brand_services, "card-terms": check_card_terms,
+          "hot-deals": hot_deals.check}
 
 
 def load_inbox(p: Problems):
@@ -636,6 +688,21 @@ def merge(docs) -> None:
         for key in ("requirements", "participation", "cardNames"):
             if isinstance(o.get(key), list):
                 o[key] = [clean_text(v) for v in o[key]]
+    # 상태는 날짜에서 다시 계산합니다. 수집 당시 'active'로 저장된 이벤트가 마감일을 지나면
+    # 화면의 상시/마감 묶음이 어긋나므로, 배포할 때마다 종료·예정 여부를 날짜 기준으로 맞춥니다.
+    # (official_hub·needs_review 처럼 사람이 정한 상태는 그대로 둡니다.)
+    today_iso = today_date.isoformat()
+    for o in events:
+        # 카드 DB가 나중에 들어오면 이벤트의 카드 연결(cardIds)이 비어 있게 됩니다.
+        # 배포할 때마다 이름으로 다시 연결해 '내 혜택'에서 그 카드의 이벤트가 보이도록 합니다.
+        if o.get("cardNames"):
+            ids = sorted({i for n in o["cardNames"] for i in card_ids.get((o.get("issuer"), norm(n)), [])})
+            if ids and ids != o.get("cardIds"):
+                o["cardIds"] = ids
+        if o.get("status") not in ("active", "upcoming", "expired"):
+            continue
+        starts, ends = o.get("startsAt"), o.get("endsAt")
+        o["status"] = "expired" if ends and ends < today_iso else "upcoming" if starts and starts > today_iso else "active"
     by_id = {o["id"]: i for i, o in enumerate(events)}
     by_title = {(o["issuer"], norm(o["title"])): i for i, o in enumerate(events)}
     by_url = {o["sourceDetailUrl"]: i for i, o in enumerate(events) if o.get("sourceDetailUrl")}
@@ -643,6 +710,7 @@ def merge(docs) -> None:
     h_by_id = {o["id"]: i for i, o in enumerate(hotel["events"])}
     added = replaced = h_added = h_replaced = queued = 0
     vendor, brand, terms = {}, {}, {}
+    partner_dropped = []
     if VENDOR_EVENTS.exists():
         vendor = {e["id"]: e for e in json.loads(VENDOR_EVENTS.read_text(encoding="utf-8")).get("events", [])}
 
@@ -688,8 +756,13 @@ def merge(docs) -> None:
         elif folder == "card-terms":
             for c in doc["cards"]:
                 cid = c.get("cardId") or next(iter(card_ids.get((doc["issuer"], norm(c["name"])), [])), None)
-                terms[(doc["issuer"], norm(c["name"]))] = {**c, "cardId": cid, "issuer": doc["issuer"], "collectedAt": doc["collectedAt"], "collector": doc["collector"]}
-        else:
+                kept, dropped = drop_partner_common(c.get("benefits") or [])
+                if dropped:
+                    partner_dropped.append((c.get("name"), dropped))
+                # 이름이 같은 발급 버전(예: Trip to 로카 5종)은 cardId로 나눕니다. cardId가 없으면 예전처럼 이름의 첫 카드.
+                terms[(doc["issuer"], norm(c["name"]), cid)] = {**c, "benefits": kept, "cardId": cid, "issuer": doc["issuer"],
+                                                                "collectedAt": doc["collectedAt"], "collector": doc["collector"]}
+        elif folder == "card-products":
             queued += len(doc["changes"])
 
     today = date.today().isoformat()
@@ -697,6 +770,12 @@ def merge(docs) -> None:
     VENDOR_EVENTS.write_text(json.dumps({"built": today, "events": vend}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     BRAND_OUT.write_text(json.dumps({"built": today, "programs": list(brand.values())}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     TERMS_OUT.write_text(json.dumps({"built": today, "cards": list(terms.values())}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    if partner_dropped:
+        names = ", ".join(f"{n}({'·'.join(d)})" for n, d in partner_dropped[:5])
+        print(f"상품설명서 정리본: 가맹점 공통 제휴 적립 {len(partner_dropped)}장 혜택 표에서 제외 — {names}")
+    deals = hot_deals.publish(docs)
+    HOT_DEALS_OUT.write_text(json.dumps(deals, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(f"핫딜: 검증·유효 {len(deals['deals'])}건")
     valet_added, valet_replaced, unmapped, lost = merge_valet(brand.values(), find_card)
 
     EVENTS.write_text(json.dumps(events, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

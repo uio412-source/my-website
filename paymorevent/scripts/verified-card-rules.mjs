@@ -21,7 +21,24 @@ export function applyTermsRules(cards, {patches}) {
   if (!patches || !Object.keys(patches).length) return cards;
   return cards.map(card => {
     const patch = patches[card.id];
-    if (!patch || card.rewardRates?.length) return card;
+    if (!patch || card.rewardRates?.length || card.spendingPlans?.some(plan => plan.verified)) return card;
+    return {...card, ...patch};
+  });
+}
+
+// 상품설명서 혜택 표를 기계 변환한 배분 계획(tools/data/terms_to_plans.py).
+// 손 검수한 배분 계획이 있는 카드는 건드리지 않습니다.
+export function readTermsPlans() {
+  const path = new URL('../data/terms-plans.json.gz', import.meta.url);
+  if (!existsSync(path)) return {patches: {}};
+  return JSON.parse(gunzipSync(readFileSync(path)));
+}
+
+export function applyTermsPlans(cards, {patches}) {
+  if (!patches || !Object.keys(patches).length) return cards;
+  return cards.map(card => {
+    const patch = patches[card.id];
+    if (!patch || card.spendingPlans?.some(plan => plan.verified)) return card;
     return {...card, ...patch};
   });
 }
@@ -44,7 +61,7 @@ export function applyVerifiedCardRules(cards, {patches}, {summary = false} = {},
   });
   if (remaining.size) throw new Error('Verified rules without matching product IDs: '+[...remaining.keys()].join(', '));
   // 기계 변환한 요율 모델은 손 검수 패치 뒤에, 아직 요율이 없는 카드에만.
-  const withTerms = applyTermsRules(result, termsRules);
+  const withTerms = applyTermsPlans(applyTermsRules(result, termsRules), readTermsPlans());
   // Hand-checked picking-rate corrections (data/picking-review.json) go on top.
   return applyReviewedIssuance(applyPickingReview(withTerms, readPickingReview()));
 }

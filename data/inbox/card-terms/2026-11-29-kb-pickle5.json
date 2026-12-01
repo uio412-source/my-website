@@ -1,0 +1,151 @@
+{
+ "type": "card-terms",
+ "issuer": "KB국민카드",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "kb-09563",
+   "queueKey": "kb-09563",
+   "name": "트래블러스 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09563&mainCC=a",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/09562__prdctOpmn_20261001.pdf",
+   "docDate": "2026-10-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일(승인시점 기준) 승인금액, 해외이용금액은 매입완료 기준",
+   "grace": null,
+   "spendExclusions": [
+    "후불교통요금",
+    "무승인금액(자판기·터널통행료·유료도로·기차/고속버스 취소반환수수료)",
+    "정부지원금 이용금액(보육료·유치원보조비·바우처)",
+    "포인트리 충전금액",
+    "대학(대학원) 등록금",
+    "상품권·선불카드 구입·충전금액",
+    "연체료",
+    "지방세(지방세·상하수도·세외수입)",
+    "취소금액",
+    "각종 수수료 및 이자"
+   ],
+   "benefitExclusions": [
+    "호텔·백화점·대형마트·철도역사 입점 가맹점",
+    "상품권 및 선불카드 구입·충전금액",
+    "앱·온라인 이용(커피·제과·주차장·맛집·고속버스)"
+   ],
+   "benefits": [
+    {
+     "group": "국내혜택",
+     "label": "KB Pay",
+     "place": "KB Pay 온·오프라인 결제",
+     "value": "200원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 2000,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 월 10회(2천원)"
+    },
+    {
+     "group": "국내혜택",
+     "label": "카페",
+     "place": "커피음료 전문점 업종",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 1000,
+     "capScope": "월",
+     "limits": "건당 5천원 이상, 월 1회"
+    },
+    {
+     "group": "국내혜택",
+     "label": "빵집",
+     "place": "제과·아이스크림 업종",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 2000,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 월 1회"
+    },
+    {
+     "group": "국내혜택",
+     "label": "철도",
+     "place": "철도 업종(코레일 앱 승차권)",
+     "value": "5,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "건당 2만원 이상, 월 1회"
+    },
+    {
+     "group": "국내혜택",
+     "label": "주차장",
+     "place": "주차장 업종",
+     "value": "500원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 3000,
+     "capScope": "월",
+     "limits": "건당 1천원 이상, 월 6회(3천원)"
+    },
+    {
+     "group": "국내혜택",
+     "label": "고속버스",
+     "place": "고속·시외버스 업종",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 2000,
+     "capScope": "월",
+     "limits": "건당 1만원 이상, 월 1회"
+    },
+    {
+     "group": "국내혜택",
+     "label": "전국맛집",
+     "place": "푸딘코 선정 맛집",
+     "value": "5,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "건당 2만원 이상, 월 1회, 실적 무관"
+    },
+    {
+     "group": "해외혜택",
+     "label": "해외 할인",
+     "place": "온·오프라인 해외 가맹점",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 10000,
+     "capScope": "월"
+    },
+    {
+     "group": "해외혜택",
+     "label": "해외 수수료",
+     "place": "해외 가맹점 이용·해외 ATM 인출",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "브랜드 1%+0.25%·인출 $3, 월 10회"
+    }
+   ]
+  }
+ ]
+}

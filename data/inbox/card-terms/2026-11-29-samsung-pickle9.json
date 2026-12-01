@@ -1,0 +1,199 @@
+{
+ "type": "card-terms",
+ "issuer": "삼성카드",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "samsung-aap1711",
+   "queueKey": "samsung-aap1711",
+   "name": "SC제일은행 드라이브 삼성카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1711",
+   "termsUrl": null,
+   "docDate": "2021-04-12",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 9900
+    },
+    {
+     "brand": "국내전용",
+     "amount": 9900
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 30만원 미만이어도 30만~60만원 구간 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "초·중·고 학교납입금",
+    "대학 등록금",
+    "대중교통",
+    "택시",
+    "고속버스(차내 단말기·앱)",
+    "고속도로 통행요금",
+    "부동산 임대료",
+    "기프트·선불카드 구매·충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "주유",
+     "place": "모든 주유소",
+     "value": "리터당 60~120원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 20000,
+     "capScope": "월",
+     "limits": "월 2만원, 1회 10만원까지",
+     "conditions": [
+      "실적·생활요금 자동납부 건수별 리터당 60~120원"
+     ]
+    },
+    {
+     "label": "배달앱·편의점",
+     "place": "배달앱(배달의민족·요기요), 편의점(CU·GS25·세븐일레븐·미니스톱·이마트24)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "통합 월 5,000원"
+    },
+    {
+     "label": "온라인쇼핑몰",
+     "place": "온라인쇼핑몰",
+     "value": "1%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "한도 없음"
+    },
+    {
+     "label": "해외",
+     "place": "해외 가맹점",
+     "value": "1%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "한도 없음"
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-aap1740",
+   "queueKey": "samsung-aap1740",
+   "name": "SK렌터카 삼성카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1740",
+   "termsUrl": null,
+   "docDate": "2021-10-13",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 30000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 30000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": "발급월+1개월까지는 전월 50만원 미만이어도 50만~100만원 구간 혜택 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "보증금 할부",
+     "place": "SK렌터카 보증금",
+     "value": "24/36개월",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "할부수수료 연 4.7%"
+    },
+    {
+     "group": "월 렌탈료 할인",
+     "label": "보증금 할부 이용",
+     "place": "SK렌터카 장기렌터카 월 렌탈료 정기결제",
+     "value": "15,000~30,000원",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": [
+      {
+       "spend": 500000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "통합 월 할인한도"
+    },
+    {
+     "group": "월 렌탈료 할인",
+     "label": "보증금 완납·미이용",
+     "place": "SK렌터카 장기렌터카 월 렌탈료 정기결제",
+     "value": "5,000~20,000원",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": [
+      {
+       "spend": 500000,
+       "cap": 5000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "통합 월 할인한도"
+    },
+    {
+     "label": "차량 점검",
+     "place": "스피드메이트",
+     "value": "20,000원",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "연",
+     "limits": "엔진오일 교환 연 2회, 안전점검·타이어 수리 각 연 1회"
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
-# my-website — Mr. Stocks · Mr. Cards · Mr. Hotels · Mr. Travel · Mr. Pay
+# my-website — Mr. Stocks · Mr.Cards & Pay · Mr. Hotels · Mr. Travel · Mr. Deal
 
-카드·주식·호텔·여행 정보를 한 저장소에서 만드는 정적 웹사이트입니다(HTML/CSS/JS + Mr. Cards만 React/Vite). `main` 브랜치에 merge되면 **GitHub Pages로 자동 배포**됩니다.
+카드·주식·호텔·여행 정보를 한 저장소에서 만드는 정적 웹사이트입니다(HTML/CSS/JS + Mr.Cards & Pay만 React/Vite). `main` 브랜치에 merge되면 **GitHub Pages로 자동 배포**됩니다.
 
 - 배포 주소: `https://uio412-source.github.io/my-website/`
 - 작업 규칙: [AGENTS.md](AGENTS.md) · 수집 데이터 양식: [docs/data-update.md](docs/data-update.md)
@@ -12,7 +12,7 @@
 | **Mr. Stocks** | `/ungjup.html` | 줍줍 지표 차트(QQQ·SPY·GLD·코스피200·비트코인) | `data/ungjup/*.json` (배포 때 `tools/ungjup/build.py`가 갱신) |
 | | `/holdings.html` | 관심종목 시세·등락률·줍줍LV·뉴스 | `data/watchlist.json`, `data/ungjup/holdings_lv.json` |
 | | `/dividend.html` | 보유 종목 예상 배당금·배당률 | `data/ungjup/dividends.json` |
-| **Mr. Cards** | `/paymorevent/` | 카드 검색·상세(혜택 표·피킹률), 발급이벤트, 카드사 이벤트 | `paymorevent/public/catalog-snapshot.json`, `paymorevent/data/events.json` |
+| **Mr.Cards & Pay** | `/paymorevent/` | 카드 검색·상세(혜택 표·피킹률), 발급이벤트, 카드사 이벤트 | `paymorevent/public/catalog-snapshot.json`, `paymorevent/data/events.json` |
 | | `/paymorevent/cards/<id>/`, `/paymorevent/events/<id>/` | 카드·이벤트 상세 정적 페이지 | 빌드 때 `paymorevent/scripts/publish-detail-pages.mjs`가 생성 |
 | **Mr. Hotels** | `/hotels/` | 전세계 → 나라 → 도시 → 동네 지도 호텔 검색, 등급별 혜택 | `hotels/directory.json`, `hotels/areas.json`, `hotels/map.json`, `hotels/images.json` |
 | | `/hotels/events.html` | 호텔 체인 공식 프로모션 | `hotels/events.json` |
@@ -20,8 +20,9 @@
 | **Mr. Travel** | `/travel/index.html` | 카드사 해외·여행 혜택(공통·나라별·트래블카드) | `travel/benefits.json` (배포 때 `tools/travel/benefits.py`) |
 | | `/travel/places.html` | 세계지도 나라별 성수기·항공권·호텔 시세 | `travel/places.json`, `travel/world.json` |
 | | `/travel/prep.html` | 여행준비 5단계(항공권·호텔·이동·면세점·라운지) | `travel/prep.json` (배포 때 `tools/travel/prep.py`) |
-| **Mr. Pay** | `/pay/` | 온누리 가맹점(지역·업종·품목 검색) + 토스페이·네이버페이 페이스사인 브랜드 겹쳐 보기 | `pay/data/onnuri/*.json` (배포 때 `tools/pay/build.py`, 원본 새 판은 매월 초 확인) |
-| | `/pay/brands.html` | 토스페이·네이버페이 페이스사인 브랜드·장소(출처·상태) | `pay/brands.json` (손으로 정리) |
+| **Mr. Deal** | `/pay/` | 상품권 판매 일정·할인율, 온누리 가맹점 검색, 토스페이스결제·네이버페이스사인 후보 조회 | `pay/data/onnuri/*.json` (배포 때 `tools/pay/build.py`, 원본 새 판은 매월 초 확인) |
+| | `/pay/hot-deals.html` | 핫딜알림: 상품명·가격(미확인 표시 포함)·원문/구매 링크·요약 | `pay/hot-deals.json` ([Grok 운영 규칙](docs/hot-deals.md)) |
+| | `/pay/brands.html` | 온누리 화면에서 이어지는 브랜드·장소 상세 | `pay/brands.json` |
 
 ## 데이터 수집·생성
 
@@ -30,7 +31,7 @@
 | 스크립트 | 만드는 것 | 실행 시점 |
 |---|---|---|
 | `tools/ungjup/build.py` | `data/ungjup/*.json` (차트·관심종목·배당·뉴스) | 매일 06:40·16:40 배포 |
-| `tools/data/inbox.py merge` | 카드사 이벤트·호텔 이벤트·여행 이벤트·브랜드 서비스 | 매 배포 |
+| `tools/data/inbox.py merge` | 카드사 이벤트·호텔 이벤트·여행 이벤트·브랜드 서비스·핫딜 | 매 배포 |
 | `tools/travel/benefits.py` | `travel/benefits.json` | 매 배포 |
 | `tools/travel/prep.py` | `travel/prep.json` | 매 배포 |
 | `tools/pay/build.py` | `pay/data/onnuri/*.json` (온누리 가맹점 + 상가정보 업종·좌표) | 매 배포(원본 새 판 확인은 매월 첫 배포, `actions/cache`) |

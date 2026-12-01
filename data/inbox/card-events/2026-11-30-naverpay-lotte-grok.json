@@ -1,0 +1,35 @@
+{
+  "type": "card-events",
+  "issuer": "롯데카드",
+  "collectedAt": "2026-11-30",
+  "collector": "Grok",
+  "listUrls": [
+    "https://card.pay.naver.com/home/promotion"
+  ],
+  "events": [
+    {
+      "id": "lotte-202611-naverpay-687528",
+      "kind": "cashback",
+      "title": "네이버페이 DIGILOCA SKYPASS 발급 이벤트 최대 20만원",
+      "summary": "30만원 이상 결제 시 네이버페이포인트 20만원",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-11-19",
+      "endsAt": "2026-11-30",
+      "entryRequired": true,
+      "cards": [
+        "DIGILOCA SKYPASS"
+      ],
+      "conditions": [
+        "AMEX 브랜드 신규 발급, 응모 2026-11-30까지(롯데카드 등록 휴대폰 번호)",
+        "응모일 기준 직전 6개월(2026.05.19~11.18) 롯데 개인 신용카드 결제 이력 없는 회원",
+        "2026-12-20까지 일시불·할부 30만원 이상 승인(상품권·선불충전·대중교통 등 제외)",
+        "2026-12-31까지 네이버페이포인트 지급(롯데카드 제공)",
+        "추가: 전월 50만원 이상 이용 시 국내외 공항 라운지 본인 무료(월 1회·연 2회)",
+        "오프라인(설계사·지점·전화) 발급, 연회비 캐시백·타 프로모션과 중복 불가"
+      ],
+      "url": "https://card.pay.naver.com/home/promotion?cardCompanyId=CCLO&cardIssuerCode=CCLO&promotionId=20261113002930687528",
+      "cashbackAmount": null,
+      "channel": "네이버페이"
+    }
+  ]
+}

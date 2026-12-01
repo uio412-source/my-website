@@ -1,0 +1,162 @@
+{
+  "type": "card-terms",
+  "issuer": "경남은행",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "kn-0000204104",
+      "queueKey": "kn-0000204104",
+      "name": "ANY카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.knbank.co.kr/ib20/mnu/FPMCRD060101000?FNC_PRD_DIS_CD=05&FNC_PRD_NO=0000204104&ib20_wc=FPMCRD210LSTV00M%3AFPMCRD220DETV00M",
+      "termsUrl": null,
+      "docDate": "2025-01-08",
+      "annualFee": [
+        {"brand": "국내전용", "amount": 10000},
+        {"brand": "Mastercard", "amount": 12000},
+        {"brand": "American Express", "amount": 12000}
+      ],
+      "brands": ["국내전용", "Mastercard", "American Express"],
+      "minimumSpend": 0,
+      "spendBasis": "전월 1일~말일 국내 가맹점 일시불·할부 이용금액(승인일 기준). 기본 할인은 실적 조건 없음",
+      "grace": "이동통신요금 할인은 카드 수령일로부터 익월 말까지 실적과 관계없이 한도 제공",
+      "spendExclusions": ["제세공과금", "초중고교 납입금", "대학등록금", "아파트관리비", "후불교통", "도시가스요금", "전기요금", "상품권(GIFT카드 포함)", "장·단기카드대출", "LH임대료", "통신요금", "무이자할부", "수수료", "연회비", "이자", "취소금액"],
+      "benefitExclusions": ["무이자할부", "제세공과금", "초중고교 납입금", "대학등록금", "수수료", "이자", "연회비", "상품권(GIFT카드 포함)", "현금서비스", "카드론", "LH임대료"],
+      "benefits": [
+        {"group": "기본 할인", "label": "국내", "place": "국내 가맹점", "value": "0.2%", "valueType": "할인", "minimumSpend": 0, "cap": null, "limits": "건당 10만원 이상 이용 시 0.1% 추가(최대 0.3%)"},
+        {"group": "기본 할인", "label": "해외", "place": "해외 가맹점", "value": "0.5%", "valueType": "할인", "minimumSpend": 0, "cap": null, "limits": "전월 실적 조건 없음"},
+        {"group": "이동통신", "label": "통신요금", "place": "SKT·KT·LGU+ 자동이체(알뜰폰 제외)", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": 10000, "capScope": "월", "conditions": ["청구 할인"]},
+        {"group": "연간 캐시백", "label": "연간캐시백", "place": "국내외 가맹점 연간 500만원 이상 이용", "value": "10,000원", "valueType": "캐시백", "minimumSpend": 0, "cap": 10000, "capScope": "연", "limits": "연 1회", "conditions": ["카드 수령월 기준 12개월간 이용금액 500만원 이상(아파트관리비 제외)"]}
+      ]
+    },
+    {
+      "cardId": "kn-0000200586",
+      "queueKey": "kn-0000200586",
+      "name": "BNK 2030 플래티늄 카드 골드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.knbank.co.kr/ib20/mnu/FPMCRD060101000?FNC_PRD_DIS_CD=05&FNC_PRD_NO=0000200586&ib20_wc=FPMCRD210LSTV00M%3AFPMCRD220DETV00M",
+      "termsUrl": null,
+      "docDate": "2026-06-19",
+      "annualFee": [
+        {"brand": "Visa", "amount": 70000},
+        {"brand": "BC Global", "amount": 68000}
+      ],
+      "brands": ["Visa", "BC Global"],
+      "minimumSpend": 400000,
+      "spendBasis": "전월 1일~말일 국내 일시불·할부 이용금액(승인시점 기준)",
+      "grace": "카드 수령월 포함 익월 말일까지 실적 미달이어도 월간 통합 1만원까지 할인",
+      "spendExclusions": ["주유", "해외 매출", "무이자할부", "제세공과금", "상품권(기프트카드 포함)", "대학등록금", "아파트관리비", "도시가스", "단기카드대출", "장기카드대출", "취소매출"],
+      "benefitExclusions": ["백화점·할인점(아울렛)·마트·지하철 역사 내 매장", "무이자할부", "상품권(기프트카드 포함)"],
+      "benefits": [
+        {"group": "특화", "label": "해외 직구", "place": "AMAZON·iHerb·AliExpress·RALPH LAUREN·GAP·SHOPBOP·YOOX·ASOS·BANANA REPUBLIC·TOPSHOP", "value": "7%", "valueType": "할인", "minimumSpend": 400000, "cap": null, "shared": "BNK2030 월간통합", "limits": "전월 40만원↑ 구간별 1·2·4만원"},
+        {"group": "특화", "label": "호텔 예약", "place": "호텔스닷컴·아고다·익스피디아", "value": "7%", "valueType": "할인", "minimumSpend": 400000, "cap": null, "shared": "BNK2030 월간통합", "limits": "전월 40만원↑ 구간별 1·2·4만원"},
+        {"group": "특화", "label": "커피", "place": "스타벅스·커피빈·엔젤리너스·할리스·탐앤탐스·카페베네·투썸플레이스·파스쿠찌", "value": "7%", "valueType": "할인", "minimumSpend": 400000, "cap": null, "shared": "BNK2030 월간통합", "limits": "전월 40만원↑ 구간별 1·2·4만원"},
+        {"group": "특화", "label": "미용", "place": "미용실·이용원·피부미용실·화장품 업종", "value": "7%", "valueType": "할인", "minimumSpend": 400000, "cap": null, "shared": "BNK2030 월간통합", "limits": "전월 40만원↑ 구간별 1·2·4만원"},
+        {"group": "특화", "label": "인터넷쇼핑", "place": "쿠팡·티몬·위메프·G마켓·11번가·옥션·인터파크쇼핑", "value": "7%", "valueType": "할인", "minimumSpend": 400000, "cap": 7000, "capScope": "월", "shared": "BNK2030 월간통합", "conditions": ["인터파크도서·티켓·투어 제외"]},
+        {"group": "특화", "label": "드럭스토어", "place": "CJ올리브영·LOHBS", "value": "7%", "valueType": "할인", "minimumSpend": 400000, "cap": null, "shared": "BNK2030 월간통합", "limits": "전월 40만원↑ 구간별 1·2·4만원"},
+        {"group": "특화", "label": "O2O", "place": "요기요·야놀자·그린카", "value": "7%", "valueType": "할인", "minimumSpend": 400000, "cap": null, "shared": "BNK2030 월간통합", "limits": "전월 40만원↑ 구간별 1·2·4만원"},
+        {"group": "특화", "label": "통신", "place": "SKT·LG·KT 휴대폰요금 자동이체", "value": "7%", "valueType": "할인", "minimumSpend": 400000, "cap": 3000, "capScope": "월", "shared": "BNK2030 월간통합", "conditions": ["인터넷·IPTV·집전화 등 결합상품 제외"]},
+        {"group": "특화", "label": "영화", "place": "모든 영화관 업종(온라인 영화관 포함)", "value": "3,000원", "valueType": "할인", "minimumSpend": 400000, "cap": 3000, "capScope": "건", "shared": "BNK2030 월간통합", "conditions": ["1만원 이상 이용 시"]},
+        {"group": "특화", "label": "주유", "place": "S-OIL(LPG 포함)", "value": "리터당 80원", "valueType": "할인", "minimumSpend": 400000, "cap": null, "shared": "BNK2030 월간통합", "limits": "월 주유금액 40만원까지"},
+        {"group": "특화", "label": "해외수수료", "place": "경남은행 해외사용수수료", "value": "0.25%", "valueType": "면제", "minimumSpend": 0, "cap": null, "limits": "전월 실적 관계없이 제공"},
+        {"group": "골드 전용", "label": "기프트바우처", "place": "이마트 5만원 상품권·롯데시네마 관람권 5매·패밀리외식 1만원권 6매 중 택1", "value": "50,000원", "valueType": "제공", "minimumSpend": 400000, "cap": null, "capScope": "연", "limits": "연 1회", "conditions": ["초년도 가입일 이후 40만원 이상", "2차년도부터 전년도 300만원 이상"]},
+        {"group": "골드 전용", "label": "이지멤버스", "place": "이지웰페어 제휴 외식·문화·여가·패션·뷰티 등", "value": "할인", "valueType": "할인", "minimumSpend": 0, "cap": null, "limits": "전월 실적·할인한도·횟수 제한 없음"},
+        {"group": "골드 전용", "label": "공항 라운지", "place": "인천공항 T1·T2 SKY HUB·워커힐 마티나, 김포·김해 SKY HUB", "value": "무료", "valueType": "무료", "minimumSpend": 0, "cap": null, "capScope": "연", "limits": "연 1회"}
+      ]
+    },
+    {
+      "cardId": "kn-0000205945",
+      "queueKey": "kn-0000205945",
+      "name": "BNK 2030 플래티늄 카드 실버",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.knbank.co.kr/ib20/mnu/FPMCRD060101000?FNC_PRD_DIS_CD=05&FNC_PRD_NO=0000205945&ib20_wc=FPMCRD210LSTV00M%3AFPMCRD220DETV00M",
+      "termsUrl": null,
+      "docDate": "2026-06-19",
+      "annualFee": [
+        {"brand": "Visa", "amount": 20000},
+        {"brand": "BC Global", "amount": 18000}
+      ],
+      "brands": ["Visa", "BC Global"],
+      "minimumSpend": 400000,
+      "spendBasis": "전월 1일~말일 국내 일시불·할부 이용금액(승인시점 기준)",
+      "grace": "카드 수령월 포함 익월 말일까지 실적 미달이어도 월간 통합 1만원까지 할인",
+      "spendExclusions": ["주유", "해외 매출", "무이자할부", "제세공과금", "상품권(기프트카드 포함)", "대학등록금", "아파트관리비", "도시가스", "단기카드대출", "장기카드대출", "취소매출"],
+      "benefitExclusions": ["백화점·할인점(아울렛)·마트·지하철 역사 내 매장", "무이자할부", "상품권(기프트카드 포함)"],
+      "benefits": [
+        {"group": "특화", "label": "해외 직구", "place": "AMAZON·iHerb·AliExpress·RALPH LAUREN·GAP·SHOPBOP·YOOX·ASOS·BANANA REPUBLIC·TOPSHOP", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": null, "shared": "BNK2030 월간통합", "limits": "전월 40만원↑ 구간별 1·2·4만원"},
+        {"group": "특화", "label": "호텔 예약", "place": "호텔스닷컴·아고다·익스피디아", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": null, "shared": "BNK2030 월간통합", "limits": "전월 40만원↑ 구간별 1·2·4만원"},
+        {"group": "특화", "label": "커피", "place": "스타벅스·커피빈·엔젤리너스·할리스·탐앤탐스·카페베네·투썸플레이스·파스쿠찌", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": null, "shared": "BNK2030 월간통합", "limits": "전월 40만원↑ 구간별 1·2·4만원"},
+        {"group": "특화", "label": "미용", "place": "미용실·이용원·피부미용실·화장품 업종", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": null, "shared": "BNK2030 월간통합", "limits": "전월 40만원↑ 구간별 1·2·4만원"},
+        {"group": "특화", "label": "인터넷쇼핑", "place": "쿠팡·티몬·위메프·G마켓·11번가·옥션·인터파크쇼핑", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": 7000, "capScope": "월", "shared": "BNK2030 월간통합", "conditions": ["인터파크도서·티켓·투어 제외"]},
+        {"group": "특화", "label": "드럭스토어", "place": "CJ올리브영·LOHBS", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": null, "shared": "BNK2030 월간통합", "limits": "전월 40만원↑ 구간별 1·2·4만원"},
+        {"group": "특화", "label": "O2O", "place": "요기요·야놀자·그린카", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": null, "shared": "BNK2030 월간통합", "limits": "전월 40만원↑ 구간별 1·2·4만원"},
+        {"group": "특화", "label": "통신", "place": "SKT·LG·KT 휴대폰요금 자동이체", "value": "5%", "valueType": "할인", "minimumSpend": 400000, "cap": 3000, "capScope": "월", "shared": "BNK2030 월간통합", "conditions": ["인터넷·IPTV·집전화 등 결합상품 제외"]},
+        {"group": "특화", "label": "영화", "place": "모든 영화관 업종(온라인 영화관 포함)", "value": "3,000원", "valueType": "할인", "minimumSpend": 400000, "cap": 3000, "capScope": "건", "shared": "BNK2030 월간통합", "conditions": ["1만원 이상 이용 시"]},
+        {"group": "특화", "label": "주유", "place": "S-OIL(LPG 포함)", "value": "리터당 80원", "valueType": "할인", "minimumSpend": 400000, "cap": null, "shared": "BNK2030 월간통합", "limits": "월 주유금액 40만원까지"},
+        {"group": "특화", "label": "해외수수료", "place": "경남은행 해외사용수수료", "value": "0.25%", "valueType": "면제", "minimumSpend": 0, "cap": null, "limits": "전월 실적 관계없이 제공"}
+      ]
+    },
+    {
+      "cardId": "kn-0000211223",
+      "queueKey": "kn-0000211223",
+      "name": "REXⅡ(TOP포인트형)",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.knbank.co.kr/ib20/mnu/FPMCRD060101000?FNC_PRD_DIS_CD=05&FNC_PRD_NO=0000211223&ib20_wc=FPMCRD210LSTV00M%3AFPMCRD220DETV00M",
+      "termsUrl": null,
+      "docDate": "2025-07-02",
+      "annualFee": [
+        {"brand": "American Express", "amount": 200000}
+      ],
+      "brands": ["American Express"],
+      "minimumSpend": 400000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 일시불·할부 이용금액",
+      "grace": "최초 카드 수령일로부터 다음달 말일까지 실적 조건 없이 월간 통합 2만원 적용",
+      "spendExclusions": ["주유", "후불교통", "초·중·고교 납입금", "유치원 업종", "대학등록금", "아파트관리비", "제세공과금", "4대보험", "LH임대료", "상품권(기프트카드) 구매·충전", "무이자할부", "오토서비스", "신차·중고차", "단기카드대출", "장기카드대출", "취소금액"],
+      "benefitExclusions": ["기프트카드·상품권 구매 및 충전", "백화점·대형할인점 임대매장", "간편결제 업종 불일치 결제"],
+      "benefits": [
+        {"group": "적립", "label": "국내외", "place": "국내외 가맹점 일시불·할부", "value": "1%", "valueType": "적립", "minimumSpend": 0, "cap": null, "limits": "TOP포인트 적립 · 유효기간 5년"},
+        {"group": "선택 바우처", "label": "호텔다이닝", "place": "제휴 호텔 다이닝(15만원 이상 결제 시)", "value": "150,000원", "valueType": "할인", "minimumSpend": 400000, "cap": null, "capScope": "연", "limits": "연 1회 · 4종 중 택1", "conditions": ["연회비 납부", "1차년도 40만원·2차년도부터 전년 600만원 이상"]},
+        {"group": "선택 바우처", "label": "쇼핑 상품권", "place": "신세계·롯데 상품권 15만원 모바일 교환권", "value": "150,000원", "valueType": "제공", "minimumSpend": 400000, "cap": null, "capScope": "연", "limits": "연 1회 · 4종 중 택1"},
+        {"group": "선택 바우처", "label": "항공", "place": "항공업종(15만원 이상 결제 시)", "value": "150,000원", "valueType": "할인", "minimumSpend": 400000, "cap": null, "capScope": "연", "limits": "연 1회 · 4종 중 택1"},
+        {"group": "선택 바우처", "label": "골프", "place": "골프업종(15만원 이상 결제 시)", "value": "150,000원", "valueType": "할인", "minimumSpend": 400000, "cap": null, "capScope": "연", "limits": "연 1회 · 4종 중 택1"},
+        {"group": "할인", "label": "백화점·마트", "place": "롯데·신세계 백화점, 롯데마트·이마트", "value": "10%", "valueType": "할인", "minimumSpend": 400000, "cap": null, "shared": "월 통합", "limits": "1만원 이상 · 월 2회"},
+        {"group": "할인", "label": "카카오T", "place": "카카오T 앱 자동결제(택시·블랙·대리·주차·바이크)", "value": "10%", "valueType": "할인", "minimumSpend": 400000, "cap": null, "shared": "월 통합", "limits": "1만원 이상 · 월 4회"},
+        {"group": "할인", "label": "스타벅스", "place": "스타벅스", "value": "10%", "valueType": "할인", "minimumSpend": 400000, "cap": null, "shared": "월 통합", "limits": "1만원 이상 · 월 4회"},
+        {"group": "할인", "label": "주유", "place": "전 주유소", "value": "리터당 70원", "valueType": "할인", "minimumSpend": 400000, "cap": null, "shared": "월 통합", "limits": "1회 최대 10만원 · 월 2회", "conditions": ["휘발유·경유·등유만, SK에너지 고시 휘발유가 기준"]}
+      ]
+    },
+    {
+      "cardId": "kn-0000206293",
+      "queueKey": "kn-0000206293",
+      "name": "SK 오일엔엘피지 카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.knbank.co.kr/ib20/mnu/FPMCRD060101000?FNC_PRD_DIS_CD=05&FNC_PRD_NO=0000206293&ib20_wc=FPMCRD210LSTV00M%3AFPMCRD220DETV00M",
+      "termsUrl": null,
+      "docDate": "2026-06-19",
+      "annualFee": [
+        {"brand": "국내전용", "amount": 5000},
+        {"brand": "American Express", "amount": 10000}
+      ],
+      "brands": ["국내전용", "American Express"],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 일시불·할부 이용금액(승인시점 기준)",
+      "grace": "최초 카드 수령일로부터 다음달 말일까지 실적 조건 없이 생활 할인 통합한도 5천원 적용",
+      "spendExclusions": ["주유·충전소", "후불교통", "초중고 납입금", "대학등록금", "제세공과금", "LH임대료", "상품권(기프트카드) 구매·충전", "무이자할부", "취소금액", "해외이용금액"],
+      "benefitExclusions": ["간편결제(카카오페이·네이버페이·PAYCO) 결제", "구독 1회성 일반구매·앱마켓 내부결제"],
+      "benefits": [
+        {"group": "주유", "label": "SK주유소", "place": "전국 SK주유소·충전소", "value": "리터당 50원", "valueType": "할인", "minimumSpend": 300000, "cap": null, "limits": "1회 최대 10만원 · 30만원↑ 월3회, 60만원↑ 월4회", "conditions": ["경남·울산·부산은 리터당 70원 추가(최대 120원)"]},
+        {"group": "생활", "label": "스타벅스", "place": "스타벅스(사이렌오더 포함)", "value": "10%", "valueType": "할인", "minimumSpend": 300000, "cap": null, "shared": "생활 통합", "limits": "1만원 이상 · 월 2회"},
+        {"group": "생활", "label": "스크린골프·영화", "place": "스크린골프 업종, CGV·롯데시네마·메가박스", "value": "10%", "valueType": "할인", "minimumSpend": 300000, "cap": null, "shared": "생활 통합", "limits": "월 2회"},
+        {"group": "생활", "label": "편의점", "place": "GS25·CU 현장 결제", "value": "10%", "valueType": "할인", "minimumSpend": 300000, "cap": null, "shared": "생활 통합", "limits": "월 2회"},
+        {"group": "생활", "label": "구독", "place": "넷플릭스·멜론", "value": "10%", "valueType": "할인", "minimumSpend": 300000, "cap": null, "shared": "생활 통합", "limits": "8천원 이상 · 월 2회"},
+        {"group": "생활", "label": "주차", "place": "주차장 업종", "value": "10%", "valueType": "할인", "minimumSpend": 300000, "cap": null, "shared": "생활 통합", "limits": "월 4회"}
+      ]
+    }
+  ]
+}

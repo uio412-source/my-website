@@ -1,0 +1,587 @@
+{
+  "type": "card-terms",
+  "issuer": "iM뱅크",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "im-311689",
+      "queueKey": "im-311689",
+      "name": "GREIT카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=311689&mbkNo=031",
+      "termsUrl": null,
+      "docDate": "2021-09-14",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 10000
+        },
+        {
+          "brand": "Visa",
+          "amount": 15000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Visa"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 승인금액",
+      "grace": "카드 사용등록일부터 다음 달 말일까지 전월실적과 관계없이 생활서비스 제공",
+      "spendExclusions": [
+        "아파트 관리비",
+        "후불교통요금",
+        "대학등록금",
+        "제세공과금",
+        "상품권 구매금액"
+      ],
+      "benefitExclusions": [
+        "상품권 구매",
+        "승인 취소 건(주유상품권)"
+      ],
+      "benefits": [
+        {
+          "group": "주유",
+          "label": "주유 상품권",
+          "place": "전 주유소(LPG 포함) · 건당 5만원 이용 시 모바일주유상품권 LMS 발송",
+          "value": "3,000원",
+          "valueType": "제공",
+          "minimumSpend": 500000,
+          "cap": 3000,
+          "capScope": "월",
+          "limits": "월 1회·건당 5만원 이상"
+        },
+        {
+          "group": "쇼핑",
+          "label": "대형마트",
+          "place": "이마트·이마트 트레이더스·홈플러스·롯데마트·하나로클럽·하나로마트",
+          "value": "5,000원",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "월 1회·건당 10만원 이상"
+        },
+        {
+          "group": "카페",
+          "label": "스타벅스",
+          "place": "스타벅스",
+          "value": "2,000원",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 2000,
+          "capScope": "월",
+          "limits": "월 1회·건당 1만원 이상"
+        },
+        {
+          "group": "해외",
+          "label": "해외이용수수료",
+          "place": "VISA 브랜드 해외 이용 시 해외이용수수료(국제브랜드 수수료 포함 이용금액의 0.25%)",
+          "value": "0.25%",
+          "valueType": "면제",
+          "minimumSpend": 500000,
+          "limits": "일 1회·월 2회"
+        },
+        {
+          "group": "수수료",
+          "label": "승인 SMS",
+          "place": "GREIT카드 이용 건 승인 SMS",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "limits": "전월실적 관계 없이 제공"
+        },
+        {
+          "group": "캐시백",
+          "label": "결제금액 캐시백(바로입금)",
+          "place": "결제일 익영업일 대구은행 결제계좌 입금",
+          "value": "최대 1만원",
+          "valueType": "캐시백",
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 3000
+            },
+            {
+              "spend": 1000000,
+              "cap": 5000
+            },
+            {
+              "spend": 2000000,
+              "cap": 10000
+            }
+          ],
+          "capScope": null
+        },
+        {
+          "group": "수수료",
+          "label": "ATM 수수료 면제",
+          "place": "대구은행 ATM 현금인출·타행이체, 타행 ATM 현금인출",
+          "value": "월 2~4회 무료",
+          "valueType": "면제",
+          "minimumSpend": 500000,
+          "limits": "대구은행 ATM 월 4회·타행 ATM 2~4회"
+        }
+      ]
+    },
+    {
+      "cardId": "im-103995",
+      "queueKey": "im-103995",
+      "name": "iM 트래블 카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=103995&mbkNo=031",
+      "termsUrl": null,
+      "docDate": "2025-07-14",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 14000
+        },
+        {
+          "brand": "Visa",
+          "amount": 15000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Visa"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내 일시불·할부 이용금액(승인일 기준, 무승인 가맹점은 매출전표 접수일)",
+      "grace": "신규 발급 시 카드 수령월 포함 다음 달까지 30만원 미만이어도 30만~60만 구간 혜택 제공",
+      "spendExclusions": [
+        "단기·장기카드대출",
+        "연회비·수수료·이자",
+        "제세공과금·아파트 관리비",
+        "국민연금·건강보험·고용보험·산재보험",
+        "사립 유치원 자동납부·초중고 납입금·대학(원) 등록금",
+        "기프트·선불카드 구매 및 충전",
+        "상품권 구매",
+        "무이자할부 이용금액",
+        "해외 가맹점 이용금액",
+        "페이북 '내 외화 머니' 이용금액",
+        "매출 취소금액"
+      ],
+      "benefitExclusions": [
+        "상품권·선불카드 구입 및 충전",
+        "무이자할부 이용금액",
+        "페이북 '내 외화 머니' 서비스 이용금액",
+        "매출 취소금액",
+        "간편결제·키오스크 등 가맹점번호가 할인 대상점 전용이 아닌 결제",
+        "백화점·할인점·쇼핑몰 임대매장"
+      ],
+      "benefits": [
+        {
+          "group": "쇼핑",
+          "label": "온라인 쇼핑",
+          "place": "쿠팡·컬리·무신사·오늘의집(공식 홈페이지·앱, 2만원 이상 결제)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "capScope": "월",
+          "shared": "일상생활 통합"
+        },
+        {
+          "group": "외식",
+          "label": "배달앱",
+          "place": "배달의민족·쿠팡이츠(2만원 이상 결제)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "capScope": "월",
+          "shared": "일상생활 통합"
+        },
+        {
+          "group": "카페",
+          "label": "커피",
+          "place": "스타벅스·투썸플레이스·블루보틀(1만원 이상 결제)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "capScope": "월",
+          "shared": "일상생활 통합"
+        },
+        {
+          "group": "생활",
+          "label": "편의점",
+          "place": "GS25·세븐일레븐·CU·이마트24(오프라인, 1만원 이상)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "capScope": "월",
+          "shared": "일상생활 통합"
+        },
+        {
+          "group": "생활",
+          "label": "생활용품",
+          "place": "올리브영·다이소(오프라인·공식 앱, 1만원 이상)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "capScope": "월",
+          "shared": "일상생활 통합"
+        },
+        {
+          "group": "생활",
+          "label": "이동통신",
+          "place": "SKT·KT·LG U+ 자동납부(결합상품·선불폰·일부 알뜰폰 제외)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "capScope": "월",
+          "shared": "일상생활 통합"
+        },
+        {
+          "group": "구독",
+          "label": "스트리밍",
+          "place": "넷플릭스·유튜브프리미엄·티빙·디즈니+(공식 홈페이지·앱 정기구독)",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "capScope": "월",
+          "shared": "일상생활 통합",
+          "limits": "통신요금 합산 청구·인앱 결제 제외"
+        },
+        {
+          "group": "여행",
+          "label": "여행플랫폼",
+          "place": "NOL·여기어때(공식 홈페이지·앱)",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "capScope": "월",
+          "shared": "여행 통합"
+        },
+        {
+          "group": "여행",
+          "label": "면세점",
+          "place": "신라면세점·신세계면세점·롯데면세점(오프라인 임대매장 제외·온라인)",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "capScope": "월",
+          "shared": "여행 통합"
+        },
+        {
+          "group": "여행",
+          "label": "항공",
+          "place": "대한항공·티웨이·진에어(공식 홈페이지·앱 온라인 결제)",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 600000,
+              "cap": 10000
+            }
+          ],
+          "capScope": "월",
+          "shared": "여행 통합",
+          "limits": "여행사·항공권 대행 사이트 제외"
+        },
+        {
+          "group": "여행",
+          "label": "공항 라운지",
+          "place": "THE LOUNGE(더라운지) 앱 등록 후 국내외 공항 라운지(동반자 미제공)",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 300000,
+          "limits": "반기 1회(1~6월·7~12월)·연 2회 · VISA 본인 회원"
+        },
+        {
+          "group": "해외",
+          "label": "해외 이용 수수료",
+          "place": "페이북 '내 외화 머니'로 해외 가맹점 결제 시 해외서비스 수수료 0.25%·국제브랜드 수수료 1.1%",
+          "value": "면제",
+          "valueType": "면제",
+          "minimumSpend": 0
+        },
+        {
+          "group": "해외",
+          "label": "해외 ATM 수수료",
+          "place": "페이북 '내 외화 머니'로 해외 ATM 인출 시 인출수수료(건당 $3)·국제브랜드 수수료 1.1%",
+          "value": "면제",
+          "valueType": "면제",
+          "minimumSpend": 0
+        }
+      ]
+    },
+    {
+      "cardId": "im-554132",
+      "queueKey": "im-554132",
+      "name": "대백-iM 뱅크카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=554132&mbkNo=031",
+      "termsUrl": null,
+      "docDate": "2021-09-14",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 2000
+        },
+        {
+          "brand": "Visa",
+          "amount": 5000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Visa"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내 신용판매 이용실적(주유금액 제외, 승인시점 기준)",
+      "grace": "카드 사용등록일부터 다음 달 말일까지 전월실적 30만원으로 간주해 서비스 제공",
+      "spendExclusions": [
+        "주유금액",
+        "아파트 관리비",
+        "후불교통요금",
+        "대학등록금",
+        "제세공과금",
+        "상품권 구매금액",
+        "매출 취소금액"
+      ],
+      "benefitExclusions": [
+        "대구백화점 일부 임대매장·명품 일부·식품·가전",
+        "대형마트·백화점 입점 점포(커피)",
+        "상품권·선불카드 충전금액",
+        "국세·지방세 등 세금납부 무이자할부"
+      ],
+      "benefits": [
+        {
+          "group": "주유",
+          "label": "주유",
+          "place": "전 주유소(LPG 포함) · 정유사 공시 휘발유가 기준",
+          "value": "리터당 60원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 100000,
+          "capScope": "건",
+          "limits": "1일 1회·월 4회·1회 주유매출 10만원까지"
+        },
+        {
+          "group": "쇼핑",
+          "label": "대구백화점 무이자",
+          "place": "대구백화점 매출(토·일요일은 전가맹점)",
+          "value": "2~3개월 무이자",
+          "valueType": "제공",
+          "minimumSpend": 300000,
+          "limits": "백화점 내 일부 임대매장 제외"
+        },
+        {
+          "group": "레저",
+          "label": "놀이공원",
+          "place": "전국 주요놀이공원 무료입장 또는 자유이용권 50%",
+          "value": "최대 50%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "limits": "통합 월 1회"
+        },
+        {
+          "group": "레저",
+          "label": "테마파크",
+          "place": "주요 테마파크",
+          "value": "최대 40%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "limits": "테마파크별 1일 1회"
+        },
+        {
+          "group": "문화",
+          "label": "영화",
+          "place": "전국 주요 영화관 현장 할인",
+          "value": "2,000원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 2000,
+          "capScope": "월",
+          "limits": "월 2회·연 12회"
+        },
+        {
+          "group": "카페",
+          "label": "커피",
+          "place": "슬립리스인시애틀·다빈치 커피",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "limits": "이용횟수·전월실적 제한 없음(실적 체크 제외)"
+        },
+        {
+          "group": "교통",
+          "label": "철도",
+          "place": "철도 이용(2,000원 초과, 여행사·편의점 등 대행사 제외)",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "건",
+          "shared": "업종 통합",
+          "limits": "월 1회·건당 최대 5,000원"
+        },
+        {
+          "group": "외식",
+          "label": "패밀리레스토랑",
+          "place": "아웃백·TGIF·VIPS",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 10000,
+          "capScope": "월",
+          "shared": "업종 통합",
+          "limits": "월 1회·대형마트·백화점 입점점포 제외"
+        },
+        {
+          "group": "생활",
+          "label": "이동통신",
+          "place": "SKT·KT·LG유플러스 자동이체(매월 최초 청구분)",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "업종 통합",
+          "limits": "월 1회"
+        },
+        {
+          "group": "도서",
+          "label": "서적",
+          "place": "교보문고·영풍문고·YES24(교보·영풍 인터넷 포함)",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "업종 통합",
+          "limits": "월 1회·연 12회"
+        },
+        {
+          "group": "카페",
+          "label": "스타벅스·투썸플레이스",
+          "place": "스타벅스·투썸플레이스",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "업종 통합",
+          "limits": "대형마트·백화점 입점매장·상품권/선불카드 충전 제외"
+        },
+        {
+          "group": "백화점",
+          "label": "대구백화점 쿠폰",
+          "place": "대구백화점 정상 상품(월 3장 전자쿠폰)",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "limits": "월 3장 지급·임대매장·명품 일부·식품·가전 제외"
+        },
+        {
+          "group": "포인트",
+          "label": "대백포인트",
+          "place": "대구백화점 매출 1%, 일반가맹점 매출 0.2%",
+          "value": "최대 1%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "limits": "10점 이상부터 대구백화점에서 사용"
+        }
+      ]
+    }
+  ]
+}

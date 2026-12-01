@@ -1,0 +1,189 @@
+{
+ "type": "card-terms",
+ "issuer": "부산은행",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "busan-0600000128",
+   "queueKey": "busan-0600000128",
+   "name": "국민행복체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.busanbank.co.kr/ib20/mnu/FPMCRD122010000",
+   "termsUrl": null,
+   "docDate": "2026-08-12",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "BC"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 국내 가맹점 이용액(병원·보육시설·제세공과금·상품권·등록금·정부지원금·취소매출 제외)",
+   "grace": "카드 수령월 포함 익월 말일까지 실적 미달에도 제공(최초 월 통합 할인한도 5천원)",
+   "spendExclusions": [
+    "병원·의원·조산원·산후조리원",
+    "어린이집·유치원·유아원",
+    "제세공과금",
+    "상품권",
+    "대학등록금",
+    "정부지원금",
+    "취소매출"
+   ],
+   "benefitExclusions": [
+    "정부지원금 사용분",
+    "상품권 구매·충전",
+    "백화점·대형마트 입점 점포"
+   ],
+   "benefits": [
+    {
+     "label": "의료",
+     "place": "병·의원·조산원·산후조리원 업종(정부지원금 제외)",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "shared": "통합 월 할인한도",
+     "limits": "월 2회, 최대 1만 5천원"
+    },
+    {
+     "label": "온라인쇼핑",
+     "place": "G마켓·옥션·11번가·쿠팡·롯데홈쇼핑·티몬·보리보리",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "shared": "통합 월 할인한도",
+     "limits": "월 2회, 3만원 이상 승인"
+    },
+    {
+     "label": "커피",
+     "place": "스타벅스·커피빈·카페베네",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "shared": "통합 월 할인한도",
+     "limits": "월 4회, 1만원 이상 승인"
+    },
+    {
+     "label": "패밀리레스토랑",
+     "place": "아웃백·온더보더·VIPS",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "shared": "통합 월 할인한도",
+     "limits": "월 1회"
+    },
+    {
+     "label": "이동통신",
+     "place": "SKT·KT·LG U+ 요금 자동이체",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "shared": "통합 월 할인한도",
+     "limits": "월 1회, 최초 접수분"
+    },
+    {
+     "label": "키즈파크",
+     "place": "딸기가 좋아 키즈 파크 매장",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "limits": "일 1회, 1만원 이상"
+    }
+   ]
+  }
+ ]
+}

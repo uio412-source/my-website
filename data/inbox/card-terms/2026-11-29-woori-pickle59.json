@@ -1,0 +1,81 @@
+{
+  "type": "card-terms",
+  "issuer": "우리카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "woori-500044",
+      "queueKey": "woori-500044",
+      "name": "카드의정석2 SUPER",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500044",
+      "termsUrl": null,
+      "docDate": "2026-03-20",
+      "annualFee": [
+        {"brand": "Mastercard", "amount": 30000},
+        {"brand": "국내전용", "amount": 30000}
+      ],
+      "brands": ["Mastercard", "국내전용"],
+      "minimumSpend": 0,
+      "spendBasis": "전월 1일~말일 카드별 국내외 가맹점 이용실적(매출 승인일 기준)",
+      "spendExclusions": [
+        "무이자할부금액(부분무이자 포함)",
+        "정부지원금(보육료·유치원보조비·바우처)",
+        "LH·SH 등 공공임대료·부동산임대료",
+        "대학(대학원) 등록금, 국세·지방세·공공요금",
+        "상품권·선불카드·기프트카드 구매 및 충전",
+        "교통카드 구매·충전, 고속버스 요금",
+        "각종 수수료와 이자, 연회비, 매출취소"
+      ],
+      "benefitExclusions": [
+        "상품권·선불카드 구매·충전 금액",
+        "교통카드 충전, 고속버스 요금",
+        "국세·지방세·공과금",
+        "무이자할부 결제 건"
+      ],
+      "benefits": [
+        {
+          "group": "기본",
+          "label": "국내외 2%",
+          "place": "국내·해외 가맹점",
+          "value": "2%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "tiers": null,
+          "cap": 100000,
+          "capScope": "월",
+          "limits": "월 할인한도 10만원, 전월 실적 조건 없음",
+          "conditions": ["청구할인"]
+        },
+        {
+          "group": "해외",
+          "label": "해외수수료 면제",
+          "place": "해외 이용(해외사이트 거래 포함)",
+          "value": "면제",
+          "valueType": "면제",
+          "minimumSpend": 0,
+          "tiers": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "국제브랜드 수수료 1.0% + 해외이용 수수료 0.3% 면제",
+          "conditions": ["전월 실적 조건 없음"]
+        },
+        {
+          "group": "부가",
+          "label": "무이자 할부",
+          "place": "국내 가맹점",
+          "value": "2~3개월",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "tiers": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "건당 5만원 이상 결제 시",
+          "conditions": ["일시불 건의 할부 전환·개월수 변경은 무이자 미제공"]
+        }
+      ]
+    }
+  ]
+}

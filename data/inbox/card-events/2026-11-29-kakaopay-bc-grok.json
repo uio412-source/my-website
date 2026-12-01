@@ -1,0 +1,55 @@
+{
+  "type": "card-events",
+  "issuer": "BC카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Grok",
+  "listUrls": [
+    "https://card-hub.kakaopay.com/events/current/credit"
+  ],
+  "events": [
+    {
+      "id": "bc-202611-kakaopay-11670d",
+      "kind": "cashback",
+      "title": "카카오페이 BC 바로카드 연회비 100% 캐시백",
+      "summary": "가입 첫 해 연회비 100% 결제일 할인",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-11-01",
+      "endsAt": "2026-11-30",
+      "entryRequired": false,
+      "cards": [
+        "BC 바로 ZONE 카드",
+        "BC바로 MACAO 카드",
+        "BC 바로 On&Off 카드"
+      ],
+      "conditions": [
+        "가입 첫 해 연회비 100% 결제일 할인 · ･ 기간 중 온라인으로 대상카드 신규 발급 ･ 마케팅 활용을 위한 개인(신용)정보 수집･이용･제공 모든 항목 동의(혜택 제공…"
+      ],
+      "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6ad83b5da3e5837a2111670d?cardCorp=BC&from=1793458800000&to=1796050799999",
+      "cashbackAmount": 19000,
+      "cashbackIsMaximum": true,
+      "channel": "카카오페이"
+    },
+    {
+      "id": "bc-202611-kakaopay-96f8b9",
+      "kind": "cashback",
+      "title": "카카오페이 BC 바로 KaPick 쓰고 최대 16.5만원 혜택 받기",
+      "summary": "20만원 이상 이용 시 12만 페이북 머니 적립",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-11-01",
+      "endsAt": "2026-11-30",
+      "entryRequired": true,
+      "cards": [
+        "BC 바로 KaPick"
+      ],
+      "conditions": [
+        "20만원 이상 이용 시 12만 페이북 머니 적립 · 응모 기간 : 26. 11. 1. ~ 26. 11. 30. 이용 기간 : 26. 11. 1. ~ 26. 12. 31.",
+        "이벤트 응모 필수(카카오페이 카드연구소 이벤트 페이지)",
+        "추가: 생활비 자동납부 최대 3.5만원 결제일 할인"
+      ],
+      "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6ae1b26b772af32b2496f8b9?cardCorp=BC&from=1793458800000&to=1796050799999",
+      "cashbackAmount": null,
+      "cashbackIsMaximum": true,
+      "channel": "카카오페이"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+ "type": "hotel-events",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "events": [
+  {
+   "id": "hilton-hilton-sale-2026apac",
+   "program": "hilton",
+   "brand": "Hilton",
+   "title": "The Hilton Sale — 아시아·태평양 세일",
+   "benefit": "BAR 20% 할인, 힐튼 아너스 회원 25%",
+   "kind": "할인",
+   "register": false,
+   "stayFrom": "2026-11-25",
+   "stayTo": "2027-06-30",
+   "endsAt": "2027-06-30",
+   "region": "아시아·태평양(일본·한국·괌 포함)",
+   "points": [
+    "예약 2026-11-18~2027-01-12",
+    "숙박 2026-11-25~2027-06-30",
+    "최소 7일 전 예약·2박 이상",
+    "아너스 회원은 한국·일본·괌 프리세일(2026-11-11~17) 예약 가능",
+    "환불 불가·변경 불가, 예약 시 전액 결제"
+   ],
+   "url": "https://www.hilton.com/en/p/hilton-sale/"
+  },
+  {
+   "id": "hilton-cyber-2000-bonus-2026",
+   "program": "hilton",
+   "brand": "Hilton",
+   "title": "사이버 세일 예약 시 2,000 보너스 포인트",
+   "benefit": "예약 시 2,000 보너스 포인트, 숙박당 최대 3,000 추가",
+   "kind": "포인트",
+   "register": true,
+   "stayFrom": null,
+   "stayTo": null,
+   "endsAt": "2026-12-01",
+   "region": "전 세계",
+   "points": [
+    "2026-12-01까지 예약",
+    "More Points to Play 등록 시 숙박당 최대 3,000 보너스 포인트",
+    "hilton.com·아너스 앱 등 공식 채널 예약"
+   ],
+   "url": "https://www.hilton.com/en/offers/"
+  }
+ ]
+}

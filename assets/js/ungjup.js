@@ -213,11 +213,11 @@
         if (validClose(i) && (t < 0 || C[i] < C[t])) t = i;
       }
       if (t < 0) { skipped++; continue; }
-      let p = t;
+      let p = -1;
       for (let i = start; i < t; i++) {
-        if (validClose(i) && C[i] > C[p]) p = i;
+        if (validClose(i) && (p < 0 || C[i] > C[p])) p = i;
       }
-      list.push({ name, d, peak: D[p], trough: D[t], dd: C[t] / C[p] - 1, trough_f: fwd(t) });
+      list.push({ name, d, peak: p >= 0 ? D[p] : null, trough: D[t], dd: p >= 0 ? C[t] / C[p] - 1 : null, trough_f: fwd(t) });
     }
     return { list, skipped };
   }
@@ -248,9 +248,9 @@
     const curD = meta.last.dd52 != null ? Math.abs(meta.last.dd52) : null;
     $("crash-asset").textContent = meta.name;
 
-    const items = st.list.map((e) => ({ ...e, x: Math.abs(e.dd) }));
+    const items = st.list.map((e) => ({ ...e, x: e.dd == null ? null : Math.abs(e.dd) }));
     if (curD != null) items.push({ now: true, x: curD });
-    items.sort((a, b) => a.x - b.x || (a.now ? -1 : 1));
+    items.sort((a, b) => (a.x ?? Infinity) - (b.x ?? Infinity) || Number(!!b.now) - Number(!!a.now));
     if (!st.list.length) {
       box.innerHTML = `<p class="crash-empty">이 자산은 데이터 기간 안에 표시할 사건이 없어요.</p>`;
       $("crash-note").textContent = "";
@@ -262,7 +262,7 @@
     const RW = parseFloat(cs.getPropertyValue("--rw")) || 90;
     const RH = parseFloat(cs.getPropertyValue("--rh")) || 50;
     const H = items.length * RH;
-    const maxX = Math.max(0.2, Math.ceil(Math.max(...items.map((i) => i.x)) * 10) / 10);
+    const maxX = Math.max(0.2, Math.ceil(Math.max(...items.map((i) => i.x ?? 0)) * 10) / 10);
     const yTop = 6, yBot = H - 6;
     const yAt = (x) => yTop + (x / maxX) * (yBot - yTop);
     const tx = Math.round(RW * 0.44), tw = 6, lx = tx + tw;
@@ -277,6 +277,7 @@
         <text class="crash-tickt" x="${tx - 6}" y="${y}">${v ? "−" + Math.round(v * 100) : "0"}</text>`;
     }
     items.forEach((it, k) => {
+      if (it.x == null) return;
       const y = yAt(it.x), ry = k * RH + RH / 2, c = it.now ? "now" : depthBand(it.x);
       const mx = (lx + RW) / 2;
       svg += `<path class="crash-lead ${c}" d="M${lx} ${y} C${mx} ${y} ${mx} ${ry} ${RW} ${ry}"/>`;
@@ -291,11 +292,11 @@
           <div class="ev"><div class="ev-n">지금</div><div class="ev-s"><b>−${(it.x * 100).toFixed(1)}%</b><span class="wide"> · 52주 고점 대비 · ${ymd(meta.last.date)}</span></div></div>
           ${HORIZONS.map(() => `<div class="cell q">?</div>`).join("")}</div>`;
       }
-      const near = curD != null && Math.abs(it.x - curD) <= 0.05;
-      const spanNote = it.peak === it.trough ? "" : ` (고점부터 ${span(it.peak, it.trough)})`;
-      return `<div class="crash-row ${depthBand(it.x)}${near ? " near" : ""}" title="${it.name} · 사건 ${it.d} · 고점 ${it.peak} → 저점 ${it.trough}">
+      const near = it.x != null && curD != null && Math.abs(it.x - curD) <= 0.05;
+      const spanNote = !it.peak ? "" : ` (고점부터 ${span(it.peak, it.trough)})`;
+      return `<div class="crash-row ${depthBand(it.x ?? 0)}${near ? " near" : ""}" title="${it.name} · 사건 ${it.d} · ${it.peak ? `고점 ${it.peak} → ` : ""}저점 ${it.trough}">
         <div class="ev"><div class="ev-n">${it.name}${near ? '<span class="crash-tag">비슷</span>' : ""}</div>
-          <div class="ev-s"><b>${pct(it.dd)}</b><span class="slim"> · ${ymd(it.trough)}</span><span class="wide"> · 저점 ${ymd(it.trough)}${spanNote}</span></div></div>
+          <div class="ev-s"><b>${it.dd == null ? "–" : pct(it.dd)}</b><span class="slim"> · ${ymd(it.trough)}</span><span class="wide"> · 저점 ${ymd(it.trough)}${spanNote}</span></div></div>
         ${it.trough_f.map((v) => `<div class="cell${v == null ? " na" : ""}" style="background:${retBg(v)}">${fmtRet(v)}</div>`).join("")}</div>`;
     }).join("");
 
@@ -318,7 +319,8 @@
 
     const notes = [
       "각 하락장 기간의 최저 종가부터 1·3·6·12개월 후 첫 거래일 종가까지의 수익률입니다.",
-      "낙폭은 기간 내 저점까지의 고점 대비이며, 지금은 52주 고점 대비입니다.",
+      "낙폭은 기간 내 저점 이전 고점 대비입니다. 앞선 종가가 없으면 낙폭만 비워 둡니다. 지금은 52주 고점 대비입니다.",
+      "저점은 사후에 확인되는 값이며, 수익률은 배당을 더하지 않은 가격 기준입니다.",
     ];
     if (st.skipped) notes.push(`전체 기간의 데이터가 부족한 사건 ${st.skipped}개는 제외했습니다.`);
     $("crash-note").textContent = notes.join(" ");

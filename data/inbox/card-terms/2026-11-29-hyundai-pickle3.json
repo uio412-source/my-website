@@ -1,0 +1,109 @@
+{
+ "type": "card-terms",
+ "issuer": "현대카드",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "hyundai-msce2",
+   "queueKey": "hyundai-msce2",
+   "name": "현대카드M-경차전용카드 Edition2",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MSCE2",
+   "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03118",
+   "docDate": "2026-06-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 5000
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 현대카드M-경차전용카드 Edition2(유류세환급 포함) 일시불·할부 이용금액",
+   "grace": "신규 발급 시 발급월 포함 2개월간 전월 이용금액 관계없이 청구할인 제공",
+   "spendExclusions": [
+    "주유 할인이 적용된 주유·충전 이용금액",
+    "장기카드대출(카드론)",
+    "단기카드대출(현금서비스)",
+    "연회비·제수수료·이자",
+    "국세·관세·지방세·지방세외수입 등 공과금",
+    "전기요금·도시가스요금",
+    "아파트 관리비",
+    "초·중·고 학교납입금",
+    "대학·대학원 등록금",
+    "자동납부 서비스 이용 수수료"
+   ],
+   "benefitExclusions": [
+    "온라인·앱 결제(유종 확인 불가)",
+    "M포인트·H-Coin 사용 결제"
+   ],
+   "benefits": [
+    {
+     "group": "할인 서비스",
+     "label": "주유",
+     "place": "SK에너지·HD현대오일뱅크 주유",
+     "value": "리터당 150원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 20000,
+     "capScope": "월",
+     "limits": "1회 6만원·1일 12만원 한도, 신청 유종만"
+    },
+    {
+     "group": "할인 서비스",
+     "label": "충전소",
+     "place": "모든 충전소(LPG)",
+     "value": "리터당 150원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": "주유·충전 통합 한도",
+     "limits": "1회 6만원·1일 12만원 한도"
+    },
+    {
+     "group": "M포인트",
+     "label": "주유 적립",
+     "place": "GS칼텍스 주유",
+     "value": "리터당 60M",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "일 2회, 회당 10만원 한도(LPG 제외)"
+    },
+    {
+     "group": "M포인트",
+     "label": "신차 구매",
+     "place": "현대자동차·기아 신차 구매",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null
+    },
+    {
+     "group": "M포인트",
+     "label": "기본 적립",
+     "place": "국내 가맹점",
+     "value": "0.2%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null
+    },
+    {
+     "group": "M포인트",
+     "label": "추가 적립",
+     "place": "현대카드 홈페이지 경유 제휴 온라인쇼핑몰",
+     "value": "쇼핑몰별 고정률",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "기본 적립과 중복 가능, 1,000원 미만 절사"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+  "type": "card-terms",
+  "issuer": "우리카드",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "woori-500055",
+      "queueKey": "woori-500055",
+      "name": "카드의정석2 EVERYDAY CHECK",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500055",
+      "termsUrl": null,
+      "docDate": "2026-04-17",
+      "annualFee": [
+        {"brand": "Mastercard", "amount": 0}
+      ],
+      "brands": ["Mastercard", "국내전용"],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 카드별 국내외 가맹점 이용실적(매출 승인일 기준)",
+      "grace": "카드 수령(사용)등록일과 사용개시일 중 빠른 날부터 다음 달 말일까지 실적 미충족 시에도 30만~60만원 구간 서비스",
+      "spendExclusions": [
+        "아파트 관리비, 공공임대료·부동산임대료",
+        "정부지원금(보육료·유치원보조비·바우처)",
+        "대학(대학원) 등록금, 국세·지방세·공공요금",
+        "상품권·선불카드·기프트카드 구매 및 충전",
+        "교통카드 구매·충전, 고속버스 요금",
+        "각종 수수료와 이자, 매출취소"
+      ],
+      "benefitExclusions": [
+        "1만원 미만 결제 건(추가·특별 적립)",
+        "국세·지방세·공공요금·대학 등록금",
+        "상품권·선불카드·기프트카드 구매·충전",
+        "PG·간편결제 가맹점으로 분류된 결제",
+        "백화점·대형마트·면세점·공항 등 입점 매장"
+      ],
+      "benefits": [
+        {
+          "group": "기본",
+          "label": "국내외 적립",
+          "place": "국내·해외 가맹점",
+          "value": "0.2%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "tiers": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "전월 실적 조건 없음, 적립한도 없음",
+          "conditions": ["모아포인트(우리WON멤버스는 꿀머니) 1포인트=1원"]
+        },
+        {
+          "group": "추가 적립",
+          "label": "우리WON페이",
+          "place": "우리WON페이 온라인 결제",
+          "value": "0.5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "tiers": null,
+          "cap": null,
+          "capScope": "월",
+          "limits": "추가·특별 적립 통합 월 한도 내",
+          "conditions": ["1만원 미만 결제 제외", "매장 내 QR·바코드·NFC 결제 제외"]
+        },
+        {
+          "group": "특별 적립",
+          "label": "생활소비(커피·쇼핑·교통·주유·페이)",
+          "place": "커피(스타벅스·폴바셋·투썸·매머드), 쇼핑(이마트·롯데마트·홈플러스·GS더프레시·롯데슈퍼), 교통(버스·지하철·택시), 주유(SK주유소)",
+          "value": "1%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "tiers": [
+            {"spend": 300000, "cap": 10000},
+            {"spend": 600000, "cap": 20000}
+          ],
+          "cap": null,
+          "capScope": "월",
+          "shared": "추가·특별 적립 통합 한도",
+          "limits": "영역별 3천원(30만)·6천원(60만), 통합 1만·2만원",
+          "conditions": ["1만원 미만 결제 제외", "기본 적립과 중복 불가(특별 적립 우선)", "주유는 1일 1회·월 3회, LPG 제외"]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,231 @@
+{
+ "type": "card-terms",
+ "issuer": "KB국민카드",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "kb-09206",
+   "queueKey": "kb-09206",
+   "name": "KB국민 톡톡 my point카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?mainCC=a&cooperationcode=09206",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/09206__prdctOpmn_20230901.pdf",
+   "docDate": "2023-09-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 12000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 12000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 승인금액 기준",
+   "spendExclusions": [
+    "무이자할부 이용금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "상품권 및 선불카드 구입·충전",
+    "아파트관리비",
+    "초·중·고 학교납입금 전체",
+    "정부지원금",
+    "대학(원) 등록금",
+    "각종 세금",
+    "공과금(전기·수도)",
+    "4대 사회보험료",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "신차구매 청구(환급) 할인 전표"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "상품권 및 선불카드 구입·충전",
+    "해외이용 전표 전체(KB Pay 적립)",
+    "취소금액"
+   ],
+   "benefits": [
+    {
+     "label": "모든 가맹점",
+     "place": "국내외 모든 가맹점",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "적립한도 없음",
+     "conditions": [
+      "포인트리 1점 = 1원",
+      "결제일 다음 영업일 적립"
+     ]
+    },
+    {
+     "label": "KB Pay",
+     "place": "국내 온·오프라인 가맹점 KB Pay 결제",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": 10000,
+     "capScope": "월",
+     "conditions": [
+      "월 최대 1만 포인트리"
+     ],
+     "limits": null
+    },
+    {
+     "label": "연간 리워드",
+     "place": "KB Pay 국내 온·오프라인 결제납부 실적",
+     "value": "1만2천점",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": 12000,
+     "capScope": "연",
+     "conditions": [
+      "발급월 다음달~다음해 동월 KB Pay 연 300만원 이상",
+      "지급 시점 해지 시 미제공"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "kb-liiv-mate",
+   "queueKey": "kb-liiv-mate",
+   "name": "KB국민 Liiv Mate카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://card.kbcard.com/CMN/DVIEW/HSEMCXCRSCTC0001?ARTICLE_SERIAL=11440&ROUTE_TYPE=VIEW",
+   "termsUrl": null,
+   "docDate": "2026-11-28",
+   "annualFee": [
+    {
+     "brand": "K-World(UPI)",
+     "amount": 12000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "benefits": [
+    {
+     "label": "국내 기본적립",
+     "place": "국내 전 가맹점",
+     "value": "0.7%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "적립한도 없음"
+    },
+    {
+     "label": "간편결제",
+     "place": "삼성페이·카카오페이·네이버페이·KB Pay 등 온·오프라인 간편결제",
+     "value": "1.3%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "기본적립 0.7%와 합계 2.0%"
+     ]
+    },
+    {
+     "label": "음식·커피·여행·호텔",
+     "place": "음식점·커피전문점·관광여행사·특급/일반관광호텔 업종",
+     "value": "1.3%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null
+    },
+    {
+     "label": "대중교통·택시",
+     "place": "버스·지하철·택시(시외·고속버스 제외)",
+     "value": "1.3%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null
+    },
+    {
+     "label": "이동통신",
+     "place": "SKT·KT·LG U+ 요금 자동납부(알뜰폰·결합상품 제외)",
+     "value": "1.3%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null
+    },
+    {
+     "label": "해외",
+     "place": "해외 가맹점·해외직구",
+     "value": "2%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 100만원 이용금액까지"
+    },
+    {
+     "label": "영화",
+     "place": "CGV·메가박스 온라인 예매",
+     "value": "3,500원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 3500,
+     "capScope": "건",
+     "limits": "1일 2회·월 4회·연 10회"
+    },
+    {
+     "label": "놀이공원",
+     "place": "롯데월드·에버랜드·캐리비안베이",
+     "value": "30~50%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "롯데월드 월 2매·연 5매",
+     "conditions": [
+      "에버랜드 50% 연 10매",
+      "캐리비안베이 30%"
+     ]
+    }
+   ],
+   "spendExclusions": [
+    "무이자할부 이용금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "상품권 및 선불카드 구입·충전",
+    "아파트관리비",
+    "초·중·고 학교납입금 전체",
+    "정부지원금",
+    "대학(원) 등록금",
+    "각종 세금",
+    "공과금(전기·수도)",
+    "4대 사회보험료",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "해외이용 전표"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "상품권 및 선불카드 구입·충전",
+    "취소금액"
+   ]
+  }
+ ]
+}

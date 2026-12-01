@@ -1,0 +1,246 @@
+{
+  "type": "brand-services",
+  "issuer": "신한카드",
+  "collectedAt": "2026-12-01",
+  "collector": "Pickle",
+  "programs": [
+    {
+      "id": "shinhan-american-express-platinum-elite",
+      "queueKey": "shinhan-american-express-platinum-elite",
+      "brand": "American Express",
+      "tier": "PLATINUM ELITE",
+      "provider": "issuer_selection",
+      "docTitle": "AMEX Platinum Elite Service Guidebook 선택서비스 – 유형1 베스트T급",
+      "url": "https://www.shinhancard.com/pconts/download/card/MO_26_00794_amex_platinum_1_bestt.pdf",
+      "docDate": "2026-05-07",
+      "cards": ["The BEST-T"],
+      "services": [
+        {
+          "category": "hotel_valet",
+          "title": "호텔발레파킹 서비스",
+          "minimumSpend": 300000,
+          "grace": "신규 발급 회원은 발급 전월 이용금액이 없어 신규 발급 월에는 제공되지 않음",
+          "monthlyLimit": 5,
+          "quotaScope": "hotel_shared",
+          "sharedWith": "본인+가족카드 합산, 참여 호텔 전체 통합 월 5회",
+          "freeHours": 3,
+          "holderOnly": true,
+          "useRequired": true,
+          "hotels": [
+            {"name": "AC호텔바이메리어트 서울강남", "city": "서울"},
+            {"name": "JW메리어트동대문스퀘어 서울", "city": "서울"},
+            {"name": "JW메리어트호텔 서울(강남)", "city": "서울"},
+            {"name": "그랜드워커힐 서울", "city": "서울"},
+            {"name": "그랜드하얏트 서울", "city": "서울"},
+            {"name": "글래드여의도", "city": "서울"},
+            {"name": "노보텔앰배서더 서울강남", "city": "서울"},
+            {"name": "노보텔앰배서더 서울동대문", "city": "서울"},
+            {"name": "베스트웨스턴프리미어서울가든호텔", "city": "서울"},
+            {"name": "메이필드", "city": "서울"},
+            {"name": "몬드리안 서울이태원", "city": "서울"},
+            {"name": "반얀트리클럽앤스파 서울", "city": "서울"},
+            {"name": "비스타워커힐", "city": "서울"},
+            {"name": "서울드래곤시티", "city": "서울"},
+            {"name": "서울신라호텔", "city": "서울"},
+            {"name": "안다즈 서울강남", "city": "서울"},
+            {"name": "앰배서더 서울풀만호텔", "city": "서울"},
+            {"name": "메리어트 이그제큐티브 아파트먼트 서울", "city": "서울"},
+            {"name": "콘래드 서울호텔", "city": "서울"},
+            {"name": "파크하얏트 서울", "city": "서울"},
+            {"name": "플라자", "city": "서울"},
+            {"name": "힐튼가든인 서울강남", "city": "서울"},
+            {"name": "힐튼호텔 경주", "city": "경주"},
+            {"name": "그랜드하얏트 인천웨스트타워", "city": "인천"},
+            {"name": "파크하얏트 부산호텔", "city": "부산"},
+            {"name": "인터불고 대구", "city": "대구"}
+          ],
+          "conditions": [
+            "전월 1일~말일 이용금액(일시불+할부) 30만원 이상(교통카드는 전월 실적, 해외는 매입일 기준)",
+            "1일 2~3시간까지 무료 주차, 초과분은 별도 부과",
+            "호텔 객실·식음료 업장(연회장 제외) 이용 본인 방문에 한해 제공, 당일 영수증·주차권 제시"
+          ]
+        },
+        {
+          "category": "airport_lounge",
+          "title": "공항라운지 서비스",
+          "minimumSpend": 300000,
+          "annualLimit": 3,
+          "guestCount": 1,
+          "coverage": "인천공항 제1·2여객터미널 스카이허브·마티나 라운지(참여 라운지 통합 연 3회)",
+          "conditions": [
+            "본인 또는 본인+동반자 1인 무료",
+            "전월 이용금액 30만원 이상, 본인·가족카드 합산",
+            "당일 탑승권과 카드 제시"
+          ]
+        },
+        {
+          "category": "airport_valet",
+          "title": "공항발레파킹 서비스",
+          "minimumSpend": 300000,
+          "monthlyLimit": 3,
+          "quotaScope": "per_service",
+          "sharedWith": "참여 공항 전체 통합 월 3회",
+          "coverage": "인천국제공항 제1·2여객터미널",
+          "holderOnly": true,
+          "conditions": [
+            "전월 이용금액 30만원 이상, 본인·가족카드 합산",
+            "공식 주차대행 예약 사이트에서 사전 예약",
+            "주차요금은 본인 부담"
+          ]
+        },
+        {
+          "category": "airport_limousine",
+          "title": "공항 리무진 버스 및 공항 철도 편도 무료 서비스",
+          "minimumSpend": 0,
+          "monthlyLimit": 1,
+          "quotaScope": "shared_group",
+          "sharedWith": "공항 리무진 버스와 공항철도 편도 티켓 제공 횟수 통합 월 1회",
+          "conditions": [
+            "아멕스 프리미엄카드로 50만원 이상 항공권 구매 후 e티켓과 카드 제시",
+            "공항철도는 앱 예약 발권에 한해 제공(현장 매표소 불가)"
+          ]
+        },
+        {
+          "category": "airport_coffee",
+          "title": "공항(인천) 커피 무료 서비스",
+          "minimumSpend": 0,
+          "dailyLimit": 1,
+          "coverage": "인천공항 제휴 매장",
+          "conditions": ["핫 아메리카노(S) 1잔, 당일 보딩패스와 카드 제시"]
+        }
+      ]
+    },
+    {
+      "id": "shinhan-visa-platinum",
+      "queueKey": "shinhan-visa-platinum",
+      "brand": "Visa",
+      "tier": "Platinum",
+      "provider": "issuer_selection",
+      "docTitle": "VISA Platinum Service Guidebook 선택서비스 – 유형1 최근상품",
+      "url": "https://www.shinhancard.com/pconts/download/card/PC_26_00776_visa_platinum_1_new.pdf",
+      "docDate": "2026-05-11",
+      "cards": ["Air Platinum#", "RPM+ Platinum#", "The Dr.", "Deep Dream Platinum+", "THE BOON VIP", "Deep Taking", "Deep Making", "혼디모앙", "메리어트 본보이™ 더 클래식", "Point Plan+"],
+      "services": [
+        {
+          "category": "hotel_valet",
+          "title": "호텔발레파킹 서비스",
+          "minimumSpend": 300000,
+          "grace": "신규 발급 회원은 카드사용 등록 월에는 전월 실적 기반 서비스가 제공되지 않음",
+          "monthlyLimit": 3,
+          "quotaScope": "hotel_shared",
+          "sharedWith": "본인+가족카드 합산, 참여 호텔 전체 통합 월 3회",
+          "freeHours": 3,
+          "holderOnly": true,
+          "useRequired": true,
+          "hotels": [
+            {"name": "앰배서더서울풀만호텔", "city": "서울"},
+            {"name": "그랜드워커힐서울", "city": "서울"},
+            {"name": "스위스그랜드호텔", "city": "서울"},
+            {"name": "메이필드호텔", "city": "서울"},
+            {"name": "노보텔앰배서더서울강남", "city": "서울"},
+            {"name": "레스케이프", "city": "서울"},
+            {"name": "더플라자", "city": "서울"},
+            {"name": "메리어트이그제큐티브아파트먼트서울", "city": "서울"},
+            {"name": "AC호텔바이메리어트서울강남호텔", "city": "서울"},
+            {"name": "비스타워커힐서울", "city": "서울"},
+            {"name": "노보텔앰배서더서울동대문", "city": "서울"},
+            {"name": "글래드강남코엑스", "city": "서울"},
+            {"name": "서울드래곤시티", "city": "서울"},
+            {"name": "서울가든호텔", "city": "서울"},
+            {"name": "대구메리어트호텔", "city": "대구"},
+            {"name": "인터불고대구", "city": "대구"},
+            {"name": "그랜드머큐어앰배서더창원", "city": "창원"},
+            {"name": "그랜드하얏트인천웨스트타워", "city": "인천"},
+            {"name": "힐튼경주호텔", "city": "경주"}
+          ],
+          "conditions": [
+            "전월 1일~말일 이용금액(일시불+할부) 30만원 이상, 본인·가족카드 합산",
+            "1일 2~3시간까지 무료 주차, 초과분 별도 부과",
+            "호텔 객실·식음료 업장(연회장 제외) 이용 본인 방문에 한해 제공"
+          ]
+        },
+        {
+          "category": "airport_valet",
+          "title": "공항발레파킹 서비스",
+          "minimumSpend": 300000,
+          "monthlyLimit": 3,
+          "quotaScope": "per_service",
+          "sharedWith": "참여 공항 전체 통합 월 3회",
+          "coverage": "인천국제공항 제1·2여객터미널",
+          "holderOnly": true,
+          "conditions": [
+            "전월 이용금액 30만원 이상, 본인·가족카드 합산",
+            "공식 주차대행 예약 사이트에서 사전 예약",
+            "주차요금은 본인 부담"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shinhan-visa-platinum-01",
+      "queueKey": "shinhan-visa-platinum",
+      "brand": "Visa",
+      "tier": "Platinum",
+      "provider": "issuer_selection",
+      "docTitle": "VISA Platinum Service Guidebook 선택서비스 – 유형1 최근상품(카드상품 그룹 ①)",
+      "url": "https://www.shinhancard.com/pconts/download/card/PC_26_00776_visa_platinum_1_new.pdf",
+      "docDate": "2026-05-11",
+      "cards": ["Cube Platinum#", "Simple Platinum#", "내미래 Simple Platinum#"],
+      "services": [
+        {
+          "category": "hotel_valet",
+          "title": "호텔발레파킹 서비스",
+          "minimumSpend": 300000,
+          "grace": "카드상품 그룹 ①은 카드 사용 등록 월의 익월말일까지 전월 이용금액과 관계없이 제공",
+          "monthlyLimit": 3,
+          "quotaScope": "per_hotel",
+          "sharedWith": "본인+가족카드 합산, 호텔별 월 3회",
+          "freeHours": 3,
+          "holderOnly": true,
+          "useRequired": true,
+          "hotels": [
+            {"name": "앰배서더서울풀만호텔", "city": "서울"},
+            {"name": "그랜드워커힐서울", "city": "서울"},
+            {"name": "스위스그랜드호텔", "city": "서울"},
+            {"name": "메이필드호텔", "city": "서울"},
+            {"name": "노보텔앰배서더서울강남", "city": "서울"},
+            {"name": "레스케이프", "city": "서울"},
+            {"name": "더플라자", "city": "서울"},
+            {"name": "메리어트이그제큐티브아파트먼트서울", "city": "서울"},
+            {"name": "AC호텔바이메리어트서울강남호텔", "city": "서울"},
+            {"name": "비스타워커힐서울", "city": "서울"},
+            {"name": "노보텔앰배서더서울동대문", "city": "서울"},
+            {"name": "글래드강남코엑스", "city": "서울"},
+            {"name": "서울드래곤시티", "city": "서울"},
+            {"name": "서울가든호텔", "city": "서울"},
+            {"name": "대구메리어트호텔", "city": "대구"},
+            {"name": "인터불고대구", "city": "대구"},
+            {"name": "그랜드머큐어앰배서더창원", "city": "창원"},
+            {"name": "그랜드하얏트인천웨스트타워", "city": "인천"},
+            {"name": "힐튼경주호텔", "city": "경주"}
+          ],
+          "conditions": [
+            "전월 1일~말일 이용금액(일시불+할부) 30만원 이상, 본인·가족카드 합산",
+            "1일 2~3시간까지 무료 주차, 초과분 별도 부과",
+            "호텔 객실·식음료 업장(연회장 제외) 이용 본인 방문에 한해 제공"
+          ]
+        },
+        {
+          "category": "airport_valet",
+          "title": "공항발레파킹 서비스",
+          "minimumSpend": 300000,
+          "monthlyLimit": 3,
+          "quotaScope": "per_service",
+          "sharedWith": "참여 공항 전체 통합 월 3회",
+          "coverage": "인천국제공항 제1·2여객터미널",
+          "holderOnly": true,
+          "conditions": [
+            "전월 이용금액 30만원 이상, 본인·가족카드 합산",
+            "공식 주차대행 예약 사이트에서 사전 예약",
+            "주차요금은 본인 부담"
+          ]
+        }
+      ]
+    }
+  ]
+}

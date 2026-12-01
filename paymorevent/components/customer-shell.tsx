@@ -31,10 +31,10 @@ function useNav({current, onNav}: NavProps) {
 // Mr. 사이트 전환 (Stocks·Hotels·Travel·Pay는 assets/js/main.js에서 같은 메뉴를 만듦)
 const SITES = [
   {id: 'stocks', name: 'Stocks', desc: '마켓뷰 · 관심종목 & 뉴스 · 분배금 · AI', href: () => sitePath('../ungjup.html')},
-  {id: 'cards', name: 'Cards', desc: '카드상품 · 이벤트 · 내 혜택', href: () => sitePath()},
+  {id: 'cards', name: 'Cards & Pay', desc: '카드상품 · 이벤트 · 내 혜택', href: () => sitePath()},
   {id: 'hotels', name: 'Hotels', desc: '호텔 지도 · 등급표 · 이벤트 · 발레파킹', href: () => sitePath('../hotels/')},
   {id: 'travel', name: 'Travel', desc: '해외여행 혜택 · 여행지 · 여행준비', href: () => sitePath('../travel/')},
-  {id: 'pay', name: 'Pay', desc: '온누리 · 토스페이 · 네이버페이 가맹점', href: () => sitePath('../pay/')},
+  {id: 'pay', name: 'Deal', desc: '온누리 · 핫딜알림', href: () => sitePath('../pay/')},
 ] as const;
 
 function SiteSwitch() {
@@ -50,13 +50,13 @@ function SiteSwitch() {
     return () => { document.removeEventListener('pointerdown', close); document.removeEventListener('keydown', close); };
   }, [open]);
   return <div className="site-switch" ref={box}>
-    <a className="mc-logo" href={sitePath()} aria-label="Mr. Cards 홈">Mr. <span>Cards</span></a>
+    <a className="mc-logo" href={sitePath()} aria-label="Mr.Cards & Pay 홈">Mr.<span>Cards &amp; Pay</span></a>
     <button type="button" className="site-switch-btn" aria-label="다른 사이트로 이동" aria-expanded={open} aria-haspopup="true" onClick={() => setOpen(!open)}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
     </button>
     {open && <div className="site-switch-menu">
       {SITES.map(site => <a key={site.id} href={site.href()} aria-current={site.id === 'cards' ? 'true' : undefined}>
-        <b>Mr. <span>{site.name}</span></b><small>{site.desc}</small>
+        <b>{site.id === 'cards' ? 'Mr.' : 'Mr. '}<span>{site.name}</span></b><small>{site.desc}</small>
       </a>)}
     </div>}
   </div>;
@@ -152,7 +152,7 @@ function DbProgress() {
 
 export function SiteFooter({hideDatabaseDownload = false}: {hideDatabaseDownload?: boolean} = {}) {
   return <footer className="pm-footer">
-    <a href={sitePath()} className="pm-footer-brand">Mr. <span>Cards</span></a>
+    <a href={sitePath()} className="pm-footer-brand">Mr.<span>Cards &amp; Pay</span></a>
     <p>카드 상품과 이벤트를 한곳에서.</p>
     <div>
       <span>최종 이용 조건은 카드사 안내를 확인하세요.</span>

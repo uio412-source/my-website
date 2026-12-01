@@ -1,0 +1,779 @@
+{
+ "type": "card-terms",
+ "issuer": "우리카드",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": null,
+   "queueKey": "woori-102033",
+   "name": "Diners Club POINT",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102033",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/12/13/5ee20992-36c2-47a7-9bc8-13350538b67c.pdf",
+   "docDate": "2024-12-09",
+   "annualFee": [
+    {
+     "brand": "Diners Club",
+     "amount": 300000
+    }
+   ],
+   "brands": [
+    "Diners Club"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "포인트",
+     "label": "국내 기본적립",
+     "place": "국내 전 가맹점(롯데면세점·신라면세점 제외)",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "우리WON멤버스 회원은 우리WON꿀머니, 비회원은 모아포인트 적립"
+     ]
+    },
+    {
+     "group": "포인트",
+     "label": "국내 추가적립",
+     "place": "국내 전 가맹점",
+     "value": "0.5~1%",
+     "valueType": "적립",
+     "minimumSpend": 1000000,
+     "tiers": [
+      {
+       "spend": 1000000,
+       "cap": 50000
+      },
+      {
+       "spend": 3000000,
+       "cap": 50000
+      }
+     ],
+     "cap": 50000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 5만점",
+     "conditions": [
+      "전월 국내 100만원 이상 0.5%",
+      "300만원 이상 1%"
+     ]
+    },
+    {
+     "group": "포인트",
+     "label": "해외·면세점",
+     "place": "해외 가맹점, 면세점",
+     "value": "2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 50000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 5만점",
+     "conditions": [
+      "전월 국내 이용실적 조건 없음"
+     ]
+    },
+    {
+     "group": "포인트",
+     "label": "우리WON페이",
+     "place": "우리WON페이 결제",
+     "value": "0.3%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "우리WON페이 결제 시 추가적립"
+     ]
+    },
+    {
+     "group": "프리미엄",
+     "label": "프리미엄 기프트",
+     "place": "공항라운지 이용권·여행 할인권·신세계 상품권·신라면세점 선불카드·우리WON꿀머니 중 택1",
+     "value": "20만원 상당",
+     "valueType": "제공",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "연",
+     "shared": null,
+     "limits": "연 1회 택1",
+     "conditions": [
+      "초년도 국내 이용실적 50만원, 2차년도부터 전년도 500만원 이상",
+      "연회비 완납·본인회원만"
+     ]
+    },
+    {
+     "group": "프리미엄",
+     "label": "공항라운지",
+     "place": "국내외 공항라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "연",
+     "shared": null,
+     "limits": "연 20회",
+     "conditions": [
+      "전월 국내 이용실적 50만원 이상"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-103500",
+   "name": "the OPUS silver",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103500",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/9/22/af51bde2-a0cd-40f4-9d11-cedc129e3ee7.pdf",
+   "docDate": "2026-10-27",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 150000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 150000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "포인트",
+     "label": "국내 기본적립",
+     "place": "국내 전 가맹점",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "전월 국내외 이용실적 50만원 이상 시 특별적립 제공"
+     ]
+    },
+    {
+     "group": "포인트",
+     "label": "특별적립",
+     "place": "백화점(롯데·신세계·현대), 온라인쇼핑(쿠팡·SSG.COM·롯데ON·Hmall)",
+     "value": "2%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": 50000,
+     "capScope": "월",
+     "shared": "특별적립 통합",
+     "limits": "통합 5만점",
+     "conditions": [
+      "전월 국내외 이용실적 50만원 이상"
+     ]
+    },
+    {
+     "group": "포인트",
+     "label": "특별적립",
+     "place": "국내 항공권(대한항공·제주항공·진에어·에어부산 등), 국내 특급호텔, 면세점, 골프장, 해외 가맹점",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": 50000,
+     "capScope": "월",
+     "shared": "특별적립 통합",
+     "limits": "통합 5만점",
+     "conditions": [
+      "전월 국내외 이용실적 50만원 이상"
+     ]
+    },
+    {
+     "group": "프리미엄",
+     "label": "프리미엄 바우처",
+     "place": "할인형 바우처·프리미엄 호텔 외식 이용권·신세계 상품권 중 택1",
+     "value": "12만~13만원",
+     "valueType": "제공",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "연",
+     "shared": null,
+     "limits": "연 1회 택1",
+     "conditions": [
+      "1차년도 12만원, 2차년도 이상 13만원"
+     ]
+    },
+    {
+     "group": "프리미엄",
+     "label": "공항라운지",
+     "place": "국내외 공항라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "연",
+     "shared": null,
+     "limits": "통합 월 2회·연 4회",
+     "conditions": [
+      "동반 1인 동시 이용 가능",
+      "전월 국내외 이용실적 50만원 이상"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-103305",
+   "name": "D4카드의정석Ⅱ",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103305",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/2/29/e7f32ba4-5b50-4f45-8bcb-0ac29a5f68b9.pdf",
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 12000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 12000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "할인",
+     "label": "커피",
+     "place": "스타벅스, 투썸플레이스, 폴바셋, 커피빈",
+     "value": "55%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 11000
+      }
+     ],
+     "cap": 3300,
+     "capScope": "건",
+     "shared": null,
+     "limits": "건당 3,300원·통합 월 1만1천원",
+     "conditions": [
+      "매년 11~12월 통합 월 22,000원",
+      "할인 횟수 제한 없음",
+      "전월 국내 30만원 이상"
+     ]
+    },
+    {
+     "group": "할인",
+     "label": "대중교통",
+     "place": "시내버스·지하철(후불교통), 택시",
+     "value": "33%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 2200,
+     "capScope": "건",
+     "shared": null,
+     "limits": "택시 건당 최대 2,200원",
+     "conditions": [
+      "전월 국내 30만원 이상"
+     ]
+    },
+    {
+     "group": "할인",
+     "label": "편의점",
+     "place": "편의점 업종",
+     "value": "11%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 1100,
+     "capScope": "건",
+     "shared": null,
+     "limits": "건당 1,100원",
+     "conditions": [
+      "전월 국내 30만원 이상"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-103564",
+   "name": "E1 우리카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103564",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/7/18/1fa469f9-09cd-449c-9efb-1bd48d7b18c6.pdf",
+   "docDate": "2025-07-09",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "Mastercard"
+   ],
+   "minimumSpend": 400000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "할인",
+     "label": "E1 충전소",
+     "place": "E1 충전소(LPG·수소·전기)",
+     "value": "할인",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 20000
+      }
+     ],
+     "cap": 20000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1만~2만원",
+     "conditions": [
+      "전월 국내외 가맹점 40만~80만원 1만원",
+      "80만원 이상 2만원"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-102864",
+   "name": "K-패스 우리카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102864",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/12/23/f6e9ce88-89a5-4e46-8c17-ae46090887e4.pdf",
+   "docDate": "2026-01-30",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 400000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "할인",
+     "label": "국내 가맹점",
+     "place": "국내 전 가맹점",
+     "value": "0.3%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 800000,
+       "cap": 10000
+      }
+     ],
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "기본 할인",
+     "limits": "월 5천~1만원",
+     "conditions": [
+      "전월 국내가맹점 40만~80만원 5,000원",
+      "80만원 이상 10,000원"
+     ]
+    },
+    {
+     "group": "할인",
+     "label": "카페·편의점",
+     "place": "카페·편의점 업종",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 800000,
+       "cap": 10000
+      }
+     ],
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "생활 할인",
+     "limits": "월 5천~1만원",
+     "conditions": [
+      "전월 국내가맹점 40만원 이상"
+     ]
+    },
+    {
+     "group": "할인",
+     "label": "대중교통",
+     "place": "버스·지하철",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 800000,
+       "cap": 10000
+      }
+     ],
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 5천~1만원",
+     "conditions": [
+      "K-패스 환급과 별도",
+      "전월 국내가맹점 40만원 이상"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-104168",
+   "name": "KT 36 Plus 우리카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104168",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/29/932d64b8-ad36-4c0a-bafd-8c59df912c08.pdf",
+   "docDate": "2025-12-29",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 25000
+    },
+    {
+     "brand": "Visa",
+     "amount": 25000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 400000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "통신",
+     "label": "KT 청구할인",
+     "place": "KT 통신요금 자동납부, KT 단말기 장기할부(36개월)",
+     "value": "8천~1만8천원",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 8000
+      },
+      {
+       "spend": 800000,
+       "cap": 13000
+      },
+      {
+       "spend": 1200000,
+       "cap": 18000
+      }
+     ],
+     "cap": 18000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 8천~1만8천원",
+     "conditions": [
+      "40만~80만 8,000원, 80만~120만 13,000원, 120만원 이상 18,000원",
+      "37개월 이후 5,000원"
+     ]
+    },
+    {
+     "group": "통신",
+     "label": "KT 단말기 장기할부",
+     "place": "KT 단말기 36개월 할부",
+     "value": "연 7.0%",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "10만원 이상",
+     "conditions": [
+      "원금 균등 상환"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": null,
+   "queueKey": "woori-104169",
+   "name": "LG전자 Platinum 우리카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104169",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/2/332befbe-f34a-4839-ac51-2046088374f8.pdf",
+   "docDate": "2025-12-12",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 25000
+    },
+    {
+     "brand": "Visa",
+     "amount": 25000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 1000000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "쇼핑",
+     "label": "LG전자 구독",
+     "place": "LG전자 구독요금 자동납부",
+     "value": "2만9천~4만원",
+     "valueType": "할인",
+     "minimumSpend": 1000000,
+     "tiers": [
+      {
+       "spend": 1000000,
+       "cap": 29000
+      },
+      {
+       "spend": 1500000,
+       "cap": 34000
+      },
+      {
+       "spend": 2000000,
+       "cap": 40000
+      }
+     ],
+     "cap": 40000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 2만9천~4만원",
+     "conditions": [
+      "100만~150만 29,000원, 150만~200만 34,000원, 200만원 이상 40,000원",
+      "LG전자 구독·자동납부 필수"
+     ]
+    }
+   ]
+  }
+ ]
+}

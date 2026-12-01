@@ -1,0 +1,66 @@
+{
+  "type": "card-terms",
+  "issuer": "IBK기업은행",
+  "collectedAt": "2026-11-29",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "ibk-103937",
+      "queueKey": "ibk-103937",
+      "name": "IBK포인트",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=103937&mbkNo=003",
+      "termsUrl": null,
+      "docDate": "2024-10-25",
+      "annualFee": [
+        {"brand": "국내전용", "amount": 21000},
+        {"brand": "Visa", "amount": 22000},
+        {"brand": "Mastercard", "amount": 22000}
+      ],
+      "brands": ["국내전용", "Visa", "Mastercard"],
+      "minimumSpend": 500000,
+      "spendBasis": "전월 1일~말일 국내·외 가맹점 이용금액(국내는 승인시점, 해외는 매출표 접수일 기준)",
+      "grace": "카드사용 등록일로부터 다음 월말까지 실적과 관계없이 건당 결제금액 기준으로 적립",
+      "spendExclusions": ["각종 세금·공과금", "4대보험", "국가·공공기관 가맹점", "대학(대학원) 등록금", "초중고 학부모부담금", "수수료 및 이자", "상품권(선불카드 포함) 구입·충전", "아파트관리비", "단기카드대출", "장기카드대출", "무이자할부", "매출취소금액"],
+      "benefitExclusions": ["무이자할부(변형 무이자 포함)", "각종 세금·공과금", "4대보험", "국가·공공기관 가맹점", "대학(대학원) 등록금", "초중고 학부모부담금", "수수료 및 이자", "상품권(선불카드 포함) 구입·충전", "아파트관리비", "단기카드대출", "장기카드대출", "매출취소금액"],
+      "benefits": [
+        {"group": "국내외 적립", "label": "국내외", "place": "국내·외 가맹점", "value": "0.6%", "valueType": "적립", "minimumSpend": 500000, "cap": 50000, "capScope": "월", "shared": "통합 월 적립한도", "limits": "건당 10만원 미만 · 월 5만포인트"},
+        {"group": "국내외 적립", "label": "국내외", "place": "국내·외 가맹점", "value": "0.8%", "valueType": "적립", "minimumSpend": 500000, "cap": 50000, "capScope": "월", "shared": "통합 월 적립한도", "limits": "건당 10만~30만원"},
+        {"group": "국내외 적립", "label": "국내외", "place": "국내·외 가맹점", "value": "1.1%", "valueType": "적립", "minimumSpend": 500000, "cap": 50000, "capScope": "월", "shared": "통합 월 적립한도", "limits": "건당 30만~70만원"},
+        {"group": "국내외 적립", "label": "국내외", "place": "국내·외 가맹점", "value": "2.2%", "valueType": "적립", "minimumSpend": 500000, "cap": 50000, "capScope": "월", "shared": "통합 월 적립한도", "limits": "건당 70만~100만원"},
+        {"group": "국내외 적립", "label": "국내외", "place": "국내·외 가맹점", "value": "3.3%", "valueType": "적립", "minimumSpend": 500000, "cap": 50000, "capScope": "월", "shared": "통합 월 적립한도", "limits": "건당 100만원 이상"}
+      ]
+    },
+    {
+      "cardId": "ibk-103105",
+      "queueKey": "ibk-103105",
+      "name": "K-패스(신용)",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=103105&mbkNo=003",
+      "termsUrl": null,
+      "docDate": "2024-04-04",
+      "annualFee": [
+        {"brand": "국내전용", "amount": 2000},
+        {"brand": "Mastercard", "amount": 4000}
+      ],
+      "brands": ["국내전용", "Mastercard"],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 이용금액(교통특화 서비스 이용금액·아파트관리비 제외)",
+      "grace": "카드사용 등록일로부터 다음 월말까지 20만원 구간 서비스 제공",
+      "spendExclusions": ["교통특화 서비스 이용금액", "아파트관리비"],
+      "benefitExclusions": ["간편결제 결제건(할인 미제공 가능)", "앱을 통한 일반교통 결제"],
+      "benefits": [
+        {"group": "대중교통", "label": "버스·지하철", "place": "후불교통카드 사용 가능 전지역(버스·지하철·유료도로)", "value": "100원", "valueType": "할인", "minimumSpend": 200000, "cap": 10000, "capScope": "월", "limits": "1일 3회 · 평일 100원(50만원↑ 200원)", "conditions": ["주말·공휴일 200원(50만원↑ 300원)", "환승요금 제외"]},
+        {"group": "일반교통", "label": "철도·고속버스·택시", "place": "KORAIL 매표소·온라인, 고속버스 매표소·앱, 신용카드 사용가능 택시", "value": "5%", "valueType": "할인", "minimumSpend": 200000, "cap": 5000, "capScope": "월", "limits": "1일 1회·월 2회 · 월 5천원", "conditions": ["앱 결제 할인 미제공"]},
+        {"group": "생활", "label": "주유", "place": "GS칼텍스(LPG 포함)", "value": "리터당 40원", "valueType": "할인", "minimumSpend": 200000, "cap": null, "limits": "1일 1회·월 4회 · 회당 주유 10만원 한도"},
+        {"group": "생활", "label": "통신", "place": "SKT·KT·LG U+ 휴대폰요금 자동이체", "value": "3%", "valueType": "할인", "minimumSpend": 200000, "cap": 1200, "capScope": "월", "limits": "월 1회 · 최초 승인건"},
+        {"group": "생활", "label": "외식", "place": "아웃백·빕스", "value": "10%", "valueType": "할인", "minimumSpend": 200000, "cap": null, "limits": "통합 월 1회 · 1회 10만원 한도"},
+        {"group": "생활", "label": "영화", "place": "메가박스·CGV(공식 홈페이지·앱 온라인 예매)", "value": "2,000원", "valueType": "할인", "minimumSpend": 200000, "cap": 2000, "capScope": "건", "limits": "통합 월 1회·연 6회"},
+        {"group": "생활", "label": "놀이공원", "place": "주요 놀이공원", "value": "50%", "valueType": "할인", "minimumSpend": 200000, "cap": null, "limits": "본인 무료입장 또는 자유이용권 50% · 통합 월 1회·연 4회"},
+        {"group": "생활", "label": "무이자할부", "place": "백화점·할인점 업종", "value": "면제", "valueType": "면제", "minimumSpend": 200000, "cap": null, "limits": "2~3개월"}
+      ]
+    }
+  ]
+}
