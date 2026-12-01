@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-02 07:21 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-02 07:46 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,8 @@ _자동 생성 2026-12-02 07:21 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#755](https://github.com/uio412-source/my-website/pull/755) | Grok | fix(cards): 신한 전수 대조 — 통합할인한도 누락 피킹률 14장 정정 | 2026-12-02 07:44 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
+| [#754](https://github.com/uio412-source/my-website/pull/754) | Grok | chore(agent): Grok 2026-12-02 작업 잠금 (신한 전수 대조·일일 수집) | 2026-12-02 07:22 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#753](https://github.com/uio412-source/my-website/pull/753) | ChatGPT | fix(cards): 신한 D-day·MG 라이프핏 공식 통합 한도 반영 | 2026-12-02 07:12 | 3파일 · data/inbox/card-terms 2 · paymorevent/ 1 | 머지 |
 | [#752](https://github.com/uio412-source/my-website/pull/752) | Pickle | chore(agent): Pickle 야간 수집·검수 기록·대기열·현재판 갱신 (2026-12-02) | 2026-12-02 02:44 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#751](https://github.com/uio412-source/my-website/pull/751) | Pickle | fix(picking): 우체국 건설올패스 통합 캐시백 한도 반영, A14 잔여 5건 기록 (Pickle) | 2026-12-02 02:43 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
@@ -59,8 +61,6 @@ _자동 생성 2026-12-02 07:21 KST · `python tools/data/agent_sync.py` · 기�
 | [#732](https://github.com/uio412-source/my-website/pull/732) | Pickle | fix(cards): 건(capScope) 한도 오매핑 전수 수정 — 올마이쇼핑 카드 (해외) 3.64→2… | 2026-12-01 15:59 | 16파일 · data/inbox/card-terms 7 · docs/ 4 · data… | 머지 |
 | [#725](https://github.com/uio412-source/my-website/pull/725) | ChatGPT | fix(cards): 통합한도·실적 조건 전수검수 및 KT 더블혜택 등 10종 정정 | 2026-12-01 15:51 | 23파일 · tools/data 10 · data/inbox/card-terms 8 … | 머지 |
 | [#731](https://github.com/uio412-source/my-website/pull/731) | Pickle | fix(picking): 이용금액 한도 오독·구간 한도 누락·연 한도 피킹률 수정 (Pickle) | 2026-12-01 13:05 | 10파일 · docs/ 3 · paymorevent/ 3 · data/ 2 외 1곳 | 머지 |
-| [#730](https://github.com/uio412-source/my-website/pull/730) | Pickle | fix(issuance): '2023년'을 3년으로 읽던 수령 제한 오판 수정 (Pickle) | 2026-12-01 09:37 | 2파일 · paymorevent/ 1 · tools/data 1 | 머지 |
-| [#728](https://github.com/uio412-source/my-website/pull/728) | Pickle | data(issuance): 12월 발급 지원금 이벤트 76건 갱신 (Pickle · 매월 정기) | 2026-12-01 09:27 | 2파일 · paymorevent/ 1 · tools/data 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -68,16 +68,13 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 ### 잠금 (작업 중인 영역 — 끝나면 `lock`을 `null`로 비웁니다)
 
-| 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
-|---|---|---|---|---|---|---|
-| Grok | - | `ai/grok/shinhan-audit-2026-12-02 · ai/chatgpt/data-2026-12-02-grok` | - | 2026-12-02 07:40 | 1시간 안 |  |
-
-_6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
+_지금 잠근 영역이 없습니다._
 
 ### 열린 PR
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
+| [#756](https://github.com/uio412-source/my-website/pull/756) | Grok | `ai/chatgpt/data-2026-12-02-grok` | 2026-12-02 07:44 | 3파일 · data/inbox/card-events 2 · data/i… | data: 수집 2026-12-02 (Grok · KB 11·농협 6 이벤트, 신한 발급… |
 | [#734](https://github.com/uio412-source/my-website/pull/734) | ChatGPT | `ai/chatgpt/fix-issuance-december-…` | 2026-12-01 16:01 | 7파일 · paymorevent/ 5 · tools/data 2 | fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
 | [#688](https://github.com/uio412-source/my-website/pull/688) | ChatGPT | `ai/chatgpt/fix-generated-picking-…` | 2026-11-30 13:08 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호 |
@@ -107,13 +104,13 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | ChatGPT | `data/agent-notes/chatgpt.json` | #753 fix(cards): 신한 D-day·MG 라이프핏 공식 통… | 2026-12-02 07:12 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
 | Pickle | `data/agent-notes/pickle.json` | #752 chore(agent): Pickle 야간 수집·검수 기록·… | 2026-12-02 02:44 | 197건 |
-| Grok | `data/agent-notes/grok.json` | #746 chore(agent): Grok 롯데 재수집 기록·잠금 해제 | 2026-12-01 18:57 | 46건 |
+| Grok | `data/agent-notes/grok.json` | #755 fix(cards): 신한 전수 대조 — 통합할인한도 누락 … | 2026-12-02 07:44 | 56건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 237건
+### 다시 볼 것 (open) — 247건
 
 - **2026-12-02 · Pickle · A14 잔여 5건 — samsung-abp1689·woori-102861·mg-104064·woori-500102·shinhan-201910140001**
   - 사유: 통합 한도 이름(shared)만 있고 금액(cap·limits)이 정리본에 없어 그룹만 묶으면 계산이 0이 됨. 자동 계획이 예산의 3~7배 결제를 가정(1.33·0.75·4.17·3.75·4.17%). docs/picking-audit-2026-12-02.md
@@ -549,6 +546,14 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
   - 사유: www.suhyup-bank.com 브라우저도 ERR_CONNECTION_CLOSED
   - 재시도: Pickle 경로(브라우저 렌더)로 연결되는 환경에서
   - 참고: #708
+- **- · Grok · 농협 채널 발급 이벤트 6636~6645·6635**
+  - 사유: 본문이 이미지뿐이라 조건 판독 불가
+  - 재시도: 텍스트 공지·상품설명 페이지가 생기면 수집
+  - 참고: shinhan-audit-2026-12-02
+- **- · Grok · 대기열 todo 22장(kb-09084·카카오/토스뱅크·hana-16798·롯데 2장·수협 4장·우체국·전북 9장)**
+  - 사유: 이전 기록 사유(혜택 없음·설명서 미공시·상세 리다이렉트·연결 실패) 그대로
+  - 재시도: 사유 해소 시 수집
+  - 참고: shinhan-audit-2026-12-02
 - **- · Grok · 롯데 발급 캐시백 11412·11416·11423**
   - 사유: 기본 보상에 장·단기카드대출 이용동의가 필수(3장 규칙) → 일부러 제외
   - 재시도: 조건이 바뀌면 다시 확인
@@ -561,14 +566,46 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
   - 사유: 공식 상품 페이지 본문에 구간 표가 없음(신규 2개월 1.5만원만 확인) — 값 미확인으로 정리본 유지
   - 재시도: 상품설명서 PDF 또는 페이지 이미지 표 확인
   - 참고: lotte-recollect
+- **- · Grok · 삼성카드 이벤트 목록**
+  - 사유: HTTP 500
+  - 재시도: 다음 실행에서 재시도
+  - 참고: shinhan-audit-2026-12-02
+- **- · Grok · 신한 S-Line 체크(마이펫)·S-Line 체크(미니언즈)·SOL트래블 상품 페이지**
+  - 사유: 302→404 / 404 페이지
+  - 재시도: 신한 상품 검색에서 새 URL 확인
+  - 참고: shinhan-audit-2026-12-02
+- **- · Grok · 신한 통합한도 검출 11장(롯데마트 맥스·프레딧·네스프레소·Shopping·CJ ONE 체크·몰테일 체크·KaPick·CMA R+ Love 체크·투썸 2종·카카오페이 체크·L.PAY 체크)**
+  - 사유: 손확인 미완
+  - 재시도: 다음 실행에서 카드별 수작업 계획
+  - 참고: shinhan-audit-2026-12-02
+- **- · Grok · 신한카드 이벤트 목록 JSON(/logic/json/evnPgsList.json)**
+  - 사유: 404 리다이렉트
+  - 재시도: 신한 이벤트 페이지 HTML 목록 경로 확인 후 재시도
+  - 참고: shinhan-audit-2026-12-02
+- **- · Grok · 싱가포르항공 크리스플라이어 더 베스트 docDate**
+  - 사유: 심의필 2026-11-17이 더 새로움 — 혜택 재확인 전
+  - 재시도: 혜택 재확인 후 card-terms 갱신
+  - 참고: shinhan-audit-2026-12-02
+- **- · Grok · 아모레퍼시픽 신한카드 뷰티포인트 12%**
+  - 사유: 단일 브랜드 포인트 인정·실적 포함 여부가 기준상 애매
+  - 재시도: Ahn 결정 후 반영
+  - 참고: shinhan-audit-2026-12-02
 - **- · Grok · 옛 LOCA 시리즈 12장(LPCDXAA 안내 페이지) 연회비·발급 상태**
   - 사유: 상품 페이지가 LPCDXAA_V001로 303 이동, 연회비 표·신청 버튼 없음 — 연회비는 2020 상품설명서로만 확인
   - 재시도: 롯데카드 고객센터 공지·상품설명서 개정판
   - 참고: #741
+- **- · Grok · 하나·롯데·우리·BC/페이북·IBK 이벤트, 호텔 프로모션, 상품공시실 변경**
+  - 사유: 오늘은 신한 전수 대조로 시간 소진 — 미확인
+  - 재시도: 다음 실행에서 우선 확인
+  - 참고: shinhan-audit-2026-12-02
 - **- · Grok · 현대 M포인트 계열 10장·hana-16937·nh-90010051 규칙 spendExcluded:false**
   - 사유: 둘째 달 기준 예외(할인분 실적 포함)로 남아 있는 기존 손 검수 값. 원문 근거 재확인 필요
   - 재시도: 상품설명서 실적 제외 항목 대조
   - 참고: #718
+- **- · Grok · 현대카드 이벤트 목록**
+  - 사유: 연결 실패(000)
+  - 재시도: 다음 실행에서 재시도
+  - 참고: shinhan-audit-2026-12-02
 - **- · Grok · 현대카드 이벤트 목록·브랜드 안내**
   - 사유: www.hyundaicard.com ERR_CONNECTION_CLOSED(curl·브라우저 각 1회)
   - 재시도: 다음 런에서 재시도
