@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-02 02:44 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-02 07:21 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,8 @@ _자동 생성 2026-12-02 02:44 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#753](https://github.com/uio412-source/my-website/pull/753) | ChatGPT | fix(cards): 신한 D-day·MG 라이프핏 공식 통합 한도 반영 | 2026-12-02 07:12 | 3파일 · data/inbox/card-terms 2 · paymorevent/ 1 | 머지 |
+| [#752](https://github.com/uio412-source/my-website/pull/752) | Pickle | chore(agent): Pickle 야간 수집·검수 기록·대기열·현재판 갱신 (2026-12-02) | 2026-12-02 02:44 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#751](https://github.com/uio412-source/my-website/pull/751) | Pickle | fix(picking): 우체국 건설올패스 통합 캐시백 한도 반영, A14 잔여 5건 기록 (Pickle) | 2026-12-02 02:43 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 | [#750](https://github.com/uio412-source/my-website/pull/750) | Pickle | fix(valet): 브랜드 안내서 호텔 표기 4건 연결 + BC 브랜드 안내장 경로·유효기간 점검 (Pi… | 2026-12-02 02:43 | 3파일 · docs/ 2 · hotels/ 1 | 머지 |
 | [#749](https://github.com/uio412-source/my-website/pull/749) | Pickle | data(brand-services): BC 플래티늄 Visa·Mastercard 선택 서비스 2026년판… | 2026-12-02 02:42 | 1파일 · data/inbox/brand-services 1 | 머지 |
@@ -59,8 +61,6 @@ _자동 생성 2026-12-02 02:44 KST · `python tools/data/agent_sync.py` · 기�
 | [#731](https://github.com/uio412-source/my-website/pull/731) | Pickle | fix(picking): 이용금액 한도 오독·구간 한도 누락·연 한도 피킹률 수정 (Pickle) | 2026-12-01 13:05 | 10파일 · docs/ 3 · paymorevent/ 3 · data/ 2 외 1곳 | 머지 |
 | [#730](https://github.com/uio412-source/my-website/pull/730) | Pickle | fix(issuance): '2023년'을 3년으로 읽던 수령 제한 오판 수정 (Pickle) | 2026-12-01 09:37 | 2파일 · paymorevent/ 1 · tools/data 1 | 머지 |
 | [#728](https://github.com/uio412-source/my-website/pull/728) | Pickle | data(issuance): 12월 발급 지원금 이벤트 76건 갱신 (Pickle · 매월 정기) | 2026-12-01 09:27 | 2파일 · paymorevent/ 1 · tools/data 1 | 머지 |
-| [#729](https://github.com/uio412-source/my-website/pull/729) | Pickle | chore: 실수로 커밋된 drafts/ 초안 파일 정리 | 2026-12-01 09:26 | 3파일 · drafts/ 3 | 머지 |
-| [#727](https://github.com/uio412-source/my-website/pull/727) | Pickle | fix(cards): '1일 1회·월 3회'를 월 3회로 읽도록 횟수 판정 수정 (Pickle · Hola… | 2026-12-01 09:22 | 10파일 · docs/ 3 · drafts/ 3 · data/ 2 외 2곳 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -68,7 +68,11 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 ### 잠금 (작업 중인 영역 — 끝나면 `lock`을 `null`로 비웁니다)
 
-_지금 잠근 영역이 없습니다._
+| 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
+|---|---|---|---|---|---|---|
+| Grok | - | `ai/grok/shinhan-audit-2026-12-02 · ai/chatgpt/data-2026-12-02-grok` | - | 2026-12-02 07:40 | 1시간 안 |  |
+
+_6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
 ### 열린 PR
 
@@ -100,9 +104,9 @@ _지금 잠근 영역이 없습니다._
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
-| ChatGPT | `data/agent-notes/chatgpt.json` | #748 fix(cards): 현장할인 피킹률 제외 경로 보강 | 2026-12-01 22:48 | 0건 |
+| ChatGPT | `data/agent-notes/chatgpt.json` | #753 fix(cards): 신한 D-day·MG 라이프핏 공식 통… | 2026-12-02 07:12 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #751 fix(picking): 우체국 건설올패스 통합 캐시백 한도… | 2026-12-02 02:43 | 197건 |
+| Pickle | `data/agent-notes/pickle.json` | #752 chore(agent): Pickle 야간 수집·검수 기록·… | 2026-12-02 02:44 | 197건 |
 | Grok | `data/agent-notes/grok.json` | #746 chore(agent): Grok 롯데 재수집 기록·잠금 해제 | 2026-12-01 18:57 | 46건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
