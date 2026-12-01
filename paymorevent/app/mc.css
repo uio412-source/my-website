@@ -677,3 +677,52 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
   .is-c-rule .is-rule { display: block; }
   .is-c-rule::before { display: block; margin-bottom: 2px; }
 }
+
+
+/* 카드사명 옆 한 줄 뉴스 자막: 혜택 칩은 정적인 읽기용으로 유지. */
+.mc-card-kicker { display: flex; align-items: center; gap: clamp(5px, 1.5vw, 12px); min-width: 0; }
+.mc-card-kicker .mc-issuer { flex: 0 1 auto; max-width: 57%; }
+.mc-card-kicker .mc-issuer:only-child { max-width: 100%; }
+.mc-card-ticker {
+  flex: 1 1 2.5rem; min-width: 0; position: relative; display: block; overflow: hidden;
+  font-size: .66rem; line-height: 1.45; font-weight: 700; white-space: nowrap;
+  color: var(--mc-primary); padding-inline-start: 9px;
+}
+.mc-card-ticker::before {
+  content: ""; position: absolute; inset-inline-start: 0; top: calc(50% - 2px);
+  width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .72;
+}
+.mc-ticker-track { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mc-ticker-copy { display: inline; }
+.mc-ticker-copy > span + span::before { content: "·"; margin-inline: 6px; opacity: .64; }
+.mc-ticker-copy[data-repeat] { display: none; }
+.mc-card-ticker[data-rolling] { container-type: inline-size; mask-image: linear-gradient(to right, #000 calc(100% - 12px), transparent); }
+.mc-card-ticker[data-rolling] .mc-ticker-track { display: flex; width: max-content; animation: mc-card-ticker-scroll 15s linear infinite; }
+.mc-card-ticker[data-rolling] .mc-ticker-copy {
+  display: inline-block; min-width: 100cqi; padding-inline-end: 1.5rem; box-sizing: border-box; flex: none;
+}
+@keyframes mc-card-ticker-scroll { to { transform: translateX(-50%); } }
+.mc-rows[data-tickers-paused] .mc-ticker-track, .mc-cardrow:focus-within .mc-ticker-track { animation-play-state: paused; }
+@media (hover: hover) { .mc-cardrow:hover .mc-ticker-track { animation-play-state: paused; } }
+.mc-ticker-transcript {
+  position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.mc-list-tools { display: flex; gap: 6px; align-items: center; }
+.mc-ticker-toggle {
+  display: grid; place-items: center; width: 32px; min-height: 32px; flex: none;
+  color: var(--mc-muted); background: var(--mc-bg); border: 1px solid var(--mc-border); border-radius: 999px; cursor: pointer;
+}
+.mc-ticker-toggle[aria-pressed="true"] { color: var(--mc-primary); }
+.mc-ticker-toggle:focus-visible { outline: 2px solid var(--mc-primary); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .mc-ticker-toggle { display: none; }
+  .mc-ticker-transcript {
+    position: static; width: auto; height: auto; overflow: visible; clip-path: none;
+    white-space: normal; color: var(--mc-primary); font-size: .7rem; line-height: 1.4;
+  }
+  .mc-card-ticker[data-rolling] { mask-image: none; }
+  .mc-card-ticker[data-rolling] .mc-ticker-track { display: block; width: auto; animation: none; }
+  .mc-card-ticker[data-rolling] .mc-ticker-copy { display: inline; min-width: 0; padding: 0; }
+  .mc-card-ticker[data-rolling] .mc-ticker-copy[data-repeat] { display: none; }
+}

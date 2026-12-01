@@ -20,6 +20,7 @@ import {sitePath} from '@/lib/site-path';
 import {CompareDock, CompareToggle} from '@/components/compare';
 import {MineView} from '@/components/mine';
 import {spendShort} from '@/lib/card-value';
+import {cardTickerFeatures, curatedCardFeatures} from '@/lib/card-feature-ticker';
 import {ISSUER_FILTERS, feeLabel, typeLabel, headlineAmount, highlights, issuerFilterLabel, koReading, RESTRICTED, searchScore, today, ymd} from '@/lib/mc-text';
 import sources from '@/data/personal-benefit-sources.json';
 
@@ -35,6 +36,23 @@ const THEMES = ['무실적', 'K패스', '통신', '해외', '마일리지', '라
 const whyFor = (c: Card, t: string) => t === '호텔 등급' ? hotelTier(c) : (ELIGIBILITY_THEMES as readonly string[]).includes(t) ? useFit(c, t) : null;
 const EXPLAINED = new Set<string>(['호텔 등급', ...ELIGIBILITY_THEMES]);
 const PAGE = 30;
+const PAUSE_CARD_TICKERS_KEY = 'mrcards.pause-card-tickers';
+
+function CardFeatureTicker({features}: {features: string[]}) {
+  if (!features.length) return null;
+  const rolling = features.length > 1;
+  const labels = features.join(' · ');
+  const duration = Math.max(12, Math.min(28, Math.round(labels.length * .34)));
+  const segment = (repeat: boolean) => <span className="mc-ticker-copy" data-repeat={repeat || undefined}>
+    {features.map(feature => <span key={feature}>{feature}</span>)}
+  </span>;
+  // The scrolling copy is decorative; each feature is available in a static accessible copy.
+  return <span className="mc-card-ticker" aria-hidden="true" data-rolling={rolling || undefined}>
+    <span className="mc-ticker-track" style={rolling ? {animationDuration: `${duration}s`} : undefined}>
+      {segment(false)}{rolling && segment(true)}
+    </span>
+  </span>;
+}
 const groupOf = (issuer: string) => issuerGroup(issuer);
 // 카드사 줄 칩: 카드사 타일을 붙여 혜택 칩과 구분
 const ISSUER_NAME: Record<string, string> = {삼성: '삼성카드', 국민: 'KB국민카드', 신한: '신한카드', 우리: '우리카드', 하나: '하나카드', 현대: '현대카드', 롯데: '롯데카드', 농협: 'NH농협카드', BC: 'BC카드'};
@@ -103,6 +121,14 @@ function CardsView({cards, events}: {cards: Card[]; events: Offer[]}) {
   const [sort, setSort] = useState('best');
   const [more, setMore] = useState(PAGE);
   const [panel, setPanel] = useState(false);
+  const [tickersPaused, setTickersPaused] = useState(() => {
+    try { return localStorage.getItem(PAUSE_CARD_TICKERS_KEY) === '1'; } catch { return false; }
+  });
+  const toggleTickers = () => {
+    const next = !tickersPaused;
+    setTickersPaused(next);
+    try { localStorage.setItem(PAUSE_CARD_TICKERS_KEY, next ? '1' : '0'); } catch { /* session preference still applies */ }
+  };
 
   // 카드마다 한 번만 계산 (검색할 때마다 다시 하지 않게)
   const live = useMemo(() => {
@@ -169,6 +195,11 @@ function CardsView({cards, events}: {cards: Card[]; events: Offer[]}) {
   const anything = !!q || themes.length > 0 || issuer !== 'all' || type !== 'all' || advanced > 0;
   const reset = () => { setQ(''); setThemes([]); setIssuer('all'); setType('all'); setFee('all'); setSpend('all'); setBrand('all'); setKind('all'); setWithEvents(false); };
   const families = useMemo(() => new Set(cards.map(cardFamilyKey)).size, [cards]);
+  const visibleCards = filtered.slice(0, more);
+  const hasRollingTicker = visibleCards.some(card => {
+    const m = meta.get(card.id)!;
+    return cardTickerFeatures(card.id, m.best, m.hl).length > 1;
+  });
 
   return <>
     <SearchBox value={q} onChange={setQ} placeholder="카드명·혜택 검색 (예: 스타벅스, ㅅㅎ)"/>
@@ -192,23 +223,32 @@ function CardsView({cards, events}: {cards: Card[]; events: Offer[]}) {
 
     <div className="mc-listhead">
       <span className="mc-count">{filtered.length.toLocaleString('ko-KR')}<small>/{families.toLocaleString('ko-KR')}종</small></span>
-      <select className="mc-select" aria-label="정렬" value={sort} onChange={e => setSort(e.target.value)}>
-        <option value="best">{q ? '검색 정확도순' : '추천순'}</option><option value="picking">피킹률 높은순</option>
-        <option value="fee">연회비 낮은순</option><option value="events">이벤트 많은순</option><option value="name">이름순</option>
-      </select>
+      <div className="mc-list-tools">
+        {hasRollingTicker && <button type="button" className="mc-ticker-toggle" aria-label="카드 특징 자막 일시정지" aria-pressed={tickersPaused} title={tickersPaused ? '카드 특징 자막 재생' : '카드 특징 자막 일시정지'} onClick={toggleTickers}>
+          {tickersPaused ? <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M5 3.5 12 8l-7 4.5z" fill="currentColor"/></svg>
+            : <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M6 4v8m4-8v8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>}
+        </button>}
+        <select className="mc-select" aria-label="정렬" value={sort} onChange={e => setSort(e.target.value)}>
+          <option value="best">{q ? '검색 정확도순' : '추천순'}</option><option value="picking">피킹률 높은순</option>
+          <option value="fee">연회비 낮은순</option><option value="events">이벤트 많은순</option><option value="name">이름순</option>
+        </select>
+      </div>
     </div>
-    {filtered.length ? <div className="mc-rows">{filtered.slice(0, more).map(c => {
+    {filtered.length ? <div className="mc-rows" data-tickers-paused={tickersPaused || undefined}>{visibleCards.map(c => {
       const m = meta.get(c.id)!;
+      const ticker = cardTickerFeatures(c.id, m.best, m.hl);
+      const curated = curatedCardFeatures(c.id);
       const facts = [typeLabel(c.type), feeLabel(c.annualFeeMin), spendShort(c), RESTRICTED.test(c.name) ? '가입 대상 제한' : ''].filter(Boolean);
       const why = [...new Set(themes.filter(t => EXPLAINED.has(t)).map(t => whyFor(c, t)).filter((w): w is string => !!w))];
       // 줄 전체가 링크(이름의 ::after가 줄을 덮음)이고, 비교 버튼만 따로 눌림
       return <div key={c.id} className="mc-row mc-cardrow">
         <CardArt card={c}/>
         <span className="mc-body">
-          <span className="mc-issuer">{c.issuer}</span>
+          <span className="mc-card-kicker"><span className="mc-issuer">{c.issuer}</span><CardFeatureTicker features={ticker}/></span>
           <a className="mc-name mc-stretch" href={cardPath(c.id)}>{c.familyName ?? c.name}</a>
           <span className="mc-facts">{facts.join(' · ')}</span>
           {why.map(w => <span key={w} className="mc-why">{w}</span>)}
+          {curated.length > 0 && <span className="mc-ticker-transcript">주요 특징: {curated.join(' · ')}</span>}
           {m.hl.length > 0 && <span className="mc-hl">{m.hl.map(h => <i key={h}>{h}</i>)}</span>}
         </span>
         <span className="mc-side">
