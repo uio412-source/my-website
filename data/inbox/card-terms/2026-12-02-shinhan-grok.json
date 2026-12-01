@@ -1,0 +1,410 @@
+{
+  "type": "card-terms",
+  "issuer": "신한카드",
+  "collectedAt": "2026-12-02",
+  "collector": "Grok",
+  "cards": [
+    {
+      "cardId": "shinhan-201707240001",
+      "queueKey": "shinhan-201707240001",
+      "name": "모바일 Tmoney 신한카드",
+      "cardType": "credit",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188402_2207.html",
+      "termsUrl": null,
+      "docDate": "2017-07-21",
+      "annualFee": [
+        {
+          "brand": "Visa",
+          "amount": 13000
+        },
+        {
+          "brand": "UnionPay",
+          "amount": 10000
+        }
+      ],
+      "brands": [
+        "Visa",
+        "UnionPay"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "교통 할인",
+          "place": "모바일 Tmoney 앱 이용",
+          "value": "20%",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        },
+        {
+          "label": "스타벅스 할인",
+          "place": "스타벅스 사이렌 오더",
+          "value": "50%",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        },
+        {
+          "label": "홈쇼핑·서점 할인",
+          "place": "홈쇼핑 5%, 온라인서점 10%",
+          "value": "5~10%",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        },
+        {
+          "label": "통신·영화 할인",
+          "place": "통신요금 5%, CGV 영화",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        }
+      ],
+      "status": "discontinued",
+      "discontinuedAt": "2022-12-28",
+      "discontinuationSourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188402_2207.html"
+    },
+    {
+      "cardId": "shinhan-201703020001",
+      "queueKey": "shinhan-201703020001",
+      "name": "요기요 신한카드 체크",
+      "cardType": "debit",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/check/1188364_2206.html",
+      "termsUrl": null,
+      "docDate": "2021-01-15",
+      "annualFee": [
+        {
+          "brand": "Local",
+          "amount": 0
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Local",
+        "Mastercard"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "요기요 할인",
+          "place": "요기요 결제금액",
+          "value": "15%",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "일 1회, 월 4회",
+          "conditions": [
+            "일 최대 2천원"
+          ]
+        },
+        {
+          "label": "이디야 할인",
+          "place": "이디야",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "일 1회, 월 3회",
+          "conditions": [
+            "건당 7천원 이상"
+          ]
+        }
+      ],
+      "status": "discontinued",
+      "discontinuedAt": "2021-02-02",
+      "discontinuationSourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1188364_2206.html"
+    },
+    {
+      "cardId": "shinhan-201711230001",
+      "queueKey": "shinhan-201711230001",
+      "name": "울산현대축구단 신한카드 2030",
+      "cardType": "credit",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188472_2207.html",
+      "termsUrl": null,
+      "docDate": "2020-03-20",
+      "annualFee": [
+        {
+          "brand": "Visa",
+          "amount": 7000
+        },
+        {
+          "brand": "URS",
+          "amount": 5000
+        }
+      ],
+      "brands": [
+        "Visa",
+        "URS"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "주유 할인",
+          "place": "주유소",
+          "value": "할인",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "일 2회",
+          "conditions": [
+            "1회 10만원, 월 30만원 이용한도까지"
+          ]
+        },
+        {
+          "label": "식음료 할인",
+          "place": "아웃백·불고기브라더스 등",
+          "value": "20%",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        },
+        {
+          "label": "뷰티 할인",
+          "place": "박승철 헤어스튜디오·박준 뷰티랩 등",
+          "value": "20%",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null
+        }
+      ],
+      "status": "discontinued",
+      "discontinuedAt": "2021-01-25",
+      "discontinuationSourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188472_2207.html"
+    },
+    {
+      "cardId": "shinhan-201601250001",
+      "queueKey": "shinhan-201601250001",
+      "name": "제주항공 Refresh Point 신한카드",
+      "cardType": "credit",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188428_2207.html",
+      "termsUrl": null,
+      "docDate": "2017-06-13",
+      "annualFee": [
+        {
+          "brand": "URS",
+          "amount": 13000
+        },
+        {
+          "brand": "URS 플래티늄",
+          "amount": 23000
+        }
+      ],
+      "brands": [
+        "URS",
+        "URS 플래티늄"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "포인트 적립",
+          "place": "전 가맹점(일시불·할부)",
+          "value": "1,200원당 10포인트",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null
+        },
+        {
+          "label": "제주항공 추가 적립",
+          "place": "제주항공 이용금액",
+          "value": "1,200원당 10포인트",
+          "valueType": "적립",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "2017년 6월 15일부터 적용"
+          ]
+        }
+      ],
+      "status": "discontinued",
+      "discontinuedAt": "2021-10-28",
+      "discontinuationSourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188428_2207.html"
+    },
+    {
+      "cardId": "shinhan-201106290001",
+      "queueKey": "shinhan-201106290001",
+      "name": "CJ ONE 신한카드",
+      "cardType": "credit",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188421_2207.html",
+      "termsUrl": null,
+      "docDate": "2020-10-30",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 8000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 13000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 200000,
+      "spendBasis": "전월 1일~말일 신용판매(일시불·할부) 이용금액(교통카드 전월 이용금액 포함)",
+      "grace": "카드 사용 등록월 익월 말까지 20~50만원 구간 서비스 제공(최초 발급 한정)",
+      "spendExclusions": [
+        "단기카드대출",
+        "장기카드대출",
+        "연회비",
+        "각종 수수료·이자",
+        "포인트 사용",
+        "선불카드(Preⓘ·Maxx 등) 충전금액"
+      ],
+      "benefitExclusions": [
+        "제휴 할인 횟수 초과 시 할인 없이 기본 적립률 2배만 적용"
+      ],
+      "benefits": [
+        {
+          "group": "포인트",
+          "label": "CJ ONE 더블 적립",
+          "place": "CGV·뚜레쥬르·빕스·투썸플레이스·CJ몰·엠넷·올리브영·CJ온마트·Tving·비비고·더플레이스·제일제면소·빕스버거(할인 적용 후 결제금액 기준)",
+          "value": "CJ ONE 2배",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "limits": "적립 한도 없음·올리브영은 5배"
+        },
+        {
+          "group": "포인트",
+          "label": "CJ ONE 추가 적립",
+          "place": "전월 이용실적 기준 익월 20일 적립",
+          "value": "2천 포인트",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "limits": "20만~50만 1천·50만원↑ 3천 포인트"
+        },
+        {
+          "group": "문화",
+          "label": "CGV",
+          "place": "CGV 영화 예매(선할인카드 선택 결제)",
+          "value": "최대 8,000원",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "limits": "20만~50만 4천원·50만원↑ 8천원, 월 1회·연 12회"
+        },
+        {
+          "group": "외식",
+          "label": "VIPS",
+          "place": "빕스(VIPS) 이용금액(할인 전 20만원 한도)",
+          "value": "최대 30%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "limits": "20만~50만 20%·50만원↑ 30%, 1일 1회·연 12회"
+        },
+        {
+          "group": "카페",
+          "label": "뚜레쥬르·투썸 등",
+          "place": "뚜레쥬르·투썸플레이스·비비고·더플레이스·제일제면소·빕스버거(할인 전 20만원 한도)",
+          "value": "15%",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "limits": "20만~50만 15%·50만원↑ 15%, 월 5회"
+        }
+      ],
+      "status": "discontinued",
+      "discontinuedAt": "2020-09-18",
+      "discontinuationSourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188421_2207.html"
+    },
+    {
+      "cardId": "shinhan-201802220002",
+      "queueKey": "shinhan-201802220002",
+      "name": "SOL Deep Dream 신한카드 체크",
+      "cardType": "debit",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/check/1188339_2206.html",
+      "termsUrl": null,
+      "docDate": "2026-10-07",
+      "annualFee": [
+        {
+          "brand": "Visa",
+          "amount": 0
+        },
+        {
+          "brand": "UnionPay",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Visa",
+        "UnionPay"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [],
+      "benefits": [
+        {
+          "label": "모두드림 적립",
+          "place": "국내·외 이용 가맹점",
+          "value": "0.2%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "전월 실적·적립 한도 없음"
+          ]
+        },
+        {
+          "label": "더해드림 적립",
+          "place": "자주 가는 DREAM 영역",
+          "value": "0.6%",
+          "valueType": "적립",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "기본의 3배"
+          ]
+        },
+        {
+          "label": "챙겨드림 적립",
+          "place": "DREAM 영역 중 최다 이용 영역",
+          "value": "1.0%",
+          "valueType": "적립",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "기본의 5배"
+          ]
+        }
+      ],
+      "status": "discontinued",
+      "discontinuedAt": null,
+      "discontinuationSourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1188339_2206.html"
+    }
+  ]
+}

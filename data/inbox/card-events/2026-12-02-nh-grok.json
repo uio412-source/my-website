@@ -1,0 +1,138 @@
+{
+  "type": "card-events",
+  "issuer": "NH농협카드",
+  "collectedAt": "2026-12-02",
+  "collector": "Grok",
+  "listUrls": [
+    "https://card.nonghyup.com/servlet/IpCb0005M.act",
+    "https://card.nonghyup.com/servlet/IpCb2001R.act"
+  ],
+  "events": [
+    {
+      "id": "nh-202612-6620",
+      "kind": "card",
+      "title": "관리비/휴대폰/가스/전기/4대보험 최대 35,000원 혜택!",
+      "summary": "자동납부 신규 등록 시 업종별 GS25 모바일상품권 5천~1만원",
+      "category": "기타",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": true,
+      "cards": [],
+      "conditions": [
+        "NH농협 개인카드(BC카드 제외)",
+        "응모 후 대상카드로 자동납부 등록, 신청 다음 달 말일까지 1회 이상 정상 납부",
+        "아파트관리비 1만원, 이동통신·도시가스·전기·4대보험 각 5천원",
+        "최근 6개월 해당 업종 결제 이력 있으면 제외, 알뜰폰·유선통신 제외",
+        "최초 승인월 기준 익익월 이내 지급"
+      ],
+      "url": "https://card.nonghyup.com/servlet/IpCb2001R.act",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "nh-202612-6621",
+      "kind": "card",
+      "title": "넷플릭스 / 티빙 / 디즈니+ 구독 최대 5만원 캐시백!",
+      "summary": "OTT 2개월 연속 정기결제 시 첫 구독료 캐시백(합산 최대 5만원)",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": true,
+      "cards": [],
+      "conditions": [
+        "NH농협 개인카드(비씨·선불·기프트·법인 제외)",
+        "이전 6개월 해당 서비스 결제 이력 없음(서비스별)",
+        "결제기간 2026.12.1~2027.1.31 공식 홈페이지 정기결제 2개월 연속",
+        "앱마켓·간편결제·통신요금 합산 결제 제외",
+        "결제기간 종료 후 익월 말 이내 지급"
+      ],
+      "url": "https://card.nonghyup.com/servlet/IpCb2001R.act",
+      "cashbackAmount": 50000,
+      "cashbackIsMaximum": true,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "nh-202612-6622",
+      "kind": "card",
+      "title": "쿠팡와우/네이버+멤버십 구독 첫 구독료 캐시백!",
+      "summary": "멤버십 2개월 연속 정기결제 시 첫 구독료 캐시백(합산 최대 1.3만원)",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": true,
+      "cards": [],
+      "conditions": [
+        "NH농협 개인카드(비씨·선불·기프트·법인 제외)",
+        "이전 6개월 해당 서비스 결제 이력 없음(서비스별)",
+        "결제기간 2026.12.1~2027.1.31 공식 홈페이지 정기결제 2개월 연속",
+        "앱마켓·간편결제 결제 제외",
+        "결제기간 종료 후 익월 말 이내 지급"
+      ],
+      "url": "https://card.nonghyup.com/servlet/IpCb2001R.act",
+      "cashbackAmount": 13000,
+      "cashbackIsMaximum": true,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "nh-202612-6630",
+      "kind": "card",
+      "title": "zgm 러닝카드 소지 고객 대상 CU 러닝멤버스 이벤트",
+      "summary": "CU 러닝멤버스 러닝 기록 달성 시 CU 상품교환권·포인트",
+      "category": "기타",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": true,
+      "cards": [
+        "zgm 러닝카드"
+      ],
+      "conditions": [
+        "zgm 러닝카드 소지, 포켓CU 러닝멤버스 가입과 런데이 앱 연동",
+        "실외 러닝 기록(시속 3~20km)만 인정",
+        "BGF리테일(CU) 진행 행사"
+      ],
+      "url": "https://card.nonghyup.com/servlet/IpCb2001R.act",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "nh-202612-6633",
+      "kind": "card",
+      "title": "GS더프레시 X NH농협카드, 장바구니가 가벼워지는 순간",
+      "summary": "GS더프레시 전단 행사상품 10~50% 즉시할인",
+      "category": "기타",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": false,
+      "cards": [],
+      "conditions": [
+        "NH농협 개인카드(비씨·선불·기프트 제외)",
+        "2026.12.2~12.29 전단·대표 상품 결제 시 10~50% 즉시할인",
+        "우리동네GS 앱 사전예약 GS Pay 연동 최대 50% 할인(12.1~12.31)",
+        "일부 입점·특별 매장 제외"
+      ],
+      "url": "https://card.nonghyup.com/servlet/IpCb2001R.act",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "nh-202612-6627",
+      "kind": "card",
+      "title": "NH pay로 결제하고 커피 한 잔 받아가세요!",
+      "summary": "응모 후 NH pay 1원 이상 결제 시 추첨 커피 쿠폰",
+      "category": "응모형",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": true,
+      "cards": [],
+      "conditions": [
+        "NH pay에 NH농협 신용·체크카드 등록(비씨·기업·기프트·가족카드만 있으면 제외)",
+        "응모 후 기간 내 NH pay 1원 이상 결제",
+        "다른 NH pay 결제 이벤트와 중복 불가",
+        "2027년 1월 중 당첨자 개별 안내"
+      ],
+      "url": "https://card.nonghyup.com/servlet/IpCb2001R.act",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    }
+  ]
+}
