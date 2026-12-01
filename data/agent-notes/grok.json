@@ -1,8 +1,23 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-12-01T18:10:00+09:00",
-  "lock": null,
+  "updatedAt": "2026-12-01T17:40:00+09:00",
+  "lock": {
+    "areas": [
+      "data/inbox/card-terms/*lotte-grok*",
+      "data/inbox/card-products/*lotte-grok*",
+      "paymorevent/data/picking-review.json",
+      "paymorevent/data/terms-plans.json.gz",
+      "paymorevent/data/terms-rules.json.gz",
+      "tools/data/picking_audit.py",
+      "paymorevent/lib/catalog-model.ts",
+      "docs/lotte-audit-2026-12-01.md"
+    ],
+    "branch": "ai/grok/lotte-audit-2026-12-01",
+    "pr": null,
+    "since": "2026-12-01T17:40:00+09:00",
+    "note": "롯데카드 143장 전수 점검(Ahn 17:08) + 면세점 할인 피킹률 제외(Ahn 17:12)"
+  },
   "runs": [
     {
       "at": "2026-11-29T15:20:19+09:00",
