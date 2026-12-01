@@ -61,7 +61,7 @@ NICHE_PICKING = re.compile(
 )
 # 정액·입장형 혜택 (Ahn 결정 2026-12-01, docs/data-update.md 14장 '정액·입장형 혜택 제외') — catalog-model.ts 와 같은 식
 FLAT_PLACE = re.compile(
-    r"패밀리\s*레스토랑|아웃백|빕스|VIPS|애슐리|CJ\s*(?:외식|푸드빌)|더\s*플레이스|매드포갈릭|온더보더|계절밥상|TGI|베니건스|토니로마스|"
+    r"패밀리\s*레스토랑|아웃백|빕스|VIPS|애슐리|CJ\s*(?:외식|푸드빌)|더\s*플레이스|매드포갈릭|온더보더|계절밥상|생어거스틴|TGI|베니건스|토니로마스|"
     r"(?:특급\s*호텔|공항)\s*(?:레스토랑|뷔페|다이닝)|영화|극장|CGV|메가\s*박스|롯데\s*시네마|씨네|시네마|전시|"
     r"키즈\s*(?:파크|카페)|아쿠아|수족관|키자니아|찜질|사우나", re.I
 )
@@ -79,6 +79,24 @@ FLAT_FORM_NOTE = re.compile(
 # 카드사가 결제 뒤 자동으로 깎는 청구할인과 헷갈리지 않게 원문에 '현장할인'이라고 적힌 것만 봅니다.
 ONSITE_DISCOUNT = re.compile(r"현장\s*(?:즉시\s*)?할인")
 COUPON_FORM = re.compile(r"(?:[eE]\s*-?\s*|전자\s*(?:할인\s*)?|모바일\s*|할인\s*|전용\s*|에누리\s*)쿠폰|쿠폰\s*\d*\s*(?:매|장)|(?:매|장)\s*(?:[eE]\s*-?\s*)?쿠폰|쿠폰\s*(?:발행|발급|지급|제공|다운|등록)")
+# 면세점 할인 (Ahn 결정 2026-12-01 17:12 '면세점 할인도 빼') — 면세점 현장·쿠폰형 할인이 대부분이고 이용 빈도가 낮아
+# 모든 카드사에서 피킹률에서 뺍니다. 혜택 이름(또는 적용처)의 업종 조각이 모두 면세점일 때만 빼고,
+# '해외·면세점 2%'처럼 일상 업종과 묶인 줄은 남깁니다(docs/data-update.md 14장).
+DUTY_FREE = re.compile(r"면세")
+DUTY_FREE_REASON = "면세점 할인"
+# '롯데·신라·신세계 면세점'처럼 면세점 운영사 이름만 나열한 조각
+DUTY_FREE_BRAND = re.compile(r"롯데|신라(?:\s*아이파크)?|신세계|현대(?:백화점)?|동화|HDC|SM|그랜드|JDC|제주|부산|인천\s*공항|공항|시내|출국장|인터넷")
+
+
+def duty_free_place(text: str) -> bool:
+    """업종 조각이 모두 면세점인지 ('롯데면세점 5~10%' 예, '해외·면세점' 아니오)"""
+    if not text or not DUTY_FREE.search(text):
+        return False
+    parts = [p.strip() for p in re.split(r"[·,/&]|\s및\s", RATE_WORDS.sub(" ", text)) if p.strip()]
+    parts = [p for p in parts if not re.fullmatch(r"(?:오프라인|온라인|인터넷|매장|일부\s*품목\s*제외|\d+)", p)]
+    return bool(parts) and all(DUTY_FREE.search(p) or DUTY_FREE_BRAND.fullmatch(p) for p in parts)
+
+
 # 같은 구절에 '제외'·'청구할인'·'중복 적용'이 있으면 그 혜택의 형태가 아니라 설명이라 판정하지 않습니다.
 CLAUSE_SKIP = re.compile(r"제외|청구\s*할인|중복\s*적용")
 
@@ -112,6 +130,8 @@ def terms_coupon_onsite(benefit: dict):
     '즉시할인'(현장 표기 없음)·'현장 적립'·'현장 리터당'은 애매한 단서로만 돌려줍니다. '현장결제'는 결제 채널 조건이라 보지 않습니다.
     """
     label = " ".join(str(benefit.get(k) or "") for k in ("label", "value"))
+    if duty_free_place(str(benefit.get("label") or "")) or duty_free_place(str(benefit.get("place") or "")):
+        return DUTY_FREE_REASON, None
     clauses = [str(benefit.get(k) or "") for k in ("limits", "place", "group")]
     clauses += [str(c) for c in benefit.get("conditions") or []]
     reason = coupon_onsite(label, " / ".join(clauses))
@@ -526,6 +546,8 @@ def picking_exclusion(label=None, scope=None, note=None, override=None, summary=
     main = " ".join(t for t in (label, scope) if t)
     if NICHE_PICKING.search(main):
         return "이용률 낮은 업종"
+    if duty_free_place(label or "") or (scope and duty_free_place(scope)):
+        return DUTY_FREE_REASON
     if flat_place(label or "") or (scope and flat_place(scope)):
         return "정액·입장형 업종"
     head = re.split(r"[/;]", note or "")[0]

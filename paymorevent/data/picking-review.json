@@ -2322,6 +2322,60 @@
     "hana-2572": {
       "rewardCoveragePending": true,
       "pickingAuditNote": "신라면세점 VIP는 제휴 혜택. SKT·SK주유·생활할인 조합은 실적 인정 및 리터당 환산 재검증 중."
+    },
+    "lotte-P13391-A13391": {
+      "rewardRates": [],
+      "reviewNote": "Grok 2026-12-01 롯데 전수 점검: verified-card-rules 요율이 전월 150만원 조건 없이 커피 50% 등을 무실적으로 적어 3.33%로 계산됨 — 정리본 배분 계획(전월 150만원)만 씀"
+    },
+    "lotte-P14724-A14724": {
+      "rewardRates": [
+        {
+          "label": "모든 가맹점 할인",
+          "spendUnit": 100,
+          "rewardUnits": 1.0,
+          "rewardUnit": "원",
+          "unitValue": 1,
+          "minimumSpend": 0,
+          "monthlyCapValue": null,
+          "sourceUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14724-A14724",
+          "note": "원문: 국내·해외 1%, 실적 조건·한도 없음",
+          "verified": true
+        },
+        {
+          "label": "온라인 쇼핑 할인",
+          "spendUnit": 100,
+          "rewardUnits": 5.0,
+          "rewardUnit": "원",
+          "unitValue": 1,
+          "minimumSpend": 1000000,
+          "monthlyCapValue": 100000,
+          "sourceUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14724-A14724",
+          "note": "원문: 지난달 100만원 이상, 대상 쇼핑몰 통합 이용금액 월 200만원까지 5%(기본 2%+멤버십 3%)",
+          "verified": true
+        }
+      ],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "reviewNote": "Grok 2026-12-01 롯데 전수 점검: 온라인 쇼핑 5%가 지난달 100만원·이용금액 월 200만원 조건 없이 무실적 5%로 계산됨"
+    },
+    "lotte-P01795-A01795": {
+      "rewardRates": [
+        {
+          "label": "CJ온스타일 할인",
+          "spendUnit": 100,
+          "rewardUnits": 5.0,
+          "rewardUnit": "원",
+          "unitValue": 1,
+          "minimumSpend": 0,
+          "monthlyCapValue": 30000,
+          "sourceUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P01795-A01795",
+          "note": "원문: CJ온스타일 전 매체 5% 청구할인, 전월실적 무관, 월 할인한도 3만원(이용금액 60만원)",
+          "verified": true
+        }
+      ],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "reviewNote": "Grok 2026-12-01 롯데 전수 점검: CJ온스타일 5% 월 한도 3만원 누락(한도 없음으로 저장). 올리브영·CJ푸드빌·뚜레쥬르는 현장할인이라 제외"
     }
   },
   "reviewedAt": "2026-12-01",
@@ -2502,17 +2556,6 @@
       }
     },
     {
-      "why": "원문 조건이 '일 1만원 한도'인데 월 한도 표기가 없어 10%가 무한대로 계산됐음. 보수적으로 월 1만원을 한도로 적용",
-      "cards": [
-        "lotte-P13719-A13719"
-      ],
-      "label": "^아울렛·이케아 할인$",
-      "set": {
-        "monthlyCapValue": 10000,
-        "note": "롯데아울렛·신세계아울렛·이케아 10% 할인, 원문 '일 1만원 한도'. 월 한도 표기가 없어 월 10,000원으로 보수적으로 계산."
-      }
-    },
-    {
       "why": "올리브영·투썸플레이스·뚜레쥬르 10% 현장할인은 원문에 월 한도가 없어(현대카드 가이드북) 카드 대표 피킹률로 쓸 수 없음 — 5% 초과·한도 없음은 계산에서 뺀다(규칙서 A3)",
       "cards": [
         "hyundai-mcje2"
@@ -2551,6 +2594,27 @@
       "label": "^해외 기본\\+추가 적립",
       "set": {
         "note": "해외 1,000원당 2마일(기본 1+추가 1, 추가 월 1,000마일, 1마일=20원 = 4%) + 해외 결제 수수료 1.3% 면제 = 5.3%. 캡·근거 확인."
+      }
+    },
+    {
+      "why": "LOCA MONEY 특별 적립 2%는 지난달 월평균 현금서비스·카드론 이용잔액 300만원 이상일 때만 — 결제 실적으로 채울 수 없는 대출 조건이라 피킹률에서 뺌(Grok 2026-12-01 롯데 전수 점검)",
+      "cards": [
+        "lotte-P13561-A13561",
+        "lotte-P13644-A13644"
+      ],
+      "label": "특별",
+      "set": {
+        "pickingExclude": "대출 잔액 조건(결제 실적 아님)"
+      }
+    },
+    {
+      "why": "적용처가 생어거스틴(지정 외식 브랜드)뿐인 외식 10% — 정액·입장형 업종 제외(Ahn 12/01), Grok 2026-12-01 롯데 전수 점검",
+      "cards": [
+        "lotte-P02387-A02387"
+      ],
+      "label": "^외식$",
+      "set": {
+        "pickingExclude": "정액·입장형 업종(생어거스틴)"
       }
     }
   ],
@@ -3141,18 +3205,8 @@
     },
     {
       "card": "lotte-P11198-A11198",
-      "label": "롯데면세점",
-      "reason": "정리본 현장할인형"
-    },
-    {
-      "card": "lotte-P11198-A11198",
       "label": "롯데백화점",
       "reason": "정리본 쿠폰형 할인(e쿠폰 등)"
-    },
-    {
-      "card": "lotte-P13512-A13512",
-      "label": "면세점 할인",
-      "reason": "정리본 현장할인형"
     }
   ]
 }
