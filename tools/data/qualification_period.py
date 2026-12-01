@@ -18,6 +18,7 @@ def has_weekly_qualification(card: dict) -> bool:
 TWO_MONTH_LAG = re.compile(r"전\s*전\s*월|두\s*달\s*전")
 ROLLING = re.compile(r"최근\s*(?:[23456]\s*개월|\d{2,3}\s*일)[^.;。]{0,28}(?:월\s*평균|평균|이용\s*(?:실적|금액)|결제\s*(?:실적|금액))|92\s*일")
 CONDITIONAL_REWARD = re.compile(r"(?:실제\s*)?멤버십\s*(?:할인|혜택)\s*(?:금액|액)|(?:현장\s*)?적립분\s*만큼")
+PARTIAL_QUALIFICATION = re.compile(r"(?:전월\s*)?실적[^.;。]{0,20}\b(?:[1-9]\d?)\s*%\s*만?\s*(?:반영|인정)|\b(?:[1-9]\d?)\s*%\s*만\s*(?:전월\s*)?실적\s*(?:반영|인정)")
 GENERIC_CAP = re.compile(r"^(?:(?:월(?:간)?|카드)\s*)?통합\s*(?:할인|적립|캐시백)?\s*한도$")
 
 
@@ -58,6 +59,8 @@ def generic_shared_cap_conflicts(card):
 def auto_review_reason(card):
     if nonmonthly_period(card):
         return "전월 외 또는 혼합 실적 기간: 별도 검수"
+    if any(PARTIAL_QUALIFICATION.search(t) for t in term_text(card)):
+        return "일부 비율만 실적 인정: 영역별 지출 배분 별도 검수"
     if next(generic_shared_cap_conflicts(card), None):
         return "이름이 같은 서로 다른 혜택표의 통합한도: 별도 검수"
     if any(CONDITIONAL_REWARD.search(t) for t in term_text(card)):

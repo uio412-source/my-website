@@ -21,6 +21,9 @@ export type NetworkService = {
 };
 export type Card = {
   sourceReviewPending?:boolean;
+  /** 총 지출만으로 혜택 영역별 전월 인정액이 정해지지 않을 때 검증된 배분 예시만 표시. */
+  pickingExampleOnly?:boolean;
+  pickingAuditNote?:string;
   pickingSpendBasis?: 'weekly' | 'two-month-lag';
   /** 상품의 조건부 한도. 실제 소비 배분이 검증된 대표 피킹률과 합산하지 않습니다. */
   conditionalPickingCap?: {minimumSpend:number; monthlyCap:number; conditions:string};

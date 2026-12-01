@@ -2170,6 +2170,158 @@
           "minimumSpend": null
         }
       ]
+    },
+    "nh-90010504": {
+      "minimumSpend": 500000,
+      "pickingExampleOnly": true,
+      "pickingScenarios": [
+        {
+          "label": "전월 50만원 · 생활 적립 5영역",
+          "benefitScope": "전월 50만원 · 5영역 각 10만원",
+          "monthlySpend": 650000,
+          "totalSpend": 650000,
+          "minimumEligibleSpend": 500000,
+          "monthlyBenefit": 25000,
+          "verified": true,
+          "maximumVerified": true,
+          "annualFee": 0,
+          "calculation": "tier-cap",
+          "basis": "minimum-tier",
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010504",
+          "assumptions": [
+            "각 적격 영역에 월 10만원씩 결제합니다. 주유·통신·보험 30만원 전액, 교육 10만원 중 5만원, 공과금은 0원이 전월실적에 들어갑니다.",
+            "그 외 적격 결제 150,000원을 추가하면 전월실적 500,000원, 실제 총지출 650,000원입니다. 적격 공과금과 교육의 실적 제외분은 분모에만 포함합니다.",
+            "같은 소비를 매월 반복하는 경우이며 연회비·연간 보너스·발급 초기 유예를 제외합니다."
+          ],
+          "components": [
+            {
+              "label": "주유",
+              "amount": 5000,
+              "cap": "개별 월 5,000P"
+            },
+            {
+              "label": "공과금",
+              "amount": 5000,
+              "cap": "개별 월 5,000P"
+            },
+            {
+              "label": "교육",
+              "amount": 5000,
+              "cap": "개별 월 5,000P"
+            },
+            {
+              "label": "통신",
+              "amount": 5000,
+              "cap": "개별 월 5,000P"
+            },
+            {
+              "label": "보험",
+              "amount": 5000,
+              "cap": "개별 월 5,000P"
+            }
+          ]
+        },
+        {
+          "label": "전월 100만원 · 생활 적립 5영역",
+          "benefitScope": "전월 100만원 · 5영역 각 10만원",
+          "monthlySpend": 1150000,
+          "totalSpend": 1150000,
+          "minimumEligibleSpend": 1000000,
+          "monthlyBenefit": 50000,
+          "verified": true,
+          "maximumVerified": true,
+          "annualFee": 0,
+          "calculation": "tier-cap",
+          "basis": "minimum-tier",
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010504",
+          "assumptions": [
+            "각 적격 영역에 월 10만원씩 결제합니다. 주유·통신·보험 30만원 전액, 교육 10만원 중 5만원, 공과금은 0원이 전월실적에 들어갑니다.",
+            "그 외 적격 결제 650,000원을 추가하면 전월실적 1,000,000원, 실제 총지출 1,150,000원입니다. 적격 공과금과 교육의 실적 제외분은 분모에만 포함합니다.",
+            "같은 소비를 매월 반복하는 경우이며 연회비·연간 보너스·발급 초기 유예를 제외합니다."
+          ],
+          "components": [
+            {
+              "label": "주유",
+              "amount": 10000,
+              "cap": "개별 월 10,000P"
+            },
+            {
+              "label": "공과금",
+              "amount": 10000,
+              "cap": "개별 월 10,000P"
+            },
+            {
+              "label": "교육",
+              "amount": 10000,
+              "cap": "개별 월 10,000P"
+            },
+            {
+              "label": "통신",
+              "amount": 10000,
+              "cap": "개별 월 10,000P"
+            },
+            {
+              "label": "보험",
+              "amount": 10000,
+              "cap": "개별 월 10,000P"
+            }
+          ]
+        },
+        {
+          "label": "전월 150만원 · 생활 적립 5영역",
+          "benefitScope": "전월 150만원 · 5영역 각 10만원",
+          "monthlySpend": 1650000,
+          "totalSpend": 1650000,
+          "minimumEligibleSpend": 1500000,
+          "monthlyBenefit": 75000,
+          "verified": true,
+          "maximumVerified": true,
+          "annualFee": 0,
+          "calculation": "tier-cap",
+          "basis": "minimum-tier",
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010504",
+          "assumptions": [
+            "각 적격 영역에 월 10만원씩 결제합니다. 주유·통신·보험 30만원 전액, 교육 10만원 중 5만원, 공과금은 0원이 전월실적에 들어갑니다.",
+            "그 외 적격 결제 1,150,000원을 추가하면 전월실적 1,500,000원, 실제 총지출 1,650,000원입니다. 적격 공과금과 교육의 실적 제외분은 분모에만 포함합니다.",
+            "같은 소비를 매월 반복하는 경우이며 연회비·연간 보너스·발급 초기 유예를 제외합니다."
+          ],
+          "components": [
+            {
+              "label": "주유",
+              "amount": 15000,
+              "cap": "개별 월 15,000P"
+            },
+            {
+              "label": "공과금",
+              "amount": 15000,
+              "cap": "개별 월 15,000P"
+            },
+            {
+              "label": "교육",
+              "amount": 15000,
+              "cap": "개별 월 15,000P"
+            },
+            {
+              "label": "통신",
+              "amount": 15000,
+              "cap": "개별 월 15,000P"
+            },
+            {
+              "label": "보험",
+              "amount": 15000,
+              "cap": "개별 월 15,000P"
+            }
+          ]
+        }
+      ],
+      "spendingPlans": [],
+      "rewardRates": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false
+    },
+    "hana-2572": {
+      "rewardCoveragePending": true,
+      "pickingAuditNote": "신라면세점 VIP는 제휴 혜택. SKT·SK주유·생활할인 조합은 실적 인정 및 리터당 환산 재검증 중."
     }
   },
   "reviewedAt": "2026-12-01",
@@ -2735,50 +2887,6 @@
       }
     },
     {
-      "why": "zgm living 적립률은 전월실적 구간별로 50만~100만원 5%, 100만~150만원 10%, 150만원 이상 15%('최대 15%'). 정리본 변환이 모든 구간에 15%를 넣었던 것을 원문대로 고침 (농협카드 상품설명 IpCc2021R CD_WRS_SQNO=90010504, Ahn 결정 2026-12-01 08:17 즉시 수정, Grok)",
-      "card": "nh-90010504",
-      "plan": "전월 50만원 · 혜택 영역 한도 배분",
-      "rules": {
-        "주유-적립-0": {
-          "ratePercent": 5
-        },
-        "공과금-적립-1": {
-          "ratePercent": 5
-        },
-        "교육-적립-2": {
-          "ratePercent": 5
-        },
-        "통신-적립-3": {
-          "ratePercent": 5
-        },
-        "보험-적립-4": {
-          "ratePercent": 5
-        }
-      }
-    },
-    {
-      "why": "위와 같음 — 100만~150만원 구간 10%",
-      "card": "nh-90010504",
-      "plan": "전월 100만원 · 혜택 영역 한도 배분",
-      "rules": {
-        "주유-적립-0": {
-          "ratePercent": 10
-        },
-        "공과금-적립-1": {
-          "ratePercent": 10
-        },
-        "교육-적립-2": {
-          "ratePercent": 10
-        },
-        "통신-적립-3": {
-          "ratePercent": 10
-        },
-        "보험-적립-4": {
-          "ratePercent": 10
-        }
-      }
-    },
-    {
       "why": "카카오페이 가맹점 15%·온라인쇼핑몰 10%·편의점·생활매장 5%는 '통합 월 2회'·통합 월 2만원 한도. 줄마다 2만원씩 따로 더하던 것을 통합 한도 하나로 고침. 월 2회는 건당 한도가 없어 한도 안에서 금액에 영향 없음 (광주은행 상품 페이지 CDR20171202013, Ahn 결정 2026-12-01 08:17 즉시 수정, Grok)",
       "card": "kj-CDR20171202013",
       "plan": "전월 20만원 · 혜택 영역 한도 배분",
@@ -2973,6 +3081,39 @@
         "주유-0": {
           "monthlyCap": 8000,
           "note": "건당 주유금액 10만원까지 2% = 건당 2,000원, 1일 1회·월 4회 → 월 8,000원(10만원은 할인액이 아니라 결제금액 한도)"
+        }
+      }
+    },
+    {
+      "why": "하나 안내장 면세점 서비스는 신라면세점 VIP 실버 제공, 별도 제휴 할인. 요율 행 제외가 배분 계획으로 전파되지 않아 재계산에 섞였음.",
+      "card": "hana-2572",
+      "plan": "전월 40만원 · 혜택 영역 한도 배분",
+      "rules": {
+        "면세점-4": {
+          "pickingExclude": "신라면세점 오프라인 VIP 실버 제휴 혜택",
+          "sourceUrl": "https://m.hanacard.co.kr/leaflet/03/03496_20210929.pdf"
+        }
+      }
+    },
+    {
+      "why": "하나 안내장 면세점 서비스는 신라면세점 VIP 실버 제공, 별도 제휴 할인. 요율 행 제외가 배분 계획으로 전파되지 않아 재계산에 섞였음.",
+      "card": "hana-2572",
+      "plan": "전월 70만원 · 혜택 영역 한도 배분",
+      "rules": {
+        "면세점-4": {
+          "pickingExclude": "신라면세점 오프라인 VIP 실버 제휴 혜택",
+          "sourceUrl": "https://m.hanacard.co.kr/leaflet/03/03496_20210929.pdf"
+        }
+      }
+    },
+    {
+      "why": "하나 안내장 면세점 서비스는 신라면세점 VIP 실버 제공, 별도 제휴 할인. 요율 행 제외가 배분 계획으로 전파되지 않아 재계산에 섞였음.",
+      "card": "hana-2572",
+      "plan": "전월 100만원 · 혜택 영역 한도 배분",
+      "rules": {
+        "면세점-5": {
+          "pickingExclude": "신라면세점 오프라인 VIP 실버 제휴 혜택",
+          "sourceUrl": "https://m.hanacard.co.kr/leaflet/03/03496_20210929.pdf"
         }
       }
     }
