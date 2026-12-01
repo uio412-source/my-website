@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-01 09:21 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-01 13:04 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,10 @@ _자동 생성 2026-12-01 09:21 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#730](https://github.com/uio412-source/my-website/pull/730) | Pickle | fix(issuance): '2023년'을 3년으로 읽던 수령 제한 오판 수정 (Pickle) | 2026-12-01 09:37 | 2파일 · paymorevent/ 1 · tools/data 1 | 머지 |
+| [#728](https://github.com/uio412-source/my-website/pull/728) | Pickle | data(issuance): 12월 발급 지원금 이벤트 76건 갱신 (Pickle · 매월 정기) | 2026-12-01 09:27 | 2파일 · paymorevent/ 1 · tools/data 1 | 머지 |
+| [#729](https://github.com/uio412-source/my-website/pull/729) | Pickle | chore: 실수로 커밋된 drafts/ 초안 파일 정리 | 2026-12-01 09:26 | 3파일 · drafts/ 3 | 머지 |
+| [#727](https://github.com/uio412-source/my-website/pull/727) | Pickle | fix(cards): '1일 1회·월 3회'를 월 3회로 읽도록 횟수 판정 수정 (Pickle · Hola… | 2026-12-01 09:22 | 10파일 · docs/ 3 · drafts/ 3 · data/ 2 외 2곳 | 머지 |
 | [#726](https://github.com/uio412-source/my-website/pull/726) | Pickle | fix(cards): 연 1~2회 부가 혜택을 월간 피킹률에서 제외 + AK IBK 통합한도 정정 (Pic… | 2026-12-01 09:17 | 14파일 · docs/ 4 · tools/data 4 · paymorevent/ 3 … | 머지 |
 | [#723](https://github.com/uio412-source/my-website/pull/723) | ChatGPT | fix(cards): 롯데 위클리 3종 동일 주 실적·월 통합한도 피킹률 정정 | 2026-12-01 08:53 | 13파일 · paymorevent/ 5 · tools/data 5 · docs/ 2 … | 머지 |
 | [#724](https://github.com/uio412-source/my-website/pull/724) | Pickle | chore(sync): A10 공통 제휴 적립 제외 기록 (Pickle) | 2026-12-01 08:47 | 3파일 · data/ 2 · docs/ 1 | 머지 |
@@ -57,10 +61,6 @@ _자동 생성 2026-12-01 09:21 KST · `python tools/data/agent_sync.py` · 기�
 | [#707](https://github.com/uio412-source/my-website/pull/707) | Pickle | fix(cards): 정리본보다 적던 8장 혜택 보완 — B2 595→540 (Pickle) | 2026-12-01 02:55 | 5파일 · data/ 2 · docs/ 2 · paymorevent/ 1 | 머지 |
 | [#706](https://github.com/uio412-source/my-website/pull/706) | Pickle | fix(cards): 정리본보다 적던 16장 혜택 보완 — B2 595→548 (Pickle) | 2026-12-01 02:55 | 5파일 · data/ 2 · docs/ 2 · paymorevent/ 1 | 머지 |
 | [#705](https://github.com/uio412-source/my-website/pull/705) | Pickle | fix(cards): 정리본보다 적던 7장 혜택 보완 — B2 595→564 (Pickle) | 2026-12-01 02:54 | 5파일 · data/ 2 · docs/ 2 · paymorevent/ 1 | 머지 |
-| [#704](https://github.com/uio412-source/my-website/pull/704) | Pickle | fix(cards): 정리본보다 적던 16장 혜택 보완 — B2 595→571 (Pickle) | 2026-12-01 02:53 | 5파일 · data/ 2 · docs/ 2 · paymorevent/ 1 | 머지 |
-| [#703](https://github.com/uio412-source/my-website/pull/703) | Pickle | fix(cards): 정리본보다 적던 8장 혜택 보완 + 검수·가이드 기록 (Pickle) | 2026-12-01 02:49 | 9파일 · docs/ 4 · data/ 3 · hotels/ 1 외 1곳 | 머지 |
-| [#702](https://github.com/uio412-source/my-website/pull/702) | Pickle | data: 수집 2026-12-01 (Pickle · KB국민카드 신규 이벤트 16건) | 2026-12-01 02:47 | 1파일 · data/inbox/card-events 1 | 머지 |
-| [#701](https://github.com/uio412-source/my-website/pull/701) | Pickle | data: 수집 2026-12-01 (Pickle · BC 페이북 18건·하얏트 4건) | 2026-12-01 02:45 | 2파일 · data/inbox/card-events 1 · data/inbox/hot… | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -74,7 +74,8 @@ _지금 잠근 영역이 없습니다._
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#725](https://github.com/uio412-source/my-website/pull/725) | ChatGPT | `ai/chatgpt/fix-im-buja-shared-cap…` | 2026-12-01 08:58 | 5파일 · docs/ 2 · data/inbox/card-terms 1… | fix(cards): iM 부자되세요 홈쇼핑 신용카드의 독립 통합한도 분리 |
+| [#731](https://github.com/uio412-source/my-website/pull/731) | Pickle | `ai/pickle/picking-audit-20261201` | 2026-12-01 13:04 | 7파일 · paymorevent/ 3 · docs/ 2 · tools/… | fix(picking): 이용금액 한도 오독·구간 한도 누락·연 한도 피킹률 수정 (Pi… |
+| [#725](https://github.com/uio412-source/my-website/pull/725) | ChatGPT | `ai/chatgpt/fix-im-buja-shared-cap…` | 2026-12-01 08:58 | 23파일 · tools/data 10 · data/inbox/card-… | fix(cards): 통합한도·실적 조건 전수검수 및 KT 더블혜택 등 10종 정정 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
 | [#688](https://github.com/uio412-source/my-website/pull/688) | ChatGPT | `ai/chatgpt/fix-generated-picking-…` | 2026-11-30 13:08 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호 |
 | [#684](https://github.com/uio412-source/my-website/pull/684) | ChatGPT | `ai/chatgpt/fix-picking-review-kb-…` | 2026-11-30 12:53 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 피킹률 전수검수 및 KB CHALLENGE BAG·삼성 iD GLO… |
@@ -102,7 +103,7 @@ _지금 잠근 영역이 없습니다._
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #723 fix(cards): 롯데 위클리 3종 동일 주 실적·월 통… | 2026-12-01 08:53 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #726 fix(cards): 연 1~2회 부가 혜택을 월간 피킹률에… | 2026-12-01 09:17 | 193건 |
+| Pickle | `data/agent-notes/pickle.json` | #730 fix(issuance): '2023년'을 3년으로 읽던 수… | 2026-12-01 09:37 | 193건 |
 | Grok | `data/agent-notes/grok.json` | #722 fix(cards): 렌탈·자동납부 정액 피킹률 보수 기준 … | 2026-12-01 08:45 | 41건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
