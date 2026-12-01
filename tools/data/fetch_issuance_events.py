@@ -246,7 +246,8 @@ def months_in(s: str) -> int | None:
     if m:
         n = int(m.group(1))
         return n if 1 <= n <= 36 else None
-    m = re.search(r"(\d)\s*년", s)
+    # '2023년' 같은 4자리 연도를 '3년'으로 읽지 않는다
+    m = re.search(r"(?<!\d)(\d)\s*년", s)
     if m and re.search(r"(?:직전|최근|이전|이내|간)", s):
         return int(m.group(1)) * 12
     return None
@@ -260,14 +261,17 @@ def scan(text: str) -> dict:
         n = months_in(s)
         if not n:
             continue
+        pay_here = False
         if (no_pay is None and not claw and re.search(r"(결제|이용|사용)", s)
                 and re.search(r"(이력|실적|내역)", s)
                 and ("없" in s or ("제외" in s and "있" in s))
                 and not ("탈회" in s and "이력" not in s)):
             no_pay = n
+            pay_here = True
         if cancel is None and "탈회" in s and not claw and ("이력" in s or "없" in s or "제외" in s):
             cancel = n
-        if (no_reward is None and not claw and "이벤트" in s and "혜택" in s
+        # 결제 이력 조건으로 이미 읽은 문장을 이벤트 수령 제한으로 또 세지 않는다
+        if (no_reward is None and not claw and not pay_here and "이벤트" in s and "혜택" in s
                 and re.search(r"(받|수령|제공)", s) and "이력" in s):
             no_reward = n
     return {"noPaymentMonths": no_pay, "noRewardMonths": no_reward, "excludeCanceledMonths": cancel}

@@ -286,10 +286,10 @@
    "endsAt": "2026-12-31",
    "url": "https://www.ajd.co.kr/card/event/detail/418",
    "noPaymentMonths": 6,
-   "noRewardMonths": 6,
+   "noRewardMonths": null,
    "excludeCanceledMonths": null,
    "allowExistingHolder": true,
-   "eligibilitySummary": "직전 6개월 결제 이력 없음 · 6개월 내 이벤트 혜택 수령 불가",
+   "eligibilitySummary": "직전 6개월 결제 이력 없음",
    "eligibilityRuleText": "2024년 1월 1일 이후(혜택 수혜 월 기준) 이벤트 채널에 관계없이 하나카드의 다른 이용 유도 이벤트 혜택(캐시백, 포인트, 분할오퍼, Any PLUS 카드_카카오페이 상품 할인 등)을 받은 이력이 있는 경우, 조건을 충족하더라도 혜택 제외됩니다.",
    "benefitValue": 240000
   },
@@ -330,10 +330,10 @@
    "endsAt": "2026-12-31",
    "url": "https://www.ajd.co.kr/card/event/detail/428",
    "noPaymentMonths": 6,
-   "noRewardMonths": 6,
+   "noRewardMonths": null,
    "excludeCanceledMonths": null,
    "allowExistingHolder": "target_card_only",
-   "eligibilitySummary": "직전 6개월 대상 카드 결제 이력 없음 · 6개월 내 이벤트 혜택 수령 불가 · 대상 카드만 이력 없으면 가능",
+   "eligibilitySummary": "직전 6개월 대상 카드 결제 이력 없음 · 대상 카드만 이력 없으면 가능",
    "eligibilityRuleText": "ㆍNH농협카드 무실적 고객 대상 행사로 행사 참여 기준 6개월 이내 NH농협카드 개인신용카드(BC포함) 결제 이력이 있는 경우에는 혜택이 제공되지 않습니다.",
    "benefitValue": 115000
   },
@@ -696,10 +696,10 @@
    "endsAt": "2027-01-31",
    "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b04f1ce51979d1d77b2ffda?cardCorp=IBK",
    "noPaymentMonths": 6,
-   "noRewardMonths": 6,
+   "noRewardMonths": 24,
    "excludeCanceledMonths": null,
    "allowExistingHolder": "target_card_only",
-   "eligibilitySummary": "직전 6개월 대상 카드 결제 이력 없음 · 6개월 내 이벤트 혜택 수령 불가 · 대상 카드만 이력 없으면 가능",
+   "eligibilitySummary": "직전 6개월 대상 카드 결제 이력 없음 · 24개월 내 이벤트 혜택 수령 불가 · 대상 카드만 이력 없으면 가능",
    "eligibilityRuleText": "(이용대금 중 승인거절, 승인취소, 부분취소, 반품/환불, 매출전표가 접수되지 않은 해외결제/무승인 결제등의 사유로 정상처리되지 않을 시 합산금액에서 제외) 이용금액 중 제외대상 - 제세공과금(국세/지방세/도시가스/ 사회보험/ 공공요금 등), 현금성 결제금액(상품권/기프트카드/선물하기/기후동행카드등), 아파트관리비, 초중고 학부모 납입금 자동이체, 단기카드"
   },
   {
@@ -716,11 +716,11 @@
    "startsAt": "2026-12-01",
    "endsAt": "2026-12-15",
    "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b0d031e580dfd5209d43593?cardCorp=NH",
-   "noPaymentMonths": null,
-   "noRewardMonths": 36,
+   "noPaymentMonths": 6,
+   "noRewardMonths": null,
    "excludeCanceledMonths": null,
    "allowExistingHolder": "target_card_only",
-   "eligibilitySummary": "36개월 내 이벤트 혜택 수령 불가 · 대상 카드만 이력 없으면 가능",
+   "eligibilitySummary": "직전 6개월 대상 카드 결제 이력 없음 · 대상 카드만 이력 없으면 가능",
    "eligibilityRuleText": "notice:[대상 : NH농협 개인카드고객(비씨, 선불, 기프트, 법인 제외) - 이전 6개월 대상 서비스 결제 이력 없는 고객 제공일 : 결제기간 종료 익월 말 ※ 상단 정기결제 신청하기 버튼을 통해 연결되는 페이지에서 별도 응모 필수 ※ 행사 내용 및 대상 서비스, 결제기간, 지급시점 등 반드시 확인 buttons:[{type:EXTERNAL url:"
   },
   {
@@ -927,10 +927,10 @@
    "endsAt": "2026-12-31",
    "url": "https://card.pay.naver.com/home/promotion?cardCompanyId=CCLG&promotionId=20261124003002404248",
    "noPaymentMonths": 6,
-   "noRewardMonths": 6,
+   "noRewardMonths": null,
    "excludeCanceledMonths": 6,
    "allowExistingHolder": true,
-   "eligibilitySummary": "직전 6개월 결제 이력 없음 · 탈회 6개월 이내 불가 · 6개월 내 이벤트 혜택 수령 불가",
+   "eligibilitySummary": "직전 6개월 결제 이력 없음 · 탈회 6개월 이내 불가",
    "eligibilityRuleText": "2026.06.01~2026.11.30 이내 모든 신한 신용카드 이용 이력(일반결제, 가족카드 이용, 후불교통, 하이패스, SMS이용료, 포인트 이용, 무승인건 등) 및 탈회이력이 있는 경우 이벤트 대상에서 제외됩니다."
   },
   {
@@ -969,10 +969,10 @@
    "endsAt": "2026-12-31",
    "url": "https://card.pay.naver.com/home/promotion?cardCompanyId=CCLG&promotionId=20261124003002404246",
    "noPaymentMonths": 6,
-   "noRewardMonths": 6,
+   "noRewardMonths": null,
    "excludeCanceledMonths": 6,
    "allowExistingHolder": true,
-   "eligibilitySummary": "직전 6개월 결제 이력 없음 · 탈회 6개월 이내 불가 · 6개월 내 이벤트 혜택 수령 불가",
+   "eligibilitySummary": "직전 6개월 결제 이력 없음 · 탈회 6개월 이내 불가",
    "eligibilityRuleText": "2026.06.01~2026.11.30 이내 모든 신한 신용카드 이용 이력(일반결제, 가족카드 이용, 후불교통, 하이패스, SMS이용료, 포인트 이용, 무승인건 등) 및 탈회이력이 있는 경우 이벤트 대상에서 제외됩니다."
   },
   {
@@ -1158,10 +1158,10 @@
    "endsAt": "2026-12-31",
    "url": "https://card.pay.naver.com/home/promotion?cardCompanyId=CCHN&promotionId=20261124003003880019",
    "noPaymentMonths": 6,
-   "noRewardMonths": 6,
+   "noRewardMonths": null,
    "excludeCanceledMonths": null,
    "allowExistingHolder": true,
-   "eligibilitySummary": "직전 6개월 결제 이력 없음 · 6개월 내 이벤트 혜택 수령 불가",
+   "eligibilitySummary": "직전 6개월 결제 이력 없음",
    "eligibilityRuleText": "2024년 1월 1일 이후 (혜택 수혜 월 기준) 이벤트 채널에 관계없이 하나카드의 다른 이용 유도 이벤트 혜택(캐시백, 포인트, 분할오퍼, Any PLUS 카드_카카오페이 상품 할인 등)을 받은 이력이 있는 경우, 조건을 충족하더라도 혜택 제외됩니다."
   },
   {
@@ -1221,10 +1221,10 @@
    "endsAt": "2026-12-31",
    "url": "https://card.pay.naver.com/home/promotion?cardCompanyId=CCBC&promotionId=20261124003002404251",
    "noPaymentMonths": 6,
-   "noRewardMonths": 6,
+   "noRewardMonths": null,
    "excludeCanceledMonths": null,
    "allowExistingHolder": "target_card_only",
-   "eligibilitySummary": "직전 6개월 대상 카드 결제 이력 없음 · 6개월 내 이벤트 혜택 수령 불가 · 대상 카드만 이력 없으면 가능",
+   "eligibilitySummary": "직전 6개월 대상 카드 결제 이력 없음 · 대상 카드만 이력 없으면 가능",
    "eligibilityRuleText": "[이벤트 지급제외 대상] * 이벤트 기간 내 응모를 완료하지 않은 고객(응모는 취소 및 변경 불가) * 혜택 지급이전에 행사대상카드를 해지/다른카드로 교체/ 이용정지/ 분실/ 연체/ 카드폐기/ 반송 등의 사유로 정상적으로 보유하지 않은 회원 * 이벤트 시작일 기준, 직전 2년내(24년 11월 이벤트 ~ 26년 11월 이벤트) IBK의 다른 이용유도이벤트 혜"
   },
   {
@@ -1242,10 +1242,10 @@
    "endsAt": "2026-12-31",
    "url": "https://card.pay.naver.com/home/promotion?cardCompanyId=CCBC&promotionId=20261124003002404254",
    "noPaymentMonths": 6,
-   "noRewardMonths": 6,
+   "noRewardMonths": 24,
    "excludeCanceledMonths": null,
    "allowExistingHolder": "target_card_only",
-   "eligibilitySummary": "직전 6개월 대상 카드 결제 이력 없음 · 6개월 내 이벤트 혜택 수령 불가 · 대상 카드만 이력 없으면 가능",
+   "eligibilitySummary": "직전 6개월 대상 카드 결제 이력 없음 · 24개월 내 이벤트 혜택 수령 불가 · 대상 카드만 이력 없으면 가능",
    "eligibilityRuleText": "[이벤트 지급제외 대상] * 이벤트 기간 내 응모를 완료하지 않은 고객(응모는 취소 및 변경 불가) * 혜택 지급이전에 행사대상카드를 해지/다른카드로 교체/ 이용정지/ 분실/ 연체/ 카드폐기/ 반송 등의 사유로 정상적으로 보유하지 않은 회원 * 이벤트 시작일 기준, 직전 2년내(24년 11월 이벤트 ~ 26년 11월 이벤트) IBK의 다른 이용유도이벤트 혜"
   },
   {
@@ -1284,10 +1284,10 @@
    "endsAt": "2026-12-10",
    "url": "https://card.pay.naver.com/home/promotion?cardCompanyId=CCNH&promotionId=20261124003002404257",
    "noPaymentMonths": 6,
-   "noRewardMonths": 6,
+   "noRewardMonths": null,
    "excludeCanceledMonths": null,
    "allowExistingHolder": "target_card_only",
-   "eligibilitySummary": "직전 6개월 대상 카드 결제 이력 없음 · 6개월 내 이벤트 혜택 수령 불가 · 대상 카드만 이력 없으면 가능",
+   "eligibilitySummary": "직전 6개월 대상 카드 결제 이력 없음 · 대상 카드만 이력 없으면 가능",
    "eligibilityRuleText": "∙ NH농협카드 무실적 고객 대상 행사로 행사 참여 기준 6개월 이내 NH농협카드 개인신용카드 (BC포함) 결제 이력이 있는 경우에는 혜택이 제공되지 않습니다."
   },
   {
