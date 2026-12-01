@@ -1,0 +1,251 @@
+{
+  "type": "card-events",
+  "issuer": "KB국민카드",
+  "collectedAt": "2026-12-02",
+  "collector": "Grok",
+  "listUrls": [
+    "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001"
+  ],
+  "events": [
+    {
+      "id": "kb-202612-1002840",
+      "kind": "cashback",
+      "title": "KB저축은행 팡팡 체크 신규고객 2만원 캐시백",
+      "summary": "신규 발급 후 2만원 이상 결제 시 2만원 캐시백",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": false,
+      "cards": [
+        "KB저축은행 팡팡 KB체크카드"
+      ],
+      "conditions": [
+        "KB국민 체크카드 신규 고객(최초 발급·전체 만료 후·2026.10.31 이전 탈회 후 발급)",
+        "2027.1.6까지 2만원 이상 결제",
+        "체크카드 신규고객 행사 통합 1인 1회",
+        "상품권·선불충전·포인트리 충전·현금IC 이용 제외",
+        "2027.1.31 안에 출금계좌로 입금"
+      ],
+      "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002840",
+      "cashbackAmount": 20000,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "kb-202612-1002831",
+      "kind": "card",
+      "title": "돌아온 해외이용수수료 최대 100만 포인트백",
+      "summary": "해외 20만원 이상 이용 시 1.1% 포인트리(최대 100만P)",
+      "category": "해외/여행",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": true,
+      "cards": [],
+      "conditions": [
+        "KB국민 Visa 개인 신용·체크카드 보유(기업·비씨 제외)",
+        "응모 후 해외가맹점 원화환산 20만원 이상 이용",
+        "카카오페이 등록 등 국내 이용 제외",
+        "2027.2.26 이내 매입분 합산",
+        "2027.3.5 안에 지급"
+      ],
+      "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002831",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "kb-202612-1002814",
+      "kind": "card",
+      "title": "컬리 최대 1만 2천원 할인",
+      "summary": "컬리 첫구매 1.2만원·웰컴백 1만원·6만원 이상 3천원 쿠폰",
+      "category": "기타",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": true,
+      "cards": [],
+      "conditions": [
+        "KB국민 개인 신용·체크(기업·비씨·선불·제휴카드 제외)",
+        "쿠폰 다운로드 필수, ID당 1회",
+        "첫구매·웰컴백 2만원 이상, 일반 6만원 이상 주문",
+        "쿠폰 다운로드 후 7일 안에 사용"
+      ],
+      "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002814",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "kb-202612-1002809",
+      "kind": "card",
+      "title": "SKT 통신요금 할인 + 캐시백",
+      "summary": "T-economy 카드 SKT 자동납부 24개월 월 1만원 추가할인",
+      "category": "통신사 등 제휴",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": false,
+      "cards": [
+        "T-economy KB국민카드"
+      ],
+      "conditions": [
+        "직전 6개월(2026.6~11월) KB국민 개인 신용카드 이용 없음",
+        "T-economy 카드로 SKT 통신요금 최초 자동납부",
+        "전월실적 20만~30만원 미만 달 1만원 프로모션 할인(24개월)",
+        "AIR 요금제 가입 후 3개월 자동납부 시 3만원 캐시백(2027.4.16 안에)"
+      ],
+      "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002809",
+      "cashbackAmount": 30000,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "kb-202612-1002774",
+      "kind": "card",
+      "title": "쓸수록 커지는 혜택 메리 체크마스",
+      "summary": "체크 목표 달성 추첨 100명 1만원, 추가 이용 상위 10명 최대 50만원",
+      "category": "응모형",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": true,
+      "cards": [],
+      "conditions": [
+        "KB국민 개인 체크카드(신용·기업·비씨·선불 제외)",
+        "응모와 PUSH·마케팅 동의 필수",
+        "11월 이용금액의 120%(최소 30만원) 달성 시 100명 추첨 KB Pay 머니 1만원",
+        "추가 이용금액 상위 10명 KB Pay 머니 5만~50만원",
+        "전자상거래PG 업종 제외"
+      ],
+      "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002774",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "kb-202612-1002769",
+      "kind": "card",
+      "title": "생활요금 자동납부 최대 4만원 혜택",
+      "summary": "관리비·도시가스·4대보험·학교납입금 자동납부 항목별 신세계상품권 1만원",
+      "category": "기타",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": true,
+      "cards": [],
+      "conditions": [
+        "KB국민 개인 신용·체크(기업·비씨·선불 제외)",
+        "행사 기간 응모·자동납부 신청, 항목별 최초 납부 2027.2월까지",
+        "건당 납부 1만원 이상, 항목별 1회",
+        "관리비는 2025.1월 이후 자동납부 이력 있으면 제외",
+        "자동납부 다음 달 말일 안에 휴대폰으로 발송"
+      ],
+      "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002769",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "kb-202611-1002764",
+      "kind": "card",
+      "title": "유니온페이 아고다 25% 즉시할인",
+      "summary": "아고다 유니온페이 전용 페이지 달러 결제 25%(최대 100달러)",
+      "category": "해외/여행",
+      "startsAt": "2026-11-20",
+      "endsAt": "2027-01-31",
+      "entryRequired": false,
+      "cards": [
+        "Bev III 카드",
+        "BeV V 카드",
+        "KB Star B카드"
+      ],
+      "conditions": [
+        "KB국민 유니온페이 다이아몬드 등급 개인 신용카드 보유",
+        "예약 2026.11.20~2027.1.31, 숙박 2027.3.31까지",
+        "유니온페이 전용 아고다 페이지 로그인 후 USD 결제",
+        "'프로모션 상품' 표시 객실만, 현장결제 제외"
+      ],
+      "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002764",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "kb-202612-1002730",
+      "kind": "card",
+      "title": "교원구몬카드 구몬 학습비 월 18,000원 할인",
+      "summary": "구몬 학습비 자동납부 24개월 월 4천원 추가 청구할인",
+      "category": "기타",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": false,
+      "cards": [
+        "교원 구몬 KB국민카드"
+      ],
+      "conditions": [
+        "직전 6개월(2026.6~11월) KB국민 신용카드 결제 이력 없음",
+        "대상카드로 구몬 학습비 최초 자동납부",
+        "전월실적 40만원 이상, 건당 1만8천원 이상",
+        "2027.1월 납부분부터 적용"
+      ],
+      "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002730",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "kb-202612-1002728",
+      "kind": "card",
+      "title": "볼트업 EV카드 충전요금 최대 50% 할인",
+      "summary": "볼트업 회원 충전 36개월 추가 30% 청구할인(월 최대 3만원)",
+      "category": "기타",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": false,
+      "cards": [
+        "볼트업 KB EV카드"
+      ],
+      "conditions": [
+        "직전 6개월(2026.6~11월) KB국민 개인 신용카드 결제 이력 없음",
+        "볼트업 회원 인증 후 전기차 충전",
+        "전월 40만/80만/120만원 추가 한도 1.5만/2.25만/3만원",
+        "행사 다음 달부터 36개월"
+      ],
+      "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002728",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "kb-202612-1002727",
+      "kind": "card",
+      "title": "보람상조 자동납부요금 추가 청구할인",
+      "summary": "보람상조 자동납부 24개월 추가할인 월 1만~1.6만원",
+      "category": "기타",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": false,
+      "cards": [
+        "보람상조 KB카드"
+      ],
+      "conditions": [
+        "대상카드로 보람상조 최초 자동납부",
+        "전월 40만/80만/120만원 추가할인 1만/1.1만/1.6만원",
+        "상품할인 초과 금액에만 추가할인",
+        "행사 다음 달 자동납부분부터"
+      ],
+      "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002727",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "kb-202612-1002621",
+      "kind": "card",
+      "title": "KB LiivM Ⅱ 카드 추가할인",
+      "summary": "Liiv M 통신요금 자동납부 24개월 추가 청구할인 9천/5천원",
+      "category": "통신사 등 제휴",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": false,
+      "cards": [
+        "KB국민 Liiv M Ⅱ카드"
+      ],
+      "conditions": [
+        "직전 6개월(2026.6~11월) KB국민 개인 신용카드 이용 없음",
+        "대상카드로 Liiv M 통신요금 최초 자동납부",
+        "전월 30만원 9천원, 70만원 5천원 추가(상품할인 초과분)",
+        "행사 다음 달 자동납부분부터 24개월"
+      ],
+      "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002621",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    }
+  ]
+}
