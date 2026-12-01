@@ -1,5 +1,34 @@
 {
   "cardOverrides": {
+    "post-allpass": {
+      "spendingPlans": [
+        {
+          "label": "전월 20만원 · 통합 캐시백 한도 5,000원",
+          "minimumSpend": 200000,
+          "budget": 200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "cashback",
+              "label": "통합 캐시백 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "maxSpend": 100000,
+              "note": "상품설명서(2026-05-11) 통합 캐시백 한도 5천원(전월 20만원)·1만원(50만원)·1만5천만원(80만원). 최저 구간 기준 5천원이며 5% 업종에 10만원을 쓰면 한도에 닿습니다."
+            }
+          ],
+          "sourceUrl": "https://mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=600108242401",
+          "notes": [
+            "자동 변환 계획은 혜택 줄에 적히지 않은 통합 한도를 몰라 한도 없이 2.71%(56만원 결제)로 계산했습니다(2026-12-02 A14 검수).",
+            "통합 한도 5천원을 5% 업종 기준으로 계산해 2.5%입니다. 3% 업종(요식·편의점·숙박)만 쓰면 5천원까지 16만7천원이 필요해 비율이 더 낮아집니다.",
+            "우체국 10% 줄은 한도 미확인 사유로 기존 계획에서 빠져 있어 넣지 않았습니다(한도가 5천원에 포함되므로 보수적)."
+          ]
+        }
+      ]
+    },
     "lotte-P11024-A11024": {
       "spendingPlans": [
         {
