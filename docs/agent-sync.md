@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-01 15:58 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-01 16:00 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,7 @@ _자동 생성 2026-12-01 15:58 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#732](https://github.com/uio412-source/my-website/pull/732) | Pickle | fix(cards): 건(capScope) 한도 오매핑 전수 수정 — 올마이쇼핑 카드 (해외) 3.64→2… | 2026-12-01 15:59 | 16파일 · data/inbox/card-terms 7 · docs/ 4 · data… | 머지 |
 | [#725](https://github.com/uio412-source/my-website/pull/725) | ChatGPT | fix(cards): 통합한도·실적 조건 전수검수 및 KT 더블혜택 등 10종 정정 | 2026-12-01 15:51 | 23파일 · tools/data 10 · data/inbox/card-terms 8 … | 머지 |
 | [#731](https://github.com/uio412-source/my-website/pull/731) | Pickle | fix(picking): 이용금액 한도 오독·구간 한도 누락·연 한도 피킹률 수정 (Pickle) | 2026-12-01 13:05 | 10파일 · docs/ 3 · paymorevent/ 3 · data/ 2 외 1곳 | 머지 |
 | [#730](https://github.com/uio412-source/my-website/pull/730) | Pickle | fix(issuance): '2023년'을 3년으로 읽던 수령 제한 오판 수정 (Pickle) | 2026-12-01 09:37 | 2파일 · paymorevent/ 1 · tools/data 1 | 머지 |
@@ -60,7 +61,6 @@ _자동 생성 2026-12-01 15:58 KST · `python tools/data/agent_sync.py` · 기�
 | [#710](https://github.com/uio412-source/my-website/pull/710) | Pickle | data: 수집 2026-12-01 (Pickle · 신한 브랜드 선택서비스 PDF 우회 3프로그램) | 2026-12-01 07:59 | 1파일 · data/inbox/brand-services 1 | 머지 |
 | [#708](https://github.com/uio412-source/my-website/pull/708) | Grok | data: 수집 2026-12-01 (Grok · 카드 이벤트 16 · 롯데 브랜드 서비스 4) | 2026-12-01 07:46 | 4파일 · data/inbox/card-events 3 · data/inbox/bra… | 머지 |
 | [#709](https://github.com/uio412-source/my-website/pull/709) | Grok | notes(grok): 2026-12-01 평일 점검 기록·현황판 갱신 | 2026-12-01 07:38 | 3파일 · data/ 2 · docs/ 1 | 머지 |
-| [#707](https://github.com/uio412-source/my-website/pull/707) | Pickle | fix(cards): 정리본보다 적던 8장 혜택 보완 — B2 595→540 (Pickle) | 2026-12-01 02:55 | 5파일 · data/ 2 · docs/ 2 · paymorevent/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -74,7 +74,7 @@ _지금 잠근 영역이 없습니다._
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#732](https://github.com/uio412-source/my-website/pull/732) | Pickle | `ai/pickle/cap-scope-audit-1201` | 2026-12-01 15:55 | 16파일 · data/inbox/card-terms 7 · docs/ … | fix(cards): 건(capScope) 한도 오매핑 전수 수정 — 올마이쇼핑 카드 (… |
+| [#733](https://github.com/uio412-source/my-website/pull/733) | Grok | `ai/grok/picking-monthly-flat-not-…` | 2026-12-01 15:58 | 7파일 · data/ 2 · docs/ 2 · tools/data 2 … | fix(cards): 월 정액을 건당 쿠폰형으로 오분류하던 #718 회귀 수정 (Grok… |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
 | [#688](https://github.com/uio412-source/my-website/pull/688) | ChatGPT | `ai/chatgpt/fix-generated-picking-…` | 2026-11-30 13:08 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호 |
 | [#684](https://github.com/uio412-source/my-website/pull/684) | ChatGPT | `ai/chatgpt/fix-picking-review-kb-…` | 2026-11-30 12:53 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 피킹률 전수검수 및 KB CHALLENGE BAG·삼성 iD GLO… |
@@ -102,7 +102,7 @@ _지금 잠근 영역이 없습니다._
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #725 fix(cards): 통합한도·실적 조건 전수검수 및 KT … | 2026-12-01 15:51 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #731 fix(picking): 이용금액 한도 오독·구간 한도 누락… | 2026-12-01 13:05 | 193건 |
+| Pickle | `data/agent-notes/pickle.json` | #732 fix(cards): 건(capScope) 한도 오매핑 전수… | 2026-12-01 15:59 | 193건 |
 | Grok | `data/agent-notes/grok.json` | #722 fix(cards): 렌탈·자동납부 정액 피킹률 보수 기준 … | 2026-12-01 08:45 | 41건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)

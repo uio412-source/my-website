@@ -205,3 +205,37 @@ class RentalTierTest(unittest.TestCase):
         self.assertEqual(s["benefitSpend"], 30_000)
         best, = picking_options({"pickingScenarios": [s]})
         self.assertAlmostEqual(best["value"], 10_000 / 330_000 * 100)
+
+
+class MonthlyFlatNotCouponTest(unittest.TestCase):
+    """전월실적 조건만 있는 월 정액은 건당 쿠폰이 아님 (2026-12-01 15:47 점검, 에스원 안심 신한카드)"""
+
+    def test_monthly_flat_kept_with_second_month(self):
+        from terms_to_plans import build_plan
+        card = {"benefits": [{"label": "보안서비스 할인", "valueType": "할인", "value": "10,000원",
+                              "conditions": ["전월 이용금액 50만원 이상"], "place": "에스원 보안 서비스 요금"}]}
+        plan = build_plan(card, {"sourceUrl": "https://example.com"}, 500_000)
+        rule, = plan["rules"]
+        self.assertNotIn("최소 결제", rule["note"])
+        self.assertEqual(rule["monthlyCap"], 10_000)
+        best, = picking_options({"spendingPlans": [plan]})
+        self.assertAlmostEqual(best["value"], 1.0)  # 1만원 ÷ (실적 50만 + 할인 대상 50만)
+
+    def test_per_transaction_coupon_still_out(self):
+        from terms_to_plans import build_plan
+        card = {"benefits": [{"label": "주유", "valueType": "할인", "value": "3,000원", "limits": "건당 3만원 이상",
+                              "cap": 6_000, "capScope": "월", "conditions": ["전월 이용금액 40만원 이상"]}]}
+        plan = build_plan(card, {"sourceUrl": "https://example.com"}, 400_000)
+        self.assertIn("최소 결제 30,000원", plan["rules"][0]["note"])
+        self.assertEqual(picking_options({"spendingPlans": [plan]}), [])
+
+    def test_quarterly_flat_not_monthly(self):
+        from terms_to_plans import build_plan
+        card = {"benefits": [{"label": "가족카드 캐시백", "valueType": "캐시백", "value": "1만원",
+                              "limits": "분기 1회", "conditions": ["가족카드 분기 실적 150만원 이상"]}]}
+        self.assertIsNone(build_plan(card, {"sourceUrl": "https://example.com"}, 500_000))
+
+    def test_prior_month_condition_is_not_min_payment(self):
+        from terms_to_plans import min_payment
+        self.assertIsNone(min_payment({"conditions": ["전월 50만원 이상"], "limits": "월 3회"}))
+        self.assertEqual(min_payment({"limits": "건당 2만원 이상", "conditions": ["전월 30만원 이상"]}), 20_000)
