@@ -69,6 +69,10 @@ PER_POINT = re.compile(r"([\d,]+)\s*(만|천)?\s*원\s*당\s*([\d,.]+)\s*(?:하�
 SPEND_LIMIT = re.compile(r"([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*(?:이용|사용|결제|승인)\s*(?:금액|분)?\s*까지")
 MIN_PAY = re.compile(r"(?:건당|건별|1회|건)\s*([\d,]+(?:\.\d+)?)\s*(만)?\s*원\s*이상")
 MIN_PAY2 = re.compile(r"([\d,]+(?:\.\d+)?)\s*(만)?\s*원\s*이상")
+# 전월실적 조건('전월 이용금액 50만원 이상') — 건당 최소 결제로 읽지 않음 (2026-12-01 15:47 점검)
+PRIOR_SPEND = re.compile(r"(?:전월|직전\s*월)\s*(?:이용\s*(?:금액|실적)|실적|이용액|이용)?\s*([\d,]+(?:\.\d+)?)\s*(만)?\s*원\s*이상")
+PRIOR_SPEND_BEFORE = re.compile(r"(?:전월|직전\s*월|분기|실적)\s*(?:이용\s*(?:금액|실적)|실적|이용액|이용)?\s*$")
+RECURRING_BILL = re.compile(r"요금|이용료|보안\s*서비스|결제\s*계좌|할부\s*유지")
 # 원문의 최소 청구액(예: '렌탈료 3만원 이상 자동이체 시') — 할인 대상 결제 금액(benefitSpend)으로 씀 (2026-12-01 08:38)
 MIN_BILL = re.compile(r"(?:청구|납부|요금|렌탈료|자동\s*이체)\s*(?:금액|액)?\s*([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*이상")
 MONTH_TIMES = re.compile(r"(?:월|1개월)\s*(\d+)\s*회")
@@ -140,10 +144,32 @@ def parse_won(value: str) -> int | None:
 
 def min_payment(benefit: dict) -> int | None:
     text = " ".join([str(benefit.get(k) or "") for k in ("limits", "conditions", "place", "label")])
-    m = MIN_PAY.search(text) or MIN_PAY2.search(text)
+    m = MIN_PAY.search(text)
+    if not m:
+        # '전월 이용금액 50만원 이상'은 전월실적 조건이지 건당 최소 결제가 아닙니다(아래 monthly_flat).
+        m = next((x for x in MIN_PAY2.finditer(text) if not PRIOR_SPEND_BEFORE.search(text[:x.start()])), None)
     if not m:
         return None
     return to_won(m.group(1), m.group(2))
+
+
+def monthly_flat(benefit: dict) -> int | None:
+    """전월실적 조건만 있는 **월 정액**(건당 최소 결제가 없음)이면 그 전월실적 금액.
+
+    '보안서비스 요금 월 10,000원 할인(전월 이용금액 50만원 이상)'·'결제계좌 캐시백 월 11,000원'은
+    건당 쿠폰이 아닙니다. 예전에는 전월실적 50만원을 '최소 결제'로 읽어 note에 'N원 ÷ 최소 결제'를
+    적었고, 쿠폰형 전부 제외(FLAT_COUPON_PERCENT=0, 2026-12-01 08:17) 뒤로 피킹률에서 통째로
+    빠졌습니다(2026-12-01 15:47 Ahn '피킹률 오류' 점검). 분기·연·건당·n회 혜택은 여기서 다루지 않습니다.
+    """
+    text = " ".join([str(benefit.get(k) or "") for k in ("limits", "conditions", "place", "label")])
+    if MIN_PAY.search(text) or re.search(r"건당|건별|1회|\d\s*회|분기|반기|연\s*\d|연간|매년", text):
+        return None
+    monthly = benefit.get("capScope") == "월" or RECURRING.search(text) or RECURRING_BILL.search(text)
+    won = parse_won(str(benefit.get("value") or "").strip())
+    if not monthly or won is None or (benefit.get("cap") is not None and benefit["cap"] != won):
+        return None
+    m = PRIOR_SPEND.search(text)
+    return to_won(m.group(1), m.group(2)) if m else None
 
 
 def times_per_month(benefit: dict) -> int | None:
@@ -181,7 +207,7 @@ def tier_cap(benefit: dict, spend: int) -> tuple[int | None, bool]:
     return None, True
 
 
-def benefit_rate(benefit: dict) -> tuple[float | None, str, int | None]:
+def benefit_rate(benefit: dict, monthly: bool = False) -> tuple[float | None, str, int | None]:
     """(비율, 환산 근거 note, 정액 금액) — 정액은 비율로 바꾸지 못하면 비율 None."""
     value = str(benefit.get("value") or "").strip()
     if PER_UNIT.search(value) or MILE.search(value):
@@ -197,6 +223,9 @@ def benefit_rate(benefit: dict) -> tuple[float | None, str, int | None]:
     if won is not None:
         pay = min_payment(benefit)
         if not pay:
+            prior = monthly_flat(benefit) if monthly else None  # 배분 계획(전월실적 있는 카드)에서만
+            if prior:
+                return won / prior * 100, f"월 정액 {won:,}원 ÷ 전월실적 {prior:,}원 = {won / prior * 100:.2f}%", won
             return None, "", won
         return won / pay * 100, f"{won:,}원 ÷ 최소 결제 {pay:,}원 = {won / pay * 100:.2f}%", won
     pct = parse_percent(value)
@@ -220,7 +249,7 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
         if annual:
             skipped.append(f"{label}({annual} — 월 혜택 아님)")
             continue
-        pct, note, fixed = benefit_rate(benefit)
+        pct, note, fixed = benefit_rate(benefit, monthly=True)
         if pct is None:
             if fixed is not None:
                 skipped.append(f"{label}(정액 {fixed:,}원·최소 결제 미확인)")
@@ -233,6 +262,8 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
         cap, has_tier = tier_cap(benefit, spend)
         if cap is None:
             cap = limit_cap(benefit.get("limits") or "")
+        if cap is None and note.startswith("월 정액"):
+            cap = fixed  # 월 정액은 그 금액이 곧 월 한도 — 둘째 달 기준(실적 + 같은 금액)으로 나뉩니다
         if cap is None and benefit.get("shared"):
             cap = shared_caps.get(benefit["shared"])
         # '1회 이용금액 2만원 한도'는 결제금액 한도입니다. 비율을 곱해 건당 할인액으로 바꿉니다
