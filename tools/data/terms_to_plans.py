@@ -70,6 +70,7 @@ MIN_PAY = re.compile(r"(?:건당|건별|1회|건)\s*([\d,]+(?:\.\d+)?)\s*(만)?\
 MIN_PAY2 = re.compile(r"([\d,]+(?:\.\d+)?)\s*(만)?\s*원\s*이상")
 # 원문의 최소 청구액(예: '렌탈료 3만원 이상 자동이체 시') — 할인 대상 결제 금액(benefitSpend)으로 씀 (2026-12-01 08:38)
 MIN_BILL = re.compile(r"(?:청구|납부|요금|렌탈료|자동\s*이체)\s*(?:금액|액)?\s*([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*이상")
+MONTH_TIMES = re.compile(r"(?:월|1개월)\s*(\d+)\s*회")
 TIMES = re.compile(r"(?:월|1개월)\s*(\d+)\s*회|(\d+)\s*회")
 
 
@@ -145,11 +146,16 @@ def min_payment(benefit: dict) -> int | None:
 
 
 def times_per_month(benefit: dict) -> int | None:
+    """한 달 제공 횟수. '통합 1일 1회·월 3회'는 **월 3회**입니다.
+
+    `(?:월|1개월)\s*(\d+)\s*회`를 먼저 보고, 없을 때만 '1회' 같은 맨 숫자를 씁니다.
+    ('1일 1회·월 3회'에서 앞의 '1회'를 월 횟수로 읽으면 한도가 3분의 1로 줄어듭니다.)
+    """
     text = " ".join([str(benefit.get(k) or "") for k in ("limits", "conditions")])
-    m = TIMES.search(text)
+    m = MONTH_TIMES.search(text) or TIMES.search(text)
     if not m:
         return None
-    if re.search(r"연\s*\d+\s*회", text) and "월" not in text:
+    if ANNUAL_TIMES.search(text) and "월" not in text:
         return None
     try:
         return int(m.group(1) or m.group(2))

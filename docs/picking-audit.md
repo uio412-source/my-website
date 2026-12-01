@@ -3,7 +3,7 @@
 > `python3 tools/data/picking_audit.py --md docs/picking-audit.md`가 만든 검사 결과입니다. 손으로 고치지 말고 다시 생성하세요.
 > 화면과 같은 순서(`catalog-snapshot.json` → `verified-card-rules.json.gz` → `terms-rules.json.gz` → `picking-review.json`)로 계산하고, `pickingOptions()`(lib/catalog-model.ts)를 그대로 옮겨 쓴 사본입니다.
 
-- 검사일 2026-12-01 09:13 · 카드 1,579장 · 요율 모델 있음 486장 · 피킹률 계산됨 1,152장 · 상품설명서 정리본 1,439장 · 요율 확인 대기(rewardCoveragePending) 185장
+- 검사일 2026-12-01 09:21 · 카드 1,579장 · 요율 모델 있음 486장 · 피킹률 계산됨 1,152장 · 상품설명서 정리본 1,439장 · 요율 확인 대기(rewardCoveragePending) 185장
 
 ## A1 수수료 면제를 요율에 더한 카드(가정과 원문 확인) — 6건
 
@@ -37,7 +37,7 @@
 - 쌍용자동차 AUTO 롯데카드 (`lotte-P02387-A02387`) {"label": "외식", "value": 6.67, "spend": 300000, "kind": "rate", "cap": 20000}
 - 모니모카드 (`samsung-aap1742`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 5.85, "spend": 684285.7142857143, "kind": "plan", "cap": null}
 - 삼성 모바일플러스카드 (`samsung-aap1724`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 5.36, "spend": 560000.0, "kind": "plan", "cap": null}
-- 다이소 신한카드 (`shinhan-201711100001`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 5.24, "spend": 420000.0, "kind": "plan", "cap": null}
+- 다이소 신한카드 (`shinhan-201711100001`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 6.0, "spend": 500000.0, "kind": "plan", "cap": null}
 - 신한카드 Deep Oil (`shinhan-201802130001`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 6.67, "spend": 900000.0, "kind": "plan", "cap": null}
 - 신한카드 The ACE BLUE LABEL (`shinhan-201707170003`) {"label": "전월 30만원 · 혜택 영역 한도 배분", "value": 5.43, "spend": 700000.0, "kind": "plan", "cap": null}
 - 카드의정석 EVERY MILE SKYPASS (`woori-102488`) {"label": "해외 기본+추가 적립 · 월 100만원까지", "value": 5.3, "spend": null, "kind": "rate", "cap": null}
