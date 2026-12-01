@@ -1,30 +1,8 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-12-01T18:38:00+09:00",
-  "lock": {
-    "areas": [
-      "data/inbox/card-products/*lotte-grok*",
-      "data/inbox/card-terms/*lotte-grok*",
-      "docs/data-update.md",
-      "docs/lotte-audit-2026-12-01.md",
-      "paymorevent/data/cards.json.gz",
-      "paymorevent/data/catalog-snapshot.json",
-      "paymorevent/data/picking-review.json",
-      "paymorevent/data/terms-plans.json.gz",
-      "paymorevent/data/terms-rules.json.gz",
-      "paymorevent/data/verified-issuance-status.json",
-      "paymorevent/lib/catalog-model.ts",
-      "tools/data/coupon_onsite.py",
-      "tools/data/inbox.py",
-      "tools/data/picking_audit.py",
-      "tools/data/terms_to_plans.py"
-    ],
-    "branch": "ai/grok/lotte-recollect-2026-12-01",
-    "pr": 744,
-    "since": "2026-12-01T18:20:00+09:00",
-    "note": "롯데 재수집(전월실적 누락·얇은 정리본·정리본 없음) + Ahn 18:16 결정 1~3"
-  },
+  "updatedAt": "2026-12-01T18:55:00+09:00",
+  "lock": null,
   "runs": [
     {
       "at": "2026-11-29T15:20:19+09:00",
@@ -261,6 +239,13 @@
       "kind": "audit",
       "pr": 741,
       "summary": "Ahn 17:08 롯데카드 143장 전수 점검 + 17:12 면세점 할인 제외. 공식 상품 페이지·상품설명서·공지로 대조: 연회비 금액·브랜드 오기 12장(16장 정정), 브랜드 누락 61장(목록), 정리본 없음 11장, 문서 개정 10장, 혜택 구조 수정 9장(LOCA 100 Life·LIKIT·Shopping·Coffee·BUSAN·Auto·비즈니스 체크·The CJ·Monaco), 규칙 3장(LOCA MONEY·비즈니스 특별 2% 대출 조건, 쌍용 AUTO 생어거스틴). 면세점 할인 전 카드사 제외(duty_free_place ↔ dutyFreePlace), 생어거스틴 지정 외식 추가. 롯데 5% 이상 8→1장(The CJ, 원문대로), 전체 5% 초과 20→20, 피킹률 카드 1,149→1,146. inbox는 #742(자동 머지). 보고서 docs/lotte-audit-2026-12-01.md",
+      "queueKeys": []
+    },
+    {
+      "at": "2026-12-01T18:55:00+09:00",
+      "kind": "collect+fix",
+      "pr": 744,
+      "summary": "Ahn 18:16 롯데 재수집 + 결정 1~3. 결정1 로카코인 1원 문서화, 결정2 SK인텔릭스·코웨이·쿠쿠 롯데카드 2026-12-31 단종(공지 3670), 결정3 K-패스엔로카→모두의카드엔로카(searchAliases). 공식 상품 페이지로 정리본 73장 작성(#745 자동 머지)·6장 유지/보류·2장 막힘. 무실적+조건부 혼합 8장 변환, 장기할부·대출 잔액·플랜할인 조건 혜택 termsExclusions, LOTTE ON→OTT 정규식 오류 수정, 정리본 cardId 대문자 허용·이름+cardId 합치기. 롯데 피킹률 82→115장, 롯데 5% 이상 1→2(다이소엔로카 6.0), 전체 5% 이상 65→66, 피킹률 카드 1,146→1,179. 병합 후 main에서 화면(상세 bestPicking)=Python 롯데 143장 일치. 보고서 docs/lotte-audit-2026-12-01.md 8장",
       "queueKeys": []
     }
   ],

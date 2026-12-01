@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-01 17:44 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-01 18:55 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -36,6 +36,9 @@ _자동 생성 2026-12-01 17:44 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#745](https://github.com/uio412-source/my-website/pull/745) | Grok | data: 수집 2026-12-01 (Grok · 롯데 재수집 정리본 73장) | 2026-12-01 18:50 | 1파일 · data/inbox/card-terms 1 | 머지 |
+| [#744](https://github.com/uio412-source/my-website/pull/744) | Grok | fix(cards): 롯데 재수집 계산 반영 + Ahn 18:16 결정 1~3 (단종 3장·모두의카드엔로카… | 2026-12-01 18:40 | 16파일 · paymorevent/ 7 · tools/data 6 · docs/ 2 … | 머지 |
+| [#743](https://github.com/uio412-source/my-website/pull/743) | Grok | chore(agent): Grok 롯데 점검 기록 시각 정정 | 2026-12-01 17:45 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#742](https://github.com/uio412-source/my-website/pull/742) | Grok | data(lotte): Grok 롯데카드 전수 점검 정리본·발급 중단 (2026-12-01) | 2026-12-01 17:43 | 2파일 · data/inbox/card-products 1 · data/inbox/c… | 머지 |
 | [#741](https://github.com/uio412-source/my-website/pull/741) | Grok | fix(cards): 롯데카드 143장 전수 점검 + 면세점 할인 피킹률 제외 | 2026-12-01 17:34 | 12파일 · paymorevent/ 4 · docs/ 3 · data/ 2 외 2곳 | 머지 |
 | [#740](https://github.com/uio412-source/my-website/pull/740) | ChatGPT | fix(cards): 독립 검수로 NH zgm living·CLUB SK 피킹률 정정 | 2026-12-01 17:17 | 8파일 · paymorevent/ 3 · docs/ 2 · tools/data 2 외… | 머지 |
@@ -58,9 +61,6 @@ _자동 생성 2026-12-01 17:44 KST · `python tools/data/agent_sync.py` · 기�
 | [#722](https://github.com/uio412-source/my-website/pull/722) | Grok | fix(cards): 렌탈·자동납부 정액 피킹률 보수 기준 + 변환 시나리오 구간 한도 정정 (Grok ·… | 2026-12-01 08:45 | 11파일 · docs/ 4 · tools/data 3 · data/ 2 외 2곳 | 머지 |
 | [#721](https://github.com/uio412-source/my-website/pull/721) | Pickle | fix(cards): BC TOP가맹점 공통 적립을 카드 혜택·피킹률에서 제외 (The Gallery Ca… | 2026-12-01 08:41 | 10파일 · paymorevent/ 4 · docs/ 3 · tools/data 2 … | 머지 |
 | [#720](https://github.com/uio412-source/my-website/pull/720) | Pickle | chore(sync): A9 실적 구간 한도 수정 기록 (Pickle) | 2026-12-01 08:34 | 3파일 · data/ 2 · docs/ 1 | 머지 |
-| [#719](https://github.com/uio412-source/my-website/pull/719) | Pickle | fix(cards): '최대 N원'을 최저 실적 구간에 붙이던 피킹률 사고 수정 (이마트 신한카드 12.5… | 2026-12-01 08:29 | 10파일 · docs/ 3 · paymorevent/ 3 · tools/data 3 … | 머지 |
-| [#718](https://github.com/uio412-source/my-website/pull/718) | Grok | feat(cards): 피킹률 둘째 달 기준(혜택 결제 실적 제외) + 쿠폰형 전부 제외 + zgm liv… | 2026-12-01 08:26 | 17파일 · paymorevent/ 7 · docs/ 4 · tools/data 3 … | 머지 |
-| [#717](https://github.com/uio412-source/my-website/pull/717) | Pickle | chore(sync): 2026-12-01 Pickle 수집·검수 기록·현황판 갱신 | 2026-12-01 08:17 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -103,7 +103,7 @@ _지금 잠근 영역이 없습니다._
 | ChatGPT | `data/agent-notes/chatgpt.json` | #740 fix(cards): 독립 검수로 NH zgm living·… | 2026-12-01 17:17 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
 | Pickle | `data/agent-notes/pickle.json` | #735 docs(picking): terms-plans 재생성 차이… | 2026-12-01 16:14 | 193건 |
-| Grok | `data/agent-notes/grok.json` | #742 data(lotte): Grok 롯데카드 전수 점검 정리본·… | 2026-12-01 17:43 | 46건 |
+| Grok | `data/agent-notes/grok.json` | #745 data: 수집 2026-12-01 (Grok · 롯데 재수… | 2026-12-01 18:50 | 46건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
@@ -493,14 +493,14 @@ _지금 잠근 영역이 없습니다._
 - **- · Claude · 머니트리카드(갤럭시아머니트리) · 토스 유스카드 · 카카오뱅크 mini카드 · 와이어바알리 카드**
   - 사유: 머니트리는 공식 페이지에 상시 혜택 수치가 없고, 토스 유스·카카오뱅크 mini는 상시 혜택이 없는 10대 선불카드, 와이어바알리는 공식 카드 안내를 못 찾음
   - 재시도: 공식 혜택 안내가 생기면 같은 방식(prepaid)으로 추가
+- **- · Grok · DC Sweet 롯데카드(P00276-B01417) Sweet 할인 10~30%**
+  - 사유: 한도가 연 12만원(건당 1.5만원) — 연 주기 한도는 월 피킹률 규칙상 계산에서 뺌
+  - 재시도: Ahn 판단 필요 시 월 환산 규칙 결정
+  - 참고: lotte-recollect
 - **- · Grok · NH농협 이벤트 목록**
   - 사유: IpCb0005M.act '진행중인 이벤트' 탭이 비표시 요소라 클릭 실패
   - 재시도: IpCb2001R.act 직접 열기(Pickle 경로)
   - 참고: #708
-- **- · Grok · SK인텔릭스·코웨이·쿠쿠 롯데카드 2026-12-31 발급 중단**
-  - 사유: 공지 3670 상품명(… X LOCA)과 DB 이름이 달라 같은 상품 확인 필요 — card-products 검토 대기열
-  - 재시도: 2027-01-01 이후 상품 페이지 발급 중단 표시 확인
-  - 참고: #741
 - **- · Grok · hyundai-zkoe2 정리본 '영역별' 5줄**
   - 사유: 업종이 다른 5줄이 같은 라벨이라 변환 규칙 이름이 모두 '영역별 10%'. 영화 줄만 순서로 제외함
   - 재시도: 정리본 라벨을 업종별로 나눠 재수집
@@ -541,10 +541,10 @@ _지금 잠근 영역이 없습니다._
   - 사유: image.lottecard.co.kr cardProvisionPath 404
   - 재시도: 공식 페이지 '상품설명서' 링크 재확인
   - 참고: #741
-- **- · Grok · 롯데 전월실적 누락 약 45장·얇은 정리본 23장·정리본 없음 11장**
-  - 사유: 정리본 재수집 필요(이번 PR은 피킹률 상위·구조 오류 카드만 손 검수)
-  - 재시도: docs/lotte-audit-2026-12-01.md 5장 목록
-  - 참고: #741
+- **- · Grok · 롯데국민행복카드(P10989)·롯데국민행복 체크(C10991) 월 통합할인한도 구간**
+  - 사유: 공식 상품 페이지 본문에 구간 표가 없음(신규 2개월 1.5만원만 확인) — 값 미확인으로 정리본 유지
+  - 재시도: 상품설명서 PDF 또는 페이지 이미지 표 확인
+  - 참고: lotte-recollect
 - **- · Grok · 옛 LOCA 시리즈 12장(LPCDXAA 안내 페이지) 연회비·발급 상태**
   - 사유: 상품 페이지가 LPCDXAA_V001로 303 이동, 연회비 표·신청 버튼 없음 — 연회비는 2020 상품설명서로만 확인
   - 재시도: 롯데카드 고객센터 공지·상품설명서 개정판
