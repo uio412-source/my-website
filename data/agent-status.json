@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T15:56:13+09:00",
+  "generatedAt": "2026-12-01T15:58:32+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -4168,17 +4168,8 @@
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
       "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-      "updatedAt": "2026-12-01T16:05:00+09:00",
-      "lock": {
-        "areas": [
-          "tools/data/terms_to_plans.py",
-          "paymorevent/data/terms-plans.json.gz"
-        ],
-        "branch": "ai/grok/picking-monthly-flat-not-coupon",
-        "pr": null,
-        "since": "2026-12-01T16:05:00+09:00",
-        "note": "Ahn 15:47 '피킹률 오류' 점검 — 월 정액(전월실적 조건)을 건당 쿠폰형으로 오분류해 빠지던 회귀 수정"
-      },
+      "updatedAt": "2026-12-01T16:30:00+09:00",
+      "lock": null,
       "lastMergedPR": {
         "number": 722,
         "title": "fix(cards): 렌탈·자동납부 정액 피킹률 보수 기준 + 변환 시나리오 구간 한도 정정 (Grok · Ahn 결정 12/01 08:38)",
@@ -4401,26 +4392,19 @@
           "pr": 722,
           "summary": "Ahn 결정(12/01 08:38) 렌탈 보수 기준: 렌탈·통신·구독·보험 등 자동납부 정액도 청구액 = 실적 금액(청구액 = 할인액 가정 폐지). 원문 월 최소 청구액이 있으면 benefitSpend(terms_to_plans MIN_BILL, 자동납부 줄만·건당 제외). #719(Pickle 구간 한도 정정)와 병합 후 재계산: 1,579장, 바뀐 카드 100장, 5% 초과 33→32장, TS·Python·목록 차이 0, tests 19 OK (docs/picking-rental-2026-12-01.md)",
           "queueKeys": []
+        },
+        {
+          "at": "2026-12-01T16:30:00+09:00",
+          "kind": "rules",
+          "pr": null,
+          "summary": "Ahn 15:47 '피킹률 오류' 점검: #712~#722 전후 1,579장 Python·화면(목록·상세) 재계산 비교. 내 회귀 1건 — #718 쿠폰형 전부 제외(FLAT_COUPON_PERCENT=0)가 변환기의 'N원 ÷ 최소 결제 <전월실적>' note를 건당 쿠폰으로 읽어 월 정액을 뺌. terms_to_plans monthly_flat()·min_payment 전월실적 무시로 수정, 영향 카드만 terms-plans 반영: 에스원 안심 신한 없음→1.0%, LG BEST SHOP 486 없음→1.1%, 갤러리아 Platinum 우리 3.75→2.51%('전월 50만원 이상'을 건당 50만원×3회로 읽던 오독). tests 48 OK, 목록·Python 차이 0. 참고: HEAD terms-plans는 #731 코드로 재생성하면 78장이 바뀜(Pickle 담당, 손대지 않음)",
+          "queueKeys": []
         }
       ],
       "openIssues": 41
     }
   },
-  "locks": [
-    {
-      "agent": "Grok",
-      "areas": [
-        "tools/data/terms_to_plans.py",
-        "paymorevent/data/terms-plans.json.gz"
-      ],
-      "branch": "ai/grok/picking-monthly-flat-not-coupon",
-      "pr": null,
-      "since": "2026-12-01 16:05",
-      "sinceRaw": "2026-12-01T16:05:00+09:00",
-      "ageHours": -0.1,
-      "note": "Ahn 15:47 '피킹률 오류' 점검 — 월 정액(전월실적 조건)을 건당 쿠폰형으로 오분류해 빠지던 회귀 수정"
-    }
-  ],
+  "locks": [],
   "openPRs": [
     {
       "number": 732,
