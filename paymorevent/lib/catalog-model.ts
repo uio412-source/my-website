@@ -33,8 +33,12 @@ export const NICHE_PICKING=/놀이공원|테마파크|에버랜드|롯데월드|
  *    단 통신·보험·렌탈·구독·교통·공과금처럼 매달 같은 금액이 청구되는 자동납부 정액은 남깁니다. */
 export const FLAT_PLACE=/패밀리\s*레스토랑|아웃백|빕스|VIPS|애슐리|CJ\s*(?:외식|푸드빌)|더\s*플레이스|매드포갈릭|온더보더|계절밥상|TGI|베니건스|토니로마스|(?:특급\s*호텔|공항)\s*(?:레스토랑|뷔페|다이닝)|영화|극장|CGV|메가\s*박스|롯데\s*시네마|씨네|시네마|전시|키즈\s*(?:파크|카페)|아쿠아|수족관|키자니아|찜질|사우나/i;
 const GENERIC_AREA=/외식|문화|여가|놀이|엔터/;
-const FLAT_FORM_LABEL=/무료|동반|1\s*\+\s*1|바우처|웰컴|연\s*\d+\s*회/;
-const FLAT_FORM_NOTE=/연\s*\d+\s*회|동반\s*(?:\d\s*인|자)?\s*(?:까지\s*)?(?:할인|무료|포함)|무료\s*(?:입장|관람|음료|커피|증정)|1\s*\+\s*1/;
+/** 연 1~2회만 제공하는 부가 혜택 (Ahn 결정 2026-12-01, docs/data-update.md 14장).
+ * 생일·기념일 이벤트, 연간 바우처·기프트, 연 1~2회 무료입장처럼 1년에 한두 번 나오는 혜택은
+ * 월간 피킹률이 될 수 없습니다. '연 1회'뿐 아니라 '년 1회'·'매년 1회'·'연간 2회'·'연 1~2회' 표기를 모두 봅니다. */
+export const ANNUAL_ONLY=/(?:연|년|매년|연간|1년)\s*(?:최대\s*)?(?:하\s*)?(?:1|2)\s*(?:[~∼-]\s*[12]\s*)?회|반기\s*(?:1|2)\s*회/;
+const FLAT_FORM_LABEL=/무료|동반|1\s*\+\s*1|바우처|웰컴|(?:연|년|매년|연간|1년)\s*(?:최대\s*)?\d+\s*(?:[~∼-]\s*\d+\s*)?회/;
+const FLAT_FORM_NOTE=/(?:연|년|매년|연간|1년)\s*(?:최대\s*)?\d+\s*(?:[~∼-]\s*\d+\s*)?회|동반\s*(?:\d\s*인|자)?\s*(?:까지\s*)?(?:할인|무료|포함)|무료\s*(?:입장|관람|음료|커피|증정)|1\s*\+\s*1/;
 /** 건당 정액(쿠폰형)을 빼는 비율 기준(%). 2026-12-01 08:17 Ahn 결정으로 0 — 주유 3,000원÷3만원·마트 5,000원÷10만원도 모두 뺍니다. */
 export const FLAT_COUPON_PERCENT=0;
 const wonNumber=(t:string)=>Number(t.replace(/,/g,''));
@@ -61,6 +65,8 @@ export function pickingExclusion(label?:string,scope?:string,note?:string,overri
  if(flatPlace(label??'')||(scope&&flatPlace(scope)))return '정액·입장형 업종';
  const head=(note??'').split(/[/;]/)[0];
  if(GENERIC_AREA.test(main)&&flatPlace(head))return '정액·입장형 업종';
+ // 연 1~2회 부가 혜택은 월간 피킹률이 아닙니다 — 자동납부 영역이어도 뺍니다.
+ if(ANNUAL_ONLY.test(main)||ANNUAL_ONLY.test(note??''))return '연 1~2회 부가 혜택';
  // 매달 같은 금액이 청구되는 자동납부 정액(통신·렌탈·구독 등)은 남깁니다.
  if(RECURRING.test(main))return null;
  // 시나리오 이름은 합계라 이름의 금액·단어로 형태를 판정하지 않습니다.

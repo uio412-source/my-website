@@ -62,9 +62,34 @@ class FlatBenefitExclusionTest(unittest.TestCase):
         from picking_audit import picking_exclusion
         for label, note in [("커피 10%", "월 한도 5,000원"), ("영화·외식·편의점 캐시백", ""), ("통신·영화 할인 5%", ""),
                             ("이동통신 2,500원", "건당 5만원 이상 결제 시 월 1회 → 건당 50,000원 결제 가정(1회)으로 환산"),
-                            ("렌탈 20%", "연 1회"),
+                            ("렌탈 20%", "월 청구액 기준"),
                             ("항공·호텔·면세점·레저·해외 3%", "")]:
             self.assertIsNone(picking_exclusion(label, None, note), label)
+
+    def test_annual_only_benefit_excluded(self):
+        """연 1~2회만 제공하는 부가 혜택은 월간 피킹률이 아닙니다 (Ahn 결정 2026-12-01).
+
+        생일·기념일 이벤트, 연간 바우처·기프트, 연 1~2회 무료입장처럼 1년에 한두 번 나오는 혜택을
+        요율·배분 규칙·시나리오에 남기면 월 혜택이 부풀려집니다. '연 1회'만이 아니라 '년 1회',
+        '매년 1회', '연간 2회', '연 1~2회' 표기도 같은 뜻으로 봅니다. 자동납부 영역이어도 뺍니다.
+        """
+        from picking_audit import picking_exclusion
+        for label, note in [("생일 축하 쿠폰", "연 1회 제공"),
+                            ("연간 기프트", "매년 1회 지급"), ("바우처", "매년 1회"),
+                            ("라운지", "년 2회 무료"), ("기념일 캐시백", "연간 2회"),
+                            ("리조트 할인", "연 1~2회"), ("렌탈 20%", "연 1회"),
+                            ("할인", "반기 1회 제공")]:
+            self.assertEqual(picking_exclusion(label, None, note), "연 1~2회 부가 혜택", label)
+        # 연 6회·12회처럼 월 단위로 나눠 쓰는 조건은 기존 '연 n회' 규칙이 뺍니다(다른 이유).
+        self.assertIsNotNone(picking_exclusion("커피 20%", None, "월 1회·연 6회"))
+
+    def test_annual_plan_rule_dropped(self):
+        """정리본에 '년 2회'로 적힌 줄은 배분 계획에 남지 않습니다."""
+        card = {"spendingPlans": [self.plan(
+            {"label": "생일 기념일 할인 10%", "ratePercent": 10, "monthlyCap": 10_000, "note": "년 2회 제공"},
+            {"label": "커피 10%", "ratePercent": 10, "monthlyCap": 5_000})]}
+        best, = picking_options(card)
+        self.assertAlmostEqual(best["value"], 5_000 / 350_000 * 100)
 
     def test_override(self):
         from picking_audit import picking_exclusion
@@ -102,7 +127,7 @@ class FlatBenefitExclusionTest(unittest.TestCase):
 
         def ts_regex(name):
             return re.search(rf"const {name}=/(.+?)/[a-z]*;\n", ts).group(1)
-        for name in ("NICHE_PICKING", "FLAT_PLACE", "GENERIC_AREA", "FLAT_FORM_LABEL", "FLAT_FORM_NOTE", "RECURRING", "RATE_WORDS"):
+        for name in ("NICHE_PICKING", "FLAT_PLACE", "GENERIC_AREA", "ANNUAL_ONLY", "FLAT_FORM_LABEL", "FLAT_FORM_NOTE", "RECURRING", "RATE_WORDS"):
             self.assertEqual(ts_regex(name).replace("\\/", "/"), getattr(pa, name).pattern, name)
         self.assertIn(f"FLAT_COUPON_PERCENT={pa.FLAT_COUPON_PERCENT};", ts)
 
