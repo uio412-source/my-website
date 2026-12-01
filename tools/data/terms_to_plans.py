@@ -40,7 +40,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "paymorevent" / "data"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from picking_audit import RECURRING, apply_verified_rules, best, flat_place, picking_exclusion, picking_options  # noqa: E402
+from picking_audit import (RECURRING, apply_verified_rules, best, flat_place, picking_exclusion,  # noqa: E402
+                           picking_options, usage_limit_amount)
 from terms_to_rules import load_terms, same_card  # noqa: E402
 from qualification_period import auto_review_reason, explicit_shared_cap  # noqa: E402
 
@@ -146,7 +147,7 @@ def min_payment(benefit: dict) -> int | None:
 
 
 def times_per_month(benefit: dict) -> int | None:
-    """한 달 제공 횟수. '통합 1일 1회·월 3회'는 **월 3회**입니다.
+    r"""한 달 제공 횟수. '통합 1일 1회·월 3회'는 **월 3회**입니다.
 
     `(?:월|1개월)\s*(\d+)\s*회`를 먼저 보고, 없을 때만 '1회' 같은 맨 숫자를 씁니다.
     ('1일 1회·월 3회'에서 앞의 '1회'를 월 횟수로 읽으면 한도가 3분의 1로 줄어듭니다.)
@@ -272,6 +273,13 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
                 month_cap = int(round(spend_limit * pct / 100))
                 cap = month_cap if cap is None else min(cap, month_cap)
                 benefit = {**benefit, "_spend_limit": spend_limit}
+        # '주유서비스 월 이용금액 한도 30만원'처럼 순서가 반대인 줄도 결제금액 한도입니다
+        # (2026-12-01 Ahn 지적, 신한 Deep Oil — 30만원을 할인 한도로 읽어 6.67%가 났음).
+        usage_limit = usage_limit_amount(" ".join([str(benefit.get(k) or "") for k in ("limits", "conditions")]))
+        if usage_limit:
+            month_cap = int(round(usage_limit * pct / 100))
+            cap = month_cap if cap is None else min(cap, month_cap)
+            benefit = {**benefit, "_spend_limit": min(usage_limit, benefit.get("_spend_limit") or usage_limit)}
         if cap is not None and benefit.get("capScope") == "건" and not visit:
             count_for_cap = times_per_month(benefit)
             if count_for_cap and count_for_cap > 1:
@@ -385,6 +393,11 @@ def build_scenarios(card: dict, spends: list[int]) -> list[dict]:
         tiers = [t for t in benefit.get("tiers") or []
                  if isinstance(t.get("spend"), (int, float)) and isinstance(t.get("cap"), (int, float))]
         if tiers:
+            # 비율(%) 줄은 배분 계획이 계산합니다. 구간 `cap`은 적립·할인 한도라서 그것을
+            # '월 최대 혜택'으로 쓰면 실제 혜택의 몇 배가 됩니다 (예: KB Biz Prime
+            # 일상생활 0.2%의 20만점 적립한도를 100만원 실적의 월 혜택으로 읽어 10%가 났음).
+            if parse_percent(value) is not None:
+                continue
             for tier in sorted(tiers, key=lambda t: t["spend"]):
                 spend = int(tier["spend"])
                 amount = int(tier["cap"])
@@ -444,7 +457,12 @@ def build_scenarios(card: dict, spends: list[int]) -> list[dict]:
 
 
 def build_rates(card: dict, db_card: dict) -> tuple[list[dict], list[str]]:
-    """무실적 카드: 실적 금액이 없어 배분 계획을 만들 수 없으므로 혜택 줄을 요율로 옮깁니다."""
+    """무실적 카드: 실적 금액이 없어 배분 계획을 만들 수 없으므로 혜택 줄을 요율로 옮깁니다.
+
+    실적 구간(tiers)이 있는 줄은 **구간마다 요율 하나**로 옮깁니다. 예전에는 최저 구간(0원)만
+    보고 한도를 못 찾아 한도가 통째로 빠졌고(예: 원더 2.0 FREE+ 딜리버리 4%가 무한대),
+    줄에 적힌 전월실적도 0으로 저장되어 실적 없는 카드처럼 계산됐습니다.
+    """
     rates, skipped = [], []
     for benefit in card.get("benefits") or []:
         label = (benefit.get("label") or benefit.get("group") or "").strip()
@@ -465,40 +483,71 @@ def build_rates(card: dict, db_card: dict) -> tuple[list[dict], list[str]]:
         if pct <= 0 or pct > 100:
             skipped.append(f"{label}(비율 범위 {pct:.2f}%)")
             continue
-        cap, _ = tier_cap(benefit, 0)
-        if cap is None:
-            cap = limit_cap(benefit.get("limits") or "")
-        if cap is None and benefit.get("shared"):
-            for other in card.get("benefits") or []:
-                if other.get("shared") == benefit["shared"]:
-                    other_cap = other.get("cap") if isinstance(other.get("cap"), (int, float)) else limit_cap(other.get("limits") or "")
-                    if other_cap:
-                        cap = other_cap if cap is None else min(cap, other_cap)
-        # '1회 이용금액 2만원 한도'(capScope 건)는 결제금액 한도라서 비율을 곱해 건당 할인액으로 바꿉니다.
-        visit = VISIT_SPEND.search(proof) if benefit.get("capScope") == "건" and cap is not None else None
-        if visit:
-            per_visit = to_won(visit.group(1), visit.group(2))
-            if per_visit > 0:
-                visit_count = times_per_month(benefit) or 1
-                cap = min(cap, int(round(per_visit * pct / 100)) * visit_count)
-                note = (note + " · " if note else "") + f"1회 {per_visit:,}원 이용×{visit_count}회"
-        if cap is None and pct > 5:
-            skipped.append(f"{label}(한도 미확인 {pct:.2f}%)")
-            continue
-        rates.append({
-            "label": label,
-            "spendUnit": 100,
-            "rewardUnits": round(pct, 3),
-            "rewardUnit": "원",
-            "unitValue": 1,
-            "minimumSpend": 0,
-            "monthlyCapValue": cap,
-            "sourceUrl": card.get("termsUrl") or card.get("url") or db_card.get("termsUrl") or db_card.get("sourceUrl"),
-            "note": ("상품설명서 혜택 표에서 변환 · 무실적" + (f" · {note}" if note else "")
-                     + (f" · 월 한도 {cap:,}원" if cap is not None else " · 한도 없음"))[:400],
-            "verified": True,
-            **({"pickingExclude": place_exclusion(benefit)} if place_exclusion(benefit) else {}),
-        })
+        # 결제금액(이용금액) 한도 — 할인액 한도가 아니므로 `금액 × 요율`을 월 한도로 바꿉니다.
+        usage_limit = usage_limit_amount(" ".join([str(benefit.get(k) or "") for k in ("limits", "conditions")]))
+        base_min = benefit.get("minimumSpend")
+        base_min = int(base_min) if isinstance(base_min, (int, float)) and base_min > 0 else 0
+        tiers = [t for t in benefit.get("tiers") or []
+                 if isinstance(t.get("spend"), (int, float)) and isinstance(t.get("cap"), (int, float))]
+        entries: list[tuple[int, int | None, str]] = []  # (최소 실적, 월 한도, 라벨)
+        if tiers:
+            for tier in sorted(tiers, key=lambda t: t["spend"]):
+                tier_spend = int(tier["spend"])
+                if tier_spend < base_min:
+                    continue
+                entries.append((tier_spend, int(tier["cap"]),
+                                f"{label} · 전월 {tier_spend // 10000}만원" if tier_spend % 10000 == 0
+                                else f"{label} · 전월 {tier_spend:,}원"))
+        else:
+            cap, _ = tier_cap(benefit, base_min)
+            if cap is None:
+                cap = limit_cap(benefit.get("limits") or "")
+            entries.append((base_min, cap, label))
+        for index, (minimum_spend, cap, rate_label) in enumerate(entries):
+            if cap is None and benefit.get("shared"):
+                for other in card.get("benefits") or []:
+                    if other.get("shared") == benefit["shared"]:
+                        other_cap = other.get("cap") if isinstance(other.get("cap"), (int, float)) else limit_cap(other.get("limits") or "")
+                        if other_cap:
+                            cap = other_cap if cap is None else min(cap, other_cap)
+            if usage_limit:
+                usage_cap = int(round(usage_limit * pct / 100))
+                cap = usage_cap if cap is None else min(cap, usage_cap)
+            # '1회 이용금액 2만원 한도'(capScope 건)는 결제금액 한도라 비율을 곱해 건당 할인액으로 바꿉니다.
+            visit = VISIT_SPEND.search(proof) if benefit.get("capScope") == "건" and cap is not None else None
+            visit_note = ""
+            if visit:
+                per_visit = to_won(visit.group(1), visit.group(2))
+                if per_visit > 0:
+                    visit_count = times_per_month(benefit) or 1
+                    cap = min(cap, int(round(per_visit * pct / 100)) * visit_count)
+                    visit_note = f" · 1회 {per_visit:,}원 이용×{visit_count}회"
+            if cap is None and pct > 5:
+                if index == 0:
+                    skipped.append(f"{label}(한도 미확인 {pct:.2f}%)")
+                continue
+            item_note = ("상품설명서 혜택 표에서 변환 · 무실적" + (f" · {note}" if note else "")
+                         + (f" · 월 한도 {cap:,}원" if cap is not None else " · 한도 없음"))
+            if usage_limit:
+                item_note += f" · 월 이용금액 {usage_limit:,}원까지"
+            item_note += visit_note
+            if minimum_spend:
+                item_note += f" · 전월 {minimum_spend // 10000}만원 이상" if minimum_spend % 10000 == 0 else f" · 전월 {minimum_spend:,}원 이상"
+            rate = {
+                "label": rate_label,
+                "spendUnit": 100,
+                "rewardUnits": round(pct, 3),
+                "rewardUnit": "원",
+                "unitValue": 1,
+                "minimumSpend": minimum_spend,
+                "monthlyCapValue": cap,
+                "sourceUrl": card.get("termsUrl") or card.get("url") or db_card.get("termsUrl") or db_card.get("sourceUrl"),
+                "note": item_note[:400],
+                "verified": True,
+            }
+            if place_exclusion(benefit):
+                rate["pickingExclude"] = place_exclusion(benefit)
+            rates.append(rate)
     return rates, skipped
 
 

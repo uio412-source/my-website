@@ -37,7 +37,7 @@ export function applyPickingReview(cards, review) {
         return set ? {...rule, ...set} : rule;
       });
       for (const id of Object.keys(fix.rules ?? {})) if (!plan.rules.some(rule => rule.id === id)) throw new Error(`picking-review.json: no rule ${id} in ${fix.card} ${fix.plan}`);
-      return {...plan, groups: fix.groups ? [...plan.groups.filter(g => !fix.groups.some(n => n.id === g.id)), ...fix.groups] : plan.groups, rules: [...rules, ...(fix.add ?? [])]};
+      return {...plan, notes: fix.notes ? [...(plan.notes ?? []), ...fix.notes] : plan.notes, groups: fix.groups ? [...plan.groups.filter(g => !fix.groups.some(n => n.id === g.id)), ...fix.groups] : plan.groups, rules: [...rules, ...(fix.add ?? [])]};
     });
     if (!hit) throw new Error(`picking-review.json: no plan "${fix.plan}" on ${fix.card}`);
     return {...card, spendingPlans};

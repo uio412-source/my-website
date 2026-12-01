@@ -22,6 +22,8 @@ export type NetworkService = {
 export type Card = {
   sourceReviewPending?:boolean;
   pickingSpendBasis?: 'weekly' | 'two-month-lag';
+  /** 상품의 조건부 한도. 실제 소비 배분이 검증된 대표 피킹률과 합산하지 않습니다. */
+  conditionalPickingCap?: {minimumSpend:number; monthlyCap:number; conditions:string};
   spendingPlans?:import('./spending-allocation').AllocationPlan[];
   normalizationExceptions?:('no_spend_requirement'|'no_benefit_exclusions')[];
   calculationValidation?:{passed:boolean;checkedAt:string;evidence:string[]};

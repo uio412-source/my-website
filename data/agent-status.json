@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T09:21:26+09:00",
+  "generatedAt": "2026-12-01T13:04:38+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -473,15 +473,38 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-01T09:45:00+09:00",
+      "updatedAt": "2026-12-01T13:20:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 726,
-        "title": "fix(cards): 연 1~2회 부가 혜택을 월간 피킹률에서 제외 + AK IBK 통합한도 정정 (Pickle · Ahn 지시 12/01)",
-        "mergedAt": "2026-12-01T00:17:03Z",
-        "mergedAtKST": "2026-12-01 09:17"
+        "number": 730,
+        "title": "fix(issuance): '2023년'을 3년으로 읽던 수령 제한 오판 수정 (Pickle)",
+        "mergedAt": "2026-12-01T00:37:03Z",
+        "mergedAtKST": "2026-12-01 09:37"
       },
       "runs": [
+        {
+          "at": "2026-12-01T13:20:00+09:00",
+          "kind": "audit",
+          "pr": 731,
+          "summary": "규칙서(14·15장) 기준 피킹률 전수 검수 — A3 30→19, A6 53→46. 이용금액 한도를 할인 한도로 읽던 오독(Deep Oil·국방멤버쉽), 무실적 카드 요율의 실적·구간 한도 누락(어디로든그린·원더 2.0 2종·KT멤버십), 비율 줄 구간 cap 오해(Biz Prime), 통합 한도 미적용(대백-iM 커피), 한도 없는 CJ 쇼핑 10% 제외, LOCA 일 한도, ACE 의료비 연 한도 수정. terms_to_plans.py에 usage_limit_amount 판독·구간별 요율 추가",
+          "picking": {
+            "checked": 1579,
+            "newIssues": 0,
+            "note": "A3 30→19(고친 카드 13장), A6 53→46, A1 6·A2 0·A4 0·A8 0·A11 0 유지, B1 301(변동 없음)"
+          },
+          "skipped": [
+            {
+              "target": "B1 301장",
+              "reason": "마일리지·리터당·정액·입장권 위주(196장)와 전월실적 미확인(17장)·카드명 불일치(16장) 등 — % 요율 줄이 없어 자동 변환 대상 아님",
+              "retry": "상품설명서 원문을 읽어 손 검수"
+            },
+            {
+              "target": "A3 19건",
+              "reason": "원문 월 한도가 걸린 최대 배분(청년·모니모·MG+ BLACK 등) 또는 한도 있는 카테고리 요율 — 값이 아니라 한도 근거를 게획 notes에 남김",
+              "retry": "한도 변경 시 재검수"
+            }
+          ]
+        },
         {
           "at": "2026-12-01T04:22:00+09:00",
           "kind": "audit",
@@ -4377,12 +4400,22 @@
   "locks": [],
   "openPRs": [
     {
+      "number": 731,
+      "title": "fix(picking): 이용금액 한도 오독·구간 한도 누락·연 한도 피킹률 수정 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/picking-audit-20261201",
+      "createdAtKST": "2026-12-01 13:04",
+      "area": "7파일 · paymorevent/ 3 · docs/ 2 · tools/data 2",
+      "url": "https://github.com/uio412-source/my-website/pull/731",
+      "draft": false
+    },
+    {
       "number": 725,
-      "title": "fix(cards): iM 부자되세요 홈쇼핑 신용카드의 독립 통합한도 분리",
+      "title": "fix(cards): 통합한도·실적 조건 전수검수 및 KT 더블혜택 등 10종 정정",
       "agent": "ChatGPT",
       "branch": "ai/chatgpt/fix-im-buja-shared-caps-1201",
       "createdAtKST": "2026-12-01 08:58",
-      "area": "5파일 · docs/ 2 · data/inbox/card-terms 1 · paymorevent/ 1 외 1곳",
+      "area": "23파일 · tools/data 10 · data/inbox/card-terms 8 · paymorevent/ 3 외 1곳",
       "url": "https://github.com/uio412-source/my-website/pull/725",
       "draft": false
     },
@@ -4508,6 +4541,62 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 730,
+      "title": "fix(issuance): '2023년'을 3년으로 읽던 수령 제한 오판 수정 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/issuance-period-1201",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T00:37:03Z",
+      "mergedAtKST": "2026-12-01 09:37",
+      "createdAt": "2026-12-01T00:35:52Z",
+      "createdAtKST": "2026-12-01 09:35",
+      "area": "2파일 · paymorevent/ 1 · tools/data 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/730"
+    },
+    {
+      "number": 728,
+      "title": "data(issuance): 12월 발급 지원금 이벤트 76건 갱신 (Pickle · 매월 정기)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/issuance-events-1201",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T00:27:51Z",
+      "mergedAtKST": "2026-12-01 09:27",
+      "createdAt": "2026-12-01T00:25:30Z",
+      "createdAtKST": "2026-12-01 09:25",
+      "area": "2파일 · paymorevent/ 1 · tools/data 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/728"
+    },
+    {
+      "number": 729,
+      "title": "chore: 실수로 커밋된 drafts/ 초안 파일 정리",
+      "agent": "Pickle",
+      "branch": "ai/pickle/drop-drafts-1201",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T00:26:25Z",
+      "mergedAtKST": "2026-12-01 09:26",
+      "createdAt": "2026-12-01T00:26:01Z",
+      "createdAtKST": "2026-12-01 09:26",
+      "area": "3파일 · drafts/ 3",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/729"
+    },
+    {
+      "number": 727,
+      "title": "fix(cards): '1일 1회·월 3회'를 월 3회로 읽도록 횟수 판정 수정 (Pickle · Hola ISIC 커피 1.33→4.0%)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/picking-month-times-1201",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T00:22:31Z",
+      "mergedAtKST": "2026-12-01 09:22",
+      "createdAt": "2026-12-01T00:21:42Z",
+      "createdAtKST": "2026-12-01 09:21",
+      "area": "10파일 · docs/ 3 · drafts/ 3 · data/ 2 외 2곳",
+      "files": 10,
+      "url": "https://github.com/uio412-source/my-website/pull/727"
+    },
     {
       "number": 726,
       "title": "fix(cards): 연 1~2회 부가 혜택을 월간 피킹률에서 제외 + AK IBK 통합한도 정정 (Pickle · Ahn 지시 12/01)",
@@ -4969,62 +5058,6 @@
       "area": "11파일 · data/inbox/card-terms 6 · data/ 3 · docs/ 2",
       "files": 11,
       "url": "https://github.com/uio412-source/my-website/pull/692"
-    },
-    {
-      "number": 691,
-      "title": "chore(agents): 보탬e 무혜택·롯데 터치 보류 사유 기록 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/notes-1130",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T04:35:04Z",
-      "mergedAtKST": "2026-11-30 13:35",
-      "createdAt": "2026-11-30T04:34:37Z",
-      "createdAtKST": "2026-11-30 13:34",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/691"
-    },
-    {
-      "number": 690,
-      "title": "feat(cards): 수집 정리본 반영 피킹률 모델 갱신 1,073→1,093장 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/picking-terms-1130",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T04:31:03Z",
-      "mergedAtKST": "2026-11-30 13:31",
-      "createdAt": "2026-11-30T04:30:05Z",
-      "createdAtKST": "2026-11-30 13:30",
-      "area": "6파일 · data/ 2 · docs/ 2 · paymorevent/ 2",
-      "files": 6,
-      "url": "https://github.com/uio412-source/my-website/pull/690"
-    },
-    {
-      "number": 689,
-      "title": "data: 수협 지역사랑 체크 14종·Feel·독도사랑 + 전북 3종 상품설명서 정리 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-11-30-pickle2",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T04:29:39Z",
-      "mergedAtKST": "2026-11-30 13:29",
-      "createdAt": "2026-11-30T04:28:28Z",
-      "createdAtKST": "2026-11-30 13:28",
-      "area": "7파일 · data/ 3 · data/inbox/card-terms 3 · docs/ 1",
-      "files": 7,
-      "url": "https://github.com/uio412-source/my-website/pull/689"
-    },
-    {
-      "number": 687,
-      "title": "data: 11-30 수집 반영 대기열·현황판 동기화 + 피킹률 1,073장 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/2026-11-30-queue-sync",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T04:08:26Z",
-      "mergedAtKST": "2026-11-30 13:08",
-      "createdAt": "2026-11-30T04:07:48Z",
-      "createdAtKST": "2026-11-30 13:07",
-      "area": "6파일 · data/ 3 · docs/ 2 · paymorevent/ 1",
-      "files": 6,
-      "url": "https://github.com/uio412-source/my-website/pull/687"
     }
   ],
   "queue": {
