@@ -122,6 +122,12 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
 .mc-body { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .mc-issuer { font-size: .72rem; font-weight: 600; color: var(--mc-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mc-name { font-size: .94rem; font-weight: 700; line-height: 1.35; }
+.mc-community-pick {
+  display: inline-block; vertical-align: 0.11em; margin-inline-start: .25em; padding: 1px 5px;
+  border-radius: 4px; white-space: nowrap; font-size: .61rem; line-height: 1.35; font-weight: 700;
+  color: var(--mc-primary); background: color-mix(in srgb, var(--mc-primary) 9%, var(--mc-bg));
+}
+
 .mc-facts { font-size: .74rem; color: var(--mc-muted); font-variant-numeric: tabular-nums; }
 /* 상품권·관리비·국세·지방세·호텔 등급 필터: 왜 해당되는지 한 줄 */
 .mc-why { font-size: .74rem; font-weight: 700; color: var(--mc-primary); line-height: 1.4; overflow-wrap: anywhere; }

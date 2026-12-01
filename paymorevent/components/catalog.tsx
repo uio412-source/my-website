@@ -23,6 +23,9 @@ import {spendShort} from '@/lib/card-value';
 import {cardTickerFeatures, curatedCardFeatures} from '@/lib/card-feature-ticker';
 import {ISSUER_FILTERS, feeLabel, typeLabel, headlineAmount, highlights, issuerFilterLabel, koReading, RESTRICTED, searchScore, today, ymd} from '@/lib/mc-text';
 import sources from '@/data/personal-benefit-sources.json';
+import communityCardPicks from '@/data/community-card-picks.json';
+
+const COMMUNITY_PICKS: Readonly<Record<string, {reason: string}>> = communityCardPicks;
 
 type Tab = 'cards' | 'cashback' | 'events' | 'mine';
 const SECTIONS: Record<Tab, {title: string; sub: string}> = {
@@ -236,6 +239,7 @@ function CardsView({cards, events}: {cards: Card[]; events: Offer[]}) {
     </div>
     {filtered.length ? <div className="mc-rows" data-tickers-paused={tickersPaused || undefined}>{visibleCards.map(c => {
       const m = meta.get(c.id)!;
+      const recommendation = !c.discontinuedAt && Object.hasOwn(COMMUNITY_PICKS, c.id) ? COMMUNITY_PICKS[c.id] : undefined;
       const ticker = cardTickerFeatures(c.id, m.best, m.hl);
       const curated = curatedCardFeatures(c.id);
       const facts = [typeLabel(c.type), feeLabel(c.annualFeeMin), spendShort(c), RESTRICTED.test(c.name) ? '가입 대상 제한' : ''].filter(Boolean);
@@ -245,7 +249,7 @@ function CardsView({cards, events}: {cards: Card[]; events: Offer[]}) {
         <CardArt card={c}/>
         <span className="mc-body">
           <span className="mc-card-kicker"><span className="mc-issuer">{c.issuer}</span><CardFeatureTicker features={ticker}/></span>
-          <a className="mc-name mc-stretch" href={cardPath(c.id)}>{c.familyName ?? c.name}</a>
+          <a className="mc-name mc-stretch" href={cardPath(c.id)}>{c.familyName ?? c.name}{recommendation && <> <span className="mc-community-pick" title={`커뮤니티 추천 · ${recommendation.reason}`} aria-label={`커뮤니티 추천카드: ${recommendation.reason}`}>추천카드</span></>}</a>
           <span className="mc-facts">{facts.join(' · ')}</span>
           {why.map(w => <span key={w} className="mc-why">{w}</span>)}
           {curated.length > 0 && <span className="mc-ticker-transcript">주요 특징: {curated.join(' · ')}</span>}
