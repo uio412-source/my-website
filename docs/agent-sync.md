@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-02 22:59 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-02 23:01 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-02 22:59 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#776](https://github.com/uio412-source/my-website/pull/776) | Pickle | chore(agent): Pickle 2026-12-02 카드 100건 검수 기록·잠금 해제 | 2026-12-02 23:00 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#774](https://github.com/uio412-source/my-website/pull/774) | Pickle | fix(cards): 카드 100건 전수 검수 1일차 — 선택형 중복·혜택별 실적 조건·건 한도 13장 정… | 2026-12-02 22:57 | 5파일 · docs/ 3 · data/inbox/card-terms 1 · paymo… | 머지 |
 | [#772](https://github.com/uio412-source/my-website/pull/772) | Grok | fix: 핫딜 게임 필터가 닌텐도·험블·콘솔 타이틀을 거르도록 보강 | 2026-12-02 22:51 | 5파일 · tools/data 4 · docs/ 1 | 머지 |
 | [#773](https://github.com/uio412-source/my-website/pull/773) | Grok | data: 핫딜 수집 2026-12-02 22시 (Grok) | 2026-12-02 22:50 | 1파일 · data/inbox/hot-deals 1 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-02 22:59 KST · `python tools/data/agent_sync.py` · 기�
 | [#753](https://github.com/uio412-source/my-website/pull/753) | ChatGPT | fix(cards): 신한 D-day·MG 라이프핏 공식 통합 한도 반영 | 2026-12-02 07:12 | 3파일 · data/inbox/card-terms 2 · paymorevent/ 1 | 머지 |
 | [#752](https://github.com/uio412-source/my-website/pull/752) | Pickle | chore(agent): Pickle 야간 수집·검수 기록·대기열·현재판 갱신 (2026-12-02) | 2026-12-02 02:44 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#751](https://github.com/uio412-source/my-website/pull/751) | Pickle | fix(picking): 우체국 건설올패스 통합 캐시백 한도 반영, A14 잔여 5건 기록 (Pickle) | 2026-12-02 02:43 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
-| [#750](https://github.com/uio412-source/my-website/pull/750) | Pickle | fix(valet): 브랜드 안내서 호텔 표기 4건 연결 + BC 브랜드 안내장 경로·유효기간 점검 (Pi… | 2026-12-02 02:43 | 3파일 · docs/ 2 · hotels/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -75,14 +75,12 @@ _지금 잠근 영역이 없습니다._
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#776](https://github.com/uio412-source/my-website/pull/776) | Pickle | `ai/pickle/audit-notes-2026-12-02` | 2026-12-02 22:59 | 3파일 · data/ 2 · docs/ 1 | chore(agent): Pickle 2026-12-02 카드 100건 검수 기록·잠금 … |
 | [#775](https://github.com/uio412-source/my-website/pull/775) | Grok | `ai/grok/retire-mr-deal-2026-12-02` | 2026-12-02 22:59 | 47파일 · data/inbox/hot-deals 24 · tools/… | chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026-12-02) |
 | [#734](https://github.com/uio412-source/my-website/pull/734) | ChatGPT | `ai/chatgpt/fix-issuance-december-…` | 2026-12-01 16:01 | 7파일 · paymorevent/ 5 · tools/data 2 | fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
 | [#688](https://github.com/uio412-source/my-website/pull/688) | ChatGPT | `ai/chatgpt/fix-generated-picking-…` | 2026-11-30 13:08 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호 |
 | [#684](https://github.com/uio412-source/my-website/pull/684) | ChatGPT | `ai/chatgpt/fix-picking-review-kb-…` | 2026-11-30 12:53 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 피킹률 전수검수 및 KB CHALLENGE BAG·삼성 iD GLO… |
 | [#619](https://github.com/uio412-source/my-website/pull/619) | ChatGPT | `ai/chatgpt/card-event-list-detail…` | 2026-11-30 04:05 | 2파일 · tools/data 2 | fix: 목록 재수집이 카드 행사 상세를 덮지 않게 보호 |
-| [#572](https://github.com/uio412-source/my-website/pull/572) | ChatGPT | `ai/chatgpt/mr-deal-price-category…` | 2026-11-30 01:02 | 5파일 · tools/data 4 · docs/ 1 | fix: 핫딜 가격 검증 및 우선 카테고리 정렬 |
 | [#530](https://github.com/uio412-source/my-website/pull/530) | ChatGPT | `ai/chatgpt/curated-my-benefit-sug…` | 2026-11-29 21:57 | 7파일 · paymorevent/ 6 · docs/ 1 | 내 혜택 상단: 카드 + 이벤트 큐레이션 제안 |
 | [#392](https://github.com/uio412-source/my-website/pull/392) | ChatGPT | `ai/chatgpt/agent-handoffs-391` | 2026-11-28 23:53 | 1파일 · docs/ 1 | 에이전트 예약 작업에서 공용 검수 요청 확인 |
 | [#322](https://github.com/uio412-source/my-website/pull/322) | ChatGPT | `ai/chatgpt/fix-issuance-eligibili…` | 2026-11-28 13:38 | 10파일 · paymorevent/ 6 · data/ 2 · docs/… | fix(issuance): 발급 지원금 판정의 기준일과 카드 범위 구분 |
@@ -105,14 +103,14 @@ _지금 잠근 영역이 없습니다._
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #753 fix(cards): 신한 D-day·MG 라이프핏 공식 통… | 2026-12-02 07:12 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #774 fix(cards): 카드 100건 전수 검수 1일차 — 선… | 2026-12-02 22:57 | 197건 |
+| Pickle | `data/agent-notes/pickle.json` | #776 chore(agent): Pickle 2026-12-02 카… | 2026-12-02 23:00 | 208건 |
 | Grok | `data/agent-notes/grok.json` | #772 fix: 핫딜 게임 필터가 닌텐도·험블·콘솔 타이틀을 거르도… | 2026-12-02 22:51 | 50건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 241건
+### 다시 볼 것 (open) — 252건
 
 - **2026-12-02 · Pickle · A14 잔여 5건 — samsung-abp1689·woori-102861·mg-104064·woori-500102·shinhan-201910140001**
   - 사유: 통합 한도 이름(shared)만 있고 금액(cap·limits)이 정리본에 없어 그룹만 묶으면 계산이 0이 됨. 자동 계획이 예산의 3~7배 결제를 가정(1.33·0.75·4.17·3.75·4.17%). docs/picking-audit-2026-12-02.md
@@ -123,9 +121,42 @@ _지금 잠근 영역이 없습니다._
 - **2026-12-02 · Pickle · BC 인피니트·시그니처·다이아몬드 브랜드 안내장**
   - 사유: bccard.com/down/individual/customer/에 플래티늄(46_261023)·e플래티늄(60_260101) 계열만 확인. VIP 브랜드 페이지(vip0162·vip0163)는 본문 스크립트 렌더
   - 재시도: BC 서비스 변경안내(notice_*.pdf) 첨부나 상품공시실에서 등급별 안내장 주소 확인
+- **2026-12-02 · Pickle · MG새마을금고 mg-15273·mg-15417**
+  - 사유: 하나카드 leaflet URL(m.hanacard.co.kr/leaflet/15/<코드>_<날짜>.pdf) 404 — 15417은 카드 DB URL도 404
+  - 재시도: MG 상품몰에서 PRDT_CD 확인 후 상세·안내장 확보
 - **2026-12-02 · Pickle · NH농협 국제브랜드 안내 2026년판 5건**
   - 사유: VISA_Platinum/Signature·Mastercard_WorldElite/Titanium·UnionPay_Diamond_260101.pdf 모두 302. 2025년판(251001 등)만 게시
   - 재시도: 카드 상세 채움특별서비스(해외브랜드) 링크에서 2026년판 주소 확인
+- **2026-12-02 · Pickle · hana-19161 MOVING카드 PLAY모드 쇼핑 한도 분리**
+  - 사유: 온라인쇼핑·딜리버리·트렌디패션 각 월 1만 하나머니 한도가 한 칸(1만)으로 합쳐져 피킹률이 낮게 계산됨(과대 아님)
+  - 재시도: 요율 세 줄로 나눠 5.11% 재계산 — 5% 초과 근거 함께 기록
+- **2026-12-02 · Pickle · hana-7969·hana-8552·hana-8554 요율 확인 대기**
+  - 사유: 남은 혜택(플러스 적립·영화·주유)이 리터당·정액이라 모델을 덮지 못해 피킹률이 표시되지 않음
+  - 재시도: 남은 혜택을 배분 계획에 넣거나 rewardCoverageNote 근거를 원문과 맞춘 뒤 pending 해제
+- **2026-12-02 · Pickle · hyundai-mcje2 CJ 가맹점 할인 전월실적**
+  - 사유: 가이드북에 '신규 회원은 발급월·익월 전월 이용금액 무관'만 있고 일반 회원의 전월 이용금액 금액이 적혀 있지 않음(모델은 무실적으로 5.0%)
+  - 재시도: 현대카드 상품 페이지·상담 안내에서 CJ 할인 실적 조건 확인
+- **2026-12-02 · Pickle · hyundai-smekbnk 케이뱅크 BUSINESS 현대카드 모델**
+  - 사유: 배분 계획이 '1.5 M포인트 = 1 H-Coin' 환산을 전제로 5.47%를 표시 — 환산 근거가 원문(가이드북)에서 확인되지 않음
+  - 재시도: 카드 상세의 H-Coin 전환 안내에서 환산비율 확인 후 유지/정정
+- **2026-12-02 · Pickle · nh-90010476 zgm.일본여행중 국내 1% 월 10만 포인트 한도**
+  - 사유: 원문에 국내 적립 월 10만 포인트 한도가 있는데 요율에 한도 없음(금액 커 영향 작음)
+  - 재시도: monthlyCapValue 반영
+- **2026-12-02 · Pickle · 경남은행 3종(kn-0000203120·209893·211223)**
+  - 사유: FPMCARD020103 상세가 스크립트 렌더(본문 800자)
+  - 재시도: 브라우저로 상세 렌더 후 혜택 표 확인
+- **2026-12-02 · Pickle · 광주은행 4종(kj-CDR20171202013·20171202016·20250922002·20250922003)**
+  - 사유: 상세·약관 kjbank.com/ib20/mnu/FPMCARD020103 HTTP 400(모바일·파라미터 제거 모두)
+  - 재시도: 모바일 사이트·상품공시실 PDF에서 카드별 안내장 주소 확인
+- **2026-12-02 · Pickle · 부산은행 busan-0600000031**
+  - 사유: 상세 스크립트 렌더(본문 800자)
+  - 재시도: 브라우저 렌더
+- **2026-12-02 · Pickle · 삼성카드 samsung-aap1724·aap1742·aap1919**
+  - 사유: 카탈로그에 상세·약관 URL 없음, static11 PDF 파일명 추측 404
+  - 재시도: 삼성카드 상품공시실 목록에서 카드별 PDF 링크 확인
+- **2026-12-02 · Pickle · 우리카드 woori-102722 트래블월렛**
+  - 사유: 카드 DB의 cardClause PDF가 로그인/오류 HTML
+  - 재시도: 우리카드 상세·상품공시실에서 약관 링크 확인
 - **2026-12-01 · Pickle · brand-services 나머지 대기열 22건(삼성3·현대4·우리3·하나3·NH2·BC7, KB MC Titanium valet-only)**
   - 사유: 이번 런에서 처리하지 못했습니다. 하나·KB의 World Elite·AMEX Gold·The Platinum은 앞선 확인에서 안내장이 없는 것으로 기록됐고(PR #713으로 대기열 6건 제거), BC·현대·삼성·우리는 안내장 경로 확인부터 필요합니다
   - 재시도: 발급사별 브랜드 안내장 목록 페이지에서 등급별 PDF URL을 먼저 확보한 뒤 pymupdf로 추출(이미지 PDF는 PNG 렌더 판독)

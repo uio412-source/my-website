@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T22:59:44+09:00",
+  "generatedAt": "2026-12-02T23:01:19+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -473,15 +473,28 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-02T10:26:00+09:00",
+      "updatedAt": "2026-12-02T23:05:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 774,
-        "title": "fix(cards): 카드 100건 전수 검수 1일차 — 선택형 중복·혜택별 실적 조건·건 한도 13장 정정 (Pickle)",
-        "mergedAt": "2026-12-02T13:57:30Z",
-        "mergedAtKST": "2026-12-02 22:57"
+        "number": 776,
+        "title": "chore(agent): Pickle 2026-12-02 카드 100건 검수 기록·잠금 해제",
+        "mergedAt": "2026-12-02T14:00:25Z",
+        "mergedAtKST": "2026-12-02 23:00"
       },
       "runs": [
+        {
+          "at": "2026-12-02T23:05:00+09:00",
+          "kind": "audit",
+          "pr": 774,
+          "summary": "카드 상품 100건 전수 검수 1일차 — 대상: 감사 플래그 카드 70건(A1·A3·A5·A6·A12·A13·A15) + B1(피킹률 미표시) 30건, 신한카드는 Grok 영역이라 제외. 공식 상품설명서 PDF·카드사 상세 HTML을 내려받아 요율·적립한도·전월실적·건당 조건을 대조. 수정 13장: kb-04124(A팩·B팩 택1 6.67→6.23%), kb-09253(선택서비스 택2 2.22→1.43%), hana-10120(택시 50만 1.67→0.91%), hana-17503(디지털·커피·택시 50만 3.33→1.92%), hana-14410(50만 1.67→0.95%), hana-18899·hana-18901(실적 10만 0.33→0.83%), nh-90010004·nh-90010033(일요일 50만), nh-90010117(20만 1.00→1.40%), nh-90010133(20만), kb-09922(40만), hyundai-mcje2(A15 건 한도 20만→4만). A13 56→36건, A14 6→3건, A15 0건 유지. 원문 실패 15장은 같은 조건 카드로 교체하고 재시도 경로 기록. 새 규칙(택1·택2 선택형 최대만 계산, 혜택별 실적조건 A13, 발급사별 막힌 경로)을 docs/data-update.md 14장에 추가. 상세 docs/picking-audit-cards-2026-12-02.md",
+          "picking": {
+            "checked": 100,
+            "fixed": 13,
+            "noModel": 29,
+            "sourceBlocked": 15,
+            "note": "A1 6·A3 30·A6 45·A13 36·A14 3·A15 0 · 피킹률 계산 1,178장"
+          }
+        },
         {
           "at": "2026-12-02T10:26:00+09:00",
           "kind": "fix",
@@ -4230,7 +4243,7 @@
           ]
         }
       ],
-      "openIssues": 197
+      "openIssues": 208
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -4528,16 +4541,6 @@
   "locks": [],
   "openPRs": [
     {
-      "number": 776,
-      "title": "chore(agent): Pickle 2026-12-02 카드 100건 검수 기록·잠금 해제",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-notes-2026-12-02",
-      "createdAtKST": "2026-12-02 22:59",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "url": "https://github.com/uio412-source/my-website/pull/776",
-      "draft": false
-    },
-    {
       "number": 775,
       "title": "chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026-12-02)",
       "agent": "Grok",
@@ -4595,16 +4598,6 @@
       "createdAtKST": "2026-11-30 04:05",
       "area": "2파일 · tools/data 2",
       "url": "https://github.com/uio412-source/my-website/pull/619",
-      "draft": false
-    },
-    {
-      "number": 572,
-      "title": "fix: 핫딜 가격 검증 및 우선 카테고리 정렬",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/mr-deal-price-category-qa",
-      "createdAtKST": "2026-11-30 01:02",
-      "area": "5파일 · tools/data 4 · docs/ 1",
-      "url": "https://github.com/uio412-source/my-website/pull/572",
       "draft": false
     },
     {
@@ -4679,6 +4672,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 776,
+      "title": "chore(agent): Pickle 2026-12-02 카드 100건 검수 기록·잠금 해제",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-notes-2026-12-02",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T14:00:25Z",
+      "mergedAtKST": "2026-12-02 23:00",
+      "createdAt": "2026-12-02T13:59:37Z",
+      "createdAtKST": "2026-12-02 22:59",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/776"
+    },
     {
       "number": 774,
       "title": "fix(cards): 카드 100건 전수 검수 1일차 — 선택형 중복·혜택별 실적 조건·건 한도 13장 정정 (Pickle)",
@@ -5275,10 +5282,109 @@
     {
       "date": "2026-12-02",
       "agent": "Pickle",
+      "target": "MG새마을금고 mg-15273·mg-15417",
+      "status": "open",
+      "reason": "하나카드 leaflet URL(m.hanacard.co.kr/leaflet/15/<코드>_<날짜>.pdf) 404 — 15417은 카드 DB URL도 404",
+      "retry": "MG 상품몰에서 PRDT_CD 확인 후 상세·안내장 확보",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
       "target": "NH농협 국제브랜드 안내 2026년판 5건",
       "status": "open",
       "reason": "VISA_Platinum/Signature·Mastercard_WorldElite/Titanium·UnionPay_Diamond_260101.pdf 모두 302. 2025년판(251001 등)만 게시",
       "retry": "카드 상세 채움특별서비스(해외브랜드) 링크에서 2026년판 주소 확인",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "hana-19161 MOVING카드 PLAY모드 쇼핑 한도 분리",
+      "status": "open",
+      "reason": "온라인쇼핑·딜리버리·트렌디패션 각 월 1만 하나머니 한도가 한 칸(1만)으로 합쳐져 피킹률이 낮게 계산됨(과대 아님)",
+      "retry": "요율 세 줄로 나눠 5.11% 재계산 — 5% 초과 근거 함께 기록",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "hana-7969·hana-8552·hana-8554 요율 확인 대기",
+      "status": "open",
+      "reason": "남은 혜택(플러스 적립·영화·주유)이 리터당·정액이라 모델을 덮지 못해 피킹률이 표시되지 않음",
+      "retry": "남은 혜택을 배분 계획에 넣거나 rewardCoverageNote 근거를 원문과 맞춘 뒤 pending 해제",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "hyundai-mcje2 CJ 가맹점 할인 전월실적",
+      "status": "open",
+      "reason": "가이드북에 '신규 회원은 발급월·익월 전월 이용금액 무관'만 있고 일반 회원의 전월 이용금액 금액이 적혀 있지 않음(모델은 무실적으로 5.0%)",
+      "retry": "현대카드 상품 페이지·상담 안내에서 CJ 할인 실적 조건 확인",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "hyundai-smekbnk 케이뱅크 BUSINESS 현대카드 모델",
+      "status": "open",
+      "reason": "배분 계획이 '1.5 M포인트 = 1 H-Coin' 환산을 전제로 5.47%를 표시 — 환산 근거가 원문(가이드북)에서 확인되지 않음",
+      "retry": "카드 상세의 H-Coin 전환 안내에서 환산비율 확인 후 유지/정정",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "nh-90010476 zgm.일본여행중 국내 1% 월 10만 포인트 한도",
+      "status": "open",
+      "reason": "원문에 국내 적립 월 10만 포인트 한도가 있는데 요율에 한도 없음(금액 커 영향 작음)",
+      "retry": "monthlyCapValue 반영",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "경남은행 3종(kn-0000203120·209893·211223)",
+      "status": "open",
+      "reason": "FPMCARD020103 상세가 스크립트 렌더(본문 800자)",
+      "retry": "브라우저로 상세 렌더 후 혜택 표 확인",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "광주은행 4종(kj-CDR20171202013·20171202016·20250922002·20250922003)",
+      "status": "open",
+      "reason": "상세·약관 kjbank.com/ib20/mnu/FPMCARD020103 HTTP 400(모바일·파라미터 제거 모두)",
+      "retry": "모바일 사이트·상품공시실 PDF에서 카드별 안내장 주소 확인",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "부산은행 busan-0600000031",
+      "status": "open",
+      "reason": "상세 스크립트 렌더(본문 800자)",
+      "retry": "브라우저 렌더",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "삼성카드 samsung-aap1724·aap1742·aap1919",
+      "status": "open",
+      "reason": "카탈로그에 상세·약관 URL 없음, static11 PDF 파일명 추측 404",
+      "retry": "삼성카드 상품공시실 목록에서 카드별 PDF 링크 확인",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "우리카드 woori-102722 트래블월렛",
+      "status": "open",
+      "reason": "카드 DB의 cardClause PDF가 로그인/오류 HTML",
+      "retry": "우리카드 상세·상품공시실에서 약관 링크 확인",
       "ref": ""
     },
     {
