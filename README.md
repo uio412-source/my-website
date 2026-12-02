@@ -20,8 +20,7 @@
 | **Mr. Travel** | `/travel/index.html` | 카드사 해외·여행 혜택(공통·나라별·트래블카드) | `travel/benefits.json` (배포 때 `tools/travel/benefits.py`) |
 | | `/travel/places.html` | 세계지도 나라별 성수기·항공권·호텔 시세 | `travel/places.json`, `travel/world.json` |
 | | `/travel/prep.html` | 여행준비 5단계(항공권·호텔·이동·면세점·라운지) | `travel/prep.json` (배포 때 `tools/travel/prep.py`) |
-| **Mr. Deal** | `/pay/` | 상품권 판매 일정·할인율, 온누리 가맹점 검색, 토스페이스결제·네이버페이스사인 후보 조회 | `pay/data/onnuri/*.json` (배포 때 `tools/pay/build.py`, 원본 새 판은 매월 초 확인) |
-| | `/pay/hot-deals.html` | 핫딜알림: 상품명·가격(미확인 표시 포함)·원문/구매 링크·요약 | `pay/hot-deals.json` ([Grok 운영 규칙](docs/hot-deals.md)) |
+| **Mr. Deal** | `/pay/` | 상품권 판매 일정·할인율, 온누리 가맹점 검색, 토스페이스결제·네이버페이스사인 후보 조회. 핫딜알림은 2026-12-02 Ahn 결정으로 폐지(수집·게시 안 함) | `pay/data/onnuri/*.json` (배포 때 `tools/pay/build.py`, 원본 새 판은 매월 초 확인) |
 | | `/pay/brands.html` | 온누리 화면에서 이어지는 브랜드·장소 상세 | `pay/brands.json` |
 
 ## 데이터 수집·생성
@@ -31,7 +30,7 @@
 | 스크립트 | 만드는 것 | 실행 시점 |
 |---|---|---|
 | `tools/ungjup/build.py` | `data/ungjup/*.json` (차트·관심종목·배당·뉴스) | 매일 06:40·16:40 배포 |
-| `tools/data/inbox.py merge` | 카드사 이벤트·호텔 이벤트·여행 이벤트·브랜드 서비스·핫딜 | 매 배포 |
+| `tools/data/inbox.py merge` | 카드사 이벤트·호텔 이벤트·여행 이벤트·브랜드 서비스 | 매 배포 |
 | `tools/travel/benefits.py` | `travel/benefits.json` | 매 배포 |
 | `tools/travel/prep.py` | `travel/prep.json` | 매 배포 |
 | `tools/pay/build.py` | `pay/data/onnuri/*.json` (온누리 가맹점 + 상가정보 업종·좌표) | 매 배포(원본 새 판 확인은 매월 첫 배포, `actions/cache`) |

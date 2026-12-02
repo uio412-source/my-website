@@ -14,7 +14,6 @@ data/inbox/<종류>/YYYY-MM-DD-<출처>.json 파일만 새로 추가합니다(�
 - brand-services → paymorevent/data/brand-services.json (국제브랜드·카드사 선택 서비스 전체)
                    + hotel_valet 서비스는 hotels/valet.json 프로그램으로 (서울 호텔 이름을 id로 연결, 못 찾은 호텔은 보고)
 - card-terms     → paymorevent/data/card-terms.json (상품설명서 표준 정리본, 빌드 때 카드 상세에 붙임: paymorevent/scripts/card-terms.mjs)
-- hot-deals      → pay/hot-deals.json (핫딜, KST 만료·중복 제거, 게임 제외)
 - card-products  → 검토 대기열(신상품·단종 알림). 사이트에는 자동 반영하지 않음
 - 파일 이름 순(= 날짜 순)으로 적용하므로 나중에 수집한 값이 이깁니다.
 """
@@ -29,17 +28,6 @@ from datetime import date, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 
-if __package__:
-    from . import hot_deals
-else:
-    # Automerge runs under python -I (no implicit script directory on sys.path).
-    # Load only this checked-in sibling; never import from a PR data directory.
-    from importlib.util import module_from_spec, spec_from_file_location
-
-    _spec = spec_from_file_location("hot_deals", Path(__file__).resolve().with_name("hot_deals.py"))
-    hot_deals = module_from_spec(_spec)
-    _spec.loader.exec_module(hot_deals)
-
 ROOT = Path(__file__).resolve().parents[2]
 INBOX = ROOT / "data" / "inbox"
 EVENTS = ROOT / "paymorevent" / "data" / "events.json"
@@ -48,7 +36,6 @@ VALET = ROOT / "hotels" / "valet.json"
 VENDOR_EVENTS = ROOT / "travel" / "vendor-events.json"
 BRAND_OUT = ROOT / "paymorevent" / "data" / "brand-services.json"
 TERMS_OUT = ROOT / "paymorevent" / "data" / "card-terms.json"
-HOT_DEALS_OUT = ROOT / "pay" / "hot-deals.json"
 QUEUE = ROOT / "data" / "collect-queue.json"
 CATALOG = ROOT / "paymorevent" / "data" / "catalog-snapshot.json"
 
@@ -581,8 +568,7 @@ def check_card_terms(doc: dict, where: str, p: Problems):
 
 
 CHECKS = {"card-events": check_card_events, "hotel-events": check_hotel_events, "card-products": check_card_products,
-          "travel-events": check_travel_events, "brand-services": check_brand_services, "card-terms": check_card_terms,
-          "hot-deals": hot_deals.check}
+          "travel-events": check_travel_events, "brand-services": check_brand_services, "card-terms": check_card_terms}
 
 
 def load_inbox(p: Problems):
@@ -773,9 +759,6 @@ def merge(docs) -> None:
     if partner_dropped:
         names = ", ".join(f"{n}({'·'.join(d)})" for n, d in partner_dropped[:5])
         print(f"상품설명서 정리본: 가맹점 공통 제휴 적립 {len(partner_dropped)}장 혜택 표에서 제외 — {names}")
-    deals = hot_deals.publish(docs)
-    HOT_DEALS_OUT.write_text(json.dumps(deals, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    print(f"핫딜: 검증·유효 {len(deals['deals'])}건")
     valet_added, valet_replaced, unmapped, lost = merge_valet(brand.values(), find_card)
 
     EVENTS.write_text(json.dumps(events, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

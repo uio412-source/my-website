@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `<a href="${siteRoot}paymorevent/"><b>Mr.<span>Cards &amp; Pay</span></b><small>카드상품 · 이벤트 · 내 혜택</small></a>` +
     `<a href="${siteRoot}hotels/"${subSite === "hotels" ? ' aria-current="true"' : ""}><b>Mr. <span>Hotels</span></b><small>호텔 지도 · 등급표 · 이벤트 · 발레파킹</small></a>` +
     `<a href="${siteRoot}travel/"${subSite === "travel" ? ' aria-current="true"' : ""}><b>Mr. <span>Travel</span></b><small>해외여행 혜택 · 여행지 · 여행준비</small></a>` +
-    `<a href="${siteRoot}pay/"${subSite === "pay" ? ' aria-current="true"' : ""}><b>Mr. <span>Deal</span></b><small>온누리 · 핫딜알림</small></a>` +
+    `<a href="${siteRoot}pay/"${subSite === "pay" ? ' aria-current="true"' : ""}><b>Mr. <span>Deal</span></b><small>온누리 가맹점</small></a>` +
     "</div>";
   box.prepend(logo);
   const btn = box.querySelector(".site-switch-btn");

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T22:59:18+09:00",
+  "generatedAt": "2026-12-02T23:01:19+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -476,10 +476,10 @@
       "updatedAt": "2026-12-02T23:05:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 774,
-        "title": "fix(cards): 카드 100건 전수 검수 1일차 — 선택형 중복·혜택별 실적 조건·건 한도 13장 정정 (Pickle)",
-        "mergedAt": "2026-12-02T13:57:30Z",
-        "mergedAtKST": "2026-12-02 22:57"
+        "number": 776,
+        "title": "chore(agent): Pickle 2026-12-02 카드 100건 검수 기록·잠금 해제",
+        "mergedAt": "2026-12-02T14:00:25Z",
+        "mergedAtKST": "2026-12-02 23:00"
       },
       "runs": [
         {
@@ -4248,7 +4248,7 @@
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
       "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-      "updatedAt": "2026-12-02T08:00:00+09:00",
+      "updatedAt": "2026-12-02T22:59:37+09:00",
       "lock": null,
       "lastMergedPR": {
         "number": 772,
@@ -4526,13 +4526,30 @@
             "note": "A3 28→30(아모레퍼시픽 30만 9.67%·50만 6.20% 공식 한도 근거). A8 0 유지."
           },
           "queueKeys": []
+        },
+        {
+          "at": "2026-12-02T22:59:37+09:00",
+          "kind": "retire",
+          "pr": 775,
+          "summary": "Mr. Deal 핫딜알림 폐지(Ahn 2026-12-02). 페이지·피드·inbox·수집기·테스트를 제거하고, AGENTS.md·data-update.md·hot-deals.md(폐지 안내만)·README·현황판 역할표에 '핫딜 수집·게시를 하지 않는다'를 남김. 온누리 가맹점 검색 등 pay/ 나머지 기능과 카드 이벤트 광고 필터의 '핫딜' 키워드는 유지. 열린 핫딜 PR #572는 닫음. 병합된 ai/chatgpt/data-*-grok-h* 원격 브랜치 정리.",
+          "queueKeys": []
         }
       ],
-      "openIssues": 56
+      "openIssues": 50
     }
   },
   "locks": [],
   "openPRs": [
+    {
+      "number": 775,
+      "title": "chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026-12-02)",
+      "agent": "Grok",
+      "branch": "ai/grok/retire-mr-deal-2026-12-02",
+      "createdAtKST": "2026-12-02 22:59",
+      "area": "47파일 · data/inbox/hot-deals 24 · tools/data 8 · pay/ 4 외 5곳",
+      "url": "https://github.com/uio412-source/my-website/pull/775",
+      "draft": false
+    },
     {
       "number": 734,
       "title": "fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정",
@@ -4581,16 +4598,6 @@
       "createdAtKST": "2026-11-30 04:05",
       "area": "2파일 · tools/data 2",
       "url": "https://github.com/uio412-source/my-website/pull/619",
-      "draft": false
-    },
-    {
-      "number": 572,
-      "title": "fix: 핫딜 가격 검증 및 우선 카테고리 정렬",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/mr-deal-price-category-qa",
-      "createdAtKST": "2026-11-30 01:02",
-      "area": "5파일 · tools/data 4 · docs/ 1",
-      "url": "https://github.com/uio412-source/my-website/pull/572",
       "draft": false
     },
     {
@@ -4665,6 +4672,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 776,
+      "title": "chore(agent): Pickle 2026-12-02 카드 100건 검수 기록·잠금 해제",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-notes-2026-12-02",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T14:00:25Z",
+      "mergedAtKST": "2026-12-02 23:00",
+      "createdAt": "2026-12-02T13:59:37Z",
+      "createdAtKST": "2026-12-02 22:59",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/776"
+    },
     {
       "number": 774,
       "title": "fix(cards): 카드 100건 전수 검수 1일차 — 선택형 중복·혜택별 실적 조건·건 한도 13장 정정 (Pickle)",
@@ -5196,34 +5217,6 @@
       "area": "1파일 · paymorevent/ 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/737"
-    },
-    {
-      "number": 736,
-      "title": "feat(cards): 카드 검색 결과에 주요 특징 뉴스 자막 추가",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/card-feature-ticker-1201",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T07:53:07Z",
-      "mergedAtKST": "2026-12-01 16:53",
-      "createdAt": "2026-12-01T07:52:35Z",
-      "createdAtKST": "2026-12-01 16:52",
-      "area": "5파일 · paymorevent/ 4 · docs/ 1",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/736"
-    },
-    {
-      "number": 735,
-      "title": "docs(picking): terms-plans 재생성 차이 리포트·사유 기록 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/terms-plans-drift-1201",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T07:14:43Z",
-      "mergedAtKST": "2026-12-01 16:14",
-      "createdAt": "2026-12-01T07:13:46Z",
-      "createdAtKST": "2026-12-01 16:13",
-      "area": "4파일 · docs/ 2 · tools/data 2",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/735"
     }
   ],
   "queue": {
@@ -5676,15 +5669,6 @@
     {
       "date": "2026-11-29",
       "agent": "Grok",
-      "target": "G마켓 상품 페이지 최종가 확인(쿤룬 L5 등)",
-      "status": "open",
-      "reason": "item.gmarket.co.kr 상품 페이지가 curl 403이라 뽐뿌에 올라온 전자기기 후보의 공식 최종가(카드·쿠폰 차감 전후)를 확인하지 못함",
-      "retry": "G마켓 공개 API나 열람 가능한 공식 가격 경로가 생기면 같은 상품을 재검증. 카드 한정가는 조건과 차감 전 가격을 함께 확인한 뒤에만 수록",
-      "ref": ""
-    },
-    {
-      "date": "2026-11-29",
-      "agent": "Grok",
       "target": "MG새마을금고 체크카드(mg-15822 등)",
       "status": "open",
       "reason": "kfcc 상세 페이지가 빈 응답. mg-15273/15272/15486/15066은 Claude 열린 PR #277과 겹쳐 손대지 않음",
@@ -5721,55 +5705,10 @@
     {
       "date": "2026-11-29",
       "agent": "Grok",
-      "target": "뽐뿌 핫딜 게시판 HTML(zboard/view.php·목록)",
-      "status": "open",
-      "reason": "HTML은 nginx 403. 공개 RSS(rss.php?id=ppomppu·ppomppu4)는 열림. 국내판 최근 15건은 식품·생활용품 위주였고, 해외판은 미국 주소·배대지·VPN 전제가 많아 제외. G마켓 전자기기 후보는 판매처 페이지가 403이라 최종가를 확인하지 못해 보류",
-      "retry": "공개 RSS를 먼저 보고, 상품권·전자기기·구독 후보가 있으면 허용 목록의 공식 판매처(열리면)에서 최종가를 확인. HTML 403은 우회하지 않음",
-      "ref": ""
-    },
-    {
-      "date": "2026-11-29",
-      "agent": "Grok",
-      "target": "에펨코리아 핫딜",
-      "status": "open",
-      "reason": "HTML·RSS 모두 HTTP 430(에펨코리아 보안 시스템). 원글 permalink를 공식 출처로 확인하지 못함",
-      "retry": "접근 가능한 다른 공식 경로가 열리면 그때 수집. 차단 우회·로그인 우회는 하지 않음",
-      "ref": ""
-    },
-    {
-      "date": "2026-11-29",
-      "agent": "Grok",
       "target": "오래된 문서 카드",
       "status": "open",
       "reason": "상품설명서가 2024년 이전: nh-90000239·90000240, kj-CDR20180228001, 롯데 라스베이거스·파리·런던·햇살론·교통카드·포인트플러스 하이브리드·전자랜드·카카오뱅크 터치, bc-103132·103183, kb-04451·04918·09084, kb-04331(공통 약관만), sc-4420",
       "retry": "2025/2026 판본이 올라오면 수집. 단종 여부는 card-products로 확인",
-      "ref": ""
-    },
-    {
-      "date": "2026-11-29",
-      "agent": "Grok",
-      "target": "쿨앤조이 지름 RSS",
-      "status": "open",
-      "reason": "RSS는 HTTP 200이지만 robots.txt가 User-agent: * Disallow: / 이라 일반 수집기가 쓸 수 없다",
-      "retry": "robots가 일반 수집기를 허용하면 공식 RSS(https://coolenjoy.net/bbs/rss.php?bo_table=jirum)만 검토",
-      "ref": ""
-    },
-    {
-      "date": "2026-11-29",
-      "agent": "Grok",
-      "target": "퀘이사존 지름 RSS",
-      "status": "open",
-      "reason": "공식으로 보이는 RSS 주소가 Cloudflare 보안 확인 403. 우회하지 않음",
-      "retry": "공개 RSS가 로그인·도전 없이 200을 주면 그때 검토",
-      "ref": ""
-    },
-    {
-      "date": "2026-11-29",
-      "agent": "Grok",
-      "target": "클리앙 알뜰구매 공식 RSS",
-      "status": "open",
-      "reason": "공식으로 보이는 /service/rss, /service/rss/jirum, /service/board/jirum/rss가 404·400. 제3자 RSS 생성기는 쓰지 않음",
-      "retry": "클리앙이 공식 보드 RSS를 열면 그 URL만 검토",
       "ref": ""
     },
     {
@@ -7814,6 +7753,60 @@
       "reason": "카드 혜택이 아닌 공통 안내가 혜택 표·피킹률에 들어가 있었습니다(The Gallery Card 10%). merge 단계에서 자동 제외로 고침",
       "retry": "새 수집 파일에 TOP가맹점 줄이 있어도 merge가 빼고 로그를 남깁니다. picking_audit A10 0건 확인",
       "ref": "PR #721"
+    },
+    {
+      "date": "2026-11-29",
+      "agent": "Grok",
+      "target": "G마켓 상품 페이지 최종가 확인(쿤룬 L5 등)",
+      "status": "resolved",
+      "reason": "item.gmarket.co.kr 상품 페이지가 curl 403이라 뽐뿌에 올라온 전자기기 후보의 공식 최종가(카드·쿠폰 차감 전후)를 확인하지 못함",
+      "retry": "핫딜알림은 2026-12-02 Ahn 결정으로 폐지되어 재수집하지 않음(#775). 온누리 등 pay/ 나머지 기능은 유지.",
+      "ref": "https://github.com/uio412-source/my-website/pull/775"
+    },
+    {
+      "date": "2026-11-29",
+      "agent": "Grok",
+      "target": "뽐뿌 핫딜 게시판 HTML(zboard/view.php·목록)",
+      "status": "resolved",
+      "reason": "HTML은 nginx 403. 공개 RSS(rss.php?id=ppomppu·ppomppu4)는 열림. 국내판 최근 15건은 식품·생활용품 위주였고, 해외판은 미국 주소·배대지·VPN 전제가 많아 제외. G마켓 전자기기 후보는 판매처 페이지가 403이라 최종가를 확인하지 못해 보류",
+      "retry": "핫딜알림은 2026-12-02 Ahn 결정으로 폐지되어 재수집하지 않음(#775). 온누리 등 pay/ 나머지 기능은 유지.",
+      "ref": "https://github.com/uio412-source/my-website/pull/775"
+    },
+    {
+      "date": "2026-11-29",
+      "agent": "Grok",
+      "target": "에펨코리아 핫딜",
+      "status": "resolved",
+      "reason": "HTML·RSS 모두 HTTP 430(에펨코리아 보안 시스템). 원글 permalink를 공식 출처로 확인하지 못함",
+      "retry": "핫딜알림은 2026-12-02 Ahn 결정으로 폐지되어 재수집하지 않음(#775). 온누리 등 pay/ 나머지 기능은 유지.",
+      "ref": "https://github.com/uio412-source/my-website/pull/775"
+    },
+    {
+      "date": "2026-11-29",
+      "agent": "Grok",
+      "target": "쿨앤조이 지름 RSS",
+      "status": "resolved",
+      "reason": "RSS는 HTTP 200이지만 robots.txt가 User-agent: * Disallow: / 이라 일반 수집기가 쓸 수 없다",
+      "retry": "핫딜알림은 2026-12-02 Ahn 결정으로 폐지되어 재수집하지 않음(#775). 온누리 등 pay/ 나머지 기능은 유지.",
+      "ref": "https://github.com/uio412-source/my-website/pull/775"
+    },
+    {
+      "date": "2026-11-29",
+      "agent": "Grok",
+      "target": "퀘이사존 지름 RSS",
+      "status": "resolved",
+      "reason": "공식으로 보이는 RSS 주소가 Cloudflare 보안 확인 403. 우회하지 않음",
+      "retry": "핫딜알림은 2026-12-02 Ahn 결정으로 폐지되어 재수집하지 않음(#775). 온누리 등 pay/ 나머지 기능은 유지.",
+      "ref": "https://github.com/uio412-source/my-website/pull/775"
+    },
+    {
+      "date": "2026-11-29",
+      "agent": "Grok",
+      "target": "클리앙 알뜰구매 공식 RSS",
+      "status": "resolved",
+      "reason": "공식으로 보이는 /service/rss, /service/rss/jirum, /service/board/jirum/rss가 404·400. 제3자 RSS 생성기는 쓰지 않음",
+      "retry": "핫딜알림은 2026-12-02 Ahn 결정으로 폐지되어 재수집하지 않음(#775). 온누리 등 pay/ 나머지 기능은 유지.",
+      "ref": "https://github.com/uio412-source/my-website/pull/775"
     },
     {
       "date": "2026-11-26",
