@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T23:01:19+09:00",
+  "generatedAt": "2026-12-02T23:07:21+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -4248,13 +4248,29 @@
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
       "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-      "updatedAt": "2026-12-02T22:59:37+09:00",
-      "lock": null,
+      "updatedAt": "2026-12-02T23:07:16+09:00",
+      "lock": {
+        "areas": [
+          "pay/",
+          "tools/pay/",
+          "assets/",
+          "docs/",
+          "AGENTS.md",
+          "README.md",
+          ".github/",
+          "404.html",
+          "paymorevent/components/customer-shell.tsx",
+          "tools/"
+        ],
+        "branch": "ai/grok/retire-mr-deal-all-2026-12-02",
+        "since": "2026-12-02T23:07:16+09:00",
+        "note": "Mr. Deal 전체 폐지(핫딜·온누리·브랜드·상품권 일정, Ahn 2026-12-02 23:06)"
+      },
       "lastMergedPR": {
-        "number": 772,
-        "title": "fix: 핫딜 게임 필터가 닌텐도·험블·콘솔 타이틀을 거르도록 보강",
-        "mergedAt": "2026-12-02T13:51:19Z",
-        "mergedAtKST": "2026-12-02 22:51"
+        "number": 775,
+        "title": "chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026-12-02)",
+        "mergedAt": "2026-12-02T14:01:53Z",
+        "mergedAtKST": "2026-12-02 23:01"
       },
       "runs": [
         {
@@ -4538,18 +4554,30 @@
       "openIssues": 50
     }
   },
-  "locks": [],
-  "openPRs": [
+  "locks": [
     {
-      "number": 775,
-      "title": "chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026-12-02)",
       "agent": "Grok",
-      "branch": "ai/grok/retire-mr-deal-2026-12-02",
-      "createdAtKST": "2026-12-02 22:59",
-      "area": "47파일 · data/inbox/hot-deals 24 · tools/data 8 · pay/ 4 외 5곳",
-      "url": "https://github.com/uio412-source/my-website/pull/775",
-      "draft": false
-    },
+      "areas": [
+        "pay/",
+        "tools/pay/",
+        "assets/",
+        "docs/",
+        "AGENTS.md",
+        "README.md",
+        ".github/",
+        "404.html",
+        "paymorevent/components/customer-shell.tsx",
+        "tools/"
+      ],
+      "branch": "ai/grok/retire-mr-deal-all-2026-12-02",
+      "pr": null,
+      "since": "2026-12-02 23:07",
+      "sinceRaw": "2026-12-02T23:07:16+09:00",
+      "ageHours": 0.0,
+      "note": "Mr. Deal 전체 폐지(핫딜·온누리·브랜드·상품권 일정, Ahn 2026-12-02 23:06)"
+    }
+  ],
+  "openPRs": [
     {
       "number": 734,
       "title": "fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정",
@@ -4672,6 +4700,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 775,
+      "title": "chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026-12-02)",
+      "agent": "Grok",
+      "branch": "ai/grok/retire-mr-deal-2026-12-02",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T14:01:53Z",
+      "mergedAtKST": "2026-12-02 23:01",
+      "createdAt": "2026-12-02T13:59:26Z",
+      "createdAtKST": "2026-12-02 22:59",
+      "area": "47파일 · data/inbox/hot-deals 24 · tools/data 8 · pay/ 4 외 5곳",
+      "files": 47,
+      "url": "https://github.com/uio412-source/my-website/pull/775"
+    },
     {
       "number": 776,
       "title": "chore(agent): Pickle 2026-12-02 카드 100건 검수 기록·잠금 해제",

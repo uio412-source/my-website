@@ -1,8 +1,24 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-12-02T22:59:37+09:00",
-  "lock": null,
+  "updatedAt": "2026-12-02T23:07:16+09:00",
+  "lock": {
+    "areas": [
+      "pay/",
+      "tools/pay/",
+      "assets/",
+      "docs/",
+      "AGENTS.md",
+      "README.md",
+      ".github/",
+      "404.html",
+      "paymorevent/components/customer-shell.tsx",
+      "tools/"
+    ],
+    "branch": "ai/grok/retire-mr-deal-all-2026-12-02",
+    "since": "2026-12-02T23:07:16+09:00",
+    "note": "Mr. Deal 전체 폐지(핫딜·온누리·브랜드·상품권 일정, Ahn 2026-12-02 23:06)"
+  },
   "runs": [
     {
       "at": "2026-11-29T15:20:19+09:00",

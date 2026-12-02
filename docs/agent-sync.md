@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-02 23:01 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-02 23:07 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-02 23:01 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#775](https://github.com/uio412-source/my-website/pull/775) | Grok | chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026-12-02) | 2026-12-02 23:01 | 47파일 · data/inbox/hot-deals 24 · tools/data 8 ·… | 머지 |
 | [#776](https://github.com/uio412-source/my-website/pull/776) | Pickle | chore(agent): Pickle 2026-12-02 카드 100건 검수 기록·잠금 해제 | 2026-12-02 23:00 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#774](https://github.com/uio412-source/my-website/pull/774) | Pickle | fix(cards): 카드 100건 전수 검수 1일차 — 선택형 중복·혜택별 실적 조건·건 한도 13장 정… | 2026-12-02 22:57 | 5파일 · docs/ 3 · data/inbox/card-terms 1 · paymo… | 머지 |
 | [#772](https://github.com/uio412-source/my-website/pull/772) | Grok | fix: 핫딜 게임 필터가 닌텐도·험블·콘솔 타이틀을 거르도록 보강 | 2026-12-02 22:51 | 5파일 · tools/data 4 · docs/ 1 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-02 23:01 KST · `python tools/data/agent_sync.py` · 기�
 | [#754](https://github.com/uio412-source/my-website/pull/754) | Grok | chore(agent): Grok 2026-12-02 작업 잠금 (신한 전수 대조·일일 수집) | 2026-12-02 07:22 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#753](https://github.com/uio412-source/my-website/pull/753) | ChatGPT | fix(cards): 신한 D-day·MG 라이프핏 공식 통합 한도 반영 | 2026-12-02 07:12 | 3파일 · data/inbox/card-terms 2 · paymorevent/ 1 | 머지 |
 | [#752](https://github.com/uio412-source/my-website/pull/752) | Pickle | chore(agent): Pickle 야간 수집·검수 기록·대기열·현재판 갱신 (2026-12-02) | 2026-12-02 02:44 | 4파일 · data/ 3 · docs/ 1 | 머지 |
-| [#751](https://github.com/uio412-source/my-website/pull/751) | Pickle | fix(picking): 우체국 건설올패스 통합 캐시백 한도 반영, A14 잔여 5건 기록 (Pickle) | 2026-12-02 02:43 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -69,13 +69,16 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 ### 잠금 (작업 중인 영역 — 끝나면 `lock`을 `null`로 비웁니다)
 
-_지금 잠근 영역이 없습니다._
+| 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
+|---|---|---|---|---|---|---|
+| Grok | `pay/`, `tools/pay/`, `assets/`, `docs/`, `AGENTS.md`, `README.md`, `.github/`, `404.html`, `paymorevent/components/customer-shell.tsx`, `tools/` | `ai/grok/retire-mr-deal-all-2026-12-02` | - | 2026-12-02 23:07 | 1시간 안 | Mr. Deal 전체 폐지(핫딜·온누리·브랜드·상품권 일정, Ahn 2026-12-02 … |
+
+_6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
 ### 열린 PR
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#775](https://github.com/uio412-source/my-website/pull/775) | Grok | `ai/grok/retire-mr-deal-2026-12-02` | 2026-12-02 22:59 | 47파일 · data/inbox/hot-deals 24 · tools/… | chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026-12-02) |
 | [#734](https://github.com/uio412-source/my-website/pull/734) | ChatGPT | `ai/chatgpt/fix-issuance-december-…` | 2026-12-01 16:01 | 7파일 · paymorevent/ 5 · tools/data 2 | fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
 | [#688](https://github.com/uio412-source/my-website/pull/688) | ChatGPT | `ai/chatgpt/fix-generated-picking-…` | 2026-11-30 13:08 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호 |
@@ -104,7 +107,7 @@ _지금 잠근 영역이 없습니다._
 | ChatGPT | `data/agent-notes/chatgpt.json` | #753 fix(cards): 신한 D-day·MG 라이프핏 공식 통… | 2026-12-02 07:12 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
 | Pickle | `data/agent-notes/pickle.json` | #776 chore(agent): Pickle 2026-12-02 카… | 2026-12-02 23:00 | 208건 |
-| Grok | `data/agent-notes/grok.json` | #772 fix: 핫딜 게임 필터가 닌텐도·험블·콘솔 타이틀을 거르도… | 2026-12-02 22:51 | 50건 |
+| Grok | `data/agent-notes/grok.json` | #775 chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026… | 2026-12-02 23:01 | 50건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
