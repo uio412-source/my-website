@@ -156,42 +156,100 @@ def valid_price(value, currency):
 GAME_URL_RE = re.compile(
     r"store\.steampowered\.com/(?:app|sub|bundle)/|store\.epicgames\.com|"
     r"playstation\.com/.*/(?:games|concept)/|xbox\.com/.*/(?:games|game-pass)|"
-    r"nintendo\.com/.*/(?:games|store)/",
+    r"nintendo\.com/.*/(?:games|store)/|"
+    r"humblebundle\.com|(?:www\.)?greenmangaming\.com|fanatical\.com",
     re.I,
 )
 GAME_TEXT_RE = re.compile(
     r"(?:\bsteam\b|스팀|에픽\s*게임즈|epic\s*games|"
     r"플레이스테이션|\bplaystation\b|\bps\s*(?:plus|[45]|vr|스토어|store)\b|"
-    r"닌텐도\s*(?:스위치\s*)?(?:게임|이샵|eshop|온라인|온라인\s*가입)|"
-    r"nintendo\s*(?:e-?shop|switch\s*online)|"
+    r"닌텐도|\bnintendo\b|"
     r"xbox\s*game\s*pass|게임\s*패스|\bgame\s*pass\b|"
     r"스팀\s*월렛|steam\s*wallet|스팀\s*기프트|steam\s*(?:gift|wallet)|"
     r"게임\s*(?:아이템|머니|캐시|재화|포인트|쿠폰|타이틀|코드|내역)|"
     r"로블록스|\broblox\b|마인크래프트\s*(?:코인|레알무|마인코인)|"
     r"\bdlc\b|인게임\s*(?:재화|아이템)|콘솔\s*타이틀|"
-    r"다이렉트\s*게임즈|directgames|픽셀드림즈|nintendo\s*eshop)",
+    r"다이렉트\s*게임즈?|direct\s*games?|픽셀드림즈|"
+    r"그린맨\s*게이밍|green\s*man\s*gaming|\bfanatical\b|"
+    r"험블\s*(?:초이스|번들|스토어)?|\bhumble\s*(?:choice|bundle|store)\b|"
+    r"파이널\s*판타지|\bfinal\s*fantasy\b|"
+    r"레드\s*데드(?:\s*리뎀션)?|\bred\s*dead(?:\s*redemption)?\b|"
+    r"에이스\s*컴뱃|에이스\s*컴백|\bace\s*combat\b|"
+    r"슈퍼\s*마리오|마리오\s*(?:카트|파티|골프|테니스|3d)|마리오\d|"
+    r"젤다의\s*전설|\bzelda\b)",
     re.I,
 )
 HARDWARE_RE = re.compile(
     r"본체|콘솔|하드웨어|스팀\s*덱|steam\s*deck|조이콘|프로콘|듀얼센스|듀얼쇼크|"
-    r"컨트롤러|독\b|충전\s*스탠드",
+    r"컨트롤러|독\b|충전\s*스탠드|"
+    r"\bcontrollers?\b|\bjoy-?cons?\b|\bpro\s*controllers?\b|"
+    r"dual\s*sense|dualshock|charging\s*stand|\bdocks?\b",
+    re.I,
+)
+GAME_STORE_TAG_RE = re.compile(
+    r"\[(?:\s*(?:스팀|steam|험블|humble(?:\s*(?:choice|bundle))?|"
+    r"닌텐도|nintendo|스위치|switch|"
+    r"psn|ps\s*[45]|playstation|xbox|에픽|epic|gog|"
+    r"그린맨(?:\s*게이밍)?|green\s*man\s*gaming|"
+    r"다이렉트\s*게임즈?|direct\s*games?|픽셀드림즈)\s*)\]",
+    re.I,
+)
+GAME_SOFTWARE_TAG_RE = re.compile(
+    r"게임\s*s\s*/?\s*w|게임\s*소프트웨어|게임\s*타이틀|game\s*s\s*/?\s*w",
+    re.I,
+)
+GAME_HARDWARE_TAG_RE = re.compile(
+    r"게임\s*h\s*/?\s*w|게임\s*하드웨어|game\s*h\s*/?\s*w",
+    re.I,
+)
+# 루리웹 게임S/W 오분류(식품·생활용품) 보정. 제목에 게임 신호가 있으면 쓰지 않는다.
+PACKAGED_GOODS_RE = re.compile(
+    r"\d+(?:\.\d+)?\s*(?:mg|g|kg|ml|l)\b|\d+\s*(?:입|봉|캔|팩|매)\b",
+    re.I,
+)
+SOFTWARE_IN_HARDWARE_RE = re.compile(
+    r"게임\s*(?:아이템|타이틀|소프트웨어|구독)|game\s*pass|게임\s*패스|\bdlc\b",
     re.I,
 )
 
 
-def is_game_deal(title="", summary="", url="", category=None):
+def _tag_text(tags):
+    if not tags:
+        return ""
+    if isinstance(tags, str):
+        return tags
+    return " ".join(str(part) for part in tags if part)
+
+
+def is_game_deal(title="", summary="", url="", category=None, tags=None):
     """Video games, in-game items, and game subscriptions. Console hardware is not a game."""
     blob = " ".join(part for part in (title, summary, url or "") if part)
+    tag_blob = _tag_text(tags)
     if url and GAME_URL_RE.search(url):
         return True
-    # 본체·스위치2 같은 하드웨어는 허용. '스위치 + 타이틀'은 게임.
-    if re.search(r"닌텐도\s*스위치\s*2|스위치\s*(?:올레드|oled|본체)", blob, re.I) and not re.search(
-            r"게임\s*(?:아이템|타이틀|소프트웨어|구독)|game\s*pass|게임\s*패스|\bdlc\b", blob, re.I):
+    hardware_title = bool(
+        re.search(
+            r"닌텐도\s*스위치\s*2|스위치\s*(?:올레드|oled|본체)|"
+            r"nintendo\s*switch\s*(?:2|oled|lite)|"
+            r"switch\s*(?:2|oled|lite)\s*(?:console)?",
+            blob, re.I)
+        or HARDWARE_RE.search(blob)
+    )
+    if (hardware_title or GAME_HARDWARE_TAG_RE.search(tag_blob)) and not SOFTWARE_IN_HARDWARE_RE.search(blob):
+        # 게임H/W로만 올라온 소프트웨어·구독은 제목 신호로 다시 제외한다.
+        if not hardware_title and (
+                GAME_TEXT_RE.search(blob) or GAME_STORE_TAG_RE.search(title or "")):
+            return True
         return False
-    if HARDWARE_RE.search(blob) and not re.search(
-            r"게임\s*(?:아이템|타이틀|소프트웨어|구독)|game\s*pass|게임\s*패스|\bdlc\b", blob, re.I):
-        return False
+    if GAME_SOFTWARE_TAG_RE.search(tag_blob):
+        if (PACKAGED_GOODS_RE.search(blob)
+                and not GAME_TEXT_RE.search(blob)
+                and not GAME_STORE_TAG_RE.search(title or "")):
+            return False
+        return True
     if re.search(r"(?:^|\[)\s*스위치\s*(?:\]|\s+\S)", title or "", re.I):
+        return True
+    if GAME_STORE_TAG_RE.search(title or ""):
         return True
     return bool(GAME_TEXT_RE.search(blob))
 

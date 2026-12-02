@@ -239,13 +239,19 @@ def parse_rss(body: bytes, community: str, source_id: str) -> tuple[list[dict], 
     nodes = [el for el in root.iter() if _local(el.tag) in {"item", "entry"}]
     for node in nodes:
         data = {}
+        categories = []
         for child in list(node):
             name = _local(child.tag)
             if name == "link":
                 href = child.get("href") or _text(child)
                 data["link"] = href
                 fields.add("link")
-            elif name in {"title", "description", "guid", "pubdate", "published", "updated", "category", "author"}:
+            elif name == "category":
+                text_value = _text(child)
+                if text_value:
+                    categories.append(text_value)
+                fields.add("category")
+            elif name in {"title", "description", "guid", "pubdate", "published", "updated", "author"}:
                 data[name] = _text(child)
                 fields.add("title" if name == "title" else name)
             elif name in {"encoded", "content"}:
@@ -270,6 +276,7 @@ def parse_rss(body: bytes, community: str, source_id: str) -> tuple[list[dict], 
             "summary": summary,
             "publishedAt": published,
             "categoryGuess": category,
+            "sourceCategories": categories,
             "merchantUrls": merchants,
             "priority": bool(category in {"gift-card", "electronics", "subscription"} or merchants),
         })
@@ -446,11 +453,19 @@ def _region_note(candidate: dict, currency: str) -> str:
     )
 
 
+def is_candidate_game(candidate: dict, url: str | None = None) -> bool:
+    title = candidate.get("title") or ""
+    summary = candidate.get("summary") or ""
+    if url is None:
+        url = " ".join(candidate.get("merchantUrls") or [])
+    return hot_deals.is_game_deal(title, summary, url, tags=candidate.get("sourceCategories") or [])
+
+
 def candidate_to_deal(candidate: dict, today: str, *, existing_ids=None, existing_posts=None) -> dict | None:
     title = _plain(candidate.get("title") or "", 100)
     if not hot_deals.plain(title, 2, 100):
         return None
-    if hot_deals.is_game_deal(title, candidate.get("summary") or "", " ".join(candidate.get("merchantUrls") or [])):
+    if is_candidate_game(candidate):
         return None
     posted = parse_posted_price(title, candidate.get("summary") or "")
     if not posted:
@@ -465,7 +480,7 @@ def candidate_to_deal(candidate: dict, today: str, *, existing_ids=None, existin
         return None
     merchant = None
     for url in candidate.get("merchantUrls") or []:
-        if hot_deals.merchant_key(url) and not hot_deals.is_game_deal(title, candidate.get("summary") or "", url):
+        if hot_deals.merchant_key(url) and not is_candidate_game(candidate, url):
             merchant = url
             break
     target = merchant or community_url
@@ -513,7 +528,7 @@ def emit_inbox(doc: dict, *, inbox_dir: Path | None = None, prefer_domestic: boo
         if prefer_domestic and re.search(r"아마존|amazon\s*us|amazonus|해외\s*직구", blob, re.I):
             skipped_overseas += 1
             continue
-        if hot_deals.is_game_deal(title, candidate.get("summary") or "", " ".join(candidate.get("merchantUrls") or [])):
+        if is_candidate_game(candidate):
             skipped_game += 1
             continue
         if (existing_posts and candidate.get("communityUrl") in existing_posts) or (

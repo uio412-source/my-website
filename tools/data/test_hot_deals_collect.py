@@ -64,6 +64,36 @@ DAMOANG_RSS = """<?xml version="1.0" encoding="UTF-8"?>
 </channel></rss>
 """.encode()
 
+RULI_TAGGED_RSS = """<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>루리웹</title>
+<item>
+  <title>[험블] 험블 초이스 12월 (14.99달러)</title>
+  <link>https://bbs.ruliweb.com/market/board/1020/read/109540</link>
+  <category>게임S/W</category>
+  <pubDate>Wed, 02 Dec 2026 12:00:00 +0900</pubDate>
+</item>
+<item>
+  <title>[컬리] 닌텐도 스위치 2 본체 (698,000원)</title>
+  <link>https://bbs.ruliweb.com/market/board/1020/read/109558</link>
+  <category>게임H/W</category>
+  <pubDate>Wed, 02 Dec 2026 18:48:15 +0900</pubDate>
+</item>
+<item>
+  <title>[네이버] 멤버십 농심 신라면 선물용 120g 20입 (11,950원/무료)</title>
+  <link>https://bbs.ruliweb.com/market/board/1020/read/109541</link>
+  <category>게임S/W</category>
+  <pubDate>Wed, 02 Dec 2026 12:10:00 +0900</pubDate>
+</item>
+<item>
+  <title>[쿠팡] 닌텐도 에이스컴뱃7 35500원</title>
+  <link>https://bbs.ruliweb.com/market/board/1020/read/109542</link>
+  <category>게임S/W</category>
+  <pubDate>Wed, 02 Dec 2026 12:20:00 +0900</pubDate>
+</item>
+</channel></rss>
+""".encode()
+
 
 class FakeOpen:
     def __init__(self, mapping, attempts=None):
@@ -164,6 +194,21 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(collect.guess_category("유튜브 프리미엄 할인"), "subscription")
         self.assertEqual(collect.guess_category("에어팟 프로"), "electronics")
         self.assertIsNone(collect.guess_category("햇반 12개"))
+
+    def test_ruliweb_board_tags_filter_games(self):
+        rows, fields = collect.parse_rss(RULI_TAGGED_RSS, "ruliweb", "ruliweb")
+        self.assertIn("category", fields)
+        by_title = {row["title"]: row for row in rows}
+        self.assertEqual(by_title["[험블] 험블 초이스 12월 (14.99달러)"]["sourceCategories"], ["게임S/W"])
+        self.assertEqual(by_title["[컬리] 닌텐도 스위치 2 본체 (698,000원)"]["sourceCategories"], ["게임H/W"])
+        doc = {"type": "hot-deal-candidates", "candidates": rows}
+        payload, stats = collect.emit_inbox(doc, inbox_dir=Path("/tmp/empty-hot-deals-inbox-tags"), today="2026-12-02")
+        kept = [deal["title"] for deal in payload["deals"]]
+        self.assertIn("[컬리] 닌텐도 스위치 2 본체 (698,000원)", kept)
+        self.assertIn("[네이버] 멤버십 농심 신라면 선물용 120g 20입 (11,950원/무료)", kept)
+        self.assertNotIn("[험블] 험블 초이스 12월 (14.99달러)", kept)
+        self.assertNotIn("[쿠팡] 닌텐도 에이스컴뱃7 35500원", kept)
+        self.assertEqual(stats["skippedGame"], 2)
 
     def test_parse_posted_price_and_emit_inbox(self):
         self.assertEqual(collect.parse_posted_price("햇반 12개 (9,900원/무료)"), (9900, "KRW"))
