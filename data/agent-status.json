@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T23:07:21+09:00",
+  "generatedAt": "2026-12-02T23:08:08+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -4579,6 +4579,16 @@
   ],
   "openPRs": [
     {
+      "number": 777,
+      "title": "chore(agent): Pickle 검수 기록 수치 정정 (A13 54→36·A15 1→0)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-notes-fix-2026-12-02",
+      "createdAtKST": "2026-12-02 23:07",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/777",
+      "draft": false
+    },
+    {
       "number": 734,
       "title": "fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정",
       "agent": "ChatGPT",
@@ -5245,20 +5255,6 @@
       "area": "4파일 · paymorevent/ 3 · docs/ 1",
       "files": 4,
       "url": "https://github.com/uio412-source/my-website/pull/738"
-    },
-    {
-      "number": 737,
-      "title": "data(cards): 에브리마일 스카이패스 해외 5.3% 자막 추가",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/every-mile-ticker-1201",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T07:58:35Z",
-      "mergedAtKST": "2026-12-01 16:58",
-      "createdAt": "2026-12-01T07:58:18Z",
-      "createdAtKST": "2026-12-01 16:58",
-      "area": "1파일 · paymorevent/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/737"
     }
   ],
   "queue": {
