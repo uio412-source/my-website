@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-02 23:09 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-02 23:10 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-02 23:09 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#777](https://github.com/uio412-source/my-website/pull/777) | Pickle | chore(agent): Pickle 검수 기록 수치 정정 (A13 54→36·A15 1→0) | 2026-12-02 23:09 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#775](https://github.com/uio412-source/my-website/pull/775) | Grok | chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026-12-02) | 2026-12-02 23:01 | 47파일 · data/inbox/hot-deals 24 · tools/data 8 ·… | 머지 |
 | [#776](https://github.com/uio412-source/my-website/pull/776) | Pickle | chore(agent): Pickle 2026-12-02 카드 100건 검수 기록·잠금 해제 | 2026-12-02 23:00 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#774](https://github.com/uio412-source/my-website/pull/774) | Pickle | fix(cards): 카드 100건 전수 검수 1일차 — 선택형 중복·혜택별 실적 조건·건 한도 13장 정… | 2026-12-02 22:57 | 5파일 · docs/ 3 · data/inbox/card-terms 1 · paymo… | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-02 23:09 KST · `python tools/data/agent_sync.py` · 기�
 | [#755](https://github.com/uio412-source/my-website/pull/755) | Grok | fix(cards): 신한 전수 대조 — 통합할인한도 누락 피킹률 14장 정정 | 2026-12-02 07:44 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 | [#754](https://github.com/uio412-source/my-website/pull/754) | Grok | chore(agent): Grok 2026-12-02 작업 잠금 (신한 전수 대조·일일 수집) | 2026-12-02 07:22 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#753](https://github.com/uio412-source/my-website/pull/753) | ChatGPT | fix(cards): 신한 D-day·MG 라이프핏 공식 통합 한도 반영 | 2026-12-02 07:12 | 3파일 · data/inbox/card-terms 2 · paymorevent/ 1 | 머지 |
-| [#752](https://github.com/uio412-source/my-website/pull/752) | Pickle | chore(agent): Pickle 야간 수집·검수 기록·대기열·현재판 갱신 (2026-12-02) | 2026-12-02 02:44 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -76,7 +76,6 @@ _지금 잠근 영역이 없습니다._
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
 | [#778](https://github.com/uio412-source/my-website/pull/778) | Grok | `ai/grok/retire-mr-deal-all-2026-1…` | 2026-12-02 23:08 | 26파일 · pay/ 5 · assets/ 4 · docs/ 4 외 7곳 | chore: Mr. Deal 전체 폐지 — 온누리·브랜드·상품권 일정 (Ahn 2026-… |
-| [#777](https://github.com/uio412-source/my-website/pull/777) | Pickle | `ai/pickle/audit-notes-fix-2026-12…` | 2026-12-02 23:07 | 3파일 · data/ 2 · docs/ 1 | chore(agent): Pickle 검수 기록 수치 정정 (A13 54→36·A15 1… |
 | [#734](https://github.com/uio412-source/my-website/pull/734) | ChatGPT | `ai/chatgpt/fix-issuance-december-…` | 2026-12-01 16:01 | 7파일 · paymorevent/ 5 · tools/data 2 | fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
 | [#688](https://github.com/uio412-source/my-website/pull/688) | ChatGPT | `ai/chatgpt/fix-generated-picking-…` | 2026-11-30 13:08 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호 |
@@ -104,7 +103,7 @@ _지금 잠근 영역이 없습니다._
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #753 fix(cards): 신한 D-day·MG 라이프핏 공식 통… | 2026-12-02 07:12 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #776 chore(agent): Pickle 2026-12-02 카… | 2026-12-02 23:00 | 208건 |
+| Pickle | `data/agent-notes/pickle.json` | #777 chore(agent): Pickle 검수 기록 수치 정정 … | 2026-12-02 23:09 | 208건 |
 | Grok | `data/agent-notes/grok.json` | #775 chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026… | 2026-12-02 23:01 | 50건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
