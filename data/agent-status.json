@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T05:00:09+09:00",
+  "generatedAt": "2026-12-03T05:01:31+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -47,7 +47,7 @@
         {
           "at": "2026-12-03T05:20:00+09:00",
           "kind": "collect",
-          "pr": null,
+          "pr": 779,
           "summary": "card-terms 신한카드 8종(대기열 밖 가족 변형 카드) — 대기열 todo 22장이 모두 4장 막힘 사유 그대로라, 카드 DB에는 있지만 queue.py가 familyName으로 묶어 대기열에 안 올린 변형 중 정리본이 없는 카드를 골라 shinhancard.com 상세(WebFetch)로 옮김. 신한 모두의카드(이응패스)·(이응패스) 체크·(경남패스)·(경남패스) 체크·(인천 i-패스)·(The 경기패스) 체크, Point Plan(서울시다둥이행복카드)·체크(서울시다둥이행복카드). 통합할인한도(신용 30만 7천/60만 1.5만, 체크 간편결제·생활 20만 2천/50만 5천·대중교통 별도)와 Point Plan 건당 구간 적립·통합 적립 한도·횟수 한도를 줄마다 옮김. 연회비는 페이지 칸이 자리표시자라 카드 DB annualFeeText. 모두의카드 6종은 공식 이름이 'K-패스 신한카드'→'신한 모두의카드'로 바뀌어 카드 DB 이름과 달라 화면에는 아직 안 붙음(Point Plan 2종은 붙고 혜택 표도 정리본으로 그려짐, cover 1.0)",
           "queueKeys": [
             "shinhan-202407220001",
@@ -4569,6 +4569,16 @@
   "locks": [],
   "openPRs": [
     {
+      "number": 779,
+      "title": "data: 수집 2026-12-03 (Claude · 상품설명서 8종)",
+      "agent": "Claude",
+      "branch": "ai/claude/data-2026-12-03",
+      "createdAtKST": "2026-12-03 05:00",
+      "area": "5파일 · data/ 3 · data/inbox/card-terms 1 · docs/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/779",
+      "draft": true
+    },
+    {
       "number": 734,
       "title": "fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정",
       "agent": "ChatGPT",
@@ -5235,20 +5245,6 @@
       "area": "8파일 · paymorevent/ 3 · docs/ 2 · tools/data 2 외 1곳",
       "files": 8,
       "url": "https://github.com/uio412-source/my-website/pull/740"
-    },
-    {
-      "number": 739,
-      "title": "피킹률: 쿠폰형 % 할인·현장할인형 제외 + 카카오뱅크 롯데 터치카드 부가카드 정리",
-      "agent": "Grok",
-      "branch": "ai/grok/picking-coupon-onsite",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T08:11:05Z",
-      "mergedAtKST": "2026-12-01 17:11",
-      "createdAt": "2026-12-01T08:09:39Z",
-      "createdAtKST": "2026-12-01 17:09",
-      "area": "15파일 · tools/data 5 · paymorevent/ 4 · docs/ 3 외 2곳",
-      "files": 15,
-      "url": "https://github.com/uio412-source/my-website/pull/739"
     }
   ],
   "queue": {
