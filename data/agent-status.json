@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T23:01:19+09:00",
+  "generatedAt": "2026-12-02T23:08:47+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -486,13 +486,13 @@
           "at": "2026-12-02T23:05:00+09:00",
           "kind": "audit",
           "pr": 774,
-          "summary": "카드 상품 100건 전수 검수 1일차 — 대상: 감사 플래그 카드 70건(A1·A3·A5·A6·A12·A13·A15) + B1(피킹률 미표시) 30건, 신한카드는 Grok 영역이라 제외. 공식 상품설명서 PDF·카드사 상세 HTML을 내려받아 요율·적립한도·전월실적·건당 조건을 대조. 수정 13장: kb-04124(A팩·B팩 택1 6.67→6.23%), kb-09253(선택서비스 택2 2.22→1.43%), hana-10120(택시 50만 1.67→0.91%), hana-17503(디지털·커피·택시 50만 3.33→1.92%), hana-14410(50만 1.67→0.95%), hana-18899·hana-18901(실적 10만 0.33→0.83%), nh-90010004·nh-90010033(일요일 50만), nh-90010117(20만 1.00→1.40%), nh-90010133(20만), kb-09922(40만), hyundai-mcje2(A15 건 한도 20만→4만). A13 56→36건, A14 6→3건, A15 0건 유지. 원문 실패 15장은 같은 조건 카드로 교체하고 재시도 경로 기록. 새 규칙(택1·택2 선택형 최대만 계산, 혜택별 실적조건 A13, 발급사별 막힌 경로)을 docs/data-update.md 14장에 추가. 상세 docs/picking-audit-cards-2026-12-02.md",
+          "summary": "카드 상품 100건 전수 검수 1일차 — 대상: 감사 플래그 카드 70건(A1·A3·A5·A6·A12·A13·A15) + B1(피킹률 미표시) 30건, 신한카드는 Grok 영역이라 제외. 공식 상품설명서 PDF·카드사 상세 HTML을 내려받아 요율·적립한도·전월실적·건당 조건을 대조. 수정 13장: kb-04124(A팩·B팩 택1 6.67→6.23%), kb-09253(선택서비스 택2 2.22→1.43%), hana-10120(택시 50만 1.67→0.91%), hana-17503(디지털·커피·택시 50만 3.33→1.92%), hana-14410(50만 1.67→0.95%), hana-18899·hana-18901(실적 10만 0.33→0.83%), nh-90010004·nh-90010033(일요일 50만), nh-90010117(20만 1.00→1.40%), nh-90010133(20만), kb-09922(40만), hyundai-mcje2(A15 건 한도 20만→4만). A13 54→36건, A15 1건→0건(둘 다 이번 수정분). A1 6·A3 30·A6 45·A14 3건은 변화 없음(같은 날 다른 에이전트 수집분이 card-terms에 함께 반영돼 검사일 기준값은 2026-12-01 문서와 다름). 원문 실패 15장은 같은 조건 카드로 교체하고 재시도 경로 기록. 새 규칙(택1·택2 선택형 최대만 계산, 혜택별 실적조건 A13, 발급사별 막힌 경로)을 docs/data-update.md 14장에 추가. 상세 docs/picking-audit-cards-2026-12-02.md",
           "picking": {
             "checked": 100,
             "fixed": 13,
             "noModel": 29,
             "sourceBlocked": 15,
-            "note": "A1 6·A3 30·A6 45·A13 36·A14 3·A15 0 · 피킹률 계산 1,178장"
+            "note": "A1 6·A3 30·A6 45·A13 36·A14 3·A15 0 · 피킹률 계산 1,178장 (수정 전 A13 54·A15 1)"
           }
         },
         {
@@ -4251,10 +4251,10 @@
       "updatedAt": "2026-12-02T22:59:37+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 772,
-        "title": "fix: 핫딜 게임 필터가 닌텐도·험블·콘솔 타이틀을 거르도록 보강",
-        "mergedAt": "2026-12-02T13:51:19Z",
-        "mergedAtKST": "2026-12-02 22:51"
+        "number": 775,
+        "title": "chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026-12-02)",
+        "mergedAt": "2026-12-02T14:01:53Z",
+        "mergedAtKST": "2026-12-02 23:01"
       },
       "runs": [
         {
@@ -4541,13 +4541,23 @@
   "locks": [],
   "openPRs": [
     {
-      "number": 775,
-      "title": "chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026-12-02)",
+      "number": 778,
+      "title": "chore: Mr. Deal 전체 폐지 — 온누리·브랜드·상품권 일정 (Ahn 2026-12-02)",
       "agent": "Grok",
-      "branch": "ai/grok/retire-mr-deal-2026-12-02",
-      "createdAtKST": "2026-12-02 22:59",
-      "area": "47파일 · data/inbox/hot-deals 24 · tools/data 8 · pay/ 4 외 5곳",
-      "url": "https://github.com/uio412-source/my-website/pull/775",
+      "branch": "ai/grok/retire-mr-deal-all-2026-12-02",
+      "createdAtKST": "2026-12-02 23:08",
+      "area": "26파일 · pay/ 5 · assets/ 4 · docs/ 4 외 7곳",
+      "url": "https://github.com/uio412-source/my-website/pull/778",
+      "draft": false
+    },
+    {
+      "number": 777,
+      "title": "chore(agent): Pickle 검수 기록 수치 정정 (A13 54→36·A15 1→0)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-notes-fix-2026-12-02",
+      "createdAtKST": "2026-12-02 23:07",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/777",
       "draft": false
     },
     {
@@ -4672,6 +4682,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 775,
+      "title": "chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026-12-02)",
+      "agent": "Grok",
+      "branch": "ai/grok/retire-mr-deal-2026-12-02",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T14:01:53Z",
+      "mergedAtKST": "2026-12-02 23:01",
+      "createdAt": "2026-12-02T13:59:26Z",
+      "createdAtKST": "2026-12-02 22:59",
+      "area": "47파일 · data/inbox/hot-deals 24 · tools/data 8 · pay/ 4 외 5곳",
+      "files": 47,
+      "url": "https://github.com/uio412-source/my-website/pull/775"
+    },
     {
       "number": 776,
       "title": "chore(agent): Pickle 2026-12-02 카드 100건 검수 기록·잠금 해제",
@@ -5189,34 +5213,6 @@
       "area": "15파일 · tools/data 5 · paymorevent/ 4 · docs/ 3 외 2곳",
       "files": 15,
       "url": "https://github.com/uio412-source/my-website/pull/739"
-    },
-    {
-      "number": 738,
-      "title": "feat(cards): 카드 목록에 커뮤니티 추천카드 배지 추가",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/community-card-picks-1201",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T08:03:23Z",
-      "mergedAtKST": "2026-12-01 17:03",
-      "createdAt": "2026-12-01T08:03:02Z",
-      "createdAtKST": "2026-12-01 17:03",
-      "area": "4파일 · paymorevent/ 3 · docs/ 1",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/738"
-    },
-    {
-      "number": 737,
-      "title": "data(cards): 에브리마일 스카이패스 해외 5.3% 자막 추가",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/every-mile-ticker-1201",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T07:58:35Z",
-      "mergedAtKST": "2026-12-01 16:58",
-      "createdAt": "2026-12-01T07:58:18Z",
-      "createdAtKST": "2026-12-01 16:58",
-      "area": "1파일 · paymorevent/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/737"
     }
   ],
   "queue": {
