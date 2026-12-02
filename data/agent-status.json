@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T10:24:44+09:00",
+  "generatedAt": "2026-12-02T22:59:18+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -473,15 +473,28 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-02T10:26:00+09:00",
+      "updatedAt": "2026-12-02T23:05:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 752,
-        "title": "chore(agent): Pickle 야간 수집·검수 기록·대기열·현재판 갱신 (2026-12-02)",
-        "mergedAt": "2026-12-01T17:44:50Z",
-        "mergedAtKST": "2026-12-02 02:44"
+        "number": 774,
+        "title": "fix(cards): 카드 100건 전수 검수 1일차 — 선택형 중복·혜택별 실적 조건·건 한도 13장 정정 (Pickle)",
+        "mergedAt": "2026-12-02T13:57:30Z",
+        "mergedAtKST": "2026-12-02 22:57"
       },
       "runs": [
+        {
+          "at": "2026-12-02T23:05:00+09:00",
+          "kind": "audit",
+          "pr": 774,
+          "summary": "카드 상품 100건 전수 검수 1일차 — 대상: 감사 플래그 카드 70건(A1·A3·A5·A6·A12·A13·A15) + B1(피킹률 미표시) 30건, 신한카드는 Grok 영역이라 제외. 공식 상품설명서 PDF·카드사 상세 HTML을 내려받아 요율·적립한도·전월실적·건당 조건을 대조. 수정 13장: kb-04124(A팩·B팩 택1 6.67→6.23%), kb-09253(선택서비스 택2 2.22→1.43%), hana-10120(택시 50만 1.67→0.91%), hana-17503(디지털·커피·택시 50만 3.33→1.92%), hana-14410(50만 1.67→0.95%), hana-18899·hana-18901(실적 10만 0.33→0.83%), nh-90010004·nh-90010033(일요일 50만), nh-90010117(20만 1.00→1.40%), nh-90010133(20만), kb-09922(40만), hyundai-mcje2(A15 건 한도 20만→4만). A13 56→36건, A14 6→3건, A15 0건 유지. 원문 실패 15장은 같은 조건 카드로 교체하고 재시도 경로 기록. 새 규칙(택1·택2 선택형 최대만 계산, 혜택별 실적조건 A13, 발급사별 막힌 경로)을 docs/data-update.md 14장에 추가. 상세 docs/picking-audit-cards-2026-12-02.md",
+          "picking": {
+            "checked": 100,
+            "fixed": 13,
+            "noModel": 29,
+            "sourceBlocked": 15,
+            "note": "A1 6·A3 30·A6 45·A13 36·A14 3·A15 0 · 피킹률 계산 1,178장"
+          }
+        },
         {
           "at": "2026-12-02T10:26:00+09:00",
           "kind": "fix",
@@ -4230,7 +4243,7 @@
           ]
         }
       ],
-      "openIssues": 197
+      "openIssues": 208
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -4238,10 +4251,10 @@
       "updatedAt": "2026-12-02T08:00:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 760,
-        "title": "chore(agent): Grok 2026-12-02 신한 Ahn 결정 반영 기록, 잠금 해제",
-        "mergedAt": "2026-12-01T23:00:51Z",
-        "mergedAtKST": "2026-12-02 08:00"
+        "number": 772,
+        "title": "fix: 핫딜 게임 필터가 닌텐도·험블·콘솔 타이틀을 거르도록 보강",
+        "mergedAt": "2026-12-02T13:51:19Z",
+        "mergedAtKST": "2026-12-02 22:51"
       },
       "runs": [
         {
@@ -4521,16 +4534,6 @@
   "locks": [],
   "openPRs": [
     {
-      "number": 761,
-      "title": "fix(picking): 배포 빌드를 멈춘 신한 다이소 옛 배분 계획 메모 정리",
-      "agent": "Pickle",
-      "branch": "ai/pickle/deploy-fix-picking-review",
-      "createdAtKST": "2026-12-02 10:24",
-      "area": "1파일 · paymorevent/ 1",
-      "url": "https://github.com/uio412-source/my-website/pull/761",
-      "draft": false
-    },
-    {
       "number": 734,
       "title": "fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정",
       "agent": "ChatGPT",
@@ -4662,6 +4665,202 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 774,
+      "title": "fix(cards): 카드 100건 전수 검수 1일차 — 선택형 중복·혜택별 실적 조건·건 한도 13장 정정 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/audit-cards-2026-12-02-pickle",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T13:57:30Z",
+      "mergedAtKST": "2026-12-02 22:57",
+      "createdAt": "2026-12-02T13:56:32Z",
+      "createdAtKST": "2026-12-02 22:56",
+      "area": "5파일 · docs/ 3 · data/inbox/card-terms 1 · paymorevent/ 1",
+      "files": 5,
+      "url": "https://github.com/uio412-source/my-website/pull/774"
+    },
+    {
+      "number": 772,
+      "title": "fix: 핫딜 게임 필터가 닌텐도·험블·콘솔 타이틀을 거르도록 보강",
+      "agent": "Grok",
+      "branch": "ai/grok/hot-deals-game-filter-2026-12-02",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T13:51:19Z",
+      "mergedAtKST": "2026-12-02 22:51",
+      "createdAt": "2026-12-02T13:50:10Z",
+      "createdAtKST": "2026-12-02 22:50",
+      "area": "5파일 · tools/data 4 · docs/ 1",
+      "files": 5,
+      "url": "https://github.com/uio412-source/my-website/pull/772"
+    },
+    {
+      "number": 773,
+      "title": "data: 핫딜 수집 2026-12-02 22시 (Grok)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-12-02-grok-h2249",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T13:50:18Z",
+      "mergedAtKST": "2026-12-02 22:50",
+      "createdAt": "2026-12-02T13:50:11Z",
+      "createdAtKST": "2026-12-02 22:50",
+      "area": "1파일 · data/inbox/hot-deals 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/773"
+    },
+    {
+      "number": 771,
+      "title": "data: 핫딜 수집 2026-12-02 21시 (Grok)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-12-02-grok-h2142",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T12:42:52Z",
+      "mergedAtKST": "2026-12-02 21:42",
+      "createdAt": "2026-12-02T12:42:44Z",
+      "createdAtKST": "2026-12-02 21:42",
+      "area": "1파일 · data/inbox/hot-deals 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/771"
+    },
+    {
+      "number": 770,
+      "title": "data: 핫딜 수집 2026-12-02 20시 (Grok)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-12-02-grok-h2048",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T11:48:38Z",
+      "mergedAtKST": "2026-12-02 20:48",
+      "createdAt": "2026-12-02T11:48:30Z",
+      "createdAtKST": "2026-12-02 20:48",
+      "area": "1파일 · data/inbox/hot-deals 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/770"
+    },
+    {
+      "number": 769,
+      "title": "data: 핫딜 수집 2026-12-02 19시 (Grok)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-12-02-grok-h1950",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T10:51:22Z",
+      "mergedAtKST": "2026-12-02 19:51",
+      "createdAt": "2026-12-02T10:51:15Z",
+      "createdAtKST": "2026-12-02 19:51",
+      "area": "1파일 · data/inbox/hot-deals 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/769"
+    },
+    {
+      "number": 768,
+      "title": "data: 핫딜 수집 2026-12-02 18시 (Grok)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-12-02-grok-h1845",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T09:45:54Z",
+      "mergedAtKST": "2026-12-02 18:45",
+      "createdAt": "2026-12-02T09:45:48Z",
+      "createdAtKST": "2026-12-02 18:45",
+      "area": "1파일 · data/inbox/hot-deals 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/768"
+    },
+    {
+      "number": 767,
+      "title": "data: 핫딜 수집 2026-12-02 17시 (Grok)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-12-02-grok-h1748",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T08:59:40Z",
+      "mergedAtKST": "2026-12-02 17:59",
+      "createdAt": "2026-12-02T08:49:24Z",
+      "createdAtKST": "2026-12-02 17:49",
+      "area": "1파일 · data/inbox/hot-deals 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/767"
+    },
+    {
+      "number": 766,
+      "title": "data: 핫딜 수집 2026-12-02 16시 (Grok · 미확인 18건)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-12-02-grok-h1645",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T07:43:48Z",
+      "mergedAtKST": "2026-12-02 16:43",
+      "createdAt": "2026-12-02T07:43:42Z",
+      "createdAtKST": "2026-12-02 16:43",
+      "area": "1파일 · data/inbox/hot-deals 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/766"
+    },
+    {
+      "number": 765,
+      "title": "data: 핫딜 수집 2026-12-02 15시 (Grok · 미확인 22건)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-12-02-grok-h1545",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T06:44:27Z",
+      "mergedAtKST": "2026-12-02 15:44",
+      "createdAt": "2026-12-02T06:44:22Z",
+      "createdAtKST": "2026-12-02 15:44",
+      "area": "1파일 · data/inbox/hot-deals 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/765"
+    },
+    {
+      "number": 764,
+      "title": "data: 핫딜 수집 2026-12-02 14시 (Grok · 미확인 23건)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-12-02-grok-h1445",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T05:46:02Z",
+      "mergedAtKST": "2026-12-02 14:46",
+      "createdAt": "2026-12-02T05:45:53Z",
+      "createdAtKST": "2026-12-02 14:45",
+      "area": "1파일 · data/inbox/hot-deals 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/764"
+    },
+    {
+      "number": 763,
+      "title": "data: 핫딜 수집 2026-12-02 13시 (Grok · 미확인 39건)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-12-02-grok-h1345",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T04:42:33Z",
+      "mergedAtKST": "2026-12-02 13:42",
+      "createdAt": "2026-12-02T04:42:27Z",
+      "createdAtKST": "2026-12-02 13:42",
+      "area": "1파일 · data/inbox/hot-deals 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/763"
+    },
+    {
+      "number": 762,
+      "title": "data: 핫딜 수집 2026-12-02 (Grok · 미확인 24건)",
+      "agent": "Grok",
+      "branch": "ai/chatgpt/data-2026-12-02-grok-backlog",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T03:53:07Z",
+      "mergedAtKST": "2026-12-02 12:53",
+      "createdAt": "2026-12-02T03:52:58Z",
+      "createdAtKST": "2026-12-02 12:52",
+      "area": "1파일 · data/inbox/hot-deals 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/762"
+    },
+    {
+      "number": 761,
+      "title": "fix(picking): 배포 빌드를 멈춘 신한 다이소 옛 배분 계획 메모 정리",
+      "agent": "Pickle",
+      "branch": "ai/pickle/deploy-fix-picking-review",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T01:25:18Z",
+      "mergedAtKST": "2026-12-02 10:25",
+      "createdAt": "2026-12-02T01:24:20Z",
+      "createdAtKST": "2026-12-02 10:24",
+      "area": "4파일 · data/ 2 · docs/ 1 · paymorevent/ 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/761"
+    },
     {
       "number": 760,
       "title": "chore(agent): Grok 2026-12-02 신한 Ahn 결정 반영 기록, 잠금 해제",
@@ -5025,174 +5224,6 @@
       "area": "4파일 · docs/ 2 · tools/data 2",
       "files": 4,
       "url": "https://github.com/uio412-source/my-website/pull/735"
-    },
-    {
-      "number": 733,
-      "title": "fix(cards): 월 정액을 건당 쿠폰형으로 오분류하던 #718 회귀 수정 (Grok · Ahn 12/01 15:47 점검)",
-      "agent": "Grok",
-      "branch": "ai/grok/picking-monthly-flat-not-coupon",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T07:01:15Z",
-      "mergedAtKST": "2026-12-01 16:01",
-      "createdAt": "2026-12-01T06:58:56Z",
-      "createdAtKST": "2026-12-01 15:58",
-      "area": "7파일 · data/ 2 · docs/ 2 · tools/data 2 외 1곳",
-      "files": 7,
-      "url": "https://github.com/uio412-source/my-website/pull/733"
-    },
-    {
-      "number": 732,
-      "title": "fix(cards): 건(capScope) 한도 오매핑 전수 수정 — 올마이쇼핑 카드 (해외) 3.64→2.5% (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/cap-scope-audit-1201",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T06:59:56Z",
-      "mergedAtKST": "2026-12-01 15:59",
-      "createdAt": "2026-12-01T06:55:49Z",
-      "createdAtKST": "2026-12-01 15:55",
-      "area": "16파일 · data/inbox/card-terms 7 · docs/ 4 · data/ 2 외 3곳",
-      "files": 16,
-      "url": "https://github.com/uio412-source/my-website/pull/732"
-    },
-    {
-      "number": 725,
-      "title": "fix(cards): 통합한도·실적 조건 전수검수 및 KT 더블혜택 등 10종 정정",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/fix-im-buja-shared-caps-1201",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T06:51:41Z",
-      "mergedAtKST": "2026-12-01 15:51",
-      "createdAt": "2026-11-30T23:58:22Z",
-      "createdAtKST": "2026-12-01 08:58",
-      "area": "23파일 · tools/data 10 · data/inbox/card-terms 8 · paymorevent/ 3 외 1곳",
-      "files": 23,
-      "url": "https://github.com/uio412-source/my-website/pull/725"
-    },
-    {
-      "number": 731,
-      "title": "fix(picking): 이용금액 한도 오독·구간 한도 누락·연 한도 피킹률 수정 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/picking-audit-20261201",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T04:05:02Z",
-      "mergedAtKST": "2026-12-01 13:05",
-      "createdAt": "2026-12-01T04:04:29Z",
-      "createdAtKST": "2026-12-01 13:04",
-      "area": "10파일 · docs/ 3 · paymorevent/ 3 · data/ 2 외 1곳",
-      "files": 10,
-      "url": "https://github.com/uio412-source/my-website/pull/731"
-    },
-    {
-      "number": 730,
-      "title": "fix(issuance): '2023년'을 3년으로 읽던 수령 제한 오판 수정 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/issuance-period-1201",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T00:37:03Z",
-      "mergedAtKST": "2026-12-01 09:37",
-      "createdAt": "2026-12-01T00:35:52Z",
-      "createdAtKST": "2026-12-01 09:35",
-      "area": "2파일 · paymorevent/ 1 · tools/data 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/730"
-    },
-    {
-      "number": 728,
-      "title": "data(issuance): 12월 발급 지원금 이벤트 76건 갱신 (Pickle · 매월 정기)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/issuance-events-1201",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T00:27:51Z",
-      "mergedAtKST": "2026-12-01 09:27",
-      "createdAt": "2026-12-01T00:25:30Z",
-      "createdAtKST": "2026-12-01 09:25",
-      "area": "2파일 · paymorevent/ 1 · tools/data 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/728"
-    },
-    {
-      "number": 729,
-      "title": "chore: 실수로 커밋된 drafts/ 초안 파일 정리",
-      "agent": "Pickle",
-      "branch": "ai/pickle/drop-drafts-1201",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T00:26:25Z",
-      "mergedAtKST": "2026-12-01 09:26",
-      "createdAt": "2026-12-01T00:26:01Z",
-      "createdAtKST": "2026-12-01 09:26",
-      "area": "3파일 · drafts/ 3",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/729"
-    },
-    {
-      "number": 727,
-      "title": "fix(cards): '1일 1회·월 3회'를 월 3회로 읽도록 횟수 판정 수정 (Pickle · Hola ISIC 커피 1.33→4.0%)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/picking-month-times-1201",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T00:22:31Z",
-      "mergedAtKST": "2026-12-01 09:22",
-      "createdAt": "2026-12-01T00:21:42Z",
-      "createdAtKST": "2026-12-01 09:21",
-      "area": "10파일 · docs/ 3 · drafts/ 3 · data/ 2 외 2곳",
-      "files": 10,
-      "url": "https://github.com/uio412-source/my-website/pull/727"
-    },
-    {
-      "number": 726,
-      "title": "fix(cards): 연 1~2회 부가 혜택을 월간 피킹률에서 제외 + AK IBK 통합한도 정정 (Pickle · Ahn 지시 12/01)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/annual-only-picking-1201",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T00:17:03Z",
-      "mergedAtKST": "2026-12-01 09:17",
-      "createdAt": "2026-12-01T00:16:27Z",
-      "createdAtKST": "2026-12-01 09:16",
-      "area": "14파일 · docs/ 4 · tools/data 4 · paymorevent/ 3 외 2곳",
-      "files": 14,
-      "url": "https://github.com/uio412-source/my-website/pull/726"
-    },
-    {
-      "number": 723,
-      "title": "fix(cards): 롯데 위클리 3종 동일 주 실적·월 통합한도 피킹률 정정",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/fix-lotte-weekly-picking-1201",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T23:53:10Z",
-      "mergedAtKST": "2026-12-01 08:53",
-      "createdAt": "2026-11-30T23:43:12Z",
-      "createdAtKST": "2026-12-01 08:43",
-      "area": "13파일 · paymorevent/ 5 · tools/data 5 · docs/ 2 외 1곳",
-      "files": 13,
-      "url": "https://github.com/uio412-source/my-website/pull/723"
-    },
-    {
-      "number": 724,
-      "title": "chore(sync): A10 공통 제휴 적립 제외 기록 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/notes-1201d",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T23:47:32Z",
-      "mergedAtKST": "2026-12-01 08:47",
-      "createdAt": "2026-11-30T23:45:05Z",
-      "createdAtKST": "2026-12-01 08:45",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/724"
-    },
-    {
-      "number": 722,
-      "title": "fix(cards): 렌탈·자동납부 정액 피킹률 보수 기준 + 변환 시나리오 구간 한도 정정 (Grok · Ahn 결정 12/01 08:38)",
-      "agent": "Grok",
-      "branch": "ai/grok/picking-rental-conservative",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T23:45:20Z",
-      "mergedAtKST": "2026-12-01 08:45",
-      "createdAt": "2026-11-30T23:41:24Z",
-      "createdAtKST": "2026-12-01 08:41",
-      "area": "11파일 · docs/ 4 · tools/data 3 · data/ 2 외 2곳",
-      "files": 11,
-      "url": "https://github.com/uio412-source/my-website/pull/722"
     }
   ],
   "queue": {
@@ -5258,10 +5289,109 @@
     {
       "date": "2026-12-02",
       "agent": "Pickle",
+      "target": "MG새마을금고 mg-15273·mg-15417",
+      "status": "open",
+      "reason": "하나카드 leaflet URL(m.hanacard.co.kr/leaflet/15/<코드>_<날짜>.pdf) 404 — 15417은 카드 DB URL도 404",
+      "retry": "MG 상품몰에서 PRDT_CD 확인 후 상세·안내장 확보",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
       "target": "NH농협 국제브랜드 안내 2026년판 5건",
       "status": "open",
       "reason": "VISA_Platinum/Signature·Mastercard_WorldElite/Titanium·UnionPay_Diamond_260101.pdf 모두 302. 2025년판(251001 등)만 게시",
       "retry": "카드 상세 채움특별서비스(해외브랜드) 링크에서 2026년판 주소 확인",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "hana-19161 MOVING카드 PLAY모드 쇼핑 한도 분리",
+      "status": "open",
+      "reason": "온라인쇼핑·딜리버리·트렌디패션 각 월 1만 하나머니 한도가 한 칸(1만)으로 합쳐져 피킹률이 낮게 계산됨(과대 아님)",
+      "retry": "요율 세 줄로 나눠 5.11% 재계산 — 5% 초과 근거 함께 기록",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "hana-7969·hana-8552·hana-8554 요율 확인 대기",
+      "status": "open",
+      "reason": "남은 혜택(플러스 적립·영화·주유)이 리터당·정액이라 모델을 덮지 못해 피킹률이 표시되지 않음",
+      "retry": "남은 혜택을 배분 계획에 넣거나 rewardCoverageNote 근거를 원문과 맞춘 뒤 pending 해제",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "hyundai-mcje2 CJ 가맹점 할인 전월실적",
+      "status": "open",
+      "reason": "가이드북에 '신규 회원은 발급월·익월 전월 이용금액 무관'만 있고 일반 회원의 전월 이용금액 금액이 적혀 있지 않음(모델은 무실적으로 5.0%)",
+      "retry": "현대카드 상품 페이지·상담 안내에서 CJ 할인 실적 조건 확인",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "hyundai-smekbnk 케이뱅크 BUSINESS 현대카드 모델",
+      "status": "open",
+      "reason": "배분 계획이 '1.5 M포인트 = 1 H-Coin' 환산을 전제로 5.47%를 표시 — 환산 근거가 원문(가이드북)에서 확인되지 않음",
+      "retry": "카드 상세의 H-Coin 전환 안내에서 환산비율 확인 후 유지/정정",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "nh-90010476 zgm.일본여행중 국내 1% 월 10만 포인트 한도",
+      "status": "open",
+      "reason": "원문에 국내 적립 월 10만 포인트 한도가 있는데 요율에 한도 없음(금액 커 영향 작음)",
+      "retry": "monthlyCapValue 반영",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "경남은행 3종(kn-0000203120·209893·211223)",
+      "status": "open",
+      "reason": "FPMCARD020103 상세가 스크립트 렌더(본문 800자)",
+      "retry": "브라우저로 상세 렌더 후 혜택 표 확인",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "광주은행 4종(kj-CDR20171202013·20171202016·20250922002·20250922003)",
+      "status": "open",
+      "reason": "상세·약관 kjbank.com/ib20/mnu/FPMCARD020103 HTTP 400(모바일·파라미터 제거 모두)",
+      "retry": "모바일 사이트·상품공시실 PDF에서 카드별 안내장 주소 확인",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "부산은행 busan-0600000031",
+      "status": "open",
+      "reason": "상세 스크립트 렌더(본문 800자)",
+      "retry": "브라우저 렌더",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "삼성카드 samsung-aap1724·aap1742·aap1919",
+      "status": "open",
+      "reason": "카탈로그에 상세·약관 URL 없음, static11 PDF 파일명 추측 404",
+      "retry": "삼성카드 상품공시실 목록에서 카드별 PDF 링크 확인",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-02",
+      "agent": "Pickle",
+      "target": "우리카드 woori-102722 트래블월렛",
+      "status": "open",
+      "reason": "카드 DB의 cardClause PDF가 로그인/오류 HTML",
+      "retry": "우리카드 상세·상품공시실에서 약관 링크 확인",
       "ref": ""
     },
     {
