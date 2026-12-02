@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-02 23:08 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-02 23:10 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -19,7 +19,7 @@ _자동 생성 2026-12-02 23:08 KST · `python tools/data/agent_sync.py` · 기�
 - 접미사는 영문 소문자·숫자·하이픈만. 같은 날 같은 출처를 둘이 모아도 파일 이름이 달라 겹치지 않습니다.
 - Pickle·Grok의 수집 브랜치는 `ai/chatgpt/data-`로 시작해야 자동 머지 대상이 됩니다. 커밋을 다 올린 뒤 PR을 엽니다.
 - 새 에이전트가 들어오면 `ai/<이름>/…` 브랜치와 `data/agent-notes/<이름>.json`을 씁니다(표에 줄을 더하세요).
-- **Mr. Deal은 2026-12-02 Ahn 결정으로 폐지. 핫딜 수집·게시를 하지 않는다.** 온누리 가맹점 검색 등 `pay/` 나머지 기능은 유지한다. 어느 에이전트도 핫딜 inbox·수집 PR을 올리지 않는다.
+- **Mr. Deal(핫딜·온누리·브랜드·상품권 일정 포함)은 2026-12-02 Ahn 결정으로 전체 폐지. 관련 수집·게시를 하지 않는다.** 어느 에이전트도 Mr. Deal 관련 inbox·수집·게시 PR을 올리지 않는다.
 
 ### 영역 (같은 파일을 둘이 동시에 고치지 않기)
 
@@ -37,6 +37,7 @@ _자동 생성 2026-12-02 23:08 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#777](https://github.com/uio412-source/my-website/pull/777) | Pickle | chore(agent): Pickle 검수 기록 수치 정정 (A13 54→36·A15 1→0) | 2026-12-02 23:09 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#775](https://github.com/uio412-source/my-website/pull/775) | Grok | chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026-12-02) | 2026-12-02 23:01 | 47파일 · data/inbox/hot-deals 24 · tools/data 8 ·… | 머지 |
 | [#776](https://github.com/uio412-source/my-website/pull/776) | Pickle | chore(agent): Pickle 2026-12-02 카드 100건 검수 기록·잠금 해제 | 2026-12-02 23:00 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#774](https://github.com/uio412-source/my-website/pull/774) | Pickle | fix(cards): 카드 100건 전수 검수 1일차 — 선택형 중복·혜택별 실적 조건·건 한도 13장 정… | 2026-12-02 22:57 | 5파일 · docs/ 3 · data/inbox/card-terms 1 · paymo… | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-02 23:08 KST · `python tools/data/agent_sync.py` · 기�
 | [#755](https://github.com/uio412-source/my-website/pull/755) | Grok | fix(cards): 신한 전수 대조 — 통합할인한도 누락 피킹률 14장 정정 | 2026-12-02 07:44 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 | [#754](https://github.com/uio412-source/my-website/pull/754) | Grok | chore(agent): Grok 2026-12-02 작업 잠금 (신한 전수 대조·일일 수집) | 2026-12-02 07:22 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#753](https://github.com/uio412-source/my-website/pull/753) | ChatGPT | fix(cards): 신한 D-day·MG 라이프핏 공식 통합 한도 반영 | 2026-12-02 07:12 | 3파일 · data/inbox/card-terms 2 · paymorevent/ 1 | 머지 |
-| [#752](https://github.com/uio412-source/my-website/pull/752) | Pickle | chore(agent): Pickle 야간 수집·검수 기록·대기열·현재판 갱신 (2026-12-02) | 2026-12-02 02:44 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -76,7 +76,6 @@ _지금 잠근 영역이 없습니다._
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
 | [#778](https://github.com/uio412-source/my-website/pull/778) | Grok | `ai/grok/retire-mr-deal-all-2026-1…` | 2026-12-02 23:08 | 26파일 · pay/ 5 · assets/ 4 · docs/ 4 외 7곳 | chore: Mr. Deal 전체 폐지 — 온누리·브랜드·상품권 일정 (Ahn 2026-… |
-| [#777](https://github.com/uio412-source/my-website/pull/777) | Pickle | `ai/pickle/audit-notes-fix-2026-12…` | 2026-12-02 23:07 | 3파일 · data/ 2 · docs/ 1 | chore(agent): Pickle 검수 기록 수치 정정 (A13 54→36·A15 1… |
 | [#734](https://github.com/uio412-source/my-website/pull/734) | ChatGPT | `ai/chatgpt/fix-issuance-december-…` | 2026-12-01 16:01 | 7파일 · paymorevent/ 5 · tools/data 2 | fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
 | [#688](https://github.com/uio412-source/my-website/pull/688) | ChatGPT | `ai/chatgpt/fix-generated-picking-…` | 2026-11-30 13:08 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호 |
@@ -104,7 +103,7 @@ _지금 잠근 영역이 없습니다._
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #753 fix(cards): 신한 D-day·MG 라이프핏 공식 통… | 2026-12-02 07:12 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #776 chore(agent): Pickle 2026-12-02 카… | 2026-12-02 23:00 | 208건 |
+| Pickle | `data/agent-notes/pickle.json` | #777 chore(agent): Pickle 검수 기록 수치 정정 … | 2026-12-02 23:09 | 208건 |
 | Grok | `data/agent-notes/grok.json` | #775 chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026… | 2026-12-02 23:01 | 50건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
@@ -1009,27 +1008,27 @@ _지금 잠근 영역이 없습니다._
   - 참고: PR #721
 - **2026-11-29 · Grok · G마켓 상품 페이지 최종가 확인(쿤룬 L5 등)**
   - 사유: item.gmarket.co.kr 상품 페이지가 curl 403이라 뽐뿌에 올라온 전자기기 후보의 공식 최종가(카드·쿠폰 차감 전후)를 확인하지 못함
-  - 해결 방법: 핫딜알림은 2026-12-02 Ahn 결정으로 폐지되어 재수집하지 않음(#775). 온누리 등 pay/ 나머지 기능은 유지.
+  - 해결 방법: Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).
   - 참고: https://github.com/uio412-source/my-website/pull/775
 - **2026-11-29 · Grok · 뽐뿌 핫딜 게시판 HTML(zboard/view.php·목록)**
   - 사유: HTML은 nginx 403. 공개 RSS(rss.php?id=ppomppu·ppomppu4)는 열림. 국내판 최근 15건은 식품·생활용품 위주였고, 해외판은 미국 주소·배대지·VPN 전제가 많아 제외. G마켓 전자기기 후보는 판매처 페이지가 403이라 최종가를 확인하지 못해 보류
-  - 해결 방법: 핫딜알림은 2026-12-02 Ahn 결정으로 폐지되어 재수집하지 않음(#775). 온누리 등 pay/ 나머지 기능은 유지.
+  - 해결 방법: Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).
   - 참고: https://github.com/uio412-source/my-website/pull/775
 - **2026-11-29 · Grok · 에펨코리아 핫딜**
   - 사유: HTML·RSS 모두 HTTP 430(에펨코리아 보안 시스템). 원글 permalink를 공식 출처로 확인하지 못함
-  - 해결 방법: 핫딜알림은 2026-12-02 Ahn 결정으로 폐지되어 재수집하지 않음(#775). 온누리 등 pay/ 나머지 기능은 유지.
+  - 해결 방법: Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).
   - 참고: https://github.com/uio412-source/my-website/pull/775
 - **2026-11-29 · Grok · 쿨앤조이 지름 RSS**
   - 사유: RSS는 HTTP 200이지만 robots.txt가 User-agent: * Disallow: / 이라 일반 수집기가 쓸 수 없다
-  - 해결 방법: 핫딜알림은 2026-12-02 Ahn 결정으로 폐지되어 재수집하지 않음(#775). 온누리 등 pay/ 나머지 기능은 유지.
+  - 해결 방법: Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).
   - 참고: https://github.com/uio412-source/my-website/pull/775
 - **2026-11-29 · Grok · 퀘이사존 지름 RSS**
   - 사유: 공식으로 보이는 RSS 주소가 Cloudflare 보안 확인 403. 우회하지 않음
-  - 해결 방법: 핫딜알림은 2026-12-02 Ahn 결정으로 폐지되어 재수집하지 않음(#775). 온누리 등 pay/ 나머지 기능은 유지.
+  - 해결 방법: Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).
   - 참고: https://github.com/uio412-source/my-website/pull/775
 - **2026-11-29 · Grok · 클리앙 알뜰구매 공식 RSS**
   - 사유: 공식으로 보이는 /service/rss, /service/rss/jirum, /service/board/jirum/rss가 404·400. 제3자 RSS 생성기는 쓰지 않음
-  - 해결 방법: 핫딜알림은 2026-12-02 Ahn 결정으로 폐지되어 재수집하지 않음(#775). 온누리 등 pay/ 나머지 기능은 유지.
+  - 해결 방법: Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).
   - 참고: https://github.com/uio412-source/my-website/pull/775
 - **2026-11-26 · Pickle · 발레파킹 서울 호텔 이름 표기 불일치 3곳(노보텔 앰배서더 서울 용산·노보텔 스위트 앰배서더 서울 용산·이비스 스타일 앰배서더 서울 용산)**
   - 사유: #128 배포 로그에서 hotels/valet.json에 없는 표기로 나와 호텔 연결 실패

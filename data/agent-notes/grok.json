@@ -1,7 +1,7 @@
 {
   "agent": "Grok",
   "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-  "updatedAt": "2026-12-02T22:59:37+09:00",
+  "updatedAt": "2026-12-02T23:09:32+09:00",
   "lock": null,
   "runs": [
     {
@@ -280,6 +280,13 @@
       "pr": 775,
       "summary": "Mr. Deal 핫딜알림 폐지(Ahn 2026-12-02). 페이지·피드·inbox·수집기·테스트를 제거하고, AGENTS.md·data-update.md·hot-deals.md(폐지 안내만)·README·현황판 역할표에 '핫딜 수집·게시를 하지 않는다'를 남김. 온누리 가맹점 검색 등 pay/ 나머지 기능과 카드 이벤트 광고 필터의 '핫딜' 키워드는 유지. 열린 핫딜 PR #572는 닫음. 병합된 ai/chatgpt/data-*-grok-h* 원격 브랜치 정리.",
       "queueKeys": []
+    },
+    {
+      "at": "2026-12-02T23:09:32+09:00",
+      "kind": "retire",
+      "pr": 778,
+      "summary": "Mr. Deal 전체 폐지(핫딜·온누리·브랜드·상품권 일정, Ahn 2026-12-02 23:06). pay/·tools/pay/·pay 전용 JS/CSS·pay-db-check 워크플로·deploy 단계·사이트 전환 메뉴/404/README 링크 삭제. 규칙서(AGENTS·data-update·README·agent_sync 역할표·hot-deals.md 폐지 안내)에 전체 폐지 반영, '온누리 유지' 문구 제거. 카드 이벤트 광고 필터 '핫딜' 키워드는 유지.",
+      "queueKeys": []
     }
   ],
   "skipped": [
@@ -288,7 +295,7 @@
       "target": "퀘이사존 지름 RSS",
       "status": "resolved",
       "reason": "공식으로 보이는 RSS 주소가 Cloudflare 보안 확인 403. 우회하지 않음",
-      "retry": "핫딜알림은 2026-12-02 Ahn 결정으로 폐지되어 재수집하지 않음(#775). 온누리 등 pay/ 나머지 기능은 유지.",
+      "retry": "Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).",
       "ref": "https://github.com/uio412-source/my-website/pull/775"
     },
     {
@@ -296,7 +303,7 @@
       "target": "클리앙 알뜰구매 공식 RSS",
       "status": "resolved",
       "reason": "공식으로 보이는 /service/rss, /service/rss/jirum, /service/board/jirum/rss가 404·400. 제3자 RSS 생성기는 쓰지 않음",
-      "retry": "핫딜알림은 2026-12-02 Ahn 결정으로 폐지되어 재수집하지 않음(#775). 온누리 등 pay/ 나머지 기능은 유지.",
+      "retry": "Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).",
       "ref": "https://github.com/uio412-source/my-website/pull/775"
     },
     {
@@ -304,7 +311,7 @@
       "target": "쿨앤조이 지름 RSS",
       "status": "resolved",
       "reason": "RSS는 HTTP 200이지만 robots.txt가 User-agent: * Disallow: / 이라 일반 수집기가 쓸 수 없다",
-      "retry": "핫딜알림은 2026-12-02 Ahn 결정으로 폐지되어 재수집하지 않음(#775). 온누리 등 pay/ 나머지 기능은 유지.",
+      "retry": "Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).",
       "ref": "https://github.com/uio412-source/my-website/pull/775"
     },
     {
@@ -312,7 +319,7 @@
       "target": "G마켓 상품 페이지 최종가 확인(쿤룬 L5 등)",
       "status": "resolved",
       "reason": "item.gmarket.co.kr 상품 페이지가 curl 403이라 뽐뿌에 올라온 전자기기 후보의 공식 최종가(카드·쿠폰 차감 전후)를 확인하지 못함",
-      "retry": "핫딜알림은 2026-12-02 Ahn 결정으로 폐지되어 재수집하지 않음(#775). 온누리 등 pay/ 나머지 기능은 유지.",
+      "retry": "Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).",
       "ref": "https://github.com/uio412-source/my-website/pull/775"
     },
     {
@@ -320,7 +327,7 @@
       "target": "에펨코리아 핫딜",
       "status": "resolved",
       "reason": "HTML·RSS 모두 HTTP 430(에펨코리아 보안 시스템). 원글 permalink를 공식 출처로 확인하지 못함",
-      "retry": "핫딜알림은 2026-12-02 Ahn 결정으로 폐지되어 재수집하지 않음(#775). 온누리 등 pay/ 나머지 기능은 유지.",
+      "retry": "Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).",
       "ref": "https://github.com/uio412-source/my-website/pull/775"
     },
     {
@@ -328,7 +335,7 @@
       "target": "뽐뿌 핫딜 게시판 HTML(zboard/view.php·목록)",
       "status": "resolved",
       "reason": "HTML은 nginx 403. 공개 RSS(rss.php?id=ppomppu·ppomppu4)는 열림. 국내판 최근 15건은 식품·생활용품 위주였고, 해외판은 미국 주소·배대지·VPN 전제가 많아 제외. G마켓 전자기기 후보는 판매처 페이지가 403이라 최종가를 확인하지 못해 보류",
-      "retry": "핫딜알림은 2026-12-02 Ahn 결정으로 폐지되어 재수집하지 않음(#775). 온누리 등 pay/ 나머지 기능은 유지.",
+      "retry": "Mr. Deal은 2026-12-02 Ahn 결정으로 전체 폐지되어 재수집하지 않음(#775·#778).",
       "ref": "https://github.com/uio412-source/my-website/pull/775"
     },
     {
