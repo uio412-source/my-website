@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T23:10:51+09:00",
+  "generatedAt": "2026-12-03T07:20:12+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -4248,13 +4248,23 @@
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
       "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-      "updatedAt": "2026-12-02T23:09:32+09:00",
-      "lock": null,
+      "updatedAt": "2026-12-03T07:30:00+09:00",
+      "lock": {
+        "areas": [
+          "paymorevent/data/picking-review.json(삼성 카드만)",
+          "docs/samsung-audit-2026-12-03.md",
+          "data/inbox/card-events/*-grok.json",
+          "data/inbox/card-terms/2026-12-03-*-grok.json"
+        ],
+        "branch": "ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok",
+        "since": "2026-12-03T07:30:00+09:00",
+        "note": "평일 7시 점검·삼성카드 전수 대조"
+      },
       "lastMergedPR": {
-        "number": 775,
-        "title": "chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026-12-02)",
-        "mergedAt": "2026-12-02T14:01:53Z",
-        "mergedAtKST": "2026-12-02 23:01"
+        "number": 778,
+        "title": "chore: Mr. Deal 전체 폐지 — 온누리·브랜드·상품권 일정 (Ahn 2026-12-02)",
+        "mergedAt": "2026-12-02T14:11:43Z",
+        "mergedAtKST": "2026-12-02 23:11"
       },
       "runs": [
         {
@@ -4545,17 +4555,33 @@
       "openIssues": 50
     }
   },
-  "locks": [],
+  "locks": [
+    {
+      "agent": "Grok",
+      "areas": [
+        "paymorevent/data/picking-review.json(삼성 카드만)",
+        "docs/samsung-audit-2026-12-03.md",
+        "data/inbox/card-events/*-grok.json",
+        "data/inbox/card-terms/2026-12-03-*-grok.json"
+      ],
+      "branch": "ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok",
+      "pr": null,
+      "since": "2026-12-03 07:30",
+      "sinceRaw": "2026-12-03T07:30:00+09:00",
+      "ageHours": -0.2,
+      "note": "평일 7시 점검·삼성카드 전수 대조"
+    }
+  ],
   "openPRs": [
     {
-      "number": 778,
-      "title": "chore: Mr. Deal 전체 폐지 — 온누리·브랜드·상품권 일정 (Ahn 2026-12-02)",
-      "agent": "Grok",
-      "branch": "ai/grok/retire-mr-deal-all-2026-12-02",
-      "createdAtKST": "2026-12-02 23:08",
-      "area": "26파일 · pay/ 5 · assets/ 4 · docs/ 4 외 7곳",
-      "url": "https://github.com/uio412-source/my-website/pull/778",
-      "draft": false
+      "number": 779,
+      "title": "data: 수집 2026-12-03 (Claude · 상품설명서 8종)",
+      "agent": "Claude",
+      "branch": "ai/claude/data-2026-12-03",
+      "createdAtKST": "2026-12-03 05:00",
+      "area": "5파일 · data/ 3 · data/inbox/card-terms 1 · docs/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/779",
+      "draft": true
     },
     {
       "number": 734,
@@ -4679,6 +4705,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 778,
+      "title": "chore: Mr. Deal 전체 폐지 — 온누리·브랜드·상품권 일정 (Ahn 2026-12-02)",
+      "agent": "Grok",
+      "branch": "ai/grok/retire-mr-deal-all-2026-12-02",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T14:11:43Z",
+      "mergedAtKST": "2026-12-02 23:11",
+      "createdAt": "2026-12-02T14:08:16Z",
+      "createdAtKST": "2026-12-02 23:08",
+      "area": "26파일 · pay/ 5 · assets/ 4 · docs/ 4 외 7곳",
+      "files": 26,
+      "url": "https://github.com/uio412-source/my-website/pull/778"
+    },
     {
       "number": 777,
       "title": "chore(agent): Pickle 검수 기록 수치 정정 (A13 54→36·A15 1→0)",
@@ -5210,20 +5250,6 @@
       "area": "8파일 · paymorevent/ 3 · docs/ 2 · tools/data 2 외 1곳",
       "files": 8,
       "url": "https://github.com/uio412-source/my-website/pull/740"
-    },
-    {
-      "number": 739,
-      "title": "피킹률: 쿠폰형 % 할인·현장할인형 제외 + 카카오뱅크 롯데 터치카드 부가카드 정리",
-      "agent": "Grok",
-      "branch": "ai/grok/picking-coupon-onsite",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T08:11:05Z",
-      "mergedAtKST": "2026-12-01 17:11",
-      "createdAt": "2026-12-01T08:09:39Z",
-      "createdAtKST": "2026-12-01 17:09",
-      "area": "15파일 · tools/data 5 · paymorevent/ 4 · docs/ 3 외 2곳",
-      "files": 15,
-      "url": "https://github.com/uio412-source/my-website/pull/739"
     }
   ],
   "queue": {
