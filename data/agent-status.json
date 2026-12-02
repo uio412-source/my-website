@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T05:01:31+09:00",
+  "generatedAt": "2026-12-03T07:24:10+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -4269,13 +4269,23 @@
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
       "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
-      "updatedAt": "2026-12-02T23:09:32+09:00",
-      "lock": null,
+      "updatedAt": "2026-12-03T07:30:00+09:00",
+      "lock": {
+        "areas": [
+          "paymorevent/data/picking-review.json(삼성 카드만)",
+          "docs/samsung-audit-2026-12-03.md",
+          "data/inbox/card-events/*-grok.json",
+          "data/inbox/card-terms/2026-12-03-*-grok.json"
+        ],
+        "branch": "ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok",
+        "since": "2026-12-03T07:30:00+09:00",
+        "note": "평일 7시 점검·삼성카드 전수 대조"
+      },
       "lastMergedPR": {
-        "number": 778,
-        "title": "chore: Mr. Deal 전체 폐지 — 온누리·브랜드·상품권 일정 (Ahn 2026-12-02)",
-        "mergedAt": "2026-12-02T14:11:43Z",
-        "mergedAtKST": "2026-12-02 23:11"
+        "number": 780,
+        "title": "chore(agent): Grok 2026-12-03 작업 잠금 (삼성 전수 대조·일일 수집)",
+        "mergedAt": "2026-12-02T22:22:39Z",
+        "mergedAtKST": "2026-12-03 07:22"
       },
       "runs": [
         {
@@ -4566,7 +4576,23 @@
       "openIssues": 50
     }
   },
-  "locks": [],
+  "locks": [
+    {
+      "agent": "Grok",
+      "areas": [
+        "paymorevent/data/picking-review.json(삼성 카드만)",
+        "docs/samsung-audit-2026-12-03.md",
+        "data/inbox/card-events/*-grok.json",
+        "data/inbox/card-terms/2026-12-03-*-grok.json"
+      ],
+      "branch": "ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok",
+      "pr": null,
+      "since": "2026-12-03 07:30",
+      "sinceRaw": "2026-12-03T07:30:00+09:00",
+      "ageHours": -0.1,
+      "note": "평일 7시 점검·삼성카드 전수 대조"
+    }
+  ],
   "openPRs": [
     {
       "number": 779,
@@ -4700,6 +4726,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 780,
+      "title": "chore(agent): Grok 2026-12-03 작업 잠금 (삼성 전수 대조·일일 수집)",
+      "agent": "Grok",
+      "branch": "ai/grok/lock-2026-12-03",
+      "state": "MERGED",
+      "mergedAt": "2026-12-02T22:22:39Z",
+      "mergedAtKST": "2026-12-03 07:22",
+      "createdAt": "2026-12-02T22:20:23Z",
+      "createdAtKST": "2026-12-03 07:20",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/780"
+    },
     {
       "number": 778,
       "title": "chore: Mr. Deal 전체 폐지 — 온누리·브랜드·상품권 일정 (Ahn 2026-12-02)",
@@ -5231,20 +5271,6 @@
       "area": "12파일 · paymorevent/ 4 · docs/ 3 · data/ 2 외 2곳",
       "files": 12,
       "url": "https://github.com/uio412-source/my-website/pull/741"
-    },
-    {
-      "number": 740,
-      "title": "fix(cards): 독립 검수로 NH zgm living·CLUB SK 피킹률 정정",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/grok-cross-review-1201",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T08:17:36Z",
-      "mergedAtKST": "2026-12-01 17:17",
-      "createdAt": "2026-12-01T08:15:01Z",
-      "createdAtKST": "2026-12-01 17:15",
-      "area": "8파일 · paymorevent/ 3 · docs/ 2 · tools/data 2 외 1곳",
-      "files": 8,
-      "url": "https://github.com/uio412-source/my-website/pull/740"
     }
   ],
   "queue": {
