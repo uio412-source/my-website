@@ -169,6 +169,70 @@ class HotDealValidationTests(unittest.TestCase):
         self.assertTrue(validate(game, collector="steam"))
         self.assertEqual(publish(unverified, game), live)
 
+    def test_console_titles_humble_and_board_tags(self):
+        games = [
+            "[쿠팡] 닌텐도 에이스컴뱃7 35500원",
+            "에이스컴백7",
+            "[험블] 험블 초이스 12월 (14.99달러)",
+            "Humble Choice December",
+            "Humble Bundle",
+            "[그린맨게이밍]레드데드리뎀션2 일반판(락스타버전재입고)/14,700원",
+            "레드 데드 리뎀션 2",
+            "파이널판타지 리버스",
+            "[스위치] 파이널판타지 리버스",
+            "마리오3D월드",
+            "슈퍼 마리오 3D 월드 + 퓨리 월드",
+            "[다이렉트게임] 그랑블루 판타지 리링크 - 엔드리스 라그나로크 39,800원",
+            "[다이렉트게임즈]그랑블루 판타지 리링크 엔드리스 라그나로크 12월 특가 프로모션",
+            "Nintendo Switch Online 12개월",
+            "PS Plus 3개월",
+            "Xbox Game Pass Ultimate",
+            "[스팀] 니어: 오토마타 할인 (17,920원)",
+            "[픽셀드림즈] 스위치 하늘의 궤적 the 1st 69,800원",
+        ]
+        for title in games:
+            with self.subTest(title=title):
+                self.assertTrue(hot_deals.is_game_deal(title), title)
+        self.assertTrue(hot_deals.is_game_deal(
+            "그랑블루 판타지 리링크",
+            url="https://www.greenmangaming.com/games/granblue",
+        ))
+        self.assertTrue(hot_deals.is_game_deal(
+            "December Choice",
+            url="https://www.humblebundle.com/membership/december",
+        ))
+        # 루리웹 분류 태그만으로도 소프트웨어는 제외, 하드웨어는 유지
+        self.assertTrue(hot_deals.is_game_deal(
+            "[쿠팡] 닌텐도 에이스컴뱃7 35500원", tags=["게임S/W"]))
+        self.assertTrue(hot_deals.is_game_deal(
+            "[그린맨게이밍]레드데드리뎀션2 일반판/14,700원", tags=["게임S/W"]))
+        self.assertFalse(hot_deals.is_game_deal(
+            "[컬리] 닌텐도 스위치 2 본체 (698,000원)", tags=["게임H/W"]))
+        self.assertFalse(hot_deals.is_game_deal(
+            "[네이버] PXN 모든휠/MOZA R5 심매직에보/용 PS5컨터버[49800원]",
+            tags=["게임H/W"],
+        ))
+        self.assertFalse(hot_deals.is_game_deal("닌텐도 스위치 본체"))
+        self.assertFalse(hot_deals.is_game_deal("[롯데마트] 닌텐도 스위치2 (708,000원)"))
+        self.assertFalse(hot_deals.is_game_deal("스팀덱 OLED"))
+        self.assertFalse(hot_deals.is_game_deal("듀얼센스 컨트롤러"))
+        self.assertFalse(hot_deals.is_game_deal("스위치 조이콘"))
+        self.assertFalse(hot_deals.is_game_deal(
+            "Nintendo Joy-Con Controllers for Nintendo Switch Consoles (R) (Neon Red) $31.95"))
+        self.assertFalse(hot_deals.is_game_deal(
+            "PDP Afterglow Wave Wireless RGB Full Motion Gaming Controller for Switch (White) $25",
+            "Amazon.com has PDP Afterglow Wave Wireless RGB Gaming Controller for Nintendo Switch 2",
+        ))
+        # 보드게임·식품은 게임이 아니다. 루리웹 게임S/W 오분류는 용량·입수 표기로 보정한다.
+        self.assertFalse(hot_deals.is_game_deal("[ㅎㅅㅎ] 냥냥골목 보드게임 텀블벅 펀딩", tags=["취미용품"]))
+        self.assertFalse(hot_deals.is_game_deal(
+            "[네이버] 멤버십 농심 신라면 선물용 120g 20입 (11,950원/무료)",
+            tags=["게임S/W"],
+        ))
+        self.assertFalse(hot_deals.is_game_deal("갤럭시 버즈 예제"))
+        # 게임H/W로 잘못 올라온 구독·타이틀은 제목으로 다시 제외
+        self.assertTrue(hot_deals.is_game_deal("[험블] 험블 초이스 12월 (14.99달러)", tags=["게임H/W"]))
+
 
 if __name__ == "__main__":
     unittest.main()
