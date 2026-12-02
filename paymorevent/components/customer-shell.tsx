@@ -34,7 +34,7 @@ const SITES = [
   {id: 'cards', name: 'Cards & Pay', desc: '카드상품 · 이벤트 · 내 혜택', href: () => sitePath()},
   {id: 'hotels', name: 'Hotels', desc: '호텔 지도 · 등급표 · 이벤트 · 발레파킹', href: () => sitePath('../hotels/')},
   {id: 'travel', name: 'Travel', desc: '해외여행 혜택 · 여행지 · 여행준비', href: () => sitePath('../travel/')},
-  {id: 'pay', name: 'Deal', desc: '온누리 · 핫딜알림', href: () => sitePath('../pay/')},
+  {id: 'pay', name: 'Deal', desc: '온누리 가맹점', href: () => sitePath('../pay/')},
 ] as const;
 
 function SiteSwitch() {
