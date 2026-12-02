@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T08:00:27+09:00",
+  "generatedAt": "2026-12-02T10:24:44+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -473,7 +473,7 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-02T04:25:00+09:00",
+      "updatedAt": "2026-12-02T10:26:00+09:00",
       "lock": null,
       "lastMergedPR": {
         "number": 752,
@@ -482,6 +482,21 @@
         "mergedAtKST": "2026-12-02 02:44"
       },
       "runs": [
+        {
+          "at": "2026-12-02T10:26:00+09:00",
+          "kind": "fix",
+          "pr": 761,
+          "summary": "GitHub Pages 빌드 실패(07:47~08:15 KST, run 46768038641 등 5회) 원인 수정 — #755가 shinhan-201711100001(다이소 신한카드) cardOverrides로 배분 계획 라벨을 '전월 30만원 구간 · 공식 한도표 수작업 배분'으로 바꾸면서 #731의 plans 메모(옛 라벨 '전월 30만원 · 혜택 영역 한도 배분', 5% 초과 근거 6.00%)가 가리킬 계획이 없어져 빌드 가드가 예외. 옛 메모 1건 삭제(새 계획 3.00%로 5% 미만이라 근거 메모 불필요, 계산 근거는 docs/shinhan-audit-2026-12-02.md). plans 38건·rules·cardOverrides·termsExclusions 전수 대조 — 남은 불일치는 모델이 없어진 롯데 LOCA X 4장 termsExclusions 5건(동작 없음, 빌드 무관). npm run build·unittest 72건 통과.",
+          "picking": {
+            "card": "shinhan-201711100001",
+            "rates": [
+              3.0,
+              2.5,
+              1.95
+            ],
+            "check": "python3 tools/data/picking_audit.py — A3 5% 초과에서 제외"
+          }
+        },
         {
           "at": "2026-12-02T02:35:00+09:00",
           "kind": "brand-services",
@@ -4223,9 +4238,9 @@
       "updatedAt": "2026-12-02T08:00:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 759,
-        "title": "fix(cards): 신한 Ahn 결정 반영 — 아모레퍼시픽·Tmoney·B.Big 피킹률",
-        "mergedAt": "2026-12-01T23:00:00Z",
+        "number": 760,
+        "title": "chore(agent): Grok 2026-12-02 신한 Ahn 결정 반영 기록, 잠금 해제",
+        "mergedAt": "2026-12-01T23:00:51Z",
         "mergedAtKST": "2026-12-02 08:00"
       },
       "runs": [
@@ -4506,6 +4521,16 @@
   "locks": [],
   "openPRs": [
     {
+      "number": 761,
+      "title": "fix(picking): 배포 빌드를 멈춘 신한 다이소 옛 배분 계획 메모 정리",
+      "agent": "Pickle",
+      "branch": "ai/pickle/deploy-fix-picking-review",
+      "createdAtKST": "2026-12-02 10:24",
+      "area": "1파일 · paymorevent/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/761",
+      "draft": false
+    },
+    {
       "number": 734,
       "title": "fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정",
       "agent": "ChatGPT",
@@ -4637,6 +4662,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 760,
+      "title": "chore(agent): Grok 2026-12-02 신한 Ahn 결정 반영 기록, 잠금 해제",
+      "agent": "Grok",
+      "branch": "ai/grok/shinhan-decisions-wrapup-2026-12-02",
+      "state": "MERGED",
+      "mergedAt": "2026-12-01T23:00:51Z",
+      "mergedAtKST": "2026-12-02 08:00",
+      "createdAt": "2026-12-01T23:00:40Z",
+      "createdAtKST": "2026-12-02 08:00",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/760"
+    },
     {
       "number": 759,
       "title": "fix(cards): 신한 Ahn 결정 반영 — 아모레퍼시픽·Tmoney·B.Big 피킹률",
@@ -5154,34 +5193,6 @@
       "area": "11파일 · docs/ 4 · tools/data 3 · data/ 2 외 2곳",
       "files": 11,
       "url": "https://github.com/uio412-source/my-website/pull/722"
-    },
-    {
-      "number": 721,
-      "title": "fix(cards): BC TOP가맹점 공통 적립을 카드 혜택·피킹률에서 제외 (The Gallery Card 10%→3.34%) + A10",
-      "agent": "Pickle",
-      "branch": "ai/pickle/top-partner-1201",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T23:41:17Z",
-      "mergedAtKST": "2026-12-01 08:41",
-      "createdAt": "2026-11-30T23:40:17Z",
-      "createdAtKST": "2026-12-01 08:40",
-      "area": "10파일 · paymorevent/ 4 · docs/ 3 · tools/data 2 외 1곳",
-      "files": 10,
-      "url": "https://github.com/uio412-source/my-website/pull/721"
-    },
-    {
-      "number": 720,
-      "title": "chore(sync): A9 실적 구간 한도 수정 기록 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/sync-1201c",
-      "state": "MERGED",
-      "mergedAt": "2026-11-30T23:34:44Z",
-      "mergedAtKST": "2026-12-01 08:34",
-      "createdAt": "2026-11-30T23:34:05Z",
-      "createdAtKST": "2026-12-01 08:34",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/720"
     }
   ],
   "queue": {

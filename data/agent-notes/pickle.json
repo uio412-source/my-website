@@ -1,9 +1,24 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-02T04:25:00+09:00",
+ "updatedAt": "2026-12-02T10:26:00+09:00",
  "lock": null,
  "runs": [
+  {
+   "at": "2026-12-02T10:26:00+09:00",
+   "kind": "fix",
+   "pr": 761,
+   "summary": "GitHub Pages 빌드 실패(07:47~08:15 KST, run 46768038641 등 5회) 원인 수정 — #755가 shinhan-201711100001(다이소 신한카드) cardOverrides로 배분 계획 라벨을 '전월 30만원 구간 · 공식 한도표 수작업 배분'으로 바꾸면서 #731의 plans 메모(옛 라벨 '전월 30만원 · 혜택 영역 한도 배분', 5% 초과 근거 6.00%)가 가리킬 계획이 없어져 빌드 가드가 예외. 옛 메모 1건 삭제(새 계획 3.00%로 5% 미만이라 근거 메모 불필요, 계산 근거는 docs/shinhan-audit-2026-12-02.md). plans 38건·rules·cardOverrides·termsExclusions 전수 대조 — 남은 불일치는 모델이 없어진 롯데 LOCA X 4장 termsExclusions 5건(동작 없음, 빌드 무관). npm run build·unittest 72건 통과.",
+   "picking": {
+    "card": "shinhan-201711100001",
+    "rates": [
+     3.0,
+     2.5,
+     1.95
+    ],
+    "check": "python3 tools/data/picking_audit.py — A3 5% 초과에서 제외"
+   }
+  },
   {
    "at": "2026-12-02T02:35:00+09:00",
    "kind": "brand-services",
