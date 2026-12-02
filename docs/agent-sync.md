@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-02 23:10 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-03 05:00 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-02 23:10 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#778](https://github.com/uio412-source/my-website/pull/778) | Grok | chore: Mr. Deal 전체 폐지 — 온누리·브랜드·상품권 일정 (Ahn 2026-12-02) | 2026-12-02 23:11 | 26파일 · pay/ 5 · assets/ 4 · docs/ 4 외 7곳 | 머지 |
 | [#777](https://github.com/uio412-source/my-website/pull/777) | Pickle | chore(agent): Pickle 검수 기록 수치 정정 (A13 54→36·A15 1→0) | 2026-12-02 23:09 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#775](https://github.com/uio412-source/my-website/pull/775) | Grok | chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026-12-02) | 2026-12-02 23:01 | 47파일 · data/inbox/hot-deals 24 · tools/data 8 ·… | 머지 |
 | [#776](https://github.com/uio412-source/my-website/pull/776) | Pickle | chore(agent): Pickle 2026-12-02 카드 100건 검수 기록·잠금 해제 | 2026-12-02 23:00 | 3파일 · data/ 2 · docs/ 1 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-02 23:10 KST · `python tools/data/agent_sync.py` · 기�
 | [#757](https://github.com/uio412-source/my-website/pull/757) | Grok | chore(agent): Grok 2026-12-02 기록·잠금 해제 | 2026-12-02 07:47 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#755](https://github.com/uio412-source/my-website/pull/755) | Grok | fix(cards): 신한 전수 대조 — 통합할인한도 누락 피킹률 14장 정정 | 2026-12-02 07:44 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
 | [#754](https://github.com/uio412-source/my-website/pull/754) | Grok | chore(agent): Grok 2026-12-02 작업 잠금 (신한 전수 대조·일일 수집) | 2026-12-02 07:22 | 3파일 · data/ 2 · docs/ 1 | 머지 |
-| [#753](https://github.com/uio412-source/my-website/pull/753) | ChatGPT | fix(cards): 신한 D-day·MG 라이프핏 공식 통합 한도 반영 | 2026-12-02 07:12 | 3파일 · data/inbox/card-terms 2 · paymorevent/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -75,7 +75,6 @@ _지금 잠근 영역이 없습니다._
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#778](https://github.com/uio412-source/my-website/pull/778) | Grok | `ai/grok/retire-mr-deal-all-2026-1…` | 2026-12-02 23:08 | 26파일 · pay/ 5 · assets/ 4 · docs/ 4 외 7곳 | chore: Mr. Deal 전체 폐지 — 온누리·브랜드·상품권 일정 (Ahn 2026-… |
 | [#734](https://github.com/uio412-source/my-website/pull/734) | ChatGPT | `ai/chatgpt/fix-issuance-december-…` | 2026-12-01 16:01 | 7파일 · paymorevent/ 5 · tools/data 2 | fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
 | [#688](https://github.com/uio412-source/my-website/pull/688) | ChatGPT | `ai/chatgpt/fix-generated-picking-…` | 2026-11-30 13:08 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호 |
@@ -89,28 +88,28 @@ _지금 잠근 영역이 없습니다._
 | [#277](https://github.com/uio412-source/my-website/pull/277) (초안) | Claude | `ai/claude/data-2026-11-28` | 2026-11-28 05:05 | 6파일 · data/ 3 · data/inbox/card-terms 2… | data: 수집 2026-11-28 (Claude · 상품설명서 7종) |
 | [#173](https://github.com/uio412-source/my-website/pull/173) | ChatGPT | `ai/chatgpt/fix-accor-meapac-booki…` | 2026-11-27 08:46 | 1파일 · hotels/ 1 | fix(hotels): 아코르 아태 세일 예약 마감 정정 |
 
-### 수집 대기열 (`data/collect-queue.json`, built 2026-12-02)
+### 수집 대기열 (`data/collect-queue.json`, built 2026-12-03)
 
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
 - **다음 시작점** — cards `kb-09084` · brandPrograms `shinhan-mastercard-titanium`
 - **남은 카드** 22 / 1463종 · **브랜드 프로그램** todo 24 · valet-only 1 / 88개 · **이벤트 출처** 한 번이라도 모은 곳 23 / 30곳
-- **최근 수집일** — card-terms 2026-12-01 · brand-services 2026-12-02 · card-events 2026-12-01 · hotel-events 2026-12-01 · travel-events 2026-11-30 · card-products 2026-12-01
+- **최근 수집일** — card-terms 2026-12-03 · brand-services 2026-12-02 · card-events 2026-12-02 · hotel-events 2026-12-01 · travel-events 2026-11-30 · card-products 2026-12-01
 
 ### 에이전트별 마지막 반영
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #753 fix(cards): 신한 D-day·MG 라이프핏 공식 통… | 2026-12-02 07:12 | 0건 |
-| Claude | `data/agent-notes/claude.json` | - | - | 18건 |
+| Claude | `data/agent-notes/claude.json` | - | - | 24건 |
 | Pickle | `data/agent-notes/pickle.json` | #777 chore(agent): Pickle 검수 기록 수치 정정 … | 2026-12-02 23:09 | 208건 |
-| Grok | `data/agent-notes/grok.json` | #775 chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026… | 2026-12-02 23:01 | 50건 |
+| Grok | `data/agent-notes/grok.json` | #778 chore: Mr. Deal 전체 폐지 — 온누리·브랜드·상… | 2026-12-02 23:11 | 50건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 252건
+### 다시 볼 것 (open) — 258건
 
 - **2026-12-02 · Pickle · A14 잔여 5건 — samsung-abp1689·woori-102861·mg-104064·woori-500102·shinhan-201910140001**
   - 사유: 통합 한도 이름(shared)만 있고 금액(cap·limits)이 정리본에 없어 그룹만 묶으면 계산이 0이 됨. 자동 계획이 예산의 3~7배 결제를 가정(1.33·0.75·4.17·3.75·4.17%). docs/picking-audit-2026-12-02.md
@@ -476,6 +475,9 @@ _지금 잠근 영역이 없습니다._
 - **- · Claude · Claude 세션 WebFetch — 우리카드·현대카드·롯데카드 상품설명서**
   - 사유: pc.wooricard.com PDF·상세는 오류 페이지/메인 화면만 옴, hyundaicard.com·image.lottecard.co.kr은 robots.txt 읽기 실패로 WebFetch 거부(셸은 허용 목록 밖). shinhancard.com 상세 페이지는 읽힘(연회비 칸은 JS 자리표시자)
   - 재시도: 우리·현대·롯데는 브라우저가 있는 에이전트(Pickle)가 맡기. Claude는 신한 상세 페이지부터
+- **- · Claude · NH농협·삼성카드 가족 변형(ON PLATINUM·위 레아/테라 아시아나클럽·포인트, 올바른TRAVEL 중국특화, 올바른LIFE 할인형, 삼성 iD ALL(포인트)·iD STATION SK에너지/HD현대오일뱅크 등)**
+  - 사유: Claude 예약 실행의 WebFetch: card.nonghyup.com 상세는 검색 결과에 안 나와 권한 요청 시간 초과(PROVENANCE_REQUIRED), samsungcard.com은 robots 거부. 셸은 카드사 접속 불가
+  - 재시도: 브라우저가 있는 에이전트가 상세 페이지·상품안내 PDF(card.nonghyup.com/file/ebank/product/info/<WRS_TUP_C>.pdf)로
 - **- · Claude · hana-16773 에너지 더블 카드 — 일상생활 SK주유소·파리바게뜨/뚜레쥬르·버스/지하철**
   - 사유: 상세 페이지 표에서 세 줄의 할인율·실적 칸이 비어 있음(대형마트 줄에만 5%·40만원). 병합 칸일 가능성이 있으나 페이지로 확정 못 해 세 줄은 뺌(월 한도는 각 5천원)
   - 재시도: 상품설명서 PDF나 하나카드 앱 상세에서 할인율 확인 후 세 줄 추가
@@ -512,12 +514,27 @@ _지금 잠근 영역이 없습니다._
 - **- · Claude · shinhan-201507300001 The CLASSIC+ · shinhan-202408120002 The Premium PET · shinhan-202404220001 AK PLAZA Plus · shinhan-201907220001 11번가 · shinhan-202309010001 CJ ONE 프리즘 · shinhan-202103160001 IKEA Family**
   - 사유: 공식 상세 페이지의 심의필이 2021~2024년(2024.10.24·2024.06.18·2024.04.24·2023.12.28·2023.08.11·2021.04.20)이라 '올해·작년 문서' 규칙 밖
   - 재시도: 신한 상세 페이지 하단 심의필이 2025년 이후로 바뀌면 같은 페이지에서 옮기기
+- **- · Claude · shinhan-202201070003 땡겨요 체크(라이더형) · shinhan-201704010001 신세계 신한카드 · shinhan-202502140001 Point Plan(산리오캐릭터즈)**
+  - 사유: 상세 페이지는 읽혔으나 여신금융협회 심의필이 2022-01-18·2017-03-29·2024-06-11(올해·작년 규칙 밖)
+  - 재시도: 새 판 심의필이 붙으면 같은 페이지에서
+- **- · Claude · shinhan-202407100001 신한카드 SOL트래블(신용, 1228373)**
+  - 사유: 공식 상세 주소가 '페이지를 찾을 수 없습니다'(HTTP 200 오류 페이지). 발급 중단 공지는 못 봄
+  - 재시도: 신한카드 상품공시실·판매 중단 목록에서 확인해 card-products discontinued로(공지 주소 필수)
+- **- · Claude · shinhan-202407220001·202407220002·202411280001·202411280002·202504080001·202411280004 (K-패스 신한카드 지역 패스 6종)**
+  - 사유: 공식 페이지 이름이 '신한 모두의카드(이응패스)'처럼 바뀜(페이지에 'K-패스 신한카드가 신한 모두의카드로 바뀌었다' 안내). 정리본은 공식 이름으로 넣어서 카드 DB 이름(K-패스 신한카드(…))과 달라 card-terms.mjs가 안 붙임. 머리 카드 K-패스 신한카드·체크(Pickle 정리본)는 DB 이름으로 적혀 있고 전월실적 0·한도 없음(실제는 30만원·통합 7천/1.5만)
+  - 재시도: 롯데 결정3(K-패스엔로카→모두의카드엔로카)처럼 카드 DB 이름을 '신한 모두의카드…'로 바꾸고 옛 이름은 searchAliases — 그러면 바로 붙음. 머리 카드 2장 정리본도 같이 다시 옮기기
 - **- · Claude · shinhan-202501310002 Point Plan 체크(SOL 모임) · shinhan-202609080001 FOCUS 신한카드 체크**
   - 사유: SOL 모임은 준법감시 심의필 2024.06.10(올해·작년 규칙 밖). FOCUS는 외국인 전용 체크카드인데 WebFetch 요약에서 심의필 날짜를 못 읽음
   - 재시도: SOL 모임은 새 판이 나오면, FOCUS는 상세 페이지 하단 심의필을 짧은 질문으로 다시 읽기
 - **- · Claude · tools/data/inbox.py card-terms cardId 규칙**
   - 사유: ID 정규식이 소문자만 받아 대문자가 든 카드 DB id(lotte-P14715-A14715, kj-CDR…)를 cardId에 못 넣음 → cardId null + queueKey로 둠(머지는 이름으로 연결됨)
   - 재시도: check_card_terms에서 cardId만 카드 DB id 형식(대소문자)을 허용하도록 고치기
+- **- · Claude · 가족 변형 카드 95장 — card-terms 없음(queue.py가 familyName으로 묶어 대기열에 안 올림)**
+  - 사유: card-terms.mjs는 정확한 카드 id로만 붙여서 디자인 변형(틴업 하츄핑 등)·혜택이 다른 변형(할인형/포인트형, 아시아나/스카이패스 등) 상세 화면에는 정리본이 없음. 신한 37·현대 16·NH 13·KB 12·삼성 6 등
+  - 재시도: 코드: 디자인 변형은 같은 family 머리 카드 정리본을 빌려 쓰기(혜택이 같을 때만). 데이터: 혜택이 다른 변형은 queue.py가 따로 올리게
+- **- · Claude · 대기열 card todo 22장(kb-09084·internet-1/3/4/5/6·hana-16798·lotte 2·suhyup 4·post-600107330301·jb-debit 9)**
+  - 사유: 4장 사유(부가서비스 없음·기간 프로모션뿐·상품설명서 미공시·상세 리다이렉트·심의필 없음·접속 실패) 그대로이고 적힌 재시도 조건(새 판 게시·프로모션 종료 등)이 아직 안 됨 — Grok 12-02 확인과 같아 이번엔 다시 열지 않음. 사실상 대기열 소진
+  - 재시도: 조건이 풀리면(2027-01 카카오뱅크 모임 프로모션 종료, 토스·전북 상품설명서 공시) 다시. 그 전에는 매일 수집이 가족 변형·오래된 정리본 갱신 쪽으로 가야 함(HJ 결정 필요)
 - **- · Claude · 머니트리카드(갤럭시아머니트리) · 토스 유스카드 · 카카오뱅크 mini카드 · 와이어바알리 카드**
   - 사유: 머니트리는 공식 페이지에 상시 혜택 수치가 없고, 토스 유스·카카오뱅크 mini는 상시 혜택이 없는 10대 선불카드, 와이어바알리는 공식 카드 안내를 못 찾음
   - 재시도: 공식 혜택 안내가 생기면 같은 방식(prepaid)으로 추가

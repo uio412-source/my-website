@@ -1,9 +1,30 @@
 {
   "agent": "Claude",
   "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
-  "updatedAt": "2026-11-28T23:20:00+09:00",
+  "updatedAt": "2026-12-03T05:20:00+09:00",
   "lock": null,
   "runs": [
+    {
+      "at": "2026-12-03T05:20:00+09:00",
+      "kind": "collect",
+      "pr": null,
+      "summary": "card-terms 신한카드 8종(대기열 밖 가족 변형 카드) — 대기열 todo 22장이 모두 4장 막힘 사유 그대로라, 카드 DB에는 있지만 queue.py가 familyName으로 묶어 대기열에 안 올린 변형 중 정리본이 없는 카드를 골라 shinhancard.com 상세(WebFetch)로 옮김. 신한 모두의카드(이응패스)·(이응패스) 체크·(경남패스)·(경남패스) 체크·(인천 i-패스)·(The 경기패스) 체크, Point Plan(서울시다둥이행복카드)·체크(서울시다둥이행복카드). 통합할인한도(신용 30만 7천/60만 1.5만, 체크 간편결제·생활 20만 2천/50만 5천·대중교통 별도)와 Point Plan 건당 구간 적립·통합 적립 한도·횟수 한도를 줄마다 옮김. 연회비는 페이지 칸이 자리표시자라 카드 DB annualFeeText. 모두의카드 6종은 공식 이름이 'K-패스 신한카드'→'신한 모두의카드'로 바뀌어 카드 DB 이름과 달라 화면에는 아직 안 붙음(Point Plan 2종은 붙고 혜택 표도 정리본으로 그려짐, cover 1.0)",
+      "queueKeys": [
+        "shinhan-202407220001",
+        "shinhan-202407220002",
+        "shinhan-202411280001",
+        "shinhan-202411280002",
+        "shinhan-202504080001",
+        "shinhan-202411280004",
+        "shinhan-202501150001",
+        "shinhan-202502040001"
+      ],
+      "picking": {
+        "checked": 1579,
+        "newIssues": 0,
+        "note": "inbox.py merge 뒤 picking_audit 전수 — A1 6·A2 0·A3 30·A8~A11·A15·C1·C2 0 그대로, B1·B2만 +8(요율 모델 없는 새 정리본). spendBasis에 '교통카드 두 달 전' 문구를 넣으면 A12(전월 외 실적 기간)로 잘못 잡혀 뺐음. label-audit.mjs는 node_modules(vite)가 없어 못 돌림"
+      }
+    },
     {
       "at": "2026-11-28T23:20:00+09:00",
       "kind": "collect",
@@ -429,6 +450,48 @@
     }
   ],
   "skipped": [
+    {
+      "date": "2026-12-03",
+      "target": "대기열 card todo 22장(kb-09084·internet-1/3/4/5/6·hana-16798·lotte 2·suhyup 4·post-600107330301·jb-debit 9)",
+      "status": "open",
+      "reason": "4장 사유(부가서비스 없음·기간 프로모션뿐·상품설명서 미공시·상세 리다이렉트·심의필 없음·접속 실패) 그대로이고 적힌 재시도 조건(새 판 게시·프로모션 종료 등)이 아직 안 됨 — Grok 12-02 확인과 같아 이번엔 다시 열지 않음. 사실상 대기열 소진",
+      "retry": "조건이 풀리면(2027-01 카카오뱅크 모임 프로모션 종료, 토스·전북 상품설명서 공시) 다시. 그 전에는 매일 수집이 가족 변형·오래된 정리본 갱신 쪽으로 가야 함(HJ 결정 필요)"
+    },
+    {
+      "date": "2026-12-03",
+      "target": "shinhan-202407220001·202407220002·202411280001·202411280002·202504080001·202411280004 (K-패스 신한카드 지역 패스 6종)",
+      "status": "open",
+      "reason": "공식 페이지 이름이 '신한 모두의카드(이응패스)'처럼 바뀜(페이지에 'K-패스 신한카드가 신한 모두의카드로 바뀌었다' 안내). 정리본은 공식 이름으로 넣어서 카드 DB 이름(K-패스 신한카드(…))과 달라 card-terms.mjs가 안 붙임. 머리 카드 K-패스 신한카드·체크(Pickle 정리본)는 DB 이름으로 적혀 있고 전월실적 0·한도 없음(실제는 30만원·통합 7천/1.5만)",
+      "retry": "롯데 결정3(K-패스엔로카→모두의카드엔로카)처럼 카드 DB 이름을 '신한 모두의카드…'로 바꾸고 옛 이름은 searchAliases — 그러면 바로 붙음. 머리 카드 2장 정리본도 같이 다시 옮기기"
+    },
+    {
+      "date": "2026-12-03",
+      "target": "shinhan-202407100001 신한카드 SOL트래블(신용, 1228373)",
+      "status": "open",
+      "reason": "공식 상세 주소가 '페이지를 찾을 수 없습니다'(HTTP 200 오류 페이지). 발급 중단 공지는 못 봄",
+      "retry": "신한카드 상품공시실·판매 중단 목록에서 확인해 card-products discontinued로(공지 주소 필수)"
+    },
+    {
+      "date": "2026-12-03",
+      "target": "shinhan-202201070003 땡겨요 체크(라이더형) · shinhan-201704010001 신세계 신한카드 · shinhan-202502140001 Point Plan(산리오캐릭터즈)",
+      "status": "open",
+      "reason": "상세 페이지는 읽혔으나 여신금융협회 심의필이 2022-01-18·2017-03-29·2024-06-11(올해·작년 규칙 밖)",
+      "retry": "새 판 심의필이 붙으면 같은 페이지에서"
+    },
+    {
+      "date": "2026-12-03",
+      "target": "NH농협·삼성카드 가족 변형(ON PLATINUM·위 레아/테라 아시아나클럽·포인트, 올바른TRAVEL 중국특화, 올바른LIFE 할인형, 삼성 iD ALL(포인트)·iD STATION SK에너지/HD현대오일뱅크 등)",
+      "status": "open",
+      "reason": "Claude 예약 실행의 WebFetch: card.nonghyup.com 상세는 검색 결과에 안 나와 권한 요청 시간 초과(PROVENANCE_REQUIRED), samsungcard.com은 robots 거부. 셸은 카드사 접속 불가",
+      "retry": "브라우저가 있는 에이전트가 상세 페이지·상품안내 PDF(card.nonghyup.com/file/ebank/product/info/<WRS_TUP_C>.pdf)로"
+    },
+    {
+      "date": "2026-12-03",
+      "target": "가족 변형 카드 95장 — card-terms 없음(queue.py가 familyName으로 묶어 대기열에 안 올림)",
+      "status": "open",
+      "reason": "card-terms.mjs는 정확한 카드 id로만 붙여서 디자인 변형(틴업 하츄핑 등)·혜택이 다른 변형(할인형/포인트형, 아시아나/스카이패스 등) 상세 화면에는 정리본이 없음. 신한 37·현대 16·NH 13·KB 12·삼성 6 등",
+      "retry": "코드: 디자인 변형은 같은 family 머리 카드 정리본을 빌려 쓰기(혜택이 같을 때만). 데이터: 혜택이 다른 변형은 queue.py가 따로 올리게"
+    },
     {
       "date": "2026-11-28",
       "target": "hyundai-mmbfb·mmbes M F&B·E-seller, hyundai-xmbfb·xmbrt·xmbes X F&B·Retail·E-seller",
