@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T05:00:30+09:00",
+  "generatedAt": "2026-12-04T05:01:58+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -52,7 +52,7 @@
         {
           "at": "2026-12-04T05:00:00+09:00",
           "kind": "collect",
-          "pr": null,
+          "pr": 788,
           "summary": "card-terms 신한카드 9종(대기열 밖 가족 변형, 12-03 #779에 이어) — Hey Young 체크(먼작귀)·(포차코)·(청소년연맹 대학생 교사)·(청소년연맹 임직원), 나라사랑카드 체크(배틀그라운드 에디션), 처음 체크(마이멜로디), Deep Dream 체크(미니언즈), Pick I 체크 캐릭터형(한교동), 처음(ANNIVERSE). shinhancard.com 상세(WebFetch)에서 혜택을 줄마다 옮김: Hey Young 국내 통합 캐시백 한도(20만 5천/50만 1만/80만 2만/100만 3만)·해외 별도, 나라사랑 슈퍼쏠저(실적 무관)·Life 통합 한도 5구간·Special, Deep Dream 더해드림+챙겨드림 통합 한도, 처음(ANNIVERSE) 영역별 월 한도 4묶음. 연회비는 페이지 칸이 자리표시자라 카드 DB annualFeeText. 9종 모두 상세에 붙고 혜택 표가 정리본으로 그려짐(card-terms.mjs attach 확인)",
           "queueKeys": [
             "shinhan-202505210001",
@@ -4613,6 +4613,16 @@
   ],
   "openPRs": [
     {
+      "number": 788,
+      "title": "data: 수집 2026-12-04 (Claude · 상품설명서 9종)",
+      "agent": "Claude",
+      "branch": "ai/claude/data-2026-12-04",
+      "createdAtKST": "2026-12-04 05:01",
+      "area": "5파일 · data/ 3 · data/inbox/card-terms 1 · docs/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/788",
+      "draft": true
+    },
+    {
       "number": 779,
       "title": "data: 수집 2026-12-03 (Claude · 상품설명서 8종)",
       "agent": "Claude",
@@ -5275,20 +5285,6 @@
       "area": "1파일 · data/inbox/brand-services 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/749"
-    },
-    {
-      "number": 748,
-      "title": "fix(cards): 현장할인 피킹률 제외 경로 보강",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/onsite-picking-exclusion",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T13:48:21Z",
-      "mergedAtKST": "2026-12-01 22:48",
-      "createdAt": "2026-12-01T13:47:43Z",
-      "createdAtKST": "2026-12-01 22:47",
-      "area": "10파일 · paymorevent/ 6 · tools/data 3 · docs/ 1",
-      "files": 10,
-      "url": "https://github.com/uio412-source/my-website/pull/748"
     }
   ],
   "queue": {
