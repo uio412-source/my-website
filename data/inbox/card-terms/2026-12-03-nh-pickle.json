@@ -1,0 +1,125 @@
+{
+ "type": "card-terms",
+ "issuer": "NH농협카드",
+ "collectedAt": "2026-12-03",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "nh-90010476",
+   "queueKey": "nh-90010476",
+   "name": "zgm.일본여행중 카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010476&WRS_TUP_C=F10730",
+   "termsUrl": null,
+   "docDate": "2026-05-21",
+   "annualFee": [
+    {
+     "brand": "Local",
+     "amount": 23000
+    },
+    {
+     "brand": "JCB",
+     "amount": 25000
+    }
+   ],
+   "brands": [
+    "Local",
+    "JCB"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "상품권 및 기프트카드 구매(충전 포함)",
+    "대학등록금",
+    "제세공과금(국세·지방세·우체국 우편요금)",
+    "무이자할부 이용금액"
+   ],
+   "benefitExclusions": [
+    "상품권 및 기프트카드 구매(충전 포함)",
+    "대학등록금",
+    "제세공과금(국세·지방세·우체국 우편요금)",
+    "무이자할부 이용금액"
+   ],
+   "benefits": [
+    {
+     "label": "해외 적립",
+     "place": "해외 온·오프라인 가맹점",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": 30000,
+     "capScope": "월",
+     "conditions": [
+      "건당 1만원 이상",
+      "NH포인트 월 통합 3만 포인트",
+      "일본 오프라인 전매장 제외"
+     ],
+     "shared": "해외·국내 생활업종 월 통합 3만 포인트"
+    },
+    {
+     "label": "국내 적립",
+     "place": "항공·면세점·온라인쇼핑·백화점·마트",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": null,
+     "cap": 30000,
+     "capScope": "월",
+     "shared": "해외·국내 생활업종 월 통합 3만 포인트",
+     "conditions": [
+      "건당 1만원 이상",
+      "일본 오프라인 전매장 제외"
+     ]
+    },
+    {
+     "label": "기타 적립",
+     "place": "그 외 가맹점",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": null,
+     "shared": "해외·국내 생활업종 월 통합 3만 포인트"
+    },
+    {
+     "label": "일본 오프라인",
+     "place": "일본 오프라인 전매장",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "연",
+     "conditions": [
+      "NH포인트, 연간 10만 포인트 한도",
+      "국내외겸용(JCB) 발급·이용 시",
+      "해외·국내 생활업종 적립과 중복 불가"
+     ]
+    },
+    {
+     "label": "익스피디아",
+     "place": "익스피디아 전용 페이지 예약(쿠폰 NH09)",
+     "value": "9%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "객실 요금만 할인",
+      "NH농협카드 앱·웹·PC 전용 페이지 경유"
+     ]
+    },
+    {
+     "label": "공항 라운지",
+     "place": "국내·외 공항 라운지(더 라운지)",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 1회, 연 2회"
+    }
+   ]
+  }
+ ]
+}

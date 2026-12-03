@@ -1,0 +1,325 @@
+{
+ "type": "card-terms",
+ "issuer": "하나카드",
+ "collectedAt": "2026-12-03",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "hana-19161",
+   "queueKey": "hana-19161",
+   "name": "MOVING카드 PLAY모드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=19159",
+   "termsUrl": null,
+   "docDate": "2026-10-15",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "PLAY 모드는 전월 50만원 이상",
+   "grace": "최초 카드 사용등록일~다음 달 말일은 실적 50만원 미만이어도 50만원 기준 적용",
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "공과금(인터넷·모바일 납부 포함)",
+    "수도·전기요금",
+    "도시가스",
+    "아파트관리비",
+    "4대보험료",
+    "스쿨뱅킹·학교 납입금",
+    "대학(원) 등록금",
+    "상품권·기프트카드 구매",
+    "선불카드·하나머니 등 선불 충전",
+    "부동산 임대료",
+    "PLAY·LIFE 모드로 서비스 받은 매출"
+   ],
+   "benefitExclusions": [
+    "국세",
+    "지방세",
+    "공과금(인터넷·모바일 납부 포함)",
+    "수도·전기요금",
+    "도시가스",
+    "아파트관리비",
+    "4대보험료",
+    "스쿨뱅킹·학교 납입금",
+    "대학(원) 등록금",
+    "상품권·기프트카드 구매",
+    "선불카드·하나머니 등 선불 충전",
+    "부동산 임대료",
+    "무이자 할부 이용금액",
+    "PG·간편결제 전용 가맹점 건",
+    "승인·매입 취소 건"
+   ],
+   "benefits": [
+    {
+     "group": "하나머니",
+     "label": "커피 3일 2배",
+     "place": "커피",
+     "value": "30%(3일 2배 60%)",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "하나머니",
+     "label": "편의점 3일 2배",
+     "place": "편의점",
+     "value": "10%(3일 2배 20%)",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "PLAY 적립",
+     "label": "온라인 쇼핑",
+     "place": "쿠팡·네이버플러스스토어·SSG.COM·컬리·G마켓·옥션·11번가",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1만 하나머니",
+     "conditions": []
+    },
+    {
+     "group": "PLAY 적립",
+     "label": "딜리버리",
+     "place": "쿠팡이츠·배달의민족·요기요",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1만 하나머니",
+     "conditions": []
+    },
+    {
+     "group": "PLAY 적립",
+     "label": "트렌디 패션",
+     "place": "무신사·W컨셉·SSF SHOP·29CM·지그재그",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1만 하나머니",
+     "conditions": []
+    },
+    {
+     "group": "PLAY 적립",
+     "label": "디지털 구독",
+     "place": "디지털 구독",
+     "value": "30%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "무이자 할부",
+     "place": "국내 5만원 이상 결제",
+     "value": "2~3개월 무이자",
+     "valueType": "제공",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": []
+    }
+   ]
+  },
+  {
+   "cardId": "hana-19162",
+   "queueKey": "hana-19162",
+   "name": "MOVING카드 LIFE모드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=19159",
+   "termsUrl": null,
+   "docDate": "2026-10-15",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "LIFE 모드는 전월 50만원 이상",
+   "grace": "최초 카드 사용등록일~다음 달 말일은 실적 50만원 미만이어도 50만원 기준 적용",
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "공과금(인터넷·모바일 납부 포함)",
+    "수도·전기요금",
+    "도시가스",
+    "아파트관리비",
+    "4대보험료",
+    "스쿨뱅킹·학교 납입금",
+    "대학(원) 등록금",
+    "상품권·기프트카드 구매",
+    "선불카드·하나머니 등 선불 충전",
+    "부동산 임대료",
+    "PLAY·LIFE 모드로 서비스 받은 매출"
+   ],
+   "benefitExclusions": [
+    "국세",
+    "지방세",
+    "공과금(인터넷·모바일 납부 포함)",
+    "수도·전기요금",
+    "도시가스",
+    "아파트관리비",
+    "4대보험료",
+    "스쿨뱅킹·학교 납입금",
+    "대학(원) 등록금",
+    "상품권·기프트카드 구매",
+    "선불카드·하나머니 등 선불 충전",
+    "부동산 임대료",
+    "무이자 할부 이용금액",
+    "PG·간편결제 전용 가맹점 건",
+    "승인·매입 취소 건"
+   ],
+   "benefits": [
+    {
+     "group": "하나머니",
+     "label": "온라인 쇼핑 3일 2배",
+     "place": "쿠팡·네이버플러스스토어·SSG.COM·컬리·오아시스마켓",
+     "value": "10%(3일 2배 20%)",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1만 하나머니",
+     "conditions": []
+    },
+    {
+     "group": "하나머니",
+     "label": "오프라인 쇼핑 3일 2배",
+     "place": "이마트·트레이더스 홀세일 클럽·롯데마트·롯데슈퍼·GS THE Fresh·이마트에브리데이·노브랜드·농협 하나로마트",
+     "value": "10%(3일 2배 20%)",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1만 하나머니",
+     "conditions": []
+    },
+    {
+     "group": "LIFE 적립",
+     "label": "디지털 구독",
+     "place": "디지털 구독",
+     "value": "30%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "LIFE 적립",
+     "label": "주유·EV",
+     "place": "주유 10%, EV충전 30%",
+     "value": "10~30%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "LIFE 적립",
+     "label": "생활요금",
+     "place": "아파트관리비·전기요금·가스요금·SKT/KT/LGU+ 통신 자동납부",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1만 하나머니",
+     "conditions": []
+    },
+    {
+     "group": "LIFE 적립",
+     "label": "의료",
+     "place": "병·의원, 약국",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1만 하나머니",
+     "conditions": []
+    },
+    {
+     "group": "LIFE 적립",
+     "label": "학원",
+     "place": "입시·보습·외국어·예체능계 학원",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1만 하나머니",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "무이자 할부",
+     "place": "국내 5만원 이상 결제",
+     "value": "2~3개월 무이자",
+     "valueType": "제공",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": []
+    }
+   ]
+  }
+ ]
+}
