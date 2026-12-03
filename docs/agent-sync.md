@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-03 07:20 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-04 02:49 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,11 @@ _자동 생성 2026-12-03 07:20 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#784](https://github.com/uio412-source/my-website/pull/784) | Pickle | fix(cards): 카드 100건 전수 검수 2일차 — 모드별 한도 분리·통합 적립 한도 4장 정정 | 2026-12-04 02:46 | 7파일 · data/inbox/card-terms 3 · docs/ 3 · data/… | 머지 |
+| [#783](https://github.com/uio412-source/my-website/pull/783) | Claude | feat(travel): 여행준비 공항 발레파킹 카드에 공항·실적·횟수, 주차 할인 구분 | 2026-12-03 14:06 | 5파일 · assets/ 2 · docs/ 1 · tools/travel 1 외 1곳 | 머지 |
+| [#782](https://github.com/uio412-source/my-website/pull/782) | Claude | fix(travel): 중국 30일 무비자 2028-12-31까지 연장 반영·온라인 입국카드 | 2026-12-03 13:56 | 4파일 · assets/ 1 · docs/ 1 · travel/ 1 외 1곳 | 머지 |
+| [#781](https://github.com/uio412-source/my-website/pull/781) | ChatGPT | data: 수집 2026-12-03 (위비트래블 12월 이벤트·코웨이 발급 종료일) | 2026-12-03 11:54 | 2파일 · data/inbox/card-events 1 · data/inbox/car… | 머지 |
+| [#780](https://github.com/uio412-source/my-website/pull/780) | Grok | chore(agent): Grok 2026-12-03 작업 잠금 (삼성 전수 대조·일일 수집) | 2026-12-03 07:22 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#778](https://github.com/uio412-source/my-website/pull/778) | Grok | chore: Mr. Deal 전체 폐지 — 온누리·브랜드·상품권 일정 (Ahn 2026-12-02) | 2026-12-02 23:11 | 26파일 · pay/ 5 · assets/ 4 · docs/ 4 외 7곳 | 머지 |
 | [#777](https://github.com/uio412-source/my-website/pull/777) | Pickle | chore(agent): Pickle 검수 기록 수치 정정 (A13 54→36·A15 1→0) | 2026-12-02 23:09 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#775](https://github.com/uio412-source/my-website/pull/775) | Grok | chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026-12-02) | 2026-12-02 23:01 | 47파일 · data/inbox/hot-deals 24 · tools/data 8 ·… | 머지 |
@@ -57,11 +62,6 @@ _자동 생성 2026-12-03 07:20 KST · `python tools/data/agent_sync.py` · 기�
 | [#761](https://github.com/uio412-source/my-website/pull/761) | Pickle | fix(picking): 배포 빌드를 멈춘 신한 다이소 옛 배분 계획 메모 정리 | 2026-12-02 10:25 | 4파일 · data/ 2 · docs/ 1 · paymorevent/ 1 | 머지 |
 | [#760](https://github.com/uio412-source/my-website/pull/760) | Grok | chore(agent): Grok 2026-12-02 신한 Ahn 결정 반영 기록, 잠금 해제 | 2026-12-02 08:00 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#759](https://github.com/uio412-source/my-website/pull/759) | Grok | fix(cards): 신한 Ahn 결정 반영 — 아모레퍼시픽·Tmoney·B.Big 피킹률 | 2026-12-02 08:00 | 3파일 · docs/ 2 · paymorevent/ 1 | 머지 |
-| [#758](https://github.com/uio412-source/my-website/pull/758) | Grok | chore(agent): Grok 작업 잠금(신한 Ahn 결정 반영) | 2026-12-02 07:57 | 3파일 · data/ 2 · docs/ 1 | 머지 |
-| [#756](https://github.com/uio412-source/my-website/pull/756) | Grok | data: 수집 2026-12-02 (Grok · KB 11·농협 6 이벤트, 신한 발급 중단 6장) | 2026-12-02 07:54 | 3파일 · data/inbox/card-events 2 · data/inbox/car… | 머지 |
-| [#757](https://github.com/uio412-source/my-website/pull/757) | Grok | chore(agent): Grok 2026-12-02 기록·잠금 해제 | 2026-12-02 07:47 | 3파일 · data/ 2 · docs/ 1 | 머지 |
-| [#755](https://github.com/uio412-source/my-website/pull/755) | Grok | fix(cards): 신한 전수 대조 — 통합할인한도 누락 피킹률 14장 정정 | 2026-12-02 07:44 | 2파일 · docs/ 1 · paymorevent/ 1 | 머지 |
-| [#754](https://github.com/uio412-source/my-website/pull/754) | Grok | chore(agent): Grok 2026-12-02 작업 잠금 (신한 전수 대조·일일 수집) | 2026-12-02 07:22 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 1시간 안 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 19시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -105,16 +105,16 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
-| ChatGPT | `data/agent-notes/chatgpt.json` | #753 fix(cards): 신한 D-day·MG 라이프핏 공식 통… | 2026-12-02 07:12 | 0건 |
-| Claude | `data/agent-notes/claude.json` | - | - | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #777 chore(agent): Pickle 검수 기록 수치 정정 … | 2026-12-02 23:09 | 208건 |
-| Grok | `data/agent-notes/grok.json` | #778 chore: Mr. Deal 전체 폐지 — 온누리·브랜드·상… | 2026-12-02 23:11 | 50건 |
+| ChatGPT | `data/agent-notes/chatgpt.json` | #781 data: 수집 2026-12-03 (위비트래블 12월 이벤… | 2026-12-03 11:54 | 0건 |
+| Claude | `data/agent-notes/claude.json` | #783 feat(travel): 여행준비 공항 발레파킹 카드에 공항… | 2026-12-03 14:06 | 18건 |
+| Pickle | `data/agent-notes/pickle.json` | #784 fix(cards): 카드 100건 전수 검수 2일차 — 모… | 2026-12-04 02:46 | 212건 |
+| Grok | `data/agent-notes/grok.json` | #780 chore(agent): Grok 2026-12-03 작업 … | 2026-12-03 07:22 | 50건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 252건
+### 다시 볼 것 (open) — 256건
 
 - **2026-12-02 · Pickle · A14 잔여 5건 — samsung-abp1689·woori-102861·mg-104064·woori-500102·shinhan-201910140001**
   - 사유: 통합 한도 이름(shared)만 있고 금액(cap·limits)이 정리본에 없어 그룹만 묶으면 계산이 0이 됨. 자동 계획이 예산의 3~7배 결제를 가정(1.33·0.75·4.17·3.75·4.17%). docs/picking-audit-2026-12-02.md
@@ -687,6 +687,9 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
   - 사유: m.jbbank.co.kr 카드몰이 SPA이고 데이터 요청이 M_COM_ERROR_MSG.jct로 실패, 상품별 딥링크 없음
   - 재시도: 브라우저에서 카드몰 목록 → 상품 선택 후 상세 렌더
   - 참고: data/collect-queue.json
+- **- · Pickle · data/collect-queue.json cards todo 22장**
+  - 사유: 대부분 termsUrl 없음(카카오뱅크·토스뱅크·수협·전북은행 HTML 구조 상이), KB 보탬e는 스캔 PDF(텍스트 161자)라 이번 회차에 수집하지 않음
+  - 재시도: 다음 시작점 kb-09084 — 발급사별 상세 HTML/공시실 링크 확보 후 수집
 - **- · Pickle · hana/busan/jb/mg/post/internet 카드 상품설명서**
   - 사유: 하나·부산·전북·새마을금고·우체국·카카오뱅크·케이뱅크 카드 상세는 React/SPA·iframe(ib20) 구조로 정적 HTML에 상품설명서 링크가 없음
   - 재시도: 각 사 상품공시실의 약관/설명서 API를 브라우저 네트워크로 확인
@@ -702,6 +705,12 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 - **- · Pickle · hotel-events:Marriott**
   - 사유: ko/offers.mi는 국내 패키지·상시 안내만, /offers/promotions/ 403·/loyalty/promotions.mi 404
   - 재시도: 브라우저로 marriott.com 프로모션 메뉴에서 기간 있는 글로벌 프로모션 상세 열기
+- **- · Pickle · hyundai-mcje2**
+  - 사유: 같은 이유로 CJ 쇼핑 전월실적·적립 구조 확인 불가(1일차 A15 정정은 유지)
+  - 재시도: 상품설명서 PDF로 재대조
+- **- · Pickle · hyundai-smekbnk**
+  - 사유: 현대카드 상세 페이지가 스크립트 렌더(HTML 1.3천 자)라 혜택 표를 못 읽음
+  - 재시도: 상품설명서 PDF(termsUrl) 또는 hyundaicard.com/cpu/ug 문서로 3일차 재시도
 - **- · Pickle · iM뱅크 26종(im-*) 상품설명서**
   - 사유: bccard.com 카드 상세에 혜택 표는 정적으로 있고 web_fetch로 읽히나, 준법감시인 심의필이 2021년판(iM ONE 21-356, 2021.09.14)이라 '올해·작년 문서' 규칙 밖
   - 재시도: 상품공시실의 최신 심의필 PDF(2025~2026)로 docDate 근거를 확보한 카드만 수집
@@ -735,6 +744,9 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 - **- · Pickle · suhyup-956 The Aureum(더 아우름) 카드**
   - 사유: 카드 상세에서 주요혜택(프리미엄 바우처 4종·라이프스타일 패키지 5%·월 통합 한도 5천/1.5만/4.5만원)·심의필 2026-C1h-17196(유효 2026.11.20~2027.11.19)은 확인했으나 카드 상세 어디에도 연회비 금액이 없고 상품약관 PDF(product_info_*)가 이미지 2쪽(텍스트 0자)이라 연회비 미확인
   - 재시도: 상품(약관)공시실(PBM00248)에서 연회비 표가 있는 판본을 찾거나 PDF를 이미지 렌더해 판독한 뒤 card-terms로 담기
+- **- · Pickle · terms-plans.json.gz 전체 재생성**
+  - 사유: 커밋본 971장 → 재생성 617장(2026-12-03). 정책상 전체 재생성 금지
+  - 재시도: 전체 재생성 PR에서 바뀐 카드·사유 대조(참고: MOVING PLAY 6.12%·LIFE 6.11%)
 - **- · Pickle · travel-events:에어부산·신세계면세점·현대면세점**
   - 사유: airbusan.com 403, ssgdfs.com 406, hddfs.com 404로 목록 접근 실패
   - 재시도: 브라우저 세션으로 이벤트 목록 진입(로그인 불필요 페이지)
