@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T02:52:42+09:00",
+  "generatedAt": "2026-12-04T02:57:23+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -499,23 +499,23 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-04T04:05:00+09:00",
+      "updatedAt": "2026-12-04T04:25:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 785,
-        "title": "chore(agent): Pickle 2026-12-03 카드 100건 검수 2일차 기록·잠금 해제",
-        "mergedAt": "2026-12-03T17:51:08Z",
-        "mergedAtKST": "2026-12-04 02:51"
+        "number": 786,
+        "title": "fix(cards): zgm 스스로카드 정리본 cardType debit→credit — 카드 상세에 표가 붙지 않던 것",
+        "mergedAt": "2026-12-03T17:55:57Z",
+        "mergedAtKST": "2026-12-04 02:55"
       },
       "runs": [
         {
           "at": "2026-12-04T04:05:00+09:00",
           "kind": "audit",
           "pr": 784,
-          "summary": "카드 상품 100건 전수 검수 2일차 — 대상: B1(피킹률 미표시) 중 원문 확보가 쉬운 발급사(하나 54·NH 11·롯데 19·IBK/BC 9 = 93장) + 1일차 후속 7장(hyundai-smekbnk·hyundai-mcje2·hana-19161·nh-90010476·hana-7969·hana-8552·hana-8554). 신한(90장)과 1일차 100장 제외. 공식 상세 페이지(EUC-KR 포함)와 정리본 혜택 표를 줄마다 대조. 수정 4장: hana-19161(MOVING PLAY 온라인쇼핑·딜리버리·트렌디패션 각 월 1만을 한 줄로 합친 것 3줄로 분리), hana-19162(3일 2배 쇼핑 온라인·오프라인, 생활요금·의료·학원 분리), nh-90010476(국내 1%·기타 0.5%에 월 통합 3만 포인트 한도 반영), ibk-104417(BOC 福 '기본 서비스 20%' 한 줄 → 영역별 6줄 3·3·3·7·10·20% + BOC 특화, 월 통합 할인한도 2.5/3.5/5만 sharedTiers). 보류 2장(현대카드 상세 스크립트 렌더). 새 규칙 4개(여러 모드·판본 공용 페이지 한도 분리, 표 전체 적립 한도, sharedTiers, 현대카드 PDF 대조)를 docs/data-update.md 14장에 추가. 상세 docs/picking-audit-cards-2026-12-03.md, 공유 이슈 #391 댓글 7387069088",
+          "summary": "카드 상품 100건 전수 검수 2일차 — 대상: B1(피킹률 미표시) 중 원문 확보가 쉬운 발급사(하나 54·NH 11·롯데 19·IBK/BC 9 = 93장) + 1일차 후속 7장(hyundai-smekbnk·hyundai-mcje2·hana-19161·nh-90010476·hana-7969·hana-8552·hana-8554). 신한(90장)과 1일차 100장 제외. 공식 상세 페이지(EUC-KR 포함)와 정리본 혜택 표를 줄마다 대조. 수정 5장: hana-19161(MOVING PLAY 온라인쇼핑·딜리버리·트렌디패션 각 월 1만을 한 줄로 합친 것 3줄로 분리), hana-19162(3일 2배 쇼핑 온라인·오프라인, 생활요금·의료·학원 분리), nh-90010476(국내 1%·기타 0.5%에 월 통합 3만 포인트 한도 반영), ibk-104417(BOC 福 '기본 서비스 20%' 한 줄 → 영역별 6줄 3·3·3·7·10·20% + BOC 특화, 월 통합 할인한도 2.5/3.5/5만 sharedTiers), nh-90010575(정리본 cardType debit→credit — 원문 '가족 신용카드', 카드 상세에 정리본이 안 붙던 것). 보류 2장(현대카드 상세 스크립트 렌더). 새 규칙 4개(여러 모드·판본 공용 페이지 한도 분리, 표 전체 적립 한도, sharedTiers, 현대카드 PDF 대조)를 docs/data-update.md 14장에 추가. 상세 docs/picking-audit-cards-2026-12-03.md, 공유 이슈 #391 댓글 7387069088",
           "picking": {
             "checked": 100,
-            "fixed": 4,
+            "fixed": 5,
             "pending": 2,
             "note": "A1 6·A3 30·A6 45·A13 36·A14 3·A8/A9/A10/A11/A15 0 유지 · B1 281장 그대로(이번 100장은 통합·택1·마일리지 구조) · terms_to_plans 전체 재생성 971→617장이라 미커밋"
           }
@@ -4606,7 +4606,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 19.4,
+      "ageHours": 19.5,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -4743,6 +4743,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 786,
+      "title": "fix(cards): zgm 스스로카드 정리본 cardType debit→credit — 카드 상세에 표가 붙지 않던 것",
+      "agent": "Pickle",
+      "branch": "ai/pickle/fix-nh-90010575-type",
+      "state": "MERGED",
+      "mergedAt": "2026-12-03T17:55:57Z",
+      "mergedAtKST": "2026-12-04 02:55",
+      "createdAt": "2026-12-03T17:54:47Z",
+      "createdAtKST": "2026-12-04 02:54",
+      "area": "6파일 · docs/ 3 · data/ 2 · data/inbox/card-terms 1",
+      "files": 6,
+      "url": "https://github.com/uio412-source/my-website/pull/786"
+    },
     {
       "number": 785,
       "title": "chore(agent): Pickle 2026-12-03 카드 100건 검수 2일차 기록·잠금 해제",
@@ -5274,20 +5288,6 @@
       "area": "5파일 · data/inbox/card-terms 2 · docs/ 1 · paymorevent/ 1 외 1곳",
       "files": 5,
       "url": "https://github.com/uio412-source/my-website/pull/747"
-    },
-    {
-      "number": 746,
-      "title": "chore(agent): Grok 롯데 재수집 기록·잠금 해제",
-      "agent": "Grok",
-      "branch": "ai/grok/lotte-recollect-wrapup",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T09:57:27Z",
-      "mergedAtKST": "2026-12-01 18:57",
-      "createdAt": "2026-12-01T09:56:12Z",
-      "createdAtKST": "2026-12-01 18:56",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/746"
     }
   ],
   "queue": {

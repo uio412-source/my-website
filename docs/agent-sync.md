@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-04 02:52 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-04 02:57 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-04 02:52 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#786](https://github.com/uio412-source/my-website/pull/786) | Pickle | fix(cards): zgm 스스로카드 정리본 cardType debit→credit — 카드 상세에 표가… | 2026-12-04 02:55 | 6파일 · docs/ 3 · data/ 2 · data/inbox/card-terms… | 머지 |
 | [#785](https://github.com/uio412-source/my-website/pull/785) | Pickle | chore(agent): Pickle 2026-12-03 카드 100건 검수 2일차 기록·잠금 해제 | 2026-12-04 02:51 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#784](https://github.com/uio412-source/my-website/pull/784) | Pickle | fix(cards): 카드 100건 전수 검수 2일차 — 모드별 한도 분리·통합 적립 한도 4장 정정 | 2026-12-04 02:46 | 7파일 · data/inbox/card-terms 3 · docs/ 3 · data/… | 머지 |
 | [#783](https://github.com/uio412-source/my-website/pull/783) | Claude | feat(travel): 여행준비 공항 발레파킹 카드에 공항·실적·횟수, 주차 할인 구분 | 2026-12-03 14:06 | 5파일 · assets/ 2 · docs/ 1 · tools/travel 1 외 1곳 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-04 02:52 KST · `python tools/data/agent_sync.py` · 기�
 | [#763](https://github.com/uio412-source/my-website/pull/763) | Grok | data: 핫딜 수집 2026-12-02 13시 (Grok · 미확인 39건) | 2026-12-02 13:42 | 1파일 · data/inbox/hot-deals 1 | 머지 |
 | [#762](https://github.com/uio412-source/my-website/pull/762) | Grok | data: 핫딜 수집 2026-12-02 (Grok · 미확인 24건) | 2026-12-02 12:53 | 1파일 · data/inbox/hot-deals 1 | 머지 |
 | [#761](https://github.com/uio412-source/my-website/pull/761) | Pickle | fix(picking): 배포 빌드를 멈춘 신한 다이소 옛 배분 계획 메모 정리 | 2026-12-02 10:25 | 4파일 · data/ 2 · docs/ 1 · paymorevent/ 1 | 머지 |
-| [#760](https://github.com/uio412-source/my-website/pull/760) | Grok | chore(agent): Grok 2026-12-02 신한 Ahn 결정 반영 기록, 잠금 해제 | 2026-12-02 08:00 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 19시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 20시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -107,7 +107,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #781 data: 수집 2026-12-03 (위비트래블 12월 이벤… | 2026-12-03 11:54 | 0건 |
 | Claude | `data/agent-notes/claude.json` | #783 feat(travel): 여행준비 공항 발레파킹 카드에 공항… | 2026-12-03 14:06 | 24건 |
-| Pickle | `data/agent-notes/pickle.json` | #785 chore(agent): Pickle 2026-12-03 카… | 2026-12-04 02:51 | 212건 |
+| Pickle | `data/agent-notes/pickle.json` | #786 fix(cards): zgm 스스로카드 정리본 cardTyp… | 2026-12-04 02:55 | 212건 |
 | Grok | `data/agent-notes/grok.json` | #780 chore(agent): Grok 2026-12-03 작업 … | 2026-12-03 07:22 | 50건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
