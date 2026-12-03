@@ -1,0 +1,242 @@
+{
+ "type": "card-terms",
+ "issuer": "IBK기업은행",
+ "collectedAt": "2026-12-03",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "ibk-104417",
+   "queueKey": "ibk-104417",
+   "name": "BOC(福)",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=104417&mbkNo=003",
+   "termsUrl": null,
+   "docDate": "2025-09-18",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 99000
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": null,
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "group": "기본 서비스",
+     "label": "생활필수",
+     "place": "음식점·카페·국군복지단/편의점·배달앱·중앙복지시설(해군·해병대 체력단련장 등)",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "월 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 500000,
+       "cap": 25000
+      },
+      {
+       "spend": 700000,
+       "cap": 35000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "sharedCap": null,
+     "limits": null,
+     "conditions": [
+      "건당 1만원 이상",
+      "백화점·할인점·아울렛 입점 매장 제외"
+     ]
+    },
+    {
+     "group": "기본 서비스",
+     "label": "생활경비",
+     "place": "학원비·병원비·군관사/아파트관리비",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "월 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 500000,
+       "cap": 25000
+      },
+      {
+       "spend": 700000,
+       "cap": 35000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "sharedCap": null,
+     "limits": "학원 이용금액 30만원·관리비 20만원 한도",
+     "conditions": [
+      "건당 1만원 이상",
+      "PG 결제 제외"
+     ]
+    },
+    {
+     "group": "기본 서비스",
+     "label": "쇼핑",
+     "place": "온라인쇼핑·대형마트·생활·해외쇼핑",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "월 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 500000,
+       "cap": 25000
+      },
+      {
+       "spend": 700000,
+       "cap": 35000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "sharedCap": null,
+     "limits": null,
+     "conditions": [
+      "건당 1만원 이상",
+      "대형마트·생활은 오프라인 매장만"
+     ]
+    },
+    {
+     "group": "기본 서비스",
+     "label": "이동/출장",
+     "place": "주유(LPG·EV충전 포함)·KTX/SRT·택시",
+     "value": "7%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "월 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 500000,
+       "cap": 25000
+      },
+      {
+       "spend": 700000,
+       "cap": 35000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "sharedCap": null,
+     "limits": "주유 이용금액 20만원 한도",
+     "conditions": [
+      "건당 1만원 이상"
+     ]
+    },
+    {
+     "group": "기본 서비스",
+     "label": "통신",
+     "place": "SKT·KT·LG U+ 휴대폰요금 정기결제",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "월 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 500000,
+       "cap": 25000
+      },
+      {
+       "spend": 700000,
+       "cap": 35000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "sharedCap": null,
+     "limits": "이용금액 5만원 한도",
+     "conditions": [
+      "건당 1만원 이상 조건 미적용"
+     ]
+    },
+    {
+     "group": "기본 서비스",
+     "label": "여가",
+     "place": "OTT(넷플릭스·유튜브프리미엄·디즈니플러스·티빙·SPOTV NOW)·멤버십(쿠팡와우·네이버플러스)",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "월 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 500000,
+       "cap": 25000
+      },
+      {
+       "spend": 700000,
+       "cap": 35000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "sharedCap": null,
+     "limits": null,
+     "conditions": [
+      "공식앱·홈페이지 국내 자동이체만",
+      "건당 1만원 이상 조건 미적용"
+     ]
+    },
+    {
+     "group": "기본 서비스",
+     "label": "BOC 특화",
+     "place": "해군·해병대 관련 기념일 전 영역",
+     "value": "+1%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "sharedTiers": null,
+     "sharedCap": null,
+     "limits": null,
+     "conditions": [
+      "기본 서비스 전 영역에 추가 적립·할인"
+     ]
+    }
+   ]
+  }
+ ]
+}

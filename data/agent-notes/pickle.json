@@ -1,8 +1,12 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-02T23:05:00+09:00",
- "lock": null,
+ "updatedAt": "2026-12-04T02:40:00+09:00",
+ "lock": {
+  "area": "카드 상품 전수 검수 2일차 100건 (B1 피킹률 미표시: 하나·NH·롯데·IBK 중심) · docs/picking-audit-cards-2026-12-03.md · paymorevent/data/picking-review.json · data/inbox/card-terms/2026-12-03-*-pickle.json",
+  "branch": "ai/chatgpt/data-2026-12-04-pickle",
+  "startedAt": "2026-12-04T02:40:00+09:00"
+ },
  "runs": [
   {
    "at": "2026-12-02T23:05:00+09:00",
