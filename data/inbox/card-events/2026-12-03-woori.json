@@ -1,0 +1,36 @@
+{
+  "type": "card-events",
+  "issuer": "우리카드",
+  "collectedAt": "2026-12-03",
+  "collector": "ChatGPT",
+  "listUrls": [
+    "https://pc.wooricard.com/dcpc/yh1/bnf/bnf01/H1BNF201S00.do"
+  ],
+  "events": [
+    {
+      "id": "woori-202612-wibee-travel-cashback-30006511",
+      "kind": "card",
+      "title": "해외에서 위비트래블과 함께라면 최대 20만원 캐시백",
+      "summary": "해외 결제 30만·70만원 이상 시 5천·3만원, 150만원 이상 추첨 20만원",
+      "category": "해외/여행",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": true,
+      "cards": [
+        "위비트래블 체크카드",
+        "위비트래블 J 체크카드"
+      ],
+      "conditions": [
+        "12월 1~31일 응모·이용. 2026-09-01~11-30 대상 체크카드 결제 이력 없어야 함",
+        "해외 온·오프라인 가맹점 원화청구 매입금액 기준. 30만·70만원 이상 시 각각 5천·3만원 캐시백",
+        "150만원 이상 이용 시 10명 추첨, 당첨자에게 20만원 캐시백",
+        "대상 카드 두 종류 동시 보유 시 중복 수혜 불가. 취소·미매입·해외서비스수수료·해외 ATM 제외",
+        "종료 후 익월 말 또는 익익월 말 결제계좌 지급. 지급 전 해지·탈회 제외, 예산 소진 시 조기 종료"
+      ],
+      "url": "https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/H1BNF202S01.do?evntSrno=30006511",
+      "cashbackAmount": 30000,
+      "cashbackIsMaximum": true,
+      "channel": "카드사 공식"
+    }
+  ]
+}

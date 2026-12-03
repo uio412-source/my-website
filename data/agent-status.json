@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T07:24:10+09:00",
+  "generatedAt": "2026-12-04T02:52:42+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-11-25T19:40:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 753,
-        "title": "fix(cards): 신한 D-day·MG 라이프핏 공식 통합 한도 반영",
-        "mergedAt": "2026-12-01T22:12:22Z",
-        "mergedAtKST": "2026-12-02 07:12"
+        "number": 781,
+        "title": "data: 수집 2026-12-03 (위비트래블 12월 이벤트·코웨이 발급 종료일)",
+        "mergedAt": "2026-12-03T02:54:37Z",
+        "mergedAtKST": "2026-12-03 11:54"
       },
       "runs": [
         {
@@ -42,7 +42,12 @@
       "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
       "updatedAt": "2026-12-03T05:20:00+09:00",
       "lock": null,
-      "lastMergedPR": null,
+      "lastMergedPR": {
+        "number": 783,
+        "title": "feat(travel): 여행준비 공항 발레파킹 카드에 공항·실적·횟수, 주차 할인 구분",
+        "mergedAt": "2026-12-03T05:06:29Z",
+        "mergedAtKST": "2026-12-03 14:06"
+      },
       "runs": [
         {
           "at": "2026-12-03T05:20:00+09:00",
@@ -494,15 +499,27 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-02T23:05:00+09:00",
+      "updatedAt": "2026-12-04T04:05:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 777,
-        "title": "chore(agent): Pickle 검수 기록 수치 정정 (A13 54→36·A15 1→0)",
-        "mergedAt": "2026-12-02T14:09:46Z",
-        "mergedAtKST": "2026-12-02 23:09"
+        "number": 785,
+        "title": "chore(agent): Pickle 2026-12-03 카드 100건 검수 2일차 기록·잠금 해제",
+        "mergedAt": "2026-12-03T17:51:08Z",
+        "mergedAtKST": "2026-12-04 02:51"
       },
       "runs": [
+        {
+          "at": "2026-12-04T04:05:00+09:00",
+          "kind": "audit",
+          "pr": 784,
+          "summary": "카드 상품 100건 전수 검수 2일차 — 대상: B1(피킹률 미표시) 중 원문 확보가 쉬운 발급사(하나 54·NH 11·롯데 19·IBK/BC 9 = 93장) + 1일차 후속 7장(hyundai-smekbnk·hyundai-mcje2·hana-19161·nh-90010476·hana-7969·hana-8552·hana-8554). 신한(90장)과 1일차 100장 제외. 공식 상세 페이지(EUC-KR 포함)와 정리본 혜택 표를 줄마다 대조. 수정 4장: hana-19161(MOVING PLAY 온라인쇼핑·딜리버리·트렌디패션 각 월 1만을 한 줄로 합친 것 3줄로 분리), hana-19162(3일 2배 쇼핑 온라인·오프라인, 생활요금·의료·학원 분리), nh-90010476(국내 1%·기타 0.5%에 월 통합 3만 포인트 한도 반영), ibk-104417(BOC 福 '기본 서비스 20%' 한 줄 → 영역별 6줄 3·3·3·7·10·20% + BOC 특화, 월 통합 할인한도 2.5/3.5/5만 sharedTiers). 보류 2장(현대카드 상세 스크립트 렌더). 새 규칙 4개(여러 모드·판본 공용 페이지 한도 분리, 표 전체 적립 한도, sharedTiers, 현대카드 PDF 대조)를 docs/data-update.md 14장에 추가. 상세 docs/picking-audit-cards-2026-12-03.md, 공유 이슈 #391 댓글 7387069088",
+          "picking": {
+            "checked": 100,
+            "fixed": 4,
+            "pending": 2,
+            "note": "A1 6·A3 30·A6 45·A13 36·A14 3·A8/A9/A10/A11/A15 0 유지 · B1 281장 그대로(이번 100장은 통합·택1·마일리지 구조) · terms_to_plans 전체 재생성 971→617장이라 미커밋"
+          }
+        },
         {
           "at": "2026-12-02T23:05:00+09:00",
           "kind": "audit",
@@ -4264,7 +4281,7 @@
           ]
         }
       ],
-      "openIssues": 208
+      "openIssues": 212
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -4589,7 +4606,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": -0.1,
+      "ageHours": 19.4,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -4726,6 +4743,76 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 785,
+      "title": "chore(agent): Pickle 2026-12-03 카드 100건 검수 2일차 기록·잠금 해제",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-records-2026-12-04",
+      "state": "MERGED",
+      "mergedAt": "2026-12-03T17:51:08Z",
+      "mergedAtKST": "2026-12-04 02:51",
+      "createdAt": "2026-12-03T17:49:52Z",
+      "createdAtKST": "2026-12-04 02:49",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/785"
+    },
+    {
+      "number": 784,
+      "title": "fix(cards): 카드 100건 전수 검수 2일차 — 모드별 한도 분리·통합 적립 한도 4장 정정",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-12-04-pickle",
+      "state": "MERGED",
+      "mergedAt": "2026-12-03T17:46:24Z",
+      "mergedAtKST": "2026-12-04 02:46",
+      "createdAt": "2026-12-03T17:37:31Z",
+      "createdAtKST": "2026-12-04 02:37",
+      "area": "7파일 · data/inbox/card-terms 3 · docs/ 3 · data/ 1",
+      "files": 7,
+      "url": "https://github.com/uio412-source/my-website/pull/784"
+    },
+    {
+      "number": 783,
+      "title": "feat(travel): 여행준비 공항 발레파킹 카드에 공항·실적·횟수, 주차 할인 구분",
+      "agent": "Claude",
+      "branch": "ai/claude/travel-airport-valet-terms",
+      "state": "MERGED",
+      "mergedAt": "2026-12-03T05:06:29Z",
+      "mergedAtKST": "2026-12-03 14:06",
+      "createdAt": "2026-12-03T05:05:57Z",
+      "createdAtKST": "2026-12-03 14:05",
+      "area": "5파일 · assets/ 2 · docs/ 1 · tools/travel 1 외 1곳",
+      "files": 5,
+      "url": "https://github.com/uio412-source/my-website/pull/783"
+    },
+    {
+      "number": 782,
+      "title": "fix(travel): 중국 30일 무비자 2028-12-31까지 연장 반영·온라인 입국카드",
+      "agent": "Claude",
+      "branch": "ai/claude/travel-china-visa-2028",
+      "state": "MERGED",
+      "mergedAt": "2026-12-03T04:56:47Z",
+      "mergedAtKST": "2026-12-03 13:56",
+      "createdAt": "2026-12-03T04:56:07Z",
+      "createdAtKST": "2026-12-03 13:56",
+      "area": "4파일 · assets/ 1 · docs/ 1 · travel/ 1 외 1곳",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/782"
+    },
+    {
+      "number": 781,
+      "title": "data: 수집 2026-12-03 (위비트래블 12월 이벤트·코웨이 발급 종료일)",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/data-2026-12-03",
+      "state": "MERGED",
+      "mergedAt": "2026-12-03T02:54:37Z",
+      "mergedAtKST": "2026-12-03 11:54",
+      "createdAt": "2026-12-03T00:02:13Z",
+      "createdAtKST": "2026-12-03 09:02",
+      "area": "2파일 · data/inbox/card-events 1 · data/inbox/card-products 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/781"
+    },
     {
       "number": 780,
       "title": "chore(agent): Grok 2026-12-03 작업 잠금 (삼성 전수 대조·일일 수집)",
@@ -5201,80 +5288,10 @@
       "area": "3파일 · data/ 2 · docs/ 1",
       "files": 3,
       "url": "https://github.com/uio412-source/my-website/pull/746"
-    },
-    {
-      "number": 745,
-      "title": "data: 수집 2026-12-01 (Grok · 롯데 재수집 정리본 73장)",
-      "agent": "Grok",
-      "branch": "ai/chatgpt/data-2026-12-01-grok-lotte-recollect",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T09:50:55Z",
-      "mergedAtKST": "2026-12-01 18:50",
-      "createdAt": "2026-12-01T09:40:36Z",
-      "createdAtKST": "2026-12-01 18:40",
-      "area": "1파일 · data/inbox/card-terms 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/745"
-    },
-    {
-      "number": 744,
-      "title": "fix(cards): 롯데 재수집 계산 반영 + Ahn 18:16 결정 1~3 (단종 3장·모두의카드엔로카·로카코인 1원)",
-      "agent": "Grok",
-      "branch": "ai/grok/lotte-recollect-2026-12-01",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T09:40:06Z",
-      "mergedAtKST": "2026-12-01 18:40",
-      "createdAt": "2026-12-01T09:38:21Z",
-      "createdAtKST": "2026-12-01 18:38",
-      "area": "16파일 · paymorevent/ 7 · tools/data 6 · docs/ 2 외 1곳",
-      "files": 16,
-      "url": "https://github.com/uio412-source/my-website/pull/744"
-    },
-    {
-      "number": 743,
-      "title": "chore(agent): Grok 롯데 점검 기록 시각 정정",
-      "agent": "Grok",
-      "branch": "ai/grok/lotte-audit-time-fix",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T08:45:26Z",
-      "mergedAtKST": "2026-12-01 17:45",
-      "createdAt": "2026-12-01T08:44:50Z",
-      "createdAtKST": "2026-12-01 17:44",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/743"
-    },
-    {
-      "number": 742,
-      "title": "data(lotte): Grok 롯데카드 전수 점검 정리본·발급 중단 (2026-12-01)",
-      "agent": "Grok",
-      "branch": "ai/chatgpt/data-2026-12-01-grok-lotte",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T08:43:12Z",
-      "mergedAtKST": "2026-12-01 17:43",
-      "createdAt": "2026-12-01T08:32:55Z",
-      "createdAtKST": "2026-12-01 17:32",
-      "area": "2파일 · data/inbox/card-products 1 · data/inbox/card-terms 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/742"
-    },
-    {
-      "number": 741,
-      "title": "fix(cards): 롯데카드 143장 전수 점검 + 면세점 할인 피킹률 제외",
-      "agent": "Grok",
-      "branch": "ai/grok/lotte-audit-2026-12-01",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T08:34:41Z",
-      "mergedAtKST": "2026-12-01 17:34",
-      "createdAt": "2026-12-01T08:20:25Z",
-      "createdAtKST": "2026-12-01 17:20",
-      "area": "12파일 · paymorevent/ 4 · docs/ 3 · data/ 2 외 2곳",
-      "files": 12,
-      "url": "https://github.com/uio412-source/my-website/pull/741"
     }
   ],
   "queue": {
-    "built": "2026-12-03",
+    "built": "2026-12-04",
     "nextStart": {
       "cards": "kb-09084",
       "brandPrograms": "shinhan-mastercard-titanium"
@@ -5299,10 +5316,10 @@
     "lastCollected": {
       "card-terms": "2026-12-03",
       "brand-services": "2026-12-02",
-      "card-events": "2026-12-02",
+      "card-events": "2026-12-03",
       "hotel-events": "2026-12-01",
       "travel-events": "2026-11-30",
-      "card-products": "2026-12-01"
+      "card-products": "2026-12-03"
     }
   },
   "skipped": [
@@ -6965,6 +6982,15 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "data/collect-queue.json cards todo 22장",
+      "status": "open",
+      "reason": "대부분 termsUrl 없음(카카오뱅크·토스뱅크·수협·전북은행 HTML 구조 상이), KB 보탬e는 스캔 PDF(텍스트 161자)라 이번 회차에 수집하지 않음",
+      "retry": "다음 시작점 kb-09084 — 발급사별 상세 HTML/공시실 링크 확보 후 수집",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "hana/busan/jb/mg/post/internet 카드 상품설명서",
       "status": "open",
       "reason": "하나·부산·전북·새마을금고·우체국·카카오뱅크·케이뱅크 카드 상세는 React/SPA·iframe(ib20) 구조로 정적 HTML에 상품설명서 링크가 없음",
@@ -7005,6 +7031,24 @@
       "status": "open",
       "reason": "ko/offers.mi는 국내 패키지·상시 안내만, /offers/promotions/ 403·/loyalty/promotions.mi 404",
       "retry": "브라우저로 marriott.com 프로모션 메뉴에서 기간 있는 글로벌 프로모션 상세 열기",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "hyundai-mcje2",
+      "status": "open",
+      "reason": "같은 이유로 CJ 쇼핑 전월실적·적립 구조 확인 불가(1일차 A15 정정은 유지)",
+      "retry": "상품설명서 PDF로 재대조",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "hyundai-smekbnk",
+      "status": "open",
+      "reason": "현대카드 상세 페이지가 스크립트 렌더(HTML 1.3천 자)라 혜택 표를 못 읽음",
+      "retry": "상품설명서 PDF(termsUrl) 또는 hyundaicard.com/cpu/ug 문서로 3일차 재시도",
       "ref": ""
     },
     {
@@ -7104,6 +7148,15 @@
       "status": "open",
       "reason": "카드 상세에서 주요혜택(프리미엄 바우처 4종·라이프스타일 패키지 5%·월 통합 한도 5천/1.5만/4.5만원)·심의필 2026-C1h-17196(유효 2026.11.20~2027.11.19)은 확인했으나 카드 상세 어디에도 연회비 금액이 없고 상품약관 PDF(product_info_*)가 이미지 2쪽(텍스트 0자)이라 연회비 미확인",
       "retry": "상품(약관)공시실(PBM00248)에서 연회비 표가 있는 판본을 찾거나 PDF를 이미지 렌더해 판독한 뒤 card-terms로 담기",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "terms-plans.json.gz 전체 재생성",
+      "status": "open",
+      "reason": "커밋본 971장 → 재생성 617장(2026-12-03). 정책상 전체 재생성 금지",
+      "retry": "전체 재생성 PR에서 바뀐 카드·사유 대조(참고: MOVING PLAY 6.12%·LIFE 6.11%)",
       "ref": ""
     },
     {

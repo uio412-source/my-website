@@ -242,6 +242,20 @@
 .tv-prep .tv-filters { margin-bottom: 8px; }
 .tv-count { margin: 0 2px 6px; font-size: .76rem; color: var(--color-muted); font-weight: 600; }
 .tv-lounge .tv-ev-title a { color: inherit; text-decoration: none; }
+/* 공항 발레파킹·주차 할인: 공항 칩 + 조건 줄 */
+.tv-hint { margin: -2px 2px 8px; font-size: .74rem; color: var(--color-muted); }
+.tv-valet thead th:first-child { width: 44%; }
+.tv-valet td { vertical-align: top; }
+/* 줄 높이가 제각각이라 칸(th는 flex)마다 밑줄을 그으면 어긋나서, 밑줄은 줄(tr)에 */
+.tv-valet tbody tr { border-bottom: 1px solid var(--color-border); }
+.tv-valet tbody th, .tv-valet tbody td { border-bottom: 0; }
+.tv-aps { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 3px; }
+.tv-aps span { font-size: .68rem; font-weight: 800; line-height: 1.6; padding: 0 6px; border-radius: 6px; color: var(--color-primary); background: color-mix(in srgb, var(--color-primary) 10%, transparent); }
+.tv-aps .none { color: var(--color-muted); background: var(--color-bg-alt); font-weight: 700; }
+.tv-vt { margin: 0; padding: 0; list-style: none; font-size: .76rem; line-height: 1.5; color: var(--color-text); }
+.tv-vt li + li { margin-top: 2px; }
+.tv-vt b { font-weight: 800; }
+.tv-vt .mute { color: var(--color-muted); }
 .tv-lines { margin: 6px 0 0; padding: 0; list-style: none; font-size: .76rem; line-height: 1.55; color: var(--color-muted); }
 .tv-lines li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tv-lines b { color: var(--color-text); font-weight: 700; }

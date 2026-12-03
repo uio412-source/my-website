@@ -3,7 +3,7 @@
 > `python3 tools/data/picking_audit.py --md docs/picking-audit.md`가 만든 검사 결과입니다. 손으로 고치지 말고 다시 생성하세요.
 > 화면과 같은 순서(`catalog-snapshot.json` → `verified-card-rules.json.gz` → `terms-rules.json.gz` → `picking-review.json`)로 계산하고, `pickingOptions()`(lib/catalog-model.ts)를 그대로 옮겨 쓴 사본입니다.
 
-- 검사일 2026-12-02 22:55 · 카드 1,579장 · 요율 모델 있음 477장 · 피킹률 계산됨 1,178장 · 상품설명서 정리본 1,449장 · 요율 확인 대기(rewardCoveragePending) 166장
+- 검사일 2026-12-04 02:45 · 카드 1,579장 · 요율 모델 있음 477장 · 피킹률 계산됨 1,178장 · 상품설명서 정리본 1,449장 · 요율 확인 대기(rewardCoveragePending) 166장
 
 ## A1 수수료 면제를 요율에 더한 카드(가정과 원문 확인) — 6건
 
@@ -317,7 +317,7 @@
 - BLISS Mileage (`ibk-104506`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
 - BLISS.5 (IBK) SKYPASS (`ibk-033103`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
 - BLISS.5 (IBK) TOP (`ibk-034721`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
-- BOC(福) (`ibk-104417`) {"issuer": "IBK기업은행", "termBenefits": 1, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 1}
+- BOC(福) (`ibk-104417`) {"issuer": "IBK기업은행", "termBenefits": 7, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 1}
 - I-Campus(일상생활형) (`ibk-104311`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 300000, "rates": 0, "pending": true, "benefits": 2}
 - I-Mileage(대한항공마일리지) (`ibk-103401`) {"issuer": "IBK기업은행", "termBenefits": 4, "minimumSpend": 500000, "rates": 0, "pending": true, "benefits": 2}
 - I-Travel (`ibk-104084`) {"issuer": "IBK기업은행", "termBenefits": 1, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
@@ -374,7 +374,7 @@
 - SC제일은행 삼성카드 스페셜마일리지(스카이패스) (`sc-5349`) {"issuer": "SC제일은행", "termBenefits": 6, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
 - … 외 221건 (--detail 로 전체 표)
 
-## B2 정리본 혜택 표가 카드 DB보다 자세한 카드 — 556건
+## B2 정리본 혜택 표가 카드 DB보다 자세한 카드 — 557건
 
 - BC 바로 On＆Off 카드 (`bc-102040`) {"cardBenefits": 2, "termBenefits": 5}
 - KaPick (`bc-103862`) {"cardBenefits": 2, "termBenefits": 6}
@@ -386,6 +386,7 @@
 - 신세계 푸빌라 (`bc-102603`) {"cardBenefits": 2, "termBenefits": 5}
 - 페이북카드 (`bc-105052`) {"cardBenefits": 2, "termBenefits": 5}
 - AK IBK 체크카드 (`ibk-756118`) {"cardBenefits": 2, "termBenefits": 7}
+- BOC(福) (`ibk-104417`) {"cardBenefits": 1, "termBenefits": 7}
 - I-ALL 체크 (`ibk-103947`) {"cardBenefits": 2, "termBenefits": 4}
 - I-Mileage(대한항공마일리지) (`ibk-103401`) {"cardBenefits": 2, "termBenefits": 4}
 - I-Pet (`ibk-103118`) {"cardBenefits": 2, "termBenefits": 6}
@@ -435,8 +436,7 @@
 - 두산베어스 KB카드 (`kb-02219`) {"cardBenefits": 2, "termBenefits": 5}
 - 롯데마트 KB국민카드 (`kb-09180`) {"cardBenefits": 2, "termBenefits": 5}
 - 마라톤카드 (`kb-09821`) {"cardBenefits": 2, "termBenefits": 5}
-- 볼트업 KB EV 카드 (`kb-00236`) {"cardBenefits": 2, "termBenefits": 5}
-- … 외 496건 (--detail 로 전체 표)
+- … 외 497건 (--detail 로 전체 표)
 
 ## C1 혜택 줄이 추상 문구만 있는 카드(대상 업종·가맹점 없음) — 0건
 
