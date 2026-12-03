@@ -425,7 +425,7 @@
     const chainTile = (brand) => { const [, a, tone] = CHAIN.find(([rx]) => rx.test(brand || '')) || [0, (brand || '?').slice(0, 2), 1];
       return `<span class="tile" data-tone="${tone}" data-len="${a.length}" aria-hidden="true">${esc(a)}</span>`; };
     // 영문 카드명도 한글로 찾게
-    const SYN = [['플래티넘', 'platinum'], ['프리미엄', 'premium'], ['마일리지', 'mileage'], ['스카이패스', 'skypass'], ['아시아나', 'asiana'], ['더모아', 'themore'], ['트래블', 'travel'], ['시그니처', 'signature'], ['인피니트', 'infinite']];
+    const SYN = [['플래티넘', 'platinum'], ['프리미엄', 'premium'], ['마일리지', 'mileage'], ['스카이패스', 'skypass'], ['아시아나', 'asiana'], ['더모아', 'themore'], ['트래블', 'travel'], ['시그니처', 'signature'], ['인피니트', 'infinite'], ['더베스트', 'thebest'], ['티타늄', 'titanium'], ['다이아몬드', 'diamond'], ['아멕스', 'amex'], ['americanexpress', 'amex']];
     const syn = (t) => { let x = t.toLowerCase().replace(/\s+/g, ''); for (const [k, e] of SYN) x = x.replace(k, e); return x; };
     const links = (list) => `<div class="tv-links">${list.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)} ↗</a>`).join('')}</div>`;
     const cardLink = (c) => c.id ? `<a href="../paymorevent/cards/${encodeURIComponent(c.id)}/">${esc(c.name)}</a>` : `<b>${esc(c.name)}</b>`;
@@ -435,6 +435,37 @@
       return `<table class="tv-t"><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>
         <tbody>${shown.map((c) => `<tr><th scope="row">${issuerTile(c.issuer)}<span>${cardLink(c)}<small>${esc(c.issuer)}${c.type ? ' · ' + c.type : ''}</small></span></th>${cells(c)}</tr>`).join('')}</tbody></table>
         ${list.length > 6 ? `<button type="button" class="tv-more" data-more="${key}">${open[key] ? '접기' : `${list.length - 6}종 더 보기`}</button>` : ''}`;
+    };
+    // 공항 발레파킹·주차 할인: 내 카드 이름으로 찾고 공항으로 거르기. 조건(전월실적·횟수)은 prep.py가 선택 서비스·카드 DB에서 읽은 값
+    let vq = '', vap = 'all';
+    const AIRPORTS = ['인천', '김포', '김해', '청주', '제주', '대구'];
+    // 예전 형식(title만 있는 prep.json)이 남아 있어도 깨지지 않게
+    const valets = d.move.valet.map((c) => (c.terms ? c : { ...c, prog: '', terms: [{ kind: 'valet', what: c.title || '', airports: [], spend: '', times: '' }] }));
+    const vaps = AIRPORTS.filter((a) => valets.some((c) => c.terms.some((t) => t.airports.includes(a))));
+    const valetList = () => {
+      const terms = syn(vq);
+      return valets.filter((c) => (!terms || syn(c.name + c.issuer + (c.prog || '')).includes(terms))
+        && (vap === 'all' || c.terms.some((t) => t.airports.includes(vap))));
+    };
+    const valetCell = (c) => {
+      const aps = AIRPORTS.filter((a) => c.terms.some((t) => t.airports.includes(a)));
+      const many = new Set(c.terms.map((t) => t.airports.join('·'))).size > 1; // 줄마다 공항이 다를 때만 줄 앞에 공항
+      const mixed = c.terms.some((t) => t.kind === 'parking') && c.terms.some((t) => t.kind !== 'parking');
+      const line = (t) => {
+        const bits = [t.what || (mixed && t.kind !== 'parking' ? '발레 무료' : ''), t.spend, t.times].filter(Boolean);
+        return `<li>${many && t.airports.length ? `<b>${esc(t.airports.join('·'))}</b> ` : ''}${bits.length ? esc(bits.join(' · ')) : '<span class="mute">조건은 카드사 안내 확인</span>'}</li>`;
+      };
+      return `<td><div class="tv-aps">${aps.length ? aps.map((a) => `<span>${a}</span>`).join('') : '<span class="none">공항 안내 확인</span>'}</div>
+        <ul class="tv-vt">${c.terms.map(line).join('')}</ul></td>`;
+    };
+    const valetBody = () => {
+      const list = valetList();
+      const shown = vq || open.valet ? list : list.slice(0, 6);
+      if (!list.length) return '<div class="wl-rows"><p class="wl-empty">조건에 맞는 카드를 찾지 못했어요. 카드 이름을 줄여서 검색해 보세요.</p></div>';
+      return `<p class="tv-count">${list.length}종${vq ? ` · '${esc(vq)}'` : ''}${vap !== 'all' ? ` · ${vap}공항` : ''}</p>
+        <table class="tv-t tv-valet"><thead><tr><th scope="col">카드</th><th scope="col">공항 · 조건</th></tr></thead>
+        <tbody>${shown.map((c) => `<tr><th scope="row">${issuerTile(c.issuer)}<span>${cardLink(c)}<small>${esc(c.issuer)}${c.prog ? ' · ' + esc(c.prog) : ''}</small></span></th>${valetCell(c)}</tr>`).join('')}</tbody></table>
+        ${!vq && list.length > 6 ? `<button type="button" class="tv-more" data-more="valet">${open.valet ? '접기' : `${list.length - 6}종 더 보기`}</button>` : ''}`;
     };
     let lq = '', lscope = 'all';
     const loungeList = () => {
@@ -468,8 +499,13 @@
            <h3>카드사 숙박 이벤트 <small>${d.hotel.events.length}</small></h3>${evRows('hotel', d.hotel.events)}`) +
         sec(3, 'move', '공항 이동',
           `<h3>택시·렌터카·공항 주차 이벤트 <small>${d.move.events.length}</small></h3>${evRows('move', d.move.events)}
-           <h3>공항 발레파킹 되는 카드 <small>${d.move.valet.length}</small></h3>
-           ${cardTable('valet', ['카드', '서비스'], d.move.valet, (c) => `<td>${esc(c.title)}</td>`)}`) +
+           <h3>공항 발레파킹·주차 할인 카드 <small>${valets.length}</small></h3>
+           <p class="tv-hint">주차요금은 대부분 별도 · 사전 예약 권장</p>
+           <label class="tv-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+             <input id="tv-vq" type="search" placeholder="내 카드 이름 (예: 더베스트, 플래티넘)" autocomplete="off" aria-label="카드 이름으로 공항 발레파킹 찾기" value="${esc(vq)}"></label>
+           ${vaps.length > 1 ? `<div class="tv-filters"><div class="tv-frow"><span class="tv-flabel" aria-hidden="true">공항</span><div class="tv-chiprow" role="group" aria-label="공항">
+             ${[['all', '전체'], ...vaps.map((a) => [a, a])].map(([v, l]) => `<button type="button" class="tv-chip" data-vap="${v}" aria-pressed="${v === vap}">${l}${v === 'all' ? '' : `<span>${valets.filter((c) => c.terms.some((t) => t.airports.includes(v))).length}</span>`}</button>`).join('')}</div></div></div>` : ''}
+           <div id="tv-vbody">${valetBody()}</div>`) +
         sec(4, 'dutyfree', '면세점',
           `<h3>면세점 결제 이벤트 <small>${d.dutyfree.events.length}</small></h3>${evRows('dutyfree', d.dutyfree.events)}
            <h3>면세점 할인 카드 <small>할인율 높은 순</small></h3>
@@ -486,12 +522,19 @@
     render();
     $('prep').addEventListener('click', (e) => {
       const m = e.target.closest('[data-more]');
-      if (m) { open[m.dataset.more] = !open[m.dataset.more]; if (m.dataset.more === 'lounge') $('lbody').innerHTML = loungeBody(); else render(); return; }
+      if (m) {
+        open[m.dataset.more] = !open[m.dataset.more];
+        if (m.dataset.more === 'lounge') $('lbody').innerHTML = loungeBody(); else if (m.dataset.more === 'valet') $('vbody').innerHTML = valetBody(); else render();
+        return;
+      }
+      const va = e.target.closest('[data-vap]');
+      if (va) { vap = va.dataset.vap; [...$('prep').querySelectorAll('[data-vap]')].forEach((b) => b.setAttribute('aria-pressed', String(b === va))); $('vbody').innerHTML = valetBody(); return; }
       const sc = e.target.closest('[data-scope]');
       if (sc) { lscope = sc.dataset.scope; [...$('prep').querySelectorAll('[data-scope]')].forEach((b) => b.setAttribute('aria-pressed', String(b === sc))); $('lbody').innerHTML = loungeBody(); }
     });
     let t;
     $('prep').addEventListener('input', (e) => {
+      if (e.target.id === 'tv-vq') { clearTimeout(t); t = setTimeout(() => { vq = e.target.value.trim(); $('vbody').innerHTML = valetBody(); }, 120); return; }
       if (e.target.id !== 'tv-lq') return;
       clearTimeout(t); t = setTimeout(() => { lq = e.target.value.trim(); $('lbody').innerHTML = loungeBody(); }, 120);
     });

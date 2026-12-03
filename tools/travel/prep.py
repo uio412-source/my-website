@@ -136,6 +136,117 @@ def rate_num(r):
     return max(nums) if nums else 0
 
 
+# ----- 공항 발레파킹: 어느 공항에서, 어떤 조건(전월실적·횟수)으로 되는지 -----
+# 표에 '공항발레파킹 서비스'·'티타늄 서비스' 같은 이름만 있으면 내 카드로 인천에서 되는지, 몇 번 되는지 알 수 없어서
+# 선택 서비스(brand-services)·카드 DB의 값을 공항·조건 칸으로 나눠 넣습니다. 원문에 없는 값은 비워 둡니다(추측 안 함).
+AIRPORTS = [
+    ("인천", re.compile(r"인천|T[12](?!\d)|여객\s*터미널|터미널\s*[12]|[12]\s*터미널")),
+    ("김포", re.compile(r"김포")),
+    ("김해", re.compile(r"김해")),
+    ("제주", re.compile(r"제주\s*(?:국제)?\s*공항")),
+    ("청주", re.compile(r"청주")),
+    ("대구", re.compile(r"대구\s*(?:국제)?\s*공항")),
+]
+VALET_WORD = re.compile(r"발레|발렛|주차\s*대행")
+# '김포·김해 공항 발레는 NH카드 미제공'처럼 안 되는 공항을 적은 괄호·항목은 공항을 읽을 때 뺌
+VALET_NEG = re.compile(r"미제공|제외|불가|제공하지|제공되지")
+VALET_SPLIT = re.compile(r"\s+-\s+|\s*[;；\n]\s*|(?<=[.。])\s+")
+
+
+def valet_airports(text):
+    text = re.sub(r"\([^()]*\)", lambda m: " " if VALET_NEG.search(m.group(0)) else m.group(0), clean(text))
+    text = " ; ".join(p for p in re.split(r"[;；]", text) if not VALET_NEG.search(p))
+    return [name for name, rx in AIRPORTS if rx.search(text)]
+
+
+def won_man(n):
+    return f"{n // 10000:,}만원" if n % 10000 == 0 else f"{n:,}원"
+
+
+def spend_text(n):
+    """전월실적 조건. 0은 수집 양식에서 '실적 무관'(docs/data-update.md), None은 모름"""
+    if n is None or not isinstance(n, int):
+        return ""
+    return "실적 무관" if n == 0 else f"전월 {won_man(n)} 이상"
+
+
+def times_text(s, conds=""):
+    parts = []
+    if s.get("monthlyLimit"):
+        parts.append(f"월 {s['monthlyLimit']}회")
+    if s.get("annualLimit"):
+        parts.append(f"연 {s['annualLimit']}회")
+    t = "·".join(parts)
+    shared = clean(s.get("sharedWith") or s.get("sharedLimitGroup") or "")
+    if t and "호텔" in shared:
+        t += "(호텔 발레와 통합)"
+    if not t and re.search(r"(횟수|이용)\s*제한\s*없", conds + " " + shared):
+        t = "횟수 제한 없음"
+    return t
+
+
+def service_term(s):
+    """선택 서비스·카드 DB networkServices 한 줄 → {공항, 실적, 횟수}"""
+    conds = " ; ".join(clean(c) for c in s.get("conditions") or [])
+    shared = clean(s.get("sharedWith") or s.get("sharedLimitGroup"))
+    text = " ; ".join([clean(s.get("title")), clean(s.get("coverage") or s.get("coverageText")), shared, conds])
+    airports, times = valet_airports(text), times_text(s, conds)
+    if len(airports) > 1 and times and "통합" in shared and "호텔" not in shared:
+        times += "(공항 통합)"
+    kind = "parking" if s.get("category") == "airport_parking" else "valet"
+    spend = spend_text(s.get("minimumSpend"))
+    if not spend and re.search(r"실적.{0,12}상이", conds):
+        spend = "실적 조건은 카드마다 다름"
+    return {"kind": kind, "what": "주차 할인" if kind == "parking" else "", "airports": airports, "spend": spend, "times": times}
+
+
+# 우리카드 '공항 주차 할인'처럼 발레가 아니라 주차요금 할인인 혜택(원문에 '발레파킹 요금 … 할인 불가'가 같이 적혀 있어 발레로 잘못 읽혔음)
+PARK_WHAT = re.compile(r"주차(?:장|요금)?\s*(\d+만\s*원)\s*이상\s*결제\s*시\s*(\d+만\s*원)\s*(?:청구\s*)?할인")
+# 상품 페이지 표를 그대로 옮긴 '월 이용가능 횟수 연 이용가능 횟수 … 50만원 이상 2회 8회'
+TABLE_TIMES = re.compile(r"월\s*이용\s*가능\s*횟수.{0,30}?연\s*이용\s*가능\s*횟수.{0,80}?(\d+)\s*회\s+(\d+)\s*회")
+
+
+def benefit_term(b):
+    """카드 혜택 원문 한 줄(구조 없음) → 발레·주차 문구가 있는 부분에서만 공항·횟수를 읽음"""
+    t, d = clean(b.get("title")), clean(b.get("detail"))
+    parking = "주차" in t and not VALET_WORD.search(t) and "라운지" not in t
+    if parking or (VALET_WORD.search(t) and "라운지" not in t):
+        text = t + " ; " + d[:300]
+    else:  # '공항라운지 연 2회 - 공항/호텔 발레파킹'처럼 다른 혜택과 섞인 줄은 발레가 든 조각만
+        text = " ; ".join(p for p in VALET_SPLIT.split(t + " ; " + d) if VALET_WORD.search(p) and not VALET_NEG.search(p))
+    m = [(u, int(n)) for u, n in re.findall(r"(월|연|년)\s*(\d{1,2})\s*회", text)]
+    lim = {"monthlyLimit": next((n for u, n in m if u == "월"), None), "annualLimit": next((n for u, n in m if u != "월"), None)}
+    tt = TABLE_TIMES.search(text)
+    if tt and not m:
+        lim = {"monthlyLimit": int(tt.group(1)), "annualLimit": int(tt.group(2))}
+    what = ""
+    if parking:
+        w = PARK_WHAT.search(d)
+        what = f"주차 {w.group(1)} 이상 결제 시 {w.group(2)} 할인" if w else "주차 할인"
+    ms = b.get("minimumSpend")
+    return {"kind": "parking" if parking else "valet", "what": what, "airports": valet_airports(text),
+            "spend": spend_text(ms) if ms else "", "times": times_text(lim, text)}
+
+
+def merge_terms(terms):
+    """같은 카드(같은 브랜드 안내)의 공항별 서비스를 종류·실적·횟수가 같은 것끼리 묶음"""
+    out = []
+    for t in terms:
+        same = next((o for o in out if all(o[k] == t[k] for k in ("kind", "what", "spend", "times"))), None)
+        if same:
+            same["airports"] += [a for a in t["airports"] if a not in same["airports"]]
+            same["single"] = same["single"] and len(t["airports"]) == 1
+        else:
+            out.append({**t, "airports": list(t["airports"]), "single": len(t["airports"]) == 1})
+    order = [a for a, _ in AIRPORTS]
+    for o in out:
+        o["airports"].sort(key=order.index)
+        # 공항 하나씩인 서비스(인천 월 3회 + 김포 월 3회)를 한 줄로 묶었으면 '공항마다'를 붙여 통합 횟수로 읽히지 않게
+        if o.pop("single") and len(o["airports"]) > 1 and o["times"]:
+            o["times"] = "공항마다 " + o["times"]
+    return out
+
+
 def cards_index():
     raw = json.loads(gzip.decompress(CARDS.read_bytes()))
     cards = raw if isinstance(raw, list) else raw["cards"]
@@ -174,23 +285,59 @@ def cards_index():
                     continue
                 dutyfree.append({**base, "title": short(t, 60), "rate": clean(b.get("rate")) or "", "n": n})
                 break
-        # 공항 발레·주차
-        for s in c.get("networkServices") or []:
-            if s.get("category") == "airport_valet":
-                valet.append({**base, "title": clean(s.get("title")) or "공항 발레파킹"})
-                break
+        # 공항 발레·주차: 카드 DB의 국제브랜드 서비스(구조화) → 없으면 혜택 원문
+        svc = [s for s in c.get("networkServices") or [] if s.get("category") == "airport_valet"]
+        if svc:
+            prog = " ".join(x for x in (svc[0].get("network"), svc[0].get("tier")) if x)
+            valet.append({**base, "prog": prog, "terms": merge_terms([service_term(s) for s in svc])})
         else:
             for b in c.get("benefits") or []:
                 t, d = clean(b.get("title")), clean(b.get("detail"))
                 if re.search(r"공항.{0,6}(발레|주차)|주차대행", t + " " + d[:300]):
-                    valet.append({**base, "title": short(t, 50)})
+                    valet.append({**base, "prog": "", "terms": merge_terms([benefit_term(b)])})
                     break
     lounge.sort(key=lambda x: (not x["overseas"], x["issuer"], x["name"]))
     dutyfree.sort(key=lambda x: (-x["n"], x["issuer"]))
-    valet.sort(key=lambda x: (x["issuer"], x["name"]))
     for x in dutyfree:
         del x["n"]
     return lounge, dutyfree, valet
+
+
+NETS = ["Visa", "Mastercard", "American Express", "UnionPay", "JCB", "Diners Club"]
+
+
+def prog_label(progs):
+    """['Visa Platinum', 'American Express Platinum'] → 'Visa·AMEX Platinum' (등급이 같으면 묶음)"""
+    parts = []
+    for p in dict.fromkeys(re.sub(r"\s+\d+$", "", p) for p in progs):  # 'Mastercard World 02'(안내문 번호) → 'Mastercard World'
+        net = next((n for n in NETS if p.startswith(n)), "")
+        parts.append((net.replace("American Express", "AMEX"), p[len(net):].strip()) if net else ("", p))
+    tiers = {t for _, t in parts}
+    if len(parts) > 1 and len(tiers) == 1 and all(n for n, _ in parts):
+        return "·".join(n for n, _ in parts) + " " + tiers.pop()
+    return " / ".join(f"{n} {t}".strip() for n, t in parts)
+
+
+def merge_valet_rows(valet):
+    """같은 카드가 브랜드만 다르고 조건이 같으면 한 줄로(브랜드 이름은 모아서), 주차 할인 줄은 같은 카드의 발레 줄에 붙임"""
+    out, by = [], {}
+    for c in sorted(valet, key=lambda x: (x["issuer"], x["name"], x["prog"])):
+        key = (c["issuer"], c["name"], json.dumps(c["terms"], ensure_ascii=False, sort_keys=True))
+        if key in by:
+            r = by[key]
+            r["progs"] += [c["prog"]] if c["prog"] and c["prog"] not in r["progs"] else []
+            r["id"] = r["id"] or c["id"]
+        else:
+            by[key] = {**c, "progs": [c["prog"]] if c["prog"] else []}
+            out.append(by[key])
+    for c in [x for x in out if not x["progs"] and all(t["kind"] == "parking" for t in x["terms"])]:
+        mate = next((x for x in out if x is not c and (x["issuer"], x["name"]) == (c["issuer"], c["name"])), None)
+        if mate:
+            mate["terms"] = mate["terms"] + c["terms"]
+            out.remove(c)
+    for c in out:
+        c["prog"] = prog_label(c.pop("progs"))
+    return out
 
 
 def hotel_chain_events():
@@ -227,7 +374,7 @@ def brand_cards():
             if s["category"] == "airport_lounge":
                 lounge.append({**base, "title": s["title"], "text": short(text, 110), "overseas": bool(OVERSEAS.search(text)), "domestic": bool(DOMESTIC.search(text)) or not OVERSEAS.search(text)})
             elif s["category"] in ("airport_valet", "airport_parking"):
-                valet.append({**base, "title": s["title"]})
+                valet.append({**base, "term": service_term(s)})
     return lounge, valet
 
 
@@ -245,12 +392,25 @@ def main():
                 continue
             lounge.append({"id": cid or "", "issuer": x["issuer"], "name": name, "type": "", "fee": None, "arrival": bool(ARRIVAL.search(x["text"])),
                            "overseas": x["overseas"], "domestic": x["domestic"], "items": [{"title": f"{x['program']} · {x['title']}", "text": x["text"], "arrival": False}]})
-    have_v = {c["id"] for c in valet}
+    # 선택 서비스로 공항 발레가 되는 카드: 카드 DB 국제브랜드 서비스에 발레가 없는 카드만. 같은 카드·같은 브랜드 안내의 공항별 서비스(인천·김포·김해)는 한 줄로.
+    # 카드 혜택 원문에서 읽은 발레 줄('티타늄 서비스')은 같은 카드의 선택 서비스 안내가 있으면 그쪽(공항·횟수가 적힌 쪽)으로 바꿈
+    brand_ids = {cid for x in b_valet for cid in x["ids"] if cid}
+    valet = [c for c in valet if c["prog"] or c["id"] not in brand_ids or any(t["kind"] == "parking" for t in c["terms"])]
+    have_v = {c["id"] for c in valet if c["prog"]}
+    extra = {}
     for x in b_valet:
         for i, name in enumerate(x["cards"]):
             cid = x["ids"][i] if i < len(x["ids"]) else None
-            if not (cid and cid in have_v):
-                valet.append({"id": cid or "", "issuer": x["issuer"], "name": name, "type": "", "fee": None, "title": f"{x['program']} · {x['title']}"})
+            if cid and cid in have_v:
+                continue
+            row = extra.setdefault((x["issuer"], name, x["program"]), {"id": cid or "", "issuer": x["issuer"], "name": name, "type": "", "fee": None,
+                                                                       "prog": x["program"], "terms": []})
+            row["id"] = row["id"] or cid or ""
+            row["terms"].append(x["term"])
+    for row in extra.values():
+        row["terms"] = merge_terms(row["terms"])
+        valet.append(row)
+    valet = merge_valet_rows(valet)
     out = {
         "built": TODAY,
         "air": {"events": vend.get("airline", []) + vend.get("ota", []) + ev["air"], "links": [{"name": n, "url": u} for n, u in AIRLINES]},
