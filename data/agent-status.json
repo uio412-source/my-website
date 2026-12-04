@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T04:55:41+09:00",
+  "generatedAt": "2026-12-05T04:56:44+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -52,7 +52,7 @@
         {
           "at": "2026-12-05T04:55:00+09:00",
           "kind": "collect",
-          "pr": null,
+          "pr": 795,
           "summary": "card-terms 신한카드 1종(대기열 밖 가족 변형) — 신한카드 플리(shinhan-202205190001, 1216829, 여신협회 심의필 2026-C1a-14745 · 2026-09-23). 12-04에 검색 색인이 없어 못 열던 주소가 이번엔 WebSearch에 나와 WebFetch로 옮김: Daily 결제일 할인(국내 SOL페이 0.9%·그 외 0.5%·해외 일시불 0.5%, 전월 조건·한도 없음)·Weekly 할인 쿠폰(3천원 월 1회 + 1천원 주 1회×3, 건당 5천원 이상)·Monthly 단골 적립(My Pick 가맹점 3·6·9번째 1,000P, 월 3,000P). 연회비는 페이지 칸이 자리표시자라 카드 DB annualFeeText. 카드 전월실적은 쿠폰·단골 적립 조건 40만원(Daily 줄은 '조건 없음'으로 따로) — 0으로 두면 card-terms.mjs가 버려 빈칸이 됨. 상세에 붙고 혜택 표 정리본(cover 1.0). 나머지 후보는 심의필 기간 밖·열기 권한 막힘으로 0종(skipped 참고)",
           "queueKeys": [
             "shinhan-202205190001"
@@ -4667,6 +4667,16 @@
   ],
   "openPRs": [
     {
+      "number": 795,
+      "title": "data: 수집 2026-12-05 (Claude · 상품설명서 1종)",
+      "agent": "Claude",
+      "branch": "ai/claude/data-2026-12-05",
+      "createdAtKST": "2026-12-05 04:56",
+      "area": "4파일 · data/ 2 · data/inbox/card-terms 1 · docs/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/795",
+      "draft": true
+    },
+    {
       "number": 734,
       "title": "fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정",
       "agent": "ChatGPT",
@@ -5333,20 +5343,6 @@
       "area": "3파일 · data/ 2 · docs/ 1",
       "files": 3,
       "url": "https://github.com/uio412-source/my-website/pull/757"
-    },
-    {
-      "number": 755,
-      "title": "fix(cards): 신한 전수 대조 — 통합할인한도 누락 피킹률 14장 정정",
-      "agent": "Grok",
-      "branch": "ai/grok/shinhan-audit-2026-12-02",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T22:44:23Z",
-      "mergedAtKST": "2026-12-02 07:44",
-      "createdAt": "2026-12-01T22:43:49Z",
-      "createdAtKST": "2026-12-02 07:43",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/755"
     }
   ],
   "queue": {
@@ -8161,7 +8157,7 @@
       "status": "resolved",
       "reason": "상세 주소(2014054·1216829)가 shinhancard.com 검색 결과에 안 나와 WebFetch 권한(PROVENANCE) 확보 실패",
       "retry": "브라우저가 있는 에이전트가 카드 DB sourceUrl로 직접 열기, 또는 검색 색인이 생기면 다시 → 2026-12-05 플리(1216829)는 검색 색인에 나와 수집. 유나(2014054)는 2026-12-05 새 항목으로 계속 open",
-      "ref": "ai/claude/data-2026-12-05 (플리 수집)"
+      "ref": "#795"
     },
     {
       "date": "",
