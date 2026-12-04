@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T22:30:23+09:00",
+  "generatedAt": "2026-12-05T02:46:47+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -521,15 +521,28 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-04T22:35:00+09:00",
+      "updatedAt": "2026-12-05T03:10:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 791,
-        "title": "fix(cards): Mr. Cards '피킹률' 표기를 '최대 피킹률'로 통일 (Ahn 2026-12-04)",
-        "mergedAt": "2026-12-04T13:25:50Z",
-        "mergedAtKST": "2026-12-04 22:25"
+        "number": 792,
+        "title": "chore(agent): Pickle 기록 — Mr. Cards '최대 피킹률' 표기 변경(PR #791)",
+        "mergedAt": "2026-12-04T13:30:50Z",
+        "mergedAtKST": "2026-12-04 22:30"
       },
       "runs": [
+        {
+          "at": "2026-12-05T03:10:00+09:00",
+          "kind": "audit",
+          "pr": null,
+          "summary": "카드 상품 100건 전수 검수 3일차 — B1 잔여(IBK 8·KB 11·SC 4·iM 3·신협 4·현대 5·경남 1·케이뱅크 1·수협 5·삼성 19·우리 14·MG 2·우체국 1·전북 1 = 78장) + A7 자동 제외 카드 21장(KB 13·iM 6·경남 2), 신한 90장은 Grok 영역으로 계속 제외. 수정 10장: kb-09561(건별 1만·연 한도 4건), cu-5(주유 건당 3만원·주요서비스 통합 캐시백 6구간 sharedTiers), cu-1080(70원/700원 두 구간), im-311692(국내 기본적립 실적 구간별 0.1~1.0%), woori-102865(전월실적 0→30만·영역별 캐시백 한도), woori-103687(통신요금 2,000/4,000/7,000 tiers), woori-103490(일본 10%·국내 쇼핑 5%·푸드 5% 누락 추가), woori-100930(생활 5%·커피 25%·유가보조금 추가), woori-103757(리터당 5~15원→35~50원), woori-104146(경유·화물특화주유소 조건). 보류 13장(현대 KALE 2·MG 2·우체국 1·전북 1·수협 4·우리 3). 새 원문 경로: 삼성 Nuxt SSR 페이로드, 우리 브라우저 textContent, 신협/부산 이미지 PDF 렌더. 상세 docs/picking-audit-cards-2026-12-05.md",
+          "picking": {
+            "checked": 100,
+            "fixed": 10,
+            "pending": 13,
+            "note": "A8·A9·A10·A11·A15 0건 유지 · B1 298장(기준값 변동) · terms_to_plans 전체 재생성 971→616장이라 미커밋"
+          },
+          "queueKeys": []
+        },
         {
           "at": "2026-12-04T22:32:00+09:00",
           "kind": "code",
@@ -4634,7 +4647,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 39.0,
+      "ageHours": 43.3,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -4761,6 +4774,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 792,
+      "title": "chore(agent): Pickle 기록 — Mr. Cards '최대 피킹률' 표기 변경(PR #791)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/max-picking-label-note",
+      "state": "MERGED",
+      "mergedAt": "2026-12-04T13:30:50Z",
+      "mergedAtKST": "2026-12-04 22:30",
+      "createdAt": "2026-12-04T13:30:33Z",
+      "createdAtKST": "2026-12-04 22:30",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/792"
+    },
     {
       "number": 791,
       "title": "fix(cards): Mr. Cards '피킹률' 표기를 '최대 피킹률'로 통일 (Ahn 2026-12-04)",
@@ -5306,20 +5333,6 @@
       "area": "3파일 · data/inbox/card-terms 2 · paymorevent/ 1",
       "files": 3,
       "url": "https://github.com/uio412-source/my-website/pull/753"
-    },
-    {
-      "number": 752,
-      "title": "chore(agent): Pickle 야간 수집·검수 기록·대기열·현재판 갱신 (2026-12-02)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/sync-2026-12-02",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T17:44:50Z",
-      "mergedAtKST": "2026-12-02 02:44",
-      "createdAt": "2026-12-01T17:44:25Z",
-      "createdAtKST": "2026-12-02 02:44",
-      "area": "4파일 · data/ 3 · docs/ 1",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/752"
     }
   ],
   "queue": {

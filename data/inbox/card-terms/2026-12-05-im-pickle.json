@@ -1,0 +1,213 @@
+{
+ "type": "card-terms",
+ "issuer": "iM뱅크",
+ "collectedAt": "2026-12-05",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "im-311692",
+   "queueKey": "im-311692",
+   "name": "그린카드 v2",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=311692&mbkNo=031",
+   "termsUrl": "https://www.imbank.co.kr/upload/newbbs/FNM001/202401221544499424957821.pdf",
+   "docDate": "2021-09-14",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 10000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 12000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 400000,
+   "spendBasis": "전월 1일~말일 국내 가맹점 이용액. 해외·후불교통 등은 실적 제외.",
+   "grace": "카드 발급 등록월 포함 익월 말까지 전월 실적을 40만원으로 간주",
+   "spendExclusions": [
+    "단기카드대출",
+    "장기카드대출",
+    "수수료 및 이자",
+    "연회비",
+    "해외매출",
+    "무이자할부",
+    "제세공과금",
+    "상품권",
+    "대학등록금",
+    "아파트관리비",
+    "후불교통",
+    "해외 매출",
+    "후불교통 이용금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "제세공과금",
+    "상품권",
+    "대학등록금",
+    "아파트관리비",
+    "단기카드대출",
+    "장기카드대출",
+    "수수료 및 이자",
+    "연회비",
+    "해외매출"
+   ],
+   "benefits": [
+    {
+     "group": "기본 적립",
+     "label": "국내",
+     "place": "국내 전 가맹점",
+     "value": "0.1~1.0%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "실적 구간별 0.1~1.0%",
+     "conditions": [
+      "전월 40만원 미만 0.1%, 40만원 이상 0.3%",
+      "80만원 이상 0.5%, 120만원 이상 0.7%",
+      "300만원 이상 1.0%",
+      "무이자할부·후불교통·제세공과금 등 제외"
+     ]
+    },
+    {
+     "group": "특화",
+     "label": "온라인쇼핑",
+     "place": "온라인 쇼핑 업종",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "cap": null,
+     "shared": "특화 통합",
+     "limits": "월 2회",
+     "conditions": [
+      "40만~80만 5천점",
+      "80만~120만 1만점",
+      "120만원 이상 1만5천점",
+      "온라인쇼핑·생활요금·대중교통의 월 특화 적립을 통합 집계"
+     ],
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 800000,
+       "cap": 10000
+      },
+      {
+       "spend": 1200000,
+       "cap": 15000
+      }
+     ],
+     "capScope": "월"
+    },
+    {
+     "group": "특화",
+     "label": "생활요금",
+     "place": "생활요금·통신요금(SKT·KT·LG U+ 유무선)·전기요금 자동이체",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "cap": null,
+     "shared": "특화 통합",
+     "limits": "요금당 월 1회",
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 800000,
+       "cap": 10000
+      },
+      {
+       "spend": 1200000,
+       "cap": 15000
+      }
+     ],
+     "capScope": "월",
+     "conditions": [
+      "온라인쇼핑·생활요금·대중교통의 월 특화 적립을 통합 집계"
+     ]
+    },
+    {
+     "group": "특화",
+     "label": "버스·지하철",
+     "place": "전국 버스·지하철 후불교통(공항리무진·고속·시외버스·통행료 제외)",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "cap": null,
+     "shared": "특화 통합",
+     "limits": "월 1만원 이상 이용 시 · 120만원↑ 20%",
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 800000,
+       "cap": 10000
+      },
+      {
+       "spend": 1200000,
+       "cap": 15000
+      }
+     ],
+     "capScope": "월",
+     "conditions": [
+      "온라인쇼핑·생활요금·대중교통의 월 특화 적립을 통합 집계"
+     ]
+    },
+    {
+     "group": "특화",
+     "label": "KTX·고속버스",
+     "place": "철도·고속버스터미널 등록 가맹점",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "cap": null,
+     "shared": "특화 통합",
+     "limits": "통합 일 1회·월 2회",
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 800000,
+       "cap": 10000
+      },
+      {
+       "spend": 1200000,
+       "cap": 15000
+      }
+     ],
+     "capScope": "월",
+     "conditions": [
+      "온라인쇼핑·생활요금·대중교통의 월 특화 적립을 통합 집계"
+     ]
+    },
+    {
+     "group": "특화",
+     "label": "영화",
+     "place": "CGV·롯데시네마 온라인 예매",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": 2000,
+     "capScope": "월",
+     "limits": "통합 월 1회 · 1만원 이상 결제",
+     "conditions": [
+      "예매 대행업체·CGV 티켓/팝콘 스토어 구매 제외"
+     ]
+    }
+   ]
+  }
+ ]
+}
