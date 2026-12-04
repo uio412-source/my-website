@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-04 02:54 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-04 05:01 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,8 @@ _자동 생성 2026-12-04 02:54 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#787](https://github.com/uio412-source/my-website/pull/787) | Pickle | chore(data): 수집 대기열 갱신 (2026-12-04) | 2026-12-04 03:01 | 1파일 · data/ 1 | 머지 |
+| [#786](https://github.com/uio412-source/my-website/pull/786) | Pickle | fix(cards): zgm 스스로카드 정리본 cardType debit→credit — 카드 상세에 표가… | 2026-12-04 02:55 | 6파일 · docs/ 3 · data/ 2 · data/inbox/card-terms… | 머지 |
 | [#785](https://github.com/uio412-source/my-website/pull/785) | Pickle | chore(agent): Pickle 2026-12-03 카드 100건 검수 2일차 기록·잠금 해제 | 2026-12-04 02:51 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#784](https://github.com/uio412-source/my-website/pull/784) | Pickle | fix(cards): 카드 100건 전수 검수 2일차 — 모드별 한도 분리·통합 적립 한도 4장 정정 | 2026-12-04 02:46 | 7파일 · data/inbox/card-terms 3 · docs/ 3 · data/… | 머지 |
 | [#783](https://github.com/uio412-source/my-website/pull/783) | Claude | feat(travel): 여행준비 공항 발레파킹 카드에 공항·실적·횟수, 주차 할인 구분 | 2026-12-03 14:06 | 5파일 · assets/ 2 · docs/ 1 · tools/travel 1 외 1곳 | 머지 |
@@ -60,8 +62,6 @@ _자동 생성 2026-12-04 02:54 KST · `python tools/data/agent_sync.py` · 기�
 | [#764](https://github.com/uio412-source/my-website/pull/764) | Grok | data: 핫딜 수집 2026-12-02 14시 (Grok · 미확인 23건) | 2026-12-02 14:46 | 1파일 · data/inbox/hot-deals 1 | 머지 |
 | [#763](https://github.com/uio412-source/my-website/pull/763) | Grok | data: 핫딜 수집 2026-12-02 13시 (Grok · 미확인 39건) | 2026-12-02 13:42 | 1파일 · data/inbox/hot-deals 1 | 머지 |
 | [#762](https://github.com/uio412-source/my-website/pull/762) | Grok | data: 핫딜 수집 2026-12-02 (Grok · 미확인 24건) | 2026-12-02 12:53 | 1파일 · data/inbox/hot-deals 1 | 머지 |
-| [#761](https://github.com/uio412-source/my-website/pull/761) | Pickle | fix(picking): 배포 빌드를 멈춘 신한 다이소 옛 배분 계획 메모 정리 | 2026-12-02 10:25 | 4파일 · data/ 2 · docs/ 1 · paymorevent/ 1 | 머지 |
-| [#760](https://github.com/uio412-source/my-website/pull/760) | Grok | chore(agent): Grok 2026-12-02 신한 Ahn 결정 반영 기록, 잠금 해제 | 2026-12-02 08:00 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 19시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 22시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -79,6 +79,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
+| [#788](https://github.com/uio412-source/my-website/pull/788) (초안) | Claude | `ai/claude/data-2026-12-04` | 2026-12-04 05:01 | 5파일 · data/ 3 · data/inbox/card-terms 1… | data: 수집 2026-12-04 (Claude · 상품설명서 9종) |
 | [#779](https://github.com/uio412-source/my-website/pull/779) (초안) | Claude | `ai/claude/data-2026-12-03` | 2026-12-03 05:00 | 5파일 · data/ 3 · data/inbox/card-terms 1… | data: 수집 2026-12-03 (Claude · 상품설명서 8종) |
 | [#734](https://github.com/uio412-source/my-website/pull/734) | ChatGPT | `ai/chatgpt/fix-issuance-december-…` | 2026-12-01 16:01 | 7파일 · paymorevent/ 5 · tools/data 2 | fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
@@ -93,28 +94,28 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | [#277](https://github.com/uio412-source/my-website/pull/277) (초안) | Claude | `ai/claude/data-2026-11-28` | 2026-11-28 05:05 | 6파일 · data/ 3 · data/inbox/card-terms 2… | data: 수집 2026-11-28 (Claude · 상품설명서 7종) |
 | [#173](https://github.com/uio412-source/my-website/pull/173) | ChatGPT | `ai/chatgpt/fix-accor-meapac-booki…` | 2026-11-27 08:46 | 1파일 · hotels/ 1 | fix(hotels): 아코르 아태 세일 예약 마감 정정 |
 
-### 수집 대기열 (`data/collect-queue.json`, built 2026-12-02)
+### 수집 대기열 (`data/collect-queue.json`, built 2026-12-04)
 
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
 - **다음 시작점** — cards `kb-09084` · brandPrograms `shinhan-mastercard-titanium`
 - **남은 카드** 22 / 1463종 · **브랜드 프로그램** todo 24 · valet-only 1 / 88개 · **이벤트 출처** 한 번이라도 모은 곳 23 / 30곳
-- **최근 수집일** — card-terms 2026-12-01 · brand-services 2026-12-02 · card-events 2026-12-01 · hotel-events 2026-12-01 · travel-events 2026-11-30 · card-products 2026-12-01
+- **최근 수집일** — card-terms 2026-12-04 · brand-services 2026-12-02 · card-events 2026-12-03 · hotel-events 2026-12-01 · travel-events 2026-11-30 · card-products 2026-12-03
 
 ### 에이전트별 마지막 반영
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #781 data: 수집 2026-12-03 (위비트래블 12월 이벤… | 2026-12-03 11:54 | 0건 |
-| Claude | `data/agent-notes/claude.json` | #783 feat(travel): 여행준비 공항 발레파킹 카드에 공항… | 2026-12-03 14:06 | 18건 |
-| Pickle | `data/agent-notes/pickle.json` | #785 chore(agent): Pickle 2026-12-03 카… | 2026-12-04 02:51 | 212건 |
+| Claude | `data/agent-notes/claude.json` | #783 feat(travel): 여행준비 공항 발레파킹 카드에 공항… | 2026-12-03 14:06 | 22건 |
+| Pickle | `data/agent-notes/pickle.json` | #787 chore(data): 수집 대기열 갱신 (2026-12-0… | 2026-12-04 03:01 | 212건 |
 | Grok | `data/agent-notes/grok.json` | #780 chore(agent): Grok 2026-12-03 작업 … | 2026-12-03 07:22 | 50건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 256건
+### 다시 볼 것 (open) — 259건
 
 - **2026-12-02 · Pickle · A14 잔여 5건 — samsung-abp1689·woori-102861·mg-104064·woori-500102·shinhan-201910140001**
   - 사유: 통합 한도 이름(shared)만 있고 금액(cap·limits)이 정리본에 없어 그룹만 묶으면 계산이 0이 됨. 자동 계획이 예산의 3~7배 결제를 가정(1.33·0.75·4.17·3.75·4.17%). docs/picking-audit-2026-12-02.md
@@ -513,12 +514,21 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 - **- · Claude · lotte-P14724-A14724 디지로카 Monaco**
   - 사유: 상품설명서 cardProvisionPath/P14724-A14724.pdf는 찾았으나 글꼴이 깨져 심의필 날짜를 못 읽음(docDate 필수라 뺌). 대기열 termsUrl(VISA_PLATINUM_04_260514.pdf)은 상품설명서가 아니라 브랜드 서비스 안내
   - 재시도: PDF를 fitz로 PNG 렌더해 심의필 날짜를 눈으로 읽고 옮기기
+- **- · Claude · shinhan-201405080004 S-Line 체크(마이펫) · shinhan-201405080002 S-Line 체크(미니언즈)**
+  - 사유: 공식 상세 주소(1187961·1188357)가 '페이지를 찾을 수 없습니다'(HTTP 200 오류 페이지). 발급 중단 공지는 못 봄
+  - 재시도: 신한카드 상품공시실·판매 중단 목록에서 확인해 card-products discontinued로(공지 주소 필수)
 - **- · Claude · shinhan-201507300001 The CLASSIC+ · shinhan-202408120002 The Premium PET · shinhan-202404220001 AK PLAZA Plus · shinhan-201907220001 11번가 · shinhan-202309010001 CJ ONE 프리즘 · shinhan-202103160001 IKEA Family**
   - 사유: 공식 상세 페이지의 심의필이 2021~2024년(2024.10.24·2024.06.18·2024.04.24·2023.12.28·2023.08.11·2021.04.20)이라 '올해·작년 문서' 규칙 밖
   - 재시도: 신한 상세 페이지 하단 심의필이 2025년 이후로 바뀌면 같은 페이지에서 옮기기
+- **- · Claude · shinhan-202207070002 S-Line 체크(배민커넥트) · shinhan-202310160002 My TeenS(포차코) · shinhan-202408120003 Deep Store(우리먹거리) · shinhan-202410250001 SOL글로벌 체크(산리오캐릭터즈) · shinhan-202410250002 SOL글로벌U 체크(쿠로미)**
+  - 사유: 상세 페이지는 읽혔으나 심의필이 2023-07-24(준법감시)·2024-03-25(여신협회)·2018-07-05(여신협회)·2024-09-24(준법감시)·2024-09-24로 올해·작년 규칙 밖
+  - 재시도: 새 판 심의필이 붙으면 같은 페이지에서
 - **- · Claude · shinhan-202501310002 Point Plan 체크(SOL 모임) · shinhan-202609080001 FOCUS 신한카드 체크**
   - 사유: SOL 모임은 준법감시 심의필 2024.06.10(올해·작년 규칙 밖). FOCUS는 외국인 전용 체크카드인데 WebFetch 요약에서 심의필 날짜를 못 읽음
   - 재시도: SOL 모임은 새 판이 나오면, FOCUS는 상세 페이지 하단 심의필을 짧은 질문으로 다시 읽기
+- **- · Claude · shinhan-202608120001 나라사랑카드 체크(유나) · shinhan-202205190001 신한카드 플리**
+  - 사유: 상세 주소(2014054·1216829)가 shinhancard.com 검색 결과에 안 나와 WebFetch 권한(PROVENANCE) 확보 실패
+  - 재시도: 브라우저가 있는 에이전트가 카드 DB sourceUrl로 직접 열기, 또는 검색 색인이 생기면 다시
 - **- · Claude · tools/data/inbox.py card-terms cardId 규칙**
   - 사유: ID 정규식이 소문자만 받아 대문자가 든 카드 DB id(lotte-P14715-A14715, kj-CDR…)를 cardId에 못 넣음 → cardId null + queueKey로 둠(머지는 이름으로 연결됨)
   - 재시도: check_card_terms에서 cardId만 카드 DB id 형식(대소문자)을 허용하도록 고치기
@@ -931,7 +941,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
   - 사유: 카드 페이지에 혜택 요약은 있으나 상품설명서 기준일(준법심의·심의필)이 노출되지 않아 docDate를 근거 없이 정할 수 없음
   - 재시도: 상품설명서 PDF 링크를 찾아 심의필 날짜 확보 후 수집
 
-### 다른 경로로 처리 (workaround) — 24건
+### 다른 경로로 처리 (workaround) — 25건
 
 - **2026-12-01 · Pickle · PDF 글자 깨짐(신한 등)**
   - 사유: pypdf로는 글리프 매핑이 없어 깨지지만 PyMuPDF(get_text)로는 같은 PDF가 정상 추출됩니다. 표가 이미지인 PDF(KB 상품설명서 등)는 페이지를 PNG(140dpi)로 렌더해 판독
@@ -990,6 +1000,9 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 - **2026-11-25 · Pickle · BC 상품설명서 6건(101874·101877·101881·101883·104063·104453)**
   - 사유: PDF가 이미지로만 되어 있어 텍스트 추출이 안 됨
   - 대신 이렇게: 공식 상품 페이지 본문으로 대체 확인(내용 일치 확인함). 글자 추출이 꼭 필요하면 OCR이 필요하고, 보통은 상품 페이지 본문으로 충분
+- **- · Claude · Claude 예약 실행 WebFetch — 카드 DB sourceUrl을 그대로 열기**
+  - 사유: web-fetch는 대화에 '보인' 주소만 열 수 있어서, 카드 DB에서 읽은 shinhancard.com 상세 주소 12개가 전부 PROVENANCE_REQUIRED(권한 요청 시간 초과)로 막힘
+  - 대신 이렇게: 먼저 WebSearch(allowed_domains shinhancard.com)로 카드 이름을 검색해 결과에 같은 주소가 나오면 그 주소로 WebFetch — 이번엔 이렇게 16개 열림. 검색에 안 나오는 주소(나라사랑 체크(유나) 2014054, 플리 1216829)는 못 엶
 - **- · Claude · docDate 규칙 — 준법심의 날짜**
   - 사유: 하나카드 상세 페이지는 여신금융협회 심의필(2017~2024)과 별도로 해마다 준법심의(A-26-xxxx, 2026)를 다시 받음. 페이지 내용이 2026년에 다시 확인된 것이라 준법심의 날짜를 docDate로 씀(Claude 판단, HJ 확인 전)
   - 대신 이렇게: HJ가 여신협회 심의필만 인정하면 2026-11-28-hana-claude.json에서 CLUB SK(2025-03-26) 외 29종을 빼면 됨

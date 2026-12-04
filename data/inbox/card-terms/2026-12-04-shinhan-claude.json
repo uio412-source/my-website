@@ -1,0 +1,3541 @@
+{
+  "type": "card-terms",
+  "issuer": "신한카드",
+  "collectedAt": "2026-12-04",
+  "collector": "Claude",
+  "cards": [
+    {
+      "cardId": "shinhan-202505210001",
+      "queueKey": "shinhan-202505210001",
+      "name": "신한카드 Hey Young 체크(먼작귀)",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/check/1233237_2206.html",
+      "termsUrl": null,
+      "docDate": "2025-04-08",
+      "annualFee": [
+        {
+          "brand": "Visa",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Visa"
+      ],
+      "minimumSpend": 200000,
+      "spendBasis": "지난달(1일~말일) 거래 시점 이용금액(해외는 매입일 기준)",
+      "grace": "카드 사용 등록월+1개월 말까지 20만~50만원 구간 적용(이 기간 월 50만원 이상이면 다음 달 해당 구간)",
+      "spendExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "각종 수수료/이자(할부수수료, 연체이자 등)",
+        "기프트카드/선불카드 구매·충전 금액",
+        "상품권/선불전자지급수단 구매·충전 금액",
+        "Tmoney 사용 금액"
+      ],
+      "benefitExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "각종 수수료/이자(할부수수료, 연체이자 등)",
+        "기프트카드/선불카드 구매·충전금액",
+        "포인트 사용거래 중 포인트 금액",
+        "무이자할부 이용거래",
+        "지방세",
+        "국세",
+        "4대보험(국민연금, 고용보험, 건강보험, 산재보험)",
+        "초중고 학교 납입금(스쿨뱅킹)",
+        "아파트관리비",
+        "도시가스",
+        "전기요금",
+        "수도요금",
+        "상품권/선불전자지급수단 구매·충전 금액",
+        "이 카드로 신한카드 할인서비스(이벤트 포함)를 적용받은 모든 거래",
+        "거래 취소금액",
+        "Tmoney 사용 금액"
+      ],
+      "benefits": [
+        {
+          "group": "생활",
+          "label": "대중교통",
+          "place": "마을·시내·시외·공항버스, 지하철(고속버스 제외) 후불교통",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": 3000,
+          "capScope": "월",
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": null,
+          "conditions": [
+            "후불교통 터치(RF) 거래만",
+            "Tmoney 사용 금액 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "이동통신",
+          "place": "SKT·KT·LG U+ 이동통신요금 자동납부",
+          "value": "2,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 5만원 이상 · 월 1회",
+          "conditions": [
+            "순수 통신요금 자동납부만(약정금액 대납·지점 월납·알뜰폰 제외)"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "영화",
+          "place": "CGV 영화 예매",
+          "value": "5,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 2만원 이상 · 월 1회",
+          "conditions": [
+            "CGV 사이트·앱 직접 접속 또는 현장 결제",
+            "기프트콘·상품권·온라인 매점 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "편의점",
+          "place": "GS25·CU·이마트24(오프라인)",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": []
+        },
+        {
+          "group": "생활",
+          "label": "카페",
+          "place": "스타벅스·투썸플레이스·이디야·폴바셋·메가MGC커피·빽다방·커피빈·엔제리너스",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": [
+            "스타벅스 사이렌오더 포함",
+            "입점 매장 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "패스트푸드",
+          "place": "KFC·크리스피크림도넛·배스킨라빈스(오프라인)",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": []
+        },
+        {
+          "group": "생활",
+          "label": "배달앱",
+          "place": "땡겨요(배달 이용)",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": [
+            "온라인 충전·선물하기 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "생활",
+          "place": "올리브영·다이소(다이소는 오프라인)",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": [
+            "입점 매장 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "OTT",
+          "place": "넷플릭스·디즈니플러스·티빙 공식 홈페이지 정기결제",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": [
+            "1회성 결제·앱마켓 인앱결제·통신요금 합산 결제 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "온라인쇼핑",
+          "place": "쿠팡(쿠팡이츠 포함)·무신사·지그재그·에이블리·크림",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 2만원 이상 · 일 1회/월 5회",
+          "conditions": []
+        },
+        {
+          "group": "간편결제",
+          "label": "간편결제",
+          "place": "신한 SOL페이(신한 슈퍼SOL 결제 포함)·삼성페이·헤이영페이 국내 결제",
+          "value": "1%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 2만원 이상",
+          "conditions": [
+            "생활 서비스와 겹치면 생활 서비스만 적용",
+            "가맹점명이 간편결제명(네이버페이 등)이면 제외"
+          ]
+        },
+        {
+          "group": "해외",
+          "label": "해외",
+          "place": "해외 일시불(해외 사이트 포함)",
+          "value": "1.2%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": null,
+          "limits": "지난달 실적·일/월 횟수·한도 제한 없음",
+          "conditions": [
+            "해외겸용(VISA) 카드",
+            "해외 일시불 후 할부 전환 건 제외",
+            "통합 캐시백 한도와 별도"
+          ]
+        },
+        {
+          "group": "해외",
+          "label": "해외 인출",
+          "place": "해외 ATM 인출(VISA 로고 ATM)",
+          "value": "US$3",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": 10000,
+          "capScope": "월",
+          "limits": "건당 US$3 · 일 1회 · 월 1만원 한도",
+          "conditions": [
+            "인출 수수료 건당 US$3+이용금액의 1.1% 별도",
+            "통합 캐시백 한도와 별도"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "shinhan-202509090002",
+      "queueKey": "shinhan-202509090002",
+      "name": "신한카드 Hey Young 체크(포차코)",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/check/1235589_2206.html",
+      "termsUrl": null,
+      "docDate": "2025-04-08",
+      "annualFee": [
+        {
+          "brand": "Visa",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Visa"
+      ],
+      "minimumSpend": 200000,
+      "spendBasis": "지난달(1일~말일) 거래 시점 이용금액(해외는 매입일 기준)",
+      "grace": "카드 사용 등록월+1개월 말까지 20만~50만원 구간 적용(이 기간 월 50만원 이상이면 다음 달 해당 구간)",
+      "spendExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "각종 수수료/이자(할부수수료, 연체이자 등)",
+        "기프트카드/선불카드 구매·충전 금액",
+        "상품권/선불전자지급수단 구매·충전 금액",
+        "Tmoney 사용 금액"
+      ],
+      "benefitExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "각종 수수료/이자(할부수수료, 연체이자 등)",
+        "기프트카드/선불카드 구매·충전금액",
+        "포인트 사용거래 중 포인트 금액",
+        "무이자할부 이용거래",
+        "지방세",
+        "국세",
+        "4대보험(국민연금, 고용보험, 건강보험, 산재보험)",
+        "초중고 학교 납입금(스쿨뱅킹)",
+        "아파트관리비",
+        "도시가스",
+        "전기요금",
+        "수도요금",
+        "상품권/선불전자지급수단 구매·충전 금액",
+        "이 카드로 신한카드 할인서비스(이벤트 포함)를 적용받은 모든 거래",
+        "거래 취소금액",
+        "Tmoney 사용 금액"
+      ],
+      "benefits": [
+        {
+          "group": "생활",
+          "label": "대중교통",
+          "place": "마을·시내·시외·공항버스, 지하철(고속버스 제외) 후불교통",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": 3000,
+          "capScope": "월",
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": null,
+          "conditions": [
+            "후불교통 터치(RF) 거래만",
+            "Tmoney 사용 금액 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "이동통신",
+          "place": "SKT·KT·LG U+ 이동통신요금 자동납부",
+          "value": "2,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 5만원 이상 · 월 1회",
+          "conditions": [
+            "순수 통신요금 자동납부만(약정금액 대납·지점 월납·알뜰폰 제외)"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "영화",
+          "place": "CGV 영화 예매",
+          "value": "5,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 2만원 이상 · 월 1회",
+          "conditions": [
+            "CGV 사이트·앱 직접 접속 또는 현장 결제",
+            "기프트콘·상품권·온라인 매점 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "편의점",
+          "place": "GS25·CU·이마트24(오프라인)",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": []
+        },
+        {
+          "group": "생활",
+          "label": "카페",
+          "place": "스타벅스·투썸플레이스·이디야·폴바셋·메가MGC커피·빽다방·커피빈·엔제리너스",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": [
+            "스타벅스 사이렌오더 포함",
+            "입점 매장 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "패스트푸드",
+          "place": "KFC·크리스피크림도넛·배스킨라빈스(오프라인)",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": []
+        },
+        {
+          "group": "생활",
+          "label": "배달앱",
+          "place": "땡겨요(배달 이용)",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": [
+            "온라인 충전·선물하기 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "생활",
+          "place": "올리브영·다이소(다이소는 오프라인)",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": [
+            "입점 매장 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "OTT",
+          "place": "넷플릭스·디즈니플러스·티빙 공식 홈페이지 정기결제",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": [
+            "1회성 결제·앱마켓 인앱결제·통신요금 합산 결제 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "온라인쇼핑",
+          "place": "쿠팡(쿠팡이츠 포함)·무신사·지그재그·에이블리·크림",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 2만원 이상 · 일 1회/월 5회",
+          "conditions": []
+        },
+        {
+          "group": "간편결제",
+          "label": "간편결제",
+          "place": "신한 SOL페이(신한 슈퍼SOL 결제 포함)·삼성페이·헤이영페이 국내 결제",
+          "value": "1%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 2만원 이상",
+          "conditions": [
+            "생활 서비스와 겹치면 생활 서비스만 적용",
+            "가맹점명이 간편결제명(네이버페이 등)이면 제외"
+          ]
+        },
+        {
+          "group": "해외",
+          "label": "해외",
+          "place": "해외 일시불(해외 사이트 포함)",
+          "value": "1.2%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": null,
+          "limits": "지난달 실적·일/월 횟수·한도 제한 없음",
+          "conditions": [
+            "해외겸용(VISA) 카드",
+            "해외 일시불 후 할부 전환 건 제외",
+            "통합 캐시백 한도와 별도"
+          ]
+        },
+        {
+          "group": "해외",
+          "label": "해외 인출",
+          "place": "해외 ATM 인출(VISA 로고 ATM)",
+          "value": "US$3",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": 10000,
+          "capScope": "월",
+          "limits": "건당 US$3 · 일 1회 · 월 1만원 한도",
+          "conditions": [
+            "인출 수수료 건당 US$3+이용금액의 1.1% 별도",
+            "통합 캐시백 한도와 별도"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "shinhan-202309140003",
+      "queueKey": "shinhan-202309140003",
+      "name": "신한카드 Hey Young 체크(청소년연맹 대학생 교사)",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/check/1224087_2206.html",
+      "termsUrl": null,
+      "docDate": "2025-04-08",
+      "annualFee": [
+        {
+          "brand": "Visa",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Visa"
+      ],
+      "minimumSpend": 200000,
+      "spendBasis": "지난달(1일~말일) 거래 시점 이용금액(해외는 매입일 기준)",
+      "grace": "카드 사용 등록월+1개월 말까지 20만~50만원 구간 적용(이 기간 월 50만원 이상이면 다음 달 해당 구간)",
+      "spendExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "각종 수수료/이자(할부수수료, 연체이자 등)",
+        "기프트카드/선불카드 구매·충전 금액",
+        "상품권/선불전자지급수단 구매·충전 금액",
+        "Tmoney 사용 금액"
+      ],
+      "benefitExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "각종 수수료/이자(할부수수료, 연체이자 등)",
+        "기프트카드/선불카드 구매·충전금액",
+        "포인트 사용거래 중 포인트 금액",
+        "무이자할부 이용거래",
+        "지방세",
+        "국세",
+        "4대보험(국민연금, 고용보험, 건강보험, 산재보험)",
+        "초중고 학교 납입금(스쿨뱅킹)",
+        "아파트관리비",
+        "도시가스",
+        "전기요금",
+        "수도요금",
+        "상품권/선불전자지급수단 구매·충전 금액",
+        "이 카드로 신한카드 할인서비스(이벤트 포함)를 적용받은 모든 거래",
+        "거래 취소금액",
+        "Tmoney 사용 금액"
+      ],
+      "benefits": [
+        {
+          "group": "생활",
+          "label": "대중교통",
+          "place": "마을·시내·시외·공항버스, 지하철(고속버스 제외) 후불교통",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": 3000,
+          "capScope": "월",
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": null,
+          "conditions": [
+            "후불교통 터치(RF) 거래만",
+            "Tmoney 사용 금액 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "이동통신",
+          "place": "SKT·KT·LG U+ 이동통신요금 자동납부",
+          "value": "2,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 5만원 이상 · 월 1회",
+          "conditions": [
+            "순수 통신요금 자동납부만(약정금액 대납·지점 월납·알뜰폰 제외)"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "영화",
+          "place": "CGV 영화 예매",
+          "value": "5,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 2만원 이상 · 월 1회",
+          "conditions": [
+            "CGV 사이트·앱 직접 접속 또는 현장 결제",
+            "기프트콘·상품권·온라인 매점 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "편의점",
+          "place": "GS25·CU·이마트24(오프라인)",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": []
+        },
+        {
+          "group": "생활",
+          "label": "카페",
+          "place": "스타벅스·투썸플레이스·이디야·폴바셋·메가MGC커피·빽다방·커피빈·엔제리너스",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": [
+            "스타벅스 사이렌오더 포함",
+            "입점 매장 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "패스트푸드",
+          "place": "KFC·크리스피크림도넛·배스킨라빈스(오프라인)",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": []
+        },
+        {
+          "group": "생활",
+          "label": "배달앱",
+          "place": "땡겨요(배달 이용)",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": [
+            "온라인 충전·선물하기 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "생활",
+          "place": "올리브영·다이소(다이소는 오프라인)",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": [
+            "입점 매장 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "OTT",
+          "place": "넷플릭스·디즈니플러스·티빙 공식 홈페이지 정기결제",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": [
+            "1회성 결제·앱마켓 인앱결제·통신요금 합산 결제 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "온라인쇼핑",
+          "place": "쿠팡(쿠팡이츠 포함)·무신사·지그재그·에이블리·크림",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 2만원 이상 · 일 1회/월 5회",
+          "conditions": []
+        },
+        {
+          "group": "간편결제",
+          "label": "간편결제",
+          "place": "신한 SOL페이(신한 슈퍼SOL 결제 포함)·삼성페이·헤이영페이 국내 결제",
+          "value": "1%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 2만원 이상",
+          "conditions": [
+            "생활 서비스와 겹치면 생활 서비스만 적용",
+            "가맹점명이 간편결제명(네이버페이 등)이면 제외"
+          ]
+        },
+        {
+          "group": "해외",
+          "label": "해외",
+          "place": "해외 일시불(해외 사이트 포함)",
+          "value": "1.2%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": null,
+          "limits": "지난달 실적·일/월 횟수·한도 제한 없음",
+          "conditions": [
+            "해외겸용(VISA) 카드",
+            "해외 일시불 후 할부 전환 건 제외",
+            "통합 캐시백 한도와 별도"
+          ]
+        },
+        {
+          "group": "해외",
+          "label": "해외 인출",
+          "place": "해외 ATM 인출(VISA 로고 ATM)",
+          "value": "US$3",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": 10000,
+          "capScope": "월",
+          "limits": "건당 US$3 · 일 1회 · 월 1만원 한도",
+          "conditions": [
+            "인출 수수료 건당 US$3+이용금액의 1.1% 별도",
+            "통합 캐시백 한도와 별도"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "shinhan-202309140004",
+      "queueKey": "shinhan-202309140004",
+      "name": "신한카드 Hey Young 체크(청소년연맹 임직원)",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/check/1224086_2206.html",
+      "termsUrl": null,
+      "docDate": "2025-04-08",
+      "annualFee": [
+        {
+          "brand": "Visa",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Visa"
+      ],
+      "minimumSpend": 200000,
+      "spendBasis": "지난달(1일~말일) 거래 시점 이용금액(해외는 매입일 기준)",
+      "grace": "카드 사용 등록월+1개월 말까지 20만~50만원 구간 적용(이 기간 월 50만원 이상이면 다음 달 해당 구간)",
+      "spendExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "각종 수수료/이자(할부수수료, 연체이자 등)",
+        "기프트카드/선불카드 구매·충전 금액",
+        "상품권/선불전자지급수단 구매·충전 금액",
+        "Tmoney 사용 금액"
+      ],
+      "benefitExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "각종 수수료/이자(할부수수료, 연체이자 등)",
+        "기프트카드/선불카드 구매·충전금액",
+        "포인트 사용거래 중 포인트 금액",
+        "무이자할부 이용거래",
+        "지방세",
+        "국세",
+        "4대보험(국민연금, 고용보험, 건강보험, 산재보험)",
+        "초중고 학교 납입금(스쿨뱅킹)",
+        "아파트관리비",
+        "도시가스",
+        "전기요금",
+        "수도요금",
+        "상품권/선불전자지급수단 구매·충전 금액",
+        "이 카드로 신한카드 할인서비스(이벤트 포함)를 적용받은 모든 거래",
+        "거래 취소금액",
+        "Tmoney 사용 금액"
+      ],
+      "benefits": [
+        {
+          "group": "생활",
+          "label": "대중교통",
+          "place": "마을·시내·시외·공항버스, 지하철(고속버스 제외) 후불교통",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": 3000,
+          "capScope": "월",
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": null,
+          "conditions": [
+            "후불교통 터치(RF) 거래만",
+            "Tmoney 사용 금액 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "이동통신",
+          "place": "SKT·KT·LG U+ 이동통신요금 자동납부",
+          "value": "2,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 5만원 이상 · 월 1회",
+          "conditions": [
+            "순수 통신요금 자동납부만(약정금액 대납·지점 월납·알뜰폰 제외)"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "영화",
+          "place": "CGV 영화 예매",
+          "value": "5,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 2만원 이상 · 월 1회",
+          "conditions": [
+            "CGV 사이트·앱 직접 접속 또는 현장 결제",
+            "기프트콘·상품권·온라인 매점 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "편의점",
+          "place": "GS25·CU·이마트24(오프라인)",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": []
+        },
+        {
+          "group": "생활",
+          "label": "카페",
+          "place": "스타벅스·투썸플레이스·이디야·폴바셋·메가MGC커피·빽다방·커피빈·엔제리너스",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": [
+            "스타벅스 사이렌오더 포함",
+            "입점 매장 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "패스트푸드",
+          "place": "KFC·크리스피크림도넛·배스킨라빈스(오프라인)",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": []
+        },
+        {
+          "group": "생활",
+          "label": "배달앱",
+          "place": "땡겨요(배달 이용)",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": [
+            "온라인 충전·선물하기 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "생활",
+          "place": "올리브영·다이소(다이소는 오프라인)",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": [
+            "입점 매장 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "OTT",
+          "place": "넷플릭스·디즈니플러스·티빙 공식 홈페이지 정기결제",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 1만원 이상 · 일 1회/월 5회",
+          "conditions": [
+            "1회성 결제·앱마켓 인앱결제·통신요금 합산 결제 제외"
+          ]
+        },
+        {
+          "group": "생활",
+          "label": "온라인쇼핑",
+          "place": "쿠팡(쿠팡이츠 포함)·무신사·지그재그·에이블리·크림",
+          "value": "1,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": null,
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 2만원 이상 · 일 1회/월 5회",
+          "conditions": []
+        },
+        {
+          "group": "간편결제",
+          "label": "간편결제",
+          "place": "신한 SOL페이(신한 슈퍼SOL 결제 포함)·삼성페이·헤이영페이 국내 결제",
+          "value": "1%",
+          "valueType": "캐시백",
+          "minimumSpend": 200000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "국내 월 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 800000,
+              "cap": 20000
+            },
+            {
+              "spend": 1000000,
+              "cap": 30000
+            }
+          ],
+          "limits": "건당 2만원 이상",
+          "conditions": [
+            "생활 서비스와 겹치면 생활 서비스만 적용",
+            "가맹점명이 간편결제명(네이버페이 등)이면 제외"
+          ]
+        },
+        {
+          "group": "해외",
+          "label": "해외",
+          "place": "해외 일시불(해외 사이트 포함)",
+          "value": "1.2%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": null,
+          "limits": "지난달 실적·일/월 횟수·한도 제한 없음",
+          "conditions": [
+            "해외겸용(VISA) 카드",
+            "해외 일시불 후 할부 전환 건 제외",
+            "통합 캐시백 한도와 별도"
+          ]
+        },
+        {
+          "group": "해외",
+          "label": "해외 인출",
+          "place": "해외 ATM 인출(VISA 로고 ATM)",
+          "value": "US$3",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": 10000,
+          "capScope": "월",
+          "limits": "건당 US$3 · 일 1회 · 월 1만원 한도",
+          "conditions": [
+            "인출 수수료 건당 US$3+이용금액의 1.1% 별도",
+            "통합 캐시백 한도와 별도"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "shinhan-202606170001",
+      "queueKey": "shinhan-202606170001",
+      "name": "신한카드 나라사랑카드 체크(배틀그라운드 에디션)",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/check/2013660_2206.html",
+      "termsUrl": null,
+      "docDate": "2026-09-28",
+      "annualFee": [
+        {
+          "brand": "Visa",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Visa"
+      ],
+      "minimumSpend": 100000,
+      "spendBasis": "전월(1일~말일) 거래 시점 일시불+할부 이용금액(해외는 매입일자 기준)",
+      "grace": "최초 신규 발급 회원은 등록월+1개월 말까지 10만~20만원 구간 적용(이 기간 월 20만원 이상이면 다음 달 해당 구간)",
+      "spendExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "각종 수수료/이자(할부수수료, 연체이자 등)",
+        "기프트카드/선불카드 구매·충전금액",
+        "지방세",
+        "국세",
+        "지방세외수입",
+        "환경개선부담금",
+        "4대보험(국민연금, 고용보험, 건강보험, 산재보험)",
+        "유치원/초중고 납입금(스쿨뱅킹)",
+        "대학(원)등록금",
+        "아파트관리비",
+        "도시가스",
+        "전기요금",
+        "TV수신료",
+        "수도요금",
+        "상품권/선불전자지급수단 구매·충전금액",
+        "포인트/캐시/사이버머니/예치금 등 전자지급(결제)수단 구매·충전금액",
+        "거래 취소금액"
+      ],
+      "benefitExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "각종 수수료/이자(할부수수료, 연체이자 등)",
+        "기프트카드/선불카드 구매·충전금액",
+        "포인트 사용거래 중 포인트금액",
+        "무이자할부(슬림할부 등 부분 무이자 포함) 이용거래",
+        "지방세",
+        "국세",
+        "지방세외수입",
+        "환경개선부담금",
+        "4대보험(국민연금, 고용보험, 건강보험, 산재보험)",
+        "유치원/초중고 납입금(스쿨뱅킹)",
+        "대학(원)등록금",
+        "아파트관리비",
+        "도시가스",
+        "전기요금",
+        "TV수신료",
+        "수도요금",
+        "상품권/선불전자지급수단 구매·충전금액",
+        "포인트/캐시/사이버머니/예치금 등 전자지급(결제)수단 구매·충전금액",
+        "나라사랑카드 체크 서비스 이외의 프로모션 할인이 적용된 거래",
+        "거래 취소금액"
+      ],
+      "benefits": [
+        {
+          "group": "슈퍼쏠저",
+          "label": "군마트",
+          "place": "군마트(P.X.)·GS25 해군마트 건당 3만원 미만",
+          "value": "20%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": 1000,
+          "capScope": "일",
+          "shared": "군마트 캐시백(일 1천원·월 10만원)",
+          "sharedCap": 100000,
+          "limits": "일 1회 최대 1천원 · 월 최대 10만원",
+          "conditions": [
+            "전월 이용금액 무관",
+            "횟수·한도 초과 시 Life 편의점 20% 적용(1회 1천원 초과분은 제외)"
+          ]
+        },
+        {
+          "group": "슈퍼쏠저",
+          "label": "군마트 10일",
+          "place": "군마트(P.X.)·GS25 해군마트 건당 3만원 미만, 매월 10일",
+          "value": "50%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": null,
+          "shared": "군마트 캐시백(일 1천원·월 10만원)",
+          "sharedCap": 100000,
+          "limits": "한도 칸은 기본 20% 행과 같은 칸",
+          "conditions": [
+            "전월 이용금액 무관"
+          ]
+        },
+        {
+          "group": "슈퍼쏠저",
+          "label": "군마트 3만원 이상",
+          "place": "군마트(P.X.)·GS25 해군마트 건당 3만원 이상",
+          "value": "20%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": null,
+          "limits": "표의 한도 칸 '-'",
+          "conditions": [
+            "전월 이용금액 무관"
+          ]
+        },
+        {
+          "group": "슈퍼쏠저",
+          "label": "군 시설",
+          "place": "국방부 지정 군 체력단련장·군 휴양시설",
+          "value": "20%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": 20000,
+          "capScope": "월",
+          "limits": null,
+          "conditions": [
+            "전월 이용금액 무관"
+          ]
+        },
+        {
+          "group": "슈퍼쏠저",
+          "label": "경조사",
+          "place": "현역병 복무 중 본인 결혼·본인의 부모/조부모 조사",
+          "value": "화환·꽃바구니",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "cap": null,
+          "limits": "결혼 화환 1개 · 조사 꽃바구니 2개",
+          "conditions": [
+            "신청 1833-8848"
+          ]
+        },
+        {
+          "group": "Life",
+          "label": "대중교통",
+          "place": "시내버스·지하철(후불교통)",
+          "value": "20%",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "Life 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 100000,
+              "cap": 5000
+            },
+            {
+              "spend": 200000,
+              "cap": 20000
+            },
+            {
+              "spend": 500000,
+              "cap": 30000
+            },
+            {
+              "spend": 700000,
+              "cap": 40000
+            },
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "limits": null,
+          "conditions": [
+            "고속버스는 광역교통으로 적용"
+          ]
+        },
+        {
+          "group": "Life",
+          "label": "광역교통",
+          "place": "고속버스·철도",
+          "value": "10%",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "cap": 3000,
+          "capScope": "월",
+          "shared": "Life 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 100000,
+              "cap": 5000
+            },
+            {
+              "spend": 200000,
+              "cap": 20000
+            },
+            {
+              "spend": 500000,
+              "cap": 30000
+            },
+            {
+              "spend": 700000,
+              "cap": 40000
+            },
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "limits": null,
+          "conditions": []
+        },
+        {
+          "group": "Life",
+          "label": "택시",
+          "place": "카카오T 택시",
+          "value": "10%",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "cap": 2000,
+          "capScope": "월",
+          "shared": "Life 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 100000,
+              "cap": 5000
+            },
+            {
+              "spend": 200000,
+              "cap": 20000
+            },
+            {
+              "spend": 500000,
+              "cap": 30000
+            },
+            {
+              "spend": 700000,
+              "cap": 40000
+            },
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "limits": null,
+          "conditions": []
+        },
+        {
+          "group": "Life",
+          "label": "편의점",
+          "place": "GS25·CU(오프라인)",
+          "value": "20%",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "Life 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 100000,
+              "cap": 5000
+            },
+            {
+              "spend": 200000,
+              "cap": 20000
+            },
+            {
+              "spend": 500000,
+              "cap": 30000
+            },
+            {
+              "spend": 700000,
+              "cap": 40000
+            },
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "limits": "일 1회 최대 1천원 · 월 5회",
+          "conditions": []
+        },
+        {
+          "group": "Life",
+          "label": "커피",
+          "place": "스타벅스·이디야·메가커피·폴바셋·컴포즈커피·매머드커피·빽다방",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "cap": 6000,
+          "capScope": "월",
+          "shared": "Life 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 100000,
+              "cap": 5000
+            },
+            {
+              "spend": 200000,
+              "cap": 20000
+            },
+            {
+              "spend": 500000,
+              "cap": 30000
+            },
+            {
+              "spend": 700000,
+              "cap": 40000
+            },
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "limits": "일 1회 최대 2천원 · 월 3회",
+          "conditions": []
+        },
+        {
+          "group": "Life",
+          "label": "도서",
+          "place": "알라딘·YES24",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "cap": 6000,
+          "capScope": "월",
+          "shared": "Life 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 100000,
+              "cap": 5000
+            },
+            {
+              "spend": 200000,
+              "cap": 20000
+            },
+            {
+              "spend": 500000,
+              "cap": 30000
+            },
+            {
+              "spend": 700000,
+              "cap": 40000
+            },
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "limits": null,
+          "conditions": []
+        },
+        {
+          "group": "Life",
+          "label": "이동통신",
+          "place": "SKT·KT·LG U+·알뜰폰 자동이체",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "Life 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 100000,
+              "cap": 5000
+            },
+            {
+              "spend": 200000,
+              "cap": 20000
+            },
+            {
+              "spend": 500000,
+              "cap": 30000
+            },
+            {
+              "spend": 700000,
+              "cap": 40000
+            },
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "limits": "월 1회",
+          "conditions": []
+        },
+        {
+          "group": "Life",
+          "label": "스포츠",
+          "place": "스포츠센타·레포츠클럽",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "cap": 6000,
+          "capScope": "월",
+          "shared": "Life 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 100000,
+              "cap": 5000
+            },
+            {
+              "spend": 200000,
+              "cap": 20000
+            },
+            {
+              "spend": 500000,
+              "cap": 30000
+            },
+            {
+              "spend": 700000,
+              "cap": 40000
+            },
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "limits": null,
+          "conditions": []
+        },
+        {
+          "group": "Life",
+          "label": "배달앱",
+          "place": "배달의민족",
+          "value": "5%",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "Life 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 100000,
+              "cap": 5000
+            },
+            {
+              "spend": 200000,
+              "cap": 20000
+            },
+            {
+              "spend": 500000,
+              "cap": 30000
+            },
+            {
+              "spend": 700000,
+              "cap": 40000
+            },
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "limits": "일 1회 최대 1천원 · 월 5회",
+          "conditions": []
+        },
+        {
+          "group": "Life",
+          "label": "OTT",
+          "place": "유튜브 프리미엄·티빙·넷플릭스",
+          "value": "10%",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "cap": 5000,
+          "capScope": "월",
+          "shared": "Life 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 100000,
+              "cap": 5000
+            },
+            {
+              "spend": 200000,
+              "cap": 20000
+            },
+            {
+              "spend": 500000,
+              "cap": 30000
+            },
+            {
+              "spend": 700000,
+              "cap": 40000
+            },
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "limits": null,
+          "conditions": []
+        },
+        {
+          "group": "Life",
+          "label": "패션",
+          "place": "무신사·29CM",
+          "value": "10%",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "cap": 6000,
+          "capScope": "월",
+          "shared": "Life 통합 캐시백 한도",
+          "sharedTiers": [
+            {
+              "spend": 100000,
+              "cap": 5000
+            },
+            {
+              "spend": 200000,
+              "cap": 20000
+            },
+            {
+              "spend": 500000,
+              "cap": 30000
+            },
+            {
+              "spend": 700000,
+              "cap": 40000
+            },
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "limits": null,
+          "conditions": []
+        },
+        {
+          "group": "Special",
+          "label": "영화",
+          "place": "CGV 온/오프라인 2D 관람권",
+          "value": "6,000원",
+          "valueType": "제공",
+          "minimumSpend": 100000,
+          "cap": null,
+          "limits": "월 1회 · 동반 1인(본인 포함 최대 2매)",
+          "conditions": [
+            "2D 관람권을 정가 6천원에 제공"
+          ]
+        },
+        {
+          "group": "Special",
+          "label": "테마파크",
+          "place": "에버랜드·롯데월드·서울랜드 자유이용권",
+          "value": "50%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": null,
+          "limits": "테마파크별 일 1회 · 연 3회",
+          "conditions": [
+            "본인 자유이용권·입장권만"
+          ]
+        },
+        {
+          "group": "Special",
+          "label": "워터파크",
+          "place": "캐리비안베이 입장권",
+          "value": "30%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": null,
+          "limits": "테마파크별 일 1회 · 연 3회",
+          "conditions": [
+            "본인 입장권만"
+          ]
+        },
+        {
+          "group": "Special",
+          "label": "해외",
+          "place": "해외 가맹점 결제",
+          "value": "1%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": null,
+          "limits": null,
+          "conditions": [
+            "전월 이용금액 무관",
+            "해외 현금인출 제외"
+          ]
+        },
+        {
+          "group": "Special",
+          "label": "CU 행사상품",
+          "place": "CU 편의점 행사상품",
+          "value": "10%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": null,
+          "conditions": [
+            "즉시할인, 전월 이용금액 무관",
+            "편의점 20% 캐시백과 중복 가능",
+            "전액 나라사랑카드 결제 시"
+          ]
+        },
+        {
+          "group": "Multi Membership",
+          "label": "LG전자",
+          "place": "LG전자 오프라인·온라인몰(LG전자 나라사랑멤버십)",
+          "value": "1%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": 100000,
+          "capScope": "연",
+          "limits": null,
+          "conditions": [
+            "마이신한포인트 적립",
+            "GS POP·SPC 해피포인트·CJ ONE·아모레퍼시픽은 제휴사 약관"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "shinhan-202509090003",
+      "queueKey": "shinhan-202509090003",
+      "name": "신한카드 처음 체크 (마이멜로디)",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/check/1235591_2206.html",
+      "termsUrl": null,
+      "docDate": "2025-07-14",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Mastercard"
+      ],
+      "minimumSpend": 100000,
+      "spendBasis": "전월(1일~말일) 거래 시점 이용금액(해외는 매입일자 기준)",
+      "grace": "카드 사용 등록월+1개월까지 전월 이용금액과 무관하게 적용(일상 속 적립은 등록 다음 달부터 전월 10만원 필요)",
+      "spendExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "각종 수수료/이자(할부수수료, 연체이자 등)",
+        "기프트카드/선불카드 구매·충전금액",
+        "지방세",
+        "국세",
+        "지방세외수입",
+        "환경개선부담금",
+        "4대보험(국민연금, 고용보험, 건강보험, 산재보험)",
+        "유치원/초중고 납입금(스쿨뱅킹)",
+        "대학(원)등록금",
+        "아파트관리비",
+        "도시가스",
+        "전기요금",
+        "TV수신료",
+        "수도요금",
+        "상품권/선불전자지급수단 구매·충전금액",
+        "포인트/캐시/사이버머니/예치금 등 전자지급(결제)수단 구매·충전금액",
+        "의약품 전용몰(도매몰), 제약회사/약국 업종 이용 금액",
+        "거래 취소금액"
+      ],
+      "benefitExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "각종 수수료/이자(할부수수료, 연체이자 등)",
+        "기프트카드/선불카드 구매·충전금액",
+        "포인트 사용거래 중 포인트금액",
+        "지방세",
+        "국세",
+        "지방세외수입",
+        "환경개선부담금",
+        "4대보험(국민연금, 고용보험, 건강보험, 산재보험)",
+        "유치원/초중고 납입금(스쿨뱅킹)",
+        "대학(원)등록금",
+        "아파트관리비",
+        "도시가스",
+        "전기요금",
+        "TV수신료",
+        "수도요금",
+        "상품권/선불전자지급수단 구매·충전금액",
+        "포인트/캐시/사이버머니/예치금 등 전자지급(결제)수단 구매·충전금액",
+        "이 카드로 할인 서비스(이벤트 포함)를 적용받은 모든 거래",
+        "의약품 전용몰(도매몰), 제약회사/약국 업종 이용 금액",
+        "거래 취소금액"
+      ],
+      "benefits": [
+        {
+          "group": "적립",
+          "label": "스터디",
+          "place": "독서실(스터디카페 포함)·서적·문구 업종 오프라인",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 100000,
+          "cap": 2000,
+          "capScope": "월",
+          "shared": "월간 통합 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 100000,
+              "cap": 5000
+            }
+          ],
+          "limits": "결제 시점 3천원 이상",
+          "conditions": [
+            "인터넷·모바일 앱 결제 제외"
+          ]
+        },
+        {
+          "group": "적립",
+          "label": "편의점",
+          "place": "GS25·CU·세븐일레븐",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 100000,
+          "cap": 1000,
+          "capScope": "월",
+          "shared": "월간 통합 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 100000,
+              "cap": 5000
+            }
+          ],
+          "limits": "결제 시점 3천원 이상",
+          "conditions": [
+            "오프라인 매장만",
+            "백화점·할인점·면세점·공항 입점 매장 제외",
+            "배달앱 거래 제외"
+          ]
+        },
+        {
+          "group": "적립",
+          "label": "푸드",
+          "place": "패스트푸드 업종",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 100000,
+          "cap": 1000,
+          "capScope": "월",
+          "shared": "월간 통합 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 100000,
+              "cap": 5000
+            }
+          ],
+          "limits": "결제 시점 3천원 이상",
+          "conditions": [
+            "오프라인 매장만",
+            "백화점·할인점·면세점·공항 입점 매장 제외",
+            "배달앱 거래 제외"
+          ]
+        },
+        {
+          "group": "적립",
+          "label": "카페",
+          "place": "투썸플레이스·이디야·메가MGC커피·파리바게뜨·배스킨라빈스",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 100000,
+          "cap": 1000,
+          "capScope": "월",
+          "shared": "월간 통합 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 100000,
+              "cap": 5000
+            }
+          ],
+          "limits": "결제 시점 3천원 이상",
+          "conditions": [
+            "오프라인 매장만",
+            "백화점·할인점·면세점·공항 입점 매장 제외",
+            "배달앱 거래 제외"
+          ]
+        },
+        {
+          "group": "적립",
+          "label": "방과 후",
+          "place": "편의점·푸드·카페 오후 4시~8시 결제(승인시간 기준)",
+          "value": "+2%",
+          "valueType": "적립",
+          "minimumSpend": 100000,
+          "cap": 1000,
+          "capScope": "월",
+          "shared": "월간 통합 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 100000,
+              "cap": 5000
+            }
+          ],
+          "limits": "영역 통합 월 최대 1천P",
+          "conditions": [
+            "기본 5%에 추가 적립"
+          ]
+        },
+        {
+          "group": "적립",
+          "label": "사진",
+          "place": "사진관 업종(포토부스 포함)",
+          "value": "1,000포인트",
+          "valueType": "적립",
+          "minimumSpend": 100000,
+          "cap": null,
+          "shared": "월간 통합 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 100000,
+              "cap": 5000
+            }
+          ],
+          "limits": "월 1회 · 연 2회 · 5천원 이상",
+          "conditions": [
+            "카드 사용 등록 다음 달부터, 전월 10만원 이상"
+          ]
+        },
+        {
+          "group": "적립",
+          "label": "쇼핑",
+          "place": "지그재그·에이블리·무신사/29CM(온라인)·올리브영(온/오프라인)",
+          "value": "3,000포인트",
+          "valueType": "적립",
+          "minimumSpend": 100000,
+          "cap": null,
+          "shared": "월간 통합 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 100000,
+              "cap": 5000
+            }
+          ],
+          "limits": "월 1회 · 연 3회 · 1만원 이상",
+          "conditions": [
+            "공식 홈페이지·모바일앱 이용 시",
+            "카드 사용 등록 다음 달부터, 전월 10만원 이상"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "shinhan-201709220003",
+      "queueKey": "shinhan-201709220003",
+      "name": "신한카드 Deep Dream 체크(미니언즈)",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/check/1187959_2206.html",
+      "termsUrl": null,
+      "docDate": "2025-02-26",
+      "annualFee": [
+        {
+          "brand": "Visa",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Visa"
+      ],
+      "minimumSpend": 200000,
+      "spendBasis": "전월(1일~말일) 거래 시점 이용금액(해외는 매입일자 기준), 본인+가족카드 합산",
+      "grace": "등록월+1개월 말까지 주유·택시는 실적 무관, 통합 적립한도는 20만~40만원 구간(5천P)",
+      "spendExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "각종 수수료",
+        "이자",
+        "거래 취소금액",
+        "기프트카드 구매금액",
+        "선불카드 충전금액"
+      ],
+      "benefitExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "각종 수수료",
+        "이자",
+        "거래 취소금액",
+        "기프트카드 구매금액",
+        "선불카드 충전금액",
+        "포인트 사용 거래 금액",
+        "지방세",
+        "국세",
+        "수도요금",
+        "아파트관리비",
+        "도시가스",
+        "전기료",
+        "4대보험(국민연금/고용보험/건강보험/산재보험)",
+        "신한카드 할인이 적용된 거래"
+      ],
+      "benefits": [
+        {
+          "group": "모두드림",
+          "label": "모두드림",
+          "place": "국내외 전 가맹점 일시불·할부",
+          "value": "0.2%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "limits": "전월 실적·적립 한도 없음",
+          "conditions": [
+            "할인 적용 거래 제외"
+          ]
+        },
+        {
+          "group": "더해드림",
+          "label": "할인점",
+          "place": "이마트·홈플러스·롯데마트·농협 하나로마트·클럽·이마트 트레이더스·롯데 VIC마켓",
+          "value": "0.6%",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "더해드림+챙겨드림 월 통합 적립한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 400000,
+              "cap": 15000
+            },
+            {
+              "spend": 800000,
+              "cap": 30000
+            }
+          ],
+          "limits": null,
+          "conditions": [
+            "모두드림 0.2% 포함(추가 0.4%)",
+            "온라인·SSM(익스프레스·에브리데이·롯데슈퍼) 제외"
+          ]
+        },
+        {
+          "group": "더해드림",
+          "label": "편의점·잡화",
+          "place": "CU·GS25·세븐일레븐·올리브영·다이소",
+          "value": "0.6%",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "더해드림+챙겨드림 월 통합 적립한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 400000,
+              "cap": 15000
+            },
+            {
+              "spend": 800000,
+              "cap": 30000
+            }
+          ],
+          "limits": null,
+          "conditions": [
+            "모두드림 0.2% 포함(추가 0.4%)",
+            "온라인·백화점/할인점 입점 매장 제외"
+          ]
+        },
+        {
+          "group": "더해드림",
+          "label": "영화·커피",
+          "place": "CGV·롯데시네마(사이트·앱·현장)·커피 업종",
+          "value": "0.6%",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "더해드림+챙겨드림 월 통합 적립한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 400000,
+              "cap": 15000
+            },
+            {
+              "spend": 800000,
+              "cap": 30000
+            }
+          ],
+          "limits": null,
+          "conditions": [
+            "모두드림 0.2% 포함(추가 0.4%)",
+            "상품권 구입·선불카드 충전 제외"
+          ]
+        },
+        {
+          "group": "더해드림",
+          "label": "해외",
+          "place": "해외 일시불",
+          "value": "0.6%",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "더해드림+챙겨드림 월 통합 적립한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 400000,
+              "cap": 15000
+            },
+            {
+              "spend": 800000,
+              "cap": 30000
+            }
+          ],
+          "limits": null,
+          "conditions": [
+            "모두드림 0.2% 포함(추가 0.4%)"
+          ]
+        },
+        {
+          "group": "더해드림",
+          "label": "이동통신",
+          "place": "SKT·KT·LG U+ 이동통신요금 자동이체",
+          "value": "0.6%",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "더해드림+챙겨드림 월 통합 적립한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 400000,
+              "cap": 15000
+            },
+            {
+              "spend": 800000,
+              "cap": 30000
+            }
+          ],
+          "limits": null,
+          "conditions": [
+            "모두드림 0.2% 포함(추가 0.4%)",
+            "순수 통신요금만(약정금액 대납·지점 월납·알뜰폰 제외)"
+          ]
+        },
+        {
+          "group": "챙겨드림",
+          "label": "챙겨드림",
+          "place": "당월 가장 많이 이용한 DREAM 영역 1개",
+          "value": "1.0%",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "더해드림+챙겨드림 월 통합 적립한도",
+          "sharedTiers": [
+            {
+              "spend": 200000,
+              "cap": 5000
+            },
+            {
+              "spend": 400000,
+              "cap": 15000
+            },
+            {
+              "spend": 800000,
+              "cap": 30000
+            }
+          ],
+          "limits": null,
+          "conditions": [
+            "더해드림 0.6%에 추가 0.4%",
+            "이용한 다음 달 15일 적립"
+          ]
+        },
+        {
+          "group": "아껴드림",
+          "label": "주말 주유",
+          "place": "전 주유소 주말(토·일) 주유",
+          "value": "리터당 40원",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "cap": null,
+          "limits": "당월 주유금액 20만원까지",
+          "conditions": [
+            "SK에너지 고시 휘발유 기준(경유·등유 환산)",
+            "LPG 충전 제외",
+            "모두드림과 중복 적립 불가"
+          ]
+        },
+        {
+          "group": "아껴드림",
+          "label": "택시",
+          "place": "택시 오프라인 현장 결제",
+          "value": "1,000원",
+          "valueType": "할인",
+          "minimumSpend": 200000,
+          "cap": null,
+          "limits": "당월 3·6·9번째 이용",
+          "conditions": [
+            "할인 건은 포인트 중복 적립 불가"
+          ]
+        },
+        {
+          "group": "반겨드림",
+          "label": "반겨드림",
+          "place": "카드 사용 등록일 포함 90일 내 80만원 이상 이용",
+          "value": "3,000포인트",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "limits": "최초 발급 시 1회",
+          "conditions": [
+            "90일이 속한 달의 다음 달 15일 적립",
+            "갱신·제휴카드 발급 시 중복 제공 안 됨"
+          ]
+        },
+        {
+          "group": "금융",
+          "label": "은행 수수료",
+          "place": "신한은행 전자금융 타행이체·신한은행 계좌 CD/ATM 현금인출 수수료",
+          "value": "면제",
+          "valueType": "면제",
+          "minimumSpend": 200000,
+          "cap": null,
+          "limits": "각 월 10회",
+          "conditions": [
+            "신한은행 결제계좌",
+            "신용·체크 모두 발급 시 통합 월 10회",
+            "납부자 자동이체 제외"
+          ]
+        },
+        {
+          "group": "금융",
+          "label": "증권",
+          "place": "신한투자증권 온라인 국내주식 위탁수수료(생애 최초 고객)",
+          "value": "면제",
+          "valueType": "면제",
+          "minimumSpend": 0,
+          "cap": null,
+          "limits": null,
+          "conditions": [
+            "유관기관 제비용만 부과",
+            "모바일 증권계좌 개설",
+            "ISA·해외주식투자전용펀드 등 제외"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "shinhan-202402190001",
+      "queueKey": "shinhan-202402190001",
+      "name": "신한카드 Pick I 체크 캐릭터형(한교동)",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/check/1226245_2206.html",
+      "termsUrl": null,
+      "docDate": "2026-07-01",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Mastercard"
+      ],
+      "minimumSpend": 200000,
+      "spendBasis": "전월(1일~말일) 거래 시점 일시불+할부 이용금액(해외는 매입일자 기준)",
+      "grace": "카드 사용 등록월+1개월 말까지 전월 이용금액 조건 없이 적용",
+      "spendExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "각종 수수료/이자(할부수수료, 연체이자 등)",
+        "기프트카드/선불카드 구매·충전금액",
+        "거래 취소금액",
+        "지방세",
+        "국세",
+        "4대보험(국민연금/고용보험/건강보험/산재보험)",
+        "초중고 학교납입금(스쿨뱅킹)",
+        "대학/대학원 등록금",
+        "아파트관리비",
+        "도시가스",
+        "전기요금",
+        "수도요금",
+        "상품권/선불전자지급수단 구매·충전금액"
+      ],
+      "benefitExclusions": [
+        "기프트카드/선불카드 구매·충전금액",
+        "포인트 사용거래 중 포인트금액",
+        "상품권/선불전자지급수단 구매·충전금액",
+        "신한카드 할인 서비스(이벤트 포함)를 적용받은 모든 거래",
+        "거래 취소금액"
+      ],
+      "benefits": [
+        {
+          "group": "적립",
+          "label": "편의점",
+          "place": "GS25·CU·세븐일레븐·이마트24(오프라인)",
+          "value": "10%",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "cap": 1000,
+          "capScope": "건",
+          "limits": "일 1회 · 월 3회 · 1회 최대 1천P",
+          "conditions": [
+            "온라인·백화점·할인점 입점 매장 제외"
+          ]
+        },
+        {
+          "group": "적립",
+          "label": "커피",
+          "place": "커피전문점 업종",
+          "value": "10%",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "cap": 1000,
+          "capScope": "건",
+          "limits": "일 1회 · 월 3회 · 1회 최대 1천P",
+          "conditions": [
+            "백화점·할인점 입점 매장, 상품권·선불카드 구입·충전 제외"
+          ]
+        },
+        {
+          "group": "적립",
+          "label": "해외",
+          "place": "해외 일시불(해외사이트 거래 포함)",
+          "value": "1%",
+          "valueType": "적립",
+          "minimumSpend": null,
+          "cap": 10000,
+          "capScope": "월",
+          "limits": null,
+          "conditions": [
+            "해외겸용(Master) 카드",
+            "해외 인출 제외"
+          ]
+        },
+        {
+          "group": "디지털 구독",
+          "label": "음악",
+          "place": "멜론·지니",
+          "value": "10%",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "cap": 1000,
+          "capScope": "건",
+          "shared": "디지털 구독 합산 월 3천P",
+          "sharedCap": 3000,
+          "limits": "영역별 월 2회 · 1회 최대 1천P",
+          "conditions": [
+            "해당 사이트·앱 직접 결제만(간편결제 가맹점명 제외)"
+          ]
+        },
+        {
+          "group": "디지털 구독",
+          "label": "OTT",
+          "place": "유튜브·티빙",
+          "value": "10%",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "cap": 1000,
+          "capScope": "건",
+          "shared": "디지털 구독 합산 월 3천P",
+          "sharedCap": 3000,
+          "limits": "영역별 월 2회 · 1회 최대 1천P",
+          "conditions": [
+            "해당 사이트·앱 직접 결제만(간편결제 가맹점명 제외)"
+          ]
+        },
+        {
+          "group": "디지털 구독",
+          "label": "도서",
+          "place": "리디북스",
+          "value": "10%",
+          "valueType": "적립",
+          "minimumSpend": 200000,
+          "cap": 1000,
+          "capScope": "건",
+          "shared": "디지털 구독 합산 월 3천P",
+          "sharedCap": 3000,
+          "limits": "영역별 월 2회 · 1회 최대 1천P",
+          "conditions": [
+            "해당 사이트·앱 직접 결제만(간편결제 가맹점명 제외)"
+          ]
+        },
+        {
+          "group": "One Pick",
+          "label": "One Pick 쇼핑몰",
+          "place": "쿠팡·롯데ON·SSG.COM·올리브영 온라인몰·무신사/29CM·지그재그·하이버/브랜디·아이디어스·오늘의집·W컨셉 중 월 최다 이용 1곳",
+          "value": "1,000포인트",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": 3000,
+          "capScope": "월",
+          "limits": "3·6·9회 이용 시마다 · 5천원 이상",
+          "conditions": [
+            "동일 가맹점 일 1회만 횟수 인정",
+            "횟수 같으면 이용금액 큰 몰",
+            "전월 이용금액 무관",
+            "다음 달 10일 적립"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "shinhan-202408190001",
+      "queueKey": "shinhan-202408190001",
+      "name": "신한카드 처음 (ANNIVERSE)",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1229296_2207.html",
+      "termsUrl": null,
+      "docDate": "2025-11-17",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 15000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 18000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월(1일~말일) 거래 시점 일시불+할부 이용금액(해외는 매입일자 기준)",
+      "grace": "최초 신규 발급 회원은 등록월+1개월 말까지 30만~50만원 구간 적용(이 기간 월 50만원 이상이면 다음 달 해당 구간)",
+      "spendExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "각종 수수료/이자(할부수수료, 연체이자 등)",
+        "기프트카드/선불카드 구매·충전금액",
+        "상품권/선불전자지급수단 구매·충전금액",
+        "국세",
+        "지방세",
+        "수도요금",
+        "지방세외수입",
+        "환경개선부담금",
+        "4대보험(국민연금/고용보험/건강보험/산재보험)",
+        "도시가스",
+        "전기요금",
+        "아파트관리비",
+        "TV수신료",
+        "유치원/초중고 납입금(스쿨뱅킹)",
+        "대학(원)등록금",
+        "거래 취소금액"
+      ],
+      "benefitExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "각종 수수료/이자(할부수수료, 연체이자 등)",
+        "기프트카드/선불카드 구매·충전금액",
+        "상품권/선불전자지급수단 구매·충전금액",
+        "국세",
+        "지방세",
+        "수도요금",
+        "지방세외수입",
+        "환경개선부담금",
+        "4대보험(국민연금/고용보험/건강보험/산재보험)",
+        "도시가스",
+        "전기요금",
+        "아파트관리비",
+        "TV수신료",
+        "유치원/초중고 납입금(스쿨뱅킹)",
+        "대학(원)등록금",
+        "거래 취소금액",
+        "무이자할부(슬림할부 등 부분 무이자 포함) 이용 거래",
+        "이 카드로 신한카드 할인서비스(이벤트 포함)를 적용받은 모든 거래",
+        "포인트 사용 거래 중 포인트 금액"
+      ],
+      "benefits": [
+        {
+          "group": "오늘도 5%",
+          "label": "음식점",
+          "place": "한식·중식·일식·양식·일반대중음식·패스트푸드·뷔페 업종(오프라인)",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "오늘도 5% 월 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 1000000,
+              "cap": 20000
+            }
+          ],
+          "limits": "1회 1만원까지 · 일 최대 1천P",
+          "conditions": [
+            "백화점·할인점·면세점·공항·기차역 등 임대 매장 제외",
+            "배달앱 거래 제외"
+          ]
+        },
+        {
+          "group": "오늘도 5%",
+          "label": "카페",
+          "place": "스타벅스·블루보틀·엔제리너스·이디야·폴바셋·투썸플레이스·빽다방·커피전문점 업종(오프라인)",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "오늘도 5% 월 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 1000000,
+              "cap": 20000
+            }
+          ],
+          "limits": "1회 1만원까지 · 일 최대 1천P",
+          "conditions": [
+            "스타벅스·투썸플레이스 스마트 오더 포함",
+            "임대 매장 제외"
+          ]
+        },
+        {
+          "group": "오늘도 5%",
+          "label": "편의점",
+          "place": "CU·GS25·이마트24·세븐일레븐(오프라인)",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "오늘도 5% 월 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 1000000,
+              "cap": 20000
+            }
+          ],
+          "limits": "1회 1만원까지 · 일 최대 1천P",
+          "conditions": [
+            "임대 매장 제외"
+          ]
+        },
+        {
+          "group": "오늘도 5%",
+          "label": "온라인쇼핑",
+          "place": "쿠팡·컬리",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "오늘도 5% 월 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 1000000,
+              "cap": 20000
+            }
+          ],
+          "limits": "1회 1만원까지 · 일 최대 1천P",
+          "conditions": [
+            "쿠팡 와우 멤버십 요금은 정기결제 멤버십 20%만 적용"
+          ]
+        },
+        {
+          "group": "일상 속 5%",
+          "label": "생활",
+          "place": "올리브영(온·오프라인)·다이소(오프라인)·오늘의집(온라인)",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "일상 속 5% 월 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 1000000,
+              "cap": 20000
+            }
+          ],
+          "limits": "1회 이용금액 5만원까지",
+          "conditions": []
+        },
+        {
+          "group": "일상 속 5%",
+          "label": "교통",
+          "place": "택시·KTX",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "일상 속 5% 월 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 1000000,
+              "cap": 20000
+            }
+          ],
+          "limits": "1회 이용금액 5만원까지",
+          "conditions": []
+        },
+        {
+          "group": "일상 속 5%",
+          "label": "해외",
+          "place": "해외 일시불(해외이용·직구 포함)",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "일상 속 5% 월 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 1000000,
+              "cap": 20000
+            }
+          ],
+          "limits": "1회 이용금액 5만원까지",
+          "conditions": [
+            "해외겸용(Mastercard)만, 최종 원화 청구금액 기준",
+            "할부 전환 건·국내 가맹점으로 결제된 해외 사이트 거래 제외"
+          ]
+        },
+        {
+          "group": "일상 속 5%",
+          "label": "패션",
+          "place": "무신사·지그재그·W컨셉·29CM·에이블리 공식 홈페이지·앱",
+          "value": "5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "일상 속 5% 월 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 1000000,
+              "cap": 20000
+            }
+          ],
+          "limits": "1회 이용금액 5만원까지",
+          "conditions": []
+        },
+        {
+          "group": "정기결제",
+          "label": "통신",
+          "place": "SKT·KT·LGU+ 통신요금 자동납부",
+          "value": "10%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "정기결제 월 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 1000000,
+              "cap": 20000
+            }
+          ],
+          "limits": "월 1회 · 이용금액 3만원까지",
+          "conditions": [
+            "약정금액 대납·지점 월납 제외"
+          ]
+        },
+        {
+          "group": "정기결제",
+          "label": "OTT",
+          "place": "넷플릭스·유튜브 프리미엄·티빙·디즈니+·SPOTV NOW 공식 홈페이지 정기결제",
+          "value": "15%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "정기결제 월 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 1000000,
+              "cap": 20000
+            }
+          ],
+          "limits": null,
+          "conditions": [
+            "1회성 구매·인앱결제·통신요금 합산 결제 제외"
+          ]
+        },
+        {
+          "group": "정기결제",
+          "label": "멤버십",
+          "place": "쿠팡 와우 멤버십·네이버플러스멤버십",
+          "value": "20%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "정기결제 월 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 5000
+            },
+            {
+              "spend": 500000,
+              "cap": 10000
+            },
+            {
+              "spend": 1000000,
+              "cap": 20000
+            }
+          ],
+          "limits": null,
+          "conditions": []
+        },
+        {
+          "group": "소비관리 보너스",
+          "label": "계획소비 설정",
+          "place": "매월 1~5일 목표 소비 금액 설정(최소 30만원, 만원 단위)",
+          "value": "500포인트",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "소비관리 보너스 월 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 6000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            }
+          ],
+          "limits": null,
+          "conditions": [
+            "다음 달 25일 적립"
+          ]
+        },
+        {
+          "group": "소비관리 보너스",
+          "label": "계획소비 달성",
+          "place": "이번 달 이용금액이 목표 ±5만원 이내(이번 달 30만원 이상)",
+          "value": "5,000포인트",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "소비관리 보너스 월 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 6000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            }
+          ],
+          "limits": null,
+          "conditions": [
+            "다음 달 25일 적립",
+            "계획소비가 즉시결제보다 먼저 적립"
+          ]
+        },
+        {
+          "group": "소비관리 보너스",
+          "label": "즉시결제",
+          "place": "이번 달 일시불 이용금액을 이번 달 안에 즉시결제",
+          "value": "0.3%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": "월",
+          "shared": "소비관리 보너스 월 적립 한도",
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 6000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            }
+          ],
+          "limits": null,
+          "conditions": [
+            "결제금액 기준",
+            "다음 달 25일 적립"
+          ]
+        }
+      ]
+    }
+  ]
+}
