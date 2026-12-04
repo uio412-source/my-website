@@ -58,7 +58,7 @@ function CompareSheet({cards, events, onClose}: {cards: Card[]; events: Offer[];
     ['종류', x => typeLabel(x.c.type)],
     ['연회비', x => <b className={x.c.annualFeeMin !== null && x.c.annualFeeMin === minFee ? 'best' : undefined}>{(feeLabel(x.c.annualFeeMin) ?? '–').replace(/^연회비\s*/, '')}</b>],
     ['전월실적', x => (spendShort(x.c) ?? '–').replace(/^전월\s*/, '')],
-    ['최고 피킹률', x => x.pick === null ? X : <b className={x.pick === maxPick ? 'best up' : 'up'}>{formatPicking(x.pick)}%</b>],
+    ['최대 피킹률', x => x.pick === null ? X : <b className={x.pick === maxPick ? 'best up' : 'up'}>{formatPicking(x.pick)}%</b>],
     ['주요 혜택', x => x.hl.length ? <ul>{x.hl.map(h => <li key={h}>{h}</li>)}</ul> : X],
     ['상품권(상테크)', x => fit(x.c, '상품권 가능')],
     ['관리비', x => fit(x.c, '관리비')],
@@ -78,7 +78,7 @@ function CompareSheet({cards, events, onClose}: {cards: Card[]; events: Offer[];
           </th>)}</tr></thead>
           <tbody>{rows.map(([label, cell]) => <tr key={label}><th scope="row">{label}</th>{info.map(x => <td key={x.c.id}>{cell(x)}</td>)}</tr>)}</tbody>
         </table>
-        <p className="cd-foot">피킹률은 한도를 다 채울 때 기준 · 상품권·관리비·세금 O는 실제로 써서 남는 게 있는 카드</p>
+        <p className="cd-foot">최대 피킹률은 한도를 다 채울 때 기준 · 상품권·관리비·세금 O는 실제로 써서 남는 게 있는 카드</p>
       </div>
     </div>
   </dialog>;

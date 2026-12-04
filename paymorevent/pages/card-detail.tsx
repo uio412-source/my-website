@@ -51,7 +51,7 @@ function BenefitGrid({rows, common, extra, narrow, markExcluded = true}: {rows: 
     </Fragment>)}{extra}</tbody>
   </table>;
   function cells(r: BenefitRow, withLimit: boolean, span = 1, inSpan = false) {
-    const own = <>{inSpan && r.extras.length ? <small className="cd-g-place">{r.extras.join(' · ')}</small> : null}{markExcluded && benefitRowExcluded(r) ? <small className="cd-g-ex" title="현장할인·쿠폰·건당 정액·입장형 등은 혜택 안내에 남기고 피킹률에서는 뺍니다">피킹률 제외</small> : null}</>;
+    const own = <>{inSpan && r.extras.length ? <small className="cd-g-place">{r.extras.join(' · ')}</small> : null}{markExcluded && benefitRowExcluded(r) ? <small className="cd-g-ex" title="현장할인·쿠폰·건당 정액·입장형 등은 혜택 안내에 남기고 최대 피킹률에서는 뺍니다">최대 피킹률 제외</small> : null}</>;
     return <>
       {narrow ? <th scope="row" className="wide">{r.label}{r.place && <small className="cd-g-place">{r.place}</small>}{own}</th>
         : r.place ? <><th scope="row">{r.label}</th><td>{r.place}{own}</td></> : <th scope="row" colSpan={2} className="wide">{r.label}{own}</th>}
@@ -256,8 +256,8 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
         <tr><th scope="row">{specialPicking ? '캐시백 실적' : '전월실적'}</th><td>{specialPicking
           ? <><b>{weeklyPicking ? '주 단위' : '전전월'}</b>{terms?.spendBasis && <small>{terms.spendBasis}</small>}</>
           : <><b>{spendInfo.main}</b>{spendInfo.sub && <small>{spendInfo.sub}</small>}</>}</td></tr>
-        {best && <tr><th scope="row">{card.pickingExampleOnly ? '배분 예시 피킹률' : card.conditionalPickingCap ? '대표 피킹률' : '최고 피킹률'}</th><td><b className="up">{formatPicking(best.value)}%</b>{card.conditionalPickingCap && <small>아래 조건부 혜택은 제외한 예시</small>}</td></tr>}
-        {!best && card.pickingAuditNote && <tr><th scope="row">피킹률</th><td><b>검수 중</b><small>{card.pickingAuditNote}</small></td></tr>}
+        {best && <tr><th scope="row">{card.pickingExampleOnly ? '배분 예시 피킹률' : card.conditionalPickingCap ? '대표 피킹률' : '최대 피킹률'}</th><td><b className="up">{formatPicking(best.value)}%</b>{card.conditionalPickingCap && <small>아래 조건부 혜택은 제외한 예시</small>}</td></tr>}
+        {!best && card.pickingAuditNote && <tr><th scope="row">최대 피킹률</th><td><b>검수 중</b><small>{card.pickingAuditNote}</small></td></tr>}
         {card.conditionalPickingCap ? <tr><th scope="row">조건부 월 최대</th><td><b>{won(card.conditionalPickingCap.monthlyCap)}</b><small>전월 실적 {won(card.conditionalPickingCap.minimumSpend)} 이상 · 같은 달 적격 지출도 {won(card.conditionalPickingCap.minimumSpend)}이고 세 한도를 채우면 {formatPicking(card.conditionalPickingCap.monthlyCap / card.conditionalPickingCap.minimumSpend * 100)}%</small><small>{card.conditionalPickingCap.conditions}</small></td></tr>
           : top && <tr><th scope="row">{card.pickingExampleOnly ? '예시 월 혜택' : '월 최대 혜택'}</th><td><b>{won(Math.round(top.benefit))}</b><small>월 {won(top.spend)} 쓰고 한도를 다 채울 때</small></td></tr>}
       </tbody>
@@ -286,9 +286,9 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
     </section>
 
     {best && <section className="cd-sec">
-      <h2>피킹률</h2>
+      <h2>최대 피킹률</h2>
       <table className="cd-t cd-pk">
-        <thead><tr><th scope="col">사용처</th><th scope="col">월 혜택</th><th scope="col">피킹률</th></tr></thead>
+        <thead><tr><th scope="col">사용처</th><th scope="col">월 혜택</th><th scope="col">최대 피킹률</th></tr></thead>
         <tbody>{(allPicks ? picks : picks.slice(0, 4)).map((p, i) => {
           const spent = p.scenario.totalSpend ?? p.scenario.minimumEligibleSpend ?? p.scenario.monthlySpend;
           return <tr key={i}>

@@ -232,7 +232,7 @@ function CardsView({cards, events}: {cards: Card[]; events: Offer[]}) {
             : <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16"><path d="M6 4v8m4-8v8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>}
         </button>}
         <select className="mc-select" aria-label="정렬" value={sort} onChange={e => setSort(e.target.value)}>
-          <option value="best">{q ? '검색 정확도순' : '추천순'}</option><option value="picking">피킹률 높은순</option>
+          <option value="best">{q ? '검색 정확도순' : '추천순'}</option><option value="picking">최대 피킹률 높은순</option>
           <option value="fee">연회비 낮은순</option><option value="events">이벤트 많은순</option><option value="name">이름순</option>
         </select>
       </div>
@@ -256,7 +256,7 @@ function CardsView({cards, events}: {cards: Card[]; events: Offer[]}) {
           {m.hl.length > 0 && <span className="mc-hl">{m.hl.map(h => <i key={h}>{h}</i>)}</span>}
         </span>
         <span className="mc-side">
-          {m.best !== null && <span className="mc-pick"><small>피킹률</small>{formatPicking(m.best)}%</span>}
+          {m.best !== null && <span className="mc-pick"><small>최대 피킹률</small>{formatPicking(m.best)}%</span>}
           {m.events > 0 && <span className="mc-pill">이벤트 {m.events}</span>}
           <CompareToggle id={c.id} compact/>
         </span>
@@ -264,7 +264,7 @@ function CardsView({cards, events}: {cards: Card[]; events: Offer[]}) {
     })}</div> : <Empty title="조건에 맞는 카드가 없어요. 조건을 줄여 보세요." action={{label: '전체 카드 보기', onClick: reset}}/>}
     {filtered.length > more && <button type="button" className="mc-more" onClick={() => setMore(n => n + PAGE)}>더 보기 ({(filtered.length - more).toLocaleString('ko-KR')}개 남음)</button>}
     <CompareDock cards={cards} events={events}/>
-    <p className="mc-note">피킹률 = 최소 실적 구간의 최대 혜택 ÷ 실적</p>
+    <p className="mc-note">최대 피킹률 = 최소 실적 구간의 최대 혜택 ÷ 실적</p>
   </>;
 }
 
