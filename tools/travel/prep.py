@@ -11,7 +11,7 @@ import gzip, html, json, re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from ads import is_ad
+from ads import is_ad, page_url
 
 ROOT = Path(__file__).resolve().parents[2]
 EVENTS = ROOT / "paymorevent/data/events.json"
@@ -36,7 +36,13 @@ AIRPORT_LOUNGE = re.compile(r"공항|PP\b|PP카드|priority ?pass|프라이어�
 NOT_AIRPORT = re.compile(r"호텔 ?라운지|클럽 ?라운지|이그제큐티브|executive|VIP ?라운지(?!.*공항)|백화점|골프", re.I)
 # 해외 공항(귀국편 출국 때)까지 되는 라운지: PP·라운지키·드래곤패스·전 세계
 OVERSEAS = re.compile(r"전 ?세계|해외 ?공항|국내외|PP|priority ?pass|프라이어리티|라운지 ?키|lounge ?key|드래곤 ?패스|dragon ?pass|\d{3,4}\s*개", re.I)
-DOMESTIC = re.compile(r"인천|김포|국내 ?공항|마티나|스카이허브|제주공항|김해")
+# '전 세계 공항 라운지'·'국내외 공항'은 인천·김포도 포함하므로 국내로도 봄(예전엔 국내 공항 필터에서 빠졌음)
+DOMESTIC = re.compile(r"인천|김포|국내 ?공항|마티나|스카이허브|제주공항|김해|전 ?세계|국내외|국내\s*[·/및,]\s*해외")
+# 더라운지 앱 커피 쿠폰처럼 라운지 입장이 아닌 식음료 혜택은 라운지 카드에서 뺌
+LOUNGE_FNB = re.compile(r"커피|음료 ?(무료|쿠폰)")
+LOUNGE_ENTRY = re.compile(r"입장|라운지 ?(무료 ?)?이용|라운지 이용")
+# 카드사 상품설명서 표의 캡션('대상 라운지 안내 표입니다.')은 혜택 문장이 아님
+TABLE_CAPTION = re.compile(r"표\s*입니다|나타내는 표")
 ARRIVAL = re.compile(r"입국|도착|arrival|패스트 ?트랙|fast ?track|미트 ?앤 ?그리트|meet", re.I)
 AIRLINES = [
     ("대한항공", "https://www.koreanair.com"),
@@ -68,7 +74,8 @@ def short(s, n):
 
 
 # 라운지 문장을 자를 경계: 문장 부호 뒤 공백, 가운데점(·)과 슬래시(/)로 나뉜 항목
-LOUNGE_SPLIT = re.compile(r"(?<=[.!?。])\s+|\s*[·•]\s*|\s*[/|;；]\s*|\s+▶\s*")
+# 괄호 안 슬래시('스카이허브라운지(동편/서편)')는 자르지 않음
+LOUNGE_SPLIT = re.compile(r"(?<=[.!?。])\s+|\s*[·•]\s*|\s*[/|;；]\s*(?![^()]*\))|\s+▶\s*")
 
 
 def lounge_sentence(text, limit=130):
@@ -78,7 +85,7 @@ def lounge_sentence(text, limit=130):
     """
     for part in LOUNGE_SPLIT.split(clean(text)):
         p = part.strip(" -—–·•,;:")
-        if "라운지" not in p or len(p) < 4:
+        if "라운지" not in p or len(p) < 4 or TABLE_CAPTION.search(p):
             continue
         if len(p) <= limit:
             return p
@@ -117,7 +124,7 @@ def card_events():
         item = {
             "id": e["id"], "issuer": e.get("issuer") or "", "title": title,
             "text": "" if text == title or text in title else short(text, 90),
-            "end": e.get("endsAt"), "url": e.get("sourceDetailUrl") or e.get("sourceUrl"),
+            "end": e.get("endsAt"), "url": page_url(e),
             "kind": e.get("kind"), "amount": e.get("cashbackAmount"),
         }
         for k, rx in RX.items():
@@ -271,7 +278,10 @@ def cards_index():
             if "라운지" not in t + d or NOT_AIRPORT.search(t) or not AIRPORT_LOUNGE.search(t + " " + d[:200]):
                 continue
             # 라운지 문장만 문장··// 경계에 맞춰 잘라서 보여 줌(단어 중간에서 시작하지 않게)
-            items.append({"title": t, "text": short(lounge_sentence(d) or d, 110), "arrival": bool(ARRIVAL.search(t + " " + d))})
+            sent = lounge_sentence(d) or d
+            if LOUNGE_FNB.search(t + " " + sent) and not LOUNGE_ENTRY.search(t + " " + sent):
+                continue
+            items.append({"title": t, "text": short(sent, 110), "arrival": bool(ARRIVAL.search(t + " " + d))})
         if items:
             text = " ".join(i["title"] + " " + i["text"] for i in items)
             lounge.append({**base, "items": items[:4], "arrival": any(i["arrival"] for i in items),

@@ -73,7 +73,8 @@ def get(url):
 
 def one(symbol):
     d = get("https://query1.finance.yahoo.com/v8/finance/chart/"
-            f"{urllib.parse.quote(symbol)}?range=2y&interval=1mo&events=div")["chart"]["result"][0]
+            # interval=1mo는 배당 이벤트를 빠뜨림(MAIN 최근 1년 16건 중 10건만 옴) → 일봉으로 받음
+            f"{urllib.parse.quote(symbol)}?range=2y&interval=1d&events=div")["chart"]["result"][0]
     meta = d["meta"]
     price = meta.get("regularMarketPrice")
     if not price:
@@ -93,6 +94,11 @@ def one(symbol):
         dps, freq_n = divs[0][1], 1
     else:
         dps = sum(a for _, a in ttm)
+    if len(divs) >= 4 and ttm:
+        # 지급 주기를 최근 4번의 간격으로 판정(HDV처럼 분기→월배당으로 바뀐 종목이 '분기'로 남지 않게)
+        recent = [t for t, _ in divs[-4:]]
+        gap = statistics.median(b - a for a, b in zip(recent, recent[1:])) / 86400
+        freq_n = 12 if gap < 45 else 4 if gap < 120 else 2 if gap < 240 else 1
     freq = "월" if freq_n >= 10 else "분기" if freq_n >= 3 else "반기" if freq_n == 2 else "연" if freq_n == 1 else ""
     # 월별 배당 (배당락 월 기준, 최근 12개월)
     months = {}

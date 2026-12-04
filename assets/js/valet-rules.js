@@ -32,7 +32,9 @@ export function valetQuota(program, hotel) {
     per_hotel: '호텔별',
     hotel_shared: '호텔 통합',
     hotel_airport: '호텔·공항 통합',
-  }[program.quotaScope];
+    per_service: '서비스별',
+    shared_group: '카드 묶음 통합',
+  }[program.quotaScope] || '통합';
   // 안내문에 '이용횟수 제한 없이'면 수집 데이터의 monthlyLimit이 null
   const general = program.monthlyLimit == null ? '횟수 제한 없음' : `${scope} 월 ${program.monthlyLimit}회`;
   const override = hotel && program.hotelOverrides?.[hotel.id];

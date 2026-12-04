@@ -207,7 +207,14 @@ def holder_rule(text: str, has_payment_rule: bool) -> bool | str | None:
 def spend_condition(text: str) -> str | None:
     """'25만원 이상 결제' 가운데 가장 작은 금액(기본 조건). 추가 구간(300만원…)은 뒤로 밀림"""
     found = []
-    for m in re.finditer(r"(\d[\d,]*)\s*만\s*원\s*이상[^.\n]{0,24}?(?:결제|이용|사용)", text):
+    # '50/500만원 이상'처럼 금액을 슬래시로 나열한 경우 첫 금액이 기본 조건
+    for m in re.finditer(r"(\d[\d,]*)((?:\s*/\s*\d[\d,]*)*)\s*만\s*원\s*이상([^.\n]{0,24}?)(?:결제|이용|사용)", text):
+        # '연회비 15만원 이상의 삼성카드 결제 이력'은 대상자 제한이지 이용조건이 아님
+        if "연회비" in text[max(0, m.start() - 8):m.start()]:
+            continue
+        # '300만원 이상~500만원 미만 이용 시 3만원'은 추가 캐시백 구간표라 기본 조건이 아님
+        if re.match(r"\s*[~∼～-]", m.group(3)) or "미만" in m.group(3):
+            continue
         found.append((int(m.group(1).replace(",", "")), flat(m.group(0))))
     if not found:
         return None
@@ -371,6 +378,9 @@ def fetch_naver(limit: int | None) -> list[dict]:
         text = strip_tags(text)
         offer = d.get("promotionOffer") or p.get("promotionOffer") or ""
         issuer = ISSUERS.get(p.get("cardCompanyId", ""), "")
+        # IBK기업은행 카드는 BC 결제망이라 cardCompanyId가 CCBC로 옴 → 발급사 코드(0003 = 기업은행)로 바로잡음
+        if issuer == "BC카드" and str(d.get("cardIssuerCode") or "").lstrip("0") == "3":
+            issuer = "IBK기업은행"
         card = p.get("cardProductName") or ""
         out.append(event(
             "naver", pid, issuer, card,

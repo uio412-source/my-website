@@ -359,6 +359,9 @@
   const canvas = $("uj-canvas"), overlay = $("uj-overlay"), tip = $("uj-tip"), wrap = $("uj-chart");
 
   function niceTicks(lo, hi, count) {
+    if (!Number.isFinite(lo) || !Number.isFinite(hi)) return [];
+    // 값이 한 가지뿐이면(span 0) step이 0이 되어 아래 for문이 끝나지 않음 → 위아래로 1%씩 벌려서 계산
+    if (!(hi > lo)) { const pad = Math.abs(lo) * 0.01 || 1; lo -= pad; hi += pad; }
     const span = hi - lo;
     const step0 = span / count;
     const mag = Math.pow(10, Math.floor(Math.log10(step0)));
@@ -598,7 +601,7 @@
 
   let rt;
   new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(draw, 80); }).observe(wrap);
-  window.addEventListener("themechange", () => { renderCards(); select(state.cur, false); });
+  window.addEventListener("themechange", () => { renderCards(); if (state.cur) select(state.cur, false); });
   let sw;
   window.addEventListener("resize", () => { clearTimeout(sw); sw = setTimeout(() => { if (state.cur && state.cache[state.cur]) { renderSpectrum(); renderCrash(); } }, 120); });
 

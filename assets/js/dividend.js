@@ -567,8 +567,8 @@
     if (old?.pxKrw) item.pxKrw = old.pxKrw;
     if (!d && f.dps != null) item.dps = f.dps;
     const next = holdings.filter((h) => h.id !== item.id);
-    // 같은 종목을 새로 추가하면 수량·평단을 합침
-    const same = !editing && next.find((h) => h.symbol === item.symbol);
+    // 같은 종목을 새로 추가하거나, 수정하면서 이미 있는 종목으로 바꾸면 수량·평단을 합침(같은 종목이 두 줄로 생기지 않게)
+    const same = next.find((h) => h.symbol === item.symbol);
     if (same) {
       if (Number.isFinite(same.costKrw)) { // 원화 평단끼리 합침
         const r = curOf(item.symbol) === "USD" ? fx() : 1;
