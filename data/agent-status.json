@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T09:37:46+09:00",
+  "generatedAt": "2026-12-04T22:30:23+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -43,10 +43,10 @@
       "updatedAt": "2026-12-04T05:00:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 788,
-        "title": "data: 수집 2026-12-04 (Claude · 상품설명서 9종)",
-        "mergedAt": "2026-12-04T00:36:13Z",
-        "mergedAtKST": "2026-12-04 09:36"
+        "number": 779,
+        "title": "data: 수집 2026-12-03 (Claude · 상품설명서 8종)",
+        "mergedAt": "2026-12-04T04:49:47Z",
+        "mergedAtKST": "2026-12-04 13:49"
       },
       "runs": [
         {
@@ -521,15 +521,21 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-04T04:25:00+09:00",
+      "updatedAt": "2026-12-04T22:35:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 787,
-        "title": "chore(data): 수집 대기열 갱신 (2026-12-04)",
-        "mergedAt": "2026-12-03T18:01:09Z",
-        "mergedAtKST": "2026-12-04 03:01"
+        "number": 791,
+        "title": "fix(cards): Mr. Cards '피킹률' 표기를 '최대 피킹률'로 통일 (Ahn 2026-12-04)",
+        "mergedAt": "2026-12-04T13:25:50Z",
+        "mergedAtKST": "2026-12-04 22:25"
       },
       "runs": [
+        {
+          "at": "2026-12-04T22:32:00+09:00",
+          "kind": "code",
+          "pr": 791,
+          "summary": "Mr. Cards 화면 문구 — Ahn 2026-12-04 \"피킹률을 최대 피킹률로 텍스트 고쳐줘\". 노출 라벨만 교체(계산·데이터 불변): 목록 배지·정렬 옵션·목록 안내문, 비교표 행 '최고 피킹률'→'최대 피킹률'과 하단 문구, 카드 상세 기본정보 행·섹션 제목·표 머리글, 혜택 표 '피킹률 제외' 배지+툴팁. 조건부 '대표 피킹률'·'배분 예시 피킹률'은 뜻이 달라 유지. 데이터(JSON)·코드 주석·내부 키는 그대로. npm ci·build 통과, node --test 4종 통과, 배포본에서 문구 확인. 앞으로 이 라벨을 '피킹률'로 되돌리지 말 것(사용자 요청 표기 2026-12-04)."
+        },
         {
           "at": "2026-12-04T04:05:00+09:00",
           "kind": "audit",
@@ -4628,21 +4634,11 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 26.1,
+      "ageHours": 39.0,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
-    {
-      "number": 779,
-      "title": "data: 수집 2026-12-03 (Claude · 상품설명서 8종)",
-      "agent": "Claude",
-      "branch": "ai/claude/data-2026-12-03",
-      "createdAtKST": "2026-12-03 05:00",
-      "area": "5파일 · data/ 3 · data/inbox/card-terms 1 · docs/ 1",
-      "url": "https://github.com/uio412-source/my-website/pull/779",
-      "draft": true
-    },
     {
       "number": 734,
       "title": "fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정",
@@ -4765,6 +4761,48 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 791,
+      "title": "fix(cards): Mr. Cards '피킹률' 표기를 '최대 피킹률'로 통일 (Ahn 2026-12-04)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/max-picking-label",
+      "state": "MERGED",
+      "mergedAt": "2026-12-04T13:25:50Z",
+      "mergedAtKST": "2026-12-04 22:25",
+      "createdAt": "2026-12-04T13:25:22Z",
+      "createdAtKST": "2026-12-04 22:25",
+      "area": "3파일 · paymorevent/ 3",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/791"
+    },
+    {
+      "number": 779,
+      "title": "data: 수집 2026-12-03 (Claude · 상품설명서 8종)",
+      "agent": "Claude",
+      "branch": "ai/claude/data-2026-12-03",
+      "state": "MERGED",
+      "mergedAt": "2026-12-04T04:49:47Z",
+      "mergedAtKST": "2026-12-04 13:49",
+      "createdAt": "2026-12-02T20:00:54Z",
+      "createdAtKST": "2026-12-03 05:00",
+      "area": "5파일 · data/ 3 · data/inbox/card-terms 1 · docs/ 1",
+      "files": 5,
+      "url": "https://github.com/uio412-source/my-website/pull/779"
+    },
+    {
+      "number": 790,
+      "title": "fix: Gemini 검수 Top 8 반영 (Hotels·Cards·Stocks·Travel)",
+      "agent": "Claude",
+      "branch": "ai/claude/review-fixes-top8",
+      "state": "MERGED",
+      "mergedAt": "2026-12-04T04:16:30Z",
+      "mergedAtKST": "2026-12-04 13:16",
+      "createdAt": "2026-12-04T04:15:23Z",
+      "createdAtKST": "2026-12-04 13:15",
+      "area": "17파일 · assets/ 5 · paymorevent/ 5 · tools/travel 3 외 4곳",
+      "files": 17,
+      "url": "https://github.com/uio412-source/my-website/pull/790"
+    },
     {
       "number": 788,
       "title": "data: 수집 2026-12-04 (Claude · 상품설명서 9종)",
@@ -5282,34 +5320,6 @@
       "area": "4파일 · data/ 3 · docs/ 1",
       "files": 4,
       "url": "https://github.com/uio412-source/my-website/pull/752"
-    },
-    {
-      "number": 751,
-      "title": "fix(picking): 우체국 건설올패스 통합 캐시백 한도 반영, A14 잔여 5건 기록 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/picking-allpass-cap",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T17:43:35Z",
-      "mergedAtKST": "2026-12-02 02:43",
-      "createdAt": "2026-12-01T17:42:46Z",
-      "createdAtKST": "2026-12-02 02:42",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/751"
-    },
-    {
-      "number": 750,
-      "title": "fix(valet): 브랜드 안내서 호텔 표기 4건 연결 + BC 브랜드 안내장 경로·유효기간 점검 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/brand-audit-2026-12-02",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T17:43:28Z",
-      "mergedAtKST": "2026-12-02 02:43",
-      "createdAt": "2026-12-01T17:40:25Z",
-      "createdAtKST": "2026-12-02 02:40",
-      "area": "3파일 · docs/ 2 · hotels/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/750"
     }
   ],
   "queue": {
