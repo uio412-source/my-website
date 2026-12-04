@@ -1,0 +1,193 @@
+{
+ "type": "card-terms",
+ "issuer": "KB국민카드",
+ "collectedAt": "2026-12-05",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "kb-09561",
+   "queueKey": "kb-09561",
+   "name": "KB국민 WE:SH Travel 카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09561&mainCC=a",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/09561__prdctOpmn_20260330.pdf",
+   "docDate": "2024-08-22",
+   "annualFee": [
+    {
+     "brand": "국내전용(Local)",
+     "amount": 25000
+    },
+    {
+     "brand": "국내외겸용(Mastercard)",
+     "amount": 25000
+    },
+    {
+     "brand": "모바일단독카드",
+     "amount": 19000
+    }
+   ],
+   "brands": [
+    "국내전용(Local)",
+    "국내외겸용(Mastercard)",
+    "모바일단독카드"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 국내 일시불·할부 승인금액 기준",
+   "grace": "최초 사용등록일로부터 다음달 말일까지 실적 30만원 미만이어도 월 5,000원 한도(여행할인은 각 서비스 한도의 50%) 제공",
+   "spendExclusions": [
+    "할인받은 이용건(여행자보험 할인 이용건은 실적 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "상품권 및 선불카드 구입·충전금액",
+    "아파트관리비",
+    "유치원·초·중·고 학교납입금 전체",
+    "정부지원금(보육료·유치원보조비·바우처 등)",
+    "대학(원) 등록금",
+    "국세",
+    "지방세",
+    "각종 공과금(전기·수도 등)",
+    "4대 사회보험료",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "무승인전표(자판기·터널이용료·항공기내 이용 등)",
+    "취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "상품권 및 선불카드 구입·충전금액"
+   ],
+   "benefits": [
+    {
+     "group": "국내① 일상",
+     "label": "일상 10%",
+     "place": "온라인쇼핑(11번가·G마켓·SSG.COM), 온라인패션(무신사·W컨셉·지그재그·29CM), 커피(스타벅스 사이렌오더·커피빈·폴바셋·메가커피), 편의점(GS25·CU), 영화관(롯데시네마·CGV·메가박스)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1200000,
+       "cap": 30000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "일상할인 한도",
+     "conditions": [
+      "대상 영역에서 KB Pay로 결제 시에만 할인",
+      "커피·편의점·영화관은 오프라인 매장 일반결제 기준(백화점·대형마트 입점 매장 제외)"
+     ],
+     "limits": "건별 할인한도 1만원"
+    },
+    {
+     "group": "해외",
+     "label": "해외 수수료",
+     "place": "해외 가맹점 이용건",
+     "value": "1% 면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "conditions": [
+      "국제브랜드 수수료 1% 면제",
+      "해외 단기카드대출(현금서비스) 제외"
+     ]
+    },
+    {
+     "group": "해외",
+     "label": "해외 수수료",
+     "place": "해외 가맹점 이용건",
+     "value": "0.25% 면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "conditions": [
+      "KB국민카드 해외서비스 수수료 0.25% 면제"
+     ]
+    },
+    {
+     "group": "해외",
+     "label": "환율 우대",
+     "place": "해외 이용 전표 매입 시 매매기준율 적용",
+     "value": "100% 우대",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "conditions": [
+      "달러(USD) 기준",
+      "달러 외 통화는 국제브랜드 환율로 달러 환산 후 매매기준율 적용"
+     ]
+    },
+    {
+     "group": "해외",
+     "label": "공항라운지",
+     "place": "더라운지 멤버스(The Lounge Members) 전 세계 공항 라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 300000,
+     "cap": null,
+     "limits": "연 2회",
+     "conditions": [
+      "본인에 한함",
+      "더라운지 앱에서 카드 등록 후 이용권 발급"
+     ]
+    },
+    {
+     "group": "국내② 여행",
+     "label": "항공·면세점",
+     "place": "대한항공·아시아나 공식 홈페이지/앱, 롯데·신라·신세계·현대백화점 면세점",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": "항공·면세점 한도",
+     "conditions": [
+      "KB Pay로 결제 시에만 할인",
+      "외화 결제건은 해외 가맹점으로 분류돼 할인 미제공",
+      "연 8만원 한도"
+     ],
+     "limits": "연 8만원"
+    },
+    {
+     "group": "국내② 여행",
+     "label": "여행자보험",
+     "place": "KB손해보험 다이렉트 여행자보험",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "conditions": [
+      "KB Pay로 결제 시에만 할인",
+      "연 2만원 한도"
+     ],
+     "limits": "연 2만원"
+    },
+    {
+     "group": "국내② 여행",
+     "label": "철도·고속버스",
+     "place": "철도(일반/KTX/SRT), 고속·시외버스 업종",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "conditions": [
+      "연 6만원 한도"
+     ],
+     "limits": "연 6만원"
+    }
+   ]
+  }
+ ]
+}

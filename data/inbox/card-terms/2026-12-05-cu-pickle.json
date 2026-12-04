@@ -1,0 +1,414 @@
+{
+ "type": "card-terms",
+ "issuer": "신협",
+ "collectedAt": "2026-12-05",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "cu-5",
+   "queueKey": "cu-5",
+   "name": "CUbig CLASSIC",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.cu.co.kr/product/ad/card/selectCard.do?cardSn=5&mi=100253",
+   "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82602",
+   "docDate": "2024-11-30",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 국내 이용금액",
+   "grace": "신규 발급 회원은 발급월 포함 익월까지 전월 실적 30만원 미만이어도 5천원 캐시백 한도 부여",
+   "spendExclusions": [
+    "제세공과금",
+    "대학등록금",
+    "아파트 관리비",
+    "상품권·선불카드 구입·충전금액",
+    "코레일(SRT 포함) 승차권 예매취소 수수료 매출"
+   ],
+   "benefitExclusions": [
+    "상품권·선불카드 구입·충전",
+    "코레일(SRT) 예매취소 수수료"
+   ],
+   "benefits": [
+    {
+     "group": "주유",
+     "label": "주유",
+     "place": "SK·GS칼텍스·S-OIL·현대오일뱅크(LPG 제외, 건당 3만원 이상) · SK주유소 고시 휘발유가 기준",
+     "value": "리터당 40원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "limits": "월 1회"
+    },
+    {
+     "group": "의료",
+     "label": "의료기관",
+     "place": "병원·약국 업종(건당 1만원 이상)",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 1000,
+     "capScope": "건",
+     "limits": "월 1회"
+    },
+    {
+     "group": "뷰티",
+     "label": "이·미용",
+     "place": "이·미용 업종(건당 1만원 이상)",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 1000,
+     "capScope": "건",
+     "limits": "월 1회"
+    },
+    {
+     "group": "건강",
+     "label": "헬스",
+     "place": "헬스클럽 업종(건당 3만원 이상)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "shared": "주요서비스 통합",
+     "limits": "월 2회",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 0
+      },
+      {
+       "spend": 500000,
+       "cap": 5000
+      },
+      {
+       "spend": 1000000,
+       "cap": 10000
+      },
+      {
+       "spend": 1500000,
+       "cap": 15000
+      },
+      {
+       "spend": 2000000,
+       "cap": 20000
+      },
+      {
+       "spend": 3000000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "group": "교육",
+     "label": "학원",
+     "place": "학원 업종(건당 3만원 이상)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "shared": "주요서비스 통합",
+     "limits": "월 2회",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 0
+      },
+      {
+       "spend": 500000,
+       "cap": 5000
+      },
+      {
+       "spend": 1000000,
+       "cap": 10000
+      },
+      {
+       "spend": 1500000,
+       "cap": 15000
+      },
+      {
+       "spend": 2000000,
+       "cap": 20000
+      },
+      {
+       "spend": 3000000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "group": "레저",
+     "label": "골프",
+     "place": "골프장·스크린골프장(건당 3만원 이상)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "shared": "주요서비스 통합",
+     "limits": "월 2회",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 0
+      },
+      {
+       "spend": 500000,
+       "cap": 5000
+      },
+      {
+       "spend": 1000000,
+       "cap": 10000
+      },
+      {
+       "spend": 1500000,
+       "cap": 15000
+      },
+      {
+       "spend": 2000000,
+       "cap": 20000
+      },
+      {
+       "spend": 3000000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "group": "보험",
+     "label": "보험",
+     "place": "신협 보험료(공제)(건당 3만원 이상)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "shared": "주요서비스 통합",
+     "limits": "월 2회",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 0
+      },
+      {
+       "spend": 500000,
+       "cap": 5000
+      },
+      {
+       "spend": 1000000,
+       "cap": 10000
+      },
+      {
+       "spend": 1500000,
+       "cap": 15000
+      },
+      {
+       "spend": 2000000,
+       "cap": 20000
+      },
+      {
+       "spend": 3000000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "group": "쇼핑",
+     "label": "쇼핑",
+     "place": "이마트·홈플러스·롯데마트(건당 3만원 이상)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "shared": "주요서비스 통합",
+     "limits": "월 2회",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 0
+      },
+      {
+       "spend": 500000,
+       "cap": 5000
+      },
+      {
+       "spend": 1000000,
+       "cap": 10000
+      },
+      {
+       "spend": 1500000,
+       "cap": 15000
+      },
+      {
+       "spend": 2000000,
+       "cap": 20000
+      },
+      {
+       "spend": 3000000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "group": "문화",
+     "label": "영화",
+     "place": "CGV·롯데시네마·메가박스(온라인 예매 포함, 건당 3만원 이상)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "shared": "주요서비스 통합",
+     "limits": "월 2회",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 0
+      },
+      {
+       "spend": 500000,
+       "cap": 5000
+      },
+      {
+       "spend": 1000000,
+       "cap": 10000
+      },
+      {
+       "spend": 1500000,
+       "cap": 15000
+      },
+      {
+       "spend": 2000000,
+       "cap": 20000
+      },
+      {
+       "spend": 3000000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "group": "카페",
+     "label": "카페",
+     "place": "스타벅스·투썸플레이스·탐앤탐스·폴바셋·이디야(건당 1만원 이상)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "shared": "주요서비스 통합",
+     "limits": "월 2회",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 0
+      },
+      {
+       "spend": 500000,
+       "cap": 5000
+      },
+      {
+       "spend": 1000000,
+       "cap": 10000
+      },
+      {
+       "spend": 1500000,
+       "cap": 15000
+      },
+      {
+       "spend": 2000000,
+       "cap": 20000
+      },
+      {
+       "spend": 3000000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "group": "도서",
+     "label": "도서",
+     "place": "교보문고·영풍문고·반디앤루니스(온라인 포함, 건당 1만원 이상)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "shared": "주요서비스 통합",
+     "limits": "월 2회",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 0
+      },
+      {
+       "spend": 500000,
+       "cap": 5000
+      },
+      {
+       "spend": 1000000,
+       "cap": 10000
+      },
+      {
+       "spend": 1500000,
+       "cap": 15000
+      },
+      {
+       "spend": 2000000,
+       "cap": 20000
+      },
+      {
+       "spend": 3000000,
+       "cap": 30000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "cu-1080",
+   "queueKey": "cu-1080",
+   "name": "신협 ㄱㅇㅇ",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.cu.co.kr/product/ad/card/selectCard.do?cardSn=1080&mi=100253",
+   "termsUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82890",
+   "docDate": "2026-06-05",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 100000,
+   "spendBasis": "전월 1일~말일 국내 이용금액",
+   "grace": "신규 발급 회원은 발급월 포함 익월까지 전월 실적 10만원 미만이어도 최대 월 7회 캐시백 한도 부여",
+   "spendExclusions": [
+    "제세공과금",
+    "대학등록금",
+    "아파트 관리비",
+    "사립 유치원 교육비 자동납부",
+    "상품권·선불카드·포인트 구입 및 충전금액",
+    "코레일(SRT 포함) 승차권 예매취소 수수료 매출"
+   ],
+   "benefitExclusions": [
+    "간편결제로 결제 시 가맹점 업종이 아닌 '간편결제' 영역으로 분류",
+    "상품권 구매 건",
+    "발급·배송 등 제휴 비용"
+   ],
+   "benefits": [
+    {
+     "group": "기본",
+     "label": "생활 업종",
+     "place": "편의점·커피전문점·쇼핑(쿠팡·무신사·올리브영·다이소)·간편결제(삼성·네이버·카카오페이)·정기구독·카카오톡 선물하기",
+     "value": "70~700원",
+     "valueType": "캐시백",
+     "minimumSpend": 100000,
+     "cap": 700,
+     "capScope": "건",
+     "limits": "월 7회 · 700원~7천원 미만 70원 · 7천원↑ 700원",
+     "conditions": [
+      "건당 700원 이상~7,000원 미만 70원",
+      "건당 7,000원 이상 700원"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-04 22:30 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-05 02:46 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-04 22:30 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#792](https://github.com/uio412-source/my-website/pull/792) | Pickle | chore(agent): Pickle 기록 — Mr. Cards '최대 피킹률' 표기 변경(PR #791) | 2026-12-04 22:30 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#791](https://github.com/uio412-source/my-website/pull/791) | Pickle | fix(cards): Mr. Cards '피킹률' 표기를 '최대 피킹률'로 통일 (Ahn 2026-12-0… | 2026-12-04 22:25 | 3파일 · paymorevent/ 3 | 머지 |
 | [#779](https://github.com/uio412-source/my-website/pull/779) | Claude | data: 수집 2026-12-03 (Claude · 상품설명서 8종) | 2026-12-04 13:49 | 5파일 · data/ 3 · data/inbox/card-terms 1 · docs/… | 머지 |
 | [#790](https://github.com/uio412-source/my-website/pull/790) | Claude | fix: Gemini 검수 Top 8 반영 (Hotels·Cards·Stocks·Travel) | 2026-12-04 13:16 | 17파일 · assets/ 5 · paymorevent/ 5 · tools/trave… | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-04 22:30 KST · `python tools/data/agent_sync.py` · 기�
 | [#770](https://github.com/uio412-source/my-website/pull/770) | Grok | data: 핫딜 수집 2026-12-02 20시 (Grok) | 2026-12-02 20:48 | 1파일 · data/inbox/hot-deals 1 | 머지 |
 | [#769](https://github.com/uio412-source/my-website/pull/769) | Grok | data: 핫딜 수집 2026-12-02 19시 (Grok) | 2026-12-02 19:51 | 1파일 · data/inbox/hot-deals 1 | 머지 |
 | [#768](https://github.com/uio412-source/my-website/pull/768) | Grok | data: 핫딜 수집 2026-12-02 18시 (Grok) | 2026-12-02 18:45 | 1파일 · data/inbox/hot-deals 1 | 머지 |
-| [#767](https://github.com/uio412-source/my-website/pull/767) | Grok | data: 핫딜 수집 2026-12-02 17시 (Grok) | 2026-12-02 17:59 | 1파일 · data/inbox/hot-deals 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 39시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 43시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -106,7 +106,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #789 data: 수집 2026-12-04 (신한·우리 카드 이벤트… | 2026-12-04 09:35 | 0건 |
 | Claude | `data/agent-notes/claude.json` | #779 data: 수집 2026-12-03 (Claude · 상품설… | 2026-12-04 13:49 | 28건 |
-| Pickle | `data/agent-notes/pickle.json` | #791 fix(cards): Mr. Cards '피킹률' 표기를 '… | 2026-12-04 22:25 | 212건 |
+| Pickle | `data/agent-notes/pickle.json` | #792 chore(agent): Pickle 기록 — Mr. Car… | 2026-12-04 22:30 | 212건 |
 | Grok | `data/agent-notes/grok.json` | #780 chore(agent): Grok 2026-12-03 작업 … | 2026-12-03 07:22 | 50건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
