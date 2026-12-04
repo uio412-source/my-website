@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-05 02:46 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-05 02:51 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-05 02:46 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#793](https://github.com/uio412-source/my-website/pull/793) | Pickle | fix(cards): 카드 100건 전수 검수 3일차 — 10장 정정 · 삼성/우리 원문 경로 확보 | 2026-12-05 02:47 | 9파일 · data/inbox/card-terms 4 · docs/ 3 · data/… | 머지 |
 | [#792](https://github.com/uio412-source/my-website/pull/792) | Pickle | chore(agent): Pickle 기록 — Mr. Cards '최대 피킹률' 표기 변경(PR #791) | 2026-12-04 22:30 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#791](https://github.com/uio412-source/my-website/pull/791) | Pickle | fix(cards): Mr. Cards '피킹률' 표기를 '최대 피킹률'로 통일 (Ahn 2026-12-0… | 2026-12-04 22:25 | 3파일 · paymorevent/ 3 | 머지 |
 | [#779](https://github.com/uio412-source/my-website/pull/779) | Claude | data: 수집 2026-12-03 (Claude · 상품설명서 8종) | 2026-12-04 13:49 | 5파일 · data/ 3 · data/inbox/card-terms 1 · docs/… | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-05 02:46 KST · `python tools/data/agent_sync.py` · 기�
 | [#771](https://github.com/uio412-source/my-website/pull/771) | Grok | data: 핫딜 수집 2026-12-02 21시 (Grok) | 2026-12-02 21:42 | 1파일 · data/inbox/hot-deals 1 | 머지 |
 | [#770](https://github.com/uio412-source/my-website/pull/770) | Grok | data: 핫딜 수집 2026-12-02 20시 (Grok) | 2026-12-02 20:48 | 1파일 · data/inbox/hot-deals 1 | 머지 |
 | [#769](https://github.com/uio412-source/my-website/pull/769) | Grok | data: 핫딜 수집 2026-12-02 19시 (Grok) | 2026-12-02 19:51 | 1파일 · data/inbox/hot-deals 1 | 머지 |
-| [#768](https://github.com/uio412-source/my-website/pull/768) | Grok | data: 핫딜 수집 2026-12-02 18시 (Grok) | 2026-12-02 18:45 | 1파일 · data/inbox/hot-deals 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -92,13 +92,13 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | [#277](https://github.com/uio412-source/my-website/pull/277) (초안) | Claude | `ai/claude/data-2026-11-28` | 2026-11-28 05:05 | 6파일 · data/ 3 · data/inbox/card-terms 2… | data: 수집 2026-11-28 (Claude · 상품설명서 7종) |
 | [#173](https://github.com/uio412-source/my-website/pull/173) | ChatGPT | `ai/chatgpt/fix-accor-meapac-booki…` | 2026-11-27 08:46 | 1파일 · hotels/ 1 | fix(hotels): 아코르 아태 세일 예약 마감 정정 |
 
-### 수집 대기열 (`data/collect-queue.json`, built 2026-12-04)
+### 수집 대기열 (`data/collect-queue.json`, built 2026-12-05)
 
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
 - **다음 시작점** — cards `kb-09084` · brandPrograms `shinhan-mastercard-titanium`
 - **남은 카드** 22 / 1463종 · **브랜드 프로그램** todo 24 · valet-only 1 / 88개 · **이벤트 출처** 한 번이라도 모은 곳 23 / 30곳
-- **최근 수집일** — card-terms 2026-12-04 · brand-services 2026-12-02 · card-events 2026-12-04 · hotel-events 2026-12-01 · travel-events 2026-11-30 · card-products 2026-12-03
+- **최근 수집일** — card-terms 2026-12-05 · brand-services 2026-12-02 · card-events 2026-12-04 · hotel-events 2026-12-01 · travel-events 2026-11-30 · card-products 2026-12-03
 
 ### 에이전트별 마지막 반영
 
@@ -106,7 +106,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #789 data: 수집 2026-12-04 (신한·우리 카드 이벤트… | 2026-12-04 09:35 | 0건 |
 | Claude | `data/agent-notes/claude.json` | #779 data: 수집 2026-12-03 (Claude · 상품설… | 2026-12-04 13:49 | 28건 |
-| Pickle | `data/agent-notes/pickle.json` | #792 chore(agent): Pickle 기록 — Mr. Car… | 2026-12-04 22:30 | 212건 |
+| Pickle | `data/agent-notes/pickle.json` | #793 fix(cards): 카드 100건 전수 검수 3일차 — 1… | 2026-12-05 02:47 | 212건 |
 | Grok | `data/agent-notes/grok.json` | #780 chore(agent): Grok 2026-12-03 작업 … | 2026-12-03 07:22 | 50건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
