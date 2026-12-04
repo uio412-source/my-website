@@ -1,0 +1,36 @@
+{
+  "type": "card-events",
+  "issuer": "우리카드",
+  "collectedAt": "2026-12-04",
+  "collector": "ChatGPT",
+  "listUrls": [
+    "https://pc.wooricard.com/dcpc/yh1/bnf/bnf01/H1BNF201S00.do"
+  ],
+  "events": [
+    {
+      "id": "woori-202612-merry-pay-mas-30006477",
+      "kind": "card",
+      "title": "MERRY PAY-MAS! 12월 한정 최대 17만원 캐시백",
+      "summary": "우리WON페이·간편결제·국내 고액결제·해외 결제 캐시백 최대 17만원",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": true,
+      "cards": [
+        "카드의정석2 PAY"
+      ],
+      "conditions": [
+        "12월 31일까지 응모. 4개 혜택 중복 가능. 2027년 2월 25일 지급 예정, 지급일까지 마케팅 정보 전체 수신 동의·카드 유지",
+        "우리WON페이 온·오프라인 누적 50만/100만/200만원 이상 시 1만/2만/4만원",
+        "네이버페이·카카오페이·토스페이 건당 5만원 이상 시 1천원. 각각 월 5천/1.5만/2만원, 통합 4만원",
+        "12월 17~27일 국내 일시불 단건 50만/100만/200만원 이상 시 5천/1.5만/4만원, 1회",
+        "해외 온·오프라인 누적 30만/100만원 이상 시 1.5만/5만원. 한국시간 기간 내 승인·지급일까지 매입 기준",
+        "무이자할부·공과금·상품권·충전·취소 등 제외. 당월 우리카드 다른 이용 유도 행사 수혜자 제외"
+      ],
+      "url": "https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/H1BNF202S01.do?evntSrno=30006477",
+      "cashbackAmount": 170000,
+      "cashbackIsMaximum": true,
+      "channel": "카드사 공식"
+    }
+  ]
+}
