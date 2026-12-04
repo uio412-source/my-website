@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T05:01:58+09:00",
+  "generatedAt": "2026-12-04T09:37:46+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-11-25T19:40:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 781,
-        "title": "data: 수집 2026-12-03 (위비트래블 12월 이벤트·코웨이 발급 종료일)",
-        "mergedAt": "2026-12-03T02:54:37Z",
-        "mergedAtKST": "2026-12-03 11:54"
+        "number": 789,
+        "title": "data: 수집 2026-12-04 (신한·우리 카드 이벤트 2건)",
+        "mergedAt": "2026-12-04T00:35:53Z",
+        "mergedAtKST": "2026-12-04 09:35"
       },
       "runs": [
         {
@@ -43,10 +43,10 @@
       "updatedAt": "2026-12-04T05:00:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 783,
-        "title": "feat(travel): 여행준비 공항 발레파킹 카드에 공항·실적·횟수, 주차 할인 구분",
-        "mergedAt": "2026-12-03T05:06:29Z",
-        "mergedAtKST": "2026-12-03 14:06"
+        "number": 788,
+        "title": "data: 수집 2026-12-04 (Claude · 상품설명서 9종)",
+        "mergedAt": "2026-12-04T00:36:13Z",
+        "mergedAtKST": "2026-12-04 09:36"
       },
       "runs": [
         {
@@ -69,6 +69,27 @@
             "checked": 1579,
             "newIssues": 0,
             "note": "scratch 복사본에서 inbox.py merge 뒤 picking_audit 전수 — A1 6·A2 0·A3 30·A8~A11·A15·C1·C2 0 그대로, B1·B2만 +9(요율 모델 없는 새 정리본). label-audit.mjs는 node_modules가 없어 못 돌림"
+          }
+        },
+        {
+          "at": "2026-12-03T05:20:00+09:00",
+          "kind": "collect",
+          "pr": 779,
+          "summary": "card-terms 신한카드 8종(대기열 밖 가족 변형 카드) — 대기열 todo 22장이 모두 4장 막힘 사유 그대로라, 카드 DB에는 있지만 queue.py가 familyName으로 묶어 대기열에 안 올린 변형 중 정리본이 없는 카드를 골라 shinhancard.com 상세(WebFetch)로 옮김. 신한 모두의카드(이응패스)·(이응패스) 체크·(경남패스)·(경남패스) 체크·(인천 i-패스)·(The 경기패스) 체크, Point Plan(서울시다둥이행복카드)·체크(서울시다둥이행복카드). 통합할인한도(신용 30만 7천/60만 1.5만, 체크 간편결제·생활 20만 2천/50만 5천·대중교통 별도)와 Point Plan 건당 구간 적립·통합 적립 한도·횟수 한도를 줄마다 옮김. 연회비는 페이지 칸이 자리표시자라 카드 DB annualFeeText. 모두의카드 6종은 공식 이름이 'K-패스 신한카드'→'신한 모두의카드'로 바뀌어 카드 DB 이름과 달라 화면에는 아직 안 붙음(Point Plan 2종은 붙고 혜택 표도 정리본으로 그려짐, cover 1.0)",
+          "queueKeys": [
+            "shinhan-202407220001",
+            "shinhan-202407220002",
+            "shinhan-202411280001",
+            "shinhan-202411280002",
+            "shinhan-202504080001",
+            "shinhan-202411280004",
+            "shinhan-202501150001",
+            "shinhan-202502040001"
+          ],
+          "picking": {
+            "checked": 1579,
+            "newIssues": 0,
+            "note": "inbox.py merge 뒤 picking_audit 전수 — A1 6·A2 0·A3 30·A8~A11·A15·C1·C2 0 그대로, B1·B2만 +8(요율 모델 없는 새 정리본). spendBasis에 '교통카드 두 달 전' 문구를 넣으면 A12(전월 외 실적 기간)로 잘못 잡혀 뺐음. label-audit.mjs는 node_modules(vite)가 없어 못 돌림"
           }
         },
         {
@@ -495,7 +516,7 @@
           "queueKeys": []
         }
       ],
-      "openIssues": 22
+      "openIssues": 28
     },
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
@@ -4607,21 +4628,11 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 21.5,
+      "ageHours": 26.1,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
-    {
-      "number": 788,
-      "title": "data: 수집 2026-12-04 (Claude · 상품설명서 9종)",
-      "agent": "Claude",
-      "branch": "ai/claude/data-2026-12-04",
-      "createdAtKST": "2026-12-04 05:01",
-      "area": "5파일 · data/ 3 · data/inbox/card-terms 1 · docs/ 1",
-      "url": "https://github.com/uio412-source/my-website/pull/788",
-      "draft": true
-    },
     {
       "number": 779,
       "title": "data: 수집 2026-12-03 (Claude · 상품설명서 8종)",
@@ -4754,6 +4765,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 788,
+      "title": "data: 수집 2026-12-04 (Claude · 상품설명서 9종)",
+      "agent": "Claude",
+      "branch": "ai/claude/data-2026-12-04",
+      "state": "MERGED",
+      "mergedAt": "2026-12-04T00:36:13Z",
+      "mergedAtKST": "2026-12-04 09:36",
+      "createdAt": "2026-12-03T20:01:21Z",
+      "createdAtKST": "2026-12-04 05:01",
+      "area": "5파일 · data/ 3 · data/inbox/card-terms 1 · docs/ 1",
+      "files": 5,
+      "url": "https://github.com/uio412-source/my-website/pull/788"
+    },
+    {
+      "number": 789,
+      "title": "data: 수집 2026-12-04 (신한·우리 카드 이벤트 2건)",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/data-2026-12-04",
+      "state": "MERGED",
+      "mergedAt": "2026-12-04T00:35:53Z",
+      "mergedAtKST": "2026-12-04 09:35",
+      "createdAt": "2026-12-04T00:08:48Z",
+      "createdAtKST": "2026-12-04 09:08",
+      "area": "2파일 · data/inbox/card-events 2",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/789"
+    },
     {
       "number": 787,
       "title": "chore(data): 수집 대기열 갱신 (2026-12-04)",
@@ -5271,20 +5310,6 @@
       "area": "3파일 · docs/ 2 · hotels/ 1",
       "files": 3,
       "url": "https://github.com/uio412-source/my-website/pull/750"
-    },
-    {
-      "number": 749,
-      "title": "data(brand-services): BC 플래티늄 Visa·Mastercard 선택 서비스 2026년판 2건 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-02-pickle",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T17:42:07Z",
-      "mergedAtKST": "2026-12-02 02:42",
-      "createdAt": "2026-12-01T17:38:26Z",
-      "createdAtKST": "2026-12-02 02:38",
-      "area": "1파일 · data/inbox/brand-services 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/749"
     }
   ],
   "queue": {
@@ -5313,7 +5338,7 @@
     "lastCollected": {
       "card-terms": "2026-12-04",
       "brand-services": "2026-12-02",
-      "card-events": "2026-12-03",
+      "card-events": "2026-12-04",
       "hotel-events": "2026-12-01",
       "travel-events": "2026-11-30",
       "card-products": "2026-12-03"
@@ -6394,6 +6419,15 @@
     {
       "date": "",
       "agent": "Claude",
+      "target": "NH농협·삼성카드 가족 변형(ON PLATINUM·위 레아/테라 아시아나클럽·포인트, 올바른TRAVEL 중국특화, 올바른LIFE 할인형, 삼성 iD ALL(포인트)·iD STATION SK에너지/HD현대오일뱅크 등)",
+      "status": "open",
+      "reason": "Claude 예약 실행의 WebFetch: card.nonghyup.com 상세는 검색 결과에 안 나와 권한 요청 시간 초과(PROVENANCE_REQUIRED), samsungcard.com은 robots 거부. 셸은 카드사 접속 불가",
+      "retry": "브라우저가 있는 에이전트가 상세 페이지·상품안내 PDF(card.nonghyup.com/file/ebank/product/info/<WRS_TUP_C>.pdf)로",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Claude",
       "target": "hana-16773 에너지 더블 카드 — 일상생활 SK주유소·파리바게뜨/뚜레쥬르·버스/지하철",
       "status": "open",
       "reason": "상세 페이지 표에서 세 줄의 할인율·실적 칸이 비어 있음(대형마트 줄에만 5%·40만원). 병합 칸일 가능성이 있으나 페이지로 확정 못 해 세 줄은 뺌(월 한도는 각 5천원)",
@@ -6511,10 +6545,37 @@
     {
       "date": "",
       "agent": "Claude",
+      "target": "shinhan-202201070003 땡겨요 체크(라이더형) · shinhan-201704010001 신세계 신한카드 · shinhan-202502140001 Point Plan(산리오캐릭터즈)",
+      "status": "open",
+      "reason": "상세 페이지는 읽혔으나 여신금융협회 심의필이 2022-01-18·2017-03-29·2024-06-11(올해·작년 규칙 밖)",
+      "retry": "새 판 심의필이 붙으면 같은 페이지에서",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Claude",
       "target": "shinhan-202207070002 S-Line 체크(배민커넥트) · shinhan-202310160002 My TeenS(포차코) · shinhan-202408120003 Deep Store(우리먹거리) · shinhan-202410250001 SOL글로벌 체크(산리오캐릭터즈) · shinhan-202410250002 SOL글로벌U 체크(쿠로미)",
       "status": "open",
       "reason": "상세 페이지는 읽혔으나 심의필이 2023-07-24(준법감시)·2024-03-25(여신협회)·2018-07-05(여신협회)·2024-09-24(준법감시)·2024-09-24로 올해·작년 규칙 밖",
       "retry": "새 판 심의필이 붙으면 같은 페이지에서",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Claude",
+      "target": "shinhan-202407100001 신한카드 SOL트래블(신용, 1228373)",
+      "status": "open",
+      "reason": "공식 상세 주소가 '페이지를 찾을 수 없습니다'(HTTP 200 오류 페이지). 발급 중단 공지는 못 봄",
+      "retry": "신한카드 상품공시실·판매 중단 목록에서 확인해 card-products discontinued로(공지 주소 필수)",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Claude",
+      "target": "shinhan-202407220001·202407220002·202411280001·202411280002·202504080001·202411280004 (K-패스 신한카드 지역 패스 6종)",
+      "status": "open",
+      "reason": "공식 페이지 이름이 '신한 모두의카드(이응패스)'처럼 바뀜(페이지에 'K-패스 신한카드가 신한 모두의카드로 바뀌었다' 안내). 정리본은 공식 이름으로 넣어서 카드 DB 이름(K-패스 신한카드(…))과 달라 card-terms.mjs가 안 붙임. 머리 카드 K-패스 신한카드·체크(Pickle 정리본)는 DB 이름으로 적혀 있고 전월실적 0·한도 없음(실제는 30만원·통합 7천/1.5만)",
+      "retry": "롯데 결정3(K-패스엔로카→모두의카드엔로카)처럼 카드 DB 이름을 '신한 모두의카드…'로 바꾸고 옛 이름은 searchAliases — 그러면 바로 붙음. 머리 카드 2장 정리본도 같이 다시 옮기기",
       "ref": ""
     },
     {
@@ -6542,6 +6603,24 @@
       "status": "open",
       "reason": "ID 정규식이 소문자만 받아 대문자가 든 카드 DB id(lotte-P14715-A14715, kj-CDR…)를 cardId에 못 넣음 → cardId null + queueKey로 둠(머지는 이름으로 연결됨)",
       "retry": "check_card_terms에서 cardId만 카드 DB id 형식(대소문자)을 허용하도록 고치기",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Claude",
+      "target": "가족 변형 카드 95장 — card-terms 없음(queue.py가 familyName으로 묶어 대기열에 안 올림)",
+      "status": "open",
+      "reason": "card-terms.mjs는 정확한 카드 id로만 붙여서 디자인 변형(틴업 하츄핑 등)·혜택이 다른 변형(할인형/포인트형, 아시아나/스카이패스 등) 상세 화면에는 정리본이 없음. 신한 37·현대 16·NH 13·KB 12·삼성 6 등",
+      "retry": "코드: 디자인 변형은 같은 family 머리 카드 정리본을 빌려 쓰기(혜택이 같을 때만). 데이터: 혜택이 다른 변형은 queue.py가 따로 올리게",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Claude",
+      "target": "대기열 card todo 22장(kb-09084·internet-1/3/4/5/6·hana-16798·lotte 2·suhyup 4·post-600107330301·jb-debit 9)",
+      "status": "open",
+      "reason": "4장 사유(부가서비스 없음·기간 프로모션뿐·상품설명서 미공시·상세 리다이렉트·심의필 없음·접속 실패) 그대로이고 적힌 재시도 조건(새 판 게시·프로모션 종료 등)이 아직 안 됨 — Grok 12-02 확인과 같아 이번엔 다시 열지 않음. 사실상 대기열 소진",
+      "retry": "조건이 풀리면(2027-01 카카오뱅크 모임 프로모션 종료, 토스·전북 상품설명서 공시) 다시. 그 전에는 매일 수집이 가족 변형·오래된 정리본 갱신 쪽으로 가야 함(HJ 결정 필요)",
       "ref": ""
     },
     {
