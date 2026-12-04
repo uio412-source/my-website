@@ -13,7 +13,7 @@ import gzip, html, json, re
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from ads import is_ad
+from ads import is_ad, page_url
 
 ROOT = Path(__file__).resolve().parents[2]
 EVENTS = ROOT / "paymorevent/data/events.json"
@@ -164,7 +164,7 @@ def build_events():
             "start": e.get("startsAt"),
             "end": e.get("endsAt"),
             "check": e.get("status") == "needs_review",
-            "url": e.get("sourceDetailUrl") or e.get("sourceUrl"),
+            "url": page_url(e),
         })
         if not text and not out[-1]["brand"]:
             out[-1]["brand"] = next((b for b, rx in BRANDS if rx.search(both)), None)
@@ -198,7 +198,14 @@ def won(s):
 def fee_label(text):
     """'국내전용 20,000원 (기본 …)' → '연회비 2만원', 여러 개면 '연회비 7천~1.8만원'"""
     text = re.sub(r"\([^)]*\)", " ", text)
-    vals = sorted({v for v in (won(x) for x in re.findall(r"\d[\d,]*\s*원|\d+만\s*\d*천?\s*원?|\d+천\s*원?", text)) if v})
+    amount = r"\d[\d,]*\s*원|\d+만\s*\d*천?\s*원?|\d+천\s*원?"
+    vals = set()
+    # 'WE:SH Travel'처럼 '기본 7천원 / 제휴 1만8천원 / 2만5천원'으로 구성을 나열하면 합계만 남김(예전엔 기본 1천원을 최저 연회비로 읽음)
+    for seg in re.split(r"[;\n]", text):
+        vs = [v for v in (won(x) for x in re.findall(amount, seg)) if v]
+        parts = {a for a in vs for b in vs if a != b and a + b in vs} | {b for a in vs for b in vs if a != b and a + b in vs}
+        vals |= {v for v in vs if v not in parts} or set(vs)
+    vals = sorted(vals)
     if not vals:
         return "연회비 없음" if re.search(r"없음|면제|0원", text) else ""
     f = lambda v: (f"{v / 10000:g}만" if v >= 10000 else f"{v // 1000}천" if v % 1000 == 0 else f"{v:,}") + ""
@@ -214,9 +221,15 @@ def build_cards():
         seen.add(name)
         t = card_text(c)
         pay = bool(re.search(r"(해외|가맹점)[^。]{0,24}?수수료[^。]{0,14}?(면제|무료|캐시백)|해외 ?(이용|결제) ?수수료[^。]{0,8}?(면제|무료)", t))
-        atm = bool(re.search(r"ATM[^。]{0,48}?(면제|무료|캐시백)|인출 ?수수료[^。]{0,12}?(면제|캐시백)", t, re.I))
+        # 'ATM 인출 제외. 해외수수료면제'처럼 제외 문구를 건너 다음 문장의 '면제'를 읽지 않게 문장(. 。)·제외어에서 멈춤
+        atm = bool(re.search(r"ATM(?:(?!제외|불가|미적용)[^。.]){0,48}?(면제|무료|캐시백)|인출 ?수수료[^。.]{0,12}?(면제|캐시백)", t, re.I))
         lounge = bool(re.search(r"라운지[^。]{0,30}?(무료|입장)|(무료|입장)[^。]{0,10}?라운지", t))
-        rates = [float(m) for m in re.findall(r"해외[^%]{0,20}?(\d+(?:\.\d+)?)%\s*(?:결제일)?\s*(?:캐시백|할인|적립)", t)]
+        # '3% 하나머니 적립'·'해외 가맹점 3% 5만 하나머니 … 적립'처럼 % 뒤에 포인트 이름·한도가 끼어도 읽음
+        rates = [float(m) for m in re.findall(r"해외[^%]{0,20}?(\d+(?:\.\d+)?)%\s*(?:결제일)?[^%。]{0,16}?(?:캐시백|할인|적립)", t)]
+        # 혜택 표에 분류·제목 '해외' + 비율('7%')만 따로 적힌 카드(NH 올바른TRAVEL 등). '해외 이용 수수료 면제 1.1%'는 혜택률이 아님
+        rates += [float(m.group(1)) for b in c.get("benefits") or []
+                  if "해외" in f"{b.get('category') or ''} {b.get('title') or ''}" and not re.search(r"수수료|국내|프로모션|이벤트", str(b.get("title") or ""))
+                  for m in [re.fullmatch(r"\s*(\d+(?:\.\d+)?)\s*%\s*", str(b.get("rate") or ""))] if m]
         rates = [r for r in rates if 0 < r <= 20]
         fee = fee_label(clean(c.get("annualFeeText")))
         cards.append({

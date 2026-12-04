@@ -173,7 +173,7 @@ function Row({e, v}: {e: IssuanceEvent; v: ReturnType<typeof judge>}) {
     <span className="is-c-benefit" role="cell" data-label="혜택"><b>{e.benefitAmount ? won(e.benefitAmount) : e.benefitText ?? '업체 문의'}</b></span>
     <span className="is-c-spend" role="cell" data-label="이용조건">{e.spendCondition ?? '—'}</span>
     <span className="is-c-rule" role="cell" data-label="무실적 기준">
-      <button type="button" className="is-rule" aria-expanded={openRule} onClick={() => setOpenRule(o => !o)} disabled={!rule}>
+      <button type="button" className="is-rule" aria-expanded={openRule} onClick={() => setOpenRule(o => !o)} disabled={!rule && !e.eligibilityRuleText && !e.note}>
         {rule ?? '조건 확인 필요'}
       </button>
       {openRule && <span className="is-rule-more">

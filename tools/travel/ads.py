@@ -21,3 +21,11 @@ BILL_RX = re.compile(r"자동\s*납부|자동\s*이체|무료\s*\S*보험")
 def is_ad(title: str) -> bool:
     t = title or ""
     return bool(AD_RX.search(t)) and not BILL_RX.search(t)
+
+
+def page_url(e: dict) -> str | None:
+    """화면 '공식 ↗' 링크. 상세 주소가 카드사 내부 데이터(.json, 예: 삼성카드 WCMS)면 사람이 보는 이벤트 페이지(sourceUrl)를 씀."""
+    d = e.get("sourceDetailUrl")
+    if d and not re.search(r"\.json(?:[?#]|$)", d, re.I):
+        return d
+    return e.get("sourceUrl") or d

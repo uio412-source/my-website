@@ -13,6 +13,8 @@ import {conditionLines, decode, viewOf} from '@/lib/event-view';
 import {dday, eventSummary, won, ymd} from '@/lib/mc-text';
 
 const UNKNOWN = '카드사 안내 확인';
+// 상세 주소가 카드사 내부 데이터(.json, 예: 삼성카드 WCMS)면 사람이 보는 이벤트 페이지로 연결
+const pageUrl = (o: Offer) => o.sourceDetailUrl && !/\.json(?:[?#]|$)/i.test(o.sourceDetailUrl) ? o.sourceDetailUrl : o.sourceUrl || o.sourceDetailUrl;
 
 export default function EventDetail({offer: o, cards, events}: {offer: Offer; cards: Card[]; events: Offer[]}) {
   const v = viewOf(o);
@@ -55,7 +57,7 @@ export default function EventDetail({offer: o, cards, events}: {offer: Offer; ca
       {headline && <p className="ed-amount">{headline}</p>}
       {showSum && <p className="mc-hero-desc">{sum}</p>}
       <div className="cd-actions">
-        <a className="mc-btn primary" href={o.sourceDetailUrl ?? o.sourceUrl} target="_blank" rel="noopener noreferrer">{status === '종료' ? '원문 보기 ↗' : '카드사에서 보기 ↗'}</a>
+        <a className="mc-btn primary" href={pageUrl(o)} target="_blank" rel="noopener noreferrer">{status === '종료' ? '원문 보기 ↗' : '카드사에서 보기 ↗'}</a>
         {o.activation?.url && <a className="mc-btn" href={o.activation.url} target="_blank" rel="noopener noreferrer">{o.activation.method || '등록 페이지'} ↗</a>}
       </div>
     </header>

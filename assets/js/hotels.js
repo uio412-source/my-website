@@ -30,7 +30,7 @@
         { n: '실버', a: 'S', req: '10박 또는 2,000 SP', card: 'ALL 우리카드 Premium 발급', bonus: 24, perks: { out: '레이트(가능 시)' } },
         { n: '골드', a: 'G', req: '30박 또는 7,000 SP', card: 'ALL 우리카드 Infinite 발급', bonus: 48, perks: { up: '가능 시', out: '얼리 또는 레이트' } },
         { n: '플래티넘', a: 'P', req: '60박 또는 14,000 SP', bonus: 76, perks: { bf: '참여 호텔', lounge: '참여 호텔', up: '가능 시', out: '얼리·레이트' } },
-        { n: '다이아몬드', a: 'D', req: '26,000 SP (SP로만 달성)', bonus: 76, perks: { bf: '참여 호텔 · 주말 조식', lounge: '페어몬트 골드 포함', up: '가능 시', out: '얼리·레이트', etc: '골드 등급 선물' } },
+        { n: '다이아몬드', a: 'D', req: '26,000 SP (SP로만 달성)', bonus: 100, perks: { bf: '참여 호텔 · 주말 조식', lounge: '페어몬트 골드 포함', up: '가능 시', out: '얼리·레이트', etc: '골드 등급 선물' } },
       ],
     },
     ihg: {

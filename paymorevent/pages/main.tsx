@@ -20,7 +20,10 @@ const CardDetail = lazy(loadCardDetail);
 const EventDetail = lazy(loadEventDetail);
 let eventsRequest: Promise<Offer[]> | undefined;
 // 광고성 이벤트(보험 가입·금융상품·가입 유도·여행사 패키지 …)는 받자마자 뺌 → 목록·상세·내 카드·비교 어디에도 안 나옴
-const readEvents = () => eventsRequest ??= import('@/data/events.json').then(module => (module.default as Offer[]).filter(o => !isAd(o.title)));
+// 받기에 실패하면 약속을 비워 다음 화면 이동·다시 시도 때 새로 받음(한 번 실패가 새로고침 전까지 남지 않게)
+const readEvents = () => eventsRequest ??= import('@/data/events.json')
+  .then(module => (module.default as Offer[]).filter(o => !isAd(o.title)))
+  .catch((err: unknown) => { eventsRequest = undefined; throw err; });
 const readHomeCards = () => import('@/data/home-cards.json').then(module => (module.default as Card[]).map(c => ({...c, brands: normalizeBrands(c.brands)})));
 const catalogRoute = /^(cards|events)\/([a-zA-Z0-9][a-zA-Z0-9._-]*)\/?$/;
 

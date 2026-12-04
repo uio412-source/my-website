@@ -135,6 +135,7 @@ function renderMine() {
     const sel = mine[c.key];
     const ps = progsOf(c);
     const need = Math.min(...ps.map((p) => p.minimumSpend || 0));
+    // 안내문 원문을 그대로 보여 줌('등록월에는 제공되지 않음'처럼 유예가 없다는 문구도 있어 고정 문구로 바꾸면 틀림)
     const grace = ps.find((p) => p.grace)?.grace;
     return `<li class="hv-m" data-key="${esc(c.key)}">
       <div class="hv-m-top">${tile(c.issuer)}<span class="hv-m-name"><b>${esc(short(c.name))}</b>
@@ -147,7 +148,7 @@ function renderMine() {
         ${c.brands.length > 1 ? `<label class="hv-brand"><span>카드 브랜드</span><select data-brand>
           <option value="">모름</option>${c.brands.map((b) => `<option value="${esc(b)}"${sel.brand === b ? ' selected' : ''}>${esc(brandShort(b))}</option>`).join('')}</select></label>` : `<span class="hv-brand1">${esc(brandShort(c.brands[0]))}</span>`}
       </div>
-      ${need && sel.met === false && grace ? '<p class="hv-m-tip">새로 발급한 카드라면 다음 달 말까지는 실적 없이 돼요.</p>' : ''}
+      ${need && sel.met === false && grace ? `<p class="hv-m-tip">새로 발급한 카드: ${esc(grace)}</p>` : ''}
     </li>`;
   }).join('');
 }
