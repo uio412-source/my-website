@@ -40,52 +40,104 @@ function krw(num: string, scale = '') {
   return s === '천' ? n * 1000 : n;
 }
 const won = (n: number) => n >= 10000 ? `${Number((n / 10000).toFixed(1)).toLocaleString('ko-KR')}만원` : `${n.toLocaleString('ko-KR')}원`;
-const KIND = '즉시\\s*할인|청구\\s*할인|할인\\s*쿠폰|할인|캐시백|캐쉬백|페이백|포인트\\s*백|적립|환급|리워드|쿠폰|상품권|M포인트\\s*사용|포인트\\s*사용|포인트|머니|당첨|행운|증정|혜택';
+const KIND = '돌려\\s*(?:받고|받자|받기|받아요|받으세요|드려요|드립니다|드림)|즉시\\s*할인|청구\\s*할인|할인\\s*쿠폰|할인|캐시백|캐쉬백|페이백|포인트\\s*백|적립|환급|리워드|쿠폰|상품권|M포인트\\s*사용|포인트\\s*사용|포인트|머니|증정|혜택';
 const KIND_NEAR = new RegExp(`^\\s*(?:[가-힣A-Za-z]{1,6}?\\s*)??(${KIND})`);
 const kindOf = (w: string | undefined) => {
   const k = (w ?? '').replace(/\s+/g, '');
-  return !k ? '' : /페이백|캐시백|캐쉬백/.test(k) ? '캐시백' : k === '행운' || k === '당첨' ? '당첨(추첨)' : k === '포인트백' ? '포인트 적립' : k === '할인쿠폰' ? '할인 쿠폰' : /M포인트사용|포인트사용/.test(k) ? 'M포인트 사용' : k === '머니' ? '머니 적립' : k === '즉시할인' ? '즉시할인' : k === '청구할인' ? '청구할인' : k;
+  return !k ? '' : /페이백|캐시백|캐쉬백|^돌려/.test(k) ? '캐시백' : k === '포인트백' ? '포인트 적립' : k === '할인쿠폰' ? '할인 쿠폰' : /M포인트사용|포인트사용/.test(k) ? 'M포인트 사용' : k === '머니' ? '머니 적립' : k === '즉시할인' ? '즉시할인' : k === '청구할인' ? '청구할인' : k;
 };
 const MONEY = /(최대\s*|월\s*최대\s*|총\s*)?(?:(\$|USD|JPY|EUR)\s*(\d[\d,.]*)|(\d[\d,]*(?:\.\d+)?)\s*(만\s*(?:\d[\d,]*\s*천)?|천)?\s*(원|달러|엔|위안|유로|동(?![가-힣]))?)(?:\s*\((?:USD|JPY|EUR|CNY|VND)\))?/g;
-// "1만원 이상 결제" 같은 조건 금액, "10만 돌파"·"5만 명" 같은 숫자는 혜택이 아님
-const NOT_REWARD = /^\s*(?:이상|당|미만|초과|이용|구매|결제|[A-Za-z가-힣]{0,6}카드\s*결제|돌파|명(?![가-힣])|회원|고객|건(?![가-힣]))/;
+// "1만원 이상 결제"·"12만원 쓰면" 같은 조건 금액, "1,500원당", "10만 돌파"·"5만 명" 같은 숫자는 혜택이 아님
+const NOT_REWARD = /^\s*(?:이상|당(?!첨)|미만|초과|이용|구매|결제|쓰(?:면|고|시면)|[A-Za-z가-힣]{0,6}카드\s*결제|돌파|명(?![가-힣])|회원|고객|건(?![가-힣]))/;
+// '30만·70만원 이상'처럼 붙여 쓴 금액 목록이면 목록 끝 금액 뒤를 보고 판단('최대 60만원 · 70만원 쓰고'처럼 띄어 쓴 건 따로)
+const LIST_NEXT = /^(?:[·•/~∼]\s*\d[\d,.]*\s*(?:만\s*(?:\d[\d,]*\s*천)?|천)?\s*(?:원|달러|엔)?)+/;
+// 앞 금액 목록('1만·2만원', '5천·3만원') → 가장 큰 금액이라 '최대'
+const LIST_BEFORE = /\d[\d,.]*\s*(?:만|천)?원?[·•/]\s*$/;
+// 누구나 받는 혜택이 아니라 추첨·순위 경품: '100만원 찬스', '5,000 포인트 찬스', '100만원의 행운', '추첨 20만원', '상위 10명 최대 50만원'
+const LOTTERY_AFTER = /^\s*(?:(?:상당|의|[가-힣A-Z]{0,4}(?:포인트|머니)|P|마일리지|마일|상품권|쿠폰|기프트\s*카드|경품)\s*){0,3}(?:찬스|당첨|추첨|경품|행운)/;
+const LOTTERY_BEFORE = /(?:추첨|경품|당첨|행운|상위\s*\d+\s*(?:명|위))\s*(?:을\s*통해\s*|으로\s*)?(?:\d[\d,]*\s*명\s*(?:에게)?\s*)?$/;
+// 받는 돈이 아니라 내는 값: '커피패스 7,900원에', '서울랜드 이용권 15,600원!', '공항 라운지 100원!'
+const PRICE_AFTER = /^\s*에(?![가-힣])/;
+const PRICE_BEFORE = /(?:이용권|입장권|관람권|라운지|티켓|패스|이용료)\s*$/;
 
 export type Value = {text: string; won: number; pct: number; kind: string; raw: string};
+type Money = Value & {cls: 'sure' | 'lottery' | 'price'};
+/** 확실히 받는 혜택이 아닌 값(추첨 경품·내는 가격). 혜택 큰 순에서 금액으로 세지 않음 */
+const weak = (v: Value | null) => !!v && (v.kind === '추첨' || v.kind === '특가');
 /** 제목(없으면 요약)에서 '최대 3만원 캐시백' '10% 할인' '무이자 6개월' '추첨' 같은 혜택 한 줄을 뽑음 */
 export function eventValue(o: Pick<Offer, 'title' | 'benefitText' | 'description' | 'cashbackAmount' | 'cashbackIsMaximum'>, title = tidy(o.title)): Value | null {
-  for (const src of [title, tidy(o.benefitText ?? '')]) {
-    const v = valueIn(src);
-    if (v) return v;
+  const body = tidy(o.benefitText ?? '');
+  let tv = valueIn(title);
+  let bv = body ? valueIn(body) : null;
+  // 제목이 '최대 100만원 행운'(추첨)인데 요약이 그 100만원을 등수 경품으로 적었으면 요약 금액도 추첨
+  if (bv?.won && moneyIn(title).some(x => x.cls === 'lottery' && x.won === bv!.won)) bv = null;
+  // 제목은 '최대 20만원 캐시백'인데 요약에서 그 20만원이 추첨이면: 확실히 받는 금액을 앞에, 추첨 금액은 뒤에
+  if (tv?.won && body) {
+    const inBody = moneyIn(body).filter(x => x.won === tv!.won);
+    if (inBody.some(x => x.cls === 'lottery') && !inBody.some(x => x.cls === 'sure')) {
+      const lot = `추첨 ${tv.kind === '포인트' ? tv.text : tv.text.replace(/\s+\S+$/, '')}`;
+      const kind = bv && bv.kind === '혜택' && tv.kind !== '혜택' ? tv.kind : bv?.kind;
+      tv = bv && !weak(bv) && bv.won
+        ? {...bv, text: `${bv.text.replace(/\s+혜택$/, ' ' + kind)} · ${lot}`, kind: kind ?? bv.kind, raw: tv.raw}
+        : {...tv, text: lot, won: 0, kind: '추첨', raw: ''};
+    }
   }
+  // 제목에서 가격('라운지 100원')으로 읽은 금액을 요약이 '100원 혜택'으로 적었으면 가격 쪽
+  if (tv?.kind === '특가' && bv?.won && moneyIn(title).some(x => x.cls === 'price' && x.won === bv.won)) return tv;
+  const v = [tv, bv].find(x => x && !weak(x)) ?? tv ?? bv;
+  if (v) return v;
   if (o.cashbackAmount) return {text: (o.cashbackIsMaximum ? '최대 ' : '') + won(o.cashbackAmount) + ' 캐시백', won: o.cashbackAmount, pct: 0, kind: '캐시백', raw: ''};
   return null;
 }
-export function valueIn(t: string): Value | null {
-  if (!t || /^공식 (?:진행|목록|혜택)/.test(t)) return null;
-  let m = t.match(/(?:최대\s*)?(\d+)\s*개월\s*무이자(?:\s*할부)?|무이자\s*(?:할부)?\s*(?:최대\s*)?(\d+)\s*개월/);
-  if (m) return {text: `무이자 최대 ${m[1] ?? m[2]}개월`, won: 0, pct: 0, kind: '무이자', raw: m[0]};
-  const money: Value[] = [];
+/** 글 안의 금액을 모두 읽고 확실한 혜택(sure)·추첨(lottery)·내는 가격(price)으로 나눔. 조건 금액은 뺌 */
+function moneyIn(t: string): Money[] {
+  const money: Money[] = [];
   for (const x of t.matchAll(MONEY)) {
     const [raw, max, cur1, usd, num, scale0, unit] = x;
     const scale = scale0?.replace(/\s+/g, '');
     const n = usd ?? num;
-    if (!cur1 && !scale && !unit) continue; // 그냥 숫자
-    const tail = t.slice((x.index ?? 0) + raw.length);
-    if (NOT_REWARD.test(tail)) continue; // "1만원 이상 결제" 같은 조건 금액
+    const at = x.index ?? 0;
+    const tail = t.slice(at + raw.length);
+    const pts = !unit && !cur1 ? tail.match(/^\s*([가-힣A-Z]{0,4}(?:머니|포인트)|마일(?:리지)?|Mile|P\b|P(?=\s|$|[가-힣]))(\s*사용)?/i) : null;
+    if (!cur1 && !scale && !unit && !pts) continue; // 그냥 숫자('2,000 M포인트'처럼 포인트가 붙으면 읽음)
+    const next = tail.replace(LIST_NEXT, '');
+    if (NOT_REWARD.test(next)) continue; // "1만원 이상 결제" 같은 조건 금액
     const cur = cur1 ? (/JPY/i.test(cur1) ? '엔' : /EUR/i.test(cur1) ? '유로' : '$') : unit && FX[unit] ? unit : '';
     const amount = (cur ? FX[cur] : 1) * krw(n, scale);
     if (amount < 100) continue;
-    const pre = max ? (/월/.test(max) ? '월 최대 ' : /총/.test(max) ? '총 ' : '최대 ') : '';
-    const pts = !unit && !cur1 ? tail.match(/^\s*([가-힣A-Z]{0,4}(?:머니|포인트)|마일(?:리지)?|Mile|P\b|P(?=\s|$|[가-힣]))(\s*사용)?/i) : null;
-    if (pts) { money.push({text: `${pre}${n}${scale ?? ''}${pts[1] === 'P' ? 'P' : ' ' + pts[1]}${pts[2] ? ' 사용' : ''}`, won: Math.round(amount), pct: 0, kind: '포인트', raw: (raw + pts[0]).trim()}); continue; }
+    const before = t.slice(0, at);
+    const pre = max ? (/월/.test(max) ? '월 최대 ' : /총/.test(max) ? '총 ' : '최대 ') : LIST_BEFORE.test(before) ? '최대 ' : '';
+    const lot = next.match(LOTTERY_AFTER);
+    if (lot || LOTTERY_BEFORE.test(before)) {
+      const shown = cur === '$' ? `$${n}` : cur ? `${n}${scale ?? ''}${cur}` : pts ? `${n}${scale ?? ''}${pts[1] === 'P' ? 'P' : ' ' + pts[1]}` : won(amount);
+      money.push({text: `추첨 ${pre}${shown}`, won: Math.round(amount), pct: 0, kind: '추첨', raw: (raw + (lot && next === tail ? lot[0] : '')).trim(), cls: 'lottery'});
+      continue;
+    }
+    if (!pts && (PRICE_AFTER.test(tail) || (/^\s*[!.~]*\s*$/.test(tail) && PRICE_BEFORE.test(before)))) {
+      money.push({text: `${cur ? `${n}${scale ?? ''}${cur}` : Math.round(amount).toLocaleString('ko-KR') + '원'}에 이용`, won: Math.round(amount), pct: 0, kind: '특가', raw: raw.trim(), cls: 'price'});
+      continue;
+    }
+    if (pts) { money.push({text: `${pre}${n}${scale ?? ''}${pts[1] === 'P' ? 'P' : ' ' + pts[1]}${pts[2] ? ' 사용' : ''}`, won: Math.round(amount), pct: 0, kind: '포인트', raw: (raw + pts[0]).trim(), cls: 'sure'}); continue; }
     const kw = tail.match(KIND_NEAR);
     let kind = kindOf(kw?.[1]) || '혜택';
-    if (kind === '혜택') kind = /캐시백|페이백/.test(t) ? '캐시백' : /청구\s*할인/.test(t) ? '청구할인' : /즉시\s*할인/.test(t) ? '즉시할인' : /할인/.test(t) ? '할인' : /적립/.test(t) ? '적립' : '혜택';
+    // 금액 바로 뒤에 '혜택'이라고 적혀 있으면 그대로, 아무 말도 없으면 글 전체에서 종류를 짐작
+    if (kind === '혜택' && kw?.[1] !== '혜택') kind = /캐시백|페이백/.test(t) ? '캐시백' : /청구\s*할인/.test(t) ? '청구할인' : /즉시\s*할인/.test(t) ? '즉시할인' : /할인/.test(t) ? '할인' : /적립/.test(t) ? '적립' : /쿠폰/.test(t) ? '쿠폰' : '혜택';
     const shown = cur === '$' ? `$${n}` : cur ? `${n}${scale ?? ''}${cur}` : won(amount);
     const near = kw && kw[0].length - kw[1].length <= 3 ? kw[0] : '';
-    money.push({text: `${pre}${shown} ${kind}`, won: Math.round(amount), pct: 0, kind, raw: (raw + near).trim()});
+    money.push({text: `${pre}${shown} ${kind}`, won: Math.round(amount), pct: 0, kind, raw: (raw + near).trim(), cls: 'sure'});
   }
-  if (money.length) return money.sort((a, b) => b.won - a.won)[0];
+  return money;
+}
+const plain = ({cls: _cls, ...v}: Money): Value => v;
+export function valueIn(t: string): Value | null {
+  if (!t || /^공식 (?:진행|목록|혜택)/.test(t)) return null;
+  let m = t.match(/(?:최대\s*)?(\d+)\s*개월\s*무이자(?:\s*할부)?|무이자\s*(?:할부)?\s*(?:최대\s*)?(\d+)\s*개월/);
+  if (m) return {text: `무이자 최대 ${m[1] ?? m[2]}개월`, won: 0, pct: 0, kind: '무이자', raw: m[0]};
+  const money = moneyIn(t);
+  const top = (cls: Money['cls']) => money.filter(x => x.cls === cls).sort((a, b) => b.won - a.won)[0];
+  const sure = top('sure');
+  if (sure) return plain(sure);
+  const lottery = top('lottery'), price = top('price');
   const PCT = /(최대\s*)?(\d+(?:\.\d+)?)\s*%(?:\s*\+\s*(?:추가\s*)?(\d+(?:\.\d+)?)\s*%)?\s*(?:추가\s*)?(즉시\s*할인|청구\s*할인|할인|캐시백|캐쉬백|페이백|포인트\s*백|적립|M포인트\s*사용|포인트|리워드|UP)?/g;
   const pcts = [...t.matchAll(PCT)];
   if (pcts.length) {
@@ -100,8 +152,15 @@ export function valueIn(t: string): Value | null {
   }
   if ((m = t.match(/1\s*\+\s*1/))) return {text: '1+1', won: 0, pct: 50, kind: '1+1', raw: m[0]};
   if ((m = t.match(/(\d+)\s*배\s*적립/))) return {text: `${m[1]}배 적립`, won: 0, pct: 0, kind: '적립', raw: m[0]};
-  if ((m = t.match(/(최대\s*)?(\d[\d,]*)\s*(?:Mile|마일)/i))) return {text: `${m[1] ? '최대 ' : ''}${m[2]}마일`, won: Number(m[2].replace(/,/g, '')) * 15, pct: 0, kind: '마일', raw: m[0]};
+  if ((m = t.match(/(최대\s*)?(\d[\d,]*)\s*(?:Mile|마일)/i))) {
+    // '1,500원당 최대 3마일'은 받는 마일 총량이 아니라 적립률
+    const per = t.slice(0, m.index).match(/(\d[\d,]*)\s*원\s*당\s*$/);
+    if (per) return {text: `${per[1]}원당 ${m[1] ? '최대 ' : ''}${m[2]}마일`, won: 0, pct: 0, kind: '마일', raw: (per[0] + m[0]).trim()};
+    return {text: `${m[1] ? '최대 ' : ''}${m[2]}마일`, won: Number(m[2].replace(/,/g, '')) * 15, pct: 0, kind: '마일', raw: m[0]};
+  }
   if ((m = t.match(/(한\s*달|\d+\s*개월)\s*무료/))) return {text: m[0].replace(/\s+/g, ' '), won: 0, pct: 0, kind: '무료', raw: m[0]};
+  if (lottery) return {...plain(lottery), won: 0};
+  if (price) return {...plain(price), won: 0};
   if (/무료/.test(t)) return {text: '무료', won: 0, pct: 0, kind: '무료', raw: ''};
   if (/추첨|당첨|경품|응모/.test(t)) return {text: '추첨 경품', won: 0, pct: 0, kind: '추첨', raw: ''};
   if (/무이자/.test(t)) return {text: '무이자 할부', won: 0, pct: 0, kind: '무이자', raw: ''};
@@ -177,10 +236,11 @@ export function targetOf(o: Offer): string | null {
 const AFTER_JUNK = /^\s*(?:\((?:USD|JPY|CNY|EUR|VND)\)|상당|까지|무제한|한도|돌려\s*(?:받자|드려요|드립니다)?|드려요|드립니다|지급|제공|혜택까지|\+?\s*추가\s*(?:할인|적립|혜택)|(?:(?:즉시|청구|결제일|현장|상시|랜덤\s*즉시|추가|특별)\s*)?할인(?:\s*쿠폰)?|웰컴\s*쿠폰|캐시백|캐쉬백|페이백|포인트\s*백|적립|쿠폰|받고|받기|받자|받아요|받으세요)(?:받아요|받기|받으세요|받자|제공|지급)?(?=[\s,.)]|$)/;
 export function eventName(title: string, v: Value | null) {
   const i = v?.raw ? title.indexOf(v.raw) : -1;
-  if (!v || i < 0) return title;
+  // 추첨 금액은 떼지 않고 제목 안에서 강조('1만원 이상 결제하면 최대 10만원 당첨')
+  if (!v || i < 0 || v.kind === '추첨') return title;
   let before = title.slice(0, i), after = title.slice(i + v.raw.length);
-  // '2~4개월'·'2•3개월'처럼 범위·목록 앞 숫자만 남은 경우
-  if (/^\d/.test(v.raw)) before = before.replace(/(?:\d+(?:\.\d+)?\s*%?\s*[~∼•·,]\s*)+$/, ' ');
+  // '2~4개월'·'2•3개월'·'1만·2만원'처럼 범위·목록 앞 숫자만 남은 경우
+  if (/^\d/.test(v.raw)) before = before.replace(/(?:\d[\d,]*(?:\.\d+)?\s*(?:만|천)?\s*[원%]?\s*[~∼•·,/]\s*)+$/, ' ');
   for (let k = 0; k < 4 && AFTER_JUNK.test(after); k++) after = after.replace(AFTER_JUNK, ' ');
   const rest = (before + ' ' + after).replace(/\s*(?:혜택|이벤트|프로모션|제공|받기|증정|받으세요|받아가세요|받자|드려요|드립니다|누리세요)\s*$/, '').replace(/\s+(?:한도\s*없(?:는|이)|무제한|단독)\s*$/, '').replace(/(?:^|\s)(?:결제\s*시|결제하고|결제하면|이용\s*시|구매\s*시|예약\s*시)\s*$/, '')
     .replace(/(?:^|\s)(?:최대|월|총|추가|즉시|청구)\s*$/, '').replace(/\s+·\s*\S{1,3}$/, '').replace(/\s+[이가을를은는도]$/, '')
