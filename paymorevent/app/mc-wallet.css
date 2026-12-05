@@ -1,0 +1,192 @@
+/* 카드 계산기 · 내 지갑 · 발급 지원금 배지 · 광고 자리 (app/mc.css 뒤에 붙는 추가 화면) */
+/* ---------- 내 지갑 버튼 ---------- */
+.cl-wallet {
+  display: inline-flex; align-items: center; justify-content: center; gap: 5px; flex: none;
+  min-height: 34px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--mc-border);
+  background: var(--mc-bg); color: var(--mc-muted); font-size: .76rem; font-weight: 700; cursor: pointer; white-space: nowrap;
+}
+.cl-wallet svg { width: 15px; height: 15px; flex: none; }
+.cl-wallet:hover { border-color: var(--mc-primary); color: var(--mc-primary); }
+.cl-wallet.on { color: var(--mc-primary); border-color: var(--mc-primary); background: #eef2fe; background: color-mix(in srgb, var(--mc-primary) 7%, var(--mc-bg)); }
+.cl-wallet:focus-visible { outline: 2px solid var(--mc-primary); outline-offset: 2px; }
+.cl-wallet.compact { min-width: 40px; min-height: 40px; padding: 5px; }
+.cl-wallet.compact span { display: none; }
+@media (min-width: 721px) { .cl-wallet.compact span { display: inline; } }
+
+/* ---------- 발급 지원금 배지 (목록 줄 · 카드 상세) ---------- */
+.mc-pill.is-iss, .cd-badge.is-iss {
+  color: #4b3bb0; color: color-mix(in srgb, var(--mc-purple) 88%, var(--mc-text));
+  background: #f2effd; background: color-mix(in srgb, var(--mc-purple) 10%, var(--mc-bg));
+  border: 1px solid #d9d2f5; border-color: color-mix(in srgb, var(--mc-purple) 26%, transparent);
+}
+.mc-pill.is-iss {
+  max-width: 118px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  font-size: .7rem; padding: 2px 7px; border-radius: 8px;
+}
+/* 목록 카드 본문에 한 줄로 놓는 발급 지원금 (잘리지 않게) */
+.mc-issline {
+  align-self: flex-start; margin-top: 3px; padding: 2px 8px;
+  border-radius: 8px; border: 1px solid #d9d2f5; border-color: color-mix(in srgb, var(--mc-purple) 26%, transparent);
+  background: #f2effd; background: color-mix(in srgb, var(--mc-purple) 10%, var(--mc-bg));
+  color: #4b3bb0; color: color-mix(in srgb, var(--mc-purple) 88%, var(--mc-text));
+  font-size: .72rem; font-weight: 800; line-height: 1.5; cursor: pointer;
+}
+.mc-issline small { margin-left: 4px; font-weight: 700; opacity: .75; }
+.mc-issline:hover { background: #e7e1fb; background: color-mix(in srgb, var(--mc-purple) 18%, var(--mc-bg)); }
+.mc-issline:focus-visible { outline: 2px solid var(--mc-purple); outline-offset: 2px; }
+button.mc-pill.is-iss { cursor: pointer; font: inherit; font-size: .7rem; font-weight: 800; border-radius: 8px; }
+button.mc-pill.is-iss:hover { background: #e7e1fb; background: color-mix(in srgb, var(--mc-purple) 18%, var(--mc-bg)); }
+button.mc-pill.is-iss:focus-visible { outline: 2px solid var(--mc-purple); outline-offset: 1px; }
+a.cd-badge.is-iss { text-decoration: none; }
+.mc-mine-btn { display: inline-flex; align-items: center; gap: 4px; min-height: 34px; }
+.mc-mine-btn svg { width: 14px; height: 14px; }
+.mc-mine-btn[aria-pressed="true"] { border-color: var(--mc-primary); color: var(--mc-primary); background: #eef2fe; background: color-mix(in srgb, var(--mc-primary) 8%, var(--mc-bg)); }
+
+/* ---------- 광고 자리 (비어 있으면 그리지 않음: components/ad-slot.tsx) ---------- */
+.mc-ad {
+  display: flex; align-items: center; gap: 8px; margin: 12px 0 4px; padding: 10px 12px;
+  border: 1px solid var(--mc-border); border-radius: 12px; color: var(--mc-muted);
+  font-size: .74rem; background: var(--mc-bg-alt);
+}
+.mc-ad-tag { flex: none; padding: 1px 6px; border-radius: 5px; border: 1px solid var(--mc-border); font-size: .64rem; font-weight: 800; letter-spacing: .04em; }
+.mc-ad-copy { color: var(--mc-muted); text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+a.mc-ad-copy:hover { color: var(--mc-primary); }
+
+/* ---------- 계산기 공통 ---------- */
+.cl { display: block; }
+.cl-intro { margin: 0 0 10px; font-size: .84rem; color: var(--mc-muted); }
+.cl-intro b { color: var(--mc-text); }
+.cl-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: var(--mc-bg-alt); margin-bottom: 12px; }
+.cl-tabs button {
+  flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px;
+  padding: 8px 10px; border: 0; border-radius: 10px; background: transparent; color: var(--mc-muted);
+  font-size: .86rem; font-weight: 700; cursor: pointer;
+}
+.cl-tabs button svg { width: 16px; height: 16px; flex: none; }
+.cl-tabs button[aria-pressed="true"] { background: var(--mc-bg); color: var(--mc-text); box-shadow: 0 1px 3px rgba(28, 35, 48, .12); }
+.cl-tabs button:focus-visible { outline: 2px solid var(--mc-primary); outline-offset: -2px; }
+
+.cl-panel { border: 1px solid var(--mc-border); border-radius: 16px; padding: 14px; margin-bottom: 14px; background: var(--mc-bg); }
+.cl-field + .cl-field { margin-top: 14px; }
+.cl-label { display: block; font-size: .78rem; font-weight: 800; color: var(--mc-muted); margin-bottom: 6px; }
+.cl-label small { font-weight: 700; color: var(--mc-muted); margin-left: 4px; }
+.cl-hint { display: block; margin-top: 6px; font-size: .74rem; color: var(--mc-muted); }
+.cl-amount { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cl-amount-in { display: inline-flex; align-items: baseline; gap: 4px; padding: 6px 12px; border: 1px solid var(--mc-border); border-radius: 12px; background: var(--mc-bg); }
+.cl-amount-in:focus-within { border-color: var(--mc-primary); box-shadow: 0 0 0 3px rgba(36, 86, 232, .18); }
+.cl-amount-in input { width: 8.2em; border: 0; outline: 0; background: transparent; color: var(--mc-text); font-size: 1.14rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+.cl-amount-in span { font-size: .82rem; color: var(--mc-muted); }
+.cl-quick { display: flex; gap: 4px; flex-wrap: wrap; }
+.cl-quick button { min-height: 34px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--mc-border); background: var(--mc-bg); color: var(--mc-muted); font-size: .78rem; font-weight: 700; cursor: pointer; }
+.cl-quick button[aria-pressed="true"] { border-color: var(--mc-primary); color: var(--mc-primary); background: #eef2fe; background: color-mix(in srgb, var(--mc-primary) 8%, var(--mc-bg)); }
+.cl-quick button:focus-visible, .cl-presets button:focus-visible { outline: 2px solid var(--mc-primary); outline-offset: 2px; }
+.cl-wallet-only { margin-top: 12px; }
+.cl-wallet-only input:disabled + span { color: var(--mc-muted); }
+
+/* 계산 가정 칩 */
+.cl-assume { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
+.cl-assume li { font-size: .72rem; font-weight: 700; color: var(--mc-muted); background: var(--mc-bg-alt); border-radius: 6px; padding: 2px 7px; }
+
+.cl-best { border: 1px solid var(--mc-primary); border-radius: 16px; background: #f6f8ff; background: color-mix(in srgb, var(--mc-primary) 4%, var(--mc-bg)); padding: 12px 14px; margin-bottom: 10px; }
+.cl-best-head { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: .78rem; font-weight: 800; color: var(--mc-primary); }
+.cl-best-head svg { width: 15px; height: 15px; flex: none; }
+
+.cl-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cl-row {
+  display: grid; align-items: center; gap: 3px 10px;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  grid-template-areas: "art text benefit" "art conds wallet";
+  padding: 11px 12px; border: 1px solid var(--mc-border); border-radius: 14px; background: var(--mc-bg);
+}
+.cl-row.best { border: 0; background: transparent; padding: 0; grid-template-areas: "art text benefit" "art conds wallet"; }
+.cl-row > .mc-art { grid-area: art; }
+.cl-row-t { grid-area: text; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.cl-name { display: inline-flex; align-items: center; gap: 2px; font-size: .94rem; font-weight: 800; color: var(--mc-text); text-decoration: none; line-height: 1.3; }
+.cl-name svg { width: 14px; height: 14px; flex: none; color: var(--mc-muted); }
+.cl-name:hover { color: var(--mc-primary); }
+.cl-name:focus-visible { outline: 2px solid var(--mc-primary); outline-offset: 2px; border-radius: 4px; }
+.cl-sub { font-size: .74rem; color: var(--mc-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cl-row-b { grid-area: benefit; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; min-width: 84px; text-align: right; }
+.cl-row-b b { font-size: 1.12rem; font-weight: 800; color: var(--mc-primary); font-variant-numeric: tabular-nums; }
+.cl-row-b span { font-size: .72rem; color: var(--mc-muted); }
+.cl-row-b .cl-gap { color: var(--mc-muted); font-weight: 700; }
+.cl-conds { grid-area: conds; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
+.cl-conds span { font-size: .72rem; font-weight: 700; color: var(--mc-muted); background: var(--mc-bg-alt); border-radius: 6px; padding: 1px 7px; }
+.cl-row .cl-wallet { grid-area: wallet; justify-self: end; }
+
+/* ---------- 월 소비 조합 ---------- */
+.cl-mix-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.cl-presets { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 10px; }
+.cl-presets button { min-height: 34px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--mc-border); background: var(--mc-bg); color: var(--mc-text); font-size: .78rem; font-weight: 700; cursor: pointer; }
+.cl-presets button:hover { border-color: var(--mc-primary); color: var(--mc-primary); }
+.cl-mix { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 6px; }
+.cl-mix-name { display: flex; align-items: baseline; gap: 6px; font-size: .8rem; font-weight: 700; }
+.cl-mix-name b { margin-left: auto; font-variant-numeric: tabular-nums; color: var(--mc-text); }
+.cl-mix-name small { width: 4.8em; text-align: right; font-size: .72rem; font-weight: 600; color: var(--mc-muted); }
+.cl-mix input[type="range"] { width: 100%; height: 32px; margin: 0; accent-color: var(--mc-primary); touch-action: pan-y; }
+
+.cl-sum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; }
+.cl-sum > div { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 6px; border: 1px solid var(--mc-border); border-radius: 12px; background: var(--mc-bg); }
+.cl-sum span { font-size: .72rem; font-weight: 700; color: var(--mc-muted); }
+.cl-sum b { font-size: .98rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cl-sum small { font-size: .72rem; font-weight: 700; color: #0e7a52; }
+:root[data-theme="dark"] .cl-sum small { color: #5ad6a3; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cl-sum small { color: #5ad6a3; }
+}
+.cl-sum > div.on { border-color: var(--mc-primary); background: #f6f8ff; background: color-mix(in srgb, var(--mc-primary) 5%, var(--mc-bg)); }
+.cl-sum > div.on b { color: var(--mc-primary); }
+
+.cl-combo { border: 1px solid var(--mc-border); border-radius: 16px; padding: 12px 14px; background: var(--mc-bg); }
+.cl-combo.primary { border-color: var(--mc-primary); background: #f6f8ff; background: color-mix(in srgb, var(--mc-primary) 4%, var(--mc-bg)); }
+.cl-combo header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.cl-combo-t { display: flex; flex-direction: column; margin: 0; }
+.cl-combo-t b { font-size: .92rem; }
+.cl-combo-t small { font-size: .74rem; color: var(--mc-muted); font-weight: 600; }
+.cl-combo-sum { display: flex; flex-direction: column; align-items: flex-end; }
+.cl-combo-sum b { font-size: 1.2rem; font-weight: 800; color: var(--mc-primary); font-variant-numeric: tabular-nums; }
+.cl-combo-sum small { font-size: .72rem; color: var(--mc-muted); }
+.cl-combo-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cl-combo-cards li { display: flex; align-items: center; gap: 8px; }
+.cl-combo-t2 { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cl-combo-t2 a { font-size: .88rem; font-weight: 700; color: var(--mc-text); text-decoration: none; }
+.cl-combo-t2 a:hover { color: var(--mc-primary); }
+.cl-combo-t2 small { font-size: .72rem; color: var(--mc-muted); }
+.cl-combo-t2 .cl-combo-area { color: var(--mc-primary); font-weight: 700; }
+.cl-combo-b b { font-size: .94rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cl-combo.primary .cl-assume { margin: 10px 0 0; }
+.cl-combo.simple .cl-combo-cards { margin-top: 2px; }
+.cl-more-results { display: grid; gap: 8px; margin-top: 10px; }
+.cl-alt { border: 1px solid var(--mc-border); border-radius: 14px; padding: 2px 12px 8px; background: var(--mc-bg); }
+.cl-alt summary { cursor: pointer; font-size: .8rem; font-weight: 700; color: var(--mc-muted); padding: 8px 2px; }
+.cl-alt[open] summary { margin-bottom: 4px; }
+.cl-alt .cl-combo { border: 0; padding: 4px 0 6px; background: transparent; }
+.cl-share-btn { margin-top: 10px; display: inline-flex; align-items: center; gap: 6px; min-height: 38px; }
+.cl-share-btn svg, .cl-share .mc-btn svg { width: 15px; height: 15px; flex: none; }
+.cl-share { margin-top: 12px; }
+.cl-share .mc-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; }
+.cl-share .mc-btn:focus-visible, .cl-share-btn:focus-visible { outline: 2px solid var(--mc-primary); outline-offset: 2px; }
+.cl-manual { width: 100%; margin-top: 8px; min-height: 84px; padding: 10px; border: 1px solid var(--mc-border); border-radius: 12px; background: var(--mc-bg-alt); color: var(--mc-text); font: inherit; font-size: .78rem; }
+
+@media (min-width: 960px) {
+  /* 데스크톱: 조건 패널을 왼쪽에 붙여 결과를 넓게 */
+  .cl { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 0 20px; align-items: start; }
+  .cl-intro, .cl-tabs { grid-column: 1 / -1; }
+  .cl-panel { position: sticky; top: 80px; margin-bottom: 0; }
+  .cl-body { grid-column: 2; }
+}
+
+@media (max-width: 720px) {
+  /* 하단 탭바가 다섯 칸이 되면서 글자가 넘치지 않게 */
+  .mc-tabbar a { font-size: .66rem; letter-spacing: -.02em; }
+  .mc-tabbar a svg { width: 20px; height: 20px; }
+  /* 금액 입력이 버튼에 밀려 잘리지 않게: 입력 한 줄, 빠른 금액 다음 줄 */
+  .cl-amount { flex-direction: column; align-items: stretch; gap: 6px; }
+  .cl-amount-in { width: 100%; justify-content: flex-end; }
+  .cl-amount-in input { width: 100%; }
+  .cl-quick { justify-content: space-between; }
+  .cl-quick button { flex: 1; }
+  .cl-row { grid-template-columns: 54px minmax(0, 1fr) auto; }
+  .cl-row .mc-art { width: 54px; }
+  .cl-row-b { min-width: 76px; }
+}

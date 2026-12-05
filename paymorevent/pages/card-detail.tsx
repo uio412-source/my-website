@@ -7,6 +7,8 @@ import {SiteHeader, SiteFooter} from '@/components/customer-shell';
 import {CardArt} from '@/components/mc-ui';
 import {CompareDock, CompareToggle} from '@/components/compare';
 import {MineToggle} from '@/components/mine';
+import {AdSlot} from '@/components/ad-slot';
+import {badgeFor, readIssuanceBadges, type IssuanceBadge} from '@/lib/issuance-badges';
 import {benefitAt, firstSpend, monthlyMax} from '@/lib/card-value';
 import {activeOffer, benefitRowExcluded, cardFamilyKey, dedupeOffers, eventPath, formatPicking, linkedOffers, pickingExcluded, pickingOptions, rewardValue} from '@/lib/catalog-model';
 import {PAYMENT_CHECKS, paymentCheck, spendFreeCard, type PaymentCheck} from '@/lib/card-themes';
@@ -208,6 +210,31 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
   const brands = networkBrands(card.brands ?? []);
   const [allBenefits, setAllBenefits] = useState(false);
   const [allPicks, setAllPicks] = useState(false);
+  const [badge, setBadge] = useState<IssuanceBadge | null>(null);
+  // 카드별 발급 지원금 배지(빌드 때 카드 ID로 줄여 둔 파일) — 같은 상품 변형 중 가장 큰 금액
+  useEffect(() => {
+    let on = true;
+    readIssuanceBadges().then(data => {
+      if (on) setBadge(badgeFor(data, [card.id, ...variants.map(v => v.id)]));
+    }, () => {});
+    return () => { on = false; };
+  }, [card.id]);
+  // SPA에서도 검색 결과 제목·설명에 카드명·최대 피킹률·전월실적이 들어가게
+  useEffect(() => {
+    const first = positive[0] ?? termSpend;
+    const title = `${card.name}${best ? ` 최대 피킹률 ${formatPicking(best.value)}%` : ''} · 혜택·전월실적 | Mr.Cards & Pay`;
+    document.title = title;
+    const description = `${card.issuer} ${card.name}의 혜택·연회비·전월실적${first ? `(${won(first)} 이상)` : ''}과 최대 피킹률${best ? ` ${formatPicking(best.value)}%` : ''}, 진행 중인 이벤트를 확인하세요.`;
+    const meta = (selector: string, attr: 'name' | 'property', key: string, value: string) => {
+      let node = document.head.querySelector<HTMLMetaElement>(selector);
+      if (!node) { node = document.createElement('meta'); node.setAttribute(attr, key); document.head.appendChild(node); }
+      node.setAttribute('content', value);
+    };
+    meta('meta[name="description"]', 'name', 'description', description);
+    meta('meta[property="og:title"]', 'property', 'og:title', title);
+    meta('meta[property="og:description"]', 'property', 'og:description', description);
+    meta('meta[property="og:url"]', 'property', 'og:url', new URL(cardPath(card.id), location.origin).href);
+  }, [card.id, card.name, card.issuer, best?.value, positive[0], termSpend]);
   const SHOW = 10;
   const allRows = termTable ?? benefits.map(benefitRow);
   const rows = allBenefits ? allRows : allRows.slice(0, SHOW);
@@ -235,8 +262,11 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
               : <><CreditCard size={15} aria-hidden="true" />{brand.label}</>}
           </li>)}
         </ul>}
-        {(issuance || cashback || top) && <div className="cd-badges">
+        {(issuance || badge || cashback || top) && <div className="cd-badges">
           {issuance && <span className={'cd-badge ' + (issuance.ended ? 'discontinued' : 'scheduled')}>{issuance.label}</span>}
+          {badge && <a className="cd-badge is-iss" href={badge.url ?? sitePath('#cashback')} target={badge.url ? '_blank' : undefined} rel={badge.url ? 'noopener noreferrer' : undefined}>
+            발급 지원금 최대 {won(badge.amount)}{badge.url ? ' ↗' : ''}{badge.source && <small>{badge.source} 발급 이벤트</small>}
+          </a>}
           {cashback && <a className="cd-badge gift" href={eventPath(cashback.o.id)}>발급 캐시백{cashback.amount ? ` 최대 ${won(cashback.amount)}` : ''}{dday(cashback.o.endsAt) && <small>{dday(cashback.o.endsAt)}</small>}</a>}
           {top && <span className="cd-badge">월 최대 {won(Math.round(top.benefit))} 혜택</span>}
         </div>}
@@ -262,6 +292,8 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
           : top && <tr><th scope="row">{card.pickingExampleOnly ? '예시 월 혜택' : '월 최대 혜택'}</th><td><b>{won(Math.round(top.benefit))}</b><small>월 {won(top.spend)} 쓰고 한도를 다 채울 때</small></td></tr>}
       </tbody>
     </table>
+
+    <AdSlot placement="detail"/>
 
     <section className="cd-sec">
       <h2>혜택<small>{allRows.length}</small></h2>

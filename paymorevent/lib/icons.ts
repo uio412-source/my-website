@@ -49,3 +49,8 @@ export {default as TriangleAlertIcon} from "lucide-react/dist/esm/icons/triangle
 export {default as Wallet} from "lucide-react/dist/esm/icons/wallet.mjs";
 export {default as XIcon} from "lucide-react/dist/esm/icons/x.mjs";
 export {default as X} from "lucide-react/dist/esm/icons/x.mjs";
+export {default as Calculator} from "lucide-react/dist/esm/icons/calculator.mjs";
+export {default as ChartColumn} from "lucide-react/dist/esm/icons/chart-column.mjs";
+export {default as Copy} from "lucide-react/dist/esm/icons/copy.mjs";
+export {default as Target} from "lucide-react/dist/esm/icons/target.mjs";
+export {default as Share2} from "lucide-react/dist/esm/icons/share-2.mjs";
