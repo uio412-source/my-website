@@ -104,6 +104,15 @@ test('혜택 이름의 "통합 월 5천~5만원"은 높은 쪽을 카드 전체 
   assert.equal(engine.rankPayment([capped], 1000000, 'food')[0].benefit, 50000);
 });
 
+test('정액 혜택은 매달 나오는 것만 — 연 1회 바우처(호텔·골프)는 뺀다', () => {
+  const voucher = card({id: 'v', benefits: [
+    benefit('호텔 250,000원', '연 1회 호텔 숙박권 할인 250,000원', null),
+    benefit('통신요금 할인', '매월 통신요금 16,000원 할인', null),
+  ]});
+  const labels = engine.cardProfile(voucher).rules.map(r => r.label);
+  assert.deepEqual(labels, ['통신요금 할인']);
+});
+
 test('설명에만 있는 월 한도("일반 월 1만원")도 읽는다', () => {
   assert.equal(engine.capOf(null, '할인 25~50%; 일반 월 1만원 · 우대 월 2만원'), 10000);
 });
