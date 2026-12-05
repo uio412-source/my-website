@@ -280,10 +280,12 @@ function CardsView({cards, events, onOpenCashback}: {cards: Card[]; events: Offe
           {why.map(w => <span key={w} className="mc-why">{w}</span>)}
           {curated.length > 0 && <span className="mc-ticker-transcript">주요 특징: {curated.join(' · ')}</span>}
           {m.hl.length > 0 && <span className="mc-hl">{m.hl.map(h => <i key={h}>{h}</i>)}</span>}
+          {badge && <button type="button" className="mc-issline" title={`${badge.source} · ${badge.spendCondition ?? '조건 확인'} — 발급이벤트에서 비교`} onClick={onOpenCashback}>
+            발급 지원금 최대 {won(badge.amount)}<small>{badge.source}</small>
+          </button>}
         </span>
         <span className="mc-side">
           {m.best !== null && <span className="mc-pick"><small>최대 피킹률</small>{formatPicking(m.best)}%</span>}
-          {badge && <button type="button" className="mc-pill is-iss" title={`${badge.source} · ${badge.spendCondition ?? '조건 확인'} — 발급이벤트에서 비교`} onClick={onOpenCashback}>발급 지원금 최대 {won(badge.amount)}</button>}
           {m.events > 0 && <span className="mc-pill">이벤트 {m.events}</span>}
           <WalletButton id={c.id} compact/>
           <CompareToggle id={c.id} compact/>

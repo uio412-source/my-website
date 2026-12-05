@@ -23,6 +23,17 @@
   max-width: 118px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   font-size: .7rem; padding: 2px 7px; border-radius: 8px;
 }
+/* 목록 카드 본문에 한 줄로 놓는 발급 지원금 (잘리지 않게) */
+.mc-issline {
+  align-self: flex-start; margin-top: 3px; padding: 2px 8px;
+  border-radius: 8px; border: 1px solid #d9d2f5; border-color: color-mix(in srgb, var(--mc-purple) 26%, transparent);
+  background: #f2effd; background: color-mix(in srgb, var(--mc-purple) 10%, var(--mc-bg));
+  color: #4b3bb0; color: color-mix(in srgb, var(--mc-purple) 88%, var(--mc-text));
+  font-size: .72rem; font-weight: 800; line-height: 1.5; cursor: pointer;
+}
+.mc-issline small { margin-left: 4px; font-weight: 700; opacity: .75; }
+.mc-issline:hover { background: #e7e1fb; background: color-mix(in srgb, var(--mc-purple) 18%, var(--mc-bg)); }
+.mc-issline:focus-visible { outline: 2px solid var(--mc-purple); outline-offset: 2px; }
 button.mc-pill.is-iss { cursor: pointer; font: inherit; font-size: .7rem; font-weight: 800; border-radius: 8px; }
 button.mc-pill.is-iss:hover { background: #e7e1fb; background: color-mix(in srgb, var(--mc-purple) 18%, var(--mc-bg)); }
 button.mc-pill.is-iss:focus-visible { outline: 2px solid var(--mc-purple); outline-offset: 1px; }
@@ -169,8 +180,12 @@ a.mc-ad-copy:hover { color: var(--mc-primary); }
   /* 하단 탭바가 다섯 칸이 되면서 글자가 넘치지 않게 */
   .mc-tabbar a { font-size: .66rem; letter-spacing: -.02em; }
   .mc-tabbar a svg { width: 20px; height: 20px; }
-  .cl-amount-in { flex: 1; }
+  /* 금액 입력이 버튼에 밀려 잘리지 않게: 입력 한 줄, 빠른 금액 다음 줄 */
+  .cl-amount { flex-direction: column; align-items: stretch; gap: 6px; }
+  .cl-amount-in { width: 100%; justify-content: flex-end; }
   .cl-amount-in input { width: 100%; }
+  .cl-quick { justify-content: space-between; }
+  .cl-quick button { flex: 1; }
   .cl-row { grid-template-columns: 54px minmax(0, 1fr) auto; }
   .cl-row .mc-art { width: 54px; }
   .cl-row-b { min-width: 76px; }
