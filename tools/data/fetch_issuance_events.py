@@ -525,6 +525,12 @@ def fetch_ppomppu(limit: int | None, file: str | None) -> list[dict]:
 
 
 # ---------------------------------------------------------------- 합치기
+def apply_reviewed_issuance(events: list[dict]) -> list[dict]:
+    # Exact publisher event IDs only. Do not copy conditions to relaunches or variants.
+    reviewed = json.loads((OUT.parent / "issuance-reviewed.json").read_text(encoding="utf-8"))
+    return [{**row, **reviewed.get(row["id"], {})} for row in events]
+
+
 def load_previous() -> list[dict]:
     if not OUT.exists():
         return []
@@ -587,6 +593,7 @@ def main() -> int:
         if end and end < TODAY.isoformat():
             continue
         keep.append(e)
+    keep = apply_reviewed_issuance(keep)
     keep.sort(key=lambda e: (e.get("sourceId", ""), -(e.get("benefitAmount") or 0)))
 
     counts: dict[str, int] = {}
