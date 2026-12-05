@@ -1,20 +1,57 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-06T03:00:00+09:00",
+ "updatedAt": "2026-12-06T03:20:00+09:00",
  "lock": null,
  "runs": [
   {
    "at": "2026-12-06T02:40:00+09:00",
    "kind": "audit",
-   "pr": null,
-   "summary": "카드 상품 100건 전수 검수 4일차 — 3일차 보류 13장 + 우리 화물 2장 + 감사 플래그 미검수 49장(NH 9·롯데 5·부산 2·삼성 3·현대 14·우리 2·KB 6·수협 1·우체국 3·전북 5·경남 4·MG 2·IBK 2·SC 2·iM 1·BC 1) + A7 자동 제외 36장. 원문 대조 후 수정 8장: woori-103444·woori-103443·woori-102863·woori-102862(화물복지 정리본 1줄→8~11줄, 주유 리터당·실적별 캐시백 한도·생활 서비스), samsung-aap1764(배달앱·편의점·통신·티빙 추가 4→8줄), samsung-aap1894(롯데마트·제타 통합 한도 tiers 보완), samsung-aap1483(대중교통·통신·영화 3→6줄), samsung-aap1395(주유소 3,000포인트). 보류 37장(현대 PDF/셸 8·우체국 6·MG 3·수협 7·전북 5·정리본 없음 8). 새 규칙 4개를 docs/data-update.md 14장에 반영(삼성 Nuxt 유니코드 순서, 화물복지 카드 주유·생활 서비스 분리, 실적 구간 할인율+통합 한도는 tiers, 카드명 불일치 처리). 상세 docs/picking-audit-cards-2026-12-06.md",
+   "pr": 803,
+   "summary": "카드 상품 100건 전수 검수 4일차 — 3일차 보류 13장 + 우리 화물 2장 + 감사 플래그 미검수 49장(NH 9·롯데 5·부산 2·삼성 3·현대 14·우리 2·KB 6·수협 1·우체국 3·전북 5·경남 4·MG 2·IBK 2·SC 2·iM 1·BC 1) + A7 자동 제외 36장. 원문 대조 후 수정 8장: woori-103444·woori-103443·woori-102863·woori-102862(화물복지 정리본 1줄→8~11줄, 주유 리터당·실적별 캐시백 한도·생활 서비스), samsung-aap1764(배달앱·편의점·통신·티빙 추가 4→8줄), samsung-aap1894(롯데마트·제타 통합 한도 tiers 보완), samsung-aap1483(대중교통·통신·영화 3→6줄), samsung-aap1395(주유소 3,000포인트). 보류 37장(현대 PDF/셸 8·우체국 6·MG 3·수협 7·전북 5·정리본 없음 8). 새 규칙 4개를 docs/data-update.md 14장에 반영(삼성 Nuxt 유니코드 순서, 화물복지 카드 주유·생활 서비스 분리, 실적 구간 할인율+통합 한도는 tiers, 카드명 불일치 처리). PR #803 스쿼시 머지·Deploy 성공, 상세 docs/picking-audit-cards-2026-12-06.md",
    "picking": {
     "checked": 100,
     "fixed": 8,
     "pending": 37,
     "note": "A1 6·A3 30·A5 18·A6 45·A7 180·A12 54·A13 36·A14 3·A8/A9/A10/A11/A15 0 유지 · B1 298 · B2 576→580 · terms_to_plans 전체 재생성 971→630장이라 미커밋"
-   }
+   },
+   "skipped": [
+    {
+     "target": "hyundai-kale2t2·hyundai-kale2t3",
+     "reason": "상품설명서 PDF 폰트 매핑이 없어 텍스트 추출이 깨짐(객체 스트림만 남음)",
+     "retry": "현대 상품공시실 가이드북 PDF 주소 확인 후 pymupdf 이미지 렌더로 판독"
+    },
+    {
+     "target": "hyundai-mcje2·mrded2·mzroe3·mzrosce3·phhcc·xcut",
+     "reason": "카드 상세 HTML이 1.7천 자 셸이고 termsUrl도 셸·PDF 바이너리",
+     "retry": "현대 상품공시실 가이드북(카드별)에서 혜택 표 확인"
+    },
+    {
+     "target": "post-650108600101 외 우체국 5장",
+     "reason": "상품설명서가 JS(btnDownElecDoc)로만 다운로드되고 상세 HTML은 815자",
+     "retry": "브라우저로 다운로드 버튼 클릭해 PDF 확보"
+    },
+    {
+     "target": "mg-101353·mg-100754·mg-103827",
+     "reason": "MG새마을금고 페이지가 스크립트 렌더(정적 83자)",
+     "retry": "브라우저 모바일 UA로 렌더 후 textContent 판독"
+    },
+    {
+     "target": "suhyup 7장(806·236·956·786·910·139·239)",
+     "reason": "수협 카드 페이지가 모바일 전용('스마트폰으로만 이용 가능')",
+     "retry": "모바일 UA 또는 앱 카드 상품 화면으로 확인"
+    },
+    {
+     "target": "jb-credit-1·10·12·6·13",
+     "reason": "전북은행 카드별 상세 주소 미확인(공시 목록만)",
+     "retry": "jbbank 카드 상품 상세 URL 확인"
+    },
+    {
+     "target": "nh-90010152·nh-90010153·kb-09674~09679",
+     "reason": "정리본(card-terms) 자체가 없어 검수 대상이 아니라 수집 대상",
+     "retry": "카드사 상세에서 정리본 신규 수집"
+    }
+   ]
   },
   {
    "at": "2026-12-05T12:40:00+09:00",
