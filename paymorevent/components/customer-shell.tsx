@@ -1,13 +1,14 @@
 import {useEffect, useRef, useState, type MouseEvent} from 'react';
-import {BadgePercent, CreditCard, Ticket, Wallet} from 'lucide-react';
+import {BadgePercent, Calculator, CreditCard, Ticket, Wallet} from 'lucide-react';
 import {sitePath} from '@/lib/site-path';
 
 // Mr. Stocks와 같은 틀: 위는 한 줄 헤더(로고 · 메뉴), 휴대폰은 하단 탭바
 export const SECTIONS = [
-  {id: 'cards', label: '카드상품 검색', Icon: CreditCard},
-  {id: 'cashback', label: '발급이벤트', Icon: BadgePercent},
-  {id: 'events', label: '카드사 이벤트', Icon: Ticket},
-  {id: 'mine', label: '내 혜택', Icon: Wallet},
+  {id: 'cards', label: '카드상품 검색', short: '카드', Icon: CreditCard},
+  {id: 'cashback', label: '발급이벤트', short: '발급혜택', Icon: BadgePercent},
+  {id: 'events', label: '카드사 이벤트', short: '이벤트', Icon: Ticket},
+  {id: 'mine', label: '내 혜택', short: '내 혜택', Icon: Wallet},
+  {id: 'calc', label: '카드 계산기', short: '계산기', Icon: Calculator},
 ] as const;
 
 type NavProps = {current?: string; onNav?: (id: string) => void};
@@ -105,9 +106,9 @@ export function SiteHeader(props: NavProps = {}) {
       </div>
     </header>
     <nav className="mc-tabbar" aria-label="주요 메뉴">
-      {items.map(({id, label, Icon, href, active, onClick}) =>
-        <a key={id} href={href} aria-current={active ? 'page' : undefined} onClick={onClick}>
-          <Icon aria-hidden="true" /><span>{label}</span>
+      {items.map(({id, label, short, Icon, href, active, onClick}) =>
+        <a key={id} href={href} aria-current={active ? 'page' : undefined} onClick={onClick} aria-label={label}>
+          <Icon aria-hidden="true" /><span>{short}</span>
         </a>)}
     </nav>
   </>;

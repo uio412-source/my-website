@@ -6,6 +6,7 @@ import {buildCardFiles} from './scripts/card-list.mjs';
 import {attachTerms, readCardTerms} from './scripts/card-terms.mjs';
 import {dbProgress, kstToday} from './scripts/db-progress.mjs';
 import {applyVerifiedCardRules, readVerifiedCardRules} from './scripts/verified-card-rules.mjs';
+import {buildIssuanceBadgeFile, ISSUANCE_BADGE_FILE} from './scripts/issuance-badges.mjs';
 
 const base = '/my-website/paymorevent/';
 
@@ -39,6 +40,28 @@ function cardListFiles(): Plugin {
   };
 }
 
+// 카드별 '발급 지원금 최대 N원' 배지 — 발급 이벤트를 카드 ID로 줄여 둔 파일(scripts/issuance-badges.mjs).
+// 목록·카드 상세가 이 파일 하나만 받습니다. 파일이 깨져도 빌드는 계속합니다.
+function issuanceBadgeFile(): Plugin {
+  let source = '{"updatedAt":"","cards":{}}';
+  try { source = buildIssuanceBadgeFile(); } catch { /* 배지 없이 빌드 */ }
+  return {
+    name: 'mr-cards-issuance-badges',
+    configureServer(server) {
+      server.middlewares.use((request, response, next) => {
+        const path = (request.url ?? '').split('?')[0];
+        const file = path.startsWith(base) ? path.slice(base.length) : path.replace(/^\//, '');
+        if (file !== ISSUANCE_BADGE_FILE) return next();
+        response.setHeader('Content-Type', 'application/json; charset=utf-8');
+        try { response.end(buildIssuanceBadgeFile()); } catch { response.end(source); }
+      });
+    },
+    generateBundle() {
+      this.emitFile({type: 'asset', fileName: ISSUANCE_BADGE_FILE, source});
+    },
+  };
+}
+
 // 푸터 'DB 작업' 진행률: 저장소의 data/collect-queue.json을 빌드 때 몇 숫자로 줄여 넣습니다(못 읽으면 숨김).
 function dbProgressDefine(): Plugin {
   let progress = null;
@@ -50,7 +73,7 @@ function dbProgressDefine(): Plugin {
 
 export default defineConfig({
   base,
-  plugins: [react(), cardListFiles(), dbProgressDefine()],
+  plugins: [react(), cardListFiles(), issuanceBadgeFile(), dbProgressDefine()],
   resolve: {
     alias: [
       {find: '@', replacement: fileURLToPath(new URL('.', import.meta.url))},
