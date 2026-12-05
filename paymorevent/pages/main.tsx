@@ -9,6 +9,7 @@ import {isAd} from '@/lib/ad-events';
 import '@/app/mr-cards.css';
 import '@/app/mr-cards-dark.css';
 import '@/app/mc.css';
+import '@/app/mc-wallet.css';
 
 // 첫 화면을 빨리 띄우려고 화면 코드와 큰 데이터(이벤트 2MB, 첫 카드 목록)는 따로 받습니다.
 // 머리글·바닥글과 공통 CSS만 먼저 오고, 나머지는 필요한 화면에서 동시에 내려받습니다.
