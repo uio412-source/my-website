@@ -35,6 +35,14 @@ const RULES: {id: SpendCategory; re: RegExp}[] = [
   {id: 'overseas', re: /해외|외화|글로벌|해외\s*겸용/},
 ];
 const GENERAL_ALL = /국내외|모든\s*가맹점|전\s*가맹점|가맹점\s*(?:구분|제한)\s*없|어디서나/;
+// 브랜드만 적힌 혜택은 그 브랜드의 업종으로 고정 (설명의 넓은 문구에 끌려가지 않게)
+const BRAND_CATS: {re: RegExp; cat: SpendCategory}[] = [
+  {re: /CGV|롯데시네마|메가박스|씨네마|영화관/, cat: 'other'},
+  {re: /스타벅스|커피빈|투썸|이디야|메가\s*커피|배달의\s*민족|요기요|쿠팡이츠|맥도날드|버거킹/, cat: 'food'},
+  {re: /쿠팡|SSG|무신사|지그재그|에이블리|11번가|G마켓|옥션|알리|테무/, cat: 'online'},
+  {re: /이마트|홈플러스|코스트코|GS25|CU|세븐일레븐|올리브영/, cat: 'mart'},
+  {re: /넷플릭스|유튜브|티빙|웨이브|디즈니|멜론|지니뮤직/, cat: 'telecom'},
+];
 const GENERAL_DOMESTIC = /국내|일반\s*가맹점|전\s*업종|업종\s*무관/;
 
 export type RuleScope = {all: true} | {all: false; domestic: boolean; cats: SpendCategory[]};
@@ -82,7 +90,7 @@ const percent = (text: string | null | undefined) => {
 };
 
 /** 결제 할인·적립이 아닌 혜택(수수료 면제·바우처·라운지·연 n회 등) */
-const NON_PAYMENT = /바우처|우대\s*서비스|금융우대|라운지|발레|무료\s*(?:입장|관람|주차|이용|음료|커피|제공)|동반\s*\d|환율|수수료|면세|1\s*\+\s*1|연\s*\d+\s*회|연간\s*\d|구독\s*서비스|기프트\s*서비스|웰컴|멤버십|보험|증정|포인트\s*전환|할부|많이\s*쓰는|자동\s*맞춤|택\s*1|패키지\s*중/;
+const NON_PAYMENT = /바우처|우대\s*서비스|금융우대|라운지|발레|무료\s*(?:입장|관람|주차|이용|음료|커피|제공)|동반\s*\d|환율|수수료|면세|1\s*\+\s*1|연\s*\d+\s*회|연간\s*\d|구독\s*서비스|기프트\s*서비스|웰컴|멤버십|보험|증정|포인트\s*전환|할부|많이\s*쓰는|자동\s*맞춤|택\s*1|패키지\s*중|보너스|연간|연말/;
 const IS_BENEFIT = /할인|적립|캐시백|환급/;
 
 /** 문구 안의 금액 전부 ('1만 5천원' → 15000) */
@@ -119,6 +127,9 @@ export function capOf(capText: string | null | undefined, detail: string): numbe
 
 /** 혜택 문구 하나를 업종 범위로 */
 export function scopeOf(text: string): RuleScope {
+  // 전기차·수소차 충전은 주유소도 대중교통도 아니므로 '기타'로 둡니다.
+  if (/전기차|수소차|EV\s*충전|충전요금/.test(text) && !/주유소|주유\s*할인/.test(text)) return {all: false, domestic: false, cats: ['other']};
+  for (const {re, cat} of BRAND_CATS) if (re.test(text)) return {all: false, domestic: false, cats: [cat]};
   const cats: SpendCategory[] = [];
   for (const {id, re} of RULES) if (re.test(text)) cats.push(id);
   // '국내외'가 적힌 줄은 업종 없이 전체 혜택으로 봅니다(업종이 따로 적혀 있으면 그 업종).
@@ -149,11 +160,12 @@ export function ruleApplies(rule: SpendRule, category: SpendCategory) {
 /** 영역 요율(rewardRates) → 규칙. 정액·입장형은 대표 피킹률과 같은 기준으로 뺍니다. */
 function fromRewardRate(rate: RewardRate, cardMin: number): SpendRule | null {
   if (!rate.verified || rate.spendUnit <= 0 || rate.unitValue <= 0) return null;
+  if (NON_PAYMENT.test(rate.label)) return null;
   const pct = rate.rewardUnits * rate.unitValue / rate.spendUnit * 100;
   if (!Number.isFinite(pct) || pct < 0) return null;
-  const cap = rate.monthlyCapUnits !== undefined && rate.monthlyCapUnits !== null
+  const cap = (rate.monthlyCapUnits !== undefined && rate.monthlyCapUnits !== null
     ? rate.monthlyCapUnits * rate.unitValue
-    : rate.monthlyCapValue ?? null;
+    : rate.monthlyCapValue ?? null) ?? capOf(null, rate.note ?? '');
   const scope = scopeFrom(rate.label, rate.note ?? '');
   // 한도를 못 찾은 큰 %·업종을 못 찾은 큰 %는 실제 청구액보다 크게 보일 수 있어 뺍니다.
   if (cap === null && pct >= 20) return null;
@@ -179,8 +191,10 @@ function fromBenefit(b: Card['benefits'][number], cardMin: number): SpendRule | 
   if (rate === null) {
     const won = /([\d,]+)\s*원\s*(?:할인|캐시백|적립|환급|결제일\s*할인)/.exec(b.detail);
     if (!won) return null;
+    // 정액 혜택은 매달 나오는 것만 (바우처·연간 호텔/골프/패션 같은 1회성은 뺍니다)
+    if (!/월|매월|매달/.test(text)) return null;
     const amount = Number(won[1].replace(/,/g, ''));
-    if (!(amount > 0)) return null;
+    if (!(amount > 0) || amount >= 100000) return null;
     return {label: b.title, scope: scopeOf(text), rate: 100, cap: amount, minSpend: b.minimumSpend ?? cardMin, fixed: true, source: '혜택 표'};
   }
   if (rate <= 0 || rate > 100) return null;
@@ -202,6 +216,7 @@ function fromPlans(card: Card): SpendRule[] {
     if (!plan.verified) continue;
     for (const rule of plan.rules) {
       if (!(rule.ratePercent > 0) || rule.ratePercent > 100) continue;
+      if (NON_PAYMENT.test(rule.label)) continue;
       out.push({
         label: rule.label,
         scope: scopeOf(rule.label),
