@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T02:51:55+09:00",
+  "generatedAt": "2026-12-05T12:36:38+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-11-25T19:40:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 789,
-        "title": "data: 수집 2026-12-04 (신한·우리 카드 이벤트 2건)",
-        "mergedAt": "2026-12-04T00:35:53Z",
-        "mergedAtKST": "2026-12-04 09:35"
+        "number": 796,
+        "title": "data: 수집 2026-12-05 (카드 이벤트 3건·면세점 1건)",
+        "mergedAt": "2026-12-05T01:51:53Z",
+        "mergedAtKST": "2026-12-05 10:51"
       },
       "runs": [
         {
@@ -521,15 +521,39 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-05T03:25:00+09:00",
+      "updatedAt": "2026-12-05T12:55:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 793,
-        "title": "fix(cards): 카드 100건 전수 검수 3일차 — 10장 정정 · 삼성/우리 원문 경로 확보",
-        "mergedAt": "2026-12-04T17:47:41Z",
-        "mergedAtKST": "2026-12-05 02:47"
+        "number": 800,
+        "title": "fix(cards): 계산기 업종 분류·정액 혜택·면세점·전기차 충전 정리",
+        "mergedAt": "2026-12-05T03:30:12Z",
+        "mergedAtKST": "2026-12-05 12:30"
       },
       "runs": [
+        {
+          "at": "2026-12-05T12:40:00+09:00",
+          "kind": "code",
+          "pr": 797,
+          "summary": "Mr. Cards 3개 업그레이드(Ahn 요청) — ① 검색 유입·수익화: 카드 목록·상세에 '발급 지원금 최대 N원' 배지(issuance-events.json을 카드 ID로 줄인 issuance-badges.json 빌드 생성, 83장) + 카드 상세 제안 CTA, 카드·이벤트 상세 HTML에 카드별 title·description·canonical·OG·JSON-LD(FinancialProduct·Event·BreadcrumbList) 정적 생성, sitemap.xml 2,604주소·robots.txt Sitemap, 광고 자리 컴포넌트(비면 안 그림) ② 내 지갑 버튼(목록·상세, 내 혜택과 같은 localStorage)·'내 지갑 카드만' 필터 + 카드 계산기 탭의 실전 결제 계산기(금액·업종 9종 → 카드별 예상 혜택·실효율·근거) ③ 월 소비 조합 추천(총액+업종 비중 프리셋 3종 → 1·2·3장 조합, 카드별 사용처, 결과 복사·공유). 엔진 lib/spend-engine.ts. '최대 피킹률' 표기 유지. claude-fable-5-2 UI/UX 리뷰(모바일·데스크톱) 반영 — 모바일 행 그리드·5탭 라벨 단축·터치 영역·대비·가정 칩·빈 상태·추천 라벨 모순 제거. 테스트 6종 추가."
+        },
+        {
+          "at": "2026-12-05T12:45:00+09:00",
+          "kind": "fix",
+          "pr": 798,
+          "summary": "카드 계산기 예상 혜택이 카드의 월 통합 한도를 넘지 않게 — 검증된 배분 계획(spendingPlans) 그룹 한도 합을 실적 구간별 상한으로(767장 적용, #tag1카드 150만원 138,000→40,000원), 혜택 이름의 '통합 월 5천~5만원'과 설명의 '일반 월 1만원'도 한도로 읽기, 영역 요율에도 한도 없는 20%↑ 제외 가드. 테스트 3종 추가(22종)."
+        },
+        {
+          "at": "2026-12-05T12:50:00+09:00",
+          "kind": "fix",
+          "pr": 799,
+          "summary": "모바일(390px) 화면 점검 후 두 가지 수정 — 계산기 금액 입력이 빠른 금액 버튼에 밀려 잘리던 것(입력 한 줄·버튼 다음 줄), 목록 '발급 지원금 최대 N원' 배지가 옆 칸에서 '최대 1…'로 잘리던 것(카드 본문 한 줄 + 출처 표시)."
+        },
+        {
+          "at": "2026-12-05T12:55:00+09:00",
+          "kind": "fix",
+          "pr": 800,
+          "summary": "카드 계산기 분류·제외 정리 — 영역 요율 note의 '월 N원' 한도 파싱, 면세점·바우처·할부 제외, 브랜드만 적힌 혜택(CGV·스타벅스·쿠팡·이마트·넷플릭스)은 브랜드 업종으로 고정, 전기차·수소차 충전은 '기타', 정액 혜택은 매월 나오는 것만(연 1회 호텔·골프·패션 바우처 25만원 제외), 배분 계획에서도 연간·보너스 제외. 테스트 23종 통과."
+        },
         {
           "at": "2026-12-05T03:10:00+09:00",
           "kind": "audit",
@@ -4647,11 +4671,21 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 43.4,
+      "ageHours": 53.1,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
+    {
+      "number": 795,
+      "title": "data: 수집 2026-12-05 (Claude · 상품설명서 1종)",
+      "agent": "Claude",
+      "branch": "ai/claude/data-2026-12-05",
+      "createdAtKST": "2026-12-05 04:56",
+      "area": "4파일 · data/ 2 · data/inbox/card-terms 1 · docs/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/795",
+      "draft": true
+    },
     {
       "number": 734,
       "title": "fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정",
@@ -4774,6 +4808,90 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 800,
+      "title": "fix(cards): 계산기 업종 분류·정액 혜택·면세점·전기차 충전 정리",
+      "agent": "Pickle",
+      "branch": "ai/pickle/mrcards-calc-scope",
+      "state": "MERGED",
+      "mergedAt": "2026-12-05T03:30:12Z",
+      "mergedAtKST": "2026-12-05 12:30",
+      "createdAt": "2026-12-05T03:24:43Z",
+      "createdAtKST": "2026-12-05 12:24",
+      "area": "2파일 · paymorevent/ 2",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/800"
+    },
+    {
+      "number": 799,
+      "title": "fix(cards): 모바일 계산기 금액 입력·목록 발급 지원금 배지",
+      "agent": "Pickle",
+      "branch": "ai/pickle/mrcards-mobile-badge",
+      "state": "MERGED",
+      "mergedAt": "2026-12-05T03:13:28Z",
+      "mergedAtKST": "2026-12-05 12:13",
+      "createdAt": "2026-12-05T03:13:20Z",
+      "createdAtKST": "2026-12-05 12:13",
+      "area": "4파일 · paymorevent/ 4",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/799"
+    },
+    {
+      "number": 798,
+      "title": "fix(cards): 계산기 예상 혜택이 카드 월 통합 한도를 넘지 않게",
+      "agent": "Pickle",
+      "branch": "ai/pickle/mrcards-calc-cap-fix",
+      "state": "MERGED",
+      "mergedAt": "2026-12-05T03:02:09Z",
+      "mergedAtKST": "2026-12-05 12:02",
+      "createdAt": "2026-12-05T03:01:50Z",
+      "createdAtKST": "2026-12-05 12:01",
+      "area": "3파일 · paymorevent/ 3",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/798"
+    },
+    {
+      "number": 797,
+      "title": "feat(cards): Mr. Cards 3개 업그레이드 — 발급 지원금 배지·SEO, 내 지갑+계산기, 월 소비 조합",
+      "agent": "Pickle",
+      "branch": "ai/pickle/mrcards-upgrade-wallet-calc",
+      "state": "MERGED",
+      "mergedAt": "2026-12-05T02:46:15Z",
+      "mergedAtKST": "2026-12-05 11:46",
+      "createdAt": "2026-12-05T02:45:45Z",
+      "createdAtKST": "2026-12-05 11:45",
+      "area": "17파일 · paymorevent/ 16 · 루트 1",
+      "files": 17,
+      "url": "https://github.com/uio412-source/my-website/pull/797"
+    },
+    {
+      "number": 796,
+      "title": "data: 수집 2026-12-05 (카드 이벤트 3건·면세점 1건)",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/data-2026-12-05",
+      "state": "MERGED",
+      "mergedAt": "2026-12-05T01:51:53Z",
+      "mergedAtKST": "2026-12-05 10:51",
+      "createdAt": "2026-12-05T00:10:56Z",
+      "createdAtKST": "2026-12-05 09:10",
+      "area": "3파일 · data/inbox/card-events 2 · data/inbox/travel-events 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/796"
+    },
+    {
+      "number": 794,
+      "title": "chore(agent): Pickle 2026-12-05 카드 100건 검수 기록·대기열·현황판 갱신",
+      "agent": "Pickle",
+      "branch": "ai/pickle/agent-record-2026-12-05",
+      "state": "MERGED",
+      "mergedAt": "2026-12-04T17:52:32Z",
+      "mergedAtKST": "2026-12-05 02:52",
+      "createdAt": "2026-12-04T17:52:05Z",
+      "createdAtKST": "2026-12-05 02:52",
+      "area": "4파일 · data/ 3 · docs/ 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/794"
+    },
     {
       "number": 793,
       "title": "fix(cards): 카드 100건 전수 검수 3일차 — 10장 정정 · 삼성/우리 원문 경로 확보",
@@ -5235,104 +5353,6 @@
       "area": "4파일 · data/ 2 · docs/ 1 · paymorevent/ 1",
       "files": 4,
       "url": "https://github.com/uio412-source/my-website/pull/761"
-    },
-    {
-      "number": 760,
-      "title": "chore(agent): Grok 2026-12-02 신한 Ahn 결정 반영 기록, 잠금 해제",
-      "agent": "Grok",
-      "branch": "ai/grok/shinhan-decisions-wrapup-2026-12-02",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T23:00:51Z",
-      "mergedAtKST": "2026-12-02 08:00",
-      "createdAt": "2026-12-01T23:00:40Z",
-      "createdAtKST": "2026-12-02 08:00",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/760"
-    },
-    {
-      "number": 759,
-      "title": "fix(cards): 신한 Ahn 결정 반영 — 아모레퍼시픽·Tmoney·B.Big 피킹률",
-      "agent": "Grok",
-      "branch": "ai/grok/shinhan-decisions-2026-12-02",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T23:00:00Z",
-      "mergedAtKST": "2026-12-02 08:00",
-      "createdAt": "2026-12-01T22:59:35Z",
-      "createdAtKST": "2026-12-02 07:59",
-      "area": "3파일 · docs/ 2 · paymorevent/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/759"
-    },
-    {
-      "number": 758,
-      "title": "chore(agent): Grok 작업 잠금(신한 Ahn 결정 반영)",
-      "agent": "Grok",
-      "branch": "ai/grok/shinhan-decisions-2026-12-02",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T22:57:56Z",
-      "mergedAtKST": "2026-12-02 07:57",
-      "createdAt": "2026-12-01T22:57:13Z",
-      "createdAtKST": "2026-12-02 07:57",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/758"
-    },
-    {
-      "number": 756,
-      "title": "data: 수집 2026-12-02 (Grok · KB 11·농협 6 이벤트, 신한 발급 중단 6장)",
-      "agent": "Grok",
-      "branch": "ai/chatgpt/data-2026-12-02-grok",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T22:54:56Z",
-      "mergedAtKST": "2026-12-02 07:54",
-      "createdAt": "2026-12-01T22:44:41Z",
-      "createdAtKST": "2026-12-02 07:44",
-      "area": "3파일 · data/inbox/card-events 2 · data/inbox/card-terms 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/756"
-    },
-    {
-      "number": 757,
-      "title": "chore(agent): Grok 2026-12-02 기록·잠금 해제",
-      "agent": "Grok",
-      "branch": "ai/grok/wrapup-2026-12-02",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T22:47:19Z",
-      "mergedAtKST": "2026-12-02 07:47",
-      "createdAt": "2026-12-01T22:46:45Z",
-      "createdAtKST": "2026-12-02 07:46",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/757"
-    },
-    {
-      "number": 755,
-      "title": "fix(cards): 신한 전수 대조 — 통합할인한도 누락 피킹률 14장 정정",
-      "agent": "Grok",
-      "branch": "ai/grok/shinhan-audit-2026-12-02",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T22:44:23Z",
-      "mergedAtKST": "2026-12-02 07:44",
-      "createdAt": "2026-12-01T22:43:49Z",
-      "createdAtKST": "2026-12-02 07:43",
-      "area": "2파일 · docs/ 1 · paymorevent/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/755"
-    },
-    {
-      "number": 754,
-      "title": "chore(agent): Grok 2026-12-02 작업 잠금 (신한 전수 대조·일일 수집)",
-      "agent": "Grok",
-      "branch": "ai/grok/lock-2026-12-02",
-      "state": "MERGED",
-      "mergedAt": "2026-12-01T22:22:45Z",
-      "mergedAtKST": "2026-12-02 07:22",
-      "createdAt": "2026-12-01T22:21:59Z",
-      "createdAtKST": "2026-12-02 07:21",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/754"
     }
   ],
   "queue": {
