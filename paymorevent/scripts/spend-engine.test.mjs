@@ -75,3 +75,35 @@ test('요약 글: 카드 이름·금액·혜택이 들어간다', () => {
   assert.match(text, /Z카드/);
   assert.match(text, /100만원/);
 });
+
+test('검증된 배분 계획의 월 통합 한도를 넘지 않는다', () => {
+  const planned = card({
+    id: 'plan', minimumSpend: 300000,
+    benefits: [benefit('외식 10% 할인', '', '10%'), benefit('온라인 10% 할인', '', '10%')],
+    spendingPlans: [{label: '배분', minimumSpend: 300000, budget: 300000, verified: true, exclusiveStreamsVerified: true,
+      groups: [{id: 'g', cap: 10000}], rules: [], sourceUrl: 'x', notes: []}],
+  });
+  const mix = {online: 50, food: 50, mart: 0, telecom: 0, transit: 0, overseas: 0, fuel: 0, giftcard: 0, other: 0};
+  const result = engine.cardMonthlyBenefit(engine.cardProfile(planned), 600000, mix);
+  assert.equal(result.benefit, 10000);
+  assert.equal(Math.round(result.rows.reduce((n, r) => n + r.benefit, 0)), 10000, '업종별 표시 합도 한도에 맞춰 진다');
+});
+
+test('혜택 이름의 "통합 월 5천~5만원"은 높은 쪽을 카드 전체 한도로 본다', () => {
+  const capped = card({
+    id: 'shared', minimumSpend: 100000,
+    benefits: [
+      benefit('[통합 월 5천~5만원(10만~100만원)] 외식 10%', '할인 10%', '10%'),
+      benefit('[통합 월 5천~5만원(10만~100만원)] 온라인 10%', '할인 10%', '10%'),
+    ],
+  });
+  const profile = engine.cardProfile(capped);
+  assert.equal(profile.hardCap, 50000);
+  const mix = {online: 50, food: 50, mart: 0, telecom: 0, transit: 0, overseas: 0, fuel: 0, giftcard: 0, other: 0};
+  assert.equal(engine.cardMonthlyBenefit(profile, 1000000, mix).benefit, 50000);
+  assert.equal(engine.rankPayment([capped], 1000000, 'food')[0].benefit, 50000);
+});
+
+test('설명에만 있는 월 한도("일반 월 1만원")도 읽는다', () => {
+  assert.equal(engine.capOf(null, '할인 25~50%; 일반 월 1만원 · 우대 월 2만원'), 10000);
+});

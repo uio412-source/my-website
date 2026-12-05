@@ -59,6 +59,10 @@ export type CardProfile = {
   /** 카드 전체 전월실적 조건 (목록 값) */
   minimumSpend: number;
   annualFee: number | null;
+  /** 검증된 배분 계획의 '월 통합 한도' — 카드 전체 혜택 상한 (높은 실적 구간부터) */
+  planCaps: {minimumSpend: number; cap: number}[];
+  /** '통합 월 5천~5만원'처럼 한도가 한 줄에 적힌 카드 전체 상한 */
+  hardCap: number | null;
 };
 
 const money = (text: string | null | undefined) => {
@@ -103,7 +107,14 @@ export function capOf(capText: string | null | undefined, detail: string): numbe
   if (list.length) return list[list.length - 1].value;
   // 한도 칸이 구간 표만 담고 있을 때: 설명의 '최대 N원'을 씁니다.
   const biggest = [...detail.matchAll(/최대\s*([\d,]+\s*(?:만\s*[\d,]*\s*천?|천)?\s*원)/g)].map(m => amounts(m[1])[0]?.value ?? 0).filter(v => v > 0);
-  return biggest.length ? biggest[biggest.length - 1] : null;
+  if (biggest.length) return biggest[biggest.length - 1];
+  // '일반 월 1만원 · 우대 월 2만원'처럼 월 한도가 설명에만 있는 경우 — 낮은 쪽(일반)을 씁니다.
+  const monthly = /월\s*([\d,]+)\s*(만|천)?\s*원/.exec(detail);
+  if (monthly) {
+    const value = Number(monthly[1].replace(/,/g, '')) * (monthly[2] === '만' ? 10000 : monthly[2] === '천' ? 1000 : 1);
+    if (value > 0) return value;
+  }
+  return null;
 }
 
 /** 혜택 문구 하나를 업종 범위로 */
@@ -143,9 +154,14 @@ function fromRewardRate(rate: RewardRate, cardMin: number): SpendRule | null {
   const cap = rate.monthlyCapUnits !== undefined && rate.monthlyCapUnits !== null
     ? rate.monthlyCapUnits * rate.unitValue
     : rate.monthlyCapValue ?? null;
+  const scope = scopeFrom(rate.label, rate.note ?? '');
+  // 한도를 못 찾은 큰 %·업종을 못 찾은 큰 %는 실제 청구액보다 크게 보일 수 있어 뺍니다.
+  if (cap === null && pct >= 20) return null;
+  if (cap === null && pct >= 5 && scope.all) return null;
+  if (!scope.all && !scope.domestic && scope.cats.length === 1 && scope.cats[0] === 'other' && pct > 10) return null;
   return {
     label: rate.label,
-    scope: scopeFrom(rate.label, rate.note ?? ''),
+    scope,
     rate: pct,
     cap: cap ?? null,
     minSpend: rate.minimumSpend ?? cardMin,
@@ -213,6 +229,41 @@ function dedupe(rules: SpendRule[]) {
 
 const profileCache = new WeakMap<Card, CardProfile>();
 
+/** 검증된 배분 계획의 그룹 한도 합 = 그 실적 구간의 카드 전체 월 혜택 상한 */
+function planCaps(card: Card): {minimumSpend: number; cap: number}[] {
+  const out: {minimumSpend: number; cap: number}[] = [];
+  for (const plan of card.spendingPlans ?? []) {
+    if (!plan.verified) continue;
+    const cap = plan.groups.reduce((n, group) => n + (Number.isFinite(group.cap) ? group.cap : 0), 0);
+    if (cap > 0) out.push({minimumSpend: plan.minimumSpend, cap});
+  }
+  return out.sort((a, b) => b.minimumSpend - a.minimumSpend);
+}
+
+/** 혜택 이름에 '통합 월 5천~5만원'처럼 카드 전체 한도가 적힌 경우 그 상한 */
+function sharedHardCap(card: Card): number | null {
+  const won = (n: string | undefined, unit: string | undefined) => {
+    const value = Number((n ?? '').replace(/,/g, ''));
+    if (!Number.isFinite(value) || value <= 0) return null;
+    return value * (unit === '만' ? 10000 : unit === '천' ? 1000 : 1);
+  };
+  let best: number | null = null;
+  for (const benefit of card.benefits ?? []) {
+    // '통합 월 5천~5만원(10만~100만원)' — 괄호 앞의 월 한도 범위 중 높은 쪽이 카드 전체 한도
+    const range = /통합\s*월\s*([\d,]+)\s*(만|천)?\s*원?\s*[~∼-]\s*([\d,]+)\s*(만|천)?\s*원/.exec(benefit.title);
+    const single = range ? null : /통합\s*월\s*([\d,]+)\s*(만|천)?\s*원/.exec(benefit.title);
+    const value = range ? won(range[3], range[4]) : single ? won(single[1], single[2]) : null;
+    if (value && (!best || value > best)) best = value;
+  }
+  return best;
+}
+
+/** 이번 달 그 카드에 spend를 쓸 때 적용되는 카드 전체 한도 (검증된 계획이 있을 때) */
+export function planCapAt(profile: CardProfile, spend: number) {
+  const tier = profile.planCaps.find(t => spend >= t.minimumSpend);
+  return tier ? tier.cap : null;
+}
+
 export function cardProfile(card: Card): CardProfile {
   const cached = profileCache.get(card);
   if (cached) return cached;
@@ -222,7 +273,7 @@ export function cardProfile(card: Card): CardProfile {
     ...(card.benefits ?? []).map(b => fromBenefit(b, cardMin)).filter((r): r is SpendRule => !!r),
     ...fromPlans(card),
   ]);
-  const profile: CardProfile = {card, rules, minimumSpend: card.minimumSpend ?? 0, annualFee: card.annualFeeMin};
+  const profile: CardProfile = {card, rules, minimumSpend: card.minimumSpend ?? 0, annualFee: card.annualFeeMin, planCaps: planCaps(card), hardCap: sharedHardCap(card)};
   profileCache.set(card, profile);
   return profile;
 }
@@ -230,10 +281,14 @@ export function cardProfile(card: Card): CardProfile {
 /** 이 결제에서 가장 큰 혜택을 주는 규칙 */
 export function bestRule(profile: CardProfile, category: SpendCategory, amount: number) {
   let best: {rule: SpendRule; benefit: number} | null = null;
+  // 검증된 계획의 가장 낮은 구간 월 통합 한도·이름에 적힌 통합 한도를 넘지 않게 합니다.
+  const cardCap = profile.planCaps.length ? Math.min(...profile.planCaps.map(p => p.cap)) : null;
   for (const rule of profile.rules) {
     if (!ruleApplies(rule, category)) continue;
     const raw = rule.fixed ? Math.min(amount, rule.cap ?? amount) : amount * rule.rate / 100;
-    const benefit = rule.cap !== null ? Math.min(raw, rule.cap) : raw;
+    let benefit = rule.cap !== null ? Math.min(raw, rule.cap) : raw;
+    if (cardCap !== null) benefit = Math.min(benefit, cardCap);
+    if (profile.hardCap !== null) benefit = Math.min(benefit, profile.hardCap);
     if (benefit <= 0) continue;
     if (!best || benefit > best.benefit || (benefit === best.benefit && rule.rate > best.rule.rate)) best = {rule, benefit};
   }
@@ -335,7 +390,16 @@ export function cardMonthlyBenefit(profile: CardProfile, spend: number, mix: Cat
     used.add(p.category);
     rows.push({category: p.category, amount: p.amount, benefit, label: p.rule.label});
   }
-  return {benefit: rows.reduce((n, r) => n + r.benefit, 0), rows};
+  // 검증된 배분 계획의 월 통합 한도·이름에 적힌 통합 한도가 있으면 카드 전체 합계를 그 한도로 맞춥니다.
+  const total = rows.reduce((n, r) => n + r.benefit, 0);
+  let cap = planCapAt(profile, spend);
+  if (profile.hardCap !== null) cap = cap === null ? profile.hardCap : Math.min(cap, profile.hardCap);
+  if (cap !== null && total > cap && total > 0) {
+    const scale = cap / total;
+    for (const row of rows) row.benefit = row.benefit * scale;
+    return {benefit: cap, rows};
+  }
+  return {benefit: total, rows};
 }
 
 export type ComboCard = {profile: CardProfile; spend: number; benefit: number; share: number; rows: {category: SpendCategory; amount: number; benefit: number; label: string}[]};

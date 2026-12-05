@@ -119,6 +119,10 @@ a.mc-ad-copy:hover { color: var(--mc-primary); }
 .cl-sum span { font-size: .72rem; font-weight: 700; color: var(--mc-muted); }
 .cl-sum b { font-size: .98rem; font-weight: 800; font-variant-numeric: tabular-nums; }
 .cl-sum small { font-size: .72rem; font-weight: 700; color: #0e7a52; }
+:root[data-theme="dark"] .cl-sum small { color: #5ad6a3; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cl-sum small { color: #5ad6a3; }
+}
 .cl-sum > div.on { border-color: var(--mc-primary); background: #f6f8ff; background: color-mix(in srgb, var(--mc-primary) 5%, var(--mc-bg)); }
 .cl-sum > div.on b { color: var(--mc-primary); }
 
