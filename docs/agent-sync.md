@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-05 12:36 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-05 12:38 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-05 12:36 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#801](https://github.com/uio412-source/my-website/pull/801) | Pickle | chore(agent): Pickle 2026-12-05 Mr. Cards 업그레이드 기록·현황판 갱신 | 2026-12-05 12:37 | 6파일 · data/ 2 · docs/ 2 · paymorevent/ 2 | 머지 |
 | [#800](https://github.com/uio412-source/my-website/pull/800) | Pickle | fix(cards): 계산기 업종 분류·정액 혜택·면세점·전기차 충전 정리 | 2026-12-05 12:30 | 2파일 · paymorevent/ 2 | 머지 |
 | [#799](https://github.com/uio412-source/my-website/pull/799) | Pickle | fix(cards): 모바일 계산기 금액 입력·목록 발급 지원금 배지 | 2026-12-05 12:13 | 4파일 · paymorevent/ 4 | 머지 |
 | [#798](https://github.com/uio412-source/my-website/pull/798) | Pickle | fix(cards): 계산기 예상 혜택이 카드 월 통합 한도를 넘지 않게 | 2026-12-05 12:02 | 3파일 · paymorevent/ 3 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-05 12:36 KST · `python tools/data/agent_sync.py` · 기�
 | [#778](https://github.com/uio412-source/my-website/pull/778) | Grok | chore: Mr. Deal 전체 폐지 — 온누리·브랜드·상품권 일정 (Ahn 2026-12-02) | 2026-12-02 23:11 | 26파일 · pay/ 5 · assets/ 4 · docs/ 4 외 7곳 | 머지 |
 | [#777](https://github.com/uio412-source/my-website/pull/777) | Pickle | chore(agent): Pickle 검수 기록 수치 정정 (A13 54→36·A15 1→0) | 2026-12-02 23:09 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#775](https://github.com/uio412-source/my-website/pull/775) | Grok | chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026-12-02) | 2026-12-02 23:01 | 47파일 · data/inbox/hot-deals 24 · tools/data 8 ·… | 머지 |
-| [#776](https://github.com/uio412-source/my-website/pull/776) | Pickle | chore(agent): Pickle 2026-12-02 카드 100건 검수 기록·잠금 해제 | 2026-12-02 23:00 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -98,23 +98,23 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
 - **다음 시작점** — cards `kb-09084` · brandPrograms `shinhan-mastercard-titanium`
-- **남은 카드** 22 / 1463종 · **브랜드 프로그램** todo 24 · valet-only 1 / 88개 · **이벤트 출처** 한 번이라도 모은 곳 23 / 30곳
-- **최근 수집일** — card-terms 2026-12-05 · brand-services 2026-12-02 · card-events 2026-12-04 · hotel-events 2026-12-01 · travel-events 2026-11-30 · card-products 2026-12-03
+- **남은 카드** 22 / 1463종 · **브랜드 프로그램** todo 24 · valet-only 1 / 88개 · **이벤트 출처** 한 번이라도 모은 곳 24 / 30곳
+- **최근 수집일** — card-terms 2026-12-05 · brand-services 2026-12-02 · card-events 2026-12-05 · hotel-events 2026-12-01 · travel-events 2026-12-05 · card-products 2026-12-03
 
 ### 에이전트별 마지막 반영
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #796 data: 수집 2026-12-05 (카드 이벤트 3건·면세… | 2026-12-05 10:51 | 0건 |
-| Claude | `data/agent-notes/claude.json` | #779 data: 수집 2026-12-03 (Claude · 상품설… | 2026-12-04 13:49 | 28건 |
-| Pickle | `data/agent-notes/pickle.json` | #800 fix(cards): 계산기 업종 분류·정액 혜택·면세점·전… | 2026-12-05 12:30 | 212건 |
+| Claude | `data/agent-notes/claude.json` | #779 data: 수집 2026-12-03 (Claude · 상품설… | 2026-12-04 13:49 | 30건 |
+| Pickle | `data/agent-notes/pickle.json` | #801 chore(agent): Pickle 2026-12-05 M… | 2026-12-05 12:37 | 212건 |
 | Grok | `data/agent-notes/grok.json` | #780 chore(agent): Grok 2026-12-03 작업 … | 2026-12-03 07:22 | 50건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 265건
+### 다시 볼 것 (open) — 267건
 
 - **2026-12-02 · Pickle · A14 잔여 5건 — samsung-abp1689·woori-102861·mg-104064·woori-500102·shinhan-201910140001**
   - 사유: 통합 한도 이름(shared)만 있고 금액(cap·limits)이 정리본에 없어 그룹만 묶으면 계산이 0이 됨. 자동 계획이 예산의 3~7배 결제를 가정(1.33·0.75·4.17·3.75·4.17%). docs/picking-audit-2026-12-02.md
@@ -516,6 +516,9 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 - **- · Claude · lotte-P14724-A14724 디지로카 Monaco**
   - 사유: 상품설명서 cardProvisionPath/P14724-A14724.pdf는 찾았으나 글꼴이 깨져 심의필 날짜를 못 읽음(docDate 필수라 뺌). 대기열 termsUrl(VISA_PLATINUM_04_260514.pdf)은 상품설명서가 아니라 브랜드 서비스 안내
   - 재시도: PDF를 fitz로 PNG 렌더해 심의필 날짜를 눈으로 읽고 옮기기
+- **- · Claude · sc-6267 SC제일은행-현대카드 ZERO Edition3(할인형) · sc-5350 THE 1(스카이패스・SC제일은행) · kj-CDR20250922004 광주 대한항공SKYPASS카드(플래티늄형) · post-660109442401 우체국 개이득 체크카드(비교통)(VISA)**
+  - 사유: Claude 예약 실행 WebFetch: 상세 주소가 검색 결과에 안 나와 PROVENANCE_REQUIRED(권한 요청 시간 초과). 검색에 나온 목록 페이지에서 링크를 따라가려 했으나 SC CardList·ProductMall·CardDetail(id=6266)은 스크립트 렌더라 카드 목록·본문이 비어 있고, 광주 FPMCARD020101·020102는 client_error, 우체국 SPCDCL0000은 목록이 0개(스크립트 로드)
+  - 재시도: 브라우저 렌더가 되는 에이전트(Pickle 경로: 광주 FPMCARD020103 브라우저 렌더, 우체국 상품안내 탭)가 카드 DB sourceUrl로 열기
 - **- · Claude · shinhan-201405080004 S-Line 체크(마이펫) · shinhan-201405080002 S-Line 체크(미니언즈)**
   - 사유: 공식 상세 주소(1187961·1188357)가 '페이지를 찾을 수 없습니다'(HTTP 200 오류 페이지). 발급 중단 공지는 못 봄
   - 재시도: 신한카드 상품공시실·판매 중단 목록에서 확인해 card-products discontinued로(공지 주소 필수)
@@ -525,6 +528,9 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 - **- · Claude · shinhan-202201070003 땡겨요 체크(라이더형) · shinhan-201704010001 신세계 신한카드 · shinhan-202502140001 Point Plan(산리오캐릭터즈)**
   - 사유: 상세 페이지는 읽혔으나 여신금융협회 심의필이 2022-01-18·2017-03-29·2024-06-11(올해·작년 규칙 밖)
   - 재시도: 새 판 심의필이 붙으면 같은 페이지에서
+- **- · Claude · shinhan-202205240002 Way 체크(쥬라기) · shinhan-202307210002 Way 체크(미니언즈 여름) · shinhan-202205240001 On 체크(쥬라기) · shinhan-202103230001 성남사랑 Deep Dream 체크(chak) · shinhan-202309070003 신세계사이먼 아울렛(병약이&핑도리) · shinhan-201503090001 하이패스(전용) 체크(SIM형)**
+  - 사유: 상세 페이지는 읽혔으나 심의필이 규칙(2025~2026) 밖: Way 쥬라기 준법감시 2024-06-21 · Way 미니언즈 여름 준법감시 2022-02-24 · On 쥬라기 준법감시 2024-06-25 · 성남사랑 chak 준법감시 2021-03-31 · 신세계사이먼 여신협회 2022-12-12 · 하이패스 SIM형 준법감시 2021-05-25. 발급 중단 문구는 없음
+  - 재시도: 새 판 심의필이 붙으면 같은 페이지에서. 신세계사이먼(유미어스, shinhan-202309070004)은 같은 가족이라 같은 2022 판일 가능성이 커 이번엔 안 엶
 - **- · Claude · shinhan-202207070002 S-Line 체크(배민커넥트) · shinhan-202310160002 My TeenS(포차코) · shinhan-202408120003 Deep Store(우리먹거리) · shinhan-202410250001 SOL글로벌 체크(산리오캐릭터즈) · shinhan-202410250002 SOL글로벌U 체크(쿠로미)**
   - 사유: 상세 페이지는 읽혔으나 심의필이 2023-07-24(준법감시)·2024-03-25(여신협회)·2018-07-05(여신협회)·2024-09-24(준법감시)·2024-09-24로 올해·작년 규칙 밖
   - 재시도: 새 판 심의필이 붙으면 같은 페이지에서
@@ -537,8 +543,8 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 - **- · Claude · shinhan-202501310002 Point Plan 체크(SOL 모임) · shinhan-202609080001 FOCUS 신한카드 체크**
   - 사유: SOL 모임은 준법감시 심의필 2024.06.10(올해·작년 규칙 밖). FOCUS는 외국인 전용 체크카드인데 WebFetch 요약에서 심의필 날짜를 못 읽음
   - 재시도: SOL 모임은 새 판이 나오면, FOCUS는 상세 페이지 하단 심의필을 짧은 질문으로 다시 읽기
-- **- · Claude · shinhan-202608120001 나라사랑카드 체크(유나) · shinhan-202205190001 신한카드 플리**
-  - 사유: 상세 주소(2014054·1216829)가 shinhancard.com 검색 결과에 안 나와 WebFetch 권한(PROVENANCE) 확보 실패
+- **- · Claude · shinhan-202608120001 신한카드 나라사랑카드 체크(유나)**
+  - 사유: extended 검색까지 상세 주소(2014054)가 shinhancard.com 검색 결과에 안 나옴(머리 카드 1236922만 나옴) — WebFetch 권한(PROVENANCE) 못 얻음. 머리 카드 페이지로 대신 채우는 건 추측이라 안 함
   - 재시도: 브라우저가 있는 에이전트가 카드 DB sourceUrl로 직접 열기, 또는 검색 색인이 생기면 다시
 - **- · Claude · tools/data/inbox.py card-terms cardId 규칙**
   - 사유: ID 정규식이 소문자만 받아 대문자가 든 카드 DB id(lotte-P14715-A14715, kj-CDR…)를 cardId에 못 넣음 → cardId null + queueKey로 둠(머지는 이름으로 연결됨)
@@ -1042,7 +1048,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
   - 대신 이렇게: 다음부터 같은 API로 수집(헤더 Proworks-Body: Y, Proworks-Lang: ko). 브라우저 불필요
   - 참고: PR #551~#562
 
-### 해결됨 (resolved) — 19건
+### 해결됨 (resolved) — 20건
 
 - **2026-12-01 · Pickle · '최대 N원'을 최저 실적 구간에 붙이던 카드 43장**
   - 사유: terms_to_plans·terms_to_rules가 실적 구간(tiers)별 한도를 쓰지 않아 최고 구간 한도가 최저 구간 실적에 붙었습니다(이마트 신한카드 40만원 구간 5만원→12.5%). 구간별 생성으로 고쳐 A9 0건
@@ -1107,6 +1113,10 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
   - 사유: Claude 세션에서 shinhancard.com은 Bash curl 프록시 403, WebFetch는 권한 요청 시간 초과. 신한 프리미엄 카드 상세에는 상품설명서 PDF 링크가 없고 브랜드 가이드 PDF(pconts/download/card/MO_26_*)만 있음
   - 해결 방법: 브라우저가 있는 에이전트(Pickle)가 상세 페이지 본문(심의필 날짜)으로 옮기거나, 상품공시실에서 상품설명서 PDF 확인
   - 참고: 2026-11-27 Claude 2차 — shinhancard.com 상세 페이지 WebFetch로 읽힘(심의필 2026.09.17·2026.08.21)
+- **- · Claude · shinhan-202608120001 나라사랑카드 체크(유나) · shinhan-202205190001 신한카드 플리**
+  - 사유: 상세 주소(2014054·1216829)가 shinhancard.com 검색 결과에 안 나와 WebFetch 권한(PROVENANCE) 확보 실패
+  - 해결 방법: 브라우저가 있는 에이전트가 카드 DB sourceUrl로 직접 열기, 또는 검색 색인이 생기면 다시 → 2026-12-05 플리(1216829)는 검색 색인에 나와 수집. 유나(2014054)는 2026-12-05 새 항목으로 계속 open
+  - 참고: #795
 - **- · Pickle · C2 신한카드 The CLASSIC+**
   - 사유: 상품설명서 정리본의 전월실적이 0(무실적)인데 카드 DB 값이 null이었음
   - 해결 방법: verified-card-rules에 minimumSpend 0 기록(완료)

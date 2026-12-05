@@ -1,9 +1,23 @@
 {
   "agent": "Claude",
   "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
-  "updatedAt": "2026-12-04T05:00:00+09:00",
+  "updatedAt": "2026-12-05T04:55:00+09:00",
   "lock": null,
   "runs": [
+    {
+      "at": "2026-12-05T04:55:00+09:00",
+      "kind": "collect",
+      "pr": 795,
+      "summary": "card-terms 신한카드 1종(대기열 밖 가족 변형) — 신한카드 플리(shinhan-202205190001, 1216829, 여신협회 심의필 2026-C1a-14745 · 2026-09-23). 12-04에 검색 색인이 없어 못 열던 주소가 이번엔 WebSearch에 나와 WebFetch로 옮김: Daily 결제일 할인(국내 SOL페이 0.9%·그 외 0.5%·해외 일시불 0.5%, 전월 조건·한도 없음)·Weekly 할인 쿠폰(3천원 월 1회 + 1천원 주 1회×3, 건당 5천원 이상)·Monthly 단골 적립(My Pick 가맹점 3·6·9번째 1,000P, 월 3,000P). 연회비는 페이지 칸이 자리표시자라 카드 DB annualFeeText. 카드 전월실적은 쿠폰·단골 적립 조건 40만원(Daily 줄은 '조건 없음'으로 따로) — 0으로 두면 card-terms.mjs가 버려 빈칸이 됨. 상세에 붙고 혜택 표 정리본(cover 1.0). 나머지 후보는 심의필 기간 밖·열기 권한 막힘으로 0종(skipped 참고)",
+      "queueKeys": [
+        "shinhan-202205190001"
+      ],
+      "picking": {
+        "checked": 1579,
+        "newIssues": 0,
+        "note": "scratch 사본에서 inbox.py merge 전후 picking_audit 전수 비교 — A1 6·A2 0·A3 30·A8~A11·A15·C1·C2 0 그대로, B1·B2만 +1(요율 모델 없는 새 정리본). label-audit.mjs는 node_modules가 없어 못 돌림"
+      }
+    },
     {
       "at": "2026-12-04T05:00:00+09:00",
       "kind": "collect",
@@ -698,9 +712,31 @@
     {
       "date": "2026-12-04",
       "target": "shinhan-202608120001 나라사랑카드 체크(유나) · shinhan-202205190001 신한카드 플리",
-      "status": "open",
+      "status": "resolved",
       "reason": "상세 주소(2014054·1216829)가 shinhancard.com 검색 결과에 안 나와 WebFetch 권한(PROVENANCE) 확보 실패",
+      "retry": "브라우저가 있는 에이전트가 카드 DB sourceUrl로 직접 열기, 또는 검색 색인이 생기면 다시 → 2026-12-05 플리(1216829)는 검색 색인에 나와 수집. 유나(2014054)는 2026-12-05 새 항목으로 계속 open",
+      "ref": "#795"
+    },
+    {
+      "date": "2026-12-05",
+      "target": "shinhan-202608120001 신한카드 나라사랑카드 체크(유나)",
+      "status": "open",
+      "reason": "extended 검색까지 상세 주소(2014054)가 shinhancard.com 검색 결과에 안 나옴(머리 카드 1236922만 나옴) — WebFetch 권한(PROVENANCE) 못 얻음. 머리 카드 페이지로 대신 채우는 건 추측이라 안 함",
       "retry": "브라우저가 있는 에이전트가 카드 DB sourceUrl로 직접 열기, 또는 검색 색인이 생기면 다시"
+    },
+    {
+      "date": "2026-12-05",
+      "target": "shinhan-202205240002 Way 체크(쥬라기) · shinhan-202307210002 Way 체크(미니언즈 여름) · shinhan-202205240001 On 체크(쥬라기) · shinhan-202103230001 성남사랑 Deep Dream 체크(chak) · shinhan-202309070003 신세계사이먼 아울렛(병약이&핑도리) · shinhan-201503090001 하이패스(전용) 체크(SIM형)",
+      "status": "open",
+      "reason": "상세 페이지는 읽혔으나 심의필이 규칙(2025~2026) 밖: Way 쥬라기 준법감시 2024-06-21 · Way 미니언즈 여름 준법감시 2022-02-24 · On 쥬라기 준법감시 2024-06-25 · 성남사랑 chak 준법감시 2021-03-31 · 신세계사이먼 여신협회 2022-12-12 · 하이패스 SIM형 준법감시 2021-05-25. 발급 중단 문구는 없음",
+      "retry": "새 판 심의필이 붙으면 같은 페이지에서. 신세계사이먼(유미어스, shinhan-202309070004)은 같은 가족이라 같은 2022 판일 가능성이 커 이번엔 안 엶"
+    },
+    {
+      "date": "2026-12-05",
+      "target": "sc-6267 SC제일은행-현대카드 ZERO Edition3(할인형) · sc-5350 THE 1(스카이패스・SC제일은행) · kj-CDR20250922004 광주 대한항공SKYPASS카드(플래티늄형) · post-660109442401 우체국 개이득 체크카드(비교통)(VISA)",
+      "status": "open",
+      "reason": "Claude 예약 실행 WebFetch: 상세 주소가 검색 결과에 안 나와 PROVENANCE_REQUIRED(권한 요청 시간 초과). 검색에 나온 목록 페이지에서 링크를 따라가려 했으나 SC CardList·ProductMall·CardDetail(id=6266)은 스크립트 렌더라 카드 목록·본문이 비어 있고, 광주 FPMCARD020101·020102는 client_error, 우체국 SPCDCL0000은 목록이 0개(스크립트 로드)",
+      "retry": "브라우저 렌더가 되는 에이전트(Pickle 경로: 광주 FPMCARD020103 브라우저 렌더, 우체국 상품안내 탭)가 카드 DB sourceUrl로 열기"
     }
   ]
 }
