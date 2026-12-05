@@ -1,9 +1,21 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-05T12:55:00+09:00",
+ "updatedAt": "2026-12-06T03:00:00+09:00",
  "lock": null,
  "runs": [
+  {
+   "at": "2026-12-06T02:40:00+09:00",
+   "kind": "audit",
+   "pr": null,
+   "summary": "카드 상품 100건 전수 검수 4일차 — 3일차 보류 13장 + 우리 화물 2장 + 감사 플래그 미검수 49장(NH 9·롯데 5·부산 2·삼성 3·현대 14·우리 2·KB 6·수협 1·우체국 3·전북 5·경남 4·MG 2·IBK 2·SC 2·iM 1·BC 1) + A7 자동 제외 36장. 원문 대조 후 수정 8장: woori-103444·woori-103443·woori-102863·woori-102862(화물복지 정리본 1줄→8~11줄, 주유 리터당·실적별 캐시백 한도·생활 서비스), samsung-aap1764(배달앱·편의점·통신·티빙 추가 4→8줄), samsung-aap1894(롯데마트·제타 통합 한도 tiers 보완), samsung-aap1483(대중교통·통신·영화 3→6줄), samsung-aap1395(주유소 3,000포인트). 보류 37장(현대 PDF/셸 8·우체국 6·MG 3·수협 7·전북 5·정리본 없음 8). 새 규칙 4개를 docs/data-update.md 14장에 반영(삼성 Nuxt 유니코드 순서, 화물복지 카드 주유·생활 서비스 분리, 실적 구간 할인율+통합 한도는 tiers, 카드명 불일치 처리). 상세 docs/picking-audit-cards-2026-12-06.md",
+   "picking": {
+    "checked": 100,
+    "fixed": 8,
+    "pending": 37,
+    "note": "A1 6·A3 30·A5 18·A6 45·A7 180·A12 54·A13 36·A14 3·A8/A9/A10/A11/A15 0 유지 · B1 298 · B2 576→580 · terms_to_plans 전체 재생성 971→630장이라 미커밋"
+   }
+  },
   {
    "at": "2026-12-05T12:40:00+09:00",
    "kind": "code",
