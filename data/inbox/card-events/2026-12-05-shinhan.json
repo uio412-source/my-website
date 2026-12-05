@@ -1,0 +1,54 @@
+{
+  "type": "card-events",
+  "issuer": "신한카드",
+  "collectedAt": "2026-12-05",
+  "collector": "ChatGPT",
+  "listUrls": [
+    "https://www.shinhancard.com/mob/MOBFW11011N/MOBFW11011C02.shc"
+  ],
+  "events": [
+    {
+      "id": "shinhan-202612-naverplus-cashback-2014925",
+      "kind": "card",
+      "title": "네이버플러스 멤버십 구독료 결제하고 캐시백 받자!",
+      "summary": "네이버플러스 구독 1개월 2천원, 2개월 연속 5천원 캐시백",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": true,
+      "cards": [],
+      "conditions": [
+        "12월 31일까지 먼저 응모. 응모일부터 2027년 1월 31일까지 신한 개인 신용카드로 건당 최종 결제액 4,900원 이상",
+        "12월 또는 1월 1회만 결제 시 2천원, 12월과 1월 각 1회 연속 결제 시 5천원. 본인당 한 가지 혜택 1회",
+        "2026년 6~11월 신한 신용·체크 해당 구독 결제, 12월 응모 전 해당 결제, 과거 해당 행사 수혜자는 제외",
+        "네이버플러스 결제수단의 카드 간편결제로 신한 신용카드 등록. 네이버페이머니·카카오페이·인앱·해외 결제 제외",
+        "신한BC·체크·법인·기프트·가족·선불 제외. 취소·할인 등으로 기준 미달, 지급 전 전체 카드 해지, 유사 행사 중복 제외",
+        "2027년 2월 중순 이후 지급"
+      ],
+      "url": "https://www.shinhancard.com/pconts/html/benefit/event/2014925_2239.html",
+      "cashbackAmount": 5000,
+      "cashbackIsMaximum": true,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "shinhan-202612-coupang-wow-cashback-2014924",
+      "kind": "card",
+      "title": "쿠팡와우 이용하고 4천원 캐시백 받자!",
+      "summary": "쿠팡와우 멤버십 적격 구독료 4천원 이상 결제 시 4천원 캐시백",
+      "category": "포인트/캐시백",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": true,
+      "cards": [],
+      "conditions": [
+        "12월 31일까지 먼저 응모. 응모일부터 2027년 1월 31일까지 신한 개인 신용카드로 건당 최종 결제액 4천원 이상",
+        "2026년 6~11월 신한 신용·체크 와우 결제, 12월 응모 전 와우 결제, 과거 해당 행사 수혜 이력은 제외",
+        "해외 가맹점·간편결제·인앱과 신한BC·체크·법인·기프트·가족·선불 제외",
+        "지급 전 결제 취소 및 신한카드 다른 쿠팡와우 행사 중복 제외. 본인당 1회, 2027년 2월 중순 이후 지급"
+      ],
+      "url": "https://www.shinhancard.com/pconts/html/benefit/event/2014924_2239.html",
+      "cashbackAmount": 4000,
+      "channel": "카드사 공식"
+    }
+  ]
+}
