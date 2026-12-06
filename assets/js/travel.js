@@ -1,7 +1,5 @@
 // Mr. Travel — 여행지(index.html) · 여행준비(prep.html)
-// 카드 혜택은 Mr. Cards(paymorevent)로 보냅니다. 여기서는 여행지 카드 혜택 미리보기만 씁니다.
 // 데이터: travel/places.json(여행지 정보, 직접 수정), travel/world.json(지도, tools/travel/world.mjs),
-//         travel/benefits.json(배포 때 tools/travel/benefits.py가 Mr. Cards 데이터에서 생성 — 여행지 상세의 카드 혜택 미리보기),
 //         travel/prep.json(여행준비, 배포 때 tools/travel/prep.py가 생성)
 (() => {
   const page = document.body.dataset.page;
@@ -11,17 +9,6 @@
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
   };
-  // 첫 화면 안내: 없어진 카드 혜택 화면이 Mr. Cards로 옮겨졌다는 한 줄.
-  // 닫으면 다시 보이지 않고, 기간(NOTICE_UNTIL)이 지나면 코드를 고치지 않아도 사라집니다.
-  const NOTICE_UNTIL = '2027-03-06';
-  const notice = document.getElementById('tv-notice');
-  if (notice && !store.get('mrtravel.notice.cards') && new Date() <= new Date(NOTICE_UNTIL + 'T23:59:59')) notice.hidden = false;
-  document.getElementById('tv-notice-x')?.addEventListener('click', () => {
-    store.set('mrtravel.notice.cards', '1');
-    notice.hidden = true;
-    const h1 = document.querySelector('main h1');
-    if (h1) { h1.tabIndex = -1; h1.focus(); }  // 닫은 뒤 포커스가 사라지지 않게 제목으로
-  });
   const kst = new Date(Date.now() + 9 * 3600e3);
   const TODAY = kst.toISOString().slice(0, 10);
   const MONTH = kst.getUTCMonth(); // 0~11
@@ -54,13 +41,10 @@
   };
   // ======================= 여행지 =======================
   async function placesPage() {
-    const [pdata, world, bdata] = await Promise.all([
-      MS.getJSON('places.json'), MS.getJSON('world.json'), MS.getJSON('benefits.json').catch(() => ({ events: [] })),
-    ]);
-    const places = pdata.places, groups = pdata.groups || {};
+    const [pdata, world] = await Promise.all([MS.getJSON('places.json'), MS.getJSON('world.json')]);
+    const places = pdata.places;
     const byId = Object.fromEntries(places.map((p) => [p.id, p]));
     const regions = [{ id: 'all', name: '전체' }, ...pdata.regions];
-    const benefitsOf = (id) => bdata.events.filter((e) => e.places.includes(id) || e.places.some((g) => (groups[g] || []).includes(id)));
 
     // world.mjs와 같은 투영(Natural Earth, 태평양 중심)
     const project = (lon, lat) => {
@@ -158,7 +142,6 @@
     const seasonCells = (s, big) => s.map((v, i) => `<span class="m s${v}${i === MONTH ? ' now' : ''}" title="${i + 1}월 ${SEASON[v]}">${big ? `<b>${i + 1}</b>` : ''}</span>`).join('');
     function detail() {
       const p = byId[sel];
-      const bn = benefitsOf(p.id).filter((e) => { const end = realEnd(e.end); return !end || end >= TODAY; });
       const shapeKey = p.id === 'HI' ? null : p.id;
       $('shape').setAttribute('d', (shapeKey && world.shapes[shapeKey]) || '');
       for (const g of pins) g.classList.toggle('on', g.dataset.id === sel);
@@ -187,10 +170,6 @@
             <div class="v">${won(p.hotel[0])} ~ ${won(p.hotel[1])}원</div>${bar(p.hotel[0], p.hotel[1], 300)}
             <div class="scale"><span>0</span><span>150만</span><span>300만원+</span></div></div>
         </div>
-        <a class="tv-bn${bn.length ? '' : ' is-none'}" href="../paymorevent/#events">
-          <span class="tv-bn-t"><strong>${bn.length ? `${esc(p.name)}에서 쓸 카드 혜택 ${bn.length}건` : `${esc(p.name)} 전용 카드 혜택은 지금 없어요`}</strong><small>${bn.length ? 'Mr. Cards 전체 목록으로 이동해요' : '해외 공통 혜택은 Mr. Cards에 있어요'}</small></span>
-          <b>${bn.length ? '보기' : '전체 보기'} <span aria-hidden="true">↗</span></b>
-        </a>
         <dl class="tv-facts"><div><dt>입국</dt><dd>${esc(p.entry)}${untilTag(p)}</dd></div>
           ${p.apply && p.apply.length ? `<div><dt>출발 전</dt><dd class="tv-apply">${p.apply.map((a) => `<a href="${esc(a.u)}" target="_blank" rel="noopener"><b>${esc(a.t)} ↗</b><small>${esc(a.d)}</small></a>`).join('')}</dd></div>` : ''}
         </dl>

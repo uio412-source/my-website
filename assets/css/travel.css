@@ -2,40 +2,14 @@
 
 .tv section { padding: 0; }
 .tv-tabs { margin-bottom: 12px; }
-/* 여행준비 머리의 보조 링크(카드 비교 → Mr. Cards). 단계 흐름을 방해하지 않게 보조 색으로 */
-.tv-head-link { margin: 4px 0 0; font-size: .8rem; }
-.tv-head-link a {
-  display: inline-flex; align-items: center; min-height: 40px; color: var(--color-muted);
-  font-weight: 600; text-decoration: none;
+/* 메뉴가 두 칸뿐이라 태블릿(721~860px)에서는 탭바 없이 헤더 링크를 손으로 누름: 보이는 간격은 그대로 두고 터치 높이만 40px */
+.nav ul { gap: 16px; }
+.nav a { display: inline-flex; align-items: center; height: 40px; padding: 0 6px; }
+/* 두 칸 탭바: 넓은 폭(가로 모드·폴더블)에서 항목이 지나치게 벌어지지 않게 폭 상한 */
+@media (max-width: 720px) {
+  .tabbar { justify-content: center; }
+  .tabbar a { flex: 1 1 0; max-width: 220px; }
 }
-.tv-head-link a:hover, .tv-head-link a:focus-visible { color: var(--color-primary); }
-/* 헤더·탭바의 '카드 혜택'은 Mr. Cards로 나가는 링크: 구분선으로 나누고 한 단계 약하게, ↗로 표시 */
-.nav li.nav-div { padding-left: 28px; border-left: 1px solid var(--color-border); }
-.nav a.nav-out { color: var(--color-muted); white-space: nowrap; }
-.nav a.nav-out span { font-size: .82em; }
-.nav a.nav-out:hover, .nav a.nav-out:focus-visible { color: var(--color-primary); }
-.tabbar a.tab-out { position: relative; }
-.tabbar a.tab-out::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 14px; width: 1px; background: var(--color-border); }
-.tabbar a.tab-out span { white-space: nowrap; }
-.tabbar a.tab-out i { font-style: normal; font-size: 1em; margin-left: 2px; }
-/* 없어진 카드 혜택 화면 안내(한 줄, 닫으면 기억 · 데스크톱은 헤더 링크로 충분해서 숨김) */
-.tv-notice {
-  display: inline-flex; align-items: stretch; max-width: 100%; margin: 0 0 14px;
-  border-radius: 10px; font-size: .8rem; color: var(--color-text); background: var(--color-bg-alt);
-}
-.tv-notice[hidden] { display: none; }
-.tv-notice a {
-  display: inline-flex; align-items: center; gap: 4px; min-height: 42px; padding: 0 10px 0 12px;
-  color: var(--color-text); font-weight: 600; text-decoration: none;
-}
-.tv-notice a b { color: var(--color-primary); font-weight: 800; }
-.tv-notice button {
-  display: inline-flex; align-items: center; justify-content: center; min-width: 42px; padding: 0;
-  border: 0; border-left: 1px solid var(--color-border); border-radius: 0 10px 10px 0;
-  background: none; color: var(--color-muted); font: inherit; font-size: 1rem; line-height: 1; cursor: pointer;
-}
-@media (hover: hover) { .tv-notice a:hover { color: var(--color-primary); } .tv-notice button:hover { background: var(--color-bg); } }
-@media (min-width: 721px) { .tv-notice { display: none; } }
 
 /* 성수기(진한 핑크) · 보통(보라) · 비수기(파랑) */
 .s2 { --s: var(--lv-high); }
@@ -162,7 +136,7 @@
 .tv-legend em { font-style: normal; margin-left: auto; }
 .tv-note { margin: 10px 0 16px; font-size: .82rem; line-height: 1.6; }
 
-.tv-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.tv-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
 .tv-meter { padding: 12px; border-radius: 12px; background: var(--color-bg-alt); min-width: 0; }
 .tv-meter.air { --c: var(--cat-1); }
 .tv-meter.hotel { --c: var(--cat-2); }
@@ -176,7 +150,8 @@
 }
 .tv-meter .scale { display: flex; justify-content: space-between; margin-top: 3px; font-size: .62rem; color: var(--color-muted); }
 
-.tv-facts { margin: 0 0 4px; display: flex; flex-direction: column; gap: 8px; }
+/* 시세(미터)와 입국 정보 사이 경계: 얇은 구분선 하나로 섹션이 바뀌는 것을 알림 */
+.tv-facts { margin: 0; padding-top: 12px; border-top: 1px solid var(--color-border); display: flex; flex-direction: column; gap: 8px; }
 .tv-facts div { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; font-size: .8rem; line-height: 1.5; }
 .tv-facts dt { font-weight: 800; color: var(--color-muted); white-space: nowrap; }
 .tv-facts dd { margin: 0; min-width: 0; }
@@ -192,23 +167,7 @@
 .tv-apply b { color: var(--color-primary); font-weight: 800; white-space: nowrap; }
 .tv-apply a:hover b { text-decoration: underline; }
 .tv-apply small { font-size: .74rem; color: var(--color-muted); }
-.tv-src { margin: 0 0 14px 56px; font-size: .68rem; color: var(--color-muted); }
-/* 여행지 상세 → Mr. Cards 카드 혜택 한 줄(시세 아래, 입국 조건 위) */
-.tv-bn {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px;
-  margin: 2px 0 14px; padding: 11px 13px; border-radius: 12px; text-decoration: none; color: var(--color-text);
-  background: var(--color-bg-alt); border: 1px solid var(--color-border);
-}
-@supports (background: color-mix(in srgb, red 50%, blue)) {
-  .tv-bn { background: color-mix(in srgb, var(--color-primary) 8%, var(--color-bg)); border-color: color-mix(in srgb, var(--color-primary) 25%, transparent); }
-}
-.tv-bn.is-none { background: var(--color-bg-alt); border-color: var(--color-border); }
-.tv-bn-t { flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.tv-bn strong { font-size: .86rem; font-weight: 800; line-height: 1.35; word-break: keep-all; }
-.tv-bn small { font-size: .74rem; font-weight: 600; color: var(--color-muted); word-break: keep-all; }
-.tv-bn b { flex-shrink: 0; font-size: .78rem; color: var(--color-primary); white-space: nowrap; }
-.tv-bn:active { opacity: .85; }
-.tv-bn:focus-visible, .tv-notice a:focus-visible, .tv-notice button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.tv-src { margin: 6px 0 0 56px; font-size: .68rem; color: var(--color-muted); }
 
 .tv-off { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0 0 10px; font-size: .76rem; }
 .tv-off b { color: var(--color-down); margin-right: 2px; }
