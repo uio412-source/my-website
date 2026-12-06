@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-06 10:26 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-06 11:55 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,11 @@ _자동 생성 2026-12-06 10:26 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#813](https://github.com/uio412-source/my-website/pull/813) | Pickle | feat(stocks): AI 트레이딩 메뉴·페이지 제거 | 2026-12-06 11:54 | 8파일 · 루트 5 · assets/ 2 · docs/ 1 | 머지 |
+| [#812](https://github.com/uio412-source/my-website/pull/812) | Pickle | feat(cards): 발급이벤트를 상단 메뉴에서 빼고 바닥글 전체 메뉴로 모음 | 2026-12-06 11:49 | 4파일 · paymorevent/ 4 | 머지 |
+| [#811](https://github.com/uio412-source/my-website/pull/811) | Pickle | feat(stocks): 관심종목 '개별종목 차트모드' — 종목별 줍줍차트·LV 1~10 | 2026-12-06 11:40 | 6파일 · assets/ 3 · 루트 2 · tools/ungjup 1 | 머지 |
+| [#810](https://github.com/uio412-source/my-website/pull/810) | Pickle | feat(travel): 혜택 탭 삭제, 카드 혜택은 Mr. Cards로 연결 | 2026-12-06 11:31 | 11파일 · assets/ 3 · travel/ 3 · 루트 3 외 2곳 | 머지 |
+| [#809](https://github.com/uio412-source/my-website/pull/809) | Pickle | chore(agent): Pickle 계산기 후속(#806~#808) 기록 | 2026-12-06 10:26 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#808](https://github.com/uio412-source/my-website/pull/808) | Pickle | fix(cards): 계산기가 첫 화면 일부 카드로 먼저 계산해 1위가 바뀌던 문제 | 2026-12-06 10:23 | 2파일 · paymorevent/ 2 | 머지 |
 | [#807](https://github.com/uio412-source/my-website/pull/807) | Pickle | fix(cards): 전용 가맹점 조건 태그에 구단명 표시(삼성라이온즈 등) | 2026-12-06 10:18 | 2파일 · paymorevent/ 2 | 머지 |
 | [#806](https://github.com/uio412-source/my-website/pull/806) | Pickle | chore(agent): Pickle 계산기 개편(#805) 기록·현황판 갱신 | 2026-12-06 10:12 | 3파일 · data/ 2 · docs/ 1 | 머지 |
@@ -57,11 +62,6 @@ _자동 생성 2026-12-06 10:26 KST · `python tools/data/agent_sync.py` · 기�
 | [#779](https://github.com/uio412-source/my-website/pull/779) | Claude | data: 수집 2026-12-03 (Claude · 상품설명서 8종) | 2026-12-04 13:49 | 5파일 · data/ 3 · data/inbox/card-terms 1 · docs/… | 머지 |
 | [#790](https://github.com/uio412-source/my-website/pull/790) | Claude | fix: Gemini 검수 Top 8 반영 (Hotels·Cards·Stocks·Travel) | 2026-12-04 13:16 | 17파일 · assets/ 5 · paymorevent/ 5 · tools/trave… | 머지 |
 | [#788](https://github.com/uio412-source/my-website/pull/788) | Claude | data: 수집 2026-12-04 (Claude · 상품설명서 9종) | 2026-12-04 09:36 | 5파일 · data/ 3 · data/inbox/card-terms 1 · docs/… | 머지 |
-| [#789](https://github.com/uio412-source/my-website/pull/789) | ChatGPT | data: 수집 2026-12-04 (신한·우리 카드 이벤트 2건) | 2026-12-04 09:35 | 2파일 · data/inbox/card-events 2 | 머지 |
-| [#787](https://github.com/uio412-source/my-website/pull/787) | Pickle | chore(data): 수집 대기열 갱신 (2026-12-04) | 2026-12-04 03:01 | 1파일 · data/ 1 | 머지 |
-| [#786](https://github.com/uio412-source/my-website/pull/786) | Pickle | fix(cards): zgm 스스로카드 정리본 cardType debit→credit — 카드 상세에 표가… | 2026-12-04 02:55 | 6파일 · docs/ 3 · data/ 2 · data/inbox/card-terms… | 머지 |
-| [#785](https://github.com/uio412-source/my-website/pull/785) | Pickle | chore(agent): Pickle 2026-12-03 카드 100건 검수 2일차 기록·잠금 해제 | 2026-12-04 02:51 | 3파일 · data/ 2 · docs/ 1 | 머지 |
-| [#784](https://github.com/uio412-source/my-website/pull/784) | Pickle | fix(cards): 카드 100건 전수 검수 2일차 — 모드별 한도 분리·통합 적립 한도 4장 정정 | 2026-12-04 02:46 | 7파일 · data/inbox/card-terms 3 · docs/ 3 · data/… | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 75시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 76시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -107,14 +107,14 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #796 data: 수집 2026-12-05 (카드 이벤트 3건·면세… | 2026-12-05 10:51 | 0건 |
 | Claude | `data/agent-notes/claude.json` | #802 fix(cards): 카드사 이벤트 혜택 금액 바로 읽기 —… | 2026-12-05 14:03 | 28건 |
-| Pickle | `data/agent-notes/pickle.json` | #808 fix(cards): 계산기가 첫 화면 일부 카드로 먼저 계… | 2026-12-06 10:23 | 212건 |
+| Pickle | `data/agent-notes/pickle.json` | #813 feat(stocks): AI 트레이딩 메뉴·페이지 제거 | 2026-12-06 11:54 | 214건 |
 | Grok | `data/agent-notes/grok.json` | #780 chore(agent): Grok 2026-12-03 작업 … | 2026-12-03 07:22 | 50건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 265건
+### 다시 볼 것 (open) — 267건
 
 - **2026-12-02 · Pickle · A14 잔여 5건 — samsung-abp1689·woori-102861·mg-104064·woori-500102·shinhan-201910140001**
   - 사유: 통합 한도 이름(shared)만 있고 금액(cap·limits)이 정리본에 없어 그룹만 묶으면 계산이 0이 됨. 자동 계획이 예산의 3~7배 결제를 가정(1.33·0.75·4.17·3.75·4.17%). docs/picking-audit-2026-12-02.md
@@ -768,6 +768,9 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 - **- · Pickle · suhyup 카드 33종**
   - 사유: suhyup-bank.com FPD00040 요청이 TLS 단계에서 실패(응답 000)
   - 재시도: http1.1·모바일 도메인으로 재시도 또는 브라우저
+- **- · Pickle · suhyup-806·suhyup-236·suhyup-786·suhyup-956 외 수협 5장**
+  - 사유: m.suhyup-bank.com 상세가 PC 접속을 error_mobile.html로 돌려보내 본문 없음
+  - 재시도: 상품공시실 PDF 또는 모바일 UA 전용 수집 경로 확보 후
 - **- · Pickle · suhyup-956 The Aureum(더 아우름) 카드**
   - 사유: 카드 상세에서 주요혜택(프리미엄 바우처 4종·라이프스타일 패키지 5%·월 통합 한도 5천/1.5만/4.5만원)·심의필 2026-C1h-17196(유효 2026.11.20~2027.11.19)은 확인했으나 카드 상세 어디에도 연회비 금액이 없고 상품약관 PDF(product_info_*)가 이미지 2쪽(텍스트 0자)이라 연회비 미확인
   - 재시도: 상품(약관)공시실(PBM00248)에서 연회비 표가 있는 판본을 찾거나 PDF를 이미지 렌더해 판독한 뒤 card-terms로 담기
@@ -875,6 +878,9 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 - **- · Pickle · 에어프레미아·에어서울 이벤트 상세 본문**
   - 사유: 상세 페이지 본문이 이미지로만 올라와 숫자형 조건(17만원 구성, 할인 운임)을 읽을 수 없음
   - 재시도: 이미지에 적힌 표를 눈으로 읽어 옮기거나 카드사 공식 페이지의 같은 행사 확인
+- **- · Pickle · 우리 화물복지·유류구매 등 image_pdf 13장**
+  - 사유: cardClause PDF가 이미지 PDF(텍스트 0~1자)
+  - 재시도: 3·4일차처럼 브라우저 렌더 textContent 경로 유지
 - **- · Pickle · 우리WON모바일 카드(woori-103457)**
   - 사유: 공시실 최신 상품안내장 심의필이 2024-C1a-12806(2024.10.17)로 '올해·작년' 규칙 밖
   - 재시도: 2025년 이후 판본이 올라오면 수집

@@ -1,0 +1,163 @@
+{
+ "type": "card-terms",
+ "issuer": "KB국민카드",
+ "collectedAt": "2026-12-06",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "kb-09200",
+   "queueKey": "kb-09200",
+   "name": "KB국민 가온 플래티늄바우처카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09200&mainCC=a",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/09200__prdctOpmn_20260511.pdf",
+   "docDate": "2026-02-04",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 100000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 100000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "쿠폰은 연회비 납부 + 카드 이용금액 조건 충족 시 제공",
+   "spendExclusions": [
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "아파트관리비",
+    "초·중·고 학교납입금 전체",
+    "대학(원) 등록금",
+    "정부지원금(보육료·유치원보조비·바우처 이용금액 등)",
+    "각종 세금(국세·지방세 등)",
+    "각종 공과금(전기·수도 등)",
+    "4대 사회보험료(건강·연금·고용·산재)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "상품권 및 선불카드 구입·충전금액",
+    "무승인전표(대중교통·공항버스·자판기 등)",
+    "취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "상품권 및 선불카드 구입·충전금액",
+    "취소금액"
+   ],
+   "benefits": [
+    {
+     "group": "적립",
+     "label": "기본적립",
+     "place": "국내 전 가맹점",
+     "value": "1.0%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "conditions": [
+      "포인트리 적립",
+      "전월 일시불·할부 승인금액 50만원 이상"
+     ]
+    },
+    {
+     "group": "적립",
+     "label": "특별적립(프리미엄 쇼핑)",
+     "place": "롯데·신세계사이먼 프리미엄 아울렛, 국내 면세점(시내·공항·온라인)",
+     "value": "1.3%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "conditions": [
+      "기본적립과 중복 불가",
+      "가맹점 업종분류표 기준"
+     ]
+    },
+    {
+     "group": "적립",
+     "label": "해외 캐시백",
+     "place": "해외 가맹점 일시불",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "원화기준 월 20만원 이용금액까지",
+     "conditions": [
+      "다음 달 둘째주 카드결제계좌 입금"
+     ]
+    },
+    {
+     "group": "쿠폰서비스",
+     "label": "상품권",
+     "place": "신세계 상품권 모바일 교환권",
+     "value": "8만원",
+     "valueType": "제공",
+     "minimumSpend": 300000,
+     "cap": null,
+     "conditions": [
+      "7가지 쿠폰 중 1가지 선택, 연 1회",
+      "첫해 30만원 이상, 이후 300만원 이상 이용 시"
+     ]
+    },
+    {
+     "group": "쿠폰서비스",
+     "label": "상품권",
+     "place": "롯데백화점 상품권",
+     "value": "8만원",
+     "valueType": "제공",
+     "minimumSpend": 300000,
+     "cap": null
+    },
+    {
+     "group": "쿠폰서비스",
+     "label": "주유",
+     "place": "SK모바일 주유권",
+     "value": "8만원",
+     "valueType": "제공",
+     "minimumSpend": 300000,
+     "cap": null
+    },
+    {
+     "group": "쿠폰서비스",
+     "label": "포인트",
+     "place": "KB국민카드 포인트리",
+     "value": "8만점",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null
+    },
+    {
+     "group": "쿠폰서비스",
+     "label": "면세",
+     "place": "신라면세점 선불카드 교환권",
+     "value": "8만원",
+     "valueType": "제공",
+     "minimumSpend": 300000,
+     "cap": null
+    },
+    {
+     "group": "쿠폰서비스",
+     "label": "상품권",
+     "place": "해피콘 모바일 쿠폰",
+     "value": "8만원",
+     "valueType": "제공",
+     "minimumSpend": 300000,
+     "cap": null
+    },
+    {
+     "group": "쿠폰서비스",
+     "label": "배달앱",
+     "place": "배달의민족 모바일 쿠폰",
+     "value": "8만원",
+     "valueType": "제공",
+     "minimumSpend": 300000,
+     "cap": null
+    }
+   ]
+  }
+ ]
+}
