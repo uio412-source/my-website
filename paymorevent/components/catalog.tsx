@@ -95,7 +95,7 @@ export default function Catalog({initialCards, initialEvents, eventsLoading = fa
   return <div className="pm-site mc">
     <a className="pm-skip" href="#main-content">본문으로 이동</a>
     <SiteHeader current={tab} onNav={id => go(id as Tab)}/>
-    <main id="main-content" className="mc-main">
+    <main id="main-content" className="mc-main" tabIndex={-1}>
       <div className="mc-head"><h1>{SECTIONS[tab].title}</h1>{SECTIONS[tab].sub && <p>{SECTIONS[tab].sub}</p>}</div>
       {loadFailed && <div className="mc-alert" role="status">전체 카드 목록을 불러오지 못했어요. <button type="button" onClick={() => { setLoadFailed(false); setAttempt(a => a + 1); }}>다시 불러오기</button></div>}
       {tab === 'cards' && <CardsView cards={cards} events={events} onOpenCashback={() => go('cashback')}/>}
@@ -104,7 +104,7 @@ export default function Catalog({initialCards, initialEvents, eventsLoading = fa
         ? <Empty title="이벤트를 불러오고 있어요…"/>
         : tab === 'cashback' ? <CashbackView events={events}/> : tab === 'mine' ? <MineView cards={cards} events={events} ready={fullCards}/> : tab === 'calc' ? <CalcView cards={cards} ready={fullCards}/> : <EventsView events={events} cards={cards}/>)}
     </main>
-    <SiteFooter/>
+    <SiteFooter current={tab} onNav={id => go(id as Tab)}/>
   </div>;
 }
 
