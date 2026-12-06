@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-06 10:12 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-06 10:26 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,9 @@ _자동 생성 2026-12-06 10:12 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#808](https://github.com/uio412-source/my-website/pull/808) | Pickle | fix(cards): 계산기가 첫 화면 일부 카드로 먼저 계산해 1위가 바뀌던 문제 | 2026-12-06 10:23 | 2파일 · paymorevent/ 2 | 머지 |
+| [#807](https://github.com/uio412-source/my-website/pull/807) | Pickle | fix(cards): 전용 가맹점 조건 태그에 구단명 표시(삼성라이온즈 등) | 2026-12-06 10:18 | 2파일 · paymorevent/ 2 | 머지 |
+| [#806](https://github.com/uio412-source/my-website/pull/806) | Pickle | chore(agent): Pickle 계산기 개편(#805) 기록·현황판 갱신 | 2026-12-06 10:12 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#805](https://github.com/uio412-source/my-website/pull/805) | Pickle | fix(cards): 계산기를 검증된 데이터 중심으로 개편 + 메뉴 별빛 아이콘 | 2026-12-06 10:03 | 7파일 · paymorevent/ 6 · 루트 1 | 머지 |
 | [#804](https://github.com/uio412-source/my-website/pull/804) | Pickle | chore(agent): Pickle 2026-12-06 카드 100건 검수 4일차 기록 — PR #803… | 2026-12-06 02:59 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#803](https://github.com/uio412-source/my-website/pull/803) | Pickle | fix(cards): 카드 100건 전수 검수 4일차 — 화물복지·삼성 정리본 8장 보완 | 2026-12-06 02:51 | 8파일 · data/ 3 · docs/ 3 · data/inbox/card-terms… | 머지 |
@@ -59,9 +62,6 @@ _자동 생성 2026-12-06 10:12 KST · `python tools/data/agent_sync.py` · 기�
 | [#786](https://github.com/uio412-source/my-website/pull/786) | Pickle | fix(cards): zgm 스스로카드 정리본 cardType debit→credit — 카드 상세에 표가… | 2026-12-04 02:55 | 6파일 · docs/ 3 · data/ 2 · data/inbox/card-terms… | 머지 |
 | [#785](https://github.com/uio412-source/my-website/pull/785) | Pickle | chore(agent): Pickle 2026-12-03 카드 100건 검수 2일차 기록·잠금 해제 | 2026-12-04 02:51 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#784](https://github.com/uio412-source/my-website/pull/784) | Pickle | fix(cards): 카드 100건 전수 검수 2일차 — 모드별 한도 분리·통합 적립 한도 4장 정정 | 2026-12-04 02:46 | 7파일 · data/inbox/card-terms 3 · docs/ 3 · data/… | 머지 |
-| [#783](https://github.com/uio412-source/my-website/pull/783) | Claude | feat(travel): 여행준비 공항 발레파킹 카드에 공항·실적·횟수, 주차 할인 구분 | 2026-12-03 14:06 | 5파일 · assets/ 2 · docs/ 1 · tools/travel 1 외 1곳 | 머지 |
-| [#782](https://github.com/uio412-source/my-website/pull/782) | Claude | fix(travel): 중국 30일 무비자 2028-12-31까지 연장 반영·온라인 입국카드 | 2026-12-03 13:56 | 4파일 · assets/ 1 · docs/ 1 · travel/ 1 외 1곳 | 머지 |
-| [#781](https://github.com/uio412-source/my-website/pull/781) | ChatGPT | data: 수집 2026-12-03 (위비트래블 12월 이벤트·코웨이 발급 종료일) | 2026-12-03 11:54 | 2파일 · data/inbox/card-events 1 · data/inbox/car… | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -107,7 +107,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #796 data: 수집 2026-12-05 (카드 이벤트 3건·면세… | 2026-12-05 10:51 | 0건 |
 | Claude | `data/agent-notes/claude.json` | #802 fix(cards): 카드사 이벤트 혜택 금액 바로 읽기 —… | 2026-12-05 14:03 | 28건 |
-| Pickle | `data/agent-notes/pickle.json` | #805 fix(cards): 계산기를 검증된 데이터 중심으로 개편 … | 2026-12-06 10:03 | 212건 |
+| Pickle | `data/agent-notes/pickle.json` | #808 fix(cards): 계산기가 첫 화면 일부 카드로 먼저 계… | 2026-12-06 10:23 | 212건 |
 | Grok | `data/agent-notes/grok.json` | #780 chore(agent): Grok 2026-12-03 작업 … | 2026-12-03 07:22 | 50건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
