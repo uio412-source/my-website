@@ -9,8 +9,8 @@
 .tabbar a.tab-out i { font-style: normal; font-size: .8em; margin-left: 1px; }
 /* 없어진 카드 혜택 화면 안내(한 줄, 닫으면 기억) */
 .tv-notice {
-  display: flex; align-items: center; gap: 6px; margin: 0 0 14px; padding: 9px 12px; border-radius: 10px;
-  font-size: .8rem; color: var(--color-text); background: var(--color-bg-alt);
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; margin: 0 0 14px; padding: 8px 10px 8px 12px;
+  border-radius: 10px; font-size: .8rem; color: var(--color-text); background: var(--color-bg-alt);
 }
 .tv-notice[hidden] { display: none; }
 .tv-notice a { color: var(--color-primary); font-weight: 700; text-decoration: none; }
