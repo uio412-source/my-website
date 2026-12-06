@@ -19,7 +19,7 @@
 | **Mr. Hotels** | `/hotels/` | 전세계 → 나라 → 도시 → 동네 지도 호텔 검색, 등급별 혜택 | `hotels/directory.json`, `hotels/areas.json`, `hotels/map.json`, `hotels/images.json` |
 | | `/hotels/events.html` | 호텔 체인 공식 프로모션 | `hotels/events.json` |
 | | `/hotels/valet.html` | 카드별 무료 발레파킹 서울 호텔 | `hotels/valet.json` |
-| **Mr. Travel** | `/travel/` | 세계지도 나라별 성수기·항공권·호텔 시세 + 나라별 카드 혜택 미리보기(카드 혜택 자세히는 Mr. Cards로 연결) | `travel/places.json`, `travel/world.json`, `travel/benefits.json` (배포 때 `tools/travel/benefits.py`) |
+| **Mr. Travel** | `/travel/` | 세계지도 나라별 성수기·항공권·호텔 시세, 입국 조건 | `travel/places.json`, `travel/world.json` |
 | | `/travel/prep.html` | 여행준비 5단계(항공권·호텔·이동·면세점·라운지) | `travel/prep.json` (배포 때 `tools/travel/prep.py`) |
 
 ## 데이터 수집·생성
@@ -30,7 +30,6 @@
 |---|---|---|
 | `tools/ungjup/build.py` | `data/ungjup/*.json` (차트·관심종목·배당·뉴스) | 매일 06:40·16:40 배포 |
 | `tools/data/inbox.py merge` | 카드사 이벤트·호텔 이벤트·여행 이벤트·브랜드 서비스 | 매 배포 |
-| `tools/travel/benefits.py` | `travel/benefits.json` | 매 배포 |
 | `tools/travel/prep.py` | `travel/prep.json` | 매 배포 |
 | `tools/hotels/images.py` | `hotels/images.json` (대표 이미지 캐시) | 매 배포 |
 | `tools/data/queue.py` | `data/collect-queue.json` (무엇을 먼저 모을지) | 수집 PR 머지 뒤 자동 |
@@ -43,7 +42,6 @@
 pip install numpy pandas
 python tools/ungjup/build.py
 python tools/data/inbox.py merge
-python tools/travel/benefits.py
 python tools/travel/prep.py
 ```
 
