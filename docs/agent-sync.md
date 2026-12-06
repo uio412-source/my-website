@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-07 03:46 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-07 03:51 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-07 03:46 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#822](https://github.com/uio412-source/my-website/pull/822) | Pickle | fix(cards): 카드 359장 야간 가속 검수 6일차 — 월 통합 한도 누락 등 19장 정정 | 2026-12-07 03:48 | 16파일 · data/inbox/card-terms 9 · data/ 3 · docs… | 머지 |
 | [#821](https://github.com/uio412-source/my-website/pull/821) | Pickle | docs(agent): 5일차 가속 검수 누적 진행률 정정(488/1,579) | 2026-12-06 12:31 | 2파일 · data/ 1 · docs/ 1 | 머지 |
 | [#820](https://github.com/uio412-source/my-website/pull/820) | Pickle | docs(agent): 5일차 가속 검수 누적 진행률 정정(488/1,579) | 2026-12-06 12:26 | - | 닫힘 |
 | [#818](https://github.com/uio412-source/my-website/pull/818) | Pickle | chore(agent): Pickle 2026-12-06 가속 검수 5일차 기록·현황판 갱신 | 2026-12-06 12:21 | 4파일 · data/ 2 · docs/ 1 · paymorevent/ 1 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-07 03:46 KST · `python tools/data/agent_sync.py` · 기�
 | [#800](https://github.com/uio412-source/my-website/pull/800) | Pickle | fix(cards): 계산기 업종 분류·정액 혜택·면세점·전기차 충전 정리 | 2026-12-05 12:30 | 2파일 · paymorevent/ 2 | 머지 |
 | [#799](https://github.com/uio412-source/my-website/pull/799) | Pickle | fix(cards): 모바일 계산기 금액 입력·목록 발급 지원금 배지 | 2026-12-05 12:13 | 4파일 · paymorevent/ 4 | 머지 |
 | [#798](https://github.com/uio412-source/my-website/pull/798) | Pickle | fix(cards): 계산기 예상 혜택이 카드 월 통합 한도를 넘지 않게 | 2026-12-05 12:02 | 3파일 · paymorevent/ 3 | 머지 |
-| [#797](https://github.com/uio412-source/my-website/pull/797) | Pickle | feat(cards): Mr. Cards 3개 업그레이드 — 발급 지원금 배지·SEO, 내 지갑+계산기, … | 2026-12-05 11:46 | 17파일 · paymorevent/ 16 · 루트 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -107,7 +107,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #796 data: 수집 2026-12-05 (카드 이벤트 3건·면세… | 2026-12-05 10:51 | 0건 |
 | Claude | `data/agent-notes/claude.json` | #802 fix(cards): 카드사 이벤트 혜택 금액 바로 읽기 —… | 2026-12-05 14:03 | 28건 |
-| Pickle | `data/agent-notes/pickle.json` | #821 docs(agent): 5일차 가속 검수 누적 진행률 정정(… | 2026-12-06 12:31 | 214건 |
+| Pickle | `data/agent-notes/pickle.json` | #822 fix(cards): 카드 359장 야간 가속 검수 6일차 … | 2026-12-07 03:48 | 214건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
