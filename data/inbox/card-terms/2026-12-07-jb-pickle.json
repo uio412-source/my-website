@@ -1,0 +1,100 @@
+{
+ "type": "card-terms",
+ "issuer": "전북은행",
+ "collectedAt": "2026-12-07",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "jb-credit-11",
+   "queueKey": "jb-credit-11",
+   "name": "1st(레드)",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.jbbank.co.kr/CRCD_GBPR_CARD_04.act",
+   "termsUrl": null,
+   "docDate": "2019-03-14",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 8000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "선택서비스·전 가맹점 적립은 전월실적 무관, 영화·ATM 혜택은 전월 10만원 이상",
+   "grace": "최초 카드사용등록일로부터 2개월간 실적 미달에도 서비스 제공",
+   "spendExclusions": [
+    "단기카드대출(현금서비스)",
+    "카드론",
+    "무이자할부",
+    "제세공과금",
+    "등록금",
+    "각종 수수료",
+    "선불카드 구매"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "거래취소",
+    "제세공과금",
+    "등록금",
+    "각종 수수료",
+    "선불카드 구매건"
+   ],
+   "benefits": [
+    {
+     "label": "기본 선택서비스",
+     "place": "외식/커피·주유·대형할인점·백화점·홈/온라인쇼핑·병원·학원·보험 중 2개 선택",
+     "value": "1.2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "limits": "추가연회비 없음",
+     "shared": "통합 적립·캐시백",
+     "sharedCap": 70000
+    },
+    {
+     "label": "프리미엄 선택서비스",
+     "place": "이동통신·철도/고속버스/택시·편의점·제과점·후불교통·레저·골프장·화장품/이미용실",
+     "value": "2.0%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "limits": "서비스별 추가연회비 3,000원",
+     "shared": "통합 적립·캐시백",
+     "sharedCap": 70000
+    },
+    {
+     "label": "전 가맹점",
+     "place": "전 가맹점(선택서비스 적용 건 제외)",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "limits": "통합 적립·캐시백 월 7만원",
+     "shared": "통합 적립·캐시백",
+     "sharedCap": 70000
+    },
+    {
+     "label": "영화",
+     "place": "전국 영화관(롯데시네마 전주·군산·평화점, 메가박스 전주고사·송천점, 전주시네마 현장할인 / CGV 전주효자·군산점 1천원 할인+2천원 적립)",
+     "value": "3,000원",
+     "valueType": "할인",
+     "minimumSpend": 100000,
+     "limits": "건당 8천원 이상·일 1회·월 2회·연 8회"
+    },
+    {
+     "label": "ATM",
+     "place": "전북은행 ATM 출금",
+     "value": "수수료 면제",
+     "valueType": "면제",
+     "minimumSpend": 100000,
+     "limits": "월 5회"
+    }
+   ]
+  }
+ ]
+}

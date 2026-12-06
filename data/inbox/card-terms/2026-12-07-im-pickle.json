@@ -1,0 +1,439 @@
+{
+ "type": "card-terms",
+ "issuer": "iM뱅크",
+ "collectedAt": "2026-12-07",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "ibk-103118",
+   "queueKey": "ibk-103118",
+   "name": "I-Pet",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=103118&mbkNo=003",
+   "termsUrl": null,
+   "docDate": "2023-06-20",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 18000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 19000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 400000,
+   "spendBasis": "전월 1일~말일 국내외 가맹점 이용금액(국내는 승인시점, 해외는 매출표 접수일 기준)",
+   "grace": "카드사용 등록일로부터 다음 월말까지 통합 월 할인한도 1만 5천원 기본 제공",
+   "spendExclusions": [
+    "각종 세금·공과금",
+    "4대보험",
+    "대학(대학원) 등록금",
+    "초중고 학부모부담금",
+    "수수료 및 이자",
+    "상품권(선불카드 포함) 구입·충전",
+    "아파트관리비",
+    "후불교통",
+    "단기카드대출",
+    "장기카드대출"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "상품권 구매",
+    "백화점·대형할인점·아울렛 입점매장",
+    "스티커사진관",
+    "커피 브랜드 상품권·선불카드 구입·충전",
+    "온라인 간편결제"
+   ],
+   "benefits": [
+    {
+     "group": "반려동물",
+     "label": "동물병원",
+     "place": "동물병원·애견샵·반려동물용품점·반려동물약국·장례업체",
+     "value": "30%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "conditions": [
+      "오프라인 결제건에 한함"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 15000
+      },
+      {
+       "spend": 800000,
+       "cap": 25000
+      },
+      {
+       "spend": 1300000,
+       "cap": 50000
+      }
+     ]
+    },
+    {
+     "group": "반려동물",
+     "label": "사진관",
+     "place": "반려동물 사진관(일반 사진관 포함)",
+     "value": "30%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "conditions": [
+      "스티커사진관(인생네컷 등) 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 15000
+      },
+      {
+       "spend": 800000,
+       "cap": 25000
+      },
+      {
+       "spend": 1300000,
+       "cap": 50000
+      }
+     ]
+    },
+    {
+     "group": "온라인쇼핑",
+     "label": "온라인쇼핑",
+     "place": "쿠팡·G마켓·11번가·옥션·인터파크",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 15000
+      },
+      {
+       "spend": 800000,
+       "cap": 25000
+      },
+      {
+       "spend": 1300000,
+       "cap": 50000
+      }
+     ]
+    },
+    {
+     "group": "커피",
+     "label": "커피",
+     "place": "스타벅스·커피빈·투썸플레이스·폴바셋·이디야",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "conditions": [
+      "현장결제 및 브랜드 공식앱 결제만"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 15000
+      },
+      {
+       "spend": 800000,
+       "cap": 25000
+      },
+      {
+       "spend": 1300000,
+       "cap": 50000
+      }
+     ]
+    },
+    {
+     "group": "마트",
+     "label": "대형마트",
+     "place": "이마트·롯데마트·홈플러스",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "conditions": [
+      "기업형 슈퍼마켓·창고형 할인매장 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 15000
+      },
+      {
+       "spend": 800000,
+       "cap": 25000
+      },
+      {
+       "spend": 1300000,
+       "cap": 50000
+      }
+     ]
+    },
+    {
+     "group": "편의점",
+     "label": "편의점",
+     "place": "GS25·CU·세븐일레븐",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "conditions": [
+      "온라인·간편결제 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 15000
+      },
+      {
+       "spend": 800000,
+       "cap": 25000
+      },
+      {
+       "spend": 1300000,
+       "cap": 50000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "im-311773",
+   "queueKey": "im-311773",
+   "name": "국민행복카드(신용)",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=311773&mbkNo=031",
+   "termsUrl": null,
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 이용실적(매출 승인일 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "백화점·대형마트 입점 점포"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "백화점·대형마트 입점 점포"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "BABY",
+     "label": "의료",
+     "place": "병·의원, 조산원, 산후조리원",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "월 2회·최대 20,000원",
+     "conditions": [
+      "정부지원금 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "group": "BABY",
+     "label": "온라인 쇼핑",
+     "place": "G마켓, 옥션, 11번가, 쿠팡, 티몬, 위메프, 보리보리",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "월 2회",
+     "conditions": [
+      "3만원 이상 승인 건",
+      "상품권 구매 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "group": "BABY",
+     "label": "커피",
+     "place": "스타벅스, 커피빈, 카페베네",
+     "value": "20%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "월 4회",
+     "conditions": [
+      "1만원 이상 승인 건",
+      "백화점·대형마트 입점 점포 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "group": "BABY",
+     "label": "패밀리레스토랑",
+     "place": "아웃백, 온더보더, VIPS",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "월 1회",
+     "conditions": [
+      "백화점·대형마트 입점 점포 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "group": "BABY",
+     "label": "이동통신",
+     "place": "이동통신요금 자동이체",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 1000,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "월 1,000원",
+     "conditions": [
+      "최초 접수분에 한함"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

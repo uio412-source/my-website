@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T12:19:05+09:00",
+  "generatedAt": "2026-12-07T03:46:24+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -521,15 +521,61 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-06T12:30:00+09:00",
+      "updatedAt": "2026-12-07T06:50:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 817,
-        "title": "fix(cards): woori-102865 검색 별칭을 searchText에 반영",
-        "mergedAt": "2026-12-06T03:13:18Z",
-        "mergedAtKST": "2026-12-06 12:13"
+        "number": 821,
+        "title": "docs(agent): 5일차 가속 검수 누적 진행률 정정(488/1,579)",
+        "mergedAt": "2026-12-06T03:31:22Z",
+        "mergedAtKST": "2026-12-06 12:31"
       },
       "runs": [
+        {
+          "at": "2026-12-07T06:50:00+09:00",
+          "kind": "audit",
+          "pr": null,
+          "summary": "6일차 야간 가속 검수 — B2 미검수 330장 + 5일차 보류 29장(신한 제외) 대상. 원문 확보 334장, 품질 게이트 통과 225장을 무료 API(nemotron-3-ultra 154회·openrouter/free)로 1차 대조하고 근거 문자열 코드 검증 후 원문 발췌로 확정. 수정 19장: sc-5600·bc-101874(sc-5600 월 통합 할인한도 sharedTiers, 0.67%→3.24%), bc-101883(PAY 1만5천·통합 티어), bc-102095, nh-90000323·nh-90000380·nh-90010001(표 6줄 신설)·nh-90010161·nh-90010158·nh-90000349·nh-90000056, bc-105424(대중교통 적용처가 제외목록과 뒤바뀐 것 정정), jb-credit-11(통합 7만원), lotte-P13846, ibk-103118, im-311773(전월실적 0→30만), samsung-abp1159·samsung-aap1713, hyundai-mrdev. 보류 80장(광주 22·현대 38·우리 11·수협/신협 6·MG 2·기타 1). 누적 713/1,579. 유료 모델 0회.",
+          "picking": {
+            "checked": 359,
+            "source": 334,
+            "compared": 225,
+            "fixed": 19,
+            "pending": 80,
+            "note": "A1 6·A3 30·A5 18·A6 45·A7 187·A12 54·A13 36·A14 3·A8/A9/A10/A11/A15 0 유지 · B1 276 · B2 587 · terms-plans 993장 유지(수정 19장만 패치, 전체 재생성 644장이라 미커밋)"
+          },
+          "skipped": [
+            {
+              "target": "kj-* 22장(광주은행)",
+              "reason": "상세가 JSP 프레임(정적 31자), 카드별 PDF 주소 미확인",
+              "retry": "상품공시실 목록에서 PDF 주소 찾기"
+            },
+            {
+              "target": "hyundai-* 38장",
+              "reason": "상품설명서 PDF 폰트 매핑 깨짐(텍스트 추출 불가)",
+              "retry": "상세 페이지 가이드북 PDF 중 텍스트가 살아 있는 것만 선택"
+            },
+            {
+              "target": "woori-101655·102033·103305·103500·500039 외 6장",
+              "reason": "카드Clause PDF가 'Error' 2쪽 PDF로 내려옴",
+              "retry": "브라우저로 상세 → 혜택 탭 클릭 → textContent 판독(woori-102033에서 확인)"
+            },
+            {
+              "target": "suhyup 6장·cu-1140",
+              "reason": "수협 모바일 전용 페이지, 신협 이미지 PDF",
+              "retry": "모바일 UA로 상세 렌더 후 표 판독"
+            },
+            {
+              "target": "mg-101353·mg-100754",
+              "reason": "MG 상세 스크립트 렌더(정적 7자)",
+              "retry": "브라우저로 '더보기' 펼친 뒤 textContent"
+            },
+            {
+              "target": "collect-queue todo 22장(kb-09084~)·card-events(12-05 이후)",
+              "reason": "이번 회차는 카드 검수에 집중",
+              "retry": "다음 회차에서 수집"
+            }
+          ]
+        },
         {
           "at": "2026-12-06T10:30:00+09:00",
           "kind": "code",
@@ -4415,7 +4461,7 @@
           "at": "2026-12-06T12:30:00+09:00",
           "kind": "audit",
           "pr": 814,
-          "summary": "5일차 가속 배치 — 무료 API(NVIDIA nemotron-3-ultra·openrouter/free) 병렬 대조로 카드 225장 대상 검수(원문 197장 확보·29장 보류). 수정 11장: ibk-101642·ibk-756176·ibk-756189·ibk-927222·ibk-927235·ibk-756309 혜택 표 6~9줄로 재작성+통합한도 sharedTiers(플랜 22장 신규 생성, B1 298→276), kb-09200 포인트리 기본 1.0%·특별 1.3%·해외 5% 캐시백 추가, lotte-P10351 공항 라운지 삭제(원문 '제공되지 않음'), hana-17768 2택1 바우처+하나머니 적립 재작성, nh-90010031 교통·생활 통합한도 정정(50/100/150만→40/80만, 1만/2만→5천/1만), lotte-C02860 쇼핑·여가 7줄 추가. woori-102865 표시명 '우리 모두의카드(체크)'로 변경하고 이전 이름은 searchAliases에 유지. 새 원문 경로: MG새마을금고 브라우저 렌더+더보기(mg-101353 확인), IBK·iM은 bccard 정적 상세, 수협 모바일 전용 차단. (PR #814 머지·배포 성공, woori 검색 별칭은 PR #817)"
+          "summary": "5일차 가속 배치 — 무료 API(NVIDIA nemotron-3-ultra·openrouter/free) 병렬 대조로 카드 225장 대상 검수(원문 197장 확보·29장 보류, 그중 137장은 이전 일차 재확인·순증 88장). 수정 11장: ibk-101642·ibk-756176·ibk-756189·ibk-927222·ibk-927235·ibk-756309 혜택 표 6~9줄로 재작성+통합한도 sharedTiers(플랜 22장 신규 생성, B1 298→276), kb-09200 포인트리 기본 1.0%·특별 1.3%·해외 5% 캐시백 추가, lotte-P10351 공항 라운지 삭제(원문 '제공되지 않음'), hana-17768 2택1 바우처+하나머니 적립 재작성, nh-90010031 교통·생활 통합한도 정정(50/100/150만→40/80만, 1만/2만→5천/1만), lotte-C02860 쇼핑·여가 7줄 추가. woori-102865 표시명 '우리 모두의카드(체크)'로 변경하고 이전 이름은 searchAliases에 유지. 새 원문 경로: MG새마을금고 브라우저 렌더+더보기(mg-101353 확인), IBK·iM은 bccard 정적 상세, 수협 모바일 전용 차단. (PR #814 머지·배포 성공, woori 검색 별칭은 PR #817)"
         }
       ],
       "openIssues": 214
@@ -4435,12 +4481,7 @@
         "since": "2026-12-03T07:30:00+09:00",
         "note": "평일 7시 점검·삼성카드 전수 대조"
       },
-      "lastMergedPR": {
-        "number": 780,
-        "title": "chore(agent): Grok 2026-12-03 작업 잠금 (삼성 전수 대조·일일 수집)",
-        "mergedAt": "2026-12-02T22:22:39Z",
-        "mergedAtKST": "2026-12-03 07:22"
-      },
+      "lastMergedPR": null,
       "runs": [
         {
           "at": "2026-11-29T15:20:19+09:00",
@@ -4743,7 +4784,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 76.8,
+      "ageHours": 92.3,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -4880,6 +4921,62 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 821,
+      "title": "docs(agent): 5일차 가속 검수 누적 진행률 정정(488/1,579)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/accel-progress-fix",
+      "state": "MERGED",
+      "mergedAt": "2026-12-06T03:31:22Z",
+      "mergedAtKST": "2026-12-06 12:31",
+      "createdAt": "2026-12-06T03:29:55Z",
+      "createdAtKST": "2026-12-06 12:29",
+      "area": "2파일 · data/ 1 · docs/ 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/821"
+    },
+    {
+      "number": 820,
+      "title": "docs(agent): 5일차 가속 검수 누적 진행률 정정(488/1,579)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/accel-progress-fix",
+      "state": "CLOSED",
+      "mergedAt": null,
+      "mergedAtKST": "-",
+      "createdAt": "2026-12-06T03:26:11Z",
+      "createdAtKST": "2026-12-06 12:26",
+      "area": "-",
+      "files": 0,
+      "url": "https://github.com/uio412-source/my-website/pull/820"
+    },
+    {
+      "number": 818,
+      "title": "chore(agent): Pickle 2026-12-06 가속 검수 5일차 기록·현황판 갱신",
+      "agent": "Pickle",
+      "branch": "ai/pickle/accel-note-1206",
+      "state": "MERGED",
+      "mergedAt": "2026-12-06T03:21:27Z",
+      "mergedAtKST": "2026-12-06 12:21",
+      "createdAt": "2026-12-06T03:19:19Z",
+      "createdAtKST": "2026-12-06 12:19",
+      "area": "4파일 · data/ 2 · docs/ 1 · paymorevent/ 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/818"
+    },
+    {
+      "number": 819,
+      "title": "fix(cards): 모바일 바닥글 설명 줄 정렬 (Fable 검수 3차)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/mrcards-mobile-footer",
+      "state": "MERGED",
+      "mergedAt": "2026-12-06T03:19:38Z",
+      "mergedAtKST": "2026-12-06 12:19",
+      "createdAt": "2026-12-06T03:19:29Z",
+      "createdAtKST": "2026-12-06 12:19",
+      "area": "1파일 · paymorevent/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/819"
+    },
     {
       "number": 817,
       "title": "fix(cards): woori-102865 검색 별칭을 searchText에 반영",
@@ -5245,20 +5342,6 @@
       "url": "https://github.com/uio412-source/my-website/pull/791"
     },
     {
-      "number": 779,
-      "title": "data: 수집 2026-12-03 (Claude · 상품설명서 8종)",
-      "agent": "Claude",
-      "branch": "ai/claude/data-2026-12-03",
-      "state": "MERGED",
-      "mergedAt": "2026-12-04T04:49:47Z",
-      "mergedAtKST": "2026-12-04 13:49",
-      "createdAt": "2026-12-02T20:00:54Z",
-      "createdAtKST": "2026-12-03 05:00",
-      "area": "5파일 · data/ 3 · data/inbox/card-terms 1 · docs/ 1",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/779"
-    },
-    {
       "number": 790,
       "title": "fix: Gemini 검수 Top 8 반영 (Hotels·Cards·Stocks·Travel)",
       "agent": "Claude",
@@ -5383,52 +5466,10 @@
       "area": "4파일 · assets/ 1 · docs/ 1 · travel/ 1 외 1곳",
       "files": 4,
       "url": "https://github.com/uio412-source/my-website/pull/782"
-    },
-    {
-      "number": 781,
-      "title": "data: 수집 2026-12-03 (위비트래블 12월 이벤트·코웨이 발급 종료일)",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/data-2026-12-03",
-      "state": "MERGED",
-      "mergedAt": "2026-12-03T02:54:37Z",
-      "mergedAtKST": "2026-12-03 11:54",
-      "createdAt": "2026-12-03T00:02:13Z",
-      "createdAtKST": "2026-12-03 09:02",
-      "area": "2파일 · data/inbox/card-events 1 · data/inbox/card-products 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/781"
-    },
-    {
-      "number": 780,
-      "title": "chore(agent): Grok 2026-12-03 작업 잠금 (삼성 전수 대조·일일 수집)",
-      "agent": "Grok",
-      "branch": "ai/grok/lock-2026-12-03",
-      "state": "MERGED",
-      "mergedAt": "2026-12-02T22:22:39Z",
-      "mergedAtKST": "2026-12-03 07:22",
-      "createdAt": "2026-12-02T22:20:23Z",
-      "createdAtKST": "2026-12-03 07:20",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/780"
-    },
-    {
-      "number": 778,
-      "title": "chore: Mr. Deal 전체 폐지 — 온누리·브랜드·상품권 일정 (Ahn 2026-12-02)",
-      "agent": "Grok",
-      "branch": "ai/grok/retire-mr-deal-all-2026-12-02",
-      "state": "MERGED",
-      "mergedAt": "2026-12-02T14:11:43Z",
-      "mergedAtKST": "2026-12-02 23:11",
-      "createdAt": "2026-12-02T14:08:16Z",
-      "createdAtKST": "2026-12-02 23:08",
-      "area": "26파일 · pay/ 5 · assets/ 4 · docs/ 4 외 7곳",
-      "files": 26,
-      "url": "https://github.com/uio412-source/my-website/pull/778"
     }
   ],
   "queue": {
-    "built": "2026-12-06",
+    "built": "2026-12-07",
     "nextStart": {
       "cards": "kb-09084",
       "brandPrograms": "shinhan-mastercard-titanium"
@@ -5451,7 +5492,7 @@
       }
     },
     "lastCollected": {
-      "card-terms": "2026-12-06",
+      "card-terms": "2026-12-07",
       "brand-services": "2026-12-02",
       "card-events": "2026-12-05",
       "hotel-events": "2026-12-01",
