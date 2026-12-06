@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T11:55:10+09:00",
+  "generatedAt": "2026-12-06T12:19:05+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -524,10 +524,10 @@
       "updatedAt": "2026-12-06T12:30:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 813,
-        "title": "feat(stocks): AI 트레이딩 메뉴·페이지 제거",
-        "mergedAt": "2026-12-06T02:54:00Z",
-        "mergedAtKST": "2026-12-06 11:54"
+        "number": 817,
+        "title": "fix(cards): woori-102865 검색 별칭을 searchText에 반영",
+        "mergedAt": "2026-12-06T03:13:18Z",
+        "mergedAtKST": "2026-12-06 12:13"
       },
       "runs": [
         {
@@ -4414,8 +4414,8 @@
         {
           "at": "2026-12-06T12:30:00+09:00",
           "kind": "audit",
-          "pr": null,
-          "summary": "5일차 가속 배치 — 무료 API(NVIDIA nemotron-3-ultra·openrouter/free) 병렬 대조로 카드 225장 대상 검수(원문 197장 확보·29장 보류). 수정 11장: ibk-101642·ibk-756176·ibk-756189·ibk-927222·ibk-927235·ibk-756309 혜택 표 6~9줄로 재작성+통합한도 sharedTiers(플랜 22장 신규 생성, B1 298→276), kb-09200 포인트리 기본 1.0%·특별 1.3%·해외 5% 캐시백 추가, lotte-P10351 공항 라운지 삭제(원문 '제공되지 않음'), hana-17768 2택1 바우처+하나머니 적립 재작성, nh-90010031 교통·생활 통합한도 정정(50/100/150만→40/80만, 1만/2만→5천/1만), lotte-C02860 쇼핑·여가 7줄 추가. woori-102865 표시명 '우리 모두의카드(체크)'로 변경하고 이전 이름은 searchAliases에 유지. 새 원문 경로: MG새마을금고 브라우저 렌더+더보기(mg-101353 확인), IBK·iM은 bccard 정적 상세, 수협 모바일 전용 차단."
+          "pr": 814,
+          "summary": "5일차 가속 배치 — 무료 API(NVIDIA nemotron-3-ultra·openrouter/free) 병렬 대조로 카드 225장 대상 검수(원문 197장 확보·29장 보류). 수정 11장: ibk-101642·ibk-756176·ibk-756189·ibk-927222·ibk-927235·ibk-756309 혜택 표 6~9줄로 재작성+통합한도 sharedTiers(플랜 22장 신규 생성, B1 298→276), kb-09200 포인트리 기본 1.0%·특별 1.3%·해외 5% 캐시백 추가, lotte-P10351 공항 라운지 삭제(원문 '제공되지 않음'), hana-17768 2택1 바우처+하나머니 적립 재작성, nh-90010031 교통·생활 통합한도 정정(50/100/150만→40/80만, 1만/2만→5천/1만), lotte-C02860 쇼핑·여가 7줄 추가. woori-102865 표시명 '우리 모두의카드(체크)'로 변경하고 이전 이름은 searchAliases에 유지. 새 원문 경로: MG새마을금고 브라우저 렌더+더보기(mg-101353 확인), IBK·iM은 bccard 정적 상세, 수협 모바일 전용 차단. (PR #814 머지·배포 성공, woori 검색 별칭은 PR #817)"
         }
       ],
       "openIssues": 214
@@ -4743,7 +4743,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 76.4,
+      "ageHours": 76.8,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -4880,6 +4880,62 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 817,
+      "title": "fix(cards): woori-102865 검색 별칭을 searchText에 반영",
+      "agent": "Pickle",
+      "branch": "ai/pickle/woori-search-alias",
+      "state": "MERGED",
+      "mergedAt": "2026-12-06T03:13:18Z",
+      "mergedAtKST": "2026-12-06 12:13",
+      "createdAt": "2026-12-06T03:11:41Z",
+      "createdAtKST": "2026-12-06 12:11",
+      "area": "1파일 · paymorevent/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/817"
+    },
+    {
+      "number": 815,
+      "title": "fix(cards): 바닥글 구분선·비교함 가림·모바일 행 높이 (Fable 검수 반영)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/mrcards-footer-polish",
+      "state": "MERGED",
+      "mergedAt": "2026-12-06T03:03:38Z",
+      "mergedAtKST": "2026-12-06 12:03",
+      "createdAt": "2026-12-06T03:02:38Z",
+      "createdAtKST": "2026-12-06 12:02",
+      "area": "1파일 · paymorevent/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/815"
+    },
+    {
+      "number": 816,
+      "title": "refactor(travel): 카드 혜택 연결 요소 전부 제거 — 여행지 · 여행준비 두 칸",
+      "agent": "Pickle",
+      "branch": "ai/pickle/travel-remove-cards",
+      "state": "MERGED",
+      "mergedAt": "2026-12-06T03:03:18Z",
+      "mergedAtKST": "2026-12-06 12:03",
+      "createdAt": "2026-12-06T03:02:52Z",
+      "createdAtKST": "2026-12-06 12:02",
+      "area": "9파일 · travel/ 3 · assets/ 2 · 루트 2 외 2곳",
+      "files": 9,
+      "url": "https://github.com/uio412-source/my-website/pull/816"
+    },
+    {
+      "number": 814,
+      "title": "fix(cards): 카드 225장 가속 검수 5일차 — 11장 정정·woori-102865 명칭 갱신",
+      "agent": "Pickle",
+      "branch": "ai/pickle/card-audit-accel-1206",
+      "state": "MERGED",
+      "mergedAt": "2026-12-06T02:59:18Z",
+      "mergedAtKST": "2026-12-06 11:59",
+      "createdAt": "2026-12-06T02:55:38Z",
+      "createdAtKST": "2026-12-06 11:55",
+      "area": "15파일 · data/inbox/card-terms 6 · paymorevent/ 4 · docs/ 3 외 1곳",
+      "files": 15,
+      "url": "https://github.com/uio412-source/my-website/pull/814"
+    },
     {
       "number": 813,
       "title": "feat(stocks): AI 트레이딩 메뉴·페이지 제거",
@@ -5369,62 +5425,6 @@
       "area": "26파일 · pay/ 5 · assets/ 4 · docs/ 4 외 7곳",
       "files": 26,
       "url": "https://github.com/uio412-source/my-website/pull/778"
-    },
-    {
-      "number": 777,
-      "title": "chore(agent): Pickle 검수 기록 수치 정정 (A13 54→36·A15 1→0)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-notes-fix-2026-12-02",
-      "state": "MERGED",
-      "mergedAt": "2026-12-02T14:09:46Z",
-      "mergedAtKST": "2026-12-02 23:09",
-      "createdAt": "2026-12-02T14:07:34Z",
-      "createdAtKST": "2026-12-02 23:07",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/777"
-    },
-    {
-      "number": 775,
-      "title": "chore: Mr. Deal 핫딜알림 폐지 (Ahn 2026-12-02)",
-      "agent": "Grok",
-      "branch": "ai/grok/retire-mr-deal-2026-12-02",
-      "state": "MERGED",
-      "mergedAt": "2026-12-02T14:01:53Z",
-      "mergedAtKST": "2026-12-02 23:01",
-      "createdAt": "2026-12-02T13:59:26Z",
-      "createdAtKST": "2026-12-02 22:59",
-      "area": "47파일 · data/inbox/hot-deals 24 · tools/data 8 · pay/ 4 외 5곳",
-      "files": 47,
-      "url": "https://github.com/uio412-source/my-website/pull/775"
-    },
-    {
-      "number": 776,
-      "title": "chore(agent): Pickle 2026-12-02 카드 100건 검수 기록·잠금 해제",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-notes-2026-12-02",
-      "state": "MERGED",
-      "mergedAt": "2026-12-02T14:00:25Z",
-      "mergedAtKST": "2026-12-02 23:00",
-      "createdAt": "2026-12-02T13:59:37Z",
-      "createdAtKST": "2026-12-02 22:59",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/776"
-    },
-    {
-      "number": 774,
-      "title": "fix(cards): 카드 100건 전수 검수 1일차 — 선택형 중복·혜택별 실적 조건·건 한도 13장 정정 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/audit-cards-2026-12-02-pickle",
-      "state": "MERGED",
-      "mergedAt": "2026-12-02T13:57:30Z",
-      "mergedAtKST": "2026-12-02 22:57",
-      "createdAt": "2026-12-02T13:56:32Z",
-      "createdAtKST": "2026-12-02 22:56",
-      "area": "5파일 · docs/ 3 · data/inbox/card-terms 1 · paymorevent/ 1",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/774"
     }
   ],
   "queue": {
