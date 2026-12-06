@@ -2,6 +2,9 @@
 
 .tv section { padding: 0; }
 .tv-tabs { margin-bottom: 12px; }
+/* 여행준비 머리의 보조 링크(카드 비교 → Mr. Cards) */
+.tv-head-link { margin: 6px 0 0; font-size: .8rem; }
+.tv-head-link a { color: var(--color-primary); font-weight: 700; text-decoration: none; }
 /* 헤더·탭바의 '카드 혜택'은 Mr. Cards로 나가는 링크: 구분선으로 나누고 한 단계 약하게, ↗로 표시 */
 .nav li.nav-div { padding-left: 28px; border-left: 1px solid var(--color-border); }
 .nav a.nav-out { color: var(--color-muted); white-space: nowrap; }
