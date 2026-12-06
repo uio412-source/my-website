@@ -5,3 +5,6 @@ node_modules/
 # 배포 때 tools/data/inbox.py merge가 만드는 정리본(커밋 안 함)
 paymorevent/data/card-terms.json
 paymorevent/data/brand-services.json
+
+# 배포 때 tools/ungjup/build.py가 만드는 종목별 줍줍차트(커밋 안 함)
+data/ungjup/holdings/

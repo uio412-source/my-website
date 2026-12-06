@@ -70,6 +70,7 @@
       return false;
     }
     list = next;
+    window.dispatchEvent(new CustomEvent("watchlistchange"));
     return true;
   }
 
@@ -396,7 +397,14 @@
     $("h-sort").addEventListener("change", (event) => { sort = event.target.value; render(); });
     $("h-list").addEventListener("click", (event) => {
       const r = event.target.closest(".wl-row");
-      if (r) openDetail(r.dataset.symbol);
+      if (!r) return;
+      // LV 칩을 누르면 그 종목의 개별종목 차트모드로 바로 (행 전체는 기존처럼 상세 시트)
+      if (event.target.closest(".lv-chip") && window.MSChartMode) {
+        event.stopPropagation();
+        window.MSChartMode.open(r.dataset.symbol);
+        return;
+      }
+      openDetail(r.dataset.symbol);
     });
 
     const detail = $("detail-dlg");

@@ -18,7 +18,7 @@
   <meta property="og:url" content="https://uio412-source.github.io/my-website/holdings.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/portfolio.css">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=2">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -49,9 +49,16 @@
           <h1>관심종목 &amp; 뉴스</h1>
           <p class="wl-sub" id="wl-sub">불러오는 중…</p>
         </div>
-        <button class="wl-add" id="add-btn" type="button" aria-label="종목 추가">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>추가</span>
-        </button>
+        <div class="wl-head-act">
+          <button class="cm-toggle" id="cm-toggle" type="button" role="switch" aria-checked="false" aria-label="개별종목 차트모드">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m6 14 3.5-4 3 3L18 7"/><circle cx="18" cy="7" r="1.4" fill="currentColor" stroke="none"/></svg>
+            <span class="cm-t-full">개별종목 차트모드</span><span class="cm-t-short">차트모드</span>
+            <i class="cm-sw" aria-hidden="true"></i>
+          </button>
+          <button class="wl-add" id="add-btn" type="button" aria-label="종목 추가">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>추가</span>
+          </button>
+        </div>
       </div>
 
       <div class="wl-breadth" id="wl-breadth" hidden></div>
@@ -86,8 +93,66 @@
         </aside>
       </div>
       <p id="watch-status" class="sr-only" role="status"></p>
+
+      <section class="cm" id="cm" aria-label="개별종목 줍줍차트" hidden>
+        <div class="cm-card">
+          <div class="cm-head">
+            <div class="cm-row1">
+              <button class="cm-nav" id="cm-prev" type="button" aria-label="이전 종목"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+              <button class="cm-pick" id="cm-pick" type="button" aria-haspopup="dialog" aria-label="종목 고르기">
+                <b id="cm-name">—</b>
+                <small id="cm-sym"></small>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+              <button class="cm-nav" id="cm-next" type="button" aria-label="다음 종목"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+              <div class="cm-lv" id="cm-lvbox">
+                <span class="cm-lv-k">LV</span>
+                <b id="cm-lvn">—</b>
+                <em>/10</em>
+              </div>
+            </div>
+            <div class="cm-row2" id="cm-row2">
+              <b class="cm-price" id="cm-price">—</b>
+              <em class="cm-chg" id="cm-chg"></em>
+              <span class="cm-date" id="cm-date"></span>
+              <span class="cm-zone" id="cm-zone" hidden>줍줍권</span>
+            </div>
+            <div class="cm-meter" id="cm-meter" role="img" aria-label="줍줍LV 단계"></div>
+          </div>
+          <div class="cm-plot" id="cm-plot">
+            <canvas id="cm-canvas"></canvas>
+            <canvas id="cm-overlay"></canvas>
+            <p class="cm-empty" id="cm-empty" hidden></p>
+          </div>
+          <div class="cm-foot">
+            <div class="cm-seg" id="cm-range" role="group" aria-label="기간">
+              <button type="button" data-range="0.5">6개월</button>
+              <button type="button" data-range="1" class="on">1년</button>
+              <button type="button" data-range="3">3년</button>
+            </div>
+            <ul class="cm-leg" id="cm-leg" aria-hidden="true">
+              <li><i style="--c:var(--chart-price)"></i>종가</li>
+              <li><i style="--c:var(--chart-s200)"></i>200일</li>
+              <li><i class="dash" style="--c:var(--chart-uj)"></i>줍줍라인</li>
+              <li><i class="area" style="--c:var(--chart-zone-strip)"></i>줍줍 구간</li>
+            </ul>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
+
+  <dialog class="sheet" id="cm-sheet" aria-labelledby="cm-sheet-title">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="cm-sheet-title">종목 선택</h2>
+      <button class="sheet-x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-step">
+      <input class="sheet-input" id="cm-q" type="search" placeholder="종목명 또는 티커" aria-label="종목 검색" autocomplete="off" enterkeyhint="search">
+      <ul class="sym-list cm-opts" id="cm-opts"></ul>
+    </div>
+  </dialog>
 
   <dialog class="sheet" id="add-dlg" aria-labelledby="add-title">
     <div class="sheet-head">
@@ -113,6 +178,7 @@
     <a href="ai-trading.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/><path d="M2 13h3M19 13h3"/></svg><span>AI 트레이딩</span></a>
   </nav>
   <script src="assets/js/watchlist.js"></script>
+  <script src="assets/js/holdings-chart.js?v=1"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>

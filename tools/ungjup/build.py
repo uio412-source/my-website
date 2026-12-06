@@ -222,6 +222,68 @@ def index_json(asset, df, eps):
 
 WATCHLIST = ROOT / "data" / "watchlist.json"
 
+# 관심종목 차트모드: 한 종목씩 열어 보는 파일이라 최근 3년치만 담는다(약 750거래일).
+CHART_DIR = OUT / "holdings"
+CHART_DAYS = 756
+
+
+def chart_slug(symbol):
+    return symbol.replace(".", "_").replace("-", "_")
+
+
+def write_chart_series(series, plan, symbols):
+    """종목별 줍줍차트용 이력 → data/ungjup/holdings/<symbol>.json + index.json.
+
+    배포할 때마다 새로 만들어지며 저장소에는 커밋하지 않습니다(covered.json과 같음).
+    """
+    names = {item["symbol"]: item["name"] for group in json.loads(WATCHLIST.read_text())["groups"]
+             for item in group["items"]}
+    CHART_DIR.mkdir(parents=True, exist_ok=True)
+    ipath = CHART_DIR / "index.json"
+    old = {}
+    if ipath.exists():  # 이번에 받지 못한 종목은 지난 차트 파일 그대로 두고 목록에 남깁니다
+        try:
+            old = {it["symbol"]: it for it in json.loads(ipath.read_text()).get("items", [])}
+        except (ValueError, KeyError):
+            old = {}
+    index, made, seen = [], 0, set()
+    for s in symbols:
+        if s not in series:
+            continue
+        df, _ = series[s]
+        out = df.dropna(subset=["sma20"]).tail(CHART_DAYS)
+        if len(out) < 2:
+            continue
+        lt = df.iloc[-1]
+        nd = 0 if lt.close >= 1000 else 2
+        unit = plan[s]["asset"]["unit"] if plan[s].get("asset") else ("₩" if s.endswith((".KS", ".KQ")) else "$")
+        meta = {"symbol": s, "name": names.get(s, s), "unit": unit,
+                "date": lt.name.strftime("%Y-%m-%d"), "close": r(lt.close, 2), "change": daily_change(df),
+                "lv": None if math.isnan(lt.lv) else int(round(lt.lv)), "zone": int(lt.zone),
+                "short": plan[s]["short"]}
+        rows = {
+            "d": [x.strftime("%Y-%m-%d") for x in out.index],
+            "c": [r(v, nd) for v in out["close"]],
+            "s200": [r(v, nd) for v in out["sma200"]],
+            "uj": [r(v, nd) for v in out["ujline"]],
+            "lv": [None if math.isnan(v) else int(round(v)) for v in out["lv"]],
+            "z": [int(v) for v in out["zone"]],
+        }
+        (CHART_DIR / f"{chart_slug(s)}.json").write_text(
+            json.dumps({"meta": meta, "rows": rows}, ensure_ascii=False, separators=(",", ":")))
+        index.append({**meta, "id": chart_slug(s)})
+        seen.add(s)
+        made += 1
+    for s, it in old.items():
+        if s not in seen and (CHART_DIR / f"{it.get('id', chart_slug(s))}.json").exists():
+            index.append(it)
+    order = {s: k for k, s in enumerate(symbols)}
+    index.sort(key=lambda it: order.get(it["symbol"], 10_000))
+    ipath.write_text(json.dumps(
+        {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "items": index},
+        ensure_ascii=False, indent=1))
+    print(f"관심종목 차트 {made}종목")
+
 
 def watch_symbols():
     groups = json.loads(WATCHLIST.read_text())["groups"]
@@ -314,6 +376,9 @@ def main():
               f"{'  짧은이력' if plan[s]['short'] else ''}")
         updated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     hpath.write_text(json.dumps({"updated": updated, "items": items}, ensure_ascii=False, indent=1))
+
+    # 4b) 관심종목 '개별종목 차트모드'용 종목별 이력 (최근 3년)
+    write_chart_series(series, plan, symbols)
 
     # 5) 종목 검색 목록과 관심종목 뉴스
     sys.path.insert(0, str(Path(__file__).parent))
