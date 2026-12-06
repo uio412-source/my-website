@@ -102,7 +102,7 @@ export default function Catalog({initialCards, initialEvents, eventsLoading = fa
       {tab !== 'cards' && tab !== 'mine' && !eventsLoading && tab === 'events' && <Freshness events={events} kind="card"/>}
       {tab !== 'cards' && (eventsLoading && (tab === 'cashback' || tab === 'events')
         ? <Empty title="이벤트를 불러오고 있어요…"/>
-        : tab === 'cashback' ? <CashbackView events={events}/> : tab === 'mine' ? <MineView cards={cards} events={events} ready={fullCards}/> : tab === 'calc' ? <CalcView cards={cards}/> : <EventsView events={events} cards={cards}/>)}
+        : tab === 'cashback' ? <CashbackView events={events}/> : tab === 'mine' ? <MineView cards={cards} events={events} ready={fullCards}/> : tab === 'calc' ? <CalcView cards={cards} ready={fullCards}/> : <EventsView events={events} cards={cards}/>)}
     </main>
     <SiteFooter/>
   </div>;

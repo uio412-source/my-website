@@ -31,8 +31,13 @@ function walletPool(cards: Card[], wallet: string[]) {
   return cards.filter(c => wallet.includes(c.id) || (!!c.familyId && families.has(c.familyId)));
 }
 
-export function CalcView({cards}: {cards: Card[]}) {
+export function CalcView({cards, ready = true}: {cards: Card[]; ready?: boolean}) {
   const [view, setView] = useState<'pay' | 'plan'>('pay');
+  // 첫 화면용 카드 일부만 받은 상태에서 계산하면 1위가 잠깐 바뀌므로, 전체 목록이 오면 계산합니다.
+  if (!ready) return <div className="cl">
+    <p className="cl-intro">카드사 혜택을 <b>예상 금액</b>으로 계산해 가장 유리한 카드와 조합을 찾아 드려요.</p>
+    <Empty title="카드 목록을 불러오고 있어요. 잠시만 기다려 주세요."/>
+  </div>;
   return <div className="cl">
     <p className="cl-intro">카드사 혜택을 <b>예상 금액</b>으로 계산해 가장 유리한 카드와 조합을 찾아 드려요.</p>
     <div className="cl-tabs" role="group" aria-label="계산기 종류">
