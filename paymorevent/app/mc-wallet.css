@@ -83,6 +83,12 @@ a.mc-ad-copy:hover { color: var(--mc-primary); }
 .cl-wallet-only { margin-top: 12px; }
 .cl-wallet-only input:disabled + span { color: var(--mc-muted); }
 
+/* 업종 칩: 왼쪽 패널이 좁아도 '마트·편의...'처럼 잘리지 않게 여러 줄로 */
+.cl-panel .mc-chiprow { display: block; border-top: 0; }
+.cl-panel .mc-chiprow-label { display: none; }
+.cl-panel .mc-chips { flex-wrap: wrap; overflow: visible; gap: 8px; padding: 0; }
+.cl-panel .mc-chips button { min-height: 38px; padding: 6px 12px; }
+
 /* 계산 가정 칩 */
 .cl-assume { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; }
 .cl-assume li { font-size: .72rem; font-weight: 700; color: var(--mc-muted); background: var(--mc-bg-alt); border-radius: 6px; padding: 2px 7px; }
@@ -113,6 +119,33 @@ a.mc-ad-copy:hover { color: var(--mc-primary); }
 .cl-conds { grid-area: conds; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
 .cl-conds span { font-size: .72rem; font-weight: 700; color: var(--mc-muted); background: var(--mc-bg-alt); border-radius: 6px; padding: 1px 7px; }
 .cl-row .cl-wallet { grid-area: wallet; justify-self: end; }
+.cl-conds .cl-cond-tag {
+  color: var(--mc-purple); color: color-mix(in srgb, var(--mc-purple) 88%, var(--mc-text));
+  background: var(--mc-bg-alt); background: color-mix(in srgb, var(--mc-purple) 12%, var(--mc-bg));
+}
+/* 조건이 맞을 때만 적용되는 카드 — 금액 무게를 한 단계 낮춥니다 */
+.cl-row.is-muted .cl-row-b b { color: var(--mc-text); font-size: 1rem; }
+.cl-row.is-muted .cl-row-b span { color: var(--mc-muted); }
+.cl-row.is-muted { border-style: dashed; }
+/* 결과 화면: 조건이 맞으면 더 받는 카드로 바로 내려가는 안내 */
+.cl-excl-anchor {
+  display: inline-flex; align-items: center; gap: 4px; margin: 0 0 10px; padding: 6px 2px;
+  border: 0; background: transparent; color: var(--mc-primary); font: inherit; font-size: .78rem; font-weight: 800; cursor: pointer;
+}
+.cl-excl-anchor:hover { text-decoration: underline; }
+.cl-excl-anchor:focus-visible { outline: 2px solid var(--mc-primary); outline-offset: 2px; border-radius: 6px; }
+.cl-body.is-pending { opacity: .6; transition: opacity .12s ease; }
+
+/* 업종 일반 비교에서 뺀 특정 가맹점·조건부 혜택 */
+.cl-specific { margin-top: 12px; border: 1px solid var(--mc-border); border-radius: 14px; background: var(--mc-bg); }
+.cl-specific summary { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; min-height: 48px; padding: 10px 12px; cursor: pointer; font-size: .8rem; font-weight: 800; color: var(--mc-text); list-style: none; }
+.cl-specific summary::-webkit-details-marker { display: none; }
+.cl-specific summary::before { content: "＋" / ""; display: inline-block; width: 1em; text-align: center; font-weight: 800; color: var(--mc-muted); }
+.cl-specific[open] summary::before { content: "−" / ""; }
+.cl-specific summary small { font-size: .72rem; font-weight: 600; color: var(--mc-muted); }
+.cl-specific summary:focus-visible { outline: 2px solid var(--mc-primary); outline-offset: -2px; border-radius: 14px; }
+.cl-specific .cl-rows { padding: 0 10px 10px; }
+.cl-specific-more { margin: 0; padding: 0 12px 10px; font-size: .72rem; color: var(--mc-muted); }
 
 /* ---------- 월 소비 조합 ---------- */
 .cl-mix-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -190,3 +223,6 @@ a.mc-ad-copy:hover { color: var(--mc-primary); }
   .cl-row .mc-art { width: 54px; }
   .cl-row-b { min-width: 76px; }
 }
+
+/* ---------- 계산기 메뉴 아이콘: 별빛(sparkle) ---------- */
+.mc-tabbar a[aria-current="page"] .sparkle-star { fill: currentColor; }
