@@ -1,6 +1,7 @@
-// Mr. Travel — 혜택(index.html) · 여행지(places.html) · 여행준비(prep.html)
-// 데이터: travel/benefits.json(배포 때 tools/travel/benefits.py가 Mr. Cards 데이터에서 생성),
-//         travel/places.json(여행지 정보, 직접 수정), travel/world.json(지도, tools/travel/world.mjs),
+// Mr. Travel — 여행지(index.html) · 여행준비(prep.html)
+// 카드 혜택은 Mr. Cards(paymorevent)로 보냅니다. 여기서는 여행지 카드 혜택 미리보기만 씁니다.
+// 데이터: travel/places.json(여행지 정보, 직접 수정), travel/world.json(지도, tools/travel/world.mjs),
+//         travel/benefits.json(배포 때 tools/travel/benefits.py가 Mr. Cards 데이터에서 생성 — 여행지 상세의 카드 혜택 미리보기),
 //         travel/prep.json(여행준비, 배포 때 tools/travel/prep.py가 생성)
 (() => {
   const page = document.body.dataset.page;
@@ -10,6 +11,17 @@
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
   };
+  // 첫 화면 안내: 없어진 카드 혜택 화면이 Mr. Cards로 옮겨졌다는 한 줄.
+  // 닫으면 다시 보이지 않고, 기간(NOTICE_UNTIL)이 지나면 코드를 고치지 않아도 사라집니다.
+  const NOTICE_UNTIL = '2027-03-06';
+  const notice = document.getElementById('tv-notice');
+  if (notice && !store.get('mrtravel.notice.cards') && new Date() <= new Date(NOTICE_UNTIL + 'T23:59:59')) notice.hidden = false;
+  document.getElementById('tv-notice-x')?.addEventListener('click', () => {
+    store.set('mrtravel.notice.cards', '1');
+    notice.hidden = true;
+    const h1 = document.querySelector('main h1');
+    if (h1) { h1.tabIndex = -1; h1.focus(); }  // 닫은 뒤 포커스가 사라지지 않게 제목으로
+  });
   const kst = new Date(Date.now() + 9 * 3600e3);
   const TODAY = kst.toISOString().slice(0, 10);
   const MONTH = kst.getUTCMonth(); // 0~11
@@ -40,175 +52,6 @@
     const [a, tone] = ISSUER[name] || [name.slice(0, 2), 1];
     return `<span class="tile" data-tone="${tone}" data-len="${Math.min(a.length, 4)}" aria-hidden="true">${esc(a)}</span>`;
   };
-  // 지역 묶음 코드 (benefits.py와 같음)
-  const GROUP_LABEL = { EU: ['🇪🇺', '유럽 여러 나라'], SEA: ['🌏', '동남아 여러 나라'], APAC: ['🌏', '아시아·태평양'], EG: ['🇪🇬', '이집트'] };
-
-  // ======================= 혜택 =======================
-  async function benefitsPage() {
-    const [data, pdata] = await Promise.all([MS.getJSON('benefits.json'), MS.getJSON('places.json').catch(() => ({ places: [], groups: {} }))]);
-    const P = Object.fromEntries(pdata.places.map((p) => [p.id, p]));
-    const groups = pdata.groups || {};
-    const placeLabel = (c) => (P[c] ? [P[c].flag, P[c].name] : GROUP_LABEL[c] || ['🌐', c]);
-    // 나라 X를 고르면 그 나라가 속한 지역 묶음(EU 등) 혜택도 함께 보여 줌
-    const inPlace = (e, c) => e.places.includes(c) || e.places.some((g) => (groups[g] || []).includes(c)) ||
-      (groups[c] || []).some((m) => e.places.includes(m));
-
-    const state = { tab: 'common', kind: 'all', issuer: 'all', place: 'all', ctype: 'all', q: '' };
-    const fromHash = () => {
-      const h = decodeURIComponent(location.hash.slice(1));
-      if (h.startsWith('place')) { state.tab = 'place'; state.place = h.split('-')[1] || 'all'; }
-      else if (h === 'cards') state.tab = 'cards';
-      else if (h === 'common') state.tab = 'common';
-    };
-    fromHash();
-
-    const hay = (e) => [e.title, e.text, e.issuer, e.kind, e.brand, ...e.places.map((c) => placeLabel(c)[1])].join(' ').toLowerCase();
-    const cardHay = (c) => [c.name, c.issuer, c.type, c.fee, ...(c.brands || []), c.pay ? '해외결제 수수료 면제' : '', c.atm ? 'atm 인출' : '', c.lounge ? '라운지' : ''].join(' ').toLowerCase();
-    const matches = (text) => state.q.split(/\s+/).filter(Boolean).every((t) => text.includes(t));
-    const qEvents = () => data.events.filter((e) => matches(hay(e)));
-    const qCards = () => data.cards.filter((c) => matches(cardHay(c)));
-
-    const countBy = (list, f) => list.reduce((m, x) => { for (const k of [].concat(f(x))) m[k] = (m[k] || 0) + 1; return m; }, {});
-    // 필터 줄마다 왼쪽에 이름(종류·카드사·나라)을 붙여 줄끼리 헷갈리지 않게 (Mr. Cards와 같은 모양)
-    const FNAME = {kind: '종류', issuer: '카드사', place: '나라', ctype: '종류'};
-    const chips = (name, items, current) => `<div class="tv-frow"><span class="tv-flabel" aria-hidden="true">${FNAME[name] || ''}</span><div class="tv-chiprow" data-f="${name}" role="group" aria-label="${FNAME[name] || ''}">${items.map(([v, label, n]) =>
-      `<button type="button" class="tv-chip" data-v="${esc(v)}" aria-pressed="${v === current}">${label}${n != null ? `<span>${n}</span>` : ''}</button>`).join('')}</div></div>`;
-    // 제목 앞 [카드사x제휴처] 꼬리표는 아래 태그와 겹치니 떼고, 제목을 되풀이하는 설명은 숨김
-    // "[NH농협카드x트립닷컴] 결제 시…" → "트립닷컴 결제 시…" (카드사·브랜드 이름은 태그에 있으니 빼고 제휴처만 남김)
-    const cleanTitle = (t) => {
-      const m = /^\s*\[([^\]]{1,30})\]\s*(.+)$/.exec(t);
-      if (!m) return t;
-      const keep = m[1].split(/\s*[x×X&+]\s*/).filter((w) => w && !/카드|card|visa|master|비자|마스터|유니온|jcb|amex/i.test(w));
-      return (keep.length ? keep.join('·') + ' ' : '') + m[2];
-    };
-
-    function render() {
-      const evs = qEvents(), common = evs.filter((e) => !e.places.length), placed = evs.filter((e) => e.places.length);
-      const cards = qCards();
-      const tabs = [['common', '공통', common.length], ['place', '나라별', placed.length], ['cards', '트래블카드', cards.length]];
-      $('tabs').innerHTML = tabs.map(([id, label, n]) =>
-        `<button type="button" role="tab" data-id="${id}" aria-selected="${id === state.tab}">${label}<span>${n}</span></button>`).join('');
-
-      let filters = '', body = '', head = '';
-      if (state.tab === 'common') {
-        const kinds = countBy(common, (e) => e.kind), iss = countBy(common, (e) => e.issuer);
-        filters = chips('kind', [['all', '전체', common.length], ...Object.entries(kinds).sort((a, b) => b[1] - a[1]).map(([k, n]) => [k, k, n])], state.kind) +
-          chips('issuer', [['all', '모든 카드사', null], ...Object.entries(iss).sort((a, b) => b[1] - a[1]).map(([k, n]) => [k, (ISSUER[k] || [k])[0], n])], state.issuer);
-        const list = common.filter((e) => (state.kind === 'all' || e.kind === state.kind) && (state.issuer === 'all' || e.issuer === state.issuer));
-        head = `<div class="wl-block-head">나라 구분 없는 혜택 · 마감 임박 순<span>${list.length}건</span></div>`;
-        body = rows(list, 'common', 15);
-      } else if (state.tab === 'place') {
-        const counts = {};
-        for (const e of placed) for (const c of e.places) counts[c] = 0;
-        for (const c of Object.keys(counts)) counts[c] = placed.filter((e) => inPlace(e, c)).length;
-        const order = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-        if (state.place !== 'all' && !counts[state.place] && !placed.some((e) => inPlace(e, state.place))) state.place = 'all';
-        filters = chips('place', [['all', '전체', placed.length], ...order.map(([c, n]) => { const [f, nm] = placeLabel(c); return [c, `${f} ${esc(nm)}`, n]; })], state.place);
-        if (state.place === 'all') {
-          // 나라마다 묶어서 (여러 나라에 걸치면 첫 나라)
-          body = order.map(([c]) => {
-            const list = placed.filter((e) => e.places[0] === c);
-            if (!list.length) return '';
-            const [f, nm] = placeLabel(c);
-            return `<section class="wl-block"><div class="wl-block-head">${f} ${esc(nm)}<span>${list.length}건</span></div>${rows(list, 'p-' + c, 3, c)}</section>`;
-          }).join('');
-        } else {
-          const list = placed.filter((e) => inPlace(e, state.place));
-          const [f, nm] = placeLabel(state.place);
-          const link = P[state.place] ? ` · <a href="places.html#${state.place}">여행지 정보 →</a>` : '';
-          head = `<div class="wl-block-head">${f} ${esc(nm)}<span>${list.length}건</span>${link}</div>`;
-          body = rows(list, 'place', 15, state.place);
-        }
-      } else {
-        const types = countBy(cards, (c) => c.type);
-        filters = chips('ctype', [['all', '전체', cards.length], ...['체크', '신용', '선불'].filter((t) => types[t]).map((t) => [t, t + '카드', types[t]])], state.ctype);
-        const list = cards.filter((c) => state.ctype === 'all' || c.type === state.ctype);
-        head = `<div class="wl-block-head">카드사별 트래블카드 · 해외 결제·인출 수수료와 라운지<span>${list.length}종</span></div>`;
-        body = cardRows(list);
-      }
-      $('filters').innerHTML = filters;
-      $('list').innerHTML = head + (body || '<div class="wl-rows"><p class="wl-empty">조건에 맞는 혜택이 없습니다.</p></div>');
-    }
-
-    // 목록은 처음 n건만(나라별 묶음은 3건) 보여 주고 '더 보기'. 카드사 원문 요약 문장은 길고 제목과 겹쳐서 목록에는 안 씀
-    const more = {};
-    function rows(list, key, n, here = '') {
-      if (!list.length) return '';
-      const shown = more[key] ? list : list.slice(0, n);
-      const rest = list.length - shown.length;
-      return `<div class="wl-rows">${shown.map((e) => {
-        const tags = [`<span class="k">${esc(e.kind)}</span>`];
-        if (e.brand) tags.push(`<span>${esc(e.brand)}</span>`);
-        for (const c of e.places) { if (c === here) continue; const [f, nm] = placeLabel(c); tags.push(`<span>${f} ${esc(nm)}</span>`); } // 묶음 나라는 머리에 있으니 빼고
-        if (e.check) tags.push('<span class="warn">조건 확인 필요</span>');
-        const soon = realEnd(e.end) && (Date.parse(e.end) - Date.parse(TODAY)) / 864e5 <= 14;
-        return `<article class="wl-row tv-ev">
-          ${issuerTile(e.issuer)}
-          <div class="tv-ev-body">
-            <a class="tv-ev-title" href="../paymorevent/events/${encodeURIComponent(e.id)}/">${esc(cleanTitle(e.title))}</a>
-            <div class="tv-tags"><span class="iss">${esc(e.issuer)}</span>${tags.join('')}</div>
-          </div>
-          <div class="tv-ev-side">
-            <b class="dd${soon ? ' soon' : ''}">${dday(e.end)}</b>
-            <small>${realEnd(e.end) ? '~' + ymd(e.end) : ''}</small>
-            ${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">공식 ↗</a>` : ''}
-          </div>
-        </article>`;
-      }).join('')}</div>${rest > 0 ? `<button type="button" class="tv-more" data-more="${esc(key)}">${rest}건 더 보기</button>` : more[key] && list.length > n ? `<button type="button" class="tv-more" data-more="${esc(key)}">접기</button>` : ''}`;
-    }
-
-    function cardRows(list) {
-      if (!list.length) return '';
-      const byIssuer = {};
-      for (const c of list) (byIssuer[c.issuer] = byIssuer[c.issuer] || []).push(c);
-      return Object.entries(byIssuer).map(([iss, cs]) => `<section class="wl-block"><div class="wl-block-head">${esc(iss)}<span>${cs.length}종</span></div><div class="wl-rows">${cs.map((c) => {
-        const perks = [
-          [c.pay, '해외결제 수수료 면제'], [c.atm, 'ATM 인출 수수료 면제'], [c.lounge, '공항 라운지'],
-          [c.back, c.back ? `해외 최대 ${c.back}%` : ''],
-        ].filter(([on]) => on).map(([, t]) => `<span class="on">${t}</span>`);
-        if (!c.pay) perks.push('<span class="off">결제 수수료 면제 없음</span>');
-        return `<article class="wl-row tv-card">
-          ${issuerTile(c.issuer)}
-          <div class="tv-ev-body">
-            <a class="tv-ev-title" href="../paymorevent/cards/${encodeURIComponent(c.id)}/">${esc(c.name)}</a>
-            <div class="tv-sub2">${esc(c.type)}카드${c.brands?.length ? ' · ' + esc(c.brands.join('/')) : ''} · ${esc(c.fee || '-')}</div>
-            <div class="tv-perks">${perks.join('')}</div>
-          </div>
-          <div class="tv-ev-side">${c.url ? `<a href="${esc(c.url)}" target="_blank" rel="noopener">공식 ↗</a>` : ''}</div>
-        </article>`;
-      }).join('')}</div></section>`).join('');
-    }
-
-    $('sub').textContent = `혜택 ${data.events.length}건 · 트래블카드 ${data.cards.length}종 · ${ymd(data.checked)} 확인`;
-    $('foot').innerHTML = `카드사 공식 안내 ${ymd(data.built)} 기준 · 대상 카드·한도·응모는 <b>공식 ↗</b>에서 확인`;
-
-    $('tabs').addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-id]');
-      if (!b) return;
-      state.tab = b.dataset.id;
-      history.replaceState(null, '', '#' + (state.tab === 'place' && state.place !== 'all' ? 'place-' + state.place : state.tab));
-      render();
-    });
-    $('list').addEventListener('click', (e) => {
-      const m = e.target.closest('[data-more]');
-      if (!m) return;
-      more[m.dataset.more] = !more[m.dataset.more];
-      render();
-    });
-    $('filters').addEventListener('click', (e) => {
-      const b = e.target.closest('button[data-v]');
-      if (!b) return;
-      const f = b.closest('[data-f]').dataset.f;
-      state[f] = b.dataset.v;
-      if (f === 'place') history.replaceState(null, '', '#' + (state.place === 'all' ? 'place' : 'place-' + state.place));
-      render();
-    });
-    let t;
-    $('q').addEventListener('input', (e) => { clearTimeout(t); t = setTimeout(() => { state.q = e.target.value.trim().toLowerCase(); render(); }, 120); });
-    window.addEventListener('hashchange', () => { fromHash(); render(); });
-    render();
-  }
-
   // ======================= 여행지 =======================
   async function placesPage() {
     const [pdata, world, bdata] = await Promise.all([
@@ -315,7 +158,7 @@
     const seasonCells = (s, big) => s.map((v, i) => `<span class="m s${v}${i === MONTH ? ' now' : ''}" title="${i + 1}월 ${SEASON[v]}">${big ? `<b>${i + 1}</b>` : ''}</span>`).join('');
     function detail() {
       const p = byId[sel];
-      const bn = benefitsOf(p.id);
+      const bn = benefitsOf(p.id).filter((e) => { const end = realEnd(e.end); return !end || end >= TODAY; });
       const shapeKey = p.id === 'HI' ? null : p.id;
       $('shape').setAttribute('d', (shapeKey && world.shapes[shapeKey]) || '');
       for (const g of pins) g.classList.toggle('on', g.dataset.id === sel);
@@ -344,12 +187,15 @@
             <div class="v">${won(p.hotel[0])} ~ ${won(p.hotel[1])}원</div>${bar(p.hotel[0], p.hotel[1], 300)}
             <div class="scale"><span>0</span><span>150만</span><span>300만원+</span></div></div>
         </div>
+        <a class="tv-bn${bn.length ? '' : ' is-none'}" href="../paymorevent/#events">
+          <span class="tv-bn-t"><strong>${bn.length ? `${esc(p.name)}에서 쓸 카드 혜택 ${bn.length}건` : `${esc(p.name)} 전용 카드 혜택은 지금 없어요`}</strong><small>${bn.length ? 'Mr. Cards 전체 목록으로 이동해요' : '해외 공통 혜택은 Mr. Cards에 있어요'}</small></span>
+          <b>${bn.length ? '보기' : '전체 보기'} <span aria-hidden="true">↗</span></b>
+        </a>
         <dl class="tv-facts"><div><dt>입국</dt><dd>${esc(p.entry)}${untilTag(p)}</dd></div>
           ${p.apply && p.apply.length ? `<div><dt>출발 전</dt><dd class="tv-apply">${p.apply.map((a) => `<a href="${esc(a.u)}" target="_blank" rel="noopener"><b>${esc(a.t)} ↗</b><small>${esc(a.d)}</small></a>`).join('')}</dd></div>` : ''}
         </dl>
         ${p.entryChecked || entryChecked ? `<p class="tv-src">입국 조건 ${ymd(p.entryChecked || entryChecked)} 확인${p.apply && p.apply.length ? ' · 링크는 정부 공식 사이트' : ''}</p>` : ''}
-        <a class="tv-bn" href="./#place-${p.id}"><span>${p.flag} ${esc(p.name)} 카드 혜택</span><b>${bn.length}건 보기 →</b></a>
-        ${bn.length ? `<ul class="tv-bn-list">${bn.slice(0, 3).map((e) => `<li><span>${esc((ISSUER[e.issuer] || [e.issuer])[0])}</span>${esc(e.title)}</li>`).join('')}</ul>` : ''}`;
+`;
       [...$('chips').children].forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.id === sel)));
       [...$('months').querySelectorAll('.tv-mrow')].forEach((r) => r.setAttribute('aria-current', String(r.dataset.id === sel)));
     }
@@ -542,10 +388,10 @@
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }
 
-  const run = { benefits: benefitsPage, places: placesPage, prep: prepPage }[page];
+  const run = { places: placesPage, prep: prepPage }[page];
   if (run) run().catch((err) => {
     console.error(err);
-    const box = $('list') || $('map') || $('prep');
+    const box = $('map') || $('prep');
     if (box) box.innerHTML = '<div class="wl-rows"><p class="wl-empty">불러오지 못했습니다. 새로고침해 주세요.</p></div>';
   });
 })();
