@@ -9,6 +9,7 @@
 .nav li.nav-div { padding-left: 28px; border-left: 1px solid var(--color-border); }
 .nav a.nav-out { color: var(--color-muted); white-space: nowrap; }
 .nav a.nav-out span { font-size: .82em; }
+.tabbar a.tab-out span { white-space: nowrap; }
 .tabbar a.tab-out i { font-style: normal; font-size: .8em; margin-left: 1px; }
 /* 없어진 카드 혜택 화면 안내(한 줄, 닫으면 기억) */
 .tv-notice {
