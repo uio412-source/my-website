@@ -2,9 +2,23 @@
 
 .tv section { padding: 0; }
 .tv-tabs { margin-bottom: 12px; }
-/* 헤더 '카드 혜택'은 다른 사이트(Mr. Cards)로 나가는 링크라 화살표만 작게 달아 둡니다 */
-.nav a.nav-ext { white-space: nowrap; }
-.nav a.nav-ext span { font-size: .78em; }
+/* 헤더·탭바의 '카드 혜택'은 Mr. Cards로 나가는 링크: 구분선으로 나누고 한 단계 약하게, ↗로 표시 */
+.nav li.nav-div { padding-left: 28px; border-left: 1px solid var(--color-border); }
+.nav a.nav-out { color: var(--color-muted); white-space: nowrap; }
+.nav a.nav-out span { font-size: .82em; }
+.tabbar a.tab-out i { font-style: normal; font-size: .8em; margin-left: 1px; }
+/* 없어진 카드 혜택 화면 안내(한 줄, 닫으면 기억) */
+.tv-notice {
+  display: flex; align-items: center; gap: 6px; margin: 0 0 14px; padding: 9px 12px; border-radius: 10px;
+  font-size: .8rem; color: var(--color-text); background: var(--color-bg-alt);
+}
+.tv-notice[hidden] { display: none; }
+.tv-notice a { color: var(--color-primary); font-weight: 700; text-decoration: none; }
+.tv-notice button {
+  margin-left: auto; padding: 2px 6px; border: 0; border-radius: 6px; background: none;
+  color: var(--color-muted); font: inherit; font-size: 1rem; line-height: 1; cursor: pointer;
+}
+@media (hover: hover) { .tv-notice button:hover { background: var(--color-bg); } }
 
 /* 성수기(진한 핑크) · 보통(보라) · 비수기(파랑) */
 .s2 { --s: var(--lv-high); }
@@ -162,15 +176,16 @@
 .tv-apply a:hover b { text-decoration: underline; }
 .tv-apply small { font-size: .74rem; color: var(--color-muted); }
 .tv-src { margin: 0 0 14px 56px; font-size: .68rem; color: var(--color-muted); }
+/* 여행지 상세 → Mr. Cards 카드 혜택 한 줄(시세 아래, 입국 조건 위) */
 .tv-bn {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 11px 14px; border-radius: 12px;
-  text-decoration: none; color: var(--color-text); font-size: .86rem; font-weight: 700;
+  display: flex; justify-content: space-between; align-items: center; gap: 10px; margin: 2px 0 14px; padding: 11px 13px;
+  border-radius: 12px; text-decoration: none; color: var(--color-text);
   background: color-mix(in srgb, var(--color-primary) 8%, var(--color-bg)); border: 1px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
 }
-.tv-bn b { color: var(--color-primary); white-space: nowrap; }
-.tv-bn-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: .78rem; }
-.tv-bn-list li { display: flex; gap: 6px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--color-muted); }
-.tv-bn-list li span { flex-shrink: 0; font-weight: 800; color: var(--color-text); }
+.tv-bn-t { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.tv-bn strong { font-size: .86rem; font-weight: 800; line-height: 1.35; }
+.tv-bn small { font-size: .74rem; font-weight: 600; color: var(--color-muted); }
+.tv-bn b { flex-shrink: 0; font-size: .78rem; color: var(--color-primary); white-space: nowrap; }
 
 .tv-off { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0 0 10px; font-size: .76rem; }
 .tv-off b { color: var(--color-down); margin-right: 2px; }
