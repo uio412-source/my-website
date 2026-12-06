@@ -1,0 +1,193 @@
+{
+ "type": "card-terms",
+ "issuer": "BC카드",
+ "collectedAt": "2026-12-07",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "bc-102095",
+   "queueKey": "bc-102095",
+   "name": "밥바라밥 페이북머니 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=102095&mbkNo=050",
+   "termsUrl": "https://www.bccard.com/down/individual/customer/102095.pdf",
+   "docDate": "2026-04-29",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일부터 말일(매출 승인일)까지 국내 가맹점 이용금액, 전월 20만원 이상이면 당월 1일부터 말일까지 적용",
+   "spendExclusions": [
+    "종일카페·점심식사·저녁간식 카테고리 적립 대상 매출",
+    "제수수료·이자",
+    "국세",
+    "지방세",
+    "관세",
+    "건강보험",
+    "국민연금",
+    "고용보험",
+    "산재보험",
+    "장애인고용부담금",
+    "상하수도·도시가스",
+    "아파트관리비",
+    "초·중·고등학교 학교납입금",
+    "대학등록금",
+    "상품권 구매 및 충전"
+   ],
+   "benefitExclusions": [
+    "페이북 머니 적립 제외 항목(국세·지방세·공과금 등)"
+   ],
+   "benefits": [
+    {
+     "group": "밥바라밥",
+     "label": "종일카페",
+     "place": "스타벅스·커피빈·투썸플레이스·이디야커피·폴바셋",
+     "value": "8%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 2000
+      },
+      {
+       "spend": 400000,
+       "cap": 3000
+      },
+      {
+       "spend": 600000,
+       "cap": 4000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "월 통합 적립한도",
+     "conditions": [
+      "중복 해당 시 가장 낮은 8%만 적용"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 400000,
+       "cap": 15000
+      },
+      {
+       "spend": 600000,
+       "cap": 20000
+      }
+     ]
+    },
+    {
+     "group": "밥바라밥",
+     "label": "점심식사",
+     "place": "전국 음식점 업종(오전 11시~오후 2시 결제)",
+     "value": "8%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 6000
+      },
+      {
+       "spend": 600000,
+       "cap": 8000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "월 통합 적립한도",
+     "conditions": [
+      "시간대 중복 시 카테고리 중 가장 낮은 8% 적용"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 400000,
+       "cap": 15000
+      },
+      {
+       "spend": 600000,
+       "cap": 20000
+      }
+     ]
+    },
+    {
+     "group": "밥바라밥",
+     "label": "저녁간식",
+     "place": "편의점(CU·GS25·이마트24·세븐일레븐)·배달(배달의민족·요기요·쿠팡이츠)·베이커리·버거·온라인 간편결제(오후 5시~오후 9시)",
+     "value": "8%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 4000
+      },
+      {
+       "spend": 400000,
+       "cap": 6000
+      },
+      {
+       "spend": 600000,
+       "cap": 8000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "월 통합 적립한도",
+     "conditions": [
+      "백화점·쇼핑몰·할인점 내 매장 및 입점매장 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 400000,
+       "cap": 15000
+      },
+      {
+       "spend": 600000,
+       "cap": 20000
+      }
+     ]
+    },
+    {
+     "group": "밥바라밥",
+     "label": "기본",
+     "place": "국내 가맹점 이용금액 전체",
+     "value": "0.1%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "conditions": [
+      "전월실적 조건 및 적립 한도 없음",
+      "KT그룹희망나눔단을 통해 취약계층 생필품 지원"
+     ]
+    }
+   ]
+  }
+ ]
+}

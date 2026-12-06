@@ -1,0 +1,242 @@
+{
+ "type": "card-terms",
+ "issuer": "롯데카드",
+ "collectedAt": "2026-12-07",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "lotte-P13846-A13846",
+   "queueKey": "lotte-P13846-A13846",
+   "name": "LOCA 100 Life",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13846-A13846",
+   "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P13846-A13846.pdf",
+   "docDate": "2024-11-13",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    },
+    {
+     "brand": "American Express",
+     "amount": 20000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "American Express",
+    "국내전용"
+   ],
+   "minimumSpend": 750000,
+   "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "주유",
+     "place": "주유소(LPG 충전소 제외)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 750000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "지난달 75만원 이상 · 월 1만원",
+     "conditions": [
+      "본인·가족카드 할인한도 합산(이월 없음)"
+     ]
+    },
+    {
+     "label": "보험료",
+     "place": "보험료 자동납부(간편결제 제외)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 750000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "지난달 75만원 이상 · 월 1만원",
+     "conditions": [
+      "카드로 자동이체 연결된 보험료만",
+      "본인·가족카드 할인한도 합산(이월 없음)"
+     ]
+    },
+    {
+     "label": "이동통신",
+     "place": "SKT·KT·LG U+ 이동통신요금 자동납부",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 750000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "지난달 75만원 이상 · 월 5천원",
+     "conditions": [
+      "결합상품·알뜰폰 제외",
+      "본인·가족카드 할인한도 합산(이월 없음)"
+     ]
+    },
+    {
+     "label": "병원·약국",
+     "place": "병원·약국 업종(산후조리원·요양병원 등 제외)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 750000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "지난달 75만원 이상 · 월 5천원",
+     "conditions": [
+      "본인·가족카드 할인한도 합산(이월 없음)"
+     ]
+    },
+    {
+     "label": "자동차보험료",
+     "place": "손해보험 업종 건당 30만원 이상 결제",
+     "value": "30,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "limits": "연 1회",
+     "conditions": [
+      "첫해 실적 무관, 이후 지난해 600만원 이상"
+     ]
+    },
+    {
+     "label": "무이자 할부",
+     "place": "국내 가맹점",
+     "value": "2~3개월 무이자",
+     "valueType": "제공",
+     "minimumSpend": 0
+    },
+    {
+     "group": null,
+     "label": "생활업종 기본",
+     "place": "주유·보험료·이동통신·병원·약국",
+     "value": "0.5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "지난달 실적 75만원 미만 시 · 5%와 같은 한도",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "신규 발급 혜택",
+     "place": "주유·보험료·이동통신·병원·약국",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "카드발급일~다음 달 말일 실적 무관 · 한도 동일",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "L.POINT 적립",
+     "place": "전 가맹점",
+     "value": "미제공",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "L.POINT 적립 미제공",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "생활업종 기본",
+     "place": "주유·보험료·이동통신·병원·약국",
+     "value": "0.5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "지난달 실적 75만원 미만 시 · 5%와 같은 한도",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "신규 발급 혜택",
+     "place": "주유·보험료·이동통신·병원·약국",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "카드발급일~다음 달 말일 실적 무관 · 한도 동일",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "L.POINT 적립",
+     "place": "전 가맹점",
+     "value": "미제공",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "L.POINT 적립 미제공",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "생활업종 기본",
+     "place": "주유·보험료·이동통신·병원·약국",
+     "value": "0.5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "지난달 실적 75만원 미만 시 · 5%와 같은 한도",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "신규 발급 혜택",
+     "place": "주유·보험료·이동통신·병원·약국",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "카드발급일~다음 달 말일 실적 무관 · 한도 동일",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "L.POINT 적립",
+     "place": "전 가맹점",
+     "value": "미제공",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "L.POINT 적립 미제공",
+     "conditions": []
+    }
+   ]
+  }
+ ]
+}
