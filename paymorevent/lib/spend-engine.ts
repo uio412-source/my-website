@@ -1,7 +1,19 @@
 // 실전 결제 계산기·월 소비 카드 조합 추천에 쓰는 계산 엔진.
-// 카드 목록(card-list.json)의 구조화된 혜택(rewardRates)·혜택 표(benefits)·배분 계획(spendingPlans)에서
-// '업종별 요율 + 월 한도 + 전월실적 조건'을 뽑아, 결제 금액·월 소비 배분에 대한 예상 혜택(원)을 계산합니다.
-// 모든 값은 카드사 원문을 자동으로 분류한 추정치이며, 화면에서는 '예상'으로 표시합니다.
+//
+// 원칙(2026-12-05 Ahn 지적 반영):
+// 1) 계산 근거는 검증된 배분 계획(spendingPlans.verified)과 영역 요율(rewardRates.verified)뿐입니다.
+//    혜택 표(benefits)의 원문을 정규식으로 긁어 혜택 금액에 더하지 않습니다.
+//    benefits 는 배분 계획 규칙의 '적용 조건'(시간대·일 회수)을 확인하는 데만 읽습니다.
+// 2) 한도(cap)가 비었거나 미상인 규칙은 무제한으로 합산하지 않습니다.
+//    - 원문에 '한도 없음'이 확인된 규칙만 무제한으로 계산하고,
+//    - 실적 구간 상한(maxSpend)이 있으면 그 금액 × 요율을 한도로 씁니다.
+//    - 둘 다 없으면 계산에서 뺍니다.
+// 3) 실적 구간 한도는 그 구간에서만 씁니다(A9). 단건 결제는 카드의 가장 낮은 실적 구간을 가정하고,
+//    월 조합은 그 카드에 배분한 금액이 속한 구간을 씁니다.
+// 4) 전용 가맹점·브랜드 혜택과 시간대·일 회수 조건 혜택은 업종 일반 비교에서 분리합니다.
+//    (삼성라이온즈 입장권, 라온즈파크 식음매장, 오전 5~9시 음식점 50% 등이 일반 업종 상단을 차지하지 않게)
+// 5) '건당 N원 이상'은 최소 결제 조건이지 건당 한도가 아닙니다(A15).
+// 모든 값은 카드사 원문을 정리한 추정치이며, 화면에서는 '예상'으로 표시합니다.
 import type {Card, RewardRate} from './catalog-types';
 
 export type SpendCategory = 'overseas' | 'online' | 'food' | 'mart' | 'fuel' | 'transit' | 'giftcard' | 'telecom' | 'other';
@@ -23,193 +35,185 @@ export const CATEGORIES: CategoryMeta[] = [
 
 export const CATEGORY_LABEL: Record<SpendCategory, string> = Object.fromEntries(CATEGORIES.map(c => [c.id, c.label])) as Record<SpendCategory, string>;
 
-// 업종 판별 — 혜택 이름·적용처·설명에 쓰인 말로 분류합니다. 여러 업종이 함께 적힌 줄은 그 업종 모두에 해당합니다.
+// 업종 판별 — 혜택 이름(적용처)에 쓰인 말로 분류합니다. 여러 업종이 함께 적힌 줄은 그 업종 모두에 해당합니다.
 const RULES: {id: SpendCategory; re: RegExp}[] = [
   {id: 'giftcard', re: /상품권|기프트\s*카드|선불\s*카드|온누리|문화상품권|기프트콘/},
   {id: 'transit', re: /대중교통|교통|버스|지하철|택시|철도|KTX|SRT|교통\s*카드|고속버스|기차|하이패스|통행료/},
   {id: 'fuel', re: /주유|LPG|충전소|유류|휘발유|경유/},
-  {id: 'telecom', re: /통신|이동통신|휴대폰|인터넷\s*요금|구독|정기결제|렌탈|보험|공과금|관리비|전기\s*요금|가스\s*요금|수도\s*요금/},
-  {id: 'food', re: /외식|음식|식당|식음료|카페|커피|베이커리|디저트|패스트푸드|배달|푸드|주점|술집|프랜차이즈|레스토랑/},
-  {id: 'mart', re: /마트|편의점|슈퍼|할인점|백화점|SSG|이마트|홈플러스|코스트코|생활\s*잡화|잡화|드럭스토어|올리브영|생필품/},
+  {id: 'telecom', re: /통신|이동통신|휴대폰|인터넷\s*요금|자동\s*납부|구독|정기결제|렌탈|보험|공과금|관리비|전기\s*요금|가스\s*요금|수도\s*요금|OTT|멤버십/},
+  {id: 'food', re: /외식|음식|식당|식음료|식음매장|카페|커피|베이커리|디저트|패스트푸드|배달|푸드|주점|술집|프랜차이즈|레스토랑/},
+  {id: 'mart', re: /마트|편의점|슈퍼|할인점|백화점|SSG|이마트|홈플러스|코스트코|생활\s*잡화|잡화|드럭스토어|올리브영|생필품|H&B/},
   {id: 'online', re: /온라인|인터넷\s*쇼핑|쇼핑|이커머스|간편결제|앱\s*스토어|구글\s*플레이|디지털\s*콘텐츠|스트리밍|넷플릭스|유튜브|배달\s*앱|쿠팡|무신사/},
   {id: 'overseas', re: /해외|외화|글로벌|해외\s*겸용/},
 ];
-const GENERAL_ALL = /국내외|모든\s*가맹점|전\s*가맹점|가맹점\s*(?:구분|제한)\s*없|어디서나/;
+const GENERAL_ALL = /국내외|모든\s*가맹점|전\s*가맹점|가맹점\s*(?:구분|제한)\s*없|어디서나|일반\s*적격/;
+const GENERAL_DOMESTIC = /국내|일반\s*가맹점|전\s*업종|업종\s*무관/;
 // 브랜드만 적힌 혜택은 그 브랜드의 업종으로 고정 (설명의 넓은 문구에 끌려가지 않게)
 const BRAND_CATS: {re: RegExp; cat: SpendCategory}[] = [
-  {re: /CGV|롯데시네마|메가박스|씨네마|영화관/, cat: 'other'},
+  {re: /CGV|롯데시네마|메가박스|씨네마|영화관|영화/, cat: 'other'},
   {re: /스타벅스|커피빈|투썸|이디야|메가\s*커피|배달의\s*민족|요기요|쿠팡이츠|맥도날드|버거킹/, cat: 'food'},
   {re: /쿠팡|SSG|무신사|지그재그|에이블리|11번가|G마켓|옥션|알리|테무/, cat: 'online'},
   {re: /이마트|홈플러스|코스트코|GS25|CU|세븐일레븐|올리브영/, cat: 'mart'},
   {re: /넷플릭스|유튜브|티빙|웨이브|디즈니|멜론|지니뮤직/, cat: 'telecom'},
 ];
-const GENERAL_DOMESTIC = /국내|일반\s*가맹점|전\s*업종|업종\s*무관/;
 
-export type RuleScope = {all: true} | {all: false; domestic: boolean; cats: SpendCategory[]};
+/** 규칙이 적용되는 범위 — 전체 / 국내 전체 / 특정 업종. 전용 가맹점은 업종으로만 분류하고 따로 표시합니다. */
+export type RuleScope = {kind: 'all'} | {kind: 'domestic'} | {kind: 'cats'; cats: SpendCategory[]};
+
+/** 적용처 문구 하나를 업종 범위로 */
+export function scopeOf(text: string): RuleScope {
+  // 전기차·수소차 충전은 주유소도 대중교통도 아니므로 '기타'로 둡니다.
+  if (/전기차|수소차|EV\s*충전|충전요금/.test(text) && !/주유소|주유\s*할인/.test(text)) return {kind: 'cats', cats: ['other']};
+  for (const {re, cat} of BRAND_CATS) if (re.test(text)) return {kind: 'cats', cats: [cat]};
+  const cats: SpendCategory[] = [];
+  for (const {id, re} of RULES) if (re.test(text)) cats.push(id);
+  // '국내외'가 적힌 줄은 업종 없이 전체 혜택으로 봅니다(업종이 따로 적혀 있으면 그 업종).
+  if (GENERAL_ALL.test(text) && (cats.length === 0 || (cats.length === 1 && cats[0] === 'overseas'))) return {kind: 'all'};
+  if (cats.length) return {kind: 'cats', cats};
+  if (GENERAL_DOMESTIC.test(text)) return {kind: 'domestic'};
+  return {kind: 'cats', cats: ['other']};
+}
+
+/** 결제 할인·적립이 아닌 혜택(수수료 면제·바우처·라운지·연 n회 등) */
+const NON_PAYMENT = /바우처|우대\s*서비스|금융우대|라운지|발레|무료\s*(?:입장|관람|주차|이용|음료|커피|제공)|동반\s*\d|환율|수수료|면세|1\s*\+\s*1|연\s*\d+\s*회|연간\s*\d|구독\s*서비스|기프트\s*서비스|웰컴|멤버십|보험|증정|포인트\s*전환|할부|많이\s*쓰는|자동\s*맞춤|택\s*1|패키지\s*중|보너스|연말|당첨|추첨/;
+
+/** 원문에 '한도 없음'이 확인된 줄 */
+const NO_CAP_STATED = /한도\s*없음|한도\s*제한\s*없|제한\s*없음/;
+/** 시간대·요일 조건 (그때만 혜택) */
+const TIME_RANGE = /(?:(?:오전|오후)\s*)?\d{1,2}\s*시\s*[~∼-]\s*(?:(?:오전|오후)\s*)?\d{1,2}\s*시/;
+const TIME_CONDITION = /오전\s*\d+\s*시|오후\s*\d+\s*시|심야|자정|시간대|주말|평일|매주|요일|공휴일/;
+/** 1회(건당) 혜택 한도 — '건당 N원 이상'은 최소 결제 조건이라 읽지 않습니다(A15). */
+const TX_CAP = /(?:1회|건당|회당)\s*최대\s*([\d,.]+)\s*(만|천)?\s*원|(?:1회|건당|회당)\s*([\d,.]+)\s*(만|천)?\s*원\s*(?:까지|한도)/;
+/** 하루 혜택 한도('일 200원', '1일 최대 5천원') — 한 건 결제에 이 금액을 넘기지 않습니다. */
+const DAY_CAP = /일\s*(?:최대\s*)?([\d,.]+)\s*(만|천)?\s*원(?!\s*(?:이상|미만|초과))/;
+/** 전용 가맹점·브랜드·시설 (업종이 아니라 특정 가게에서만 통하는 혜택) */
+const MERCHANTS = /이마트|롯데마트|하나로마트|농협\s*하나로|홈플러스|코스트코|노브랜드|GS25|CU|세븐일레븐|스타벅스|투썸|이디야|커피빈|블루보틀|메가커피|빽다방|쿠팡|무신사|지그재그|에이블리|SSG(?:\.COM)?|G마켓|옥션|11번가|인터파크|신세계|롯데백화점|현대백화점|갤러리아|올리브영|다이소|넷플릭스|유튜브|디즈니|웨이브|티빙|왓챠|멜론|CGV|롯데시네마|메가박스|배달의민족|요기요|쿠팡이츠|에버랜드|롯데월드|서울랜드|라이온즈|이글스|라온즈파크|볼파크|팀스토어|입장권|카카오T|티맵|놀이공원/;
+
+function won(text: string, n: string | undefined, unit: string | undefined) {
+  const value = Number((n ?? '').replace(/,/g, ''));
+  if (!Number.isFinite(value) || value <= 0) return null;
+  return value * (unit === '만' ? 10000 : unit === '천' ? 1000 : 1);
+}
+
+/** '1회 최대 5천원' 같은 건당 한도 */
+function transactionCap(text: string): number | null {
+  const caps: number[] = [];
+  const m = TX_CAP.exec(text);
+  if (m) caps.push(won(text, m[1] ?? m[3], m[2] ?? m[4]) ?? 0);
+  const d = DAY_CAP.exec(text);
+  if (d) caps.push(won(text, d[1], d[2]) ?? 0);
+  const values = caps.filter(v => v > 0);
+  return values.length ? Math.min(...values) : null;
+}
 
 export type SpendRule = {
   label: string;
   scope: RuleScope;
-  /** % (정액 혜택은 100%) */
+  /** % */
   rate: number;
-  /** 월 한도(원). 없으면 null */
+  /** 월 한도(원). null = 원문에 '한도 없음'이 확인된 규칙 */
   cap: number | null;
-  /** 이 혜택의 전월실적 조건(원). 0 = 무실적, null = 확인 필요 */
+  /** 이 규칙을 쓸 수 있는 전월실적 구간. null = 구간 구분 없이 늘 쓸 수 있는 영역 요율 */
+  tier: number | null;
+  /** 한 달에 이 규칙에 쓸 수 있는 결제 금액 상한(실적 구간 상한) */
+  maxSpend: number | null;
+  /** 이 혜택의 전월실적 조건(원). 0 = 무실적 */
   minSpend: number;
-  /** true = 정액(월 N원) 혜택 */
-  fixed: boolean;
-  source: '영역 요율' | '혜택 표' | '배분 계획';
+  /** 1회(건당) 혜택 한도 — 한 건 결제에서 이 금액을 넘지 않습니다 */
+  txCap: number | null;
+  /** 전용 가맹점·브랜드 혜택 — 업종 일반 비교에서 뺍니다 */
+  specific: boolean;
+  /** 시간대·일 회수 조건 혜택 — 업종 일반 비교에서 뺍니다 */
+  conditional: boolean;
+  /** 화면에 보여 줄 조건 ('전용 가맹점', '오전 5~9시' 등) */
+  condition: string | null;
+  source: '영역 요율' | '배분 계획';
 };
 
 export type CardProfile = {
   card: Card;
+  /** 카드의 모든 규칙(전용·조건부 포함) */
   rules: SpendRule[];
+  /** 실적 구간(낮은 순). 구간이 없으면 빈 배열 */
+  tiers: {minimumSpend: number; rules: SpendRule[]}[];
   /** 카드 전체 전월실적 조건 (목록 값) */
   minimumSpend: number;
   annualFee: number | null;
-  /** 검증된 배분 계획의 '월 통합 한도' — 카드 전체 혜택 상한 (높은 실적 구간부터) */
+  /** 검증된 배분 계획의 그룹 한도 합 = 그 실적 구간의 카드 전체 월 혜택 상한 (높은 실적 구간부터) */
   planCaps: {minimumSpend: number; cap: number}[];
   /** '통합 월 5천~5만원'처럼 한도가 한 줄에 적힌 카드 전체 상한 */
   hardCap: number | null;
 };
 
-const money = (text: string | null | undefined) => {
-  if (!text) return null;
-  const m = /([\d,.]+)\s*(만|천)?\s*원/.exec(text);
-  if (!m) return null;
-  const base = Number(m[1].replace(/,/g, ''));
-  return Number.isFinite(base) ? base * (m[2] === '만' ? 10000 : m[2] === '천' ? 1000 : 1) : null;
-};
-// 범위('0.5~2%')는 낮은 쪽을 씁니다 — 기본 구간만 확실히 적용되는 경우가 많아, 높은 쪽은 과대 추정이 됩니다.
-const percent = (text: string | null | undefined) => {
-  if (!text) return null;
-  const m = /(\d+(?:\.\d+)?)\s*(?:~\s*(\d+(?:\.\d+)?))?\s*%/.exec(text);
-  if (!m) return null;
-  const low = Number(m[1]);
-  return Number.isFinite(low) ? low : null;
-};
-
-/** 결제 할인·적립이 아닌 혜택(수수료 면제·바우처·라운지·연 n회 등) */
-const NON_PAYMENT = /바우처|우대\s*서비스|금융우대|라운지|발레|무료\s*(?:입장|관람|주차|이용|음료|커피|제공)|동반\s*\d|환율|수수료|면세|1\s*\+\s*1|연\s*\d+\s*회|연간\s*\d|구독\s*서비스|기프트\s*서비스|웰컴|멤버십|보험|증정|포인트\s*전환|할부|많이\s*쓰는|자동\s*맞춤|택\s*1|패키지\s*중|보너스|연간|연말/;
-const IS_BENEFIT = /할인|적립|캐시백|환급/;
-
-/** 문구 안의 금액 전부 ('1만 5천원' → 15000) */
-function amounts(text: string) {
-  const out: {value: number; end: number}[] = [];
-  const re = /(\d[\d,]*)\s*(?:(만)\s*(\d[\d,]*)?\s*(천)?|(천))?\s*원/g;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(text))) {
-    let value = Number(m[1].replace(/,/g, ''));
-    if (m[2]) value = value * 10000 + (m[3] ? Number(m[3].replace(/,/g, '')) * (m[4] ? 1000 : 1) : 0);
-    else if (m[5]) value *= 1000;
-    out.push({value, end: m.index + m[0].length});
-  }
-  return out;
-}
-
-/** 월 한도 문구 해석. '전월실적 40만원 이상' 같은 구간 값은 빼고, 마지막(가장 높은 구간) 한도를 씁니다.
- * 예: '월 할인한도 : 3천원' → 3000 · '일 1회 최대 5천원 / 월 4회 최대 2만원' → 20000 */
-export function capOf(capText: string | null | undefined, detail: string): number | null {
-  const text = capText ?? '';
-  const list = amounts(text).filter(a => !/^\s*(?:이상|미만|이하|초과)/.test(text.slice(a.end, a.end + 6)));
-  if (list.length) return list[list.length - 1].value;
-  // 한도 칸이 구간 표만 담고 있을 때: 설명의 '최대 N원'을 씁니다.
-  const biggest = [...detail.matchAll(/최대\s*([\d,]+\s*(?:만\s*[\d,]*\s*천?|천)?\s*원)/g)].map(m => amounts(m[1])[0]?.value ?? 0).filter(v => v > 0);
-  if (biggest.length) return biggest[biggest.length - 1];
-  // '일반 월 1만원 · 우대 월 2만원'처럼 월 한도가 설명에만 있는 경우 — 낮은 쪽(일반)을 씁니다.
-  const monthly = /월\s*([\d,]+)\s*(만|천)?\s*원/.exec(detail);
-  if (monthly) {
-    const value = Number(monthly[1].replace(/,/g, '')) * (monthly[2] === '만' ? 10000 : monthly[2] === '천' ? 1000 : 1);
-    if (value > 0) return value;
-  }
-  return null;
-}
-
-/** 혜택 문구 하나를 업종 범위로 */
-export function scopeOf(text: string): RuleScope {
-  // 전기차·수소차 충전은 주유소도 대중교통도 아니므로 '기타'로 둡니다.
-  if (/전기차|수소차|EV\s*충전|충전요금/.test(text) && !/주유소|주유\s*할인/.test(text)) return {all: false, domestic: false, cats: ['other']};
-  for (const {re, cat} of BRAND_CATS) if (re.test(text)) return {all: false, domestic: false, cats: [cat]};
-  const cats: SpendCategory[] = [];
-  for (const {id, re} of RULES) if (re.test(text)) cats.push(id);
-  // '국내외'가 적힌 줄은 업종 없이 전체 혜택으로 봅니다(업종이 따로 적혀 있으면 그 업종).
-  if (GENERAL_ALL.test(text) && (cats.length === 0 || (cats.length === 1 && cats[0] === 'overseas'))) return {all: true};
-  if (cats.length) return {all: false, domestic: false, cats};
-  if (GENERAL_DOMESTIC.test(text)) return {all: false, domestic: true, cats: []};
-  return {all: false, domestic: false, cats: ['other']};
-}
-const isSpecific = (s: RuleScope) => !s.all && !s.domestic && !(s.cats.length === 1 && s.cats[0] === 'other');
-
-/** 혜택 이름(적용처)을 우선 보고, 이름만으로 모호할 때만 설명에서 업종을 보충합니다.
- * 설명에는 '전월 국내외 가맹점 실적' 같은 상투 문구가 많아, 설명의 넓은 범위는 받지 않습니다. */
-function scopeFrom(primary: string, secondary: string): RuleScope {
-  const a = scopeOf(primary);
-  if (isSpecific(a)) return a;
-  const b = scopeOf(secondary);
-  if (isSpecific(b)) return b;
-  return a;
-}
-
 export function ruleApplies(rule: SpendRule, category: SpendCategory) {
-  if (rule.scope.all) return true;
-  if (rule.scope.cats.includes(category)) return true;
-  if (rule.scope.domestic) return category !== 'overseas' && category !== 'giftcard';
-  return false;
+  if (rule.scope.kind === 'all') return true;
+  if (rule.scope.kind === 'cats') return rule.scope.cats.includes(category);
+  return category !== 'overseas' && category !== 'giftcard';
 }
 
-/** 영역 요율(rewardRates) → 규칙. 정액·입장형은 대표 피킹률과 같은 기준으로 뺍니다. */
+/** 혜택 표(benefits)에서 같은 혜택의 원문을 찾습니다 — 조건(시간대·일 회수)을 읽는 데만 씁니다. */
+function benefitText(card: Card, label: string, rate: number): string {
+  const base = label.replace(/\s*\d+(?:\.\d+)?\s*%.*$/, '').trim();
+  const benefits = card.benefits ?? [];
+  const line = (b: Card['benefits'][number]) => `${b.title} ${b.detail ?? ''}`;
+  const byBase = base ? benefits.filter(b => b.title.includes(base)) : [];
+  if (byBase.length) return byBase.map(line).join(' ');
+  // 이름이 딱 맞지 않으면 그 요율이 적힌 혜택이 하나뿐일 때만 씁니다(오분류 방지).
+  const byRate = benefits.filter(b => b.title.includes(`${rate}%`));
+  return byRate.length === 1 ? line(byRate[0]) : '';
+}
+
+/** 적용처(규칙 이름)·원문으로 전용 가맹점·시간 조건을 가려냅니다. */
+function conditionsOf(label: string, note: string, source: string) {
+  const merchant = MERCHANTS.exec(label)?.[0] ?? null;
+  const text = `${label} ${note} ${source}`;
+  const timeText = TIME_RANGE.exec(text)?.[0] ?? TIME_CONDITION.exec(text)?.[0] ?? null;
+  const tx = transactionCap(text);
+  const labels: string[] = [];
+  if (merchant) labels.push(`${merchant}에서만`);
+  if (timeText) labels.push(`${timeText.replace(/\s+/g, ' ')}에만`);
+  return {
+    specific: !!merchant,
+    // 시간대·요일은 '그때만' 통하는 조건이라 일반 업종 비교에서 뺍니다.
+    // '일 1회' 같은 회수 제한은 혜택 금액 한도(txCap)로만 걸고, 한 건 결제는 그대로 비교합니다.
+    conditional: !!timeText,
+    condition: labels.length ? labels.join(' · ') : null,
+    txCap: tx,
+  };
+}
+
+/** 영역 요율(rewardRates) → 규칙. 한도가 확인되지 않은 큰 요율은 뺍니다. */
 function fromRewardRate(rate: RewardRate, cardMin: number): SpendRule | null {
   if (!rate.verified || rate.spendUnit <= 0 || rate.unitValue <= 0) return null;
   if (NON_PAYMENT.test(rate.label)) return null;
   const pct = rate.rewardUnits * rate.unitValue / rate.spendUnit * 100;
-  if (!Number.isFinite(pct) || pct < 0) return null;
+  if (!Number.isFinite(pct) || pct <= 0 || pct > 100) return null;
   const cap = (rate.monthlyCapUnits !== undefined && rate.monthlyCapUnits !== null
     ? rate.monthlyCapUnits * rate.unitValue
-    : rate.monthlyCapValue ?? null) ?? capOf(null, rate.note ?? '');
-  const scope = scopeFrom(rate.label, rate.note ?? '');
-  // 한도를 못 찾은 큰 %·업종을 못 찾은 큰 %는 실제 청구액보다 크게 보일 수 있어 뺍니다.
-  if (cap === null && pct >= 20) return null;
-  if (cap === null && pct >= 5 && scope.all) return null;
-  if (!scope.all && !scope.domestic && scope.cats.length === 1 && scope.cats[0] === 'other' && pct > 10) return null;
+    : rate.monthlyCapValue ?? null);
+  const note = rate.note ?? '';
+  const uncapped = cap === null && NO_CAP_STATED.test(note);
+  // 한도가 없거나 미상인 규칙이 무제한으로 합산되지 않게: '한도 없음'이 확인되면 그대로,
+  // 확인되지 않았으면 2% 이하 기본 적립만 기본 혜택으로 인정합니다.
+  if (cap === null && !uncapped && pct > 2) return null;
+  const cond = conditionsOf(rate.label, note, '');
   return {
     label: rate.label,
-    scope,
+    scope: scopeOf(rate.label),
     rate: pct,
-    cap: cap ?? null,
+    cap,
+    tier: null,
+    maxSpend: null,
+    txCap: cond.txCap,
     minSpend: rate.minimumSpend ?? cardMin,
-    fixed: false,
+    specific: cond.specific,
+    conditional: cond.conditional,
+    condition: cond.condition,
     source: '영역 요율',
   };
 }
 
-/** 혜택 표 한 줄(benefits) → 규칙. 결제 할인·적립이 아닌 줄(수수료 면제·바우처·연 n회)은 뺍니다.
- * '%'가 없고 'N원 할인·적립'이면 정액(월 N원)으로 봅니다. 한도를 못 찾은 큰 %(20% 이상)는 계산에서 뺍니다. */
-function fromBenefit(b: Card['benefits'][number], cardMin: number): SpendRule | null {
-  const text = `${b.title} ${b.detail}`;
-  if (!IS_BENEFIT.test(text) || NON_PAYMENT.test(text)) return null;
-  let rate = percent(b.rate) ?? percent(b.title) ?? percent(b.detail);
-  if (rate === null) {
-    const won = /([\d,]+)\s*원\s*(?:할인|캐시백|적립|환급|결제일\s*할인)/.exec(b.detail);
-    if (!won) return null;
-    // 정액 혜택은 매달 나오는 것만 (바우처·연간 호텔/골프/패션 같은 1회성은 뺍니다)
-    if (!/월|매월|매달/.test(text)) return null;
-    const amount = Number(won[1].replace(/,/g, ''));
-    if (!(amount > 0) || amount >= 100000) return null;
-    return {label: b.title, scope: scopeOf(text), rate: 100, cap: amount, minSpend: b.minimumSpend ?? cardMin, fixed: true, source: '혜택 표'};
-  }
-  if (rate <= 0 || rate > 100) return null;
-  const cap = capOf(b.cap, b.detail);
-  // 업종은 이름 → 적용처(설명) → 전체 순서로 찾습니다. '기본할인'처럼 이름만으로는 모호한 줄을 살립니다.
-  const scope = scopeFrom(b.title, b.detail);
-  const onlyOther = !scope.all && !scope.domestic && scope.cats.length === 1 && scope.cats[0] === 'other';
-  // 한도를 못 찾은 큰 %·업종을 못 찾은 큰 %는 실제 청구액보다 크게 보일 수 있어 뺓니다.
-  if (cap === null && rate >= 20) return null;
-  if (cap === null && rate >= 5 && scope.all) return null;
-  if (onlyOther && rate > 10) return null;
-  return {label: b.title, scope, rate, cap, minSpend: b.minimumSpend ?? cardMin, fixed: false, source: '혜택 표'};
-}
-
-/** 배분 계획(spendingPlans) → 규칙 (실적 배분이 검증된 카드만). */
+/** 배분 계획(spendingPlans) → 규칙 (실적 구간별로). */
 function fromPlans(card: Card): SpendRule[] {
   const out: SpendRule[] = [];
   for (const plan of card.spendingPlans ?? []) {
@@ -217,13 +221,26 @@ function fromPlans(card: Card): SpendRule[] {
     for (const rule of plan.rules) {
       if (!(rule.ratePercent > 0) || rule.ratePercent > 100) continue;
       if (NON_PAYMENT.test(rule.label)) continue;
+      const note = rule.note ?? '';
+      const source = benefitText(card, rule.label, rule.ratePercent);
+      const cond = conditionsOf(rule.label, note, source);
+      let cap = rule.monthlyCap ?? null;
+      if (cap === null && rule.maxSpend) cap = Math.round(rule.maxSpend * rule.ratePercent / 100);
+      const uncapped = cap === null && NO_CAP_STATED.test(note);
+      // 한도 미상 규칙은 무제한으로 더하지 않습니다(계산에서 제외).
+      if (cap === null && !uncapped) continue;
       out.push({
         label: rule.label,
         scope: scopeOf(rule.label),
         rate: rule.ratePercent,
-        cap: rule.monthlyCap ?? null,
+        cap,
+        tier: plan.minimumSpend,
+        maxSpend: rule.maxSpend ?? null,
+        txCap: cond.txCap,
         minSpend: plan.minimumSpend ?? card.minimumSpend ?? 0,
-        fixed: false,
+        specific: cond.specific,
+        conditional: cond.conditional,
+        condition: cond.condition,
         source: '배분 계획',
       });
     }
@@ -231,18 +248,16 @@ function fromPlans(card: Card): SpendRule[] {
   return out;
 }
 
-/** 같은 혜택이 표·요율에 겹치면 한 번만 (같은 이름·같은 요율·같은 한도) */
+/** 같은 혜택이 여러 구간·요율에 겹치면 한 번만 (같은 이름·요율·한도·구간) */
 function dedupe(rules: SpendRule[]) {
   const seen = new Set<string>();
   return rules.filter(r => {
-    const key = `${r.label.replace(/\s+/g, '')}|${r.rate.toFixed(3)}|${r.cap ?? ''}|${r.minSpend}`;
+    const key = `${r.label.replace(/\s+/g, '')}|${r.rate.toFixed(3)}|${r.cap ?? ''}|${r.tier ?? ''}`;
     if (seen.has(key)) return false;
     seen.add(key);
     return true;
   });
 }
-
-const profileCache = new WeakMap<Card, CardProfile>();
 
 /** 검증된 배분 계획의 그룹 한도 합 = 그 실적 구간의 카드 전체 월 혜택 상한 */
 function planCaps(card: Card): {minimumSpend: number; cap: number}[] {
@@ -255,19 +270,14 @@ function planCaps(card: Card): {minimumSpend: number; cap: number}[] {
   return out.sort((a, b) => b.minimumSpend - a.minimumSpend);
 }
 
-/** 혜택 이름에 '통합 월 5천~5만원'처럼 카드 전체 한도가 적힌 경우 그 상한 */
+/** 혜택 이름에 '통합 월 5천~5만원'처럼 카드 전체 한도가 적힌 경우 그 상한 — 상한으로만 씁니다. */
 function sharedHardCap(card: Card): number | null {
-  const won = (n: string | undefined, unit: string | undefined) => {
-    const value = Number((n ?? '').replace(/,/g, ''));
-    if (!Number.isFinite(value) || value <= 0) return null;
-    return value * (unit === '만' ? 10000 : unit === '천' ? 1000 : 1);
-  };
   let best: number | null = null;
   for (const benefit of card.benefits ?? []) {
     // '통합 월 5천~5만원(10만~100만원)' — 괄호 앞의 월 한도 범위 중 높은 쪽이 카드 전체 한도
     const range = /통합\s*월\s*([\d,]+)\s*(만|천)?\s*원?\s*[~∼-]\s*([\d,]+)\s*(만|천)?\s*원/.exec(benefit.title);
     const single = range ? null : /통합\s*월\s*([\d,]+)\s*(만|천)?\s*원/.exec(benefit.title);
-    const value = range ? won(range[3], range[4]) : single ? won(single[1], single[2]) : null;
+    const value = range ? won(benefit.title, range[3], range[4]) : single ? won(benefit.title, single[1], single[2]) : null;
     if (value && (!best || value > best)) best = value;
   }
   return best;
@@ -279,42 +289,58 @@ export function planCapAt(profile: CardProfile, spend: number) {
   return tier ? tier.cap : null;
 }
 
+const profileCache = new WeakMap<Card, CardProfile>();
+
 export function cardProfile(card: Card): CardProfile {
   const cached = profileCache.get(card);
   if (cached) return cached;
   const cardMin = card.minimumSpend ?? 0;
-  const rules = dedupe([
-    ...(card.rewardRates ?? []).map(r => fromRewardRate(r, cardMin)).filter((r): r is SpendRule => !!r),
-    ...(card.benefits ?? []).map(b => fromBenefit(b, cardMin)).filter((r): r is SpendRule => !!r),
-    ...fromPlans(card),
-  ]);
-  const profile: CardProfile = {card, rules, minimumSpend: card.minimumSpend ?? 0, annualFee: card.annualFeeMin, planCaps: planCaps(card), hardCap: sharedHardCap(card)};
+  const rules = dedupe(fromPlans(card));
+  for (const rate of card.rewardRates ?? []) {
+    const rule = fromRewardRate(rate, cardMin);
+    if (rule) rules.push(rule);
+  }
+  const tierMins = [...new Set(rules.map(r => r.tier).filter((t): t is number => t !== null))].sort((a, b) => a - b);
+  const profile: CardProfile = {
+    card,
+    rules,
+    tiers: tierMins.map(minimumSpend => ({minimumSpend, rules: rules.filter(r => r.tier === minimumSpend)})),
+    minimumSpend: cardMin,
+    annualFee: card.annualFeeMin,
+    planCaps: planCaps(card),
+    hardCap: sharedHardCap(card),
+  };
   profileCache.set(card, profile);
   return profile;
 }
 
-/** 이 결제에서 가장 큰 혜택을 주는 규칙 */
-export function bestRule(profile: CardProfile, category: SpendCategory, amount: number) {
-  let best: {rule: SpendRule; benefit: number} | null = null;
-  // 검증된 계획의 가장 낮은 구간 월 통합 한도·이름에 적힌 통합 한도를 넘지 않게 합니다.
-  const cardCap = profile.planCaps.length ? Math.min(...profile.planCaps.map(p => p.cap)) : null;
-  for (const rule of profile.rules) {
-    if (!ruleApplies(rule, category)) continue;
-    const raw = rule.fixed ? Math.min(amount, rule.cap ?? amount) : amount * rule.rate / 100;
-    let benefit = rule.cap !== null ? Math.min(raw, rule.cap) : raw;
-    if (cardCap !== null) benefit = Math.min(benefit, cardCap);
-    if (profile.hardCap !== null) benefit = Math.min(benefit, profile.hardCap);
-    if (benefit <= 0) continue;
-    if (!best || benefit > best.benefit || (benefit === best.benefit && rule.rate > best.rule.rate)) best = {rule, benefit};
-  }
-  return best;
+/** 그 실적 구간에서 쓸 수 있는 규칙 (구간 구분이 없는 영역 요율 포함) */
+function rulesAtTier(profile: CardProfile, tier: number | null) {
+  return profile.rules.filter(r => r.tier === null || r.tier === tier);
 }
 
-/** 이번 달 카드에 실제로 쓰는 금액이 실적 조건을 넘는지 */
-export function meetsMinimum(profile: CardProfile, rule: SpendRule | null, cardSpend: number) {
-  const need = rule?.minSpend ?? profile.minimumSpend;
-  if (!(need > 0)) return true;
-  return cardSpend >= need;
+/** 단건 결제는 카드의 가장 낮은 실적 구간을 가정합니다 — 최고 구간 한도를 붙이지 않습니다(A9). */
+export function baseTier(profile: CardProfile): number | null {
+  return profile.tiers[0]?.minimumSpend ?? null;
+}
+
+/** 이번 달 spend 가 도달한 가장 높은 실적 구간 (없으면 null) */
+export function tierAt(profile: CardProfile, spend: number): number | null {
+  let found: number | null = null;
+  for (const tier of profile.tiers) if (spend >= tier.minimumSpend) found = tier.minimumSpend;
+  return found;
+}
+
+/** 한 건 결제에서 이 규칙이 주는 혜택 (한도·구간 상한 반영) */
+function benefitOf(rule: SpendRule, amount: number, room: number | null, single = true) {
+  let spendable = amount;
+  if (rule.maxSpend !== null) spendable = Math.min(spendable, rule.maxSpend);
+  let benefit = spendable * rule.rate / 100;
+  // 1회(건당) 한도는 한 건 결제에서만 겁니다 — 월 합계는 결제를 나눠 쓸 수 있습니다.
+  if (single && rule.txCap !== null) benefit = Math.min(benefit, rule.txCap);
+  if (rule.cap !== null) benefit = Math.min(benefit, rule.cap);
+  if (room !== null) benefit = Math.min(benefit, room);
+  return benefit > 0 ? benefit : 0;
 }
 
 export type PaymentPick = {
@@ -323,13 +349,13 @@ export type PaymentPick = {
   rate: number;
   ruleLabel: string;
   cap: number | null;
-  /** 실적 조건까지 남은 금액 (0이면 충족) */
-  spendGap: number;
+  /** 실적 조건 금액 */
   minimumSpend: number;
+  /** 전용 가맹점·조건부 혜택이면 이유 */
+  condition: string | null;
 };
 
-/** 한 건 결제: 금액·업종 → 카드별 예상 혜택 순위 */
-export function rankPayment(cards: Card[], amount: number, category: SpendCategory, limit = 40): PaymentPick[] {
+function picksFor(cards: Card[], amount: number, category: SpendCategory, general: boolean, limit = Infinity): PaymentPick[] {
   const out: PaymentPick[] = [];
   if (!(amount > 0)) return out;
   const seen = new Set<string>();
@@ -337,25 +363,55 @@ export function rankPayment(cards: Card[], amount: number, category: SpendCatego
     if (card.discontinuedAt) continue;
     const profile = cardProfile(card);
     if (!profile.rules.length) continue;
-    const best = bestRule(profile, category, amount);
+    const tier = baseTier(profile);
+    let best: {rule: SpendRule; benefit: number} | null = null;
+    for (const rule of rulesAtTier(profile, tier)) {
+      if (!ruleApplies(rule, category)) continue;
+      if (general && (rule.specific || rule.conditional)) continue;
+      if (!general && !(rule.specific || rule.conditional)) continue;
+      if (rule.minSpend > 0 && tier !== null && rule.minSpend > tier) continue;
+      const benefit = benefitOf(rule, amount, null);
+      if (benefit <= 0) continue;
+      if (!best || benefit > best.benefit || (benefit === best.benefit && rule.rate > best.rule.rate)) best = {rule, benefit};
+    }
     if (!best) continue;
-    // 같은 상품의 브랜드·디자인 변형은 한 번만 (혜택이 같은 값이면)
+    let benefit = best.benefit;
+    const cardCap = profile.planCaps.length ? Math.min(...profile.planCaps.map(p => p.cap)) : null;
+    if (cardCap !== null) benefit = Math.min(benefit, cardCap);
+    if (profile.hardCap !== null) benefit = Math.min(benefit, profile.hardCap);
+    // 같은 상품의 브랜드·디자인 변형은 한 번만
     const key = `${card.issuer}|${card.familyId ?? card.familyName ?? card.name}`;
-    const need = best.rule.minSpend > 0 ? best.rule.minSpend : profile.minimumSpend;
-    const pick: PaymentPick = {
-      profile,
-      benefit: Math.round(best.benefit),
-      rate: best.benefit / amount * 100,
-      ruleLabel: best.rule.label,
-      cap: best.rule.cap,
-      spendGap: Math.max(0, need),
-      minimumSpend: need,
-    };
     if (seen.has(key)) continue;
     seen.add(key);
-    out.push(pick);
+    const need = best.rule.minSpend > 0 ? best.rule.minSpend : profile.minimumSpend;
+    out.push({
+      profile,
+      benefit: Math.round(benefit),
+      rate: benefit / amount * 100,
+      ruleLabel: best.rule.label,
+      cap: best.rule.cap,
+      minimumSpend: need,
+      condition: best.rule.condition,
+    });
   }
   return out.sort((a, b) => b.benefit - a.benefit || b.rate - a.rate).slice(0, limit);
+}
+
+/** 한 건 결제: 금액·업종 → 카드별 예상 혜택 순위 (업종 일반 혜택만) */
+export function rankPayment(cards: Card[], amount: number, category: SpendCategory, limit = 40): PaymentPick[] {
+  return picksFor(cards, amount, category, true, limit);
+}
+
+/** 업종 일반 비교에서 뺀 전용 가맹점·조건부 혜택 — 결과에 따로 보여 줍니다. */
+export function rankExcluded(cards: Card[], amount: number, category: SpendCategory, limit = Infinity): PaymentPick[] {
+  return picksFor(cards, amount, category, false, limit);
+}
+
+/** 이번 달 카드에 실제로 쓰는 금액이 실적 조건을 넘는지 */
+export function meetsMinimum(profile: CardProfile, rule: SpendRule | null, cardSpend: number) {
+  const need = rule?.minSpend ?? profile.minimumSpend;
+  if (!(need > 0)) return true;
+  return cardSpend >= need;
 }
 
 export type CategoryMix = Record<SpendCategory, number>;
@@ -368,56 +424,60 @@ export function mixAmounts(total: number, shares: CategoryMix) {
   return out;
 }
 
+export type BenefitRow = {category: SpendCategory; amount: number; benefit: number; label: string};
+
 /**
  * 카드 한 장에 월 spend 를 mix 비중대로 쓸 때의 예상 혜택.
- * 업종마다 가장 유리한 혜택을 붙이고, 같은 혜택(한도)에 걸린 금액은 한도를 나눠 씁니다.
- * 카드 전체 전월실적을 못 채우면 실적 조건이 있는 혜택은 0으로 봅니다.
+ * - 그 spend 가 도달한 실적 구간의 규칙만 씁니다(A9).
+ * - 업종마다 혜택이 가장 큰 규칙을 붙이고, 같은 규칙(한도)에 걸린 금액은 한도를 나눠 씁니다.
+ * - 전용 가맹점·시간대·일 회수 조건 혜택은 일반 조합 계산에서 뺍니다.
+ * - 카드 전체 전월실적을 못 채우면 그 카드의 혜택은 0입니다.
  */
-export function cardMonthlyBenefit(profile: CardProfile, spend: number, mix: CategoryMix) {
-  if (!(spend > 0)) return {benefit: 0, rows: [] as {category: SpendCategory; amount: number; benefit: number; label: string}[]};
+export function cardMonthlyBenefit(profile: CardProfile, spend: number, mix: CategoryMix): {benefit: number; rows: BenefitRow[]} {
+  if (!(spend > 0)) return {benefit: 0, rows: []};
   const amounts = mixAmounts(spend, mix);
-  const gated = profile.minimumSpend > 0 && spend < profile.minimumSpend;
-  type Pair = {category: SpendCategory; rule: SpendRule; rate: number; amount: number};
-  const pairs: Pair[] = [];
-  for (const c of CATEGORIES) {
-    const amount = amounts[c.id];
-    if (!(amount > 0)) continue;
-    for (const rule of profile.rules) {
-      if (!ruleApplies(rule, c.id) || rule.rate <= 0) continue;
-      if (rule.minSpend > 0 && (gated || spend < rule.minSpend)) continue;
-      if (rule.fixed && rule.cap === null) continue;
-      pairs.push({category: c.id, rule, rate: rule.fixed ? 100 : rule.rate, amount});
-    }
+  let tier = tierAt(profile, spend);
+  if (tier === null) {
+    // 가장 낮은 구간도 못 채우면 그 구간 규칙으로 0을 계산합니다.
+    tier = baseTier(profile);
+    if (profile.minimumSpend > 0 && spend < profile.minimumSpend) return {benefit: 0, rows: []};
   }
-  // 요율이 높은 혜택부터 붙이고, 업종은 한 혜택에만 씁니다.
-  pairs.sort((a, b) => b.rate - a.rate || a.category.localeCompare(b.category));
-  const used = new Set<SpendCategory>();
+  const rules = rulesAtTier(profile, tier).filter(r => !r.specific && !r.conditional && r.rate > 0);
+  if (!rules.length) return {benefit: 0, rows: []};
   const left = new Map<SpendRule, number | null>();
-  for (const p of pairs) if (!left.has(p.rule)) left.set(p.rule, p.rule.cap);
-  const rows: {category: SpendCategory; amount: number; benefit: number; label: string}[] = [];
-  for (const p of pairs) {
-    if (used.has(p.category)) continue;
-    const room = left.get(p.rule);
-    let benefit = p.rule.fixed ? Math.min(p.amount, p.rule.cap ?? 0) : p.amount * p.rule.rate / 100;
-    if (room !== null && room !== undefined) benefit = Math.min(benefit, room);
-    if (!(benefit > 0)) continue;
-    if (room !== null && room !== undefined) left.set(p.rule, room - benefit);
-    used.add(p.category);
-    rows.push({category: p.category, amount: p.amount, benefit, label: p.rule.label});
+  for (const rule of rules) left.set(rule, rule.cap);
+  const rows: BenefitRow[] = [];
+  // 업종마다 실제 혜택이 가장 큰 규칙을 고릅니다(높은 요율이 한도에 걸려 손해인 경우 방지).
+  const order = [...CATEGORIES].sort((a, b) => (amounts[b.id] ?? 0) - (amounts[a.id] ?? 0));
+  for (const c of order) {
+    const amount = amounts[c.id] ?? 0;
+    if (!(amount > 0)) continue;
+    let best: {rule: SpendRule; benefit: number} | null = null;
+    for (const rule of rules) {
+      if (!ruleApplies(rule, c.id)) continue;
+      if (rule.minSpend > 0 && spend < rule.minSpend) continue;
+      const room = left.get(rule) ?? null;
+      const benefit = benefitOf(rule, amount, room, false);
+      if (benefit <= 0) continue;
+      if (!best || benefit > best.benefit) best = {rule, benefit};
+    }
+    if (!best) continue;
+    const room = left.get(best.rule);
+    if (room !== null && room !== undefined) left.set(best.rule, room - best.benefit);
+    rows.push({category: c.id, amount, benefit: best.benefit, label: best.rule.label});
   }
-  // 검증된 배분 계획의 월 통합 한도·이름에 적힌 통합 한도가 있으면 카드 전체 합계를 그 한도로 맞춥니다.
-  const total = rows.reduce((n, r) => n + r.benefit, 0);
+  let total = rows.reduce((n, r) => n + r.benefit, 0);
   let cap = planCapAt(profile, spend);
   if (profile.hardCap !== null) cap = cap === null ? profile.hardCap : Math.min(cap, profile.hardCap);
   if (cap !== null && total > cap && total > 0) {
     const scale = cap / total;
     for (const row of rows) row.benefit = row.benefit * scale;
-    return {benefit: cap, rows};
+    total = cap;
   }
   return {benefit: total, rows};
 }
 
-export type ComboCard = {profile: CardProfile; spend: number; benefit: number; share: number; rows: {category: SpendCategory; amount: number; benefit: number; label: string}[]};
+export type ComboCard = {profile: CardProfile; spend: number; benefit: number; share: number; rows: BenefitRow[]};
 export type Combo = {cards: ComboCard[]; total: number; benefit: number; rate: number};
 
 function comboOf(profiles: CardProfile[], total: number, mix: CategoryMix, split: number[]): Combo {

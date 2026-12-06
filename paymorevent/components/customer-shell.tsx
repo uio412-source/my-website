@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState, type MouseEvent} from 'react';
-import {BadgePercent, Calculator, CreditCard, Ticket, Wallet} from 'lucide-react';
+import {BadgePercent, CreditCard, Ticket, Wallet} from 'lucide-react';
 import {sitePath} from '@/lib/site-path';
+import {SparkleStar} from '@/components/sparkle-icon';
 
 // Mr. Stocks와 같은 틀: 위는 한 줄 헤더(로고 · 메뉴), 휴대폰은 하단 탭바
 export const SECTIONS = [
@@ -8,7 +9,7 @@ export const SECTIONS = [
   {id: 'cashback', label: '발급이벤트', short: '발급혜택', Icon: BadgePercent},
   {id: 'events', label: '카드사 이벤트', short: '이벤트', Icon: Ticket},
   {id: 'mine', label: '내 혜택', short: '내 혜택', Icon: Wallet},
-  {id: 'calc', label: '카드 계산기', short: '계산기', Icon: Calculator},
+  {id: 'calc', label: '카드 계산기', short: '계산기', Icon: SparkleStar},
 ] as const;
 
 type NavProps = {current?: string; onNav?: (id: string) => void};
