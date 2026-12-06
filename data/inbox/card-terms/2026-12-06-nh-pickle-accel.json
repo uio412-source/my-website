@@ -1,0 +1,187 @@
+{
+ "type": "card-terms",
+ "issuer": "NH농협카드",
+ "collectedAt": "2026-12-06",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "nh-90010031",
+   "queueKey": "nh-90010031",
+   "name": "올바른OIL&PASS카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+   "termsUrl": null,
+   "docDate": "2026-07-02",
+   "annualFee": [
+    {
+     "brand": "일반",
+     "amount": 13000
+    },
+    {
+     "brand": "일반",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "일반",
+    "일반"
+   ],
+   "minimumSpend": 400000,
+   "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "상품권 및 기프트카드 구매(충전 포함)",
+    "대학등록금",
+    "제세공과금(국세·지방세·우체국 우편요금)",
+    "무이자할부 이용금액"
+   ],
+   "benefitExclusions": [
+    "상품권 및 기프트카드 구매(충전 포함)",
+    "대학등록금",
+    "제세공과금(국세·지방세·우체국 우편요금)",
+    "무이자할부 이용금액"
+   ],
+   "benefits": [
+    {
+     "label": "주유",
+     "place": "전국 모든 주유소·LPG충전소(Best OIL 팩)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "일 이용금액 10만원까지 할인",
+      "유류판매점 업종 제외"
+     ],
+     "tiers": [
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "label": "자동차 정비·주차",
+     "place": "자동차정비소·주차장(Best OIL 팩)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": 3000,
+     "capScope": "월",
+     "conditions": [
+      "온라인결제 제외",
+      "차량정비/부품/인테리어·주차장 업종 한함"
+     ]
+    },
+    {
+     "label": "카카오T",
+     "place": "카카오T대리·택시(Best OIL 팩)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": 3000,
+     "capScope": "월",
+     "conditions": [
+      "카카오T대리 자동결제 등록 건",
+      "카카오T택시 자동결제 포함"
+     ]
+    },
+    {
+     "label": "차량 구매",
+     "place": "국산·수입·중고차 판매 가맹점",
+     "value": "1%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "연 1회"
+    },
+    {
+     "label": "교통",
+     "place": "버스·지하철·택시·철도(KTX·SRT)(Smart PASS 팩)",
+     "value": "7%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "교통 서비스 통합할인한도",
+     "tiers": null,
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 20000
+      }
+     ]
+    },
+    {
+     "label": "공유모빌리티·전기차 충전",
+     "place": "렌터카·쏘카·그린카·카카오T바이크, 공공급속충전기(Smart PASS 팩)",
+     "value": "7%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": null,
+     "shared": "교통 서비스 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 20000
+      }
+     ]
+    },
+    {
+     "label": "생활",
+     "place": "이동통신 5%(월 1건), 오픈마켓·배달앱 5%, 스포츠·H&B 매장 5%(온라인 제외)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "생활 서비스 통합할인한도",
+     "tiers": null,
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 800000,
+       "cap": 10000
+      }
+     ]
+    },
+    {
+     "label": "커피·편의점",
+     "place": "스타벅스·이디야·커피빈·투썸플레이스 2,000원(월 2회), GS25·CU 1,000원(월 2회)",
+     "value": "1,000~2,000원",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "이용건당 1만원 이상",
+      "PACK 선택과 무관하게 공통 제공"
+     ]
+    }
+   ]
+  }
+ ]
+}

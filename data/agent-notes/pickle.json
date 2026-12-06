@@ -1,7 +1,7 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-06T10:30:00+09:00",
+ "updatedAt": "2026-12-06T12:30:00+09:00",
  "lock": null,
  "runs": [
   {
@@ -3884,6 +3884,12 @@
      "retry": "Ahn 확인 뒤 별도 PR로 재생성·A3 재검수"
     }
    ]
+  },
+  {
+   "at": "2026-12-06T12:30:00+09:00",
+   "kind": "audit",
+   "pr": null,
+   "summary": "5일차 가속 배치 — 무료 API(NVIDIA nemotron-3-ultra·openrouter/free) 병렬 대조로 카드 225장 대상 검수(원문 197장 확보·29장 보류). 수정 11장: ibk-101642·ibk-756176·ibk-756189·ibk-927222·ibk-927235·ibk-756309 혜택 표 6~9줄로 재작성+통합한도 sharedTiers(플랜 22장 신규 생성, B1 298→276), kb-09200 포인트리 기본 1.0%·특별 1.3%·해외 5% 캐시백 추가, lotte-P10351 공항 라운지 삭제(원문 '제공되지 않음'), hana-17768 2택1 바우처+하나머니 적립 재작성, nh-90010031 교통·생활 통합한도 정정(50/100/150만→40/80만, 1만/2만→5천/1만), lotte-C02860 쇼핑·여가 7줄 추가. woori-102865 표시명 '우리 모두의카드(체크)'로 변경하고 이전 이름은 searchAliases에 유지. 새 원문 경로: MG새마을금고 브라우저 렌더+더보기(mg-101353 확인), IBK·iM은 bccard 정적 상세, 수협 모바일 전용 차단."
   }
  ],
  "skipped": [
@@ -5429,6 +5435,16 @@
    "reason": "카드 혜택이 아닌 공통 안내가 혜택 표·피킹률에 들어가 있었습니다(The Gallery Card 10%). merge 단계에서 자동 제외로 고침",
    "retry": "새 수집 파일에 TOP가맹점 줄이 있어도 merge가 빼고 로그를 남깁니다. picking_audit A10 0건 확인",
    "ref": "PR #721"
+  },
+  {
+   "target": "suhyup-806·suhyup-236·suhyup-786·suhyup-956 외 수협 5장",
+   "reason": "m.suhyup-bank.com 상세가 PC 접속을 error_mobile.html로 돌려보내 본문 없음",
+   "retry": "상품공시실 PDF 또는 모바일 UA 전용 수집 경로 확보 후"
+  },
+  {
+   "target": "우리 화물복지·유류구매 등 image_pdf 13장",
+   "reason": "cardClause PDF가 이미지 PDF(텍스트 0~1자)",
+   "retry": "3·4일차처럼 브라우저 렌더 textContent 경로 유지"
   }
  ]
 }

@@ -1,0 +1,110 @@
+{
+ "type": "card-terms",
+ "issuer": "우리카드",
+ "collectedAt": "2026-12-06",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "woori-102865",
+   "queueKey": "woori-102865",
+   "name": "우리 모두의카드(체크)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102865",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/12/23/8d856cff-d0a2-4aa9-bab8-b592e6059dc1.pdf",
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "캐시백",
+     "label": "스타벅스·폴바셋·편의점",
+     "place": "스타벅스, 폴바셋, CU, GS25",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "생활·대중교통 캐시백 한도",
+     "limits": null,
+     "conditions": [
+      "스타벅스·폴바셋, CU·GS25 각 건당 1만원 이상",
+      "커피 상품권·선불카드 구매·충전 제외",
+      "일부 입점 매장(백화점·대형마트 등) 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 2000
+      },
+      {
+       "spend": 600000,
+       "cap": 5000
+      }
+     ]
+    },
+    {
+     "group": "캐시백",
+     "label": "대중교통",
+     "place": "버스·지하철",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "생활·대중교통 캐시백 한도",
+     "limits": null,
+     "conditions": [
+      "버스·지하철 합산 월 5만원 이상 이용 시",
+      "고속·시외·공항버스, 공항철도 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 3000
+      },
+      {
+       "spend": 600000,
+       "cap": 5000
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
