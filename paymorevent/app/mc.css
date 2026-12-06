@@ -219,12 +219,12 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
 .mc-variants a[aria-current="page"] { outline: 1.5px solid var(--mc-primary); }
 
 /* ----- 바닥글: 브랜드 + 전체 메뉴(카드 메뉴 · 다른 Mr. 서비스) + 고지·자료 ----- */
-.mc .pm-footer { max-width: 1080px; margin: 0 auto; padding: 32px 16px 40px; border-top: 1px solid var(--mc-border); font-size: .78rem; color: var(--mc-muted); }
+.mc .pm-footer { max-width: 1080px; margin: 0 auto; padding: 0 16px 40px; font-size: .78rem; color: var(--mc-muted); }
 .mc .pm-footer-about p { margin: 6px 0 0; }
 .mc .pm-footer a { text-decoration: none; }
 .mc .pm-footer a:focus-visible { outline: 2px solid var(--mc-primary); outline-offset: 2px; border-radius: 4px; }
 .mc .pm-footer-brand { font-weight: 800; font-size: 1rem; letter-spacing: -.01em; color: var(--mc-text); text-decoration: none; }
-.mc .pm-footer-top { display: grid; grid-template-columns: minmax(200px, 1.4fr) 2fr; gap: 32px 40px; }
+.mc .pm-footer-top { display: grid; grid-template-columns: minmax(200px, 1.4fr) 2fr; gap: 32px 40px; padding-top: 32px; border-top: 1px solid var(--mc-border); }
 .mc .pm-footer-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 32px; }
 .mc .pm-footer-group h3 { margin: 0 0 8px; font-size: .78rem; font-weight: 600; color: var(--mc-muted); }
 .mc .pm-footer-group ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -246,14 +246,16 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
 
 /* 휴대폰: 브랜드 한 줄 아래 전체 메뉴 2열, 링크는 44px 터치 영역 */
 @media (max-width: 720px) {
-  .mc .pm-footer { padding: 24px 16px 24px; }
-  .mc .pm-footer-top { grid-template-columns: 1fr; gap: 20px 16px; }
+  .mc .pm-footer { padding: 0 16px 24px; }
+  .mc .pm-footer-top { grid-template-columns: 1fr; gap: 20px 16px; padding-top: 24px; }
   .mc .pm-footer-brand { display: inline-flex; align-items: center; min-height: 44px; }
   .mc .pm-footer-nav { gap: 16px; }
-  .mc .pm-footer-group a { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: center; gap: 0; min-height: 44px; }
+  .mc .pm-footer-group a { min-height: 44px; }
   .mc .pm-footer-meta { flex-direction: column; align-items: flex-start; margin-top: 16px; gap: 4px; }
   .mc .pm-footer-meta a { min-height: 44px; }
 }
+/* 비교함 막대가 떠 있을 때는 바닥글 마지막 줄(DB 진행률)이 가리지 않게 자리를 비워 둔다 */
+.mc:has(.mc-dock) .pm-footer { padding-bottom: 96px; }
 /* DB 작업 진행률 (푸터 아래 작은 상자) — 막대는 한 색, 빈 칸은 같은 색을 옅게 */
 .mc-dbp { max-width: 360px; margin-top: 14px; padding: 10px 12px; border: 1px solid var(--mc-border); border-radius: 10px; background: var(--mc-bg-alt); font-size: .72rem; }
 .mc-dbp-head { display: flex; align-items: baseline; gap: 6px; margin-bottom: 5px; }
