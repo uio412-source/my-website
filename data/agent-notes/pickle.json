@@ -1,9 +1,17 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-06T10:15:00+09:00",
+ "updatedAt": "2026-12-06T10:30:00+09:00",
  "lock": null,
  "runs": [
+  {
+   "at": "2026-12-06T10:30:00+09:00",
+   "kind": "code",
+   "pr": 808,
+   "summary": "계산기 후속 3건 — PR #806(기록·현황판), #807(전용 가맹점 조건 태그에 구단명: '라이온즈에서만'→'삼성라이온즈에서만', MERCHANTS 목록 보완), #808(전체 카드 목록이 오기 전에는 계산하지 않음 — 첫 화면 일부 16장으로 1위가 잠깐 바뀌던 문제, catalog.tsx가 CalcView에 ready={fullCards} 전달). 테스트 14종·빌드 통과, Deploy success. 라이브 확인: 5만원 음식점 1위 LOCA LIKIT Eat 1.3만원, 기타 업종 '조건이 맞으면 더 받는 카드 65장' 앵커·삼성라이온즈카드 '삼성라이온즈에서만' 태그.",
+   "tests": "node --test scripts/spend-engine.test.mjs 14 pass · npm run build pass",
+   "live": "https://uio412-source.github.io/my-website/paymorevent/#calc"
+  },
   {
    "at": "2026-12-06T10:15:00+09:00",
    "kind": "code",
