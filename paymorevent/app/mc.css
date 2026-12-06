@@ -251,6 +251,8 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
   .mc .pm-footer-brand { display: inline-flex; align-items: center; min-height: 44px; }
   .mc .pm-footer-nav { gap: 16px; }
   .mc .pm-footer-group a { min-height: 44px; }
+  /* 설명은 항상 둘째 줄로 — 항목마다 행 높이가 달라 보이지 않게 */
+  .mc .pm-footer-group a small { flex-basis: 100%; }
   .mc .pm-footer-meta { flex-direction: column; align-items: flex-start; margin-top: 16px; gap: 4px; }
   .mc .pm-footer-meta a { min-height: 44px; }
 }
