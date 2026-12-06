@@ -11,12 +11,16 @@
     get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
     set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
   };
-  // 첫 화면 안내: 없어진 카드 혜택 화면이 Mr. Cards로 옮겨졌다는 한 줄. 닫으면 다시 보이지 않음(2026-12 한시)
+  // 첫 화면 안내: 없어진 카드 혜택 화면이 Mr. Cards로 옮겨졌다는 한 줄.
+  // 닫으면 다시 보이지 않고, 기간(NOTICE_UNTIL)이 지나면 코드를 고치지 않아도 사라집니다.
+  const NOTICE_UNTIL = '2027-03-06';
   const notice = document.getElementById('tv-notice');
-  if (notice && !store.get('mrtravel.notice.cards')) notice.hidden = false;
+  if (notice && !store.get('mrtravel.notice.cards') && new Date() <= new Date(NOTICE_UNTIL + 'T23:59:59')) notice.hidden = false;
   document.getElementById('tv-notice-x')?.addEventListener('click', () => {
     store.set('mrtravel.notice.cards', '1');
     notice.hidden = true;
+    const h1 = document.querySelector('main h1');
+    if (h1) { h1.tabIndex = -1; h1.focus(); }  // 닫은 뒤 포커스가 사라지지 않게 제목으로
   });
   const kst = new Date(Date.now() + 9 * 3600e3);
   const TODAY = kst.toISOString().slice(0, 10);
@@ -154,9 +158,7 @@
     const seasonCells = (s, big) => s.map((v, i) => `<span class="m s${v}${i === MONTH ? ' now' : ''}" title="${i + 1}월 ${SEASON[v]}">${big ? `<b>${i + 1}</b>` : ''}</span>`).join('');
     function detail() {
       const p = byId[sel];
-      const bn = benefitsOf(p.id);
-      const bnEnd = bn.map((e) => realEnd(e.end)).filter(Boolean).sort()[0];
-      const bnLeft = bnEnd ? Math.round((Date.parse(bnEnd) - Date.parse(TODAY)) / 864e5) : null;
+      const bn = benefitsOf(p.id).filter((e) => { const end = realEnd(e.end); return !end || end >= TODAY; });
       const shapeKey = p.id === 'HI' ? null : p.id;
       $('shape').setAttribute('d', (shapeKey && world.shapes[shapeKey]) || '');
       for (const g of pins) g.classList.toggle('on', g.dataset.id === sel);
@@ -185,9 +187,9 @@
             <div class="v">${won(p.hotel[0])} ~ ${won(p.hotel[1])}원</div>${bar(p.hotel[0], p.hotel[1], 300)}
             <div class="scale"><span>0</span><span>150만</span><span>300만원+</span></div></div>
         </div>
-        <a class="tv-bn" href="../paymorevent/#events" aria-label="${esc(p.name)} 여행 카드 혜택, Mr. Cards에서 열기">
-          <span class="tv-bn-t"><strong>${esc(p.name)}에서 쓸 카드 혜택${bn.length ? ` ${bn.length}건` : ''}</strong><small>${bn.length ? (bnLeft === null ? '진행 중인 카드사 이벤트' : `가장 빠른 마감 · ${bnLeft <= 0 ? '오늘' : 'D-' + bnLeft}`) : '이 나라 전용 이벤트는 지금 없어요'}</small></span>
-          <b>${bn.length ? 'Mr. Cards에서 보기' : '전체 카드 혜택 보기'} <span aria-hidden="true">↗</span></b>
+        <a class="tv-bn${bn.length ? '' : ' is-none'}" href="../paymorevent/#events">
+          <span class="tv-bn-t"><strong>${bn.length ? `${esc(p.name)}에서 쓸 카드 혜택 ${bn.length}건` : `${esc(p.name)} 전용 카드 혜택은 지금 없어요`}</strong><small>${bn.length ? 'Mr. Cards 전체 목록으로 이동해요' : '해외 공통 혜택은 Mr. Cards에 있어요'}</small></span>
+          <b>${bn.length ? '보기' : '전체 보기'} <span aria-hidden="true">↗</span></b>
         </a>
         <dl class="tv-facts"><div><dt>입국</dt><dd>${esc(p.entry)}${untilTag(p)}</dd></div>
           ${p.apply && p.apply.length ? `<div><dt>출발 전</dt><dd class="tv-apply">${p.apply.map((a) => `<a href="${esc(a.u)}" target="_blank" rel="noopener"><b>${esc(a.t)} ↗</b><small>${esc(a.d)}</small></a>`).join('')}</dd></div>` : ''}
