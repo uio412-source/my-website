@@ -186,7 +186,7 @@
             <div class="scale"><span>0</span><span>150만</span><span>300만원+</span></div></div>
         </div>
         <a class="tv-bn" href="../paymorevent/#events" aria-label="${esc(p.name)} 여행 카드 혜택, Mr. Cards에서 열기">
-          <span class="tv-bn-t"><strong>${esc(p.name)}에서 쓸 카드 혜택${bn.length ? ` ${bn.length}건` : ''}</strong><small>${bn.length ? (bnLeft === null ? '진행 중인 카드사 이벤트' : `가장 빠른 마감 ${bnLeft <= 0 ? '오늘' : 'D-' + bnLeft}`) : '이 나라 전용 이벤트는 지금 없어요'}</small></span>
+          <span class="tv-bn-t"><strong>${esc(p.name)}에서 쓸 카드 혜택${bn.length ? ` ${bn.length}건` : ''}</strong><small>${bn.length ? (bnLeft === null ? '진행 중인 카드사 이벤트' : `가장 빠른 마감 · ${bnLeft <= 0 ? '오늘' : 'D-' + bnLeft}`) : '이 나라 전용 이벤트는 지금 없어요'}</small></span>
           <b>${bn.length ? 'Mr. Cards에서 보기' : '전체 카드 혜택 보기'} <span aria-hidden="true">↗</span></b>
         </a>
         <dl class="tv-facts"><div><dt>입국</dt><dd>${esc(p.entry)}${untilTag(p)}</dd></div>
