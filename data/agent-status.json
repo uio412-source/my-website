@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T02:59:00+09:00",
+  "generatedAt": "2026-12-06T10:12:10+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -521,15 +521,24 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-06T03:20:00+09:00",
+      "updatedAt": "2026-12-06T10:15:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 803,
-        "title": "fix(cards): 카드 100건 전수 검수 4일차 — 화물복지·삼성 정리본 8장 보완",
-        "mergedAt": "2026-12-05T17:51:13Z",
-        "mergedAtKST": "2026-12-06 02:51"
+        "number": 805,
+        "title": "fix(cards): 계산기를 검증된 데이터 중심으로 개편 + 메뉴 별빛 아이콘",
+        "mergedAt": "2026-12-06T01:03:11Z",
+        "mergedAtKST": "2026-12-06 10:03"
       },
       "runs": [
+        {
+          "at": "2026-12-06T10:15:00+09:00",
+          "kind": "code",
+          "pr": 805,
+          "summary": "미스터 카드 계산기 개편(PR #805) — lib/spend-engine.ts를 검증된 배분 계획(spendingPlans.verified)·영역 요율(rewardRates.verified)만 쓰도록 다시 짬. benefits[] 원문 정규식 합산(fromBenefit) 제거, 한도 미상 규칙 무제한 차단(원문 '한도 없음'·maxSpend 상한만 인정), 실적 구간별 한도(A9: 단건은 최저 구간, 월 조합은 배분 금액 구간), 1회·일 한도는 한 건 결제 상한(A15와 구분), 전용 가맹점·시간 조건 혜택은 rankExcluded로 분리. calc.tsx에 '특정 가맹점·조건부 혜택 N장' 접이식 목록·'조건 맞으면' 표기·조건 태그(스타벅스에서만/오전 5시~9시에만), 업종 칩 줄바꿈, 계산기 메뉴 아이콘을 별빛(sparkle, components/sparkle-icon.tsx)으로 교체. 테스트 14종(실제 dist/card-list.json 회귀 포함) 통과, claude-fable-5-2 UI/UX 리뷰 반영, 스쿼시 머지 ea097cc·Deploy 성공. 개편 전후: 5만원 음식점 1위 빨대카드 25,000원→LOCA LIKIT Eat 13,000원, 월 150만 1장 키스해링 체크 107,850원(7.19%)→MG+ BLACK 95,000원(6.33%).",
+          "tests": "node --test scripts/spend-engine.test.mjs 14 pass · npm run build pass",
+          "live": "https://uio412-source.github.io/my-website/paymorevent/#calc",
+          "screens": "mrcards-screens/mrcards-calc-pay-2026-12-06-1010.png 외 5장"
+        },
         {
           "at": "2026-12-06T02:40:00+09:00",
           "kind": "audit",
@@ -4720,21 +4729,11 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 67.5,
+      "ageHours": 74.7,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
-    {
-      "number": 804,
-      "title": "chore(agent): Pickle 2026-12-06 카드 100건 검수 4일차 기록 — PR #803·보류 37장",
-      "agent": "Pickle",
-      "branch": "ai/pickle/data-2026-12-06-followup",
-      "createdAtKST": "2026-12-06 02:58",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "url": "https://github.com/uio412-source/my-website/pull/804",
-      "draft": false
-    },
     {
       "number": 795,
       "title": "data: 수집 2026-12-05 (Claude · 상품설명서 1종)",
@@ -4867,6 +4866,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 805,
+      "title": "fix(cards): 계산기를 검증된 데이터 중심으로 개편 + 메뉴 별빛 아이콘",
+      "agent": "Pickle",
+      "branch": "ai/pickle/calc-rebuild",
+      "state": "MERGED",
+      "mergedAt": "2026-12-06T01:03:11Z",
+      "mergedAtKST": "2026-12-06 10:03",
+      "createdAt": "2026-12-06T01:02:10Z",
+      "createdAtKST": "2026-12-06 10:02",
+      "area": "7파일 · paymorevent/ 6 · 루트 1",
+      "files": 7,
+      "url": "https://github.com/uio412-source/my-website/pull/805"
+    },
+    {
+      "number": 804,
+      "title": "chore(agent): Pickle 2026-12-06 카드 100건 검수 4일차 기록 — PR #803·보류 37장",
+      "agent": "Pickle",
+      "branch": "ai/pickle/data-2026-12-06-followup",
+      "state": "MERGED",
+      "mergedAt": "2026-12-05T17:59:54Z",
+      "mergedAtKST": "2026-12-06 02:59",
+      "createdAt": "2026-12-05T17:58:02Z",
+      "createdAtKST": "2026-12-06 02:58",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/804"
+    },
     {
       "number": 803,
       "title": "fix(cards): 카드 100건 전수 검수 4일차 — 화물복지·삼성 정리본 8장 보완",
@@ -5384,20 +5411,6 @@
       "area": "1파일 · data/inbox/hot-deals 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/766"
-    },
-    {
-      "number": 765,
-      "title": "data: 핫딜 수집 2026-12-02 15시 (Grok · 미확인 22건)",
-      "agent": "Grok",
-      "branch": "ai/chatgpt/data-2026-12-02-grok-h1545",
-      "state": "MERGED",
-      "mergedAt": "2026-12-02T06:44:27Z",
-      "mergedAtKST": "2026-12-02 15:44",
-      "createdAt": "2026-12-02T06:44:22Z",
-      "createdAtKST": "2026-12-02 15:44",
-      "area": "1파일 · data/inbox/hot-deals 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/765"
     }
   ],
   "queue": {

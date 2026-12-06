@@ -1,9 +1,18 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-06T03:20:00+09:00",
+ "updatedAt": "2026-12-06T10:15:00+09:00",
  "lock": null,
  "runs": [
+  {
+   "at": "2026-12-06T10:15:00+09:00",
+   "kind": "code",
+   "pr": 805,
+   "summary": "미스터 카드 계산기 개편(PR #805) — lib/spend-engine.ts를 검증된 배분 계획(spendingPlans.verified)·영역 요율(rewardRates.verified)만 쓰도록 다시 짬. benefits[] 원문 정규식 합산(fromBenefit) 제거, 한도 미상 규칙 무제한 차단(원문 '한도 없음'·maxSpend 상한만 인정), 실적 구간별 한도(A9: 단건은 최저 구간, 월 조합은 배분 금액 구간), 1회·일 한도는 한 건 결제 상한(A15와 구분), 전용 가맹점·시간 조건 혜택은 rankExcluded로 분리. calc.tsx에 '특정 가맹점·조건부 혜택 N장' 접이식 목록·'조건 맞으면' 표기·조건 태그(스타벅스에서만/오전 5시~9시에만), 업종 칩 줄바꿈, 계산기 메뉴 아이콘을 별빛(sparkle, components/sparkle-icon.tsx)으로 교체. 테스트 14종(실제 dist/card-list.json 회귀 포함) 통과, claude-fable-5-2 UI/UX 리뷰 반영, 스쿼시 머지 ea097cc·Deploy 성공. 개편 전후: 5만원 음식점 1위 빨대카드 25,000원→LOCA LIKIT Eat 13,000원, 월 150만 1장 키스해링 체크 107,850원(7.19%)→MG+ BLACK 95,000원(6.33%).",
+   "tests": "node --test scripts/spend-engine.test.mjs 14 pass · npm run build pass",
+   "live": "https://uio412-source.github.io/my-website/paymorevent/#calc",
+   "screens": "mrcards-screens/mrcards-calc-pay-2026-12-06-1010.png 외 5장"
+  },
   {
    "at": "2026-12-06T02:40:00+09:00",
    "kind": "audit",
