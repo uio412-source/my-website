@@ -2,6 +2,9 @@
 
 .tv section { padding: 0; }
 .tv-tabs { margin-bottom: 12px; }
+/* 헤더 '카드 혜택'은 다른 사이트(Mr. Cards)로 나가는 링크라 화살표만 작게 달아 둡니다 */
+.nav a.nav-ext { white-space: nowrap; }
+.nav a.nav-ext span { font-size: .78em; }
 
 /* 성수기(진한 핑크) · 보통(보라) · 비수기(파랑) */
 .s2 { --s: var(--lv-high); }
@@ -37,7 +40,7 @@
 .tv-chiprow[data-f="issuer"] .tv-chip { font-size: .74rem; }
 
 /* ----- 혜택: 목록 ----- */
-.tv-ev, .tv-card { align-items: start; cursor: default; }
+.tv-ev { align-items: start; cursor: default; }
 .tv-ev-body { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .tv-ev-title { font-size: .93rem; font-weight: 700; line-height: 1.4; color: var(--color-text); text-decoration: none; }
 .tv-ev-title:hover { color: var(--color-primary); }
@@ -62,11 +65,6 @@
 .tv-ev-side .dd.soon { color: var(--lv-high); }
 .tv-ev-side small { font-size: .7rem; color: var(--color-muted); }
 .tv-ev-side a { margin-top: 4px; font-size: .72rem; font-weight: 700; text-decoration: none; }
-.tv-sub2 { font-size: .74rem; color: var(--color-muted); }
-.tv-perks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
-.tv-perks span { font-size: .7rem; font-weight: 700; line-height: 1.6; padding: 0 8px; border-radius: 6px; white-space: nowrap; }
-.tv-perks .on { color: var(--cat-3); background: color-mix(in srgb, var(--cat-3) 13%, transparent); }
-.tv-perks .off { color: var(--color-muted); background: var(--color-bg-alt); }
 .wl-block-head a { margin-left: 4px; font-weight: 700; text-decoration: none; }
 .tv-foot { margin: 14px 4px 0; font-size: .76rem; line-height: 1.6; color: var(--color-muted); }
 .tv-foot a { font-weight: 700; text-decoration: none; }

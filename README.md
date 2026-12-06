@@ -19,8 +19,7 @@
 | **Mr. Hotels** | `/hotels/` | 전세계 → 나라 → 도시 → 동네 지도 호텔 검색, 등급별 혜택 | `hotels/directory.json`, `hotels/areas.json`, `hotels/map.json`, `hotels/images.json` |
 | | `/hotels/events.html` | 호텔 체인 공식 프로모션 | `hotels/events.json` |
 | | `/hotels/valet.html` | 카드별 무료 발레파킹 서울 호텔 | `hotels/valet.json` |
-| **Mr. Travel** | `/travel/index.html` | 카드사 해외·여행 혜택(공통·나라별·트래블카드) | `travel/benefits.json` (배포 때 `tools/travel/benefits.py`) |
-| | `/travel/places.html` | 세계지도 나라별 성수기·항공권·호텔 시세 | `travel/places.json`, `travel/world.json` |
+| **Mr. Travel** | `/travel/` | 세계지도 나라별 성수기·항공권·호텔 시세 + 나라별 카드 혜택 미리보기(카드 혜택 자세히는 Mr. Cards로 연결) | `travel/places.json`, `travel/world.json`, `travel/benefits.json` (배포 때 `tools/travel/benefits.py`) |
 | | `/travel/prep.html` | 여행준비 5단계(항공권·호텔·이동·면세점·라운지) | `travel/prep.json` (배포 때 `tools/travel/prep.py`) |
 
 ## 데이터 수집·생성
