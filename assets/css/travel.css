@@ -2,6 +2,14 @@
 
 .tv section { padding: 0; }
 .tv-tabs { margin-bottom: 12px; }
+/* 메뉴가 두 칸뿐이라 태블릿(721~860px)에서는 탭바 없이 헤더 링크를 손으로 누름: 보이는 간격은 그대로 두고 터치 높이만 40px */
+.nav ul { gap: 16px; }
+.nav a { display: inline-flex; align-items: center; height: 40px; padding: 0 6px; }
+/* 두 칸 탭바: 넓은 폭(가로 모드·폴더블)에서 항목이 지나치게 벌어지지 않게 폭 상한 */
+@media (max-width: 720px) {
+  .tabbar { justify-content: center; }
+  .tabbar a { flex: 1 1 0; max-width: 220px; }
+}
 
 /* 성수기(진한 핑크) · 보통(보라) · 비수기(파랑) */
 .s2 { --s: var(--lv-high); }
@@ -128,7 +136,7 @@
 .tv-legend em { font-style: normal; margin-left: auto; }
 .tv-note { margin: 10px 0 16px; font-size: .82rem; line-height: 1.6; }
 
-.tv-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.tv-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
 .tv-meter { padding: 12px; border-radius: 12px; background: var(--color-bg-alt); min-width: 0; }
 .tv-meter.air { --c: var(--cat-1); }
 .tv-meter.hotel { --c: var(--cat-2); }
@@ -142,7 +150,8 @@
 }
 .tv-meter .scale { display: flex; justify-content: space-between; margin-top: 3px; font-size: .62rem; color: var(--color-muted); }
 
-.tv-facts { margin: 0 0 4px; display: flex; flex-direction: column; gap: 8px; }
+/* 시세(미터)와 입국 정보 사이 경계: 얇은 구분선 하나로 섹션이 바뀌는 것을 알림 */
+.tv-facts { margin: 0; padding-top: 12px; border-top: 1px solid var(--color-border); display: flex; flex-direction: column; gap: 8px; }
 .tv-facts div { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; font-size: .8rem; line-height: 1.5; }
 .tv-facts dt { font-weight: 800; color: var(--color-muted); white-space: nowrap; }
 .tv-facts dd { margin: 0; min-width: 0; }
@@ -158,7 +167,7 @@
 .tv-apply b { color: var(--color-primary); font-weight: 800; white-space: nowrap; }
 .tv-apply a:hover b { text-decoration: underline; }
 .tv-apply small { font-size: .74rem; color: var(--color-muted); }
-.tv-src { margin: 0 0 14px 56px; font-size: .68rem; color: var(--color-muted); }
+.tv-src { margin: 6px 0 0 56px; font-size: .68rem; color: var(--color-muted); }
 
 .tv-off { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0 0 10px; font-size: .76rem; }
 .tv-off b { color: var(--color-down); margin-right: 2px; }
