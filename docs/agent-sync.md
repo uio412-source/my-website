@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-07 03:51 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-08 03:35 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,10 @@ _자동 생성 2026-12-07 03:51 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#826](https://github.com/uio412-source/my-website/pull/826) | Pickle | fix(cards): 카드 618장 원문 대조 7일차 — 통합 한도·전월실적 29장 정정 | 2026-12-08 03:30 | 13파일 · data/inbox/card-terms 9 · docs/ 2 · data… | 머지 |
+| [#825](https://github.com/uio412-source/my-website/pull/825) | Pickle | feat(cards): 카드 DB 엑셀 내려받기 기능 제거 | 2026-12-07 10:05 | 5파일 · paymorevent/ 4 · 루트 1 | 머지 |
+| [#824](https://github.com/uio412-source/my-website/pull/824) | Pickle | docs(cards): 6일차 검수 결과 수치 정정 — 응답 154장·이상 없음 135장 | 2026-12-07 03:57 | 1파일 · docs/ 1 | 머지 |
+| [#823](https://github.com/uio412-source/my-website/pull/823) | Pickle | chore(agent): Pickle 2026-12-07 6일차 검수 기록 — PR #822·배포 확인 | 2026-12-07 03:52 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#822](https://github.com/uio412-source/my-website/pull/822) | Pickle | fix(cards): 카드 359장 야간 가속 검수 6일차 — 월 통합 한도 누락 등 19장 정정 | 2026-12-07 03:48 | 16파일 · data/inbox/card-terms 9 · data/ 3 · docs… | 머지 |
 | [#821](https://github.com/uio412-source/my-website/pull/821) | Pickle | docs(agent): 5일차 가속 검수 누적 진행률 정정(488/1,579) | 2026-12-06 12:31 | 2파일 · data/ 1 · docs/ 1 | 머지 |
 | [#820](https://github.com/uio412-source/my-website/pull/820) | Pickle | docs(agent): 5일차 가속 검수 누적 진행률 정정(488/1,579) | 2026-12-06 12:26 | - | 닫힘 |
@@ -58,10 +62,6 @@ _자동 생성 2026-12-07 03:51 KST · `python tools/data/agent_sync.py` · 기�
 | [#804](https://github.com/uio412-source/my-website/pull/804) | Pickle | chore(agent): Pickle 2026-12-06 카드 100건 검수 4일차 기록 — PR #803… | 2026-12-06 02:59 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#803](https://github.com/uio412-source/my-website/pull/803) | Pickle | fix(cards): 카드 100건 전수 검수 4일차 — 화물복지·삼성 정리본 8장 보완 | 2026-12-06 02:51 | 8파일 · data/ 3 · docs/ 3 · data/inbox/card-terms… | 머지 |
 | [#802](https://github.com/uio412-source/my-website/pull/802) | Claude | fix(cards): 카드사 이벤트 혜택 금액 바로 읽기 — 추첨·가격·조건 금액 구분 | 2026-12-05 14:03 | 4파일 · paymorevent/ 2 · docs/ 1 · 루트 1 | 머지 |
-| [#801](https://github.com/uio412-source/my-website/pull/801) | Pickle | chore(agent): Pickle 2026-12-05 Mr. Cards 업그레이드 기록·현황판 갱신 | 2026-12-05 12:37 | 6파일 · data/ 2 · docs/ 2 · paymorevent/ 2 | 머지 |
-| [#800](https://github.com/uio412-source/my-website/pull/800) | Pickle | fix(cards): 계산기 업종 분류·정액 혜택·면세점·전기차 충전 정리 | 2026-12-05 12:30 | 2파일 · paymorevent/ 2 | 머지 |
-| [#799](https://github.com/uio412-source/my-website/pull/799) | Pickle | fix(cards): 모바일 계산기 금액 입력·목록 발급 지원금 배지 | 2026-12-05 12:13 | 4파일 · paymorevent/ 4 | 머지 |
-| [#798](https://github.com/uio412-source/my-website/pull/798) | Pickle | fix(cards): 계산기 예상 혜택이 카드 월 통합 한도를 넘지 않게 | 2026-12-05 12:02 | 3파일 · paymorevent/ 3 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 92시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 116시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -93,13 +93,13 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | [#277](https://github.com/uio412-source/my-website/pull/277) (초안) | Claude | `ai/claude/data-2026-11-28` | 2026-11-28 05:05 | 6파일 · data/ 3 · data/inbox/card-terms 2… | data: 수집 2026-11-28 (Claude · 상품설명서 7종) |
 | [#173](https://github.com/uio412-source/my-website/pull/173) | ChatGPT | `ai/chatgpt/fix-accor-meapac-booki…` | 2026-11-27 08:46 | 1파일 · hotels/ 1 | fix(hotels): 아코르 아태 세일 예약 마감 정정 |
 
-### 수집 대기열 (`data/collect-queue.json`, built 2026-12-07)
+### 수집 대기열 (`data/collect-queue.json`, built 2026-12-08)
 
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
 - **다음 시작점** — cards `kb-09084` · brandPrograms `shinhan-mastercard-titanium`
 - **남은 카드** 22 / 1463종 · **브랜드 프로그램** todo 24 · valet-only 1 / 88개 · **이벤트 출처** 한 번이라도 모은 곳 24 / 30곳
-- **최근 수집일** — card-terms 2026-12-07 · brand-services 2026-12-02 · card-events 2026-12-05 · hotel-events 2026-12-01 · travel-events 2026-12-05 · card-products 2026-12-03
+- **최근 수집일** — card-terms 2026-12-08 · brand-services 2026-12-02 · card-events 2026-12-05 · hotel-events 2026-12-01 · travel-events 2026-12-05 · card-products 2026-12-03
 
 ### 에이전트별 마지막 반영
 
@@ -107,7 +107,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #796 data: 수집 2026-12-05 (카드 이벤트 3건·면세… | 2026-12-05 10:51 | 0건 |
 | Claude | `data/agent-notes/claude.json` | #802 fix(cards): 카드사 이벤트 혜택 금액 바로 읽기 —… | 2026-12-05 14:03 | 28건 |
-| Pickle | `data/agent-notes/pickle.json` | #822 fix(cards): 카드 359장 야간 가속 검수 6일차 … | 2026-12-07 03:48 | 214건 |
+| Pickle | `data/agent-notes/pickle.json` | #826 fix(cards): 카드 618장 원문 대조 7일차 — 통… | 2026-12-08 03:30 | 214건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T03:51:15+09:00",
+  "generatedAt": "2026-12-08T03:35:21+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -521,13 +521,13 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-07T06:50:00+09:00",
+      "updatedAt": "2026-12-08T04:40:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 822,
-        "title": "fix(cards): 카드 359장 야간 가속 검수 6일차 — 월 통합 한도 누락 등 19장 정정",
-        "mergedAt": "2026-12-06T18:48:14Z",
-        "mergedAtKST": "2026-12-07 03:48"
+        "number": 826,
+        "title": "fix(cards): 카드 618장 원문 대조 7일차 — 통합 한도·전월실적 29장 정정",
+        "mergedAt": "2026-12-07T18:30:07Z",
+        "mergedAtKST": "2026-12-08 03:30"
       },
       "runs": [
         {
@@ -4462,6 +4462,13 @@
           "kind": "audit",
           "pr": 814,
           "summary": "5일차 가속 배치 — 무료 API(NVIDIA nemotron-3-ultra·openrouter/free) 병렬 대조로 카드 225장 대상 검수(원문 197장 확보·29장 보류, 그중 137장은 이전 일차 재확인·순증 88장). 수정 11장: ibk-101642·ibk-756176·ibk-756189·ibk-927222·ibk-927235·ibk-756309 혜택 표 6~9줄로 재작성+통합한도 sharedTiers(플랜 22장 신규 생성, B1 298→276), kb-09200 포인트리 기본 1.0%·특별 1.3%·해외 5% 캐시백 추가, lotte-P10351 공항 라운지 삭제(원문 '제공되지 않음'), hana-17768 2택1 바우처+하나머니 적립 재작성, nh-90010031 교통·생활 통합한도 정정(50/100/150만→40/80만, 1만/2만→5천/1만), lotte-C02860 쇼핑·여가 7줄 추가. woori-102865 표시명 '우리 모두의카드(체크)'로 변경하고 이전 이름은 searchAliases에 유지. 새 원문 경로: MG새마을금고 브라우저 렌더+더보기(mg-101353 확인), IBK·iM은 bccard 정적 상세, 수협 모바일 전용 차단. (PR #814 머지·배포 성공, woori 검색 별칭은 PR #817)"
+        },
+        {
+          "at": "2026-12-08T04:20:00+09:00",
+          "kind": "audit",
+          "pr": 826,
+          "summary": "7일차 야간 가속 검수 — 대상 701장(신한 제외), 원문 확보 687장, 결정론 대조 618장(수치·한도·업종 정규화 비교 + 의심 244장 원문 발췌 정독). 수정 29장: 통합 한도 누락 10장(hana-17767·hana-17768·ibk-756008·ibk-927235·ibk-104050·im-311511·im-311786·kb-09139·nh-90010172·nh-90010490·nh-90010518·kn-0000017219·hana-15005·hana-16351·hana-16736 중 해당), 표 누락 줄 신설 5장(ibk-756008 4줄·ibk-756299 6줄·ibk-225021 영화·sc-4240 4줄·hana-17767 2줄), 전월실적 정정 8장(ibk-756151·nh-90000240·nh-90010576·nh-90010044·nh-90010046·nh-90010050·samsung-aap1450·aap1451·aap1452·abp0291), 캐시백 한도 티어 1장(internet-2). 우리카드 36장은 상세가 내비게이션만·카드Clause 오류 PDF로 보류, 광주 13·MG 2도 원문 실패. 무료 API는 429·빈 응답으로 30장 중 5장만 응답(유료 0회), 최종 판정은 원문 발췌로 확정. 누적 713+369=1,082/1,579.",
+          "note": "A13 36→41·A14 3→7은 새로 적은 혜택별 실적·통합 한도가 카드 DB 모델과 어긋나 생긴 후속 후보. 8일차에 verified-card-rules·picking-review 반영 필요."
         }
       ],
       "openIssues": 214
@@ -4784,7 +4791,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 92.4,
+      "ageHours": 116.1,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -4921,6 +4928,62 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 826,
+      "title": "fix(cards): 카드 618장 원문 대조 7일차 — 통합 한도·전월실적 29장 정정",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-12-08-pickle",
+      "state": "MERGED",
+      "mergedAt": "2026-12-07T18:30:07Z",
+      "mergedAtKST": "2026-12-08 03:30",
+      "createdAt": "2026-12-07T18:28:58Z",
+      "createdAtKST": "2026-12-08 03:28",
+      "area": "13파일 · data/inbox/card-terms 9 · docs/ 2 · data/ 1 외 1곳",
+      "files": 13,
+      "url": "https://github.com/uio412-source/my-website/pull/826"
+    },
+    {
+      "number": 825,
+      "title": "feat(cards): 카드 DB 엑셀 내려받기 기능 제거",
+      "agent": "Pickle",
+      "branch": "ai/pickle/remove-cards-excel-download",
+      "state": "MERGED",
+      "mergedAt": "2026-12-07T01:05:31Z",
+      "mergedAtKST": "2026-12-07 10:05",
+      "createdAt": "2026-12-07T01:02:32Z",
+      "createdAtKST": "2026-12-07 10:02",
+      "area": "5파일 · paymorevent/ 4 · 루트 1",
+      "files": 5,
+      "url": "https://github.com/uio412-source/my-website/pull/825"
+    },
+    {
+      "number": 824,
+      "title": "docs(cards): 6일차 검수 결과 수치 정정 — 응답 154장·이상 없음 135장",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-1207-numbers",
+      "state": "MERGED",
+      "mergedAt": "2026-12-06T18:57:00Z",
+      "mergedAtKST": "2026-12-07 03:57",
+      "createdAt": "2026-12-06T18:55:59Z",
+      "createdAtKST": "2026-12-07 03:55",
+      "area": "1파일 · docs/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/824"
+    },
+    {
+      "number": 823,
+      "title": "chore(agent): Pickle 2026-12-07 6일차 검수 기록 — PR #822·배포 확인",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-1207-record",
+      "state": "MERGED",
+      "mergedAt": "2026-12-06T18:52:24Z",
+      "mergedAtKST": "2026-12-07 03:52",
+      "createdAt": "2026-12-06T18:51:24Z",
+      "createdAtKST": "2026-12-07 03:51",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/823"
+    },
     {
       "number": 822,
       "title": "fix(cards): 카드 359장 야간 가속 검수 6일차 — 월 통합 한도 누락 등 19장 정정",
@@ -5410,66 +5473,10 @@
       "area": "1파일 · data/ 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/787"
-    },
-    {
-      "number": 786,
-      "title": "fix(cards): zgm 스스로카드 정리본 cardType debit→credit — 카드 상세에 표가 붙지 않던 것",
-      "agent": "Pickle",
-      "branch": "ai/pickle/fix-nh-90010575-type",
-      "state": "MERGED",
-      "mergedAt": "2026-12-03T17:55:57Z",
-      "mergedAtKST": "2026-12-04 02:55",
-      "createdAt": "2026-12-03T17:54:47Z",
-      "createdAtKST": "2026-12-04 02:54",
-      "area": "6파일 · docs/ 3 · data/ 2 · data/inbox/card-terms 1",
-      "files": 6,
-      "url": "https://github.com/uio412-source/my-website/pull/786"
-    },
-    {
-      "number": 785,
-      "title": "chore(agent): Pickle 2026-12-03 카드 100건 검수 2일차 기록·잠금 해제",
-      "agent": "Pickle",
-      "branch": "ai/pickle/audit-records-2026-12-04",
-      "state": "MERGED",
-      "mergedAt": "2026-12-03T17:51:08Z",
-      "mergedAtKST": "2026-12-04 02:51",
-      "createdAt": "2026-12-03T17:49:52Z",
-      "createdAtKST": "2026-12-04 02:49",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/785"
-    },
-    {
-      "number": 784,
-      "title": "fix(cards): 카드 100건 전수 검수 2일차 — 모드별 한도 분리·통합 적립 한도 4장 정정",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-04-pickle",
-      "state": "MERGED",
-      "mergedAt": "2026-12-03T17:46:24Z",
-      "mergedAtKST": "2026-12-04 02:46",
-      "createdAt": "2026-12-03T17:37:31Z",
-      "createdAtKST": "2026-12-04 02:37",
-      "area": "7파일 · data/inbox/card-terms 3 · docs/ 3 · data/ 1",
-      "files": 7,
-      "url": "https://github.com/uio412-source/my-website/pull/784"
-    },
-    {
-      "number": 783,
-      "title": "feat(travel): 여행준비 공항 발레파킹 카드에 공항·실적·횟수, 주차 할인 구분",
-      "agent": "Claude",
-      "branch": "ai/claude/travel-airport-valet-terms",
-      "state": "MERGED",
-      "mergedAt": "2026-12-03T05:06:29Z",
-      "mergedAtKST": "2026-12-03 14:06",
-      "createdAt": "2026-12-03T05:05:57Z",
-      "createdAtKST": "2026-12-03 14:05",
-      "area": "5파일 · assets/ 2 · docs/ 1 · tools/travel 1 외 1곳",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/783"
     }
   ],
   "queue": {
-    "built": "2026-12-07",
+    "built": "2026-12-08",
     "nextStart": {
       "cards": "kb-09084",
       "brandPrograms": "shinhan-mastercard-titanium"
@@ -5492,7 +5499,7 @@
       }
     },
     "lastCollected": {
-      "card-terms": "2026-12-07",
+      "card-terms": "2026-12-08",
       "brand-services": "2026-12-02",
       "card-events": "2026-12-05",
       "hotel-events": "2026-12-01",

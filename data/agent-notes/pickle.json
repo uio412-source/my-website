@@ -1,13 +1,8 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-08T04:20:00+09:00",
- "lock": {
-  "area": "data/inbox/card-terms(2026-12-08)·docs/picking-audit-cards-2026-12-08-pickle.md·docs/data-update.md",
-  "branch": "ai/chatgpt/data-2026-12-08-pickle",
-  "since": "2026-12-08T02:40:00+09:00",
-  "note": "7일차 야간 가속 검수 — 카드 618장 원문 대조·29장 정정"
- },
+ "updatedAt": "2026-12-08T04:40:00+09:00",
+ "lock": null,
  "runs": [
   {
    "at": "2026-12-07T06:50:00+09:00",
@@ -3945,7 +3940,7 @@
   {
    "at": "2026-12-08T04:20:00+09:00",
    "kind": "audit",
-   "pr": null,
+   "pr": 826,
    "summary": "7일차 야간 가속 검수 — 대상 701장(신한 제외), 원문 확보 687장, 결정론 대조 618장(수치·한도·업종 정규화 비교 + 의심 244장 원문 발췌 정독). 수정 29장: 통합 한도 누락 10장(hana-17767·hana-17768·ibk-756008·ibk-927235·ibk-104050·im-311511·im-311786·kb-09139·nh-90010172·nh-90010490·nh-90010518·kn-0000017219·hana-15005·hana-16351·hana-16736 중 해당), 표 누락 줄 신설 5장(ibk-756008 4줄·ibk-756299 6줄·ibk-225021 영화·sc-4240 4줄·hana-17767 2줄), 전월실적 정정 8장(ibk-756151·nh-90000240·nh-90010576·nh-90010044·nh-90010046·nh-90010050·samsung-aap1450·aap1451·aap1452·abp0291), 캐시백 한도 티어 1장(internet-2). 우리카드 36장은 상세가 내비게이션만·카드Clause 오류 PDF로 보류, 광주 13·MG 2도 원문 실패. 무료 API는 429·빈 응답으로 30장 중 5장만 응답(유료 0회), 최종 판정은 원문 발췌로 확정. 누적 713+369=1,082/1,579.",
    "note": "A13 36→41·A14 3→7은 새로 적은 혜택별 실적·통합 한도가 카드 DB 모델과 어긋나 생긴 후속 후보. 8일차에 verified-card-rules·picking-review 반영 필요."
   }
