@@ -170,7 +170,7 @@ const FAMILY_SITES = [
   {id: 'travel', name: 'Mr. Travel', desc: '여행 혜택 · 여행지', href: () => sitePath('../travel/')},
 ] as const;
 
-export function SiteFooter({hideDatabaseDownload = false, current, onNav}: {hideDatabaseDownload?: boolean; current?: string; onNav?: (id: string) => void} = {}) {
+export function SiteFooter({current, onNav}: {current?: string; onNav?: (id: string) => void} = {}) {
   return <footer className="pm-footer">
     <div className="pm-footer-top">
       <div className="pm-footer-about">
@@ -208,7 +208,6 @@ export function SiteFooter({hideDatabaseDownload = false, current, onNav}: {hide
       </nav>
     </div>
     <div className="pm-footer-meta">
-      {!hideDatabaseDownload && <a href={sitePath('downloads/paymorevent-card-database.xlsx')} download="Mr.Cards-카드DB.xlsx" className="pm-db-link">카드 DB 엑셀 다운로드</a>}
       <span>최종 이용 조건은 카드사 안내를 확인하세요.</span>
     </div>
     <DbProgress />
