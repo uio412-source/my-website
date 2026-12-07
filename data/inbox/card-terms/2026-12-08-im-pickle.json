@@ -1,0 +1,456 @@
+{
+ "type": "card-terms",
+ "issuer": "iM뱅크",
+ "collectedAt": "2026-12-08",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "im-311511",
+   "queueKey": "im-311511",
+   "name": "iM Pet Love 카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=311511&mbkNo=031",
+   "termsUrl": null,
+   "docDate": "2021-09-14",
+   "annualFee": [
+    {
+     "brand": "BC Global",
+     "amount": 2000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 5000
+    }
+   ],
+   "brands": [
+    "BC Global",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 국내 가맹점 이용금액(후불교통·제세공과금·아파트관리비·대학등록금 제외)",
+   "grace": "신규 발급 시 발급월 포함 2개월간 최소구간 서비스 제공",
+   "spendExclusions": [
+    "후불교통요금",
+    "제세공과금",
+    "아파트관리비",
+    "대학등록금"
+   ],
+   "benefitExclusions": [
+    "대형마트·백화점·쇼핑몰·역사 점포",
+    "상품권(선불카드) 구매",
+    "온라인 발권"
+   ],
+   "benefits": [
+    {
+     "group": "반려동물",
+     "label": "동물병원",
+     "place": "반려동물 병원(BC 업종코드 7050)",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "건당 3만원 이상·5만원까지 · 1회 1만원 · 통합 월 1회",
+     "shared": "월간 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      },
+      {
+       "spend": 3000000,
+       "cap": 50000
+      }
+     ]
+    },
+    {
+     "group": "반려동물",
+     "label": "반려동물업종",
+     "place": "반려동물 용품·식품·미용 등(BC 업종코드 2240)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "건당 3만원 이상·10만원까지 · 1회 1만원 · 통합 월 1회",
+     "shared": "월간 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      },
+      {
+       "spend": 3000000,
+       "cap": 50000
+      }
+     ]
+    },
+    {
+     "group": "대형마트",
+     "label": "대형마트",
+     "place": "홈플러스·이마트·롯데마트",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "1일 1회·월 3회",
+     "conditions": [
+      "30만~100만원 5%·5천원",
+      "100만원 이상 10%·1만원"
+     ],
+     "shared": "월간 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      },
+      {
+       "spend": 3000000,
+       "cap": 50000
+      }
+     ]
+    },
+    {
+     "group": "외식",
+     "label": "패밀리레스토랑",
+     "place": "아웃백·TGIF",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "건당 3만원 이상·5만원까지 · 1회 1만원 · 통합 월 1회",
+     "shared": "월간 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      },
+      {
+       "spend": 3000000,
+       "cap": 50000
+      }
+     ]
+    },
+    {
+     "group": "영화",
+     "label": "영화",
+     "place": "CGV 현장 발권",
+     "value": "3,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 6000,
+     "capScope": "연",
+     "limits": "1만원↑ 3천원, 2만원↑ 6천원 · 연 6회",
+     "shared": "월간 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      },
+      {
+       "spend": 3000000,
+       "cap": 50000
+      }
+     ]
+    },
+    {
+     "group": "커피",
+     "label": "커피",
+     "place": "슬립리스 인 시애틀",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "상시 · 이용횟수·전월실적 제한 없음"
+    },
+    {
+     "group": "포인트",
+     "label": "Oh! Point",
+     "place": "전국 Oh! Point 가맹점",
+     "value": "적립",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "할인과 동시 적립 · 적립률은 Oh! Point 홈페이지"
+    }
+   ]
+  },
+  {
+   "cardId": "im-311786",
+   "queueKey": "im-311786",
+   "name": "국민행복카드(체크)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=311786&mbkNo=031",
+   "termsUrl": null,
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 이용실적(매출 승인일 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "백화점·대형마트 입점 점포"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "백화점·대형마트 입점 점포"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "BABY",
+     "label": "의료",
+     "place": "병·의원, 조산원, 산후조리원",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 15000,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "월 2회·최대 15,000원",
+     "conditions": [
+      "정부지원금 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 1000000,
+       "cap": 10000
+      },
+      {
+       "spend": 2000000,
+       "cap": 15000
+      }
+     ]
+    },
+    {
+     "group": "BABY",
+     "label": "온라인 쇼핑",
+     "place": "G마켓, 옥션, 11번가, 쿠팡, 티몬, 위메프, 보리보리",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "월 2회",
+     "conditions": [
+      "3만원 이상 승인 건",
+      "상품권 구매 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 1000000,
+       "cap": 10000
+      },
+      {
+       "spend": 2000000,
+       "cap": 15000
+      }
+     ]
+    },
+    {
+     "group": "BABY",
+     "label": "커피",
+     "place": "스타벅스, 커피빈, 카페베네",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "월 4회",
+     "conditions": [
+      "1만원 이상 승인 건",
+      "백화점·대형마트 입점 점포 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 1000000,
+       "cap": 10000
+      },
+      {
+       "spend": 2000000,
+       "cap": 15000
+      }
+     ]
+    },
+    {
+     "group": "BABY",
+     "label": "패밀리레스토랑",
+     "place": "아웃백, 온더보더, VIPS",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "월 1회",
+     "conditions": [
+      "백화점·대형마트 입점 점포 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 1000000,
+       "cap": 10000
+      },
+      {
+       "spend": 2000000,
+       "cap": 15000
+      }
+     ]
+    },
+    {
+     "group": "BABY",
+     "label": "이동통신",
+     "place": "이동통신요금 자동이체",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 1000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1,000원",
+     "conditions": [
+      "최초 접수분에 한함"
+     ]
+    },
+    {
+     "group": "BABY",
+     "label": "키즈파크",
+     "place": "딸기가 좋아 키즈파크",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "일 1회",
+     "conditions": [
+      "1만원 이상 승인 건",
+      "통합 월 할인한도 30만원 5천·50만 7천·100만 1만·200만 1만5천원"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 1000000,
+       "cap": 10000
+      },
+      {
+       "spend": 2000000,
+       "cap": 15000
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
