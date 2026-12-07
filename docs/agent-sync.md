@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-08 03:35 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-08 03:46 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,8 @@ _자동 생성 2026-12-08 03:35 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#828](https://github.com/uio412-source/my-website/pull/828) | Pickle | fix(cards): 7일차 정정 카드의 중복 혜택 줄 제거 — 기준 정리본에서 다시 생성 | 2026-12-08 03:41 | 12파일 · data/inbox/card-terms 6 · data/ 3 · docs… | 머지 |
+| [#827](https://github.com/uio412-source/my-website/pull/827) | Pickle | chore(agent): Pickle 2026-12-08 7일차 가속 검수 기록 — PR #826·배포 확인 | 2026-12-08 03:36 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#826](https://github.com/uio412-source/my-website/pull/826) | Pickle | fix(cards): 카드 618장 원문 대조 7일차 — 통합 한도·전월실적 29장 정정 | 2026-12-08 03:30 | 13파일 · data/inbox/card-terms 9 · docs/ 2 · data… | 머지 |
 | [#825](https://github.com/uio412-source/my-website/pull/825) | Pickle | feat(cards): 카드 DB 엑셀 내려받기 기능 제거 | 2026-12-07 10:05 | 5파일 · paymorevent/ 4 · 루트 1 | 머지 |
 | [#824](https://github.com/uio412-source/my-website/pull/824) | Pickle | docs(cards): 6일차 검수 결과 수치 정정 — 응답 154장·이상 없음 135장 | 2026-12-07 03:57 | 1파일 · docs/ 1 | 머지 |
@@ -60,8 +62,6 @@ _자동 생성 2026-12-08 03:35 KST · `python tools/data/agent_sync.py` · 기�
 | [#806](https://github.com/uio412-source/my-website/pull/806) | Pickle | chore(agent): Pickle 계산기 개편(#805) 기록·현황판 갱신 | 2026-12-06 10:12 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#805](https://github.com/uio412-source/my-website/pull/805) | Pickle | fix(cards): 계산기를 검증된 데이터 중심으로 개편 + 메뉴 별빛 아이콘 | 2026-12-06 10:03 | 7파일 · paymorevent/ 6 · 루트 1 | 머지 |
 | [#804](https://github.com/uio412-source/my-website/pull/804) | Pickle | chore(agent): Pickle 2026-12-06 카드 100건 검수 4일차 기록 — PR #803… | 2026-12-06 02:59 | 3파일 · data/ 2 · docs/ 1 | 머지 |
-| [#803](https://github.com/uio412-source/my-website/pull/803) | Pickle | fix(cards): 카드 100건 전수 검수 4일차 — 화물복지·삼성 정리본 8장 보완 | 2026-12-06 02:51 | 8파일 · data/ 3 · docs/ 3 · data/inbox/card-terms… | 머지 |
-| [#802](https://github.com/uio412-source/my-website/pull/802) | Claude | fix(cards): 카드사 이벤트 혜택 금액 바로 읽기 — 추첨·가격·조건 금액 구분 | 2026-12-05 14:03 | 4파일 · paymorevent/ 2 · docs/ 1 · 루트 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -79,6 +79,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
+| [#829](https://github.com/uio412-source/my-website/pull/829) | Pickle | `ai/pickle/agent-record-1208b` | 2026-12-08 03:45 | 12파일 · data/inbox/card-terms 6 · data/ … | chore(agent): 7일차 기록에 후속 PR #828(중복 줄 제거) 반영 |
 | [#795](https://github.com/uio412-source/my-website/pull/795) (초안) | Claude | `ai/claude/data-2026-12-05` | 2026-12-05 04:56 | 5파일 · data/ 3 · data/inbox/card-terms 1… | data: 수집 2026-12-05 (Claude · 상품설명서 1종) |
 | [#734](https://github.com/uio412-source/my-website/pull/734) | ChatGPT | `ai/chatgpt/fix-issuance-december-…` | 2026-12-01 16:01 | 7파일 · paymorevent/ 5 · tools/data 2 | fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
@@ -107,7 +108,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #796 data: 수집 2026-12-05 (카드 이벤트 3건·면세… | 2026-12-05 10:51 | 0건 |
 | Claude | `data/agent-notes/claude.json` | #802 fix(cards): 카드사 이벤트 혜택 금액 바로 읽기 —… | 2026-12-05 14:03 | 28건 |
-| Pickle | `data/agent-notes/pickle.json` | #826 fix(cards): 카드 618장 원문 대조 7일차 — 통… | 2026-12-08 03:30 | 214건 |
+| Pickle | `data/agent-notes/pickle.json` | #828 fix(cards): 7일차 정정 카드의 중복 혜택 줄 제거… | 2026-12-08 03:41 | 214건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
