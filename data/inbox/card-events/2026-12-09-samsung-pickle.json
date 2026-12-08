@@ -1,0 +1,77 @@
+{
+ "type": "card-events",
+ "issuer": "삼성카드",
+ "collectedAt": "2026-12-09",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://www.samsungcard.com/personal/event/ing/UHPPBE1401M0.jsp"
+ ],
+ "events": [
+  {
+   "id": "samsung-202612-disney-starlight-3765427",
+   "kind": "card",
+   "title": "디즈니 스타라이트 빌리지 최대 5만원 결제일할인",
+   "summary": "건별 5만원 이상 결제 시 5% 결제일할인, 기간 내 1회 최대 5만원",
+   "category": "응모형",
+   "startsAt": "2026-12-08",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "THE TWENTY 회원, 삼성 개인 신용카드(가족카드 포함)",
+    "이벤트 페이지에서 '혜택 링크하기'를 누른 뒤 결제해야 인정",
+    "행사대상점에서 건별 5만원 이상 결제 시 5% 결제일할인",
+    "기간 내 1회, 할인한도 5만원",
+    "대상점은 디즈니 스타라이트 빌리지(성수 에스팩토리 D동 1층)"
+   ],
+   "url": "https://www.samsungcard.com/personal/event/ing/UHPPBE1403M0.jsp?cms_id=3765427",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "samsung-202612-hotelscom-12off-3765412",
+   "kind": "card",
+   "title": "호텔스닷컴 최대 12% 즉시할인 쿠폰",
+   "summary": "7%·12% 할인 쿠폰, 12%는 최대 10만원",
+   "category": "해외/여행",
+   "startsAt": "2026-12-07",
+   "endsAt": "2027-03-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "예약·결제 2026-12-07~12-20(카드 승인일), 체크아웃 2026-12-07~2027-03-31",
+    "삼성카드 여행이나 이벤트 페이지 '호텔스닷컴 바로가기'로 접속해 예약",
+    "쿠폰코드 SSCARD7은 7% 한도 없음, SSCARD12는 12% 최대 10만원(USD 70)",
+    "선불 결제만 쿠폰 적용, 두 쿠폰 동시 사용 불가",
+    "쿠폰 사용 시 호텔스닷컴 리워드 적립 불가, 간편결제 결제 제외",
+    "할인은 세금·봉사료 제외 금액 기준"
+   ],
+   "url": "https://www.samsungcard.com/personal/event/ing/UHPPBE1403M0.jsp?cms_id=3765412",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "samsung-202612-shilla-dutyfree-3764426",
+   "kind": "card",
+   "title": "신라인터넷면세점 최대 9만원 결제일할인",
+   "summary": "카카오페이·토스페이 결제 시 최대 5만원·4만원 할인",
+   "category": "해외/여행",
+   "startsAt": "2026-12-08",
+   "endsAt": "2026-12-21",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "행사1 12-08~12-15 카카오페이, 행사2 12-16~12-21 토스페이로 결제",
+    "행사1은 15만/35만/65만/75만원 이상 결제 시 1만/2만/4만/5만원 할인",
+    "행사2는 15만/35만/50만/65만원 이상 결제 시 1만/2만/3만/4만원 할인",
+    "삼성 개인 신용카드(가족카드 포함), 각 행사 1인 1회",
+    "네이버페이·삼성페이·PAYCO 등 다른 간편결제 결제 제외",
+    "신라면세점 카카오페이·토스페이 즉시할인 행사와 중복 적용 가능"
+   ],
+   "url": "https://www.samsungcard.com/personal/event/ing/UHPPBE1403M0.jsp?cms_id=3764426",
+   "cashbackAmount": 50000,
+   "cashbackIsMaximum": true,
+   "channel": "카드사 공식"
+  }
+ ]
+}
