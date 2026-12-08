@@ -1,0 +1,63 @@
+{
+ "type": "card-terms",
+ "issuer": "IBK기업은행",
+ "collectedAt": "2026-12-09",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "ibk-757777",
+   "queueKey": "ibk-757777",
+   "name": "데일리위드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=757777&mbkNo=003",
+   "termsUrl": null,
+   "docDate": "2025-08-08",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": null,
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "기본캐시백",
+     "place": "6대 생활영역(음식점·온라인쇼핑·대형마트·편의점·통신비·병원비·교통)",
+     "value": "1%",
+     "valueType": "캐시백",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "전월 1일~말일 국내외 가맹점 이용금액 50만원 이상",
+      "오프라인 매장 결제 건만(온라인·간편결제 제외)"
+     ],
+     "limits": "한도 없음(주유 이용금액은 월 50만원까지 인정)"
+    },
+    {
+     "label": "추가 캐시백",
+     "place": "6대 생활영역 중 이용금액이 가장 많은 1개 영역",
+     "value": "1%",
+     "valueType": "캐시백",
+     "minimumSpend": 500000,
+     "cap": 100000,
+     "capScope": "월",
+     "limits": "월 최대 10만원",
+     "conditions": [
+      "전월 1일~말일 국내외 가맹점 이용금액 50만원 이상",
+      "가장 많이 이용한 1개 영역에만 적용"
+     ],
+     "shared": null
+    }
+   ]
+  }
+ ]
+}

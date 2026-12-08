@@ -1,0 +1,107 @@
+{
+ "type": "card-terms",
+ "issuer": "우리카드",
+ "collectedAt": "2026-12-09",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "woori-103564",
+   "queueKey": "woori-103564",
+   "name": "E1 우리카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103564",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/7/18/1fa469f9-09cd-449c-9efb-1bd48d7b18c6.pdf",
+   "docDate": "2025-07-09",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "Mastercard"
+   ],
+   "minimumSpend": 400000,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "할인·적립 서비스가 적용된 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "E1 충전소 10% 청구할인",
+     "place": "E1 충전소(LPG·수소·전기)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 20000
+      }
+     ],
+     "cap": 20000,
+     "capScope": "월",
+     "limits": "월 1만원(40만~80만원)·2만원(80만원 이상)",
+     "conditions": [],
+     "shared": null
+    },
+    {
+     "label": "편의점 업종 10% 청구할인",
+     "place": "편의점 업종",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "월 5,000원",
+     "conditions": [
+      "오프라인 일반 결제 건에 한함",
+      "백화점·대형할인점·면세점·공항·미군부대·리조트 등 일부 입점 매장 할인 제외"
+     ],
+     "shared": null
+    },
+    {
+     "label": "커피 업종 10% 청구할인",
+     "place": "커피 업종",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "월 5,000원",
+     "conditions": [
+      "커피브랜드 상품권·선불카드 구입/충전 금액 제외",
+      "백화점·대형할인점·면세점·공항·미군부대·리조트 등 일부 입점 매장 할인 제외"
+     ],
+     "shared": null
+    }
+   ]
+  }
+ ]
+}

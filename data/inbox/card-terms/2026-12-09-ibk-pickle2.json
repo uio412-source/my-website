@@ -1,0 +1,208 @@
+{
+ "type": "card-terms",
+ "issuer": "IBK기업은행",
+ "collectedAt": "2026-12-09",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "ibk-755999",
+   "queueKey": "ibk-755999",
+   "name": "국민행복카드(신용)",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+   "termsUrl": null,
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 이용실적(매출 승인일 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "해외가맹점 이용금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "백화점·대형마트 입점 점포"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "BABY",
+     "label": "의료",
+     "place": "병·의원, 조산원, 산후조리원",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "월 2회·최대 2만원 · 통합 한도",
+     "conditions": [
+      "정부지원금 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "group": "BABY",
+     "label": "온라인 쇼핑",
+     "place": "G마켓, 옥션, 11번가, 쿠팡, 티몬, 위메프, 보리보리",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "월 2회 · 통합 한도",
+     "conditions": [
+      "3만원 이상 승인 건",
+      "상품권 구매 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "group": "BABY",
+     "label": "커피·외식",
+     "place": "스타벅스·커피빈·카페베네, 아웃백·온더보더·VIPS",
+     "value": "10~20%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "커피 월 4회·레스토랑 월 1회 · 통합 한도",
+     "conditions": [
+      "1만원 이상 승인 건",
+      "백화점·대형마트 입점 점포 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "group": "BABY",
+     "label": "이동통신",
+     "place": "이동통신요금 자동이체",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 1000,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "월 5천/1만/2만/3만원(실적 구간별)",
+     "conditions": [
+      "자동이체 신청 건"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "group": "GREEN",
+     "label": "에코머니 적립",
+     "place": "국내 전 가맹점",
+     "value": "0.2~0.8%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "서비스 타입(green life) 선택 시"
+     ]
+    }
+   ]
+  }
+ ]
+}

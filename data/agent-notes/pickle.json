@@ -1,9 +1,93 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-08T04:50:00+09:00",
+ "updatedAt": "2026-12-09T04:55:00+09:00",
  "lock": null,
  "runs": [
+  {
+   "at": "2026-12-09T04:55:00+09:00",
+   "kind": "audit",
+   "pr": null,
+   "summary": "8일차 야간 가속 검수 — 7일차까지 남은 비신한 잔여 125장(정리본 없음 85·있음 40) 중 원문을 새로 확보한 39장 + A13/A14 후속 + 수집 대기열 todo 20장. 원문 경로: 현대 상품공시 가이드북 5·NH IpCc2021R 4·삼성 code= 상세 6·IBK/SC/신협/MG/KB 6·우리 브라우저 textContent 3·대기열 20(수협·토스·카카오 등). 정리본 5장 정정(ibk-757777 추가캐시백 1%·월 10만 신설, woori-103564 1→3줄, kb-01998 전월 10/30만 구간, ibk-755999 통합 한도 tiers, im-311472 통합 한도 tiers), 모델 24건/18장에 혜택별 전월실적(minimumSpend) 반영, nh-90010518 A14 그룹 연결, kb-01998 terms-rules 요율 6건 실적 반영. A13 41→17(원문 미확보 카드만 남김)·A14 4→3·A9/A10/A11/A15 0 유지. 누적 1,082→1,121/1,579. 유료 모델 0회.",
+   "picking": {
+    "checked": 59,
+    "source": 39,
+    "compared": 19,
+    "fixed": 6,
+    "pending": 92,
+    "note": "A13 24건/18장 + A14 1장은 모델 패치 · 누적 1,121/1,579(새 원문 39장) · B1 276 · B2 590 · 우리 39·광주 34·MG 11 보류"
+   },
+   "changedCards": [
+    "ibk-757777",
+    "woori-103564",
+    "kb-01998",
+    "ibk-755999",
+    "im-311472",
+    "nh-90010518"
+   ],
+   "modelPatched": [
+    "ibk-756151",
+    "nh-90010044",
+    "nh-90010046",
+    "nh-90010050",
+    "nh-90010461",
+    "nh-90010538",
+    "nh-90010565",
+    "kn-0000204104",
+    "lotte-C12667-A12667",
+    "lotte-C12807-A12807",
+    "lotte-C15817-A15817",
+    "lotte-P11198-A11198",
+    "samsung-aap1779",
+    "samsung-aap1780",
+    "samsung-abp0291",
+    "post-650103500101",
+    "hana-18242",
+    "hyundai-nexon-unlimited"
+   ],
+   "skipped": [
+    {
+     "target": "woori-* 39장",
+     "reason": "상세 HTML이 공통 내비(5,279자)라 서버 수집 불가",
+     "retry": "브라우저로 상세 → [role=tabpanel] textContent(3장 확인). 다음 회차에 10~15장씩"
+    },
+    {
+     "target": "kj-* 34장(광주은행)",
+     "reason": "kjbank.com이 사이트 루트까지 400 Request Blocked(WAF)",
+     "retry": "브라우저 렌더 또는 상품공시실 PDF 링크를 브라우저로 확보"
+    },
+    {
+     "target": "mg-* 11장",
+     "reason": "mbank.kfcc.co.kr 스크립트 렌더(정적 7자), 하나 leaflet은 날짜별 판본",
+     "retry": "브라우저로 '더보기' 펼친 뒤 textContent"
+    },
+    {
+     "target": "kb-04131·hana-kiwoom",
+     "reason": "카드 전용 혜택 표 없이 셸·내비만",
+     "retry": "상품설명서 PDF 존재 여부 확인"
+    },
+    {
+     "target": "jb-credit-10/12·busan-0600000015/0504",
+     "reason": "전북 PDF 다운로드 차단·부산 이미지 PDF",
+     "retry": "브라우저 다운로드 또는 PNG 렌더"
+    },
+    {
+     "target": "post-660109442101·woori-102486",
+     "reason": "원문이 카드 표 일부만 담아 정리본 수치 근거 확인 불가",
+     "retry": "상품안내서 PDF 확보 후 재대조"
+    },
+    {
+     "target": "정리본 없는 20장(bc·lotte·suhyup·jb·internet·samsung·post)",
+     "reason": "원문만 확보, 정리본 신설은 다음 회차",
+     "retry": "원문 저장 위치 /workspace/work/night1209/orig2·orig3"
+    },
+    {
+     "target": "collect-queue todo 22장",
+     "reason": "20장 원문 확보(전북 8·롯데 2 실패), 정리본 신설 전이라 status 유지",
+     "retry": "정리본 작성 후 queue.py"
+    }
+   ]
+  },
   {
    "at": "2026-12-07T06:50:00+09:00",
    "kind": "audit",
