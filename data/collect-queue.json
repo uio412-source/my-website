@@ -4,8 +4,8 @@
  "lastCollected": {
   "card-terms": "2026-12-09",
   "brand-services": "2026-12-02",
-  "card-events": "2026-12-05",
-  "hotel-events": "2026-12-01",
+  "card-events": "2026-12-09",
+  "hotel-events": "2026-12-09",
   "travel-events": "2026-12-05",
   "card-products": "2026-12-03"
  },
@@ -26,7 +26,7 @@
    "total": 88
   },
   "eventSources": {
-   "collected": 24,
+   "collected": 26,
    "total": 30
   }
  },
@@ -50,7 +50,7 @@
    "type": "card-events",
    "name": "삼성카드",
    "url": "https://www.samsungcard.com/personal/event/ing/UHPPBE1403M0.jsp",
-   "lastCollected": "2026-11-25"
+   "lastCollected": "2026-12-09"
   },
   {
    "key": "card-events:현대카드",
@@ -120,7 +120,7 @@
    "type": "hotel-events",
    "name": "Marriott",
    "url": "https://www.marriott.com/ko/offers.mi",
-   "lastCollected": null
+   "lastCollected": "2026-12-09"
   },
   {
    "key": "hotel-events:Hilton",
@@ -134,21 +134,21 @@
    "type": "hotel-events",
    "name": "IHG",
    "url": "https://www.ihg.com/content/kr/ko/offers",
-   "lastCollected": null
+   "lastCollected": "2026-12-09"
   },
   {
    "key": "hotel-events:Accor",
    "type": "hotel-events",
    "name": "Accor",
    "url": "https://all.accor.com/a/ko/deals-corner.html",
-   "lastCollected": "2026-11-30"
+   "lastCollected": "2026-12-09"
   },
   {
    "key": "hotel-events:Hyatt",
    "type": "hotel-events",
    "name": "Hyatt",
    "url": "https://world.hyatt.com/content/gp/ko/offers.html",
-   "lastCollected": "2026-12-01"
+   "lastCollected": "2026-12-09"
   },
   {
    "key": "travel-events:대한항공",
