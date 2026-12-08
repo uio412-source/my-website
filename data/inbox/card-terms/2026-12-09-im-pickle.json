@@ -1,0 +1,115 @@
+{
+ "type": "card-terms",
+ "issuer": "iM뱅크",
+ "collectedAt": "2026-12-09",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "im-311472",
+   "queueKey": "im-311472",
+   "name": "olleh Super DC카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=311472&mbkNo=031",
+   "termsUrl": null,
+   "docDate": "2021-09-14",
+   "annualFee": [
+    {
+     "brand": "UnionPay",
+     "amount": 8000
+    },
+    {
+     "brand": "Visa",
+     "amount": 13000
+    }
+   ],
+   "brands": [
+    "UnionPay",
+    "Visa"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 국내외 가맹점 승인금액(상품권·제세공과금 제외)",
+   "grace": "카드 수령월의 다음 달 말일까지 월 7천원 할인 서비스 제공",
+   "spendExclusions": [
+    "상품권",
+    "제세공과금"
+   ],
+   "benefitExclusions": [
+    "상품권 구매",
+    "백화점·마트 등 입점 점포"
+   ],
+   "benefits": [
+    {
+     "group": "통신",
+     "label": "KT 통신요금",
+     "place": "KT 이동통신·인터넷·IPTV·와이브로·인터넷전화·집전화 자동이체",
+     "value": "7,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 7000,
+     "capScope": "월",
+     "limits": "통합 월 7천·1만5천원",
+     "conditions": [
+      "청구된 통신료를 초과하지 않음"
+     ],
+     "shared": "월간 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      }
+     ]
+    },
+    {
+     "group": "커피",
+     "label": "커피",
+     "place": "슬립리스 인 시애틀",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "shared": "월간 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      }
+     ],
+     "limits": "통합 월 7천·1만5천원"
+    },
+    {
+     "group": "연간 캐시백",
+     "label": "연간사용",
+     "place": "발급일부터 1년간 1,500만원 이상 사용",
+     "value": "30,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 30000,
+     "capScope": "연",
+     "limits": "연 1회",
+     "conditions": [
+      "발급일부터 1년 이상 사용한 고객"
+     ]
+    },
+    {
+     "group": "적립",
+     "label": "후불교통",
+     "place": "후불교통카드 이용금액",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "TOP포인트 적립"
+    }
+   ]
+  }
+ ]
+}

@@ -714,6 +714,17 @@ cards: kb-09246 부터 · brandPrograms: lotte-visa-platinum 부터
 - **원문이 “제공되지 않습니다”라고 적은 서비스는 표에서 지웁니다.** 롯데 다이아몬드 위버스카이 SKYPASS의 공항 라운지는 `UnionPay DIAMOND 서비스 중 국내/해외 공항 라운지 서비스는 제공되지 않습니다`(롯데카드 기준)라 정리본에서 삭제했습니다. 상위 브랜드 서비스와 발급사 제공 서비스를 섞지 않습니다.
 - **카드명이 바뀐 카드**는 `name`을 원문 표시명으로 바꾸고 이전 이름을 `searchAliases`에 남깁니다(카드 ID·혜택은 유지). `woori-102865` → `우리 모두의카드(체크)`(이전 이름 `K-패스 우리카드(체크)`는 검색 별칭).
 
+### 2026-12-09 8일차에서 확인한 원문 경로 (삼성·하나·KB·광주·우리)
+
+- **삼성카드 상세 정적 주소**: `https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=<카드코드 대문자>(예: AAP1729)`가 혜택 표까지 담은 정적 HTML(13만자대)을 줍니다. `detail.do?prdtCd=`는 에러 페이지입니다.
+- **하나카드 모바일 상세**: `https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=<카드번호>`(모바일 UA)가 카드 상세를 줍니다. 같은 번호라도 단종·지역 카드는 공통 내비만 나오니 본문 길이를 확인합니다.
+- **MG+ 하나카드**: `mbank.kfcc.co.kr`는 정적 7자입니다. `m.hanacard.co.kr/leaflet/15/<번호>_<날짜>.pdf` 중 **텍스트가 살아 있는 판본**만 대조에 씁니다(날짜를 모르면 이미지 1쪽 PDF가 내려옵니다).
+- **KB국민카드**: `card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=<번호>&mainCC=a`는 카드 메뉴·국제브랜드 안내만 담은 셸(2.4만자)이라 혜택 표 대조에 쓰지 않습니다. `img2.kbcard.com/obj/card/download/<번호>__prdctOpmn_<날짜>.pdf` 상품설명서가 있는 카드만 대조합니다.
+- **광주은행**: `kjbank.com`은 requests로 사이트 루트까지 전부 `400 Request Blocked`(WAF)입니다. 브라우저 렌더만 남아 있습니다.
+- **우리카드**: 상세 페이지의 혜택 탭은 `[role=tabpanel]`의 **textContent**로 읽고, `PDF 보기 → 상품공시실 → 상품설명서 다운로드`가 텍스트 PDF(예: E1 5,496자)라 표 대조에 더 정확합니다. `cardClause` PDF는 여전히 이미지 2쪽입니다.
+- **혜택별 전월실적을 정리본에 적었으면 모델에도 옮깁니다.** `terms-plans`/`terms-rules`의 같은 요율 `minimumSpend`가 0으로 남으면 A13이 됩니다. 변환기는 이미 모델이 있는 카드를 다시 만들지 않으니 **수정 카드만 손으로 패치**하고, `terms-rules`(변환기 산출)를 고칠 때는 다음 `terms_to_rules.py` 실행에 덮인다는 점을 기록에 남깁니다.
+- **같은 통합 한도를 쓰는 규칙에 그룹을 묶습니다.** 정리본의 `shared`가 같은 여러 혜택이 모델 규칙에서 그룹 없이 따로 놀면 A14입니다. 계획의 `groups: [{id, cap}]` + 각 규칙 `groupIds`로 묶습니다(`nh-90010518`).
+
 ### 화물복지·유류구매 카드는 주유 표와 생활 서비스를 나눠 적기 (2026-12-06 4일차)
 
 - 우리 화물차유류구매(개인체크 `woori-103444`·개인신용 `woori-103443`), 카드의정석 화물복지(체크 `woori-102863`·+ `woori-102862`)는 정리본이 **‘유가보조금’ 한 줄**로 끝나 있던 카드입니다. 원문에는 정유사별 현장할인+캐시백/추가할인 리터당 표와 생활 서비스가 따로 있습니다.
