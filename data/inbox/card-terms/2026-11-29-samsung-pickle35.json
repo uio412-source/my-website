@@ -469,8 +469,23 @@
      "valueType": "캐시백",
      "minimumSpend": 300000,
      "cap": null,
-     "capScope": null,
-     "shared": "통합 월 캐시백한도"
+     "capScope": "월",
+     "shared": "통합 월 캐시백한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 2000
+      },
+      {
+       "spend": 600000,
+       "cap": 4000
+      },
+      {
+       "spend": 1000000,
+       "cap": 6000
+      }
+     ],
+     "limits": "통합 한도 내 · 30만 2,000/60만 4,000/100만 6,000"
     },
     {
      "label": "의료·교육",
@@ -479,8 +494,23 @@
      "valueType": "캐시백",
      "minimumSpend": 300000,
      "cap": null,
-     "capScope": null,
-     "shared": "통합 월 캐시백한도"
+     "capScope": "월",
+     "shared": "통합 월 캐시백한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 2000
+      },
+      {
+       "spend": 600000,
+       "cap": 4000
+      },
+      {
+       "spend": 1000000,
+       "cap": 6000
+      }
+     ],
+     "limits": "통합 한도 내 · 30만 2,000/60만 4,000/100만 6,000"
     }
    ]
   }
