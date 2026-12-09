@@ -106,6 +106,7 @@ def conversion_rates(card: dict):
         if minimum_spend is None or minimum_spend <= 0:
             minimum_spend = card.get("minimumSpend")
         minimum_spend = int(minimum_spend)
+        benefit_min_spend = int(benefit.get("minimumSpend") or 0)
         cap = cap_at_min_tier(benefit, minimum_spend)
         if cap is None and percent > 5:
             return None, "한도 없는 5% 초과"
@@ -113,6 +114,9 @@ def conversion_rates(card: dict):
             return None, "한도 0"
         note_parts = [p for p in (benefit.get("group"), benefit.get("place")) if p]
         note = "상품설명서 표: " + " | ".join(note_parts + [value])
+        if benefit_min_spend > (card.get("minimumSpend") or 0):
+            # 혜택별 전월실적이 카드 전체 실적보다 높으면 그 줄에 적어 둡니다 (A13 방지, 2026-12-10)
+            note += f" | 전월 {benefit_min_spend:,}원 조건"
         if cap is not None:
             note += f" | 월 한도 {cap:,}원"
         conditions = [c for c in (benefit.get("conditions") or []) if c][:2]
@@ -167,9 +171,18 @@ def build(dry_run: bool, limit: int | None):
     built = {c["id"]: c for c in apply_verified_rules(snapshot["cards"])}
     try:
         previous = json.loads(gzip.decompress((DATA / "terms-rules.json.gz").read_bytes()).decode())
-        patches = dict(previous.get("patches") or {})
+        previous_patches = dict(previous.get("patches") or {})
     except FileNotFoundError:
-        patches = {}
+        previous_patches = {}
+    # 지난번에 이 변환기가 만든 요율은 정리본이 바뀌면 다시 만들어야 합니다. 그대로 두면
+    # 정리본에 혜택별 전월실적을 적어도 모델의 minimumSpend 가 0으로 남아 A13 이 됩니다
+    # (2026-12-10 9일차). 손으로 검수한 요율(verified-card-rules)은 값이 다르므로 건드리지 않습니다.
+    for cid, patch in previous_patches.items():
+        card = built.get(cid)
+        if card and card.get("rewardRates") == patch.get("rewardRates"):
+            built[cid] = {k: v for k, v in card.items()
+                          if k not in ("rewardRates", "rewardModelComplete", "rewardCoveragePending", "rewardCoverageNote")}
+    patches = dict(previous_patches)
 
     added, skipped, values, rejected = [], {}, [], {}
     for card in terms.get("cards") or []:
@@ -209,6 +222,12 @@ def build(dry_run: bool, limit: int | None):
     print(f"요율 모델 추가 {len(added)}장 · 카드 DB와 이름이 달라 건너뜀 {len(rejected)}장")
     for reason, n in sorted(skipped.items(), key=lambda x: -x[1]):
         print(f"  건너뜀 {reason}: {n}장")
+    kept = sorted(set(patches) & set(previous_patches))
+    stale = sorted(cid for cid in set(previous_patches) - set(patches)
+                   if previous_patches[cid].get("refreshedAt") is None)
+    if previous_patches:
+        print(f"지난 변환분 {len(previous_patches)}장 중 새 정리본으로 다시 만든 {len(kept)}장"
+              + (f" · 정리본으로는 다시 못 만드는 {len(stale)}장은 그대로 둠 ({', '.join(stale[:8])})" if stale else ""))
     for cid, name, labels, value in sorted(values, key=lambda x: -x[3])[:15]:
         print(f"  {cid:26s} {name[:22]:24s} 최고 {value:5.2f}%  ({', '.join(labels[:3])})")
     if dry_run:
