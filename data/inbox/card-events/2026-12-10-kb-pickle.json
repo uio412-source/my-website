@@ -1,0 +1,83 @@
+{
+ "type": "card-events",
+ "issuer": "KB국민카드",
+ "collectedAt": "2026-12-10",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001"
+ ],
+ "events": [
+  {
+   "id": "kb-202612-kurly-12000",
+   "kind": "card",
+   "title": "컬리 최대 1만 2천원 할인",
+   "summary": "첫구매 1만2천원·웰컴백 1만원·3천원 쿠폰",
+   "category": "기타",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": true,
+   "cards": [
+    "KB국민 개인 신용·체크카드"
+   ],
+   "conditions": [
+    "컬리 KB국민카드 회원 전용 페이지에서 쿠폰 다운로드 후 KB국민카드로 결제해야 적용",
+    "첫구매 쿠폰 1만2천원: 컬리 첫구매 고객이 2만원 이상 주문",
+    "웰컴백 쿠폰 1만원: 최근 3개월 컬리 배송 완료 이력 없는 고객(첫구매 쿠폰과 중복 불가)",
+    "3천원 쿠폰: 전체 고객 6만원 이상 주문",
+    "ID당 1회 발급, 쿠폰 다운로드 후 7일간 사용, 다른 쿠폰과 중복 불가",
+    "기업·비씨·선불·카카오뱅크·토스 등 제휴카드는 제외, 설치배송·여행·티켓·가전 등 일부 상품 제외"
+   ],
+   "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002814",
+   "cashbackAmount": 12000,
+   "cashbackIsMaximum": true,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "kb-202612-overseas-fee-pointback",
+   "kind": "card",
+   "title": "해외 이용금액 1.1% 포인트백",
+   "summary": "해외 20만원 이상 이용 시 최대 100만 포인트리",
+   "category": "해외/여행",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": true,
+   "cards": [
+    "KB국민 Visa 개인 신용·체크카드"
+   ],
+   "conditions": [
+    "응모 후 행사 기간 중 대상카드로 해외가맹점에서 원화환산 20만원 이상 이용",
+    "이용금액의 1.1%를 포인트리로 지급(최대 100만 포인트리, 100포인트 단위 반올림)",
+    "KB국민 Visa 개인 신용·체크 기보유 고객 대상, 기업·비씨카드 제외",
+    "KB국민카드 승인 후 2027-02-26까지 매입된 금액만 실적에 포함",
+    "카카오페이 등록 등 국내 이용금액, 현금서비스·가상화폐 거래소는 제외",
+    "2027-03-05 이내 본인 회원에게 지급"
+   ],
+   "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002831",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "kb-202612-kbsavings-pangpang-check-20000",
+   "kind": "card",
+   "title": "KB저축은행 팡팡 체크 신규 2만원 캐시백",
+   "summary": "신규 발급 후 2만원 이상 결제 시 캐시백",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "KB저축은행 팡팡 KB체크카드"
+   ],
+   "conditions": [
+    "KB국민 체크카드 신규 고객(최초 발급·유효기간 만료 후 발급·2026-10-31 이전 탈회 후 재발급)",
+    "신규 발급한 팡팡 KB체크카드로 2027-01-06까지 2만원 이상 결제",
+    "2027-01-31 이내 체크카드 출금계좌로 2만원 캐시백 입금",
+    "체크카드 신규 고객 행사는 1인 1회, 다른 신규 고객 행사와 중복 불가",
+    "상품권 구매·선불카드 충전·현금 IC 이용금액은 실적에서 제외"
+   ],
+   "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001?mainCC=a&eventNum=1002840",
+   "cashbackAmount": 20000,
+   "channel": "카드사 공식"
+  }
+ ]
+}
