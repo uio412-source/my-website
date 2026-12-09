@@ -1,8 +1,13 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-10T03:10:00+09:00",
- "lock": null,
+ "updatedAt": "2026-12-10T06:12:00+09:00",
+ "lock": {
+  "area": "data/inbox/** · paymorevent/data/events.json·issuance-events.json·community-card-picks.json · hotels/events.json",
+  "branch": "ai/chatgpt/events-2026-12-10-pickle",
+  "startedAt": "2026-12-10T06:12:00+09:00",
+  "note": "Mr. Cards 이벤트·카드사 상품공시실·Mr. Hotels 이벤트 2026-12-10 일일 최신화"
+ },
  "runs": [
   {
    "at": "2026-12-10T05:10:00+09:00",

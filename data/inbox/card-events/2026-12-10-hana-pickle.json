@@ -1,0 +1,264 @@
+{
+ "type": "card-events",
+ "issuer": "하나카드",
+ "collectedAt": "2026-12-10",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://m.hanacard.co.kr/MPAEVT100M.web"
+ ],
+ "events": [
+  {
+   "id": "hana-202612-meokgaebi-coupon-60660",
+   "kind": "card",
+   "title": "먹깨비 하나카드 6만원 쿠폰",
+   "summary": "먹깨비 앱 10만원 이용 시 2만원 쿠폰 3매",
+   "category": "기타",
+   "startsAt": "2026-12-07",
+   "endsAt": "2026-12-31",
+   "entryRequired": true,
+   "cards": [
+    "먹깨비 하나카드"
+   ],
+   "conditions": [
+    "직전 6개월(2026-06-07~12-06) 무실적 고객만 참여, 이벤트 페이지에서 응모 필수",
+    "먹깨비 앱에서 이용기간 내 10만원 이상 결제(12-07~12-31)해야 충족",
+    "충족 시 2만원 할인쿠폰 3매(총 6만원)를 2027-02-28 이내 문자(LMS)로 지급",
+    "쿠폰 유효기간은 지급월부터 3개월, 주문 1건당 1매만 사용",
+    "쿠폰은 배달팁 제외 주문금액 2만1천원 이상 결제 시 사용 가능",
+    "세금·상품권 구매·선불충전·가족카드 이용금액은 실적에서 제외"
+   ],
+   "url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=60660",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "hana-202612-newyear-overseas-money-60692",
+   "kind": "card",
+   "title": "해외 결제하고 세뱃돈 받으세양",
+   "summary": "해외 결제금액 누적 시 최대 5만 하나머니",
+   "category": "해외/여행",
+   "startsAt": "2026-12-15",
+   "endsAt": "2027-02-14",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "기간 중 해외 온·오프라인 가맹점 결제금액 합산 기준, 응모 필수(응모 전 이용금액 제외)",
+    "100만원 이상 1만·200만원 이상 3만·300만원 이상 5만 하나머니 적립(1인 최대 5만)",
+    "하나 개인 신용·체크카드 대상, 하나BC카드 제외",
+    "2027-02-28까지 카드사에 정상 접수된 금액만 실적에 포함",
+    "2027-03-15 이내 혜택 지급, 지급 전 해지·탈회 시 미제공"
+   ],
+   "url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=60692",
+   "cashbackAmount": 50000,
+   "cashbackIsMaximum": true,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "hana-202612-ai-subscription-money-60690",
+   "kind": "card",
+   "title": "ChatGPT·Claude 구독하고 1만 하나머니",
+   "summary": "AI 정기구독 2종 결제 시 각 5천 하나머니",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "이벤트 응모와 대상 구독서비스 정기구독 결제 모두 필요(순서 무관)",
+    "Claude 정기구독 결제 5천, ChatGPT 정기구독 결제 5천 하나머니(1인 최대 1만)",
+    "하나 개인 신용·체크카드 대상, 하나BC카드 제외",
+    "2026년 9~11월에 하나카드로 결제한 이력이 있는 구독서비스는 제외",
+    "2027-01-20 이내 하나머니 적립"
+   ],
+   "url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=60690",
+   "cashbackAmount": 10000,
+   "cashbackIsMaximum": true,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "hana-202612-tax-partial-installment-8700",
+   "kind": "card",
+   "title": "국세·지방세 부분 무이자 할부",
+   "summary": "6·10·12개월 부분 무이자 할부",
+   "category": "국세 / 지방세",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "하나 개인 신용카드로 국세·지방세 납부 시 6/10/12개월 부분 무이자",
+    "수수료 면제 회차: 6개월은 4회차, 10개월은 5회차, 12개월은 6회차부터",
+    "국세는 손님부담 수수료 발생(일반납세자 신용 0.7%·체크 0.4%)",
+    "지방세는 고객 부담 수수료 없음, 하나BC카드 제외"
+   ],
+   "url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=8700",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "hana-202612-life-installment-8699",
+   "kind": "card",
+   "title": "생활 편의 업종 무이자 할부",
+   "summary": "온라인쇼핑 2~4개월·병원·백화점 무이자",
+   "category": "기타",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "온라인쇼핑 2~4개월 무이자, 6/10/12/18개월 부분 무이자(6개월 4회차부터 면제)",
+    "종합병원 2~3개월 무이자, 백화점 2~3개월 무이자",
+    "업종별 할부 개월·면제 회차가 다르므로 결제 전 확인",
+    "하나 개인 신용카드 대상, 하나BC카드 제외"
+   ],
+   "url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=8699",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "hana-202612-homeshopping-discount-60684",
+   "kind": "card",
+   "title": "12월 홈쇼핑 5~7% 할인",
+   "summary": "홈쇼핑 행사상품 5만원 이상 5~7% 할인",
+   "category": "기타",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "현대Hmall·CJ온스타일·GS샵·홈앤쇼핑·신세계라이브쇼핑 등 행사상품 5만원 이상 결제",
+    "5~7% 즉시할인, 최대 20만~28만원 한도(채널별 상이)",
+    "12월 행사 일자는 제휴사 홈페이지 참조",
+    "법인·하나BC·선불·기프트카드는 제외"
+   ],
+   "url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=60684",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "hana-202612-mart-cvs-discount-60682",
+   "kind": "card",
+   "title": "12월 대형마트·편의점 할인",
+   "summary": "GS25 와인 20%·CU 최대 30% 즉시할인",
+   "category": "기타",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "GS25 우리동네GS 앱 와인25+ 행사상품 20% 즉시할인(12-21~12-31)",
+    "CU 두산베어스 콜라보 상품 최대 30%, 연말 안주류 플래터·카나페 7종 40% 할인",
+    "CU 장보기특화점 과일·채소·두부·정육 등 20% 할인(12-01~12-31)",
+    "행사상품에 한하며 예산 소진 시 조기 종료될 수 있음",
+    "법인·하나BC·선불·기프트카드·토스뱅크·카카오페이머니카드와 간편결제는 제외"
+   ],
+   "url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=60682",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "hana-202612-onlineshopping-discount-60681",
+   "kind": "card",
+   "title": "12월 온라인쇼핑 생활 혜택",
+   "summary": "컬리 7~20% 쿠폰·네이버스토어 5~10% 할인",
+   "category": "기타",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "컬리 뷰티·주방·식품·가전 7~20% 쿠폰할인(ID당 상품별 1회)",
+    "네이버플러스스토어 디지털·가전 5~8%(최대 25만원), 자동차·공구 7~10%(최대 5만원)",
+    "네이버 패키지 여행 국내 5% 적립, 해외 3% 할인+5% 적립",
+    "행사상품에 한하며 예산 소진 시 조기 종료"
+   ],
+   "url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=60681",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "hana-202612-travel-dutyfree-60683",
+   "kind": "card",
+   "title": "12월 여행 혜택 면세점 페이백",
+   "summary": "신세계·롯데면세점 결제 시 포인트·페이백",
+   "category": "해외/여행",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "신세계면세점 명동점에서 하나카드 결제 시 구매금액대별 면세포인트 증정",
+    "롯데면세점 명동본점·월드타워·부산·제주점 결제 시 구매금액대별 페이백",
+    "세부 금액대는 가맹점 홈페이지 참조, 예산 소진 시 조기 종료"
+   ],
+   "url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=60683",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "hana-2026winter-resort-package-60667",
+   "kind": "card",
+   "title": "하나카드 전용 스키장·리조트 할인",
+   "summary": "리프트·렌탈 20~40%·워터파크 20~50% 할인",
+   "category": "기타",
+   "startsAt": "2026-12-01",
+   "endsAt": "2027-02-28",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "소노 비발디파크·모나용평·휘닉스평창·웰리힐리·하이원 등 제휴 리조트 현장 할인",
+    "리프트·장비렌탈 20~40%, 눈썰매장 20~50%, 워터파크 주중 30%/주말 20% 수준",
+    "할인은 본인 포함 4인 기준, 리조트·시설별 할인율과 제외 조건이 다름",
+    "하나 개인 신용·체크카드 대상, 하나BC카드 제외"
+   ],
+   "url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=60667",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "hana-202612-mega-coffee-60601",
+   "kind": "card",
+   "title": "결제계좌 변경하고 메가커피 10잔",
+   "summary": "하나은행 계좌 변경 후 5만원 이용 시 아메리카노",
+   "category": "기타",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "'응모하고 결제계좌 변경하기'로 응모 후 결제계좌를 하나은행으로 변경",
+    "2027년 1월 중 월 합산 5만원 이상 이용하고 하나은행 결제계좌 유지",
+    "2개월간 메가MGC커피 아메리카노 HOT 최대 10잔 제공",
+    "신용카드는 신용카드 결제계좌, 체크카드만 있으면 체크카드 결제계좌 변경"
+   ],
+   "url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=60601",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "hana-202612-travellog-mission-60487",
+   "kind": "card",
+   "title": "트래블로그 해외 결제 미션",
+   "summary": "해외 대상점 결제 시 3천~1만 하나머니",
+   "category": "해외/여행",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": true,
+   "cards": [
+    "트래블로그 신용·체크카드",
+    "MOVING 카드"
+   ],
+   "conditions": [
+    "트래블로그·트래블GO 앱의 전용 미션을 확인하고 참여해야 함",
+    "일본 세븐일레븐·로손·패밀리마트 각 2만원 이상 결제 시 3천 하나머니",
+    "일본 유니클로·다이소, 베트남 롯데마트, 중국 알리페이 등 5만원 이상 시 5천",
+    "스타벅스·맥도날드 2만원, 그랩·우버 각 5만원 이상 시 5천 하나머니",
+    "트래블로그·트래블GO는 Mastercard 브랜드만, 트래블로그+ 신용카드는 제외",
+    "혜택은 이용 후 다음 달 말일 이내 하나머니 적립"
+   ],
+   "url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=60487",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  }
+ ]
+}

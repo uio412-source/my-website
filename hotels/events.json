@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "note": "체인 공식 프로모션 페이지와 약관을 확인해 요약했습니다. endsAt(마지막 투숙일 또는 예약 마감)이 지나면 화면에서 자동으로 숨깁니다.",
  "events": [
   {
@@ -108,25 +108,6 @@
     "체크인 2일 전까지 예약, 리워즈 회원 전용 패키지는 카드사 할인 중복 불가"
    ],
    "url": "https://www.shillahotels.com/ko/theshilla/seoul/offers/packageDetail.do?no=46921865"
-  },
-  {
-   "id": "hyatt-yearend-sale-2026",
-   "program": "other",
-   "brand": "World of Hyatt",
-   "title": "연말 할인 혜택(연말 세일)",
-   "benefit": "하얏트 월드 회원 최대 25% 할인",
-   "kind": "할인",
-   "register": false,
-   "stayFrom": null,
-   "stayTo": null,
-   "endsAt": "2026-12-08",
-   "region": "전 세계 참여 호텔",
-   "points": [
-    "2026-12-08까지 예약",
-    "회원 최대 25% · 비회원 최대 20%",
-    "참여 호텔 한정, 약관 적용"
-   ],
-   "url": "https://world.hyatt.com/content/gp/ko/offers.html"
   },
   {
    "id": "hyatt-world-member-25off-2026",
@@ -386,6 +367,88 @@
     "신라베어 케이크 교환권 1매"
    ],
    "url": "https://www.shillahotels.com/ko/shillahotels/hub/offers/eventDetail.do?no=6014"
+  },
+  {
+   "id": "accor-meeting-2x-points-2026",
+   "program": "accor",
+   "brand": "ALL Accor",
+   "title": "미팅·이벤트 2배 리워드 포인트",
+   "benefit": "행사 개최 시 리워드 포인트 2배",
+   "kind": "포인트",
+   "register": true,
+   "stayFrom": null,
+   "stayTo": null,
+   "endsAt": "2026-12-31",
+   "region": "아시아·태평양·중동·아프리카",
+   "points": [
+    "2026-12-31까지 행사 개최",
+    "참여 호텔 대상",
+    "ALL 회원 등록 필요"
+   ],
+   "url": "https://all.accor.com/a/ko/deals-corner.html"
+  },
+  {
+   "id": "hilton-hilton-sale-2026apac",
+   "program": "hilton",
+   "brand": "Hilton",
+   "title": "The Hilton Sale — 아시아·태평양 세일",
+   "benefit": "BAR 20% 할인, 힐튼 아너스 회원 25%",
+   "kind": "할인",
+   "register": false,
+   "stayFrom": "2026-11-25",
+   "stayTo": "2027-06-30",
+   "endsAt": "2027-06-30",
+   "region": "아시아·태평양(일본·한국·괌 포함)",
+   "points": [
+    "예약 2026-11-18~2027-01-12",
+    "숙박 2026-11-25~2027-06-30",
+    "최소 7일 전 예약·2박 이상",
+    "아너스 회원은 한국·일본·괌 프리세일(2026-11-11~17) 예약 가능",
+    "환불 불가·변경 불가, 예약 시 전액 결제"
+   ],
+   "url": "https://www.hilton.com/en/p/hilton-sale/"
+  },
+  {
+   "id": "josun-palace-royal-sweet-winter-2026",
+   "program": "marriott",
+   "brand": "조선 팰리스 서울 강남",
+   "title": "로열 스위트 윈터 패키지",
+   "benefit": "초콜릿·스파클링 와인에 조식·팰리스 딜라이트까지",
+   "kind": "서울 패키지",
+   "register": false,
+   "stayFrom": "2026-12-08",
+   "stayTo": "2027-01-18",
+   "endsAt": "2027-01-18",
+   "region": "서울 강남",
+   "points": [
+    "예약·투숙 2026-12-08~2027-01-18, 스테이트 객실 844,250원부터(세금 포함)",
+    "발로나 초콜릿 2구 세트와 나이팀버 스파클링 하프보틀 제공",
+    "객실 유형에 따라 콘스탄스 2인 조식·팰리스 딜라이트·사우나 이용권 포함",
+    "초콜릿·와인은 투숙 중 객실 제공 또는 체크인·체크아웃 시 수령 선택",
+    "조선 웰니스 클럽 실내 수영장·피트니스 이용 포함"
+   ],
+   "url": "https://www.marriott.com/ko/offers/a-royal-sweet-winter-off-267994/sellc-josun-palace-a-luxury-collection-hotel-seoul-gangnam"
+  },
+  {
+   "id": "grand-hyatt-seoul-winter-on-ice-2027",
+   "program": "other",
+   "brand": "그랜드 하얏트 서울",
+   "title": "윈터 온 아이스 패키지",
+   "benefit": "객실+조식+아이스링크 2인+핫초코 2잔",
+   "kind": "서울 패키지",
+   "register": false,
+   "stayFrom": "2026-12-04",
+   "stayTo": "2027-02-28",
+   "endsAt": "2027-02-28",
+   "region": "서울 남산",
+   "points": [
+    "야외 아이스링크 운영 2026-12-04~2027-02-28, 남산에서 서울 야경을 보며 스케이팅",
+    "객실·조식(등록 성인)·아이스링크 입장+렌탈 2인·핫초코 2잔·다이어리 1개 제공",
+    "패키지 포함 사항은 투숙당 1회 제공, 실내 수영장·피트니스 이용 포함",
+    "12-24·25·31은 아이스링크 예약 불가, 이벤트 티켓은 12-15부터 네이버 선착순",
+    "스케이트 지참 시 이용권 20% 추가 할인(이벤트 패키지 제외)"
+   ],
+   "url": "https://www.hyatt.com/grand-hyatt/ko-KR/selrs-grand-hyatt-seoul/offers"
   }
  ]
 }
