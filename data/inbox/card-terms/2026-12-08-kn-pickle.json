@@ -1,0 +1,144 @@
+{
+ "type": "card-terms",
+ "issuer": "경남은행",
+ "collectedAt": "2026-12-08",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "kn-0000017219",
+   "queueKey": "kn-0000017219",
+   "name": "Daily＃2 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.knbank.co.kr/ib20/mnu/FPMCRD060101000?FNC_PRD_DIS_CD=05&FNC_PRD_NO=0000017219&ib20_wc=FPMCRD210LSTV00M%3AFPMCRD220DETV00M",
+   "termsUrl": null,
+   "docDate": "2026-06-19",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "BC Global",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "BC Global",
+    "Mastercard"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 이용금액(카드 종류별 제공 서비스 상이)",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "group": "문화",
+     "label": "영화",
+     "place": "전국 영화관 현장·인터넷 예매(A·B·C 카드)",
+     "value": "4,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 4000,
+     "capScope": "월",
+     "limits": "건당 1만원 이상·월 1회·연 6회",
+     "shared": "전월실적 구간별 월 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 300000,
+       "cap": 20000
+      }
+     ],
+     "conditions": [
+      "50만원 이상은 통합 할인한도 없음"
+     ]
+    },
+    {
+     "group": "쇼핑",
+     "label": "온라인쇼핑",
+     "place": "G마켓·옥션·11번가·쿠팡·티몬(B·C 카드)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 3000,
+     "capScope": "월",
+     "limits": "건당 3만원 이상·월 2회·연 12회",
+     "shared": "전월실적 구간별 월 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 300000,
+       "cap": 20000
+      }
+     ],
+     "conditions": [
+      "50만원 이상은 통합 할인한도 없음"
+     ]
+    },
+    {
+     "group": "생활",
+     "label": "편의점",
+     "place": "GS25(A·B·C 카드)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 3000,
+     "capScope": "월",
+     "limits": "건당 1만원 이상·월 2회",
+     "shared": "전월실적 구간별 월 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 300000,
+       "cap": 20000
+      }
+     ],
+     "conditions": [
+      "50만원 이상은 통합 할인한도 없음"
+     ]
+    },
+    {
+     "group": "교통",
+     "label": "교통요금",
+     "place": "창원·김해·양산·진주·밀양·사천·함안·부산·울산 시내버스·지하철, 수도권 버스·지하철(C 카드)",
+     "value": "100원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 1000,
+     "capScope": "월",
+     "limits": "일 2회·월 10회 · 건당 100원",
+     "shared": "전월실적 구간별 월 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 300000,
+       "cap": 20000
+      }
+     ],
+     "conditions": [
+      "50만원 이상은 통합 할인한도 없음"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,292 @@
+{
+ "type": "card-terms",
+ "issuer": "롯데카드",
+ "collectedAt": "2026-12-06",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "lotte-P10351-A10351",
+   "queueKey": "lotte-P10351-A10351",
+   "name": "다이아몬드 위버스카이 SKYPASS 카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P10351-A10351",
+   "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P10351-A10351.pdf",
+   "docDate": "2026-08-28",
+   "annualFee": [
+    {
+     "brand": "UnionPay",
+     "amount": 200000
+    }
+   ],
+   "brands": [
+    "UnionPay"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "AIR마일 적립",
+     "place": "국내·해외 가맹점",
+     "value": "1,000원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "limits": "실적·한도 없음, 대한항공 스카이패스 1:1 전환"
+    },
+    {
+     "label": "스페셜기프트",
+     "place": "롯데호텔·면세점 상품권·명품 바우처·골프용품 중 택1",
+     "value": "8~10만원 상당",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "limits": "연 1회",
+     "conditions": [
+      "발급 후 12개월 내 10만원 이용",
+      "국내선 동반자 무료 항공권과 택1"
+     ]
+    },
+    {
+     "label": "국내선 동반자 항공권",
+     "place": "대한항공 국내선 일반석 왕복",
+     "value": "동반자 무료",
+     "valueType": "무료",
+     "minimumSpend": 0,
+     "limits": "연 1회"
+    },
+    {
+     "label": "Concierge",
+     "place": "인천공항·KTX VIP 의전, 건강검진 예약·상담",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 100000,
+     "cap": null,
+     "capScope": "연",
+     "limits": "통합 연 1회"
+    },
+    {
+     "label": "해외 호텔",
+     "place": "해외특급호텔",
+     "value": "2박 결제 시 1박 무료",
+     "valueType": "무료",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": "연",
+     "limits": "연 1회",
+     "conditions": [
+      "1박당 10만원 상당"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "lotte-C02860-A02860",
+   "queueKey": "lotte-C02860-A02860",
+   "name": "롯데 체크플러스 카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=C02860-A02860",
+   "termsUrl": null,
+   "docDate": "2025-08-27",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "혜택별 산정 기간이 다릅니다. SK주유는 이용일 2일 전부터 92일, 영화·제휴외식은 전월 1일~말일.",
+   "grace": null,
+   "spendExclusions": [
+    "모든 무이자할부 이용금액",
+    "국세·지방세",
+    "건강보험·국민연금·고용보험·산재보험",
+    "초·중·고교 납입금·대학(대학원) 등록금",
+    "LH·SH 공사 공공임대료·부동산 임대료",
+    "아파트관리비·도시가스·전기·수도요금·공과금",
+    "기프트·선불카드 충전 및 구매·포인트 충전",
+    "상품권(모바일 상품권 포함) 구매",
+    "단기카드대출(현금서비스)·장기카드대출(카드론)",
+    "연회비·이자·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "해당 카드가 아닌 롯데카드 이용금액",
+    "모든 무이자할부 이용금액",
+    "취소·정정 매출",
+    "국세·지방세",
+    "건강보험·국민연금·고용보험·산재보험",
+    "공과금·아파트관리비·TV 수신료",
+    "기프트·선불카드 충전 및 구매·포인트 충전",
+    "상품권(모바일 상품권 포함) 구매",
+    "택시·고속버스·고속도로 통행료·대중교통",
+    "무승인전표·관세·벌금·과태료",
+    "단기카드대출·장기카드대출·연회비·이자·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "적립",
+     "label": "L.POINT 더블적립",
+     "place": "L.POINT 제휴사 현장 적립 가맹점",
+     "value": "2배",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": "현장 적립분만큼 1회 추가",
+     "conditions": [
+      "L.POINT 외 가맹점 번호를 쓰는 임대매장은 제외"
+     ]
+    },
+    {
+     "group": "적립",
+     "label": "SK주유포인트",
+     "place": "SK주유소(휘발유·등유·경유)",
+     "value": "리터당 50P",
+     "valueType": "적립",
+     "minimumSpend": null,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "일 30만원 · 월 100만원 적립한도",
+     "conditions": [
+      "최근 3개월 월평균 이용금액 30만원 이상",
+      "LPG 충전 제외, SK주유소 휘발유 기준유가 환산"
+     ]
+    },
+    {
+     "group": "소액신용",
+     "label": "소액신용서비스",
+     "place": "계좌 잔액 부족 시 신용결제",
+     "value": "30만원",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "일시불 30만원 한도",
+     "conditions": [
+      "계좌 잔액 부족 시 전액 신용카드 결제"
+     ]
+    },
+    {
+     "group": "문화",
+     "label": "롯데시네마",
+     "place": "롯데시네마 현장",
+     "value": "1,500원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "capScope": "건",
+     "cap": 1500,
+     "limits": "일 1회·월 5회·연 12회"
+    },
+    {
+     "group": "외식",
+     "label": "생어거스틴",
+     "place": "생어거스틴",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "capScope": "건",
+     "cap": 20000,
+     "limits": "일 1회, 이용액 20만원까지",
+     "conditions": [
+      "백화점·대형마트·호텔 입점 점포 제외"
+     ]
+    },
+    {
+     "group": "쇼핑",
+     "label": "롯데백화점",
+     "place": "롯데백화점",
+     "value": "5%",
+     "valueType": "할인",
+     "limits": "월 2매 e-쿠폰 + 무료주차권",
+     "minimumSpend": 0,
+     "conditions": [
+      "쿠폰 발행월 직전 6개월간 30만원 이상 이용",
+      "현장할인"
+     ]
+    },
+    {
+     "group": "쇼핑",
+     "label": "롯데면세점",
+     "place": "롯데면세점",
+     "value": "5~10%",
+     "valueType": "할인",
+     "conditions": [
+      "현장할인"
+     ]
+    },
+    {
+     "group": "쇼핑",
+     "label": "롯데ON",
+     "place": "롯데ON",
+     "value": "5%",
+     "valueType": "할인",
+     "conditions": [
+      "현장할인",
+      "일부 품목 제외"
+     ]
+    },
+    {
+     "group": "여가·문화",
+     "label": "롯데월드",
+     "place": "롯데월드",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "limits": "월 1회 · 연 6회",
+     "conditions": [
+      "본인 종합이용권, 현장할인"
+     ]
+    },
+    {
+     "group": "여가·문화",
+     "label": "롯데시네마",
+     "place": "롯데시네마",
+     "value": "1,500원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "limits": "일 1회 · 월 5회 · 연 12회",
+     "conditions": [
+      "현장구매 한정"
+     ]
+    },
+    {
+     "group": "여가·문화",
+     "label": "생어거스틴",
+     "place": "생어거스틴",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 20000,
+     "capScope": "건",
+     "limits": "일 1회 · 이용금액 20만원까지",
+     "conditions": [
+      "백화점·대형마트(몰)·호텔 입점 매장 제외"
+     ]
+    },
+    {
+     "group": "외식",
+     "label": "롯데리아·엔제리너스·나뚜루",
+     "place": "롯데리아, 엔제리너스커피, 나뚜루",
+     "value": "1,000원당 50원",
+     "valueType": "할인",
+     "conditions": [
+      "현장할인",
+      "마케팅 활용·롯데멤버스 고객정보 제공 동의 필요"
+     ]
+    }
+   ]
+  }
+ ]
+}

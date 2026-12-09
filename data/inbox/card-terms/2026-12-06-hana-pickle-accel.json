@@ -1,0 +1,121 @@
+{
+ "type": "card-terms",
+ "issuer": "하나카드",
+ "collectedAt": "2026-12-06",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "hana-17768",
+   "queueKey": "hana-17768",
+   "name": "JADE First Centum",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17768",
+   "termsUrl": null,
+   "docDate": "2024-06-05",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 1000000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 995000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 이용금액(※ 프리미엄 바우처는 연간 누적 이용금액 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·기프트카드 구매·충전",
+    "선불카드 충전",
+    "해외 단기카드대출·현금인출",
+    "아파트관리비",
+    "대학 등록금",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "바우처",
+     "label": "프리미엄 바우처",
+     "place": "TRAVEL(해외·항공·면세·여행 60만원 청구할인) 또는 HOTEL(특급호텔 레스토랑 20만원 현장할인+골프·프리미엄 아울렛 50% 할인) 중 택1",
+     "value": "60만원 또는 호텔 패키지",
+     "valueType": "할인",
+     "cap": 600000,
+     "capScope": "연",
+     "limits": "연 1회",
+     "conditions": [
+      "본인 회원만 제공",
+      "1차년도 카드 발급 후 200만원, 2차년도 이후 직전 1년 2,400만원 이상",
+      "호텔 바우처는 JADE 컨시어지 사전 예약"
+     ]
+    },
+    {
+     "group": "적립",
+     "label": "기본적립",
+     "place": "국내 가맹점",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "conditions": [
+      "지난달 실적 200만원 이상",
+      "월 적립 한도 소진 후 1.0%"
+     ]
+    },
+    {
+     "group": "적립",
+     "label": "특별적립",
+     "place": "해외·항공·면세·여행",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "conditions": [
+      "지난달 50만원 이상"
+     ]
+    },
+    {
+     "group": "적립",
+     "label": "주유·EV충전",
+     "place": "주유소·EV충전소",
+     "value": "리터당 200하나머니",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "conditions": [
+      "EV충전 50% (하나머니 적립)",
+      "지난달 50만원 이상"
+     ]
+    },
+    {
+     "group": "서비스",
+     "label": "공항 라운지",
+     "place": "THE Lounge 전세계 제휴공항",
+     "value": "무료",
+     "valueType": "무료",
+     "limits": "일 3회 · 연 10회",
+     "conditions": [
+      "본인·가족·동반자 합산"
+     ]
+    },
+    {
+     "group": "서비스",
+     "label": "주차",
+     "place": "제휴 주차장",
+     "value": "무료",
+     "valueType": "무료",
+     "limits": "월 2회"
+    }
+   ]
+  }
+ ]
+}

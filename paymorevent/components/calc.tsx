@@ -10,13 +10,13 @@ import {cardPath} from '@/lib/card-presentation';
 import {MINE_KEY, useStoredIds} from '@/lib/my-cards';
 import {won} from '@/lib/mc-text';
 import {
-  CATEGORIES, CATEGORY_LABEL, comboSummary, rankPayment, recommendCombos,
+  CATEGORIES, CATEGORY_LABEL, comboSummary, rankExcluded, rankPayment, recommendCombos,
   type CategoryMix, type Combo, type PaymentPick, type SpendCategory,
 } from '@/lib/spend-engine';
 
 const AMOUNTS = [10000, 30000, 50000, 100000, 200000];
 const TOTALS = [1000000, 1500000, 2000000, 3000000];
-const ASSUMPTIONS = ['전월실적 충족 가정', '연회비 미반영', '현장할인·쿠폰 제외'];
+const ASSUMPTIONS = ['전월실적 충족 가정', '이번 달 한도 미사용 가정', '조건부 혜택은 따로 표시', '연회비 미반영'];
 const PRESETS: {id: string; label: string; shares: Partial<CategoryMix>}[] = [
   {id: 'single', label: '1인 가구', shares: {online: 22, food: 24, mart: 10, telecom: 10, transit: 9, overseas: 4, fuel: 2, giftcard: 4, other: 15}},
   {id: 'car', label: '차량 보유', shares: {online: 18, food: 16, mart: 16, telecom: 9, transit: 8, overseas: 6, fuel: 15, giftcard: 4, other: 8}},
@@ -31,8 +31,13 @@ function walletPool(cards: Card[], wallet: string[]) {
   return cards.filter(c => wallet.includes(c.id) || (!!c.familyId && families.has(c.familyId)));
 }
 
-export function CalcView({cards}: {cards: Card[]}) {
+export function CalcView({cards, ready = true}: {cards: Card[]; ready?: boolean}) {
   const [view, setView] = useState<'pay' | 'plan'>('pay');
+  // 첫 화면용 카드 일부만 받은 상태에서 계산하면 1위가 잠깐 바뀌므로, 전체 목록이 오면 계산합니다.
+  if (!ready) return <div className="cl">
+    <p className="cl-intro">카드사 혜택을 <b>예상 금액</b>으로 계산해 가장 유리한 카드와 조합을 찾아 드려요.</p>
+    <Empty title="카드 목록을 불러오고 있어요. 잠시만 기다려 주세요."/>
+  </div>;
   return <div className="cl">
     <p className="cl-intro">카드사 혜택을 <b>예상 금액</b>으로 계산해 가장 유리한 카드와 조합을 찾아 드려요.</p>
     <div className="cl-tabs" role="group" aria-label="계산기 종류">
@@ -52,15 +57,23 @@ export function PayCalc({cards}: {cards: Card[]}) {
   const [category, setCategory] = useState<SpendCategory>('food');
   const [walletOnly, setWalletOnly] = useState(false);
   const [more, setMore] = useState(5);
+  const [excludedOpen, setExcludedOpen] = useState(false);
   const wallet = useStoredIds(MINE_KEY);
   const amount = Number(amountText) || 0;
   const deferredAmount = useDeferredValue(amount);
-  const pool = useMemo(() => walletOnly ? walletPool(cards, wallet) : cards, [cards, wallet, walletOnly]);
+  const shownAmount = deferredAmount;
+  const pending = amount !== deferredAmount;
+  // 지갑에 담은 카드가 하나도 없으면 '내 지갑 카드로만'을 켜 둔 채 잠기지 않게 풉니다.
+  const walletMode = walletOnly && wallet.length > 0;
+  const pool = useMemo(() => walletMode ? walletPool(cards, wallet) : cards, [cards, wallet, walletMode]);
   const picks = useMemo(() => rankPayment(pool, deferredAmount, category, 40), [pool, deferredAmount, category]);
+  // 전용 가맹점·시간 조건 혜택은 업종 일반 순위와 섞지 않고 따로 보여 줍니다.
+  const excluded = useMemo(() => rankExcluded(pool, deferredAmount, category), [pool, deferredAmount, category]);
   const top = picks[0];
-  const pickCategory = (id: SpendCategory) => { setCategory(id); setMore(5); };
+  const pickCategory = (id: SpendCategory) => { setCategory(id); setMore(5); setExcludedOpen(false); };
   const changeAmount = (value: string) => { setAmountText(value.replace(/[^\d]/g, '').slice(0, 9)); setMore(5); };
   const categoryLabel = CATEGORY_LABEL[category];
+  const excludedWins = !!top && !!excluded[0] && excluded[0].benefit > top.benefit;
 
   return <>
     <section className="cl-panel" aria-label="결제 조건">
@@ -77,63 +90,87 @@ export function PayCalc({cards}: {cards: Card[]}) {
         {amount >= 10000 && <small className="cl-hint">{Number(amount).toLocaleString('ko-KR')}원</small>}
       </div>
       <div className="cl-field">
-        <span className="cl-label">어디서 결제하나요</span>
+        <span className="cl-label" id="cl-category-label">어디서 결제하나요</span>
         <Chips label="업종" items={CATEGORIES.map(c => ({value: c.id, label: c.label}))} value={category} onChange={pickCategory}/>
         <small className="cl-hint">{CATEGORIES.find(c => c.id === category)?.hint}</small>
       </div>
       <label className="mc-check cl-wallet-only">
-        <input type="checkbox" checked={walletOnly} disabled={!wallet.length}
+        <input type="checkbox" checked={walletMode} disabled={!wallet.length}
           onChange={e => setWalletOnly(e.target.checked)}/>
         내 지갑 카드로만 비교{wallet.length > 0 ? ` (${wallet.length}장)` : ''}
       </label>
       {!wallet.length && <small className="cl-hint">카드 목록의 지갑 버튼으로 가진 카드를 담으면 내 카드끼리만 비교해요.</small>}
     </section>
 
-    <p className="sr" role="status">{amount > 0 && top ? `${categoryLabel} ${won(amount)} 결제 기준 1위는 ${top.profile.card.familyName ?? top.profile.card.name}, 예상 혜택 ${won(top.benefit)}` : ''}</p>
+    <p className="sr" role="status">{shownAmount > 0 && top ? `${categoryLabel} ${won(shownAmount)} 결제 기준 1위는 ${top.profile.card.familyName ?? top.profile.card.name}, 예상 혜택 ${won(top.benefit)}` : ''}</p>
 
-    <div className="cl-body">
+    <div className={'cl-body' + (pending ? ' is-pending' : '')}>
     {amount <= 0
       ? <Empty title="결제 금액을 입력하면 카드별 예상 혜택을 계산해요."/>
-      : walletOnly && !wallet.length
+      : walletMode && !wallet.length
         ? <Empty title="아직 담은 카드가 없어요." action={{label: '카드 담으러 가기', onClick: () => { location.hash = '#cards'; }}}/>
         : !picks.length
-          ? <Empty title="이 업종의 혜택 규칙이 확인된 카드가 없어요. 다른 업종으로 확인해 보세요."/>
+          ? <>
+            <Empty title={`${categoryLabel}에서 바로 쓸 수 있는 일반 혜택 카드가 없어요.`}/>
+            <ExcludedList picks={excluded} open/>
+          </>
           : <section aria-label="결제 추천 결과">
             <div className="cl-best">
-              <h3 className="cl-best-head"><Sparkles aria-hidden="true"/><span>{categoryLabel} {won(amount)} 기준 가장 유리한 카드</span></h3>
+              <h3 className="cl-best-head"><Sparkles aria-hidden="true"/><span>{categoryLabel} {won(shownAmount)} 기준 가장 유리한 카드</span></h3>
               <PickRow pick={top} best/>
             </div>
+            {excludedWins && <button type="button" className="cl-excl-anchor" onClick={() => {
+              setExcludedOpen(true);
+              document.getElementById('cl-specific')?.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+            }}>
+              조건이 맞으면 더 받는 카드 {excluded.length}장 <span aria-hidden="true">↓</span>
+            </button>}
             <Assumptions/>
             <ul className="cl-rows">
               {picks.slice(1, more).map(pick => <li key={pick.profile.card.id}><PickRow pick={pick} bestBenefit={top.benefit}/></li>)}
             </ul>
             {picks.length > more && <button type="button" className="mc-more" onClick={() => setMore(n => n + 10)}>더 보기 ({picks.length - more}장 남음)</button>}
-            <p className="mc-note">요율·월 한도를 자동 분류해 계산한 <b>예상</b> 값이에요. 전월실적은 카드마다 적힌 금액을 채웠다고 보고, 연회비·바우처·라운지는 계산에서 뺐습니다. 실제 적용은 카드사 기준을 확인하세요.</p>
+            <ExcludedList picks={excluded} open={excludedOpen} onToggle={setExcludedOpen}/>
+            <p className="mc-note">카드사 상품설명서의 <b>검증된 혜택 영역·월 한도·전월실적</b>으로 계산한 <b>예상</b> 값이에요. 전월실적은 카드마다 적힌 금액을 채웠다고 보고, 한도가 확인되지 않은 혜택과 특정 가맹점·시간대 한정 혜택은 일반 비교에서 뺐습니다. 실제 적용은 카드사 기준을 확인하세요.</p>
           </section>}
     </div>
   </>;
 }
 
-function PickRow({pick, best = false, bestBenefit}: {pick: PaymentPick; best?: boolean; bestBenefit?: number}) {
+/** 업종 일반 비교에서 뺀 전용 가맹점·조건부 혜택 */
+function ExcludedList({picks, open = false, onToggle}: {picks: PaymentPick[]; open?: boolean; onToggle?: (open: boolean) => void}) {
+  if (!picks.length) return null;
+  const rows = picks.slice(0, 8);
+  return <details className="cl-specific" id="cl-specific" open={open || undefined}
+    onToggle={e => onToggle?.(e.currentTarget.open)}>
+    <summary><span>특정 가맹점·조건부 혜택 {picks.length}장</span><small>조건이 맞을 때만 적용돼 순위에는 넣지 않았어요</small></summary>
+    <ul className="cl-rows">
+      {rows.map(pick => <li key={pick.profile.card.id}><PickRow pick={pick} muted/></li>)}
+    </ul>
+    {picks.length > rows.length && <p className="cl-specific-more">앞의 {rows.length}장만 보여 드려요. 업종을 바꾸거나 금액을 줄이면 더 좁혀집니다.</p>}
+  </details>;
+}
+
+function PickRow({pick, best = false, bestBenefit, muted = false}: {pick: PaymentPick; best?: boolean; bestBenefit?: number; muted?: boolean}) {
   const {profile} = pick;
   const card = profile.card;
   const name = card.familyName ?? card.name;
-  const capped = pick.cap !== null && pick.cap <= pick.benefit + 0.5;
   const gap = bestBenefit !== undefined ? bestBenefit - pick.benefit : 0;
-  return <div className={'cl-row' + (best ? ' best' : '')}>
+  return <div className={'cl-row' + (best ? ' best' : '') + (muted ? ' is-muted' : '')}>
     <CardArt card={card}/>
     <div className="cl-row-t">
       <a className="cl-name" href={cardPath(card.id)}>{name}<ChevronRight aria-hidden="true"/></a>
       <small className="cl-sub">{card.issuer} · {pick.ruleLabel}</small>
     </div>
     <div className="cl-row-b">
-      <b>약 {won(pick.benefit)}</b>
-      <span>실효 {rateText(pick.rate)}</span>
+      <b>{muted ? '조건 맞으면 ' : '약 '}{won(pick.benefit)}</b>
+      <span>결제액의 {rateText(pick.rate)}</span>
       {gap > 0 && <span className="cl-gap">1위보다 −{won(gap)}</span>}
     </div>
     <div className="cl-conds">
       {pick.minimumSpend > 0 ? <span>전월 {won(pick.minimumSpend)} 채웠을 때</span> : <span>실적 조건 없음</span>}
-      {pick.cap !== null && <span>{capped ? '월 한도 적용' : `월 한도 ${won(Math.round(pick.cap))}`}</span>}
+      {pick.cap !== null && <span>월 한도 {won(Math.round(pick.cap))}</span>}
+      {pick.condition && <span className="cl-cond-tag">{pick.condition}</span>}
     </div>
     <WalletButton id={card.id} compact/>
   </div>;
@@ -229,7 +266,7 @@ export function PlanCalc({cards}: {cards: Card[]}) {
       <p className="cd-share-status" role="status">{notice}</p>
       {manual && <textarea className="cl-manual" readOnly value={manual} aria-label="복사할 결과 요약" onFocus={e => e.currentTarget.select()}/>}
     </div>
-    <p className="mc-note">월 소비를 업종 비중대로 카드에 나눠 쓸 때의 <b>예상 금액</b>이에요. 카드별 전월실적을 못 채우면 그 카드의 실적 조건 혜택은 0으로 봤고, 월 한도는 혜택마다 따로 적용했어요. 연회비·상품권 구매·현장할인은 계산에서 뺐고, {result.considered.toLocaleString('ko-KR')}장을 비교했어요.</p>
+    <p className="mc-note">월 소비를 업종 비중대로 카드에 나눠 쓸 때의 <b>예상 금액</b>이에요. 카드별 전월실적을 못 채우면 그 카드의 혜택은 0으로 봤고, 월 한도는 혜택마다 따로 적용했어요. 한도가 확인되지 않은 혜택과 특정 가맹점·시간대 한정 혜택, 연회비·상품권 구매·현장할인은 계산에서 뺐고, {result.considered.toLocaleString('ko-KR')}장을 비교했어요.</p>
     </div>
   </>;
 }

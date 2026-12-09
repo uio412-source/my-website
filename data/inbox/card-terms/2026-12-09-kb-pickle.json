@@ -1,0 +1,139 @@
+{
+ "type": "card-terms",
+ "issuer": "KB국민카드",
+ "collectedAt": "2026-12-09",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "kb-01998",
+   "queueKey": "kb-01998",
+   "name": "KB국민가온올포인트체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=01998&mainCC=a",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/01998__prdctOpmn_20260818.pdf",
+   "docDate": "2026-05-22",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard",
+    "Visa"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 이용실적 조건 없음",
+   "spendExclusions": [
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "아파트관리비",
+    "초·중·고 학교납입금 전체",
+    "대학(원) 등록금",
+    "정부지원금(보육료·유치원보조비·바우처 이용금액 등)",
+    "각종 세금(국세·지방세 등)",
+    "각종 공과금(전기·수도 등)",
+    "4대 사회보험료(건강·연금·고용·산재)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "상품권 및 선불카드 구입·충전금액",
+    "무승인전표(대중교통·공항버스·자판기 등)",
+    "취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "상품권 및 선불카드 구입·충전금액",
+    "취소금액"
+   ],
+   "benefits": [
+    {
+     "group": "포인트리 적립",
+     "label": "기본적립",
+     "place": "국내외 전 가맹점",
+     "value": "0.2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "conditions": []
+    },
+    {
+     "group": "생활밀착 추가적립",
+     "label": "커피·제과",
+     "place": "커피·음료전문점, 제과점, 아이스크림 업종",
+     "value": "0.2%",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "cap": null,
+     "conditions": []
+    },
+    {
+     "group": "생활밀착 추가적립",
+     "label": "이동통신",
+     "place": "SKT·KT·LG U+ 이동통신요금 자동이체",
+     "value": "0.2%",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "cap": null,
+     "conditions": [
+      "유·무선 통신요금 통합청구 금액 제외"
+     ]
+    },
+    {
+     "group": "생활밀착 추가적립",
+     "label": "편의점",
+     "place": "GS25 편의점",
+     "value": "0.2%",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "cap": null,
+     "conditions": []
+    },
+    {
+     "group": "생활밀착 추가적립",
+     "label": "대중교통",
+     "place": "버스·지하철, 택시",
+     "value": "0.2%",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "cap": null,
+     "conditions": [
+      "시외·고속버스 제외"
+     ]
+    },
+    {
+     "group": "생활밀착 추가적립",
+     "label": "대형마트",
+     "place": "이마트·롯데마트·홈플러스",
+     "value": "0.8%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null,
+     "conditions": [
+      "건당 3만원 이상, 월 50만원 이용금액까지",
+      "온라인쇼핑몰·상품권 구매·임대매장·SSM 제외"
+     ]
+    },
+    {
+     "group": "생활밀착 추가적립",
+     "label": "주유",
+     "place": "GS칼텍스주유소",
+     "value": "0.8%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null,
+     "conditions": [
+      "건당 3만원 이상, 월 30만원 이용금액까지",
+      "LPG 제외"
+     ]
+    }
+   ]
+  }
+ ]
+}

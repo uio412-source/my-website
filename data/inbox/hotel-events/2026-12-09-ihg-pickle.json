@@ -1,0 +1,48 @@
+{
+ "type": "hotel-events",
+ "collectedAt": "2026-12-09",
+ "collector": "Pickle",
+ "events": [
+  {
+   "id": "ihg-cyber-sale-2026",
+   "program": "ihg",
+   "brand": "IHG One Rewards",
+   "title": "사이버 세일 최대 30% 할인",
+   "benefit": "회원 최대 30% 할인, 비회원 20% 할인",
+   "kind": "할인",
+   "register": false,
+   "stayFrom": "2026-12-08",
+   "stayTo": "2027-04-30",
+   "endsAt": "2027-04-30",
+   "region": "동아시아·중동·아프리카 등",
+   "points": [
+    "예약 2026-12-04~12-15, 투숙 2026-12-08~2027-04-30",
+    "한국 등 동아시아는 회원 30%, 미주는 회원 25%",
+    "일본·중국·인도·유럽 호텔은 이번 예약 기간 대상 제외",
+    "베스트 플렉시블 요금에서 할인, 세금·수수료 제외",
+    "체크인 4일 전까지 예약, 예약 시 1박분 환불 불가 예약금 결제"
+   ],
+   "url": "https://www.ihg.com/content/us/en/deals/hotel-offers/cybersale"
+  },
+  {
+   "id": "ihg-4q-2x3x-2026",
+   "program": "ihg",
+   "brand": "IHG One Rewards",
+   "title": "4분기 포인트 2배·3배",
+   "benefit": "두 번째 숙박부터 포인트 2배 · 앱 예약은 3배",
+   "kind": "포인트",
+   "register": true,
+   "stayFrom": "2026-10-01",
+   "stayTo": "2026-12-31",
+   "endsAt": "2026-12-31",
+   "region": "전 세계 IHG",
+   "points": [
+    "등록 후 완료한 숙박만 인정, 첫 숙박은 보너스 없음",
+    "IHG 앱·위챗·라인으로 예약하면 3배, 그 외 직접 예약은 2배",
+    "1박 US$30 초과 요금만 대상, 적립 한도 없음",
+    "리워드 숙박·포인트+현금·제3자 예약 제외"
+   ],
+   "url": "https://www.ihg.com/content/kr/ko/offers"
+  }
+ ]
+}

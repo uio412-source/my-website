@@ -372,5 +372,5 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
     <p className="cd-foot">{termTable ? <>출처 카드사 상품설명서 · {ymd(terms!.docDate)} 기준</> : <>출처 카드사 공식 · {ymd(card.verifiedAt) || '확인일 미상'}</>}</p>
     <CardShare title={title} id={card.id}/>
     <CompareDock cards={catalog.cards} events={catalog.events}/>
-  </main><SiteFooter hideDatabaseDownload/></div>;
+  </main><SiteFooter/></div>;
 }

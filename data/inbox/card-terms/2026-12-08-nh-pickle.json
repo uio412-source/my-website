@@ -1,0 +1,916 @@
+{
+ "type": "card-terms",
+ "issuer": "NH농협카드",
+ "collectedAt": "2026-12-08",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "nh-90010172",
+   "queueKey": "nh-90010172",
+   "name": "NH FIT 신용할인형",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010172&WRS_TUP_C=F10097",
+   "termsUrl": null,
+   "docDate": "2022-09-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 8000
+    },
+    {
+     "brand": "마스터카드",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "마스터카드"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "대학(대학원)등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "각종 세금 및 공과금",
+    "상하수도요금",
+    "과태료(범칙금)",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "거래취소금액"
+   ],
+   "benefitExclusions": [
+    "대학(대학원)등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "각종 세금 및 공과금",
+    "상하수도요금",
+    "과태료(범칙금)",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "거래취소금액"
+   ],
+   "benefits": [
+    {
+     "label": "주유",
+     "place": "농협주유소·GS칼텍스 주유소(LPG 포함)",
+     "value": "리터당 60원",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 2회",
+     "conditions": [
+      "1회 주유금액 10만원 이내"
+     ],
+     "shared": "월간 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 20000
+      },
+      {
+       "spend": 1200000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "label": "온라인 쇼핑",
+     "place": "G마켓·11번가·쿠팡·티몬",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 2회",
+     "conditions": [
+      "건당 1만원 이상"
+     ],
+     "shared": "월간 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 20000
+      },
+      {
+       "spend": 1200000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "label": "커피",
+     "place": "스타벅스(사이렌오더 포함)·이디야·파리바게뜨",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 2회",
+     "conditions": [
+      "건당 1만원 이상"
+     ],
+     "shared": "월간 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 20000
+      },
+      {
+       "spend": 1200000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "label": "편의점",
+     "place": "GS25·CU·세븐일레븐",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 2회",
+     "conditions": [
+      "건당 1만원 이상"
+     ],
+     "shared": "월간 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 20000
+      },
+      {
+       "spend": 1200000,
+       "cap": 30000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "nh-90010490",
+   "queueKey": "nh-90010490",
+   "name": "어디로든 그린카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010490&WRS_TUP_C=103213",
+   "termsUrl": null,
+   "docDate": "2023-10-19",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 15000
+    },
+    {
+     "brand": "마스터카드",
+     "amount": 17000
+    },
+    {
+     "brand": "비자",
+     "amount": 17000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "마스터카드",
+    "비자"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "대학(대학원)등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "각종 세금 및 공과금",
+    "상하수도요금",
+    "과태료(범칙금)",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "거래취소금액"
+   ],
+   "benefitExclusions": [
+    "대학(대학원)등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "각종 세금 및 공과금",
+    "상하수도요금",
+    "과태료(범칙금)",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "거래취소금액"
+   ],
+   "benefits": [
+    {
+     "label": "전기차·수소차 충전 적립",
+     "place": "그린카드 홈페이지 확인 대상 충전소",
+     "value": "20~40%",
+     "valueType": "적립",
+     "minimumSpend": null,
+     "cap": 20000,
+     "capScope": "월",
+     "conditions": [
+      "전월 60만원 이상 40%, 30만~60만원 20%",
+      "멤버십 가입 후 결제카드 등록·현장결제",
+      "아파트 관리비에 포함된 충전요금 제외"
+     ],
+     "shared": "에코머니 월 적립 통합한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      }
+     ]
+    },
+    {
+     "label": "대중교통 적립",
+     "place": "시내·마을버스·지하철 후불교통",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": null,
+     "cap": 5000,
+     "capScope": "월",
+     "conditions": [
+      "시외·고속·공항버스·공항리무진·통행료 제외"
+     ],
+     "shared": "에코머니 월 적립 통합한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      }
+     ]
+    },
+    {
+     "label": "고속버스 적립",
+     "place": "고속버스터미널 가맹점",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "매표소 현장구매·온라인 예매"
+     ],
+     "shared": "에코머니 월 적립 통합한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "nh-90010518",
+   "queueKey": "nh-90010518",
+   "name": "히어로즈 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010518&WRS_TUP_C=F20586",
+   "termsUrl": null,
+   "docDate": "2026-07-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "마스터카드",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "마스터카드"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "대학(대학원)등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "각종 세금 및 공과금",
+    "상하수도요금",
+    "과태료(범칙금)",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "거래취소금액"
+   ],
+   "benefitExclusions": [
+    "대학(대학원)등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "각종 세금 및 공과금",
+    "상하수도요금",
+    "과태료(범칙금)",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "거래취소금액"
+   ],
+   "benefits": [
+    {
+     "label": "자기계발 할인",
+     "place": "외국어학원, 서점(교보·영풍·예스24·알라딘·인터파크도서), 어학시험(토익·TEP·JPT·KPE), 스포츠(종합스포츠센터·수영장·요가·볼링장·문화센터)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 15000,
+     "capScope": "월",
+     "conditions": [
+      "월 통합 할인한도 15,000원"
+     ],
+     "shared": "월 통합 할인한도(자기계발+생활혜택)"
+    },
+    {
+     "label": "디지털 구독 할인",
+     "place": "넷플릭스·유튜브 프리미엄·웨이브·티빙",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 15000,
+     "capScope": "월",
+     "limits": "월 2회",
+     "conditions": [
+      "월 자동납부 이용료"
+     ],
+     "shared": "월 통합 할인한도(자기계발+생활혜택)"
+    },
+    {
+     "label": "이동통신 할인",
+     "place": "SKT·KT·LG U+ 이동통신요금 자동납부",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 15000,
+     "capScope": "월",
+     "conditions": [
+      "알뜰폰·TV·인터넷 요금 제외"
+     ],
+     "shared": "월 통합 할인한도(자기계발+생활혜택)"
+    },
+    {
+     "label": "교통 할인",
+     "place": "철도(SRT·KTX), 고속버스",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 15000,
+     "capScope": "월",
+     "limits": "월 2회",
+     "shared": "월 통합 할인한도(자기계발+생활혜택)"
+    }
+   ]
+  },
+  {
+   "cardId": "nh-90000240",
+   "queueKey": "nh-90000240",
+   "name": "국민연금증체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000240&WRS_TUP_C=P21005",
+   "termsUrl": null,
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 이용실적(매출 승인일 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "백화점·대형마트 입점 점포",
+    "정부지원금"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "백화점·대형마트 입점 점포",
+    "정부지원금"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "의료",
+     "label": "전국 의료업종",
+     "place": "종합병원, 병·의원, 한의원, 건강진단센터, 약국",
+     "value": "5~10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1만원",
+     "conditions": [
+      "체크카드 캐시백"
+     ]
+    },
+    {
+     "group": "쇼핑",
+     "label": "주요 쇼핑업종",
+     "place": "하나로클럽·하나로마트, 이마트·홈플러스·롯데마트, G마켓·옥션",
+     "value": "5~10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 1만원",
+     "conditions": [
+      "NH포인트 적립"
+     ]
+    },
+    {
+     "group": "공통",
+     "label": "노인복지 할인",
+     "place": "철도·고궁·박물관·공원, 경기·강원 지하철",
+     "value": "30~100%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "만 65세 이상"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "nh-90010576",
+   "queueKey": "nh-90010576",
+   "name": "NH글로벌위드체크카드 (NH GlobalWITH checkcard)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010576&WRS_TUP_C=F20609",
+   "termsUrl": null,
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "UnionPay",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "UnionPay"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 이용실적(매출 승인일 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "백화점·대형마트 입점 점포",
+    "정부지원금"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "백화점·대형마트 입점 점포",
+    "정부지원금"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "생활",
+     "label": "국내 주요생활영역",
+     "place": "살거리(쿠팡·컬리·오아시스), 식비, 교통 등 주요 생활영역",
+     "value": "5~10%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "상품권·선불카드 구매·충전 금액 제외",
+      "외국인 고객 전용(외국인등록증 소지)"
+     ]
+    },
+    {
+     "group": "해외",
+     "label": "해외 이용",
+     "place": "해외 가맹점",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "청구할인"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "nh-90010044",
+   "queueKey": "nh-90010044",
+   "name": "인천 New아이모아카드(체크)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010044&WRS_TUP_C=100639",
+   "termsUrl": null,
+   "docDate": "2025-02-25",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "유피아이",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "유피아이"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "대학(대학원)등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "각종 세금 및 공과금",
+    "상하수도요금",
+    "과태료(범칙금)",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "거래취소금액"
+   ],
+   "benefitExclusions": [
+    "대학(대학원)등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "각종 세금 및 공과금",
+    "상하수도요금",
+    "과태료(범칙금)",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "거래취소금액"
+   ],
+   "benefits": [
+    {
+     "label": "기본 적립",
+     "place": "국내·외 전 가맹점",
+     "value": "0.2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "2만원 이상 이용건만"
+     ]
+    },
+    {
+     "label": "추가 적립",
+     "place": "국내·외 전 가맹점",
+     "value": "+0.2%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "전월실적 3개월 연속 30만원 이상 시",
+      "전월실적 3개월 연속 30만원 이상"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "nh-90010046",
+   "queueKey": "nh-90010046",
+   "name": "충남 다자녀행복키움카드(체크)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010046&WRS_TUP_C=100641",
+   "termsUrl": null,
+   "docDate": "2026-07-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "유피아이",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "유피아이"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "대학(대학원)등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "각종 세금 및 공과금",
+    "상하수도요금",
+    "과태료(범칙금)",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "거래취소금액"
+   ],
+   "benefitExclusions": [
+    "대학(대학원)등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "각종 세금 및 공과금",
+    "상하수도요금",
+    "과태료(범칙금)",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "거래취소금액"
+   ],
+   "benefits": [
+    {
+     "label": "기본 적립",
+     "place": "국내·외 전 가맹점",
+     "value": "0.2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "2만원 이상 이용건만"
+     ]
+    },
+    {
+     "label": "추가 적립",
+     "place": "국내·외 전 가맹점",
+     "value": "+0.2%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "전월실적 3개월 연속 30만원 이상 시",
+      "전월실적 3개월 연속 30만원 이상"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "nh-90010050",
+   "queueKey": "nh-90010050",
+   "name": "New 제주아이사랑행복카드(체크)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010050&WRS_TUP_C=100688",
+   "termsUrl": null,
+   "docDate": "2026-07-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "유피아이",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "유피아이"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "대학(대학원)등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "각종 세금 및 공과금",
+    "상하수도요금",
+    "과태료(범칙금)",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "거래취소금액"
+   ],
+   "benefitExclusions": [
+    "대학(대학원)등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "각종 세금 및 공과금",
+    "상하수도요금",
+    "과태료(범칙금)",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "거래취소금액"
+   ],
+   "benefits": [
+    {
+     "label": "기본 적립",
+     "place": "국내·외 전 가맹점",
+     "value": "0.2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "2만원 이상 이용건만"
+     ]
+    },
+    {
+     "label": "추가 적립",
+     "place": "국내·외 전 가맹점",
+     "value": "+0.2%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "전월실적 3개월 연속 30만원 이상 시",
+      "전월실적 3개월 연속 30만원 이상"
+     ]
+    }
+   ]
+  }
+ ]
+}

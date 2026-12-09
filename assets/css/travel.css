@@ -1,14 +1,22 @@
-/* Mr. Travel — 혜택 · 여행지. 머리·탭·목록은 portfolio.css(관심종목)의 wl-* 를 같이 씀. 색은 style.css 변수만 사용 */
+/* Mr. Travel — 여행지 · 여행준비. 머리·탭·목록은 portfolio.css(관심종목)의 wl-* 를 같이 씀. 색은 style.css 변수만 사용 */
 
 .tv section { padding: 0; }
 .tv-tabs { margin-bottom: 12px; }
+/* 메뉴가 두 칸뿐이라 태블릿(721~860px)에서는 탭바 없이 헤더 링크를 손으로 누름: 보이는 간격은 그대로 두고 터치 높이만 40px */
+.nav ul { gap: 16px; }
+.nav a { display: inline-flex; align-items: center; height: 40px; padding: 0 6px; }
+/* 두 칸 탭바: 넓은 폭(가로 모드·폴더블)에서 항목이 지나치게 벌어지지 않게 폭 상한 */
+@media (max-width: 720px) {
+  .tabbar { justify-content: center; }
+  .tabbar a { flex: 1 1 0; max-width: 220px; }
+}
 
 /* 성수기(진한 핑크) · 보통(보라) · 비수기(파랑) */
 .s2 { --s: var(--lv-high); }
 .s1 { --s: var(--lv-mid); }
 .s0 { --s: var(--color-down); }
 
-/* ----- 혜택: 검색 · 칩 ----- */
+/* ----- 검색 · 칩 (여행지·여행준비 같이 씀) ----- */
 .tv-search {
   display: flex; align-items: center; gap: 8px; margin-bottom: 12px; padding: 0 14px;
   border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-bg);
@@ -37,7 +45,7 @@
 .tv-chiprow[data-f="issuer"] .tv-chip { font-size: .74rem; }
 
 /* ----- 혜택: 목록 ----- */
-.tv-ev, .tv-card { align-items: start; cursor: default; }
+.tv-ev { align-items: start; cursor: default; }
 .tv-ev-body { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
 .tv-ev-title { font-size: .93rem; font-weight: 700; line-height: 1.4; color: var(--color-text); text-decoration: none; }
 .tv-ev-title:hover { color: var(--color-primary); }
@@ -62,11 +70,6 @@
 .tv-ev-side .dd.soon { color: var(--lv-high); }
 .tv-ev-side small { font-size: .7rem; color: var(--color-muted); }
 .tv-ev-side a { margin-top: 4px; font-size: .72rem; font-weight: 700; text-decoration: none; }
-.tv-sub2 { font-size: .74rem; color: var(--color-muted); }
-.tv-perks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 3px; }
-.tv-perks span { font-size: .7rem; font-weight: 700; line-height: 1.6; padding: 0 8px; border-radius: 6px; white-space: nowrap; }
-.tv-perks .on { color: var(--cat-3); background: color-mix(in srgb, var(--cat-3) 13%, transparent); }
-.tv-perks .off { color: var(--color-muted); background: var(--color-bg-alt); }
 .wl-block-head a { margin-left: 4px; font-weight: 700; text-decoration: none; }
 .tv-foot { margin: 14px 4px 0; font-size: .76rem; line-height: 1.6; color: var(--color-muted); }
 .tv-foot a { font-weight: 700; text-decoration: none; }
@@ -133,7 +136,7 @@
 .tv-legend em { font-style: normal; margin-left: auto; }
 .tv-note { margin: 10px 0 16px; font-size: .82rem; line-height: 1.6; }
 
-.tv-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+.tv-meters { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
 .tv-meter { padding: 12px; border-radius: 12px; background: var(--color-bg-alt); min-width: 0; }
 .tv-meter.air { --c: var(--cat-1); }
 .tv-meter.hotel { --c: var(--cat-2); }
@@ -147,7 +150,8 @@
 }
 .tv-meter .scale { display: flex; justify-content: space-between; margin-top: 3px; font-size: .62rem; color: var(--color-muted); }
 
-.tv-facts { margin: 0 0 4px; display: flex; flex-direction: column; gap: 8px; }
+/* 시세(미터)와 입국 정보 사이 경계: 얇은 구분선 하나로 섹션이 바뀌는 것을 알림 */
+.tv-facts { margin: 0; padding-top: 12px; border-top: 1px solid var(--color-border); display: flex; flex-direction: column; gap: 8px; }
 .tv-facts div { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 8px; font-size: .8rem; line-height: 1.5; }
 .tv-facts dt { font-weight: 800; color: var(--color-muted); white-space: nowrap; }
 .tv-facts dd { margin: 0; min-width: 0; }
@@ -163,16 +167,7 @@
 .tv-apply b { color: var(--color-primary); font-weight: 800; white-space: nowrap; }
 .tv-apply a:hover b { text-decoration: underline; }
 .tv-apply small { font-size: .74rem; color: var(--color-muted); }
-.tv-src { margin: 0 0 14px 56px; font-size: .68rem; color: var(--color-muted); }
-.tv-bn {
-  display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 11px 14px; border-radius: 12px;
-  text-decoration: none; color: var(--color-text); font-size: .86rem; font-weight: 700;
-  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-bg)); border: 1px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
-}
-.tv-bn b { color: var(--color-primary); white-space: nowrap; }
-.tv-bn-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: .78rem; }
-.tv-bn-list li { display: flex; gap: 6px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--color-muted); }
-.tv-bn-list li span { flex-shrink: 0; font-weight: 800; color: var(--color-text); }
+.tv-src { margin: 6px 0 0 56px; font-size: .68rem; color: var(--color-muted); }
 
 .tv-off { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0 0 10px; font-size: .76rem; }
 .tv-off b { color: var(--color-down); margin-right: 2px; }

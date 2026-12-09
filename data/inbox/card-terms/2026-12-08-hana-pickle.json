@@ -1,0 +1,531 @@
+{
+ "type": "card-terms",
+ "issuer": "하나카드",
+ "collectedAt": "2026-12-08",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "hana-17767",
+   "queueKey": "hana-17767",
+   "name": "JADE First",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17767",
+   "termsUrl": null,
+   "docDate": "2024-06-05",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 600000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 595000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 이용금액(※ 프리미엄 바우처는 연간 누적 이용금액 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·기프트카드 구매·충전",
+    "선불카드 충전",
+    "해외 단기카드대출·현금인출",
+    "아파트관리비",
+    "대학 등록금",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "바우처",
+     "label": "프리미엄 바우처(여행)",
+     "place": "해외·항공·면세·여행 가맹점",
+     "value": "30만원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 300000,
+     "capScope": "연",
+     "shared": null,
+     "limits": "연 30만원 한도",
+     "conditions": [
+      "1차년도 카드 발급 후 100만원 이상, 2차년도 이후 직전 1년 1,200만원 이상",
+      "매입 확정일 기준 다음다음달 첫 결제일 청구할인",
+      "100% 청구할인 방식"
+     ]
+    },
+    {
+     "group": null,
+     "label": "기본 적립",
+     "place": "국내 모든 가맹점",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": 100000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "지난달 실적 200만원 이상 1.5% · 미만 1.0%",
+     "conditions": [
+      "적립한도 월 10만 하나머니",
+      "200만원 미만은 1.0% 적립(적립한도 없음)"
+     ]
+    },
+    {
+     "group": null,
+     "label": "영역별 적립",
+     "place": "해외·항공·면세·여행 가맹점",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": 100000,
+     "capScope": "월",
+     "shared": null,
+     "limits": "월 통합 적립한도 10만 하나머니",
+     "conditions": [
+      "지난달 실적 50만원 이상",
+      "항공(대한항공·아시아나·진에어·에어부산·에어서울·제주항공·티웨이), 면세(신라·롯데·신세계) 포함"
+     ]
+    },
+    {
+     "group": "바우처",
+     "label": "다이닝 바우처",
+     "place": "제휴 특급호텔 다이닝 가맹점",
+     "value": "20만원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 200000,
+     "capScope": "연",
+     "shared": null,
+     "limits": "연 1회",
+     "conditions": [
+      "20만원 이상 결제 시 20만원 현장할인",
+      "본인 회원 한정(가족카드 불가)"
+     ]
+    },
+    {
+     "group": "바우처",
+     "label": "보너스 바우처(골프/프리미엄 아울렛)",
+     "place": "골프·프리미엄 아울렛",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 100000,
+     "capScope": "연",
+     "shared": null,
+     "limits": "연 누적 2,400만원 이상 시 10만원 한도",
+     "conditions": [
+      "연 누적 3,600만원 이상도 10만원 한도"
+     ]
+    },
+    {
+     "group": "여행",
+     "label": "Priority Pass",
+     "place": "공항 라운지·호텔 등",
+     "value": "제공",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "세부 조건은 상품설명서 기준",
+     "conditions": [
+      "JADE 컨시어지 운영"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "hana-17768",
+   "queueKey": "hana-17768",
+   "name": "JADE First Centum",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17768",
+   "termsUrl": null,
+   "docDate": "2024-06-05",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 1000000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 995000
+    }
+   ],
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 이용금액(※ 프리미엄 바우처는 연간 누적 이용금액 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·기프트카드 구매·충전",
+    "선불카드 충전",
+    "해외 단기카드대출·현금인출",
+    "아파트관리비",
+    "대학 등록금",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "바우처",
+     "label": "프리미엄 바우처",
+     "place": "TRAVEL(해외·항공·면세·여행 60만원 청구할인) 또는 HOTEL(특급호텔 레스토랑 20만원 현장할인+골프·프리미엄 아울렛 50% 할인) 중 택1",
+     "value": "60만원 또는 호텔 패키지",
+     "valueType": "할인",
+     "cap": 600000,
+     "capScope": "연",
+     "limits": "연 1회",
+     "conditions": [
+      "본인 회원만 제공",
+      "1차년도 카드 발급 후 200만원, 2차년도 이후 직전 1년 2,400만원 이상",
+      "호텔 바우처는 JADE 컨시어지 사전 예약"
+     ]
+    },
+    {
+     "group": "적립",
+     "label": "기본적립",
+     "place": "국내 가맹점",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "conditions": [
+      "지난달 실적 200만원 이상",
+      "월 적립 한도 소진 후 1.0%"
+     ]
+    },
+    {
+     "group": "적립",
+     "label": "특별적립",
+     "place": "해외·항공·면세·여행",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "conditions": [
+      "지난달 50만원 이상"
+     ],
+     "shared": "영역별 적립 월 통합 한도",
+     "sharedCap": 200000,
+     "limits": "월 통합 적립한도 20만 하나머니"
+    },
+    {
+     "group": "적립",
+     "label": "주유·EV충전",
+     "place": "주유소·EV충전소",
+     "value": "리터당 200하나머니",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "conditions": [
+      "EV충전 50% (하나머니 적립)",
+      "지난달 50만원 이상"
+     ]
+    },
+    {
+     "group": "서비스",
+     "label": "공항 라운지",
+     "place": "THE Lounge 전세계 제휴공항",
+     "value": "무료",
+     "valueType": "무료",
+     "limits": "일 3회 · 연 10회",
+     "conditions": [
+      "본인·가족·동반자 합산"
+     ]
+    },
+    {
+     "group": "서비스",
+     "label": "주차",
+     "place": "제휴 주차장",
+     "value": "무료",
+     "valueType": "무료",
+     "limits": "월 2회"
+    }
+   ]
+  },
+  {
+   "cardId": "hana-15005",
+   "queueKey": "hana-15005",
+   "name": "HoYoverse 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=15005",
+   "termsUrl": null,
+   "docDate": "2022-05-10",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa",
+    "Mastercard"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 사용금액(매출승인일 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·기프트카드 구매·충전",
+    "선불카드·선불전자지급수단 충전",
+    "아파트관리비 자동이체",
+    "대학 등록금",
+    "도시가스 이용금액",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "포인트",
+     "label": "하나머니 적립",
+     "place": "편의점(CU·GS25·세븐일레븐), 베이커리(파리바게뜨·뚜레쥬르), 커피(스타벅스·커피빈)",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "통합 적립한도(월 최대 5천 하나머니)",
+     "limits": "통합 월 최대 5천 하나머니·업종별 월 5회",
+     "conditions": [
+      "건당 1만원 이상 결제",
+      "1하나머니 = 1원"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      }
+     ]
+    },
+    {
+     "group": "포인트",
+     "label": "대중교통 적립",
+     "place": "버스·지하철·철도(KTX/SRT)",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "통합 적립한도(월 최대 5천 하나머니)",
+     "limits": "통합 월 최대 5천 하나머니",
+     "conditions": [
+      "월 사용금액 5만원 이상 시",
+      "시외·고속버스, 승차권 판매대리점 결제 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "hana-16351",
+   "queueKey": "hana-16351",
+   "name": "등유나눔카드 하나멤버스 1Q 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16351",
+   "termsUrl": null,
+   "docDate": "2023-07-17",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 사용금액(승인시점 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·기프트카드 구매·충전",
+    "선불카드 충전",
+    "아파트관리비 자동이체",
+    "대학 등록금",
+    "초·중·고 납입금",
+    "도시가스·전기·수도요금",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "포인트",
+     "label": "하나머니 적립",
+     "place": "편의점(CU·GS25·세븐일레븐), 베이커리(파리바게뜨·뚜레쥬르), 커피(스타벅스·커피빈)",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "통합 적립한도(월 최대 5천 하나머니)",
+     "limits": "통합 월 최대 5천 하나머니·업종별 월 5회",
+     "conditions": [
+      "건당 1만원 이상 결제",
+      "1하나머니 = 1원"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      }
+     ]
+    },
+    {
+     "group": "포인트",
+     "label": "대중교통 적립",
+     "place": "버스·지하철·철도(KTX/SRT)",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "통합 적립한도(월 최대 5천 하나머니)",
+     "limits": "통합 월 최대 5천 하나머니",
+     "conditions": [
+      "월 사용금액 5만원 이상 시",
+      "시외·고속버스 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "hana-16736",
+   "queueKey": "hana-16736",
+   "name": "국민연금증 하나멤버스 1Q 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16736",
+   "termsUrl": null,
+   "docDate": "2023-04-19",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Mastercard"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 사용금액(승인시점 기준)",
+   "grace": "최초 카드 사용등록 후 다음달 말일까지는 실적 미달에도 30만원(20만원) 구간 서비스 제공",
+   "spendExclusions": [
+    "국세·지방세·공과금",
+    "상품권·기프트카드 구매·충전",
+    "선불카드 충전",
+    "아파트관리비 자동이체",
+    "대학 등록금",
+    "초·중·고 납입금",
+    "도시가스 이용금액",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "포인트",
+     "label": "하나머니 적립",
+     "place": "편의점(CU·GS25·세븐일레븐), 베이커리(파리바게뜨·뚜레쥬르), 커피(스타벅스·커피빈)",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "통합 적립한도(월 최대 5천 하나머니)",
+     "limits": "통합 월 최대 5천 하나머니·업종별 월 5회",
+     "conditions": [
+      "건당 1만원 이상 결제",
+      "1하나머니 = 1원"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      }
+     ]
+    },
+    {
+     "group": "포인트",
+     "label": "대중교통 적립",
+     "place": "버스·지하철·철도(KTX/SRT)",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "통합 적립한도(월 최대 5천 하나머니)",
+     "limits": "통합 월 최대 5천 하나머니",
+     "conditions": [
+      "월 사용금액 5만원 이상 시",
+      "시외·고속버스 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

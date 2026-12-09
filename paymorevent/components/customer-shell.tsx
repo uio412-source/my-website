@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState, type MouseEvent} from 'react';
-import {BadgePercent, Calculator, CreditCard, Ticket, Wallet} from 'lucide-react';
+import {BadgePercent, CreditCard, Ticket, Wallet} from 'lucide-react';
 import {sitePath} from '@/lib/site-path';
+import {SparkleStar} from '@/components/sparkle-icon';
 
 // Mr. Stocks와 같은 틀: 위는 한 줄 헤더(로고 · 메뉴), 휴대폰은 하단 탭바
 export const SECTIONS = [
@@ -8,19 +9,28 @@ export const SECTIONS = [
   {id: 'cashback', label: '발급이벤트', short: '발급혜택', Icon: BadgePercent},
   {id: 'events', label: '카드사 이벤트', short: '이벤트', Icon: Ticket},
   {id: 'mine', label: '내 혜택', short: '내 혜택', Icon: Wallet},
-  {id: 'calc', label: '카드 계산기', short: '계산기', Icon: Calculator},
+  {id: 'calc', label: '카드 계산기', short: '계산기', Icon: SparkleStar},
 ] as const;
+
+// 상단 메뉴·하단 탭바에서 뺀 섹션. 화면과 #cashback 주소는 그대로 두고, 바닥글 '전체 메뉴'에서만 보여 줌
+export const NAV_HIDDEN = new Set<string>(['cashback']);
+export const NAV_SECTIONS = SECTIONS.filter(section => !NAV_HIDDEN.has(section.id));
 
 type NavProps = {current?: string; onNav?: (id: string) => void};
 
+// 새 탭·새 창으로 열려는 클릭(보조키)은 브라우저 기본 동작을 그대로 둔다
+const isPlainClick = (event: MouseEvent<HTMLAnchorElement>) =>
+  !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && event.button === 0;
+
 function useNav({current, onNav}: NavProps) {
-  return SECTIONS.map(section => ({
+  return NAV_SECTIONS.map(section => ({
     ...section,
     href: sitePath() + '#' + section.id,
     active: current === section.id,
     // 목록 화면에서는 페이지를 새로 열지 않고 탭만 바꾸고 맨 위로
     onClick: onNav
       ? (event: MouseEvent<HTMLAnchorElement>) => {
+          if (!isPlainClick(event)) return;
           event.preventDefault();
           onNav(section.id);
           window.scrollTo({top: 0});
@@ -34,7 +44,7 @@ const SITES = [
   {id: 'stocks', name: 'Stocks', desc: '마켓뷰 · 관심종목 & 뉴스 · 분배금 · AI', href: () => sitePath('../ungjup.html')},
   {id: 'cards', name: 'Cards & Pay', desc: '카드상품 · 이벤트 · 내 혜택', href: () => sitePath()},
   {id: 'hotels', name: 'Hotels', desc: '호텔 지도 · 등급표 · 이벤트 · 발레파킹', href: () => sitePath('../hotels/')},
-  {id: 'travel', name: 'Travel', desc: '해외여행 혜택 · 여행지 · 여행준비', href: () => sitePath('../travel/')},
+  {id: 'travel', name: 'Travel', desc: '여행지 · 여행준비 · 카드 혜택', href: () => sitePath('../travel/')},
 ] as const;
 
 function SiteSwitch() {
@@ -150,14 +160,55 @@ function DbProgress() {
   </section>;
 }
 
-export function SiteFooter({hideDatabaseDownload = false}: {hideDatabaseDownload?: boolean} = {}) {
+// 바닥글 '전체 메뉴'에 붙는 한 줄 설명 (상단에서 뺀 메뉴는 여기서 찾을 수 있게)
+const MENU_HINT: Record<string, string> = {cashback: '발급 지원금 비교'};
+
+// 같은 사이트 안의 다른 서비스 — 머리글 사이트 전환 메뉴와 같은 순서·이름
+const FAMILY_SITES = [
+  {id: 'stocks', name: 'Mr. Stocks', desc: '마켓뷰 · 분배금', href: () => sitePath('../ungjup.html')},
+  {id: 'hotels', name: 'Mr. Hotels', desc: '호텔 지도 · 등급표', href: () => sitePath('../hotels/')},
+  {id: 'travel', name: 'Mr. Travel', desc: '여행 혜택 · 여행지', href: () => sitePath('../travel/')},
+] as const;
+
+export function SiteFooter({current, onNav}: {current?: string; onNav?: (id: string) => void} = {}) {
   return <footer className="pm-footer">
-    <a href={sitePath()} className="pm-footer-brand">Mr.<span>Cards &amp; Pay</span></a>
-    <p>카드 상품과 이벤트를 한곳에서.</p>
-    <div>
+    <div className="pm-footer-top">
+      <div className="pm-footer-about">
+        <a href={sitePath()} className="pm-footer-brand">Mr.<span>Cards &amp; Pay</span></a>
+        <p>카드 상품과 이벤트를 한곳에서.</p>
+      </div>
+      <nav className="pm-footer-nav" aria-labelledby="pm-footer-menu">
+        <h2 id="pm-footer-menu" className="mc-sr">전체 메뉴</h2>
+        <div className="pm-footer-group">
+          <h3>카드 메뉴</h3>
+          <ul>
+            {SECTIONS.map(({id, label}) => <li key={id}>
+              <a href={sitePath() + '#' + id} aria-current={current === id ? 'page' : undefined}
+                onClick={onNav && ((event: MouseEvent<HTMLAnchorElement>) => {
+                  if (!isPlainClick(event)) return;
+                  event.preventDefault();
+                  onNav(id);
+                  window.scrollTo({top: 0});
+                  // 바닥글에서 옮겨 간 초점이 화면 맨 아래에 남지 않게 본문으로
+                  document.getElementById('main-content')?.focus({preventScroll: true});
+                })}>
+                {label}{MENU_HINT[id] && <>{' '}<small>{MENU_HINT[id]}</small></>}
+              </a>
+            </li>)}
+          </ul>
+        </div>
+        <div className="pm-footer-group">
+          <h3>다른 Mr. 서비스</h3>
+          <ul>
+            {FAMILY_SITES.map(site => <li key={site.id}>
+              <a href={site.href()}>{site.name}{' '}<small>{site.desc}</small></a>
+            </li>)}
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div className="pm-footer-meta">
       <span>최종 이용 조건은 카드사 안내를 확인하세요.</span>
-      {!hideDatabaseDownload && <a href={sitePath('downloads/paymorevent-card-database.xlsx')} download="Mr.Cards-카드DB.xlsx" className="pm-db-link">카드 DB 엑셀</a>}
-      <a href={sitePath('../ungjup.html')} className="mc-family">Mr. Stocks 바로가기</a>
     </div>
     <DbProgress />
   </footer>;

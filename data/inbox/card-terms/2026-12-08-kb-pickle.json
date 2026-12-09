@@ -1,0 +1,141 @@
+{
+ "type": "card-terms",
+ "issuer": "KB국민카드",
+ "collectedAt": "2026-12-08",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "kb-09139",
+   "queueKey": "kb-09139",
+   "name": "HERITAGE Classic[스카이패스형]",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09139&mainCC=a",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/09139__prdctOpmn_20260626.pdf",
+   "docDate": "2026-04-06",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 157000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 157000
+    },
+    {
+     "brand": "Visa",
+     "amount": 157000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard",
+    "Visa"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 승인금액 기준(가족카드 포함)",
+   "spendExclusions": [
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "아파트관리비",
+    "초·중·고 학교납입금 전체",
+    "대학(원) 등록금",
+    "정부지원금(보육료·유치원보조비·바우처 이용금액 등)",
+    "각종 세금(국세·지방세 등)",
+    "각종 공과금(전기·수도 등)",
+    "4대 사회보험료(건강·연금·고용·산재)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "상품권 및 선불카드 구입·충전금액",
+    "무승인전표(대중교통·공항버스·자판기 등)",
+    "취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "상품권 및 선불카드 구입·충전금액",
+    "취소금액"
+   ],
+   "benefits": [
+    {
+     "group": "쿠폰서비스",
+     "label": "쿠폰",
+     "place": "대한항공 5천 마일리지",
+     "value": "5천 마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "conditions": [
+      "4가지 중 1가지 선택, 연 1회"
+     ]
+    },
+    {
+     "group": "쿠폰서비스",
+     "label": "쿠폰",
+     "place": "KB국민카드 포인트리",
+     "value": "10만점",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null
+    },
+    {
+     "group": "쿠폰서비스",
+     "label": "쿠폰",
+     "place": "롯데백화점 상품권",
+     "value": "10만원",
+     "valueType": "제공",
+     "minimumSpend": 500000,
+     "cap": null
+    },
+    {
+     "group": "쿠폰서비스",
+     "label": "쿠폰",
+     "place": "CGV CINE de CHEF 현장할인",
+     "value": "11만원",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "conditions": [
+      "영화 포함 총 11만원 이상 결제 시"
+     ]
+    },
+    {
+     "group": "마일리지 적립",
+     "label": "생활밀착",
+     "place": "쇼핑·생활·교육·건강 영역",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 1000,
+     "conditions": [
+      "기본 1마일 + 추가 1마일, 추가 적립한도 초과 시 1마일만",
+      "Flex 서비스 포함 통합 적립한도"
+     ],
+     "capScope": "월",
+     "limits": "생활밀착 4개 영역 추가 1마일 적립 합산 월 1,000마일리지"
+    },
+    {
+     "group": "마일리지 적립",
+     "label": "국내외적립",
+     "place": "국내외 가맹점",
+     "value": "1,500원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "conditions": [
+      "적립한도 없음"
+     ]
+    },
+    {
+     "group": "특별 서비스",
+     "label": "금융",
+     "place": "KB국민은행 송금·증명서 수수료, 환전·해외송금",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null
+    }
+   ]
+  }
+ ]
+}

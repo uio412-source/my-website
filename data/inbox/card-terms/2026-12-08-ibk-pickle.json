@@ -1,0 +1,976 @@
+{
+ "type": "card-terms",
+ "issuer": "IBK기업은행",
+ "collectedAt": "2026-12-08",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "ibk-756008",
+   "queueKey": "ibk-756008",
+   "name": "국민행복카드(체크)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=756008&mbkNo=003",
+   "termsUrl": null,
+   "docDate": "2026-01-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 이용실적(매출 승인일 기준)",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "백화점·대형마트 입점 점포"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출·장기카드대출",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "백화점·대형마트 입점 점포"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "BABY",
+     "label": "의료",
+     "place": "병·의원, 조산원, 산후조리원",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 15000,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "월 2회·최대 15,000원",
+     "conditions": [
+      "정부지원금 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ]
+    },
+    {
+     "group": "BABY",
+     "label": "온라인 쇼핑",
+     "place": "G마켓, 옥션, 11번가, 쿠팡, 티몬, 위메프, 보리보리",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "월 2회",
+     "conditions": [
+      "3만원 이상 승인 건",
+      "상품권 구매 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ]
+    },
+    {
+     "group": "BABY",
+     "label": "커피",
+     "place": "스타벅스, 커피빈, 카페베네",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "월 4회",
+     "conditions": [
+      "1만원 이상 승인 건",
+      "백화점·대형마트 입점 점포 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ]
+    },
+    {
+     "group": "BABY",
+     "label": "패밀리레스토랑",
+     "place": "아웃백, 온더보더, VIPS",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "월 1회",
+     "conditions": [
+      "백화점·대형마트 입점 점포 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ]
+    },
+    {
+     "group": "BABY",
+     "label": "이동통신",
+     "place": "이동통신요금 자동이체",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 1000,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "월 1,000원",
+     "conditions": [
+      "최초 접수분에 한함"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ]
+    },
+    {
+     "group": null,
+     "label": "대중교통",
+     "place": "전국 시내버스·지하철",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": 1500,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "월 최대 1,500원",
+     "conditions": [],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ]
+    },
+    {
+     "group": null,
+     "label": "키즈파크",
+     "place": "딸기가 좋아 키즈파크 매장",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "shared": "통합 월 할인한도",
+     "limits": "일 1회 · 1만원 이상 승인 건",
+     "conditions": [],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ]
+    },
+    {
+     "group": null,
+     "label": "학원·어린이집",
+     "place": "어린이집·유치원, 학원업종",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": 15000,
+     "capScope": "월",
+     "shared": "통합 월 할인한도",
+     "limits": "B type 선택 시 · 월 2회 · 월 최대 15,000원",
+     "conditions": [
+      "정부지원금 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ]
+    },
+    {
+     "group": null,
+     "label": "놀이공원",
+     "place": "롯데월드·에버랜드·서울랜드·이월드·경주월드·통도환타지아",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "B type 선택 시 · 통합 월 1회 · 연 10회 · 본인 한정",
+     "conditions": [
+      "놀이공원 할인은 통합 월 할인한도와 무관"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "ibk-927235",
+   "queueKey": "ibk-927235",
+   "name": "일상의 기쁨(체크)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=927235&mbkNo=003",
+   "termsUrl": null,
+   "docDate": "2025-05-23",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": null,
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "group": "할인",
+     "label": "영화",
+     "place": "CGV·롯데시네마·메가박스",
+     "value": "4,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "limits": "통합 월 1회 · 연 12회 · 건당 1만원 이상",
+     "shared": "월간 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      }
+     ]
+    },
+    {
+     "group": "할인",
+     "label": "커피",
+     "place": "주요 커피전문점",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "limits": "통합 1일 1회 · 월 2회 · 1회 이용금액 1만원",
+     "shared": "월간 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      }
+     ]
+    },
+    {
+     "group": "할인",
+     "label": "대중교통",
+     "place": "버스·지하철",
+     "value": "건당 100원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "capScope": "월",
+     "limits": "월 최대 1,000원",
+     "shared": "월간 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      }
+     ]
+    },
+    {
+     "group": "할인",
+     "label": "소셜커머스",
+     "place": "쿠팡·티몬·위메프",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "limits": "통합 1일 1회 · 월 2회 · 1회 이용금액 1만원",
+     "shared": "월간 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      }
+     ]
+    },
+    {
+     "group": "할인",
+     "label": "편의점",
+     "place": "GS25·CU·세븐일레븐·올리브영",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "limits": "통합 1일 1회 · 월 2회 · 1회 이용금액 1만원",
+     "shared": "월간 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      }
+     ]
+    },
+    {
+     "group": "부가",
+     "label": "놀이공원",
+     "place": "서울랜드·에버랜드·롯데월드·한국민속촌·이월드·통도환타지아·경주월드·전주동물원·패밀리랜드",
+     "value": "무료입장 또는 50%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "limits": "월 1회 · 연 2회",
+     "conditions": [
+      "카드발급월 서비스 미제공"
+     ],
+     "shared": "월간 통합 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "ibk-756151",
+   "queueKey": "ibk-756151",
+   "name": "Hola ISIC 국제학생증 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=756151&mbkNo=003",
+   "termsUrl": null,
+   "docDate": "2023-01-02",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "카드 전체 실적 조건 없음(각 서비스별 조건은 원문 참고)",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [
+    "해외이용제한 가맹점(호텔·주유소·도박·렌터카·통신)",
+    "백화점·할인(아울렛)점 입점 매장(커피)",
+    "특정 제휴사이트 링크 영화 예매"
+   ],
+   "benefits": [
+    {
+     "group": "해외",
+     "label": "해외 가맹점 캐시백",
+     "place": "해외 가맹점 이용금액(1회 승인금액 USD 50 이상)",
+     "value": "1%",
+     "valueType": "캐시백",
+     "minimumSpend": 0
+    },
+    {
+     "group": "해외",
+     "label": "해외 ATM",
+     "place": "해외 ATM 예금인출 수수료 USD 3(월 1회·연 12회)",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 0
+    },
+    {
+     "group": "교육",
+     "label": "어학·서적",
+     "place": "인터넷 토익 응시료·온라인 서적(교보문고·영풍문고·YES24, 2만원 이상)",
+     "value": "4,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 4000,
+     "capScope": "월",
+     "limits": "통합 월 1회·연 6회"
+    },
+    {
+     "group": "카페",
+     "label": "커피",
+     "place": "스타벅스·커피빈·카페베네·탐앤탐스·할리스·엔제리너스·투썸플레이스(1회 2만원 한도)",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 4000,
+     "capScope": "건",
+     "limits": "통합 1일 1회·월 3회"
+    },
+    {
+     "group": "문화",
+     "label": "영화",
+     "place": "CGV·롯데시네마·메가박스(1만원 이상, 현장·홈페이지/앱)",
+     "value": "4,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 4000,
+     "capScope": "월",
+     "limits": "통합 월 1회·연 6회"
+    },
+    {
+     "group": "레저",
+     "label": "놀이공원",
+     "place": "서울랜드·에버랜드·롯데월드·한국민속촌·이월드 50%, 통도환타지아 무료/50%, 경주월드 50%·캘리포니아비치 30%, 전주동물원 무료, 패밀리랜드 6천원",
+     "value": "최대 50%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "limits": "통합 월 1회·연 2회"
+    },
+    {
+     "group": "수수료",
+     "label": "환전·송금",
+     "place": "IBK 환전·송금 환율 우대(USD·JPY·EUR 60%, 기타 통화 40%), 유학생 외국환거래은행 지정 시 송금수수료 첫 회 면제",
+     "value": "60% 우대",
+     "valueType": "할인",
+     "minimumSpend": 0
+    },
+    {
+     "group": "여행",
+     "label": "여행자 보험",
+     "place": "해외여행 90일 보장(항공권 전액 결제 시) · 상해후유장해 3억원·배상책임 1천만원·여행불편 3백만원",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 0
+    },
+    {
+     "group": "여행",
+     "label": "ISIC 학생 할인",
+     "place": "전 세계 130여개국 항공권·숙소·교통·렌트·박물관·유적지 학생 할인",
+     "value": "제공",
+     "valueType": "할인",
+     "minimumSpend": 0
+    }
+   ]
+  },
+  {
+   "cardId": "ibk-225021",
+   "queueKey": "ibk-225021",
+   "name": "인피니트 아시아나클럽 카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=225021&mbkNo=003",
+   "termsUrl": null,
+   "docDate": "2025-07-28",
+   "annualFee": [
+    {
+     "brand": "VISA",
+     "amount": 1000000
+    }
+   ],
+   "brands": [
+    "VISA"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": null,
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [
+    "단기카드대출 이용실적"
+   ],
+   "benefits": [
+    {
+     "label": "마일리지",
+     "place": "국내외 가맹점",
+     "value": "1,000원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "개인회원 한도 없음",
+     "conditions": [
+      "아시아나클럽 마일리지",
+      "법인(지정자) 2,500원당 1마일·연 3만마일"
+     ]
+    },
+    {
+     "label": "웰컴 기프트",
+     "place": "신규·5년 후 갱신 회원(국내 50만원 이상 이용 시 신청)",
+     "value": "택1",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "몽블랑 필기구·신라면세점 선불 50만원·BC 해외여행 50만원 중 택1",
+      "골프 그린피 바우처는 IBK기업은행 제외"
+     ]
+    },
+    {
+     "label": "VIP 다이닝",
+     "place": "비씨 VIP 다이닝클럽 가맹점",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null
+    },
+    {
+     "label": "그린피",
+     "place": "국내 정규홀 골프장 1회 6만원 이상",
+     "value": "최대 6만원",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 1회·연 6회",
+     "conditions": [
+      "본인회원만"
+     ]
+    },
+    {
+     "label": "골프·호텔",
+     "place": "제주 아덴힐 리조트 앤 골프클럽 18홀 라운딩+1박",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "상·하반기 각 1회(연 2회)",
+     "conditions": [
+      "주중(월~목), 최소 3인 라운딩",
+      "캐디피·카트비 별도"
+     ]
+    },
+    {
+     "label": "홀인원",
+     "place": "골프 홀인원 축하금(보험금 방식)",
+     "value": "최대 1백만원",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "IBK기업은행 기준 최대 1백만원"
+     ]
+    },
+    {
+     "label": "파3 골프",
+     "place": "대상 파3 골프장 9홀",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 6회·주 2회·1일 1회"
+    },
+    {
+     "label": "공항 라운지",
+     "place": "더라운지 앱 전 세계 1,000여 개 공항라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "본인+동반 1인"
+    },
+    {
+     "label": "해외 호텔",
+     "place": "해외 호텔 2박째 숙박",
+     "value": "1박 무료",
+     "valueType": "무료",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "연 1회",
+     "conditions": [
+      "본인회원만"
+     ]
+    },
+    {
+     "label": "공항 의전",
+     "place": "프리미엄 공항 리무진·밴 의전(인천·김포·서울역·김해·부산역·제주)",
+     "value": "8만~11만원",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "편도 1회 요금 안내(본인회원)"
+     ]
+    },
+    {
+     "group": null,
+     "label": "영화 예매",
+     "place": "메가박스·CGV·롯데시네마 인터넷 예매",
+     "value": "4,000원",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "월 4회 · 1회 1만원 이상 4,000원, 2천~1만원 2,000원",
+     "conditions": [
+      "인터넷 예매만(전화 예매 불가), 예매수수료 회원 부담",
+      "법인 회원 미제공"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "ibk-104050",
+   "queueKey": "ibk-104050",
+   "name": "IBK BUDDY CHECK",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=104050&mbkNo=003",
+   "termsUrl": null,
+   "docDate": "2025-03-06",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": null,
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "대중교통",
+     "place": "버스 / 지하철",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 2000,
+     "capScope": "월",
+     "conditions": [
+      "후불교통 이용 건, 고속·시외·공항버스·공항철도 제외"
+     ],
+     "shared": "통합 월 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 300000,
+       "cap": 7000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      }
+     ]
+    },
+    {
+     "label": "이동통신",
+     "place": "SKT, KT, LGU+",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 2000,
+     "capScope": "월",
+     "conditions": [
+      "건당 5만원 이상 휴대전화 요금 자동납부 건"
+     ],
+     "shared": "통합 월 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 300000,
+       "cap": 7000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "ibk-756299",
+   "queueKey": "ibk-756299",
+   "name": "참! 좋은 다이소카드(신용)",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=756299&mbkNo=003",
+   "termsUrl": null,
+   "docDate": "2025-09-03",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 12000
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": null,
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "다이소",
+     "place": "다이소 결제금액(온라인몰 제외)",
+     "value": "30%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "conditions": [
+      "5천원 이상 결제, 1일 1회",
+      "대형마트 할인점·지하철 역사·휴게소 입점 매장 제외"
+     ],
+     "shared": "다이소 라이프서비스 월간 통합 할인한도"
+    },
+    {
+     "group": null,
+     "label": "헤어",
+     "place": "미용실·이용원",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "shared": "다이소 라이프서비스 월간 통합 할인한도",
+     "limits": "통합 월 한도 내",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "온라인 쇼핑",
+     "place": "쿠팡·티몬·위메프",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "shared": "다이소 라이프서비스 월간 통합 할인한도",
+     "limits": "통합 월 한도 내",
+     "conditions": []
+    },
+    {
+     "group": null,
+     "label": "영화",
+     "place": "롯데시네마",
+     "value": "4,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "통합 월 1회·연 12회 · 1만원 이상 결제",
+     "conditions": [
+      "예매 대행사이트(인터파크·네이버영화) 제외"
+     ]
+    },
+    {
+     "group": null,
+     "label": "주유",
+     "place": "SK에너지 주유소",
+     "value": "리터당 40원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "통합 1일 1회·월 2회 · 1회 주유금액 10만원 한도",
+     "conditions": [
+      "LPG 포함"
+     ]
+    },
+    {
+     "group": null,
+     "label": "마트",
+     "place": "이마트·홈플러스·롯데마트·농협하나로클럽",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "통합 월 1회 · 1회 이용금액 10만원 한도",
+     "conditions": [
+      "기업형 슈퍼마켓·인터넷 결제 제외"
+     ]
+    },
+    {
+     "group": null,
+     "label": "놀이공원",
+     "place": "서울랜드·에버랜드·롯데월드·한국민속촌·이월드·통도환타지아·경주월드·전주동물원·패밀리랜드",
+     "value": "무료입장 또는 50%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "통합 월 1회·연 2회",
+     "conditions": []
+    }
+   ]
+  }
+ ]
+}
