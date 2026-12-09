@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T02:59:52+09:00",
+  "generatedAt": "2026-12-10T06:22:47+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -516,13 +516,13 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-10T03:10:00+09:00",
+      "updatedAt": "2026-12-10T06:30:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 836,
-        "title": "fix(cards): 카드 9일차 야간 검수 — 통합 한도 4장 정정·변환기 정리본 반영",
-        "mergedAt": "2026-12-09T17:54:11Z",
-        "mergedAtKST": "2026-12-10 02:54"
+        "number": 838,
+        "title": "data(events): 12-10 최신화 — 하나·KB 카드 이벤트 15건, 카카오뱅크 트래블 체크 신규, 조선 팰리스·그랜드 하얏트 서울 패키지",
+        "mergedAt": "2026-12-09T21:16:45Z",
+        "mergedAtKST": "2026-12-10 06:16"
       },
       "runs": [
         {
@@ -4632,6 +4632,13 @@
           "pr": 826,
           "summary": "7일차 야간 가속 검수 — 대상 701장(신한 제외), 원문 확보 687장, 결정론 대조 618장(수치·한도·업종 정규화 비교 + 의심 244장 원문 발췌 정독). 수정 29장: 통합 한도 누락 10장(hana-17767·hana-17768·ibk-756008·ibk-927235·ibk-104050·im-311511·im-311786·kb-09139·nh-90010172·nh-90010490·nh-90010518·kn-0000017219·hana-15005·hana-16351·hana-16736 중 해당), 표 누락 줄 신설 5장(ibk-756008 4줄·ibk-756299 6줄·ibk-225021 영화·sc-4240 4줄·hana-17767 2줄), 전월실적 정정 8장(ibk-756151·nh-90000240·nh-90010576·nh-90010044·nh-90010046·nh-90010050·samsung-aap1450·aap1451·aap1452·abp0291), 캐시백 한도 티어 1장(internet-2). 우리카드 36장은 상세가 내비게이션만·카드Clause 오류 PDF로 보류, 광주 13·MG 2도 원문 실패. 무료 API는 429·빈 응답으로 30장 중 5장만 응답(유료 0회), 최종 판정은 원문 발췌로 확정. 누적 713+369=1,082/1,579.",
           "note": "A13 36→41·A14 3→7은 새로 적은 혜택별 실적·통합 한도가 카드 DB 모델과 어긋나 생긴 후속 후보. 8일차에 verified-card-rules·picking-review 반영 필요. 후속 PR #828에서 정정 카드 중복 줄 제거(기준 정리본에서 재생성), A14 7→4건."
+        },
+        {
+          "at": "2026-12-10T06:30:00+09:00",
+          "kind": "events",
+          "pr": 838,
+          "summary": "Mr. Cards 이벤트·카드사 상품공시실·Mr. Hotels 이벤트 12-10 최신화. 카드 이벤트: 하나카드 12건(먹깨비 6만원 쿠폰, 해외결제 세뱃돈 최대 5만 하나머니, ChatGPT·Claude 구독 각 5천 하나머니, 국세·지방세 부분무이자 6/10/12개월, 업종별 무이자, 12월 홈쇼핑·마트·온라인쇼핑·면세점 혜택, 스키장·리조트 20~40%, 메가커피 10잔, 트래블로그 해외 미션) + KB국민카드 3건(컬리 최대 1만2천원 쿠폰, 해외 1.1% 포인트백 최대 100만, KB저축은행 팡팡 체크 신규 2만원 캐시백). 상품공시실: 카카오뱅크 트래블 체크카드(12-07 출시·VISA) 신상품 등록. 호텔: 조선 팰리스 로열 스위트 윈터(12-08~2027-01-18, 844,250원부터·마리어트 공식 오퍼 페이지)와 그랜드 하얏트 서울 윈터 온 아이스(아이스링크 12-04~2027-02-28) 추가. 만료 정리: 힐튼 사이버세일(12-01)·하얏트 연말세일(12-08)을 inbox 원본에서 제거해 매 배포 재추가를 막고 hotels/events.json에서도 삭제(20→23건). PR #838 머지·배포 성공(카드 이벤트 추가 295·교체 668 / 호텔 이벤트 교체 20).",
+          "note": "현대·롯데·BC·간편결제 3사 이벤트 목록은 이번 회차에 열지 않음. 12월 보도로 보인 먹깨비 하나카드(출시 10-06)·코지마 신한카드(08-13)·이마트신세계 PLUS 삼성카드(07-27)는 공식 페이지 확인 결과 신규 출시가 아니어서 카드 DB에 넣지 않음. 현대 NOL·하나 페이워치·NH 이응패스 여민전 단종은 여전히 공식 공지 URL 미확보. 카카오뱅크 트래블 카드의 공식 상품 페이지는 SPA라 curl로는 404였고 kakaobank.com/products/travelcard 로 확인."
         }
       ],
       "openIssues": 214
@@ -4954,7 +4961,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 163.5,
+      "ageHours": 166.9,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -5091,6 +5098,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 838,
+      "title": "data(events): 12-10 최신화 — 하나·KB 카드 이벤트 15건, 카카오뱅크 트래블 체크 신규, 조선 팰리스·그랜드 하얏트 서울 패키지",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/events-2026-12-10-pickle",
+      "state": "MERGED",
+      "mergedAt": "2026-12-09T21:16:45Z",
+      "mergedAtKST": "2026-12-10 06:16",
+      "createdAt": "2026-12-09T21:15:45Z",
+      "createdAtKST": "2026-12-10 06:15",
+      "area": "8파일 · data/inbox/hotel-events 3 · data/inbox/card-events 2 · data/ 1 외 2곳",
+      "files": 8,
+      "url": "https://github.com/uio412-source/my-website/pull/838"
+    },
+    {
+      "number": 837,
+      "title": "chore(agent): Pickle 9일차 야간 검수 기록 — PR #836·배포 확인",
+      "agent": "Pickle",
+      "branch": "ai/pickle/agent-record-2026-12-10",
+      "state": "MERGED",
+      "mergedAt": "2026-12-09T18:01:04Z",
+      "mergedAtKST": "2026-12-10 03:01",
+      "createdAt": "2026-12-09T18:00:04Z",
+      "createdAtKST": "2026-12-10 03:00",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/837"
+    },
     {
       "number": 836,
       "title": "fix(cards): 카드 9일차 야간 검수 — 통합 한도 4장 정정·변환기 정리본 반영",
@@ -5622,34 +5657,6 @@
       "area": "4파일 · paymorevent/ 4",
       "files": 4,
       "url": "https://github.com/uio412-source/my-website/pull/799"
-    },
-    {
-      "number": 798,
-      "title": "fix(cards): 계산기 예상 혜택이 카드 월 통합 한도를 넘지 않게",
-      "agent": "Pickle",
-      "branch": "ai/pickle/mrcards-calc-cap-fix",
-      "state": "MERGED",
-      "mergedAt": "2026-12-05T03:02:09Z",
-      "mergedAtKST": "2026-12-05 12:02",
-      "createdAt": "2026-12-05T03:01:50Z",
-      "createdAtKST": "2026-12-05 12:01",
-      "area": "3파일 · paymorevent/ 3",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/798"
-    },
-    {
-      "number": 797,
-      "title": "feat(cards): Mr. Cards 3개 업그레이드 — 발급 지원금 배지·SEO, 내 지갑+계산기, 월 소비 조합",
-      "agent": "Pickle",
-      "branch": "ai/pickle/mrcards-upgrade-wallet-calc",
-      "state": "MERGED",
-      "mergedAt": "2026-12-05T02:46:15Z",
-      "mergedAtKST": "2026-12-05 11:46",
-      "createdAt": "2026-12-05T02:45:45Z",
-      "createdAtKST": "2026-12-05 11:45",
-      "area": "17파일 · paymorevent/ 16 · 루트 1",
-      "files": 17,
-      "url": "https://github.com/uio412-source/my-website/pull/797"
     }
   ],
   "queue": {

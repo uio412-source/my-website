@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-10 02:59 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-10 06:22 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,8 @@ _자동 생성 2026-12-10 02:59 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#838](https://github.com/uio412-source/my-website/pull/838) | Pickle | data(events): 12-10 최신화 — 하나·KB 카드 이벤트 15건, 카카오뱅크 트래블 체크 신규… | 2026-12-10 06:16 | 8파일 · data/inbox/hotel-events 3 · data/inbox/ca… | 머지 |
+| [#837](https://github.com/uio412-source/my-website/pull/837) | Pickle | chore(agent): Pickle 9일차 야간 검수 기록 — PR #836·배포 확인 | 2026-12-10 03:01 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#836](https://github.com/uio412-source/my-website/pull/836) | Pickle | fix(cards): 카드 9일차 야간 검수 — 통합 한도 4장 정정·변환기 정리본 반영 | 2026-12-10 02:54 | 11파일 · data/inbox/card-terms 3 · docs/ 3 · data… | 머지 |
 | [#835](https://github.com/uio412-source/my-website/pull/835) | Pickle | chore(data): 수집 대기열 갱신(이벤트 12-09) | 2026-12-09 06:25 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#834](https://github.com/uio412-source/my-website/pull/834) | Pickle | docs(agents): 공용 현황판 갱신 — Pickle 이벤트 실행 기록 | 2026-12-09 06:24 | 2파일 · data/ 1 · docs/ 1 | 머지 |
@@ -60,8 +62,6 @@ _자동 생성 2026-12-10 02:59 KST · `python tools/data/agent_sync.py` · 기�
 | [#815](https://github.com/uio412-source/my-website/pull/815) | Pickle | fix(cards): 바닥글 구분선·비교함 가림·모바일 행 높이 (Fable 검수 반영) | 2026-12-06 12:03 | 1파일 · paymorevent/ 1 | 머지 |
 | [#816](https://github.com/uio412-source/my-website/pull/816) | Pickle | refactor(travel): 카드 혜택 연결 요소 전부 제거 — 여행지 · 여행준비 두 칸 | 2026-12-06 12:03 | 9파일 · travel/ 3 · assets/ 2 · 루트 2 외 2곳 | 머지 |
 | [#814](https://github.com/uio412-source/my-website/pull/814) | Pickle | fix(cards): 카드 225장 가속 검수 5일차 — 11장 정정·woori-102865 명칭 갱신 | 2026-12-06 11:59 | 15파일 · data/inbox/card-terms 6 · paymorevent/ 4… | 머지 |
-| [#813](https://github.com/uio412-source/my-website/pull/813) | Pickle | feat(stocks): AI 트레이딩 메뉴·페이지 제거 | 2026-12-06 11:54 | 8파일 · 루트 5 · assets/ 2 · docs/ 1 | 머지 |
-| [#812](https://github.com/uio412-source/my-website/pull/812) | Pickle | feat(cards): 발급이벤트를 상단 메뉴에서 빼고 바닥글 전체 메뉴로 모음 | 2026-12-06 11:49 | 4파일 · paymorevent/ 4 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 164시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 167시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -107,7 +107,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | - | - | 0건 |
 | Claude | `data/agent-notes/claude.json` | #802 fix(cards): 카드사 이벤트 혜택 금액 바로 읽기 —… | 2026-12-05 14:03 | 28건 |
-| Pickle | `data/agent-notes/pickle.json` | #836 fix(cards): 카드 9일차 야간 검수 — 통합 한도 … | 2026-12-10 02:54 | 214건 |
+| Pickle | `data/agent-notes/pickle.json` | #838 data(events): 12-10 최신화 — 하나·KB 카… | 2026-12-10 06:16 | 214건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
