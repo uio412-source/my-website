@@ -340,8 +340,10 @@
      "cap": 30000,
      "capScope": "월",
      "conditions": [
-      "NH포인트, 월 3만원 한도"
-     ]
+      "NH포인트, 월 3만원 한도",
+      "해외 적립과 통합 3만원"
+     ],
+     "shared": "국내·외 통합 월 적립한도"
     },
     {
      "label": "해외 적립",
@@ -349,9 +351,12 @@
      "value": "2%",
      "valueType": "적립",
      "minimumSpend": null,
-     "cap": null,
-     "capScope": null,
-     "shared": "국내·외 통합 월 적립한도"
+     "cap": 30000,
+     "capScope": "월",
+     "shared": "국내·외 통합 월 적립한도",
+     "conditions": [
+      "국내 적립과 통합 3만원"
+     ]
     },
     {
      "label": "공항 라운지",

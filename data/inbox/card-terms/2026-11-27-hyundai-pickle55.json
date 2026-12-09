@@ -383,17 +383,21 @@
      "minimumSpend": 500000,
      "cap": null,
      "capScope": null,
-     "limits": "청구 할인"
+     "limits": "청구 할인 · 1회·연간 한도 없음"
     },
     {
      "label": "영역별",
-     "place": "뷰티/생활/패션, 배달 앱, 편의점",
+     "place": "올리브영·다이소·무신사, 배달의민족·쿠팡이츠·요기요, GS25·CU·세븐일레븐·이마트24",
      "value": "5%",
      "valueType": "할인",
      "minimumSpend": 1000000,
-     "cap": null,
-     "capScope": null,
-     "limits": "청구 할인"
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "대상점 통합 월 1만원(본인+가족 합산)",
+     "conditions": [
+      "한도 초과 시 기본 1% 적용",
+      "대상점 국내 가맹점만(온라인은 공식 앱·홈페이지)"
+     ]
     }
    ]
   },
@@ -434,17 +438,21 @@
      "minimumSpend": 500000,
      "cap": null,
      "capScope": null,
-     "limits": "청구 할인"
+     "limits": "청구 할인 · 1회·연간 한도 없음"
     },
     {
      "label": "영역별",
-     "place": "온라인몰, 교육, 병원",
+     "place": "네이버플러스 스토어·쿠팡·컬리, 학원·유치원, 병원·약국",
      "value": "5%",
      "valueType": "할인",
      "minimumSpend": 1000000,
-     "cap": null,
-     "capScope": null,
-     "limits": "청구 할인"
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "대상점 통합 월 1만원(본인+가족 합산)",
+     "conditions": [
+      "한도 초과 시 기본 1% 적용",
+      "대상점 국내 가맹점만(온라인은 공식 앱·홈페이지)"
+     ]
     }
    ]
   }
