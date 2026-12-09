@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T02:52:24+09:00",
+  "generatedAt": "2026-12-10T02:59:52+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -9,12 +9,7 @@
       "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
       "updatedAt": "2026-11-25T19:40:00+09:00",
       "lock": null,
-      "lastMergedPR": {
-        "number": 796,
-        "title": "data: 수집 2026-12-05 (카드 이벤트 3건·면세점 1건)",
-        "mergedAt": "2026-12-05T01:51:53Z",
-        "mergedAtKST": "2026-12-05 10:51"
-      },
+      "lastMergedPR": null,
       "runs": [
         {
           "at": "2026-11-25T15:09:00+09:00",
@@ -521,30 +516,19 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-09T06:20:00+09:00",
-      "lock": {
-        "areas": [
-          "data/inbox/card-terms(Pickle 접미사 파일)",
-          "paymorevent/data/terms-rules.json.gz · picking-review.json(삼성 abp1689 계획 1건)",
-          "tools/data/terms_to_rules.py",
-          "docs/picking-audit-cards-2026-12-10-pickle.md · docs/data-update.md"
-        ],
-        "branch": "ai/chatgpt/data-2026-12-10-pickle",
-        "pr": null,
-        "since": "2026-12-10T02:40:00+09:00",
-        "note": "9일차 야간 가속 검수 — 감사 플래그 원문 대조·정정 4장, 변환기 보완"
-      },
+      "updatedAt": "2026-12-10T03:10:00+09:00",
+      "lock": null,
       "lastMergedPR": {
-        "number": 835,
-        "title": "chore(data): 수집 대기열 갱신(이벤트 12-09)",
-        "mergedAt": "2026-12-08T21:25:45Z",
-        "mergedAtKST": "2026-12-09 06:25"
+        "number": 836,
+        "title": "fix(cards): 카드 9일차 야간 검수 — 통합 한도 4장 정정·변환기 정리본 반영",
+        "mergedAt": "2026-12-09T17:54:11Z",
+        "mergedAtKST": "2026-12-10 02:54"
       },
       "runs": [
         {
           "at": "2026-12-10T05:10:00+09:00",
           "kind": "audit",
-          "pr": null,
+          "pr": 836,
           "summary": "9일차 야간 가속 검수 — 8일차 보류 90장(우리 39·광주 34·MG 11·전북 4·부산 2)의 원문 경로를 다시 확인하고, 감사 플래그(A3 29·A6 49·A13 17·A14 3) 카드 43장의 원문을 새로 받아 30장을 대조·판정했습니다. 정정 4장 = samsung-abp1689(통합 월 캐시백한도 30만 2,000/60만 4,000/100만 6,000원 sharedTiers + plans 그룹 → 피킹률 2.0→0.5%, A14 3→2), nh-90010162(해외 적립에 국내·외 통합 3만원 cap), hyundai-xcut·hyundai-xsav(추가 혜택 5%에 대상점 통합 월 1만원 cap·실제 가맹점 적용처 → xcut 5.0→0.83%). 변환기 terms_to_rules.py 보완: 자기 패치와 값이 같은 카드는 현재 정리본으로 다시 만들고 혜택별 전월실적을 note에 적음(지난 변환분 61장 재생성, 값 변경 1장 kb-01998=값 동일·주석 정리). kb-01998 문구 겹침 없음 확인. 막힌 경로 확인: 우리 searchCrdDtl.pwkjson 암호화(inOutDataEnc)·상품설명서 kupload(자동 URL 없음), 광주 헤더 넣어도 사이트 루트 400, MG Vue SPA(정적 5,554자). A13 17·A3 29·A6 49 그대로(원문 못 여는 카드·오탐), A8·A9·A10·A11·A15 0 유지, unittest 34건 OK. 누적 1,121/1,579 유지(신규 카드 없음, 재확인 회차). 유료 모델 0회.",
           "picking": {
             "checked": 43,
@@ -4959,21 +4943,6 @@
   },
   "locks": [
     {
-      "agent": "Pickle",
-      "areas": [
-        "data/inbox/card-terms(Pickle 접미사 파일)",
-        "paymorevent/data/terms-rules.json.gz · picking-review.json(삼성 abp1689 계획 1건)",
-        "tools/data/terms_to_rules.py",
-        "docs/picking-audit-cards-2026-12-10-pickle.md · docs/data-update.md"
-      ],
-      "branch": "ai/chatgpt/data-2026-12-10-pickle",
-      "pr": null,
-      "since": "2026-12-10 02:40",
-      "sinceRaw": "2026-12-10T02:40:00+09:00",
-      "ageHours": 0.2,
-      "note": "9일차 야간 가속 검수 — 감사 플래그 원문 대조·정정 4장, 변환기 보완"
-    },
-    {
       "agent": "Grok",
       "areas": [
         "paymorevent/data/picking-review.json(삼성 카드만)",
@@ -4985,7 +4954,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 163.4,
+      "ageHours": 163.5,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -4996,7 +4965,7 @@
       "agent": "Claude",
       "branch": "ai/claude/data-2026-12-05",
       "createdAtKST": "2026-12-05 04:56",
-      "area": "5파일 · data/ 3 · data/inbox/card-terms 1 · docs/ 1",
+      "area": "4파일 · data/ 2 · data/inbox/card-terms 1 · docs/ 1",
       "url": "https://github.com/uio412-source/my-website/pull/795",
       "draft": true
     },
@@ -5122,6 +5091,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 836,
+      "title": "fix(cards): 카드 9일차 야간 검수 — 통합 한도 4장 정정·변환기 정리본 반영",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-12-10-pickle",
+      "state": "MERGED",
+      "mergedAt": "2026-12-09T17:54:11Z",
+      "mergedAtKST": "2026-12-10 02:54",
+      "createdAt": "2026-12-09T17:53:15Z",
+      "createdAtKST": "2026-12-10 02:53",
+      "area": "11파일 · data/inbox/card-terms 3 · docs/ 3 · data/ 2 외 2곳",
+      "files": 11,
+      "url": "https://github.com/uio412-source/my-website/pull/836"
+    },
     {
       "number": 835,
       "title": "chore(data): 수집 대기열 갱신(이벤트 12-09)",
@@ -5667,20 +5650,6 @@
       "area": "17파일 · paymorevent/ 16 · 루트 1",
       "files": 17,
       "url": "https://github.com/uio412-source/my-website/pull/797"
-    },
-    {
-      "number": 796,
-      "title": "data: 수집 2026-12-05 (카드 이벤트 3건·면세점 1건)",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/data-2026-12-05",
-      "state": "MERGED",
-      "mergedAt": "2026-12-05T01:51:53Z",
-      "mergedAtKST": "2026-12-05 10:51",
-      "createdAt": "2026-12-05T00:10:56Z",
-      "createdAtKST": "2026-12-05 09:10",
-      "area": "3파일 · data/inbox/card-events 2 · data/inbox/travel-events 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/796"
     }
   ],
   "queue": {
