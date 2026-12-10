@@ -1,241 +1,241 @@
 {
-  "type": "card-events",
-  "issuer": "BC카드",
-  "collectedAt": "2026-11-29",
-  "collector": "Grok",
-  "listUrls": [
-    "https://web.paybooc.co.kr/web/evnt/main"
-  ],
-  "events": [
-    {
-      "id": "bc-202611-knbank-golf-ulsan",
-      "kind": "card",
-      "title": "경남은행 BC 골프장 1만·2만원 할인(울산·마우나오션·베이스타즈)",
-      "summary": "건당 15만원 이상 1만원, 30만원 이상 2만원 결제일 할인",
-      "category": "기타",
-      "startsAt": "2026-11-13",
-      "endsAt": "2026-12-31",
-      "entryRequired": false,
-      "cards": [],
-      "conditions": [
-        "경남은행 개인 신용카드(체크·법인·기프트·간편결제 제외, 삼성페이 가능)",
-        "울산CC·마우나오션CC·베이스타즈CC 클럽하우스 현장 결제",
-        "골프장별 행사기간 1회, 합산·분할 불가. 가족카드 횟수 합산",
-        "이용실적 무관"
-      ],
-      "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026110015",
-      "cashbackAmount": null,
-      "channel": "카드사 공식"
-    },
-    {
-      "id": "bc-202611-knbank-golf-gimhae",
-      "kind": "card",
-      "title": "경남은행 BC 골프장 1만·2만원 할인(포웰·용원·부곡 등)",
-      "summary": "건당 15만원 이상 1만원, 30만원 이상 2만원 결제일 할인",
-      "category": "기타",
-      "startsAt": "2026-10-26",
-      "endsAt": "2026-12-31",
-      "entryRequired": false,
-      "cards": [],
-      "conditions": [
-        "경남은행 개인 신용카드(체크·법인·기프트·간편결제 제외)",
-        "김해 포웰CC·진해 용원CC·창녕 부곡CC·창원CC·밀양 리더스CC 현장 결제",
-        "골프장별 행사기간 1회, 합산·분할 불가",
-        "온라인·여행사·대행사 결제 제외"
-      ],
-      "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026100008",
-      "cashbackAmount": null,
-      "channel": "카드사 공식"
-    },
-    {
-      "id": "bc-202611-unionpay-vietnam-lottemart",
-      "kind": "card",
-      "title": "BC유니온페이 베트남 롯데마트 8% 즉시할인",
-      "summary": "VND 150만 이상 결제 시 8% 즉시할인(건당 최대 VND 30만)",
-      "category": "해외/여행",
-      "startsAt": "2026-11-12",
-      "endsAt": "2027-02-20",
-      "entryRequired": false,
-      "cards": [],
-      "conditions": [
-        "BC유니온페이 개인 신용·체크카드",
-        "베트남 전 지역 롯데마트",
-        "기간 내 1인 총 4회, 월 최대 1회",
-        "선착순·예산 소진 시 조기 종료"
-      ],
-      "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026110011",
-      "cashbackAmount": null,
-      "channel": "카드사 공식"
-    },
-    {
-      "id": "bc-202611-myrealtrip-6man",
-      "kind": "card",
-      "title": "마이리얼트립 최대 6만원 즉시할인",
-      "summary": "20만원 이상 7천원~200만원 이상 6만원 즉시할인",
-      "category": "해외/여행",
-      "startsAt": "2026-11-01",
-      "endsAt": "2026-11-30",
-      "entryRequired": false,
-      "cards": [],
-      "conditions": [
-        "BC 개인 신용·체크(법인·선불·기프트·간편결제 제외)",
-        "투어·티켓·숙박 카테고리(항공권·패키지 제외)",
-        "50만 1.6만·80만 2.6만·150만 4만원 구간",
-        "우리BC 100만원 이상 6~12개월 무이자(항공권 제외)"
-      ],
-      "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026100036",
-      "cashbackAmount": null,
-      "channel": "카드사 공식"
-    },
-    {
-      "id": "bc-202611-airmax-5000mile",
-      "kind": "cashback",
-      "title": "BC바로 에어 맥스 카드 5천 마일리지 + 최대 4.5만원 할인",
-      "summary": "응모 후 50만원 이상 이용 시 5천 마일, 자동납부 등 최대 4.5만원",
-      "category": "포인트/캐시백",
-      "startsAt": "2026-11-01",
-      "endsAt": "2026-11-30",
-      "entryRequired": true,
-      "cards": [
-        "BC 바로 에어 맥스"
-      ],
-      "conditions": [
-        "직전 6개월(2026.05~10) BC 바로 개인 신용카드 이용·탈회 이력 없는 회원, 응모 필수",
-        "2026.11.01~12.31 국내외 일시불·할부 50만원 이상 시 스카이패스 5천 마일",
-        "마케팅 수신 전체 동의·카드론 이용 동의 유지 필요",
-        "리볼빙 신규 가입 1만원, 생활요금 자동납부 신규 건별 5천원(최대 3.5만원)",
-        "혜택 2027년 2월말 예정"
-      ],
-      "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026100044",
-      "cashbackAmount": null,
-      "channel": "카드사 공식"
-    },
-    {
-      "id": "bc-202611-modu-green-fee",
-      "kind": "cashback",
-      "title": "모두의 그린카드 첫해 연회비 100% 결제일 할인",
-      "summary": "온라인 신규 발급 시 초년도 연회비(1.3만원) 100% 할인",
-      "category": "포인트/캐시백",
-      "startsAt": "2026-11-01",
-      "endsAt": "2026-11-30",
-      "entryRequired": false,
-      "cards": [
-        "모두의 그린카드"
-      ],
-      "conditions": [
-        "11.01~11.30 온라인 신청, 다음 달 10일까지 발급 완료",
-        "기존 BC 바로 개인 신용카드 보유 고객도 대상",
-        "고객 본인 1회, 혜택 전 취소·해지·이용정지 시 제외",
-        "기간 종료 후 3개월 이내 명세서 반영"
-      ],
-      "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026100052",
-      "cashbackAmount": 13000,
-      "channel": "카드사 공식"
-    },
-    {
-      "id": "bc-202611-onoff-fee",
-      "kind": "cashback",
-      "title": "BC바로 On&Off 카드 첫해 연회비 100% 결제일 할인",
-      "summary": "최초 신규 고객 초년도 연회비 100% 할인",
-      "category": "포인트/캐시백",
-      "startsAt": "2026-11-01",
-      "endsAt": "2026-11-30",
-      "entryRequired": false,
-      "cards": [
-        "BC 바로 On&Off"
-      ],
-      "conditions": [
-        "BC 바로 개인 신용카드 미보유 최초 신규, 온라인 발급",
-        "마케팅 활용 동의·카드론 이용 동의 유지 필요",
-        "11월 신청, 다음 달 10일까지 발급 완료",
-        "기간 종료 후 3개월 이내 명세서 반영"
-      ],
-      "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026100027",
-      "cashbackAmount": 5000,
-      "channel": "카드사 공식"
-    },
-    {
-      "id": "bc-202611-zone-fee",
-      "kind": "cashback",
-      "title": "BC바로 ZONE 카드 첫해 연회비 100% 결제일 할인",
-      "summary": "최초 신규 고객 초년도 연회비(1.9만원) 100% 할인",
-      "category": "포인트/캐시백",
-      "startsAt": "2026-11-01",
-      "endsAt": "2026-11-30",
-      "entryRequired": false,
-      "cards": [
-        "BC 바로 ZONE"
-      ],
-      "conditions": [
-        "BC 바로 개인 신용카드 미보유 최초 신규, 온라인 발급",
-        "마케팅 활용 동의·카드론 이용 동의 유지 필요",
-        "11월 신청, 다음 달 10일까지 발급 완료",
-        "기간 종료 후 3개월 이내 명세서 반영"
-      ],
-      "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026100026",
-      "cashbackAmount": 19000,
-      "channel": "카드사 공식"
-    },
-    {
-      "id": "bc-202611-macao-fee",
-      "kind": "cashback",
-      "title": "BC바로 MACAO 카드 첫해 연회비 100% 결제일 할인",
-      "summary": "최초 신규 고객 초년도 연회비(1.2만원) 100% 할인",
-      "category": "포인트/캐시백",
-      "startsAt": "2026-11-01",
-      "endsAt": "2026-11-30",
-      "entryRequired": false,
-      "cards": [
-        "BC 바로 MACAO"
-      ],
-      "conditions": [
-        "BC 바로 개인 신용카드 미보유 최초 신규, 온라인 발급",
-        "마케팅 활용 동의·카드론 이용 동의 유지 필요",
-        "11월 신청, 다음 달 10일까지 발급 완료",
-        "기간 종료 후 3개월 이내 명세서 반영"
-      ],
-      "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026100025",
-      "cashbackAmount": 12000,
-      "channel": "카드사 공식"
-    },
-    {
-      "id": "bc-202611-unionpay-taiwan",
-      "kind": "card",
-      "title": "BC유니온페이 대만 3~50% 랜덤 즉시할인",
-      "summary": "대만 오프라인 가맹점 3~50% 랜덤 할인(카드당 최대 TWD 3,000)",
-      "category": "해외/여행",
-      "startsAt": "2026-10-29",
-      "endsAt": "2027-03-31",
-      "entryRequired": false,
-      "cards": [],
-      "conditions": [
-        "BC유니온페이 개인 신용·체크카드",
-        "이벤트 웹사이트 사전 등록 필수",
-        "카드당 일 5회·기간 최대 25회, 누적 TWD 3,000 한도"
-      ],
-      "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026100029",
-      "cashbackAmount": null,
-      "channel": "카드사 공식"
-    },
-    {
-      "id": "bc-202611-elandcruise",
-      "kind": "card",
-      "title": "이랜드크루즈 한강유람선 최대 46% 할인",
-      "summary": "선셋 디너크루즈 최대 25%, 한강살롱 패키지 최대 46% 할인",
-      "category": "기타",
-      "startsAt": "2026-10-23",
-      "endsAt": "2026-11-30",
-      "entryRequired": false,
-      "cards": [],
-      "conditions": [
-        "BC 개인 신용·체크(Non-BC·법인·선불·기프트·간편결제 제외)",
-        "여의도 한강 유람선 현장 결제, BC 실물카드 지참",
-        "카드 1개당 1회, 최대 4인",
-        "이용 3일 전까지 무료 취소"
-      ],
-      "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026100045",
-      "cashbackAmount": null,
-      "channel": "카드사 공식"
-    }
-  ]
+ "type": "card-events",
+ "issuer": "BC카드",
+ "collectedAt": "2026-11-29",
+ "collector": "Grok",
+ "listUrls": [
+  "https://web.paybooc.co.kr/web/evnt/main"
+ ],
+ "events": [
+  {
+   "id": "bc-202611-knbank-golf-ulsan",
+   "kind": "card",
+   "title": "경남은행 BC 골프장 1만·2만원 할인(울산·마우나오션·베이스타즈)",
+   "summary": "건당 15만원 이상 1만원, 30만원 이상 2만원 결제일 할인",
+   "category": "기타",
+   "startsAt": "2026-11-13",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "경남은행 개인 신용카드(체크·법인·기프트·간편결제 제외, 삼성페이 가능)",
+    "울산CC·마우나오션CC·베이스타즈CC 클럽하우스 현장 결제",
+    "골프장별 행사기간 1회, 합산·분할 불가. 가족카드 횟수 합산",
+    "이용실적 무관"
+   ],
+   "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026110015",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "bc-202611-knbank-golf-gimhae",
+   "kind": "card",
+   "title": "경남은행 BC 골프장 1만·2만원 할인(포웰·용원·부곡 등)",
+   "summary": "건당 15만원 이상 1만원, 30만원 이상 2만원 결제일 할인",
+   "category": "기타",
+   "startsAt": "2026-10-26",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "경남은행 개인 신용카드(체크·법인·기프트·간편결제 제외)",
+    "김해 포웰CC·진해 용원CC·창녕 부곡CC·창원CC·밀양 리더스CC 현장 결제",
+    "골프장별 행사기간 1회, 합산·분할 불가",
+    "온라인·여행사·대행사 결제 제외"
+   ],
+   "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026100008",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "bc-202611-unionpay-vietnam-lottemart",
+   "kind": "card",
+   "title": "BC유니온페이 베트남 롯데마트 8% 즉시할인",
+   "summary": "VND 150만 이상 결제 시 8% 즉시할인(건당 최대 VND 30만)",
+   "category": "해외/여행",
+   "startsAt": "2026-11-12",
+   "endsAt": "2027-02-20",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "BC유니온페이 개인 신용·체크카드",
+    "베트남 전 지역 롯데마트",
+    "기간 내 1인 총 4회, 월 최대 1회",
+    "선착순·예산 소진 시 조기 종료"
+   ],
+   "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026110011",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "bc-202611-myrealtrip-6man",
+   "kind": "card",
+   "title": "마이리얼트립 최대 6만원 즉시할인",
+   "summary": "20만원 이상 7천원~200만원 이상 6만원 즉시할인",
+   "category": "해외/여행",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-24",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "BC 개인 신용·체크(법인·선불·기프트·간편결제 제외)",
+    "투어·티켓·숙박 카테고리(항공권·패키지 제외)",
+    "50만 1.6만·80만 2.6만·150만 4만원 구간",
+    "우리BC 100만원 이상 6~12개월 무이자(항공권 제외)"
+   ],
+   "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026100036",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "bc-202611-airmax-5000mile",
+   "kind": "cashback",
+   "title": "BC바로 에어 맥스 카드 5천 마일리지 + 최대 4.5만원 할인",
+   "summary": "응모 후 50만원 이상 이용 시 5천 마일, 자동납부 등 최대 4.5만원",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-11-01",
+   "endsAt": "2026-11-30",
+   "entryRequired": true,
+   "cards": [
+    "BC 바로 에어 맥스"
+   ],
+   "conditions": [
+    "직전 6개월(2026.05~10) BC 바로 개인 신용카드 이용·탈회 이력 없는 회원, 응모 필수",
+    "2026.11.01~12.31 국내외 일시불·할부 50만원 이상 시 스카이패스 5천 마일",
+    "마케팅 수신 전체 동의·카드론 이용 동의 유지 필요",
+    "리볼빙 신규 가입 1만원, 생활요금 자동납부 신규 건별 5천원(최대 3.5만원)",
+    "혜택 2027년 2월말 예정"
+   ],
+   "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026100044",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "bc-202611-modu-green-fee",
+   "kind": "cashback",
+   "title": "모두의 그린카드 첫해 연회비 100% 결제일 할인",
+   "summary": "온라인 신규 발급 시 초년도 연회비(1.3만원) 100% 할인",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-11-01",
+   "endsAt": "2026-11-30",
+   "entryRequired": false,
+   "cards": [
+    "모두의 그린카드"
+   ],
+   "conditions": [
+    "11.01~11.30 온라인 신청, 다음 달 10일까지 발급 완료",
+    "기존 BC 바로 개인 신용카드 보유 고객도 대상",
+    "고객 본인 1회, 혜택 전 취소·해지·이용정지 시 제외",
+    "기간 종료 후 3개월 이내 명세서 반영"
+   ],
+   "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026100052",
+   "cashbackAmount": 13000,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "bc-202611-onoff-fee",
+   "kind": "cashback",
+   "title": "BC바로 On&Off 카드 첫해 연회비 100% 결제일 할인",
+   "summary": "최초 신규 고객 초년도 연회비 100% 할인",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-11-01",
+   "endsAt": "2026-11-30",
+   "entryRequired": false,
+   "cards": [
+    "BC 바로 On&Off"
+   ],
+   "conditions": [
+    "BC 바로 개인 신용카드 미보유 최초 신규, 온라인 발급",
+    "마케팅 활용 동의·카드론 이용 동의 유지 필요",
+    "11월 신청, 다음 달 10일까지 발급 완료",
+    "기간 종료 후 3개월 이내 명세서 반영"
+   ],
+   "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026100027",
+   "cashbackAmount": 5000,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "bc-202611-zone-fee",
+   "kind": "cashback",
+   "title": "BC바로 ZONE 카드 첫해 연회비 100% 결제일 할인",
+   "summary": "최초 신규 고객 초년도 연회비(1.9만원) 100% 할인",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-11-01",
+   "endsAt": "2026-11-30",
+   "entryRequired": false,
+   "cards": [
+    "BC 바로 ZONE"
+   ],
+   "conditions": [
+    "BC 바로 개인 신용카드 미보유 최초 신규, 온라인 발급",
+    "마케팅 활용 동의·카드론 이용 동의 유지 필요",
+    "11월 신청, 다음 달 10일까지 발급 완료",
+    "기간 종료 후 3개월 이내 명세서 반영"
+   ],
+   "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026100026",
+   "cashbackAmount": 19000,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "bc-202611-macao-fee",
+   "kind": "cashback",
+   "title": "BC바로 MACAO 카드 첫해 연회비 100% 결제일 할인",
+   "summary": "최초 신규 고객 초년도 연회비(1.2만원) 100% 할인",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-11-01",
+   "endsAt": "2026-11-30",
+   "entryRequired": false,
+   "cards": [
+    "BC 바로 MACAO"
+   ],
+   "conditions": [
+    "BC 바로 개인 신용카드 미보유 최초 신규, 온라인 발급",
+    "마케팅 활용 동의·카드론 이용 동의 유지 필요",
+    "11월 신청, 다음 달 10일까지 발급 완료",
+    "기간 종료 후 3개월 이내 명세서 반영"
+   ],
+   "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026100025",
+   "cashbackAmount": 12000,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "bc-202611-unionpay-taiwan",
+   "kind": "card",
+   "title": "BC유니온페이 대만 3~50% 랜덤 즉시할인",
+   "summary": "대만 오프라인 가맹점 3~50% 랜덤 할인(카드당 최대 TWD 3,000)",
+   "category": "해외/여행",
+   "startsAt": "2026-10-29",
+   "endsAt": "2027-03-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "BC유니온페이 개인 신용·체크카드",
+    "이벤트 웹사이트 사전 등록 필수",
+    "카드당 일 5회·기간 최대 25회, 누적 TWD 3,000 한도"
+   ],
+   "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026100029",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "bc-202611-elandcruise",
+   "kind": "card",
+   "title": "이랜드크루즈 한강유람선 최대 46% 할인",
+   "summary": "선셋 디너크루즈 최대 25%, 한강살롱 패키지 최대 46% 할인",
+   "category": "기타",
+   "startsAt": "2026-10-23",
+   "endsAt": "2026-11-30",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "BC 개인 신용·체크(Non-BC·법인·선불·기프트·간편결제 제외)",
+    "여의도 한강 유람선 현장 결제, BC 실물카드 지참",
+    "카드 1개당 1회, 최대 4인",
+    "이용 3일 전까지 무료 취소"
+   ],
+   "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026100045",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  }
+ ]
 }

@@ -1,85 +1,60 @@
 {
-  "type": "travel-events",
-  "vendorType": "airline",
-  "vendor": "에어프레미아",
-  "collectedAt": "2026-11-30",
-  "collector": "Pickle",
-  "listUrls": [
-    "https://www.airpremia.com/us/ko/event/promotionList"
-  ],
-  "events": [
-    {
-      "id": "airpremia-202611-ningbo-20",
-      "title": "인천-닝보 취항 기념 최대 20% 할인",
-      "summary": "인천-닝보 취항 기념 항공운임 최대 20% 할인",
-      "startsAt": "2026-11-25",
-      "endsAt": "2026-12-01",
-      "conditions": [
-        "에어프레미아 공식 홈페이지·앱 예매",
-        "대상 운임·노선과 할인 적용 조건은 이벤트 상세 확인"
-      ],
-      "url": "https://www.airpremia.com/us/ko/event/promotionList"
-    },
-    {
-      "id": "airpremia-202611-shinhan-card",
-      "title": "에어프레미아×신한카드 최대 17만원 혜택부터 할인쿠폰까지",
-      "summary": "신한카드 제휴 최대 17만원 혜택과 할인쿠폰",
-      "startsAt": "2026-11-01",
-      "endsAt": "2026-11-30",
-      "conditions": [
-        "신한카드 결제 고객 대상",
-        "혜택 구성·응모 조건·지급 시기는 이벤트 상세 확인"
-      ],
-      "url": "https://www.airpremia.com/event/promotionDetail?detailId=359",
-      "cardIssuers": ["신한카드"]
-    },
-    {
-      "id": "airpremia-202606-dutyfree",
-      "title": "에어프레미아 온라인 면세점 특별혜택",
-      "summary": "모바일 상품권 + 할인쿠폰 2종",
-      "startsAt": "2026-06-22",
-      "endsAt": "2026-12-31",
-      "conditions": [
-        "에어프레미아 온라인 면세점 이용 고객 대상",
-        "상품권·쿠폰 사용 조건은 이벤트 상세 확인"
-      ],
-      "url": "https://www.airpremia.com/us/ko/event/promotionList"
-    },
-    {
-      "id": "airpremia-202605-student-15",
-      "title": "대학생만 누리는 혜택, 톡학생증 인증하고 15% 할인",
-      "summary": "톡학생증 인증 대학생 15% 할인",
-      "startsAt": "2026-05-15",
-      "endsAt": "2026-12-31",
-      "conditions": [
-        "카카오톡 톡학생증 인증 대학생 대상",
-        "노선·운임별 적용 여부는 이벤트 상세 확인"
-      ],
-      "url": "https://www.airpremia.com/us/ko/event/promotionList"
-    },
-    {
-      "id": "airpremia-202603-first-5",
-      "title": "에어프레미아가 처음이라면 누구나 전 노선 5% 할인",
-      "summary": "첫 탑승 고객 전 노선 5% 할인",
-      "startsAt": "2026-03-04",
-      "endsAt": "2026-12-31",
-      "conditions": [
-        "에어프레미아 첫 이용 고객 대상",
-        "할인코드·적용 방식은 이벤트 상세 확인"
-      ],
-      "url": "https://www.airpremia.com/us/ko/event/promotionList"
-    },
-    {
-      "id": "airpremia-202607-esim-30",
-      "title": "eSIM 최대 30% 할인, 에어프레미아 앱 단독 혜택",
-      "summary": "앱에서 eSIM 구매 시 최대 30% 할인",
-      "startsAt": "2026-07-01",
-      "endsAt": "2026-12-31",
-      "conditions": [
-        "에어프레미아 앱에서만 적용",
-        "대상 국가·요금제는 이벤트 상세 확인"
-      ],
-      "url": "https://www.airpremia.com/us/ko/event/promotionList"
-    }
-  ]
+ "type": "travel-events",
+ "vendorType": "airline",
+ "vendor": "에어프레미아",
+ "collectedAt": "2026-11-30",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://www.airpremia.com/us/ko/event/promotionList"
+ ],
+ "events": [
+  {
+   "id": "airpremia-202606-dutyfree",
+   "title": "에어프레미아 온라인 면세점 특별혜택",
+   "summary": "모바일 상품권 + 할인쿠폰 2종",
+   "startsAt": "2026-06-22",
+   "endsAt": "2026-12-31",
+   "conditions": [
+    "에어프레미아 온라인 면세점 이용 고객 대상",
+    "상품권·쿠폰 사용 조건은 이벤트 상세 확인"
+   ],
+   "url": "https://www.airpremia.com/us/ko/event/promotionList"
+  },
+  {
+   "id": "airpremia-202605-student-15",
+   "title": "대학생만 누리는 혜택, 톡학생증 인증하고 15% 할인",
+   "summary": "톡학생증 인증 대학생 15% 할인",
+   "startsAt": "2026-05-15",
+   "endsAt": "2026-12-31",
+   "conditions": [
+    "카카오톡 톡학생증 인증 대학생 대상",
+    "노선·운임별 적용 여부는 이벤트 상세 확인"
+   ],
+   "url": "https://www.airpremia.com/us/ko/event/promotionList"
+  },
+  {
+   "id": "airpremia-202603-first-5",
+   "title": "에어프레미아가 처음이라면 누구나 전 노선 5% 할인",
+   "summary": "첫 탑승 고객 전 노선 5% 할인",
+   "startsAt": "2026-03-04",
+   "endsAt": "2026-12-31",
+   "conditions": [
+    "에어프레미아 첫 이용 고객 대상",
+    "할인코드·적용 방식은 이벤트 상세 확인"
+   ],
+   "url": "https://www.airpremia.com/us/ko/event/promotionList"
+  },
+  {
+   "id": "airpremia-202607-esim-30",
+   "title": "eSIM 최대 30% 할인, 에어프레미아 앱 단독 혜택",
+   "summary": "앱에서 eSIM 구매 시 최대 30% 할인",
+   "startsAt": "2026-07-01",
+   "endsAt": "2026-12-31",
+   "conditions": [
+    "에어프레미아 앱에서만 적용",
+    "대상 국가·요금제는 이벤트 상세 확인"
+   ],
+   "url": "https://www.airpremia.com/us/ko/event/promotionList"
+  }
+ ]
 }

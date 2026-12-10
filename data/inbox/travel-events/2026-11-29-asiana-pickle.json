@@ -1,68 +1,40 @@
 {
-  "type": "travel-events",
-  "vendorType": "airline",
-  "vendor": "아시아나항공",
-  "collectedAt": "2026-11-29",
-  "collector": "Pickle",
-  "listUrls": [
-    "https://flyasiana.com/C/KR/KO/event/list"
-  ],
-  "events": [
-    {
-      "id": "asiana-202611-europe-christmas",
-      "title": "설레는 유럽의 크리스마스 속으로",
-      "summary": "유럽 8개 노선 이코노미 왕복 99만원대~",
-      "startsAt": "2026-11-23",
-      "endsAt": "2026-12-16",
-      "conditions": [
-        "인천 출발 유럽 8개 노선 이코노미 왕복 최저가",
-        "런던 145만원·파리 151만원·프랑크푸르트 140만원·프라하 121만원~",
-        "바르셀로나 191만원·밀라노 126만원·로마 133만원·이스탄불 100만원~",
-        "유류할증료·TAX 포함 왕복 총액, 게재 시점 기준이며 좌석 상황에 따라 변동"
-      ],
-      "url": "https://flyasiana.com/C/KR/KO/event/detail/CM202611180002531033"
-    },
-    {
-      "id": "asiana-202611-japan-winter",
-      "title": "마법 같은 일본의 겨울",
-      "summary": "일본 7개 도시 왕복 33만원대~",
-      "startsAt": "2026-11-11",
-      "endsAt": "2026-12-16",
-      "conditions": [
-        "이코노미 왕복, TAX·유류할증료 포함 총액 기준",
-        "오사카 37만원·나고야 36만원·삿포로 45만원·센다이 42만원~",
-        "고베 34만원·오키나와 40만원~, 김포·인천 출발",
-        "게재 시점 기준 최저가로 좌석 상황에 따라 변동, 운항 스케줄도 변경될 수 있음"
-      ],
-      "url": "https://flyasiana.com/C/KR/KO/event/detail/CM202611060002530993"
-    },
-    {
-      "id": "asiana-202611-jeju-mileage",
-      "title": "제주 노선 마일리지 특별기",
-      "summary": "김포~제주 마일리지 좌석 최대 오픈",
-      "startsAt": "2026-11-09",
-      "endsAt": "2026-11-30",
-      "conditions": [
-        "예약 2026.11.09~11.30, 탑승 2026.11.16~11.30",
-        "김포 출발 OZ8905·OZ8955·OZ8985, 제주 출발 OZ8902·OZ8966·OZ8996",
-        "프로모션 기간 내 마일리지 좌석 최대 오픈(만석인 경우 제외)",
-        "해당 편은 유상항공권으로도 구입 가능"
-      ],
-      "url": "https://flyasiana.com/C/KR/KO/event/detail/CM202610290002530931"
-    },
-    {
-      "id": "asiana-202609-intl-mileage",
-      "title": "국제선 마일리지 특별기",
-      "summary": "나리타·오사카·베이징·하노이·마닐라 마일리지 좌석 최대 오픈",
-      "startsAt": "2026-09-30",
-      "endsAt": "2026-12-10",
-      "conditions": [
-        "예약 2026.09.30~12.10, 탑승 2026.11.03~12.10",
-        "인천 출발 나리타(OZ102/101)·오사카(OZ114/113)·베이징(OZ333/334)·하노이(OZ733/734·OZ730)·마닐라(OZ701/704)",
-        "프로모션 기간 내 마일리지 좌석 최대 오픈(만석인 경우 제외)",
-        "대상 편은 유상항공권으로도 구입 가능"
-      ],
-      "url": "https://flyasiana.com/C/KR/KO/event/detail/CM202609080002530424"
-    }
-  ]
+ "type": "travel-events",
+ "vendorType": "airline",
+ "vendor": "아시아나항공",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://flyasiana.com/C/KR/KO/event/list"
+ ],
+ "events": [
+  {
+   "id": "asiana-202611-europe-christmas",
+   "title": "설레는 유럽의 크리스마스 속으로",
+   "summary": "유럽 8개 노선 이코노미 왕복 99만원대~",
+   "startsAt": "2026-11-23",
+   "endsAt": "2026-12-16",
+   "conditions": [
+    "인천 출발 유럽 8개 노선 이코노미 왕복 최저가",
+    "런던 145만원·파리 151만원·프랑크푸르트 140만원·프라하 121만원~",
+    "바르셀로나 191만원·밀라노 126만원·로마 133만원·이스탄불 100만원~",
+    "유류할증료·TAX 포함 왕복 총액, 게재 시점 기준이며 좌석 상황에 따라 변동"
+   ],
+   "url": "https://flyasiana.com/C/KR/KO/event/detail/CM202611180002531033"
+  },
+  {
+   "id": "asiana-202611-japan-winter",
+   "title": "마법 같은 일본의 겨울",
+   "summary": "일본 7개 도시 왕복 33만원대~",
+   "startsAt": "2026-11-11",
+   "endsAt": "2026-12-16",
+   "conditions": [
+    "이코노미 왕복, TAX·유류할증료 포함 총액 기준",
+    "오사카 37만원·나고야 36만원·삿포로 45만원·센다이 42만원~",
+    "고베 34만원·오키나와 40만원~, 김포·인천 출발",
+    "게재 시점 기준 최저가로 좌석 상황에 따라 변동, 운항 스케줄도 변경될 수 있음"
+   ],
+   "url": "https://flyasiana.com/C/KR/KO/event/detail/CM202611060002530993"
+  }
+ ]
 }
