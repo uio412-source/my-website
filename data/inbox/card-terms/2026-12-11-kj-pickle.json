@@ -1,0 +1,132 @@
+{
+ "type": "card-terms",
+ "issuer": "광주은행",
+ "collectedAt": "2026-12-11",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "kj-CDR20191107001",
+   "queueKey": "kj-CDR20191107001",
+   "name": "1st A - Check 카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20191107001",
+   "termsUrl": null,
+   "docDate": "2022-04-01",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 승인일 기준 정상 매입 금액",
+   "grace": "카드 수령일부터 다음 월 말일까지 실적 미달이어도 통합 캐시백 한도 5,000원 기본 제공",
+   "spendExclusions": [
+    "각종 수수료(SMS·해외사용 수수료 등)",
+    "상품권 구입",
+    "선불카드 구입·충전금액",
+    "아파트 관리비",
+    "국세·지방세",
+    "공과금",
+    "4대보험",
+    "각종 등록금(대학·초·중·고)"
+   ],
+   "benefitExclusions": [
+    "각종 수수료(SMS·해외사용 수수료 등)",
+    "상품권 구입",
+    "선불카드 구입·충전금액",
+    "아파트 관리비",
+    "국세·지방세",
+    "공과금",
+    "4대보험",
+    "각종 등록금(대학·초·중·고)"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "기본 캐시백",
+     "place": "국내외 가맹점",
+     "value": "0.2%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "실적·통합 한도 제한 없음"
+    },
+    {
+     "label": "추가 캐시백",
+     "place": "커피·인터넷쇼핑·주유(전기차충전 포함)·백화점·대형마트·슈퍼마켓·영화·교통(버스·지하철·택시·고속버스·KTX/SRT)",
+     "value": "0.2%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "추가·특별 캐시백 통합 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "통합 5천/1만/2만원",
+     "conditions": [
+      "오프라인 결제만(인터넷쇼핑·영화·교통 업종 제외)"
+     ]
+    },
+    {
+     "label": "특별 캐시백",
+     "place": "골프장·골프연습장, 외국어·기능·컴퓨터·예체능·보습·회원제 학원, 자동차 정비·카인테리어",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 3000,
+     "capScope": "건",
+     "shared": "추가·특별 캐시백 통합 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "건당 최대 3,000원 · 월 2회",
+     "conditions": [
+      "오프라인 결제만"
+     ]
+    },
+    {
+     "label": "금융수수료",
+     "place": "광주은행 자동화기기 출금, 전자금융 타행이체",
+     "value": "월 3회 면제",
+     "valueType": "면제",
+     "minimumSpend": 200000,
+     "cap": null,
+     "limits": "각 월 3회"
+    }
+   ]
+  }
+ ]
+}
