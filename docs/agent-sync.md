@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-11 02:50 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-11 06:14 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,8 @@ _자동 생성 2026-12-11 02:50 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#842](https://github.com/uio412-source/my-website/pull/842) | Pickle | data(events): 12-11 전 영역 최신화 — BC 신규 17건·현대 NOL 단종·여행 만료 26… | 2026-12-11 06:11 | 13파일 · data/inbox/travel-events 9 · data/inbox/… | 머지 |
+| [#841](https://github.com/uio412-source/my-website/pull/841) | Pickle | chore(agent): Pickle 10일차 야간 검수 기록 — PR #840·배포 확인 | 2026-12-11 02:52 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#840](https://github.com/uio412-source/my-website/pull/840) | Pickle | fix(cards): 카드 10일차 야간 검수 — 우리·광주 정리본 12장 신설, A14 2→0 | 2026-12-11 02:48 | 8파일 · data/inbox/card-terms 3 · docs/ 2 · paymo… | 머지 |
 | [#839](https://github.com/uio412-source/my-website/pull/839) | Pickle | chore(agent): Pickle 12-10 이벤트 최신화 기록 — PR #838·배포 확인 | 2026-12-10 06:23 | 4파일 · data/ 2 · docs/ 2 | 머지 |
 | [#838](https://github.com/uio412-source/my-website/pull/838) | Pickle | data(events): 12-10 최신화 — 하나·KB 카드 이벤트 15건, 카카오뱅크 트래블 체크 신규… | 2026-12-10 06:16 | 8파일 · data/inbox/hotel-events 3 · data/inbox/ca… | 머지 |
@@ -60,8 +62,6 @@ _자동 생성 2026-12-11 02:50 KST · `python tools/data/agent_sync.py` · 기�
 | [#820](https://github.com/uio412-source/my-website/pull/820) | Pickle | docs(agent): 5일차 가속 검수 누적 진행률 정정(488/1,579) | 2026-12-06 12:26 | - | 닫힘 |
 | [#818](https://github.com/uio412-source/my-website/pull/818) | Pickle | chore(agent): Pickle 2026-12-06 가속 검수 5일차 기록·현황판 갱신 | 2026-12-06 12:21 | 4파일 · data/ 2 · docs/ 1 · paymorevent/ 1 | 머지 |
 | [#819](https://github.com/uio412-source/my-website/pull/819) | Pickle | fix(cards): 모바일 바닥글 설명 줄 정렬 (Fable 검수 3차) | 2026-12-06 12:19 | 1파일 · paymorevent/ 1 | 머지 |
-| [#817](https://github.com/uio412-source/my-website/pull/817) | Pickle | fix(cards): woori-102865 검색 별칭을 searchText에 반영 | 2026-12-06 12:13 | 1파일 · paymorevent/ 1 | 머지 |
-| [#815](https://github.com/uio412-source/my-website/pull/815) | Pickle | fix(cards): 바닥글 구분선·비교함 가림·모바일 행 높이 (Fable 검수 반영) | 2026-12-06 12:03 | 1파일 · paymorevent/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 187시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 191시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -106,16 +106,25 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | - | - | 0건 |
-| Claude | `data/agent-notes/claude.json` | #802 fix(cards): 카드사 이벤트 혜택 금액 바로 읽기 —… | 2026-12-05 14:03 | 28건 |
-| Pickle | `data/agent-notes/pickle.json` | #840 fix(cards): 카드 10일차 야간 검수 — 우리·광주… | 2026-12-11 02:48 | 214건 |
+| Claude | `data/agent-notes/claude.json` | - | - | 28건 |
+| Pickle | `data/agent-notes/pickle.json` | #842 data(events): 12-11 전 영역 최신화 — BC… | 2026-12-11 06:11 | 217건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 267건
+### 다시 볼 것 (open) — 270건
 
+- **2026-12-11 · Pickle · hotel-events 신년 패키지(포시즌스 서울 신한카드 제휴·글래드 2027 GLAD NEW YEAR)**
+  - 사유: 공식 페이지가 shinhancard.com·glad-hotels.com이라 hotel-events 인정 도메인 밖
+  - 재시도: 체인/호텔 공식 도메인 페이지가 확인되거나 인정 도메인 목록을 넓힌 뒤 등록
+- **2026-12-11 · Pickle · 이응패스 여민전 체크카드(2026-12-31 중단, 하나카드 공지 MKANNC0020M.web?AN_NO=14582)**
+  - 사유: 공지는 하나카드 발급 카드 기준이고 DB의 nh-90010565는 NH농협 발급 카드라 다른 상품에 적용할 수 없음
+  - 재시도: 하나카드 발급 이응패스 여민전이 DB에 등록되면 그 ID로 반영
+- **2026-12-11 · Pickle · 하나 페이워치 하나카드 단종 반영(공지 OPP35150001D.web?AN_NO=14578, 2026-11-30 중단)**
+  - 사유: catalog-snapshot.json에 해당 cardId가 없음(하나 leaflet·상품공시실 목록에도 카드 없음)
+  - 재시도: 카드 DB에 추가된 뒤 card-products discontinued로 등록
 - **2026-12-02 · Pickle · A14 잔여 5건 — samsung-abp1689·woori-102861·mg-104064·woori-500102·shinhan-201910140001**
   - 사유: 통합 한도 이름(shared)만 있고 금액(cap·limits)이 정리본에 없어 그룹만 묶으면 계산이 0이 됨. 자동 계획이 예산의 3~7배 결제를 가정(1.33·0.75·4.17·3.75·4.17%). docs/picking-audit-2026-12-02.md
   - 재시도: 상품설명서 표의 통합 한도 금액을 card-terms로 수집한 뒤 plans 그룹 반영
