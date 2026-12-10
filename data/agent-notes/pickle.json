@@ -1,9 +1,15 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-11T07:36:00+09:00",
+ "updatedAt": "2026-12-11T08:05:00+09:00",
  "lock": null,
  "runs": [
+  {
+   "at": "2026-12-11T07:55:00+09:00",
+   "kind": "events",
+   "pr": 844,
+   "summary": "hotel-events 인정 도메인 확장 + 신년 패키지 2건 등록(사용자 승인 ㅇ). tools/data/inbox.py의 HOTEL_DOMAINS에 독립·부티크 호텔 공식 사이트(glad-hotels.com·fourseasons.com·banyantree.com·mayfield.co.kr·skyparkhotel.com·ananti.kr·p-city.com·kensington.co.kr·benikea.com·hotelriviera.co.kr·sonohospitality.com)를 더하고 HOTEL_EVENT_DOMAINS = HOTEL_DOMAINS + OFFICIAL_CARD(카드사 공식 이벤트, 모음 사이트 제외)로 url 검사를 바꿨습니다. docs/data-update.md 4장 인정 도메인·카드 제휴 표기 규칙 갱신, test_inbox_hotel_domains.py 5건 추가. 등록 2건(공식 원문 확인): ① 포시즌스 호텔 서울 2027년 신년 객실 프로모션(shinhancard.com 2015044_2239, 예약 12-08~선착순 80실, 투숙 2027-01-04~02-28, 디럭스 킹 일~금 49만원·토·공휴일 58만원+(세금·봉사료 별도), The PREMIER·ACE·BEST·CLASSIC·Platinum 결제, 사운나 2인·체크아웃 연장) ② 글래드 2027 GLAD NEW YEAR(glad-hotels.com 패키지 1182862, 예약 12-08~2027-03-31, 투숙 12-12~2027-03-31, 객실 1박+'오롤리데이' 2027 다이어리, 주중 제주 132,700·강남 146,300·여의도 148,500·마포 157,300원~, 주말 마포 236,500원~). hotels/events.json updated 2026-12-11·25건·중복 0, 라이브 두 건 노출 확인. validate 588파일, unittest 67건 OK, 유료 모델 0회."
+  },
   {
    "at": "2026-12-11T03:00:00+09:00",
    "kind": "audit",
@@ -1948,9 +1954,10 @@
   {
    "at": "2026-12-11",
    "target": "hotel-events 신년 패키지(포시즌스 서울 신한카드 제휴·글래드 2027 GLAD NEW YEAR)",
-   "status": "open",
-   "reason": "공식 페이지가 shinhancard.com·glad-hotels.com이라 hotel-events 인정 도메인 밖",
-   "retry": "체인/호텔 공식 도메인 페이지가 확인되거나 인정 도메인 목록을 넓힌 뒤 등록"
+   "status": "resolved",
+   "reason": "공식 페이지가 shinhancard.com·glad-hotels.com이라 hotel-events 인정 도메인 밖이었음",
+   "retry": "인정 도메인을 넓힌 뒤 등록 — HOTEL_EVENT_DOMAINS(독립 호텔+카드사 공식)로 해결",
+   "ref": "PR #844"
   }
  ]
 }

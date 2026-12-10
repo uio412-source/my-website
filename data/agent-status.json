@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T06:17:44+09:00",
+  "generatedAt": "2026-12-11T07:40:45+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -525,15 +525,21 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-11T07:36:00+09:00",
+      "updatedAt": "2026-12-11T08:05:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 843,
-        "title": "chore(agent): Pickle 12-11 전 영역 최신화 기록 — PR #842·배포 확인",
-        "mergedAt": "2026-12-10T21:16:23Z",
-        "mergedAtKST": "2026-12-11 06:16"
+        "number": 845,
+        "title": "chore(agent): Pickle 호텔 도메인·신년 패키지 기록 — PR #844·배포 확인, 잠금 해제",
+        "mergedAt": "2026-12-10T22:39:28Z",
+        "mergedAtKST": "2026-12-11 07:39"
       },
       "runs": [
+        {
+          "at": "2026-12-11T07:55:00+09:00",
+          "kind": "events",
+          "pr": 844,
+          "summary": "hotel-events 인정 도메인 확장 + 신년 패키지 2건 등록(사용자 승인 ㅇ). tools/data/inbox.py의 HOTEL_DOMAINS에 독립·부티크 호텔 공식 사이트(glad-hotels.com·fourseasons.com·banyantree.com·mayfield.co.kr·skyparkhotel.com·ananti.kr·p-city.com·kensington.co.kr·benikea.com·hotelriviera.co.kr·sonohospitality.com)를 더하고 HOTEL_EVENT_DOMAINS = HOTEL_DOMAINS + OFFICIAL_CARD(카드사 공식 이벤트, 모음 사이트 제외)로 url 검사를 바꿨습니다. docs/data-update.md 4장 인정 도메인·카드 제휴 표기 규칙 갱신, test_inbox_hotel_domains.py 5건 추가. 등록 2건(공식 원문 확인): ① 포시즌스 호텔 서울 2027년 신년 객실 프로모션(shinhancard.com 2015044_2239, 예약 12-08~선착순 80실, 투숙 2027-01-04~02-28, 디럭스 킹 일~금 49만원·토·공휴일 58만원+(세금·봉사료 별도), The PREMIER·ACE·BEST·CLASSIC·Platinum 결제, 사운나 2인·체크아웃 연장) ② 글래드 2027 GLAD NEW YEAR(glad-hotels.com 패키지 1182862, 예약 12-08~2027-03-31, 투숙 12-12~2027-03-31, 객실 1박+'오롤리데이' 2027 다이어리, 주중 제주 132,700·강남 146,300·여의도 148,500·마포 157,300원~, 주말 마포 236,500원~). hotels/events.json updated 2026-12-11·25건·중복 0, 라이브 두 건 노출 확인. validate 588파일, unittest 67건 OK, 유료 모델 0회."
+        },
         {
           "at": "2026-12-11T03:00:00+09:00",
           "kind": "audit",
@@ -907,7 +913,7 @@
           "summary": "Mr사이트 전 영역 최신화 — BC카드(페이북) 신규 17건(연회비 100% 5건·롯데월드 50%·마이태그·와그·다이닝 40%·업종별 무이자 등, 광고성 여행사·보험 15건 제외), 마이리얼트립 기간 12-01~12-24 정정, 현대 NOL 카드 발급 종료 공지(12-14) card-products 등록, travel-events 만료 26건 inbox 원본에서 삭제. 하나 페이워치 공지 확보(카드 DB에 ID 없음)·이응패스 여민전은 NH 카드라 미적용. 호텔 신년 패키지 2건은 인정 도메인 밖(shinhancard·glad-hotels)으로 미등록."
         }
       ],
-      "openIssues": 217
+      "openIssues": 216
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -1227,7 +1233,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 190.8,
+      "ageHours": 192.2,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -1238,7 +1244,7 @@
       "agent": "Claude",
       "branch": "ai/claude/data-2026-12-05",
       "createdAtKST": "2026-12-05 04:56",
-      "area": "4파일 · data/ 2 · data/inbox/card-terms 1 · docs/ 1",
+      "area": "5파일 · data/ 3 · data/inbox/card-terms 1 · docs/ 1",
       "url": "https://github.com/uio412-source/my-website/pull/795",
       "draft": true
     },
@@ -1364,6 +1370,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 845,
+      "title": "chore(agent): Pickle 호텔 도메인·신년 패키지 기록 — PR #844·배포 확인, 잠금 해제",
+      "agent": "Pickle",
+      "branch": "ai/pickle/hotel-domains-record-2026-12-11",
+      "state": "MERGED",
+      "mergedAt": "2026-12-10T22:39:28Z",
+      "mergedAtKST": "2026-12-11 07:39",
+      "createdAt": "2026-12-10T22:38:40Z",
+      "createdAtKST": "2026-12-11 07:38",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/845"
+    },
+    {
+      "number": 844,
+      "title": "feat(hotels): hotel-events 인정 도메인 확장(독립 호텔·카드사 공식) + 신년 패키지 2건",
+      "agent": "Pickle",
+      "branch": "ai/pickle/hotel-domains-2026-12-11",
+      "state": "MERGED",
+      "mergedAt": "2026-12-10T22:34:15Z",
+      "mergedAtKST": "2026-12-11 07:34",
+      "createdAt": "2026-12-10T22:33:21Z",
+      "createdAtKST": "2026-12-11 07:33",
+      "area": "6파일 · tools/data 2 · data/ 1 · data/inbox/hotel-events 1 외 2곳",
+      "files": 6,
+      "url": "https://github.com/uio412-source/my-website/pull/844"
+    },
     {
       "number": 843,
       "title": "chore(agent): Pickle 12-11 전 영역 최신화 기록 — PR #842·배포 확인",
@@ -1895,34 +1929,6 @@
       "area": "3파일 · data/ 2 · docs/ 1",
       "files": 3,
       "url": "https://github.com/uio412-source/my-website/pull/806"
-    },
-    {
-      "number": 805,
-      "title": "fix(cards): 계산기를 검증된 데이터 중심으로 개편 + 메뉴 별빛 아이콘",
-      "agent": "Pickle",
-      "branch": "ai/pickle/calc-rebuild",
-      "state": "MERGED",
-      "mergedAt": "2026-12-06T01:03:11Z",
-      "mergedAtKST": "2026-12-06 10:03",
-      "createdAt": "2026-12-06T01:02:10Z",
-      "createdAtKST": "2026-12-06 10:02",
-      "area": "7파일 · paymorevent/ 6 · 루트 1",
-      "files": 7,
-      "url": "https://github.com/uio412-source/my-website/pull/805"
-    },
-    {
-      "number": 804,
-      "title": "chore(agent): Pickle 2026-12-06 카드 100건 검수 4일차 기록 — PR #803·보류 37장",
-      "agent": "Pickle",
-      "branch": "ai/pickle/data-2026-12-06-followup",
-      "state": "MERGED",
-      "mergedAt": "2026-12-05T17:59:54Z",
-      "mergedAtKST": "2026-12-06 02:59",
-      "createdAt": "2026-12-05T17:58:02Z",
-      "createdAtKST": "2026-12-06 02:58",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/804"
     }
   ],
   "queue": {
@@ -1952,21 +1958,12 @@
       "card-terms": "2026-12-11",
       "brand-services": "2026-12-02",
       "card-events": "2026-12-11",
-      "hotel-events": "2026-12-10",
+      "hotel-events": "2026-12-11",
       "travel-events": "2026-12-05",
       "card-products": "2026-12-11"
     }
   },
   "skipped": [
-    {
-      "date": "2026-12-11",
-      "agent": "Pickle",
-      "target": "hotel-events 신년 패키지(포시즌스 서울 신한카드 제휴·글래드 2027 GLAD NEW YEAR)",
-      "status": "open",
-      "reason": "공식 페이지가 shinhancard.com·glad-hotels.com이라 hotel-events 인정 도메인 밖",
-      "retry": "체인/호텔 공식 도메인 페이지가 확인되거나 인정 도메인 목록을 넓힌 뒤 등록",
-      "ref": ""
-    },
     {
       "date": "2026-12-11",
       "agent": "Pickle",
@@ -4630,6 +4627,15 @@
       "reason": "referer·세션 쿠키를 붙여도 error.html로 리다이렉트(WAF). 대신 카드 상세 화면이 쓰는 searchCrdDtl.pwkjson API가 카드혜택 탭 원문(WCMS)·연회비·심의필 날짜를 그대로 반환",
       "retry": "다음부터 같은 API로 수집(헤더 Proworks-Body: Y, Proworks-Lang: ko). 브라우저 불필요",
       "ref": "PR #551~#562"
+    },
+    {
+      "date": "2026-12-11",
+      "agent": "Pickle",
+      "target": "hotel-events 신년 패키지(포시즌스 서울 신한카드 제휴·글래드 2027 GLAD NEW YEAR)",
+      "status": "resolved",
+      "reason": "공식 페이지가 shinhancard.com·glad-hotels.com이라 hotel-events 인정 도메인 밖이었음",
+      "retry": "인정 도메인을 넓힌 뒤 등록 — HOTEL_EVENT_DOMAINS(독립 호텔+카드사 공식)로 해결",
+      "ref": "PR #844"
     },
     {
       "date": "2026-12-01",
