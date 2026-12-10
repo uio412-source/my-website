@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-11 02:50 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-11 02:53 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-11 02:50 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#841](https://github.com/uio412-source/my-website/pull/841) | Pickle | chore(agent): Pickle 10일차 야간 검수 기록 — PR #840·배포 확인 | 2026-12-11 02:52 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#840](https://github.com/uio412-source/my-website/pull/840) | Pickle | fix(cards): 카드 10일차 야간 검수 — 우리·광주 정리본 12장 신설, A14 2→0 | 2026-12-11 02:48 | 8파일 · data/inbox/card-terms 3 · docs/ 2 · paymo… | 머지 |
 | [#839](https://github.com/uio412-source/my-website/pull/839) | Pickle | chore(agent): Pickle 12-10 이벤트 최신화 기록 — PR #838·배포 확인 | 2026-12-10 06:23 | 4파일 · data/ 2 · docs/ 2 | 머지 |
 | [#838](https://github.com/uio412-source/my-website/pull/838) | Pickle | data(events): 12-10 최신화 — 하나·KB 카드 이벤트 15건, 카카오뱅크 트래블 체크 신규… | 2026-12-10 06:16 | 8파일 · data/inbox/hotel-events 3 · data/inbox/ca… | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-11 02:50 KST · `python tools/data/agent_sync.py` · 기�
 | [#818](https://github.com/uio412-source/my-website/pull/818) | Pickle | chore(agent): Pickle 2026-12-06 가속 검수 5일차 기록·현황판 갱신 | 2026-12-06 12:21 | 4파일 · data/ 2 · docs/ 1 · paymorevent/ 1 | 머지 |
 | [#819](https://github.com/uio412-source/my-website/pull/819) | Pickle | fix(cards): 모바일 바닥글 설명 줄 정렬 (Fable 검수 3차) | 2026-12-06 12:19 | 1파일 · paymorevent/ 1 | 머지 |
 | [#817](https://github.com/uio412-source/my-website/pull/817) | Pickle | fix(cards): woori-102865 검색 별칭을 searchText에 반영 | 2026-12-06 12:13 | 1파일 · paymorevent/ 1 | 머지 |
-| [#815](https://github.com/uio412-source/my-website/pull/815) | Pickle | fix(cards): 바닥글 구분선·비교함 가림·모바일 행 높이 (Fable 검수 반영) | 2026-12-06 12:03 | 1파일 · paymorevent/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -79,7 +79,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#795](https://github.com/uio412-source/my-website/pull/795) (초안) | Claude | `ai/claude/data-2026-12-05` | 2026-12-05 04:56 | 5파일 · data/ 3 · data/inbox/card-terms 1… | data: 수집 2026-12-05 (Claude · 상품설명서 1종) |
+| [#795](https://github.com/uio412-source/my-website/pull/795) (초안) | Claude | `ai/claude/data-2026-12-05` | 2026-12-05 04:56 | 4파일 · data/ 2 · data/inbox/card-terms 1… | data: 수집 2026-12-05 (Claude · 상품설명서 1종) |
 | [#734](https://github.com/uio412-source/my-website/pull/734) | ChatGPT | `ai/chatgpt/fix-issuance-december-…` | 2026-12-01 16:01 | 7파일 · paymorevent/ 5 · tools/data 2 | fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
 | [#688](https://github.com/uio412-source/my-website/pull/688) | ChatGPT | `ai/chatgpt/fix-generated-picking-…` | 2026-11-30 13:08 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호 |
@@ -107,7 +107,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | - | - | 0건 |
 | Claude | `data/agent-notes/claude.json` | #802 fix(cards): 카드사 이벤트 혜택 금액 바로 읽기 —… | 2026-12-05 14:03 | 30건 |
-| Pickle | `data/agent-notes/pickle.json` | #840 fix(cards): 카드 10일차 야간 검수 — 우리·광주… | 2026-12-11 02:48 | 214건 |
+| Pickle | `data/agent-notes/pickle.json` | #841 chore(agent): Pickle 10일차 야간 검수 기… | 2026-12-11 02:52 | 214건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
