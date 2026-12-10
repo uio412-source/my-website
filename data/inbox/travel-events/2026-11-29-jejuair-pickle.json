@@ -1,159 +1,87 @@
 {
-  "type": "travel-events",
-  "vendorType": "airline",
-  "vendor": "제주항공",
-  "collectedAt": "2026-11-29",
-  "collector": "Pickle",
-  "listUrls": [
-    "https://www.jejuair.net/ko/event/event.do"
-  ],
-  "events": [
-    {
-      "id": "jejuair-202611-manila-sale",
-      "title": "마닐라 특가 마지막 찬스!",
-      "summary": "마닐라 노선 최대 50% 할인코드",
-      "startsAt": "2026-11-27",
-      "endsAt": "2026-12-09",
-      "conditions": [
-        "제주항공 공식 홈페이지·모바일·앱에서 예약",
-        "할인코드 적용 조건·대상 운임은 이벤트 상세 확인"
-      ],
-      "url": "https://www.jejuair.net/ko/event/event.do"
-    },
-    {
-      "id": "jejuair-202611-singapore-sale",
-      "title": "마리나베이 너머, 싱가포르 여행 특가!",
-      "summary": "싱가포르 노선 최대 50% 할인코드",
-      "startsAt": "2026-11-27",
-      "endsAt": "2026-12-10",
-      "conditions": [
-        "제주항공 공식 홈페이지·모바일·앱에서 예약",
-        "할인코드 적용 조건·대상 운임은 이벤트 상세 확인"
-      ],
-      "url": "https://www.jejuair.net/ko/event/event.do"
-    },
-    {
-      "id": "jejuair-202611-jmembers-dream",
-      "title": "J 멤버스 더-드림",
-      "summary": "J 멤버스 회원 할인에 혜택 추가",
-      "startsAt": "2026-11-23",
-      "endsAt": "2026-12-06",
-      "conditions": [
-        "J 멤버스 회원 대상",
-        "세부 할인율·응모 조건은 이벤트 상세 확인"
-      ],
-      "url": "https://www.jejuair.net/ko/event/event.do"
-    },
-    {
-      "id": "jejuair-202611-sendai-new-route",
-      "title": "일본 센다이 신규취항 특가 [2탄]",
-      "summary": "센다이 노선 최대 20% 할인코드",
-      "startsAt": "2026-11-23",
-      "endsAt": "2026-12-06",
-      "conditions": [
-        "제주항공 공식 홈페이지·모바일·앱에서 예약",
-        "할인코드 적용 조건·대상 운임은 이벤트 상세 확인"
-      ],
-      "url": "https://www.jejuair.net/ko/event/event.do"
-    },
-    {
-      "id": "jejuair-202611-hongkong-winterfest",
-      "title": "제주항공 X 홍콩관광청 홍콩 윈터페스트",
-      "summary": "홍콩 노선 최대 72% 할인",
-      "startsAt": "2026-11-19",
-      "endsAt": "2026-11-29",
-      "conditions": [
-        "홍콩관광청 제휴 이벤트",
-        "할인 대상 노선·운임 조건은 이벤트 상세 확인"
-      ],
-      "url": "https://www.jejuair.net/ko/event/event.do"
-    },
-    {
-      "id": "jejuair-202611-jeju-20k",
-      "title": "제주도 항공권 최대 2만원 할인!",
-      "summary": "제주 노선 항공권 최대 2만원 할인",
-      "startsAt": "2026-11-16",
-      "endsAt": "2026-12-20",
-      "conditions": [
-        "제주 노선 대상",
-        "할인 방식·대상 운임은 이벤트 상세 확인"
-      ],
-      "url": "https://www.jejuair.net/ko/event/event.do"
-    },
-    {
-      "id": "jejuair-202611-exam-taker",
-      "title": "27학년도 수험생 혜택",
-      "summary": "수험생·동반자 모두 20% 할인",
-      "startsAt": "2026-11-16",
-      "endsAt": "2026-12-16",
-      "conditions": [
-        "수험생 본인과 동반자 대상",
-        "증빙·대상 노선 조건은 이벤트 상세 확인"
-      ],
-      "url": "https://www.jejuair.net/ko/event/event.do"
-    },
-    {
-      "id": "jejuair-202611-vip-lotte-dutyfree",
-      "title": "제주항공 VIP/GOLD 한정 롯데면세점 혜택 플러스!",
-      "summary": "VIP·GOLD 회원 롯데면세점 추가 혜택",
-      "startsAt": "2026-11-09",
-      "endsAt": "2026-12-31",
-      "conditions": [
-        "제주항공 VIP·GOLD 등급 회원 한정",
-        "혜택 내용·이용 조건은 이벤트 상세 확인"
-      ],
-      "url": "https://www.jejuair.net/ko/event/event.do"
-    },
-    {
-      "id": "jejuair-202611-macau-partners",
-      "title": "제주항공 탑승객 한정 마카오 여행의 완성 제휴 혜택 모음",
-      "summary": "마카오 탑승객 제휴 혜택 모음",
-      "startsAt": "2026-11-02",
-      "endsAt": "2026-12-31",
-      "conditions": [
-        "제주항공 마카오 노선 탑승객 대상",
-        "제휴처별 혜택·조건은 이벤트 상세 확인"
-      ],
-      "url": "https://www.jejuair.net/ko/event/event.do"
-    },
-    {
-      "id": "jejuair-202611-klook-japan",
-      "title": "제주항공 X 클룩 일본 긴급연차! 항공권&호텔 할인",
-      "summary": "클룩 제휴 일본 항공권·호텔 할인",
-      "startsAt": "2026-11-02",
-      "endsAt": "2026-11-30",
-      "conditions": [
-        "클룩에서 제주항공 일본 노선 항공권·호텔 예약 시",
-        "할인 금액·대상 조건은 이벤트 상세 확인"
-      ],
-      "url": "https://www.jejuair.net/ko/event/event.do"
-    },
-    {
-      "id": "jejuair-202609-invite-friend",
-      "title": "친구 초대 이벤트 나도 친구도 포인트 적립",
-      "summary": "친구 초대 시 양쪽 J 포인트 적립",
-      "startsAt": "2026-09-15",
-      "endsAt": "2027-12-31",
-      "conditions": [
-        "J 멤버스 회원이 초대 링크로 친구 초대",
-        "적립 포인트·지급 조건은 이벤트 상세 확인"
-      ],
-      "url": "https://www.jejuair.net/ko/event/event.do"
-    },
-    {
-      "id": "jejuair-202609-woori-unionpay",
-      "title": "우리카드 X 유니온페이 최대 10만원 청구할인 혜택!",
-      "summary": "유니온페이 우리카드 결제 최대 10만원 청구할인",
-      "startsAt": "2026-09-23",
-      "endsAt": "2026-12-31",
-      "conditions": [
-        "우리카드 유니온페이 브랜드 카드로 제주항공 결제",
-        "최소 결제금액·할인 구간은 이벤트 상세 확인"
-      ],
-      "url": "https://www.jejuair.net/ko/event/event.do",
-      "cardIssuers": [
-        "우리카드"
-      ]
-    }
-  ]
+ "type": "travel-events",
+ "vendorType": "airline",
+ "vendor": "제주항공",
+ "collectedAt": "2026-11-29",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://www.jejuair.net/ko/event/event.do"
+ ],
+ "events": [
+  {
+   "id": "jejuair-202611-jeju-20k",
+   "title": "제주도 항공권 최대 2만원 할인!",
+   "summary": "제주 노선 항공권 최대 2만원 할인",
+   "startsAt": "2026-11-16",
+   "endsAt": "2026-12-20",
+   "conditions": [
+    "제주 노선 대상",
+    "할인 방식·대상 운임은 이벤트 상세 확인"
+   ],
+   "url": "https://www.jejuair.net/ko/event/event.do"
+  },
+  {
+   "id": "jejuair-202611-exam-taker",
+   "title": "27학년도 수험생 혜택",
+   "summary": "수험생·동반자 모두 20% 할인",
+   "startsAt": "2026-11-16",
+   "endsAt": "2026-12-16",
+   "conditions": [
+    "수험생 본인과 동반자 대상",
+    "증빙·대상 노선 조건은 이벤트 상세 확인"
+   ],
+   "url": "https://www.jejuair.net/ko/event/event.do"
+  },
+  {
+   "id": "jejuair-202611-vip-lotte-dutyfree",
+   "title": "제주항공 VIP/GOLD 한정 롯데면세점 혜택 플러스!",
+   "summary": "VIP·GOLD 회원 롯데면세점 추가 혜택",
+   "startsAt": "2026-11-09",
+   "endsAt": "2026-12-31",
+   "conditions": [
+    "제주항공 VIP·GOLD 등급 회원 한정",
+    "혜택 내용·이용 조건은 이벤트 상세 확인"
+   ],
+   "url": "https://www.jejuair.net/ko/event/event.do"
+  },
+  {
+   "id": "jejuair-202611-macau-partners",
+   "title": "제주항공 탑승객 한정 마카오 여행의 완성 제휴 혜택 모음",
+   "summary": "마카오 탑승객 제휴 혜택 모음",
+   "startsAt": "2026-11-02",
+   "endsAt": "2026-12-31",
+   "conditions": [
+    "제주항공 마카오 노선 탑승객 대상",
+    "제휴처별 혜택·조건은 이벤트 상세 확인"
+   ],
+   "url": "https://www.jejuair.net/ko/event/event.do"
+  },
+  {
+   "id": "jejuair-202609-invite-friend",
+   "title": "친구 초대 이벤트 나도 친구도 포인트 적립",
+   "summary": "친구 초대 시 양쪽 J 포인트 적립",
+   "startsAt": "2026-09-15",
+   "endsAt": "2027-12-31",
+   "conditions": [
+    "J 멤버스 회원이 초대 링크로 친구 초대",
+    "적립 포인트·지급 조건은 이벤트 상세 확인"
+   ],
+   "url": "https://www.jejuair.net/ko/event/event.do"
+  },
+  {
+   "id": "jejuair-202609-woori-unionpay",
+   "title": "우리카드 X 유니온페이 최대 10만원 청구할인 혜택!",
+   "summary": "유니온페이 우리카드 결제 최대 10만원 청구할인",
+   "startsAt": "2026-09-23",
+   "endsAt": "2026-12-31",
+   "conditions": [
+    "우리카드 유니온페이 브랜드 카드로 제주항공 결제",
+    "최소 결제금액·할인 구간은 이벤트 상세 확인"
+   ],
+   "url": "https://www.jejuair.net/ko/event/event.do",
+   "cardIssuers": [
+    "우리카드"
+   ]
+  }
+ ]
 }

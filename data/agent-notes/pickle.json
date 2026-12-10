@@ -1,8 +1,12 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-11T03:00:00+09:00",
- "lock": null,
+ "updatedAt": "2026-12-11T07:05:00+09:00",
+ "lock": {
+  "area": "data/inbox(card-events BC·card-products 현대 NOL / travel-events 만료 정리)",
+  "branch": "ai/pickle/events-2026-12-11",
+  "startedAt": "2026-12-11T06:10:00+09:00"
+ },
  "runs": [
   {
    "at": "2026-12-11T03:00:00+09:00",
