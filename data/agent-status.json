@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T02:50:56+09:00",
+  "generatedAt": "2026-12-11T06:14:44+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -37,12 +37,7 @@
       "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
       "updatedAt": "2026-12-04T05:00:00+09:00",
       "lock": null,
-      "lastMergedPR": {
-        "number": 802,
-        "title": "fix(cards): 카드사 이벤트 혜택 금액 바로 읽기 — 추첨·가격·조건 금액 구분",
-        "mergedAt": "2026-12-05T05:03:46Z",
-        "mergedAtKST": "2026-12-05 14:03"
-      },
+      "lastMergedPR": null,
       "runs": [
         {
           "at": "2026-12-04T05:00:00+09:00",
@@ -516,13 +511,13 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-11T03:00:00+09:00",
+      "updatedAt": "2026-12-11T07:36:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 840,
-        "title": "fix(cards): 카드 10일차 야간 검수 — 우리·광주 정리본 12장 신설, A14 2→0",
-        "mergedAt": "2026-12-10T17:48:40Z",
-        "mergedAtKST": "2026-12-11 02:48"
+        "number": 842,
+        "title": "data(events): 12-11 전 영역 최신화 — BC 신규 17건·현대 NOL 단종·여행 만료 26건 정리",
+        "mergedAt": "2026-12-10T21:11:03Z",
+        "mergedAtKST": "2026-12-11 06:11"
       },
       "runs": [
         {
@@ -890,9 +885,15 @@
           "kind": "fix",
           "pr": 800,
           "summary": "카드 계산기 분류·제외 정리 — 영역 요율 note의 '월 N원' 한도 파싱, 면세점·바우처·할부 제외, 브랜드만 적힌 혜택(CGV·스타벅스·쿠팡·이마트·넷플릭스)은 브랜드 업종으로 고정, 전기차·수소차 충전은 '기타', 정액 혜택은 매월 나오는 것만(연 1회 호텔·골프·패션 바우처 25만원 제외), 배분 계획에서도 연간·보너스 제외. 테스트 23종 통과."
+        },
+        {
+          "at": "2026-12-11T07:36:00+09:00",
+          "kind": "events",
+          "pr": 842,
+          "summary": "Mr사이트 전 영역 최신화 — BC카드(페이북) 신규 17건(연회비 100% 5건·롯데월드 50%·마이태그·와그·다이닝 40%·업종별 무이자 등, 광고성 여행사·보험 15건 제외), 마이리얼트립 기간 12-01~12-24 정정, 현대 NOL 카드 발급 종료 공지(12-14) card-products 등록, travel-events 만료 26건 inbox 원본에서 삭제. 하나 페이워치 공지 확보(카드 DB에 ID 없음)·이응패스 여민전은 NH 카드라 미적용. 호텔 신년 패키지 2건은 인정 도메인 밖(shinhancard·glad-hotels)으로 미등록."
         }
       ],
-      "openIssues": 214
+      "openIssues": 217
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -1212,7 +1213,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 187.3,
+      "ageHours": 190.7,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -1349,6 +1350,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 842,
+      "title": "data(events): 12-11 전 영역 최신화 — BC 신규 17건·현대 NOL 단종·여행 만료 26건 정리",
+      "agent": "Pickle",
+      "branch": "ai/pickle/events-2026-12-11",
+      "state": "MERGED",
+      "mergedAt": "2026-12-10T21:11:03Z",
+      "mergedAtKST": "2026-12-11 06:11",
+      "createdAt": "2026-12-10T21:10:09Z",
+      "createdAtKST": "2026-12-11 06:10",
+      "area": "13파일 · data/inbox/travel-events 9 · data/inbox/card-events 2 · data/ 1 외 1곳",
+      "files": 13,
+      "url": "https://github.com/uio412-source/my-website/pull/842"
+    },
+    {
+      "number": 841,
+      "title": "chore(agent): Pickle 10일차 야간 검수 기록 — PR #840·배포 확인",
+      "agent": "Pickle",
+      "branch": "ai/pickle/agent-record-2026-12-11",
+      "state": "MERGED",
+      "mergedAt": "2026-12-10T17:52:06Z",
+      "mergedAtKST": "2026-12-11 02:52",
+      "createdAt": "2026-12-10T17:51:11Z",
+      "createdAtKST": "2026-12-11 02:51",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/841"
+    },
     {
       "number": 840,
       "title": "fix(cards): 카드 10일차 야간 검수 — 우리·광주 정리본 12장 신설, A14 2→0",
@@ -1880,34 +1909,6 @@
       "area": "8파일 · data/ 3 · docs/ 3 · data/inbox/card-terms 2",
       "files": 8,
       "url": "https://github.com/uio412-source/my-website/pull/803"
-    },
-    {
-      "number": 802,
-      "title": "fix(cards): 카드사 이벤트 혜택 금액 바로 읽기 — 추첨·가격·조건 금액 구분",
-      "agent": "Claude",
-      "branch": "ai/claude/cards-event-value-reading",
-      "state": "MERGED",
-      "mergedAt": "2026-12-05T05:03:46Z",
-      "mergedAtKST": "2026-12-05 14:03",
-      "createdAt": "2026-12-05T05:03:03Z",
-      "createdAtKST": "2026-12-05 14:03",
-      "area": "4파일 · paymorevent/ 2 · docs/ 1 · 루트 1",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/802"
-    },
-    {
-      "number": 801,
-      "title": "chore(agent): Pickle 2026-12-05 Mr. Cards 업그레이드 기록·현황판 갱신",
-      "agent": "Pickle",
-      "branch": "ai/pickle/agent-record-2026-12-05-mrcards",
-      "state": "MERGED",
-      "mergedAt": "2026-12-05T03:37:10Z",
-      "mergedAtKST": "2026-12-05 12:37",
-      "createdAt": "2026-12-05T03:36:54Z",
-      "createdAtKST": "2026-12-05 12:36",
-      "area": "6파일 · data/ 2 · docs/ 2 · paymorevent/ 2",
-      "files": 6,
-      "url": "https://github.com/uio412-source/my-website/pull/801"
     }
   ],
   "queue": {
@@ -1943,6 +1944,33 @@
     }
   },
   "skipped": [
+    {
+      "date": "2026-12-11",
+      "agent": "Pickle",
+      "target": "hotel-events 신년 패키지(포시즌스 서울 신한카드 제휴·글래드 2027 GLAD NEW YEAR)",
+      "status": "open",
+      "reason": "공식 페이지가 shinhancard.com·glad-hotels.com이라 hotel-events 인정 도메인 밖",
+      "retry": "체인/호텔 공식 도메인 페이지가 확인되거나 인정 도메인 목록을 넓힌 뒤 등록",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-11",
+      "agent": "Pickle",
+      "target": "이응패스 여민전 체크카드(2026-12-31 중단, 하나카드 공지 MKANNC0020M.web?AN_NO=14582)",
+      "status": "open",
+      "reason": "공지는 하나카드 발급 카드 기준이고 DB의 nh-90010565는 NH농협 발급 카드라 다른 상품에 적용할 수 없음",
+      "retry": "하나카드 발급 이응패스 여민전이 DB에 등록되면 그 ID로 반영",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-11",
+      "agent": "Pickle",
+      "target": "하나 페이워치 하나카드 단종 반영(공지 OPP35150001D.web?AN_NO=14578, 2026-11-30 중단)",
+      "status": "open",
+      "reason": "catalog-snapshot.json에 해당 cardId가 없음(하나 leaflet·상품공시실 목록에도 카드 없음)",
+      "retry": "카드 DB에 추가된 뒤 card-products discontinued로 등록",
+      "ref": ""
+    },
     {
       "date": "2026-12-02",
       "agent": "Pickle",
