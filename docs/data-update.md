@@ -145,9 +145,9 @@
 | `stayFrom` / `stayTo` | 투숙 기간(모르면 `null`) |
 | `endsAt` | 마지막 투숙일과 예약 마감 중 **늦은 날** |
 | `points` | 1~5줄, 각 80자 이내. 꼭 알아야 할 조건만 |
-| `url` | 체인 공식 프로모션 주소 |
+| `url` | 호텔·카드사 공식 프로모션 주소(직접 연 페이지) |
 
-인정 도메인: marriott.com hilton.com ihg.com accor.com hyatt.com hotelux.com josunhotel.com shillahotels.com lottehotel.com parnas.co.kr ambatel.com
+인정 도메인: **① 호텔 공식** — marriott.com hilton.com ihg.com accor.com hyatt.com hotelux.com josunhotel.com shillahotels.com lottehotel.com parnas.co.kr ambatel.com + 독립·부티크 호텔 공식 glad-hotels.com fourseasons.com banyantree.com mayfield.co.kr skyparkhotel.com ananti.kr p-city.com kensington.co.kr benikea.com hotelriviera.co.kr sonohospitality.com **② 카드사 공식 이벤트**(카드사 제휴 호텔 패키지) — shinhancard.com kbcard.com samsungcard.com hyundaicard.com wooricard.com hanacard.co.kr lottecard.co.kr nonghyup.com bccard.com paybooc.co.kr ibk.co.kr SC제일은행·iM·경남·광주·부산·수협·신협·우체국·전북·인터넷은행 도메인. 카드사 제휴 페이지는 `points`에 **대상 카드 등급·결제 조건**을 꼭 적고, `brand`는 호텔 이름으로 둡니다. 발급 이벤트 모음 사이트(네이버페이·카카오페이·카드고릴라·토스·뱅크샐러드)는 인정하지 않습니다.
 
 ## 5. 항공사·면세점·여행 이벤트 `travel-events`
 

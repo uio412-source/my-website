@@ -78,13 +78,19 @@ CARD_DOMAINS = (
     "standardchartered.co.kr", "imbank.co.kr", "knbank.co.kr", "kjbank.com", "busanbank.co.kr", "suhyup-bank.com", "cu.co.kr",
     "epostbank.go.kr", "jbbank.co.kr", "kakaobank.com", "kbanknow.com", "kfcc.co.kr",
 )
+# 호텔 체인·국내 호텔 공식 도메인
 HOTEL_DOMAINS = (
     "marriott.com", "hilton.com", "ihg.com", "accor.com", "hyatt.com", "hotelux.com",
     "josunhotel.com", "shillahotels.com", "lottehotel.com", "parnas.co.kr", "ambatel.com",
+    # 체인 밖 독립·부티크 호텔이 자체 패키지를 파는 공식 사이트
+    "glad-hotels.com", "fourseasons.com", "banyantree.com", "mayfield.co.kr", "skyparkhotel.com",
+    "ananti.kr", "p-city.com", "kensington.co.kr", "benikea.com", "hotelriviera.co.kr", "sonohospitality.com",
 )
 # 상품설명서·브랜드 서비스 안내는 카드사(발급사) 공식 도메인만 (발급 이벤트 모음 사이트 제외)
 AGGREGATORS = ("pay.naver.com", "kakaopay.com", "card-gorilla.com", "toss.im", "banksalad.com")
 OFFICIAL_CARD = tuple(d for d in CARD_DOMAINS if d not in AGGREGATORS)
+# hotel-events 출처: 호텔 공식 + 카드사 제휴 공식 이벤트(발급 이벤트 모음 사이트는 제외)
+HOTEL_EVENT_DOMAINS = HOTEL_DOMAINS + OFFICIAL_CARD
 # 국제브랜드(Visa·Mastercard·AMEX·UnionPay·JCB) 공식 안내
 BRAND_DOMAINS = ("mastercard.com", "mastercard.co.kr", "visa.co.kr", "visa.com", "americanexpress.com", "unionpayintl.com", "jcb.co.kr", "jcbcard.co.kr")
 # 항공사·면세점·여행사·공항 공식
@@ -278,8 +284,8 @@ def check_hotel_events(doc: dict, where: str, p: Problems):
         pts = e.get("points")
         if not isinstance(pts, list) or not 1 <= len(pts) <= 5 or not all(_text(x, 2, 80) for x in pts):
             p.add(w, "points는 1~5개, 각 80자 이내")
-        if not _url(e.get("url"), HOTEL_DOMAINS):
-            p.add(w, "url은 호텔 체인 공식 프로모션 주소 https")
+        if not _url(e.get("url"), HOTEL_EVENT_DOMAINS):
+            p.add(w, "url은 호텔(체인·독립 호텔) 공식 프로모션 또는 카드사 공식 이벤트 주소 https")
 
 
 def check_card_products(doc: dict, where: str, p: Problems):
