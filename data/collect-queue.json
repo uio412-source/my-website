@@ -1,13 +1,13 @@
 {
- "built": "2026-12-09",
+ "built": "2026-12-11",
  "how": "status가 todo인 것부터 위에서 아래로. 시작 전에 이 파일·data/inbox/·열린 PR(gh pr list --state open)을 함께 보고 겹치지 않는 항목만 고릅니다(docs/data-update.md 9장 조율 규칙). 수집 파일에 queueKey로 key를 적으면 다음에 done이 됩니다(이 파일은 python tools/data/queue.py로 다시 만듦).",
  "lastCollected": {
-  "card-terms": "2026-12-09",
+  "card-terms": "2026-12-11",
   "brand-services": "2026-12-02",
-  "card-events": "2026-12-09",
-  "hotel-events": "2026-12-09",
+  "card-events": "2026-12-10",
+  "hotel-events": "2026-12-10",
   "travel-events": "2026-12-05",
-  "card-products": "2026-12-03"
+  "card-products": "2026-12-10"
  },
  "nextStart": {
   "cards": "kb-09084",
@@ -43,7 +43,7 @@
    "type": "card-events",
    "name": "KB국민카드",
    "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0001",
-   "lastCollected": "2026-12-02"
+   "lastCollected": "2026-12-10"
   },
   {
    "key": "card-events:삼성카드",
@@ -71,7 +71,7 @@
    "type": "card-events",
    "name": "하나카드",
    "url": "https://m.hanacard.co.kr/MPAEVT100M.web",
-   "lastCollected": "2026-12-01"
+   "lastCollected": "2026-12-10"
   },
   {
    "key": "card-events:롯데카드",
@@ -120,7 +120,7 @@
    "type": "hotel-events",
    "name": "Marriott",
    "url": "https://www.marriott.com/ko/offers.mi",
-   "lastCollected": "2026-12-09"
+   "lastCollected": "2026-12-10"
   },
   {
    "key": "hotel-events:Hilton",
@@ -148,7 +148,7 @@
    "type": "hotel-events",
    "name": "Hyatt",
    "url": "https://world.hyatt.com/content/gp/ko/offers.html",
-   "lastCollected": "2026-12-09"
+   "lastCollected": "2026-12-10"
   },
   {
    "key": "travel-events:대한항공",

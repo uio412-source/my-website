@@ -1,0 +1,544 @@
+{
+ "type": "card-terms",
+ "issuer": "우리카드",
+ "collectedAt": "2026-12-11",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "woori-500001",
+   "queueKey": "woori-500001",
+   "name": "카드의정석2 원더라이프",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500001",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/3/20/91264437-affc-4b9c-bf84-115b6fd256c1.pdf",
+   "docDate": "2026-04-07",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 25000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 25000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 국내외 가맹점 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세·지방세·관세",
+    "공과금·상수도·아파트관리비",
+    "공공임대료·부동산임대료",
+    "초·중·고 학교 납부금",
+    "대학(대학원) 등록금",
+    "정부지원금",
+    "상품권 구매",
+    "기프트카드 구매",
+    "선불카드 충전",
+    "교통카드 구매·충전",
+    "시외·고속버스 요금",
+    "신차구매금액",
+    "의약품 전용몰·제약회사",
+    "무이자할부 이용금액",
+    "환금성 업종"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세·지방세·관세",
+    "공과금·상수도·아파트관리비",
+    "공공임대료·부동산임대료",
+    "초·중·고 학교 납부금",
+    "대학(대학원) 등록금",
+    "정부지원금",
+    "상품권 구매",
+    "기프트카드 구매",
+    "선불카드 충전",
+    "교통카드 구매·충전",
+    "시외·고속버스 요금",
+    "신차구매금액",
+    "의약품 전용몰·제약회사",
+    "무이자할부 이용금액",
+    "환금성 업종"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "기본할인",
+     "place": "국내외 가맹점",
+     "value": "1%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "실적·한도 없음",
+     "conditions": [
+      "특별할인과 중복 불가(특별할인 우선)"
+     ]
+    },
+    {
+     "label": "온라인·생활",
+     "place": "쿠팡·G마켓·옥션, TV홈쇼핑, 편의점·슈퍼·대형마트, 병원·약국 업종",
+     "value": "1.5%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "shared": "원더라이프 통합 한도",
+     "sharedCap": 15000,
+     "limits": "통합 월 15,000원",
+     "conditions": [
+      "온라인은 공식 홈페이지·앱 결제만",
+      "생활/편의·건강/의료는 오프라인 일반결제만"
+     ]
+    },
+    {
+     "label": "보험",
+     "place": "동양생명 공식채널 카드납부",
+     "value": "2.5%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "shared": "원더라이프 통합 한도",
+     "sharedCap": 25000,
+     "limits": "통합 월 25,000원"
+    },
+    {
+     "label": "레저·주유·해외",
+     "place": "골프장·헬스장·사우나찜질방 업종, 주유소·LPG충전소, 해외 가맹점",
+     "value": "1.5%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "shared": "원더라이프 통합 한도",
+     "sharedCap": 15000,
+     "limits": "통합 월 15,000원"
+    }
+   ]
+  },
+  {
+   "cardId": "woori-500002",
+   "queueKey": "woori-500002",
+   "name": "카드의정석2 원더라이프 CHECK",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500002",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/3/20/a0f36d72-4b11-4acd-a968-8fd56bb66d07.pdf",
+   "docDate": "2026-02-27",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 국내외 가맹점 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세·지방세·관세",
+    "공과금·상수도·아파트관리비",
+    "공공임대료·부동산임대료",
+    "초·중·고 학교 납부금",
+    "대학(대학원) 등록금",
+    "정부지원금",
+    "상품권 구매",
+    "기프트카드 구매",
+    "선불카드 충전",
+    "교통카드 구매·충전",
+    "시외·고속버스 요금",
+    "신차구매금액",
+    "의약품 전용몰·제약회사",
+    "무이자할부 이용금액",
+    "환금성 업종"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세·지방세·관세",
+    "공과금·상수도·아파트관리비",
+    "공공임대료·부동산임대료",
+    "초·중·고 학교 납부금",
+    "대학(대학원) 등록금",
+    "정부지원금",
+    "상품권 구매",
+    "기프트카드 구매",
+    "선불카드 충전",
+    "교통카드 구매·충전",
+    "시외·고속버스 요금",
+    "신차구매금액",
+    "의약품 전용몰·제약회사",
+    "무이자할부 이용금액",
+    "환금성 업종"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "기본캐시백",
+     "place": "국내외 가맹점",
+     "value": "0.2%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "실적·한도 없음",
+     "conditions": [
+      "특별캐시백과 중복 불가(특별캐시백 우선)"
+     ]
+    },
+    {
+     "label": "온라인·생활",
+     "place": "쿠팡·G마켓·옥션, TV홈쇼핑, 편의점·슈퍼·대형마트, 병원·약국 업종",
+     "value": "0.5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "shared": "원더라이프 CHECK 통합 한도",
+     "sharedCap": 10000,
+     "limits": "통합 월 10,000원"
+    },
+    {
+     "label": "보험",
+     "place": "동양생명 공식채널 카드납부",
+     "value": "1%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "shared": "원더라이프 CHECK 통합 한도",
+     "sharedCap": 20000,
+     "limits": "통합 월 20,000원"
+    },
+    {
+     "label": "레저·주유",
+     "place": "헬스장·사우나찜질방 업종, 주유소·LPG충전소",
+     "value": "0.5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "shared": "원더라이프 CHECK 통합 한도",
+     "sharedCap": 10000,
+     "limits": "통합 월 10,000원"
+    }
+   ]
+  },
+  {
+   "cardId": "woori-500044",
+   "queueKey": "woori-500044",
+   "name": "카드의정석2 SUPER",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500044",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/4/17/ee67ae9d-e643-45af-9f57-2856844f105a.pdf",
+   "docDate": "2026-06-26",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 30000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 30000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 국내외 가맹점 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세·지방세·관세",
+    "공과금·상수도·아파트관리비",
+    "공공임대료·부동산임대료",
+    "초·중·고 학교 납부금",
+    "대학(대학원) 등록금",
+    "정부지원금",
+    "상품권 구매",
+    "기프트카드 구매",
+    "선불카드 충전",
+    "교통카드 구매·충전",
+    "시외·고속버스 요금",
+    "신차구매금액",
+    "의약품 전용몰·제약회사",
+    "무이자할부 이용금액",
+    "환금성 업종"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세·지방세·관세",
+    "공과금·상수도·아파트관리비",
+    "공공임대료·부동산임대료",
+    "초·중·고 학교 납부금",
+    "대학(대학원) 등록금",
+    "정부지원금",
+    "상품권 구매",
+    "기프트카드 구매",
+    "선불카드 충전",
+    "교통카드 구매·충전",
+    "시외·고속버스 요금",
+    "신차구매금액",
+    "의약품 전용몰·제약회사",
+    "무이자할부 이용금액",
+    "환금성 업종"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "기본할인",
+     "place": "국내외 가맹점",
+     "value": "2.0%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": 100000,
+     "capScope": "월",
+     "limits": "월 100,000원"
+    }
+   ]
+  },
+  {
+   "cardId": "woori-500107",
+   "queueKey": "woori-500107",
+   "name": "카드의정석2 SOLID",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500107",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/9/29/c1441ee5-c310-4177-b21f-f102d0f414a3.pdf",
+   "docDate": "2026-10-12",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 15000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 국내외 가맹점 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세·지방세·관세",
+    "공과금·상수도·아파트관리비",
+    "공공임대료·부동산임대료",
+    "초·중·고 학교 납부금",
+    "대학(대학원) 등록금",
+    "정부지원금",
+    "상품권 구매",
+    "기프트카드 구매",
+    "선불카드 충전",
+    "교통카드 구매·충전",
+    "시외·고속버스 요금",
+    "신차구매금액",
+    "의약품 전용몰·제약회사",
+    "무이자할부 이용금액",
+    "환금성 업종"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세·지방세·관세",
+    "공과금·상수도·아파트관리비",
+    "공공임대료·부동산임대료",
+    "초·중·고 학교 납부금",
+    "대학(대학원) 등록금",
+    "정부지원금",
+    "상품권 구매",
+    "기프트카드 구매",
+    "선불카드 충전",
+    "교통카드 구매·충전",
+    "시외·고속버스 요금",
+    "신차구매금액",
+    "의약품 전용몰·제약회사",
+    "무이자할부 이용금액",
+    "환금성 업종"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "기본할인",
+     "place": "국내외 가맹점",
+     "value": "1.2%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "Two-in-One 국내 체크 매출은 0.3%"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "woori-104153",
+   "queueKey": "woori-104153",
+   "name": "우리카드 UniMile",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104153",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/21/c542d560-1056-4551-b296-b85e244ea96f.pdf",
+   "docDate": "2026-11-05",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 33000
+    },
+    {
+     "brand": "UnionPay",
+     "amount": 33000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "UnionPay"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 국내외 가맹점 이용실적",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "해외 가맹점 이용금액"
+   ],
+   "benefitExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "해외 가맹점 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "국내 적립",
+     "place": "국내 가맹점(여행준비 대상 가맹점 제외)",
+     "value": "0.7%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "실적·한도 없음"
+    },
+    {
+     "label": "해외 특화지역",
+     "place": "일본·베트남·태국·인도네시아·말레이시아·싱가포르·필리핀 온/오프라인",
+     "value": "6%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "해외·여행준비 통합 한도",
+     "sharedCap": 100000,
+     "limits": "통합 월 10만점, 해외 3만점"
+    },
+    {
+     "label": "해외 기타지역",
+     "place": "특화지역 외 해외 온/오프라인",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "해외·여행준비 통합 한도",
+     "sharedCap": 100000,
+     "limits": "통합 월 10만점, 해외 3만점"
+    },
+    {
+     "label": "항공권",
+     "place": "진에어·제주항공·트리니티항공·이스타항공·에어부산·에어서울 공식 홈페이지·앱·공항",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "해외·여행준비 통합 한도",
+     "sharedCap": 100000,
+     "limits": "통합 월 10만점",
+     "conditions": [
+      "여행사·구매대행·오픈마켓 결제 제외",
+      "네이버페이 결제 제외"
+     ]
+    },
+    {
+     "label": "여행 플랫폼",
+     "place": "마이리얼트립·클룩·NOL·여기어때",
+     "value": "2%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "해외·여행준비 통합 한도",
+     "sharedCap": 100000,
+     "limits": "통합 월 10만점",
+     "conditions": [
+      "NOL은 숙소 예매만",
+      "오프라인 QR·바코드·NFC 결제 제외"
+     ]
+    },
+    {
+     "label": "면세점",
+     "place": "롯데·신세계·신라·현대·JDC면세점 공식 오프라인 매장·홈페이지·앱",
+     "value": "2%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "해외·여행준비 통합 한도",
+     "sharedCap": 100000,
+     "limits": "통합 월 10만점",
+     "conditions": [
+      "네이버페이 결제 제외"
+     ]
+    }
+   ]
+  }
+ ]
+}
