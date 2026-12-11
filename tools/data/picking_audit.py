@@ -24,6 +24,7 @@ Node 없이 돌릴 수 있게 두었으니, 배포 전 검수나 에이전트 �
         혜택, 또는 정리본이 쿠폰형 할인(e쿠폰 등)·현장할인형인데 계산에 남은 혜택(Ahn 결정 2026-12-01 17:01)
         — 규칙에 pickingExclude를 달거나 coupon_onsite.py·terms_to_plans.py를 다시 돌릴 대상
      A15 건(capScope '건') 한도 칸에 결제금액 한도('1회 이용금액 2만원 한도')·이용금액의 % 한도를 적은 카드(0건 유지)
+     A16 비율(%) 줄의 구간 한도로 만든 '월 N원' 시나리오가 남은 카드(0건 유지, 2026-12-11)
   B. 누락된 혜택·피킹률
      B1 상품설명서 정리본(card-terms.json)은 있는데 카드 DB 요율 모델이 없는 카드
      B2 카드 DB 혜택 표와 정리본 혜택 표의 줄 수가 크게 다른 카드(정리본이 더 자세함)
@@ -215,6 +216,9 @@ OTHER_AREA_SPEND = re.compile(
     r"국내\s*(?:전월\s*)?실적|전월실적\s*조건|실적\s*조건|국내\s*이용\s*실적|국내\s*가맹점"
 )
 FOREIGN_AREA = re.compile(r"해외|외화|해외겸용|해외\s*이용")
+
+# A16 변환기(terms_to_plans.build_scenarios)가 구간 한도 시나리오에 붙이는 가정 문구
+RATE_TIER_SCENARIO = "상품설명서 표의 전월실적 구간별 할인한도입니다."
 
 # A15 건(capScope '건') 한도 칸에 넣으면 안 되는 값 — 결제금액 한도·이용금액의 % 한도·리터당 요율의 큰 금액
 # (2026-12-01 올마이쇼핑 카드 (해외): '건당 2만원 한도'를 할인 한도로 적어 화면이 '건당 2만원'을 할인한도로
@@ -804,7 +808,7 @@ from model_scope_audit import scope_findings
 def audit(cards: list[dict], terms: dict, detail: bool):
     term_by_id = {c.get("cardId"): c for c in terms.get("cards", [])}
     findings = {k: [] for k in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "A10", "A11", "A12", "A13", "A14",
-                                "A15", "B1", "B2", "C1", "C2")}
+                                "A15", "A16", "B1", "B2", "C1", "C2")}
     stats = {"cards": len(cards), "withPicking": 0, "withRates": 0, "withTerms": 0, "pending": 0}
 
     for card in cards:
@@ -935,16 +939,22 @@ def audit(cards: list[dict], terms: dict, detail: bool):
         #    한도÷실적이 없는 피킹률이 됩니다(예: 40만원 2만원 / 100만원 5만원인데 40만원에 5만원).
         if cid in term_by_id:
             tier_caps = {}
+            pct_labels = set()
             for tb in term_by_id[cid].get("benefits") or []:
                 tl = (tb.get("label") or tb.get("group") or "").strip()
                 tiers = [t for t in tb.get("tiers") or []
                          if isinstance(t.get("spend"), (int, float)) and isinstance(t.get("cap"), (int, float))]
                 if tl and tiers:
                     tier_caps[tl] = sorted(tiers, key=lambda t: t["spend"])
+                    if "%" in str(tb.get("value") or "") and "원" not in str(tb.get("value") or ""):
+                        pct_labels.add(tl)
             for s in card.get("pickingScenarios") or []:
                 if s.get("pickingExclude"):
                     continue
                 scope = (s.get("benefitScope") or "").strip()
+                # A16 비율(%) 줄의 구간 한도를 '월 최대 혜택' 시나리오로 만든 것 — 요율로 못 채우는 한도를 실적에 붙임
+                if scope in pct_labels and RATE_TIER_SCENARIO in " ".join(s.get("assumptions") or []):
+                    findings["A16"].append({"id": cid, "name": card["name"], "label": s.get("label")})
                 tiers = tier_caps.get(scope)
                 spend = s.get("minimumEligibleSpend") or s.get("monthlySpend") or 0
                 amount = s.get("monthlyBenefit")
@@ -1112,6 +1122,7 @@ def summarize(findings, stats, detail: bool) -> str:
         "A13": "A13 모델 실적보다 높은 혜택별 실적 조건 후보",
         "A14": "A14 동일 한도 혜택 간 모델 그룹 누락 후보",
         "A15": "A15 건(capScope '건') 한도 오매핑 — 결제금액 한도·이용금액의 % 한도를 건당 혜택 한도로 적음(0건 유지)",
+        "A16": "A16 비율(%) 줄의 구간 한도로 만든 '월 N원' 시나리오(요율로 못 채우는 한도를 실적에 붙임 — 0건 유지)",
         "B1": "B1 상품설명서 정리본은 있는데 피킹률이 비는 카드",
         "B2": "B2 정리본 혜택 표가 카드 DB보다 자세한 카드",
         "C1": "C1 혜택 줄이 추상 문구만 있는 카드(대상 업종·가맹점 없음)",
