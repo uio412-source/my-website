@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T12:01:18+09:00",
+  "generatedAt": "2026-12-11T12:16:55+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -567,7 +567,7 @@
         {
           "at": "2026-12-11T12:00:00+09:00",
           "kind": "data",
-          "summary": "상품안내장(드라이브) 기반 정밀 card-terms 123장(현대·하나·삼성·KB) + 정밀 칸 스키마. 감사 지적 반영: BC 바로 On&Off 통합 한도·건당 1천원, IBK K-패스 체크 전월 30만원, 우리 위비트래블·K-LIFE 체크·오하 체크·NU Biz·국민행복S2 신용/체크 한도를 공식 상품 페이지로 채움",
+          "summary": "상품안내장(드라이브) 기반 정밀 card-terms 123장(현대·하나·삼성·KB) + 정밀 칸 스키마. 감사 지적 반영: BC 바로 On&Off 통합 한도·건당 1천원, IBK K-패스 체크 전월 30만원, 우리 위비트래블·K-LIFE 체크·오하 체크·NU Biz·국민행복S2 신용/체크 한도를 공식 상품 페이지로 채움, 다이소 삼성카드 공식 혜택 7개 전부(커피·배달앱 통합 월 5회, 다이소몰·할인점·온라인쇼핑몰·편의점·의료 1%) 추가",
           "queueKeys": [
             "ibk-103109",
             "woori-103489",
@@ -575,10 +575,11 @@
             "woori-500054",
             "woori-101655",
             "woori-100860",
-            "woori-100861"
+            "woori-100861",
+            "samsung-aap1653"
           ],
           "picking": {
-            "cards": 130,
+            "cards": 131,
             "newIssues": 0,
             "note": "A1 6·A2 0·A3 29(기존과 같음)·A8/A9/A10/A11/A15 0"
           }
@@ -1306,11 +1307,41 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 196.5,
+      "ageHours": 196.8,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
+    {
+      "number": 860,
+      "title": "fix(cards): ALL 우리카드 Infinite·Premium 아코르 적립 총액 한도 제거",
+      "agent": "Claude",
+      "branch": "ai/claude/fix-woori-all-accor-cap",
+      "createdAtKST": "2026-12-11 12:12",
+      "area": "1파일 · paymorevent/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/860",
+      "draft": true
+    },
+    {
+      "number": 859,
+      "title": "fix(cards): IBK포인트체크 50만원 구간 커피 적립 한도 5천 → 8천P",
+      "agent": "Claude",
+      "branch": "ai/claude/fix-ibk-point-check-cap",
+      "createdAtKST": "2026-12-11 12:06",
+      "area": "1파일 · paymorevent/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/859",
+      "draft": true
+    },
+    {
+      "number": 858,
+      "title": "fix(cards): K-패스 → 모두의카드 이름 13장 갱신 + 쇼핑앤조이 표기 정정",
+      "agent": "Claude",
+      "branch": "ai/claude/fix-card-names-modu",
+      "createdAtKST": "2026-12-11 12:04",
+      "area": "8파일 · paymorevent/ 5 · tools/data 2 · docs/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/858",
+      "draft": true
+    },
     {
       "number": 857,
       "title": "card-terms: 상품안내장 기반 정밀 DB 123장 + 정밀 칸 스키마",
@@ -1339,6 +1370,16 @@
       "createdAtKST": "2026-12-11 11:37",
       "area": "2파일 · paymorevent/ 2",
       "url": "https://github.com/uio412-source/my-website/pull/855",
+      "draft": true
+    },
+    {
+      "number": 861,
+      "title": "fix(cards): 하나증권 캐시백 투자 카드 스타벅스 캐시백 5%→10%",
+      "agent": "Claude",
+      "branch": "ai/claude/fix-hana-cashback-starbucks",
+      "createdAtKST": "2026-12-11 12:16",
+      "area": "2파일 · paymorevent/ 2",
+      "url": "https://github.com/uio412-source/my-website/pull/861",
       "draft": true
     },
     {
@@ -1948,48 +1989,6 @@
       "area": "2파일 · data/ 1 · docs/ 1",
       "files": 2,
       "url": "https://github.com/uio412-source/my-website/pull/821"
-    },
-    {
-      "number": 820,
-      "title": "docs(agent): 5일차 가속 검수 누적 진행률 정정(488/1,579)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/accel-progress-fix",
-      "state": "CLOSED",
-      "mergedAt": null,
-      "mergedAtKST": "-",
-      "createdAt": "2026-12-06T03:26:11Z",
-      "createdAtKST": "2026-12-06 12:26",
-      "area": "-",
-      "files": 0,
-      "url": "https://github.com/uio412-source/my-website/pull/820"
-    },
-    {
-      "number": 818,
-      "title": "chore(agent): Pickle 2026-12-06 가속 검수 5일차 기록·현황판 갱신",
-      "agent": "Pickle",
-      "branch": "ai/pickle/accel-note-1206",
-      "state": "MERGED",
-      "mergedAt": "2026-12-06T03:21:27Z",
-      "mergedAtKST": "2026-12-06 12:21",
-      "createdAt": "2026-12-06T03:19:19Z",
-      "createdAtKST": "2026-12-06 12:19",
-      "area": "4파일 · data/ 2 · docs/ 1 · paymorevent/ 1",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/818"
-    },
-    {
-      "number": 819,
-      "title": "fix(cards): 모바일 바닥글 설명 줄 정렬 (Fable 검수 3차)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/mrcards-mobile-footer",
-      "state": "MERGED",
-      "mergedAt": "2026-12-06T03:19:38Z",
-      "mergedAtKST": "2026-12-06 12:19",
-      "createdAt": "2026-12-06T03:19:29Z",
-      "createdAtKST": "2026-12-06 12:19",
-      "area": "1파일 · paymorevent/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/819"
     }
   ],
   "queue": {

@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-11 12:01 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-11 12:16 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 196시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 197시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -79,9 +79,13 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
+| [#860](https://github.com/uio412-source/my-website/pull/860) (초안) | Claude | `ai/claude/fix-woori-all-accor-cap` | 2026-12-11 12:12 | 1파일 · paymorevent/ 1 | fix(cards): ALL 우리카드 Infinite·Premium 아코르 적립 총액 한… |
+| [#859](https://github.com/uio412-source/my-website/pull/859) (초안) | Claude | `ai/claude/fix-ibk-point-check-cap` | 2026-12-11 12:06 | 1파일 · paymorevent/ 1 | fix(cards): IBK포인트체크 50만원 구간 커피 적립 한도 5천 → 8천P |
+| [#858](https://github.com/uio412-source/my-website/pull/858) (초안) | Claude | `ai/claude/fix-card-names-modu` | 2026-12-11 12:04 | 8파일 · paymorevent/ 5 · tools/data 2 · d… | fix(cards): K-패스 → 모두의카드 이름 13장 갱신 + 쇼핑앤조이 표기 정정 |
 | [#857](https://github.com/uio412-source/my-website/pull/857) (초안) | 기타 | `claude/card-db-guides` | 2026-12-11 11:50 | 19파일 · data/inbox/card-terms 12 · data/… | card-terms: 상품안내장 기반 정밀 DB 123장 + 정밀 칸 스키마 |
 | [#856](https://github.com/uio412-source/my-website/pull/856) (초안) | Claude | `ai/claude/fix-terms-rate-count-li…` | 2026-12-11 11:45 | 3파일 · tools/data 2 · paymorevent/ 1 | fix(cards): 한도 있는 혜택 줄을 '한도 없음' 요율로 옮기지 않기 (월 n회·… |
 | [#855](https://github.com/uio412-source/my-website/pull/855) (초안) | Claude | `ai/claude/fix-calc-transaction-cap` | 2026-12-11 11:37 | 2파일 · paymorevent/ 2 | fix(calc): 손 검수 건당 한도(transactionCap)를 계산기 단건 결제에… |
+| [#861](https://github.com/uio412-source/my-website/pull/861) (초안) | Claude | `ai/claude/fix-hana-cashback-starb…` | 2026-12-11 12:16 | 2파일 · paymorevent/ 2 | fix(cards): 하나증권 캐시백 투자 카드 스타벅스 캐시백 5%→10% |
 | [#795](https://github.com/uio412-source/my-website/pull/795) (초안) | Claude | `ai/claude/data-2026-12-05` | 2026-12-05 04:56 | 5파일 · data/ 3 · data/inbox/card-terms 1… | data: 수집 2026-12-05 (Claude · 상품설명서 1종) |
 | [#734](https://github.com/uio412-source/my-website/pull/734) | ChatGPT | `ai/chatgpt/fix-issuance-december-…` | 2026-12-01 16:01 | 7파일 · paymorevent/ 5 · tools/data 2 | fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
