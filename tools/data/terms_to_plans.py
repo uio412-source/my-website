@@ -77,6 +77,12 @@ RECURRING_BILL = re.compile(r"요금|이용료|보안\s*서비스|결제\s*계�
 MIN_BILL = re.compile(r"(?:청구|납부|요금|렌탈료|자동\s*이체)\s*(?:금액|액)?\s*([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*이상")
 MONTH_TIMES = re.compile(r"(?:월|1개월)\s*(\d+)\s*회")
 TIMES = re.compile(r"(?:월|1개월)\s*(\d+)\s*회|(\d+)\s*회")
+# 월 제공 횟수 제한('월 2회'). '월 1회 변경'처럼 선택을 바꾸는 횟수는 제공 횟수가 아닙니다.
+MONTH_LIMIT = re.compile(r"(?<!전)(?:월|1개월)\s*(?:최대\s*)?(\d+)\s*회(?!\s*(?:변경|선택|이상))")
+# '월 3회·이용금액 조건 없음'처럼 금액 제한이 없다고 적힌 줄은 횟수만으로 한도를 만들지 않습니다.
+NO_AMOUNT_LIMIT = re.compile(r"이용금액[^,]{0,12}(?:조건|제한)\s*없|한도[^,]{0,6}없|금액\s*제한\s*없")
+# 한 번에 혜택을 받는 결제금액 상한('건당 10만원', '1회 1만원 한도'). '건당 2만원 이상'은 최소 결제라 아님.
+PER_TX_SPEND = re.compile(r"(?:건당|건별|1회)\s*(?:이용금액|결제금액|승인금액|이용|결제|승인)?\s*([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원(?!\s*(?:이상|초과))")
 
 
 def to_won(number: str, man: str | None) -> int:
@@ -559,6 +565,31 @@ def build_rates(card: dict, db_card: dict) -> tuple[list[dict], list[str]]:
                     visit_count = times_per_month(benefit) or 1
                     cap = min(cap, int(round(per_visit * pct / 100)) * visit_count)
                     visit_note = f" · 1회 {per_visit:,}원 이용×{visit_count}회"
+            # 월 한도 없이 '월 2회'처럼 횟수만 제한된 줄은 무제한 요율이 아닙니다(2026-12-11 전수검사,
+            # IBK K-패스 체크 편의점 5% '월 2회 · 1회 1만원 한도'가 한도 없는 5%로 올라갔음).
+            # 1회 결제금액 상한이 있으면 '상한 × 요율 × 횟수', 건당 최소 결제만 있으면 배분 계획과 같이
+            # '최소 결제 × 횟수'를 혜택 결제로 보고, 둘 다 없으면 옮기지 않습니다.
+            if cap is None:
+                limit_text = " ".join(str(benefit.get(k) or "") for k in ("limits", "conditions"))
+                month_limit = MONTH_LIMIT.search(limit_text)
+                if month_limit and (fixed is not None or NO_AMOUNT_LIMIT.search(limit_text)):
+                    # 정액(쿠폰형)은 횟수로 한도를 만들지 않고 예전처럼 비율 한도 검사에 맡깁니다.
+                    month_limit = None
+                if month_limit:
+                    month_count = int(month_limit.group(1))
+                    per_tx = PER_TX_SPEND.search(limit_text)
+                    pay = min_payment(benefit)
+                    if per_tx and to_won(per_tx.group(1), per_tx.group(2)) > 0:
+                        per_visit = to_won(per_tx.group(1), per_tx.group(2))
+                        cap = int(round(per_visit * pct / 100)) * month_count
+                        visit_note = f" · 1회 {per_visit:,}원 이용×월 {month_count}회"
+                    elif pay:
+                        cap = int(round(pay * pct / 100)) * month_count
+                        visit_note = f" · 건당 {pay:,}원×월 {month_count}회로 계산"
+                    else:
+                        if index == 0:
+                            skipped.append(f"{label}(월 {month_count}회 제한·금액 한도 미확인)")
+                        continue
             if cap is None and pct > 5:
                 if index == 0:
                     skipped.append(f"{label}(한도 미확인 {pct:.2f}%)")
