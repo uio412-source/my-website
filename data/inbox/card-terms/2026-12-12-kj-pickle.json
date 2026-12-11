@@ -1,0 +1,4833 @@
+{
+ "type": "card-terms",
+ "issuer": "광주은행",
+ "collectedAt": "2026-12-12",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "kj-CDR20171202003",
+   "queueKey": "kj-CDR20171202003",
+   "name": "1st카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20171202003",
+   "termsUrl": null,
+   "docDate": "2026-07-03",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 8000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 10000
+    },
+    {
+     "brand": "VISA",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard",
+    "VISA"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불 및 할부 이용금액",
+   "grace": "카드 최초 발급 후 사용등록 월 포함 익월 말까지 전월실적과 무관하게 혜택 제공",
+   "spendExclusions": [
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "연회비",
+    "각종 수수료",
+    "이자납부액",
+    "무이자할부 이용금액",
+    "기프트카드 구입·충전",
+    "각종 상품권 구입",
+    "대학·대학원 등록금",
+    "각종 공과금",
+    "지방세·국세 등 세금",
+    "대중교통 이용대금",
+    "국내 영화관 이용금액",
+    "추가혜택 선택업종 이용금액"
+   ],
+   "benefitExclusions": [
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "연회비",
+    "각종 수수료",
+    "이자납부액",
+    "무이자할부 이용금액",
+    "기프트카드 구입·충전",
+    "각종 상품권 구입",
+    "대학·대학원 등록금",
+    "각종 공과금",
+    "지방세·국세 등 세금",
+    "대중교통 이용대금",
+    "국내 영화관 이용금액",
+    "추가혜택 선택업종 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "기본Ⅰ",
+     "place": "국내/외 가맹점",
+     "value": "0.5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "shared": "통합 월 캐시백한도",
+     "sharedCap": 70000,
+     "limits": "캐시백형·적립형 선택",
+     "conditions": [
+      "대중교통·국내 영화관·선택업종 이용액 제외"
+     ]
+    },
+    {
+     "label": "기본Ⅱ",
+     "place": "선택업종 2가지(외식·주유·대형할인점·백화점·홈/온라인쇼핑·병원·학원·보험)",
+     "value": "1.2%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "shared": "통합 월 캐시백한도",
+     "sharedCap": 70000,
+     "limits": "선택업종 2개, 추가연회비 미청구",
+     "conditions": [
+      "선택업종 변경은 6개월에 1회"
+     ]
+    },
+    {
+     "label": "추가",
+     "place": "국내 영화관",
+     "value": "3,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 100000,
+     "cap": null,
+     "limits": "건당 8천원 이상, 일 1회·월 2회·연 8회",
+     "shared": "통합 월 캐시백한도",
+     "sharedCap": 70000
+    },
+    {
+     "label": "금융수수료",
+     "place": "광주은행 자동화기기 출금",
+     "value": "수수료 면제",
+     "valueType": "면제",
+     "minimumSpend": 100000,
+     "cap": null,
+     "limits": "월 5회 이내"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20171201011",
+   "queueKey": "kj-CDR20171201011",
+   "name": "1st플래티늄 플러스카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20171201011",
+   "termsUrl": null,
+   "docDate": "2018-12-24",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 118000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 120000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불 및 할부 이용금액",
+   "grace": "카드 최초 발급 후 사용등록 월 포함 익월 말까지 전월실적과 무관하게 혜택 제공",
+   "spendExclusions": [
+    "장기카드대출(카드론)",
+    "단기카드대출(현금서비스)",
+    "연회비",
+    "각종 수수료",
+    "이자납부액",
+    "무이자할부 이용금액",
+    "기프트카드 구입·충전",
+    "각종 상품권 구입",
+    "대학·대학원 등록금",
+    "각종 공과금",
+    "지방세·국세 등 세금",
+    "대중교통 이용금액",
+    "골프장·영화관 혜택 이용금액"
+   ],
+   "benefitExclusions": [
+    "장기카드대출(카드론)",
+    "단기카드대출(현금서비스)",
+    "연회비",
+    "각종 수수료",
+    "이자납부액",
+    "무이자할부 이용금액",
+    "기프트카드 구입·충전",
+    "각종 상품권 구입",
+    "대학·대학원 등록금",
+    "각종 공과금",
+    "지방세·국세 등 세금",
+    "대중교통 이용금액",
+    "골프장·영화관 혜택 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "기본",
+     "place": "모든 가맹점",
+     "value": "0.7%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "전월실적 무관, 포인트/캐시백 선택"
+    },
+    {
+     "label": "추가",
+     "place": "모든 가맹점 건당 10만원 이상",
+     "value": "추가 0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "건당 10만원 이상 결제"
+    },
+    {
+     "label": "골프",
+     "place": "전국 모든 골프장",
+     "value": "10만원당 5,000원",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "월 1회, 건당 10만원 이상"
+    },
+    {
+     "label": "영화",
+     "place": "전국 모든 영화관",
+     "value": "3,000원",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "cap": null,
+     "limits": "건당 8천원 이상, 일 1회·월 2회·연 8회",
+     "conditions": [
+      "예매 대행사이트 이용 시 제외"
+     ]
+    },
+    {
+     "label": "바우처",
+     "place": "상품권",
+     "value": "10만~12만원",
+     "valueType": "제공",
+     "minimumSpend": null,
+     "cap": null,
+     "limits": "연회비·실적 구간별 상품권"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20171202002",
+   "queueKey": "kj-CDR20171202002",
+   "name": "1st플래티늄카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20171202002",
+   "termsUrl": null,
+   "docDate": "2018-12-24",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 28000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 30000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불 및 할부 이용금액",
+   "grace": "카드 최초 발급 후 사용등록 월 포함 익월 말까지 전월실적과 무관하게 혜택 제공",
+   "spendExclusions": [
+    "장기카드대출(카드론)",
+    "단기카드대출(현금서비스)",
+    "연회비",
+    "각종 수수료",
+    "이자납부액",
+    "무이자할부 이용금액",
+    "기프트카드 구입·충전",
+    "각종 상품권 구입",
+    "대학·대학원 등록금",
+    "각종 공과금",
+    "지방세·국세 등 세금",
+    "대중교통 이용금액",
+    "골프장·영화관 혜택 이용금액"
+   ],
+   "benefitExclusions": [
+    "장기카드대출(카드론)",
+    "단기카드대출(현금서비스)",
+    "연회비",
+    "각종 수수료",
+    "이자납부액",
+    "무이자할부 이용금액",
+    "기프트카드 구입·충전",
+    "각종 상품권 구입",
+    "대학·대학원 등록금",
+    "각종 공과금",
+    "지방세·국세 등 세금",
+    "대중교통 이용금액",
+    "골프장·영화관 혜택 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "기본",
+     "place": "모든 가맹점",
+     "value": "0.7%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "전월실적 무관, 포인트/캐시백 선택"
+    },
+    {
+     "label": "추가",
+     "place": "모든 가맹점 건당 10만원 이상",
+     "value": "추가 0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "건당 10만원 이상 결제"
+    },
+    {
+     "label": "골프",
+     "place": "전국 모든 골프장",
+     "value": "10만원당 5,000원",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "월 1회, 건당 10만원 이상"
+    },
+    {
+     "label": "영화",
+     "place": "전국 모든 영화관",
+     "value": "3,000원",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "cap": null,
+     "limits": "건당 8천원 이상, 일 1회·월 2회·연 8회",
+     "conditions": [
+      "예매 대행사이트 이용 시 제외"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20191107002",
+   "queueKey": "kj-CDR20191107002",
+   "name": "1st Y - Check 카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20191107002",
+   "termsUrl": null,
+   "docDate": "2022-04-01",
+   "issueTarget": "만 12세 이상 본인회원",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 승인일 기준 정상 매입 금액",
+   "grace": "카드 수령일부터 다음 월 말일까지 실적 미달이어도 통합 캐시백 한도 5,000원 기본 제공",
+   "spendExclusions": [
+    "각종 수수료(SMS·해외사용 수수료 등)",
+    "상품권 구입",
+    "선불카드 구입·충전금액",
+    "아파트 관리비",
+    "국세·지방세",
+    "공과금",
+    "4대보험",
+    "각종 등록금(대학·초·중·고)"
+   ],
+   "benefitExclusions": [
+    "각종 수수료(SMS·해외사용 수수료 등)",
+    "상품권 구입",
+    "선불카드 구입·충전금액",
+    "아파트 관리비",
+    "국세·지방세",
+    "공과금",
+    "4대보험",
+    "각종 등록금(대학·초·중·고)"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "기본 캐시백",
+     "place": "국내외 가맹점",
+     "value": "0.2%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "실적·통합 한도 제한 없음",
+     "conditions": [
+      "후불교통은 만 18세 이상 신청 가능"
+     ]
+    },
+    {
+     "label": "추가 캐시백",
+     "place": "간편결제(네이버페이·카카오페이·PAYCO·SSG페이), 인터넷쇼핑, 편의점, 여행(항공사·관광여행), 영화, 교통",
+     "value": "0.2%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "shared": "추가·특별 캐시백 통합 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "통합 5천/1만/2만원"
+    },
+    {
+     "label": "특별 캐시백",
+     "place": "커피(스타벅스 등 9개 브랜드), 패스트푸드, 배달앱, 이·미용·화장품, 핫트렌드(멜론·유튜브·넷플릭스·웨이브)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 3000,
+     "capScope": "건",
+     "shared": "추가·특별 캐시백 통합 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "월 2회, 건당 최대 3,000원",
+     "conditions": [
+      "오프라인 가맹점 결제만"
+     ]
+    },
+    {
+     "label": "금융수수료",
+     "place": "광주은행 자동화기기 출금, 전자금융 타행이체",
+     "value": "수수료 면제",
+     "valueType": "면제",
+     "minimumSpend": 200000,
+     "cap": null,
+     "limits": "각 월 3회"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20230323001",
+   "queueKey": "kj-CDR20230323001",
+   "name": "GLOBAL TRAVEL 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20230323001",
+   "termsUrl": null,
+   "docDate": "2023-04-20",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 승인일 기준 정상 매입 금액",
+   "spendExclusions": [
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험·장애인 고용부담금",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "제수수료(SMS 수수료 등)"
+   ],
+   "benefitExclusions": [
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험·장애인 고용부담금",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "제수수료(SMS 수수료 등)"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "해외 이용수수료",
+     "place": "해외 가맹점",
+     "value": "1.2%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "국제브랜드 1.0%+해외서비스 0.2% 캐시백"
+    },
+    {
+     "label": "해외 ATM",
+     "place": "MasterCard 로고 해외 ATM 현금 인출",
+     "value": "건당 최대 $3",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "$2/$2.5/$3(200/500달러 구간)",
+     "conditions": [
+      "국제브랜드 수수료 1%는 정상 부과"
+     ]
+    },
+    {
+     "label": "국내 가맹점",
+     "place": "국내 가맹점",
+     "value": "0.2%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "체크카드 이용 시, 매월 10일 지급"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20171202016",
+   "queueKey": "kj-CDR20171202016",
+   "name": "K-TEEN 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20171202016",
+   "termsUrl": null,
+   "docDate": "2017-06-21",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 100000,
+   "spendBasis": "전월 1일~말일 이용액(포인트 적립·할인받은 이용금액 포함)",
+   "grace": "신규고객은 사용등록 월 포함 익월 말까지 실적 무관하게 10만원 구간 한도 적용",
+   "spendExclusions": [
+    "현금입출금",
+    "기프트카드 구입·충전",
+    "아파트 관리비",
+    "대학 등록금",
+    "각종 공과금 및 세금",
+    "교통 이용금액",
+    "포인트 적립·할인받은 이용금액"
+   ],
+   "benefitExclusions": [
+    "현금입출금",
+    "기프트카드 구입·충전",
+    "아파트 관리비",
+    "대학 등록금",
+    "각종 공과금 및 세금",
+    "교통 이용금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "영화",
+     "place": "CGV·메가박스 현장 매표소",
+     "value": "1,000P",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "cap": null,
+     "shared": "K포인트 월 적립한도",
+     "sharedTiers": [
+      {
+       "spend": 100000,
+       "cap": 2000
+      },
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 300000,
+       "cap": 10000
+      }
+     ],
+     "limits": "1만원 이상, 1일 1회·월 통합 2회"
+    },
+    {
+     "label": "커피",
+     "place": "카페베네·드롭탑·엔젤리너스·파스쿠찌",
+     "value": "500P",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "cap": null,
+     "shared": "K포인트 월 적립한도",
+     "sharedTiers": [
+      {
+       "spend": 100000,
+       "cap": 2000
+      },
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 300000,
+       "cap": 10000
+      }
+     ],
+     "limits": "1만원 이상, 1일 1회·월 통합 3회"
+    },
+    {
+     "label": "패스트푸드",
+     "place": "롯데리아·베스킨라빈스",
+     "value": "500P",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "cap": null,
+     "shared": "K포인트 월 적립한도",
+     "sharedTiers": [
+      {
+       "spend": 100000,
+       "cap": 2000
+      },
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 300000,
+       "cap": 10000
+      }
+     ],
+     "limits": "5천원 이상, 1일 1회·월 통합 3회"
+    },
+    {
+     "label": "편의점",
+     "place": "세븐일레븐·GS25·미니스톱·CU",
+     "value": "500P",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "cap": null,
+     "shared": "K포인트 월 적립한도",
+     "sharedTiers": [
+      {
+       "spend": 100000,
+       "cap": 2000
+      },
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 300000,
+       "cap": 10000
+      }
+     ],
+     "limits": "5천원 이상, 1일 1회·월 통합 3회"
+    },
+    {
+     "label": "인터넷서점",
+     "place": "YES24",
+     "value": "500P",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "cap": null,
+     "shared": "K포인트 월 적립한도",
+     "sharedTiers": [
+      {
+       "spend": 100000,
+       "cap": 2000
+      },
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 300000,
+       "cap": 10000
+      }
+     ],
+     "limits": "2만원 이상, 1일 1회·월 통합 3회"
+    },
+    {
+     "label": "토익",
+     "place": "TOEIC 응시료",
+     "value": "2,000P",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "cap": null,
+     "shared": "K포인트 월 적립한도",
+     "sharedTiers": [
+      {
+       "spend": 100000,
+       "cap": 2000
+      },
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 300000,
+       "cap": 10000
+      }
+     ],
+     "limits": "월 1회"
+    },
+    {
+     "label": "레저",
+     "place": "광주패밀리랜드·여수 디오션 워터파크",
+     "value": "50%·30%",
+     "valueType": "할인",
+     "minimumSpend": 100000,
+     "cap": null,
+     "limits": "동반 1인 포함, 1일 1회"
+    },
+    {
+     "label": "금융서비스",
+     "place": "광주은행 자동화기기 영업시간 외 출금",
+     "value": "수수료 면제",
+     "valueType": "면제",
+     "minimumSpend": 50000,
+     "cap": null,
+     "limits": "월 3회"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20230613001",
+   "queueKey": "kj-CDR20230613001",
+   "name": "DUAL카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20230613001",
+   "termsUrl": null,
+   "docDate": "2023-02-15",
+   "issueTarget": "만 19세 이상 본인회원",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 10000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 12000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인일 기준 정상 매입 금액",
+   "spendExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "외식",
+     "place": "아웃백",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 40000,
+     "capScope": "월",
+     "limits": "월 1회, 월 최대 4만원",
+     "conditions": [
+      "현장할인"
+     ]
+    },
+    {
+     "label": "대중교통",
+     "place": "버스·지하철",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "월 최대 5천 포인트(신용·체크)"
+    },
+    {
+     "label": "커피",
+     "place": "스타벅스(사이렌오더 포함)·엔젤리너스·이디야·투썸플레이스·메가커피",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "월 2회, 월 최대 5천 포인트",
+     "conditions": [
+      "오프라인 결제만"
+     ]
+    },
+    {
+     "label": "기본적립",
+     "place": "국내외 가맹점",
+     "value": "0.5%·0.3%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "신용거래 0.5%·체크거래 0.3%, 실적 무관"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20230623001",
+   "queueKey": "kj-CDR20230623001",
+   "name": "K-패스그린카드v2",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20230623001",
+   "termsUrl": null,
+   "docDate": "2024-05-21",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 10000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 12000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 정상 승인금액 기준",
+   "spendExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "온라인",
+     "place": "온라인 업종",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 3000,
+     "capScope": "월",
+     "limits": "월 2회, 월 적립한도 3,000점"
+    },
+    {
+     "label": "통신요금",
+     "place": "SKT·KT·LG U+ 자동이체",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 3000,
+     "capScope": "월",
+     "limits": "월 1회, 월 적립한도 3,000점"
+    },
+    {
+     "label": "대중교통",
+     "place": "버스·지하철",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 3000,
+     "capScope": "월",
+     "limits": "월 적립한도 3,000점"
+    },
+    {
+     "label": "KTX·고속버스",
+     "place": "KTX·고속버스",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 3000,
+     "capScope": "월",
+     "limits": "1일 1회·월 2회, 월 3,000점"
+    },
+    {
+     "label": "커피",
+     "place": "스타벅스·엔젤리너스·이디야·투썸플레이스·메가커피",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 3000,
+     "capScope": "월",
+     "limits": "1일 1회·월 2회, 월 3,000점",
+     "conditions": [
+      "오프라인 결제만(사이렌오더 제외)"
+     ]
+    },
+    {
+     "label": "영화",
+     "place": "CGV·롯데시네마·메가박스",
+     "value": "2,000점",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null,
+     "limits": "월 1회, 1만원 이상",
+     "conditions": [
+      "예매대행 사이트 제외"
+     ]
+    },
+    {
+     "label": "국내 전 가맹점",
+     "place": "국내 가맹점",
+     "value": "0.3%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "다른 적립 매출과 중복 불가"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20190711001",
+   "queueKey": "kj-CDR20190711001",
+   "name": "LG전자 베스트케어카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20190711001",
+   "termsUrl": null,
+   "docDate": "2019-07-08",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 14000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불 및 할부 이용금액",
+   "grace": "사용등록일로부터 다음달 말일까지 실적 30만원 미만이어도 8,000원 캐시백 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "렌탈·장기할부",
+     "place": "LG전자 렌탈료(케어십 포함)·LG베스트샵 장기할부",
+     "value": "월 최대 2만원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 20000,
+     "capScope": "월",
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "횟수 제한 없이 합산, 렌탈 자동이체·장기할부 필수"
+    },
+    {
+     "label": "장기할부 금리",
+     "place": "LG베스트샵 40만원 이상",
+     "value": "연 5.5%",
+     "valueType": "제공",
+     "minimumSpend": null,
+     "cap": null,
+     "limits": "24·36개월, 원금균등상환"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20220817001",
+   "queueKey": "kj-CDR20220817001",
+   "name": "S-OIL 주유카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20220817001",
+   "termsUrl": null,
+   "docDate": "2022-09-27",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 10000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 12000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인일 기준 정상 매입 금액",
+   "grace": "카드 수령일부터 다음 월 말일까지 실적 미달이어도 통합 캐시백 한도 1만원 기본 제공",
+   "spendExclusions": [
+    "전 주유 업종 이용금액 전체",
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "주유",
+     "place": "S-OIL 주유소(휘발유·등유·경유·LPG)",
+     "value": "리터당 80~120원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "1일 1회·월 3회, 1회 주유 10만원 한도",
+     "conditions": [
+      "전월실적 30/70/100만원 → 80/100/120원"
+     ]
+    },
+    {
+     "label": "대형마트",
+     "place": "이마트·홈플러스·롯데마트",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 월 최대 1만원"
+    },
+    {
+     "label": "백화점",
+     "place": "백화점 업종",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 월 최대 1만원"
+    },
+    {
+     "label": "온라인쇼핑",
+     "place": "쿠팡·위메프·G마켓·11번가·옥션",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 월 최대 1만원"
+    },
+    {
+     "label": "편의점",
+     "place": "CU·GS25·세븐일레븐·미니스톱",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 월 최대 1만원"
+    },
+    {
+     "label": "커피",
+     "place": "스타벅스(사이렌오더 포함)·카페베네·엔젤리너스·드롭탑·파스쿠찌",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 월 최대 1만원",
+     "conditions": [
+      "오프라인 결제만"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20201221001",
+   "queueKey": "kj-CDR20201221001",
+   "name": "SK인텔릭스+광주은행BC카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20201221001",
+   "termsUrl": null,
+   "docDate": "2025-10-10",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 14000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불 및 할부 이용금액",
+   "grace": "사용등록일·최초 승인일 중 빠른 날부터 다음달 말까지 실적 30만원 미만이어도 10,000원 캐시백 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "구독·장기할부",
+     "place": "SK인텔릭스 구독료 자동납부·제품 장기할부",
+     "value": "월 최대 2.3만원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 23000,
+     "capScope": "월",
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 16000
+      },
+      {
+       "spend": 1200000,
+       "cap": 23000
+      }
+     ],
+     "limits": "횟수 제한 없이 합산, 자동납부·장기할부 필수",
+     "conditions": [
+      "구독료·장기할부 캐시백 중복 불가"
+     ]
+    },
+    {
+     "label": "장기할부 금리",
+     "place": "SK인텔릭스 전 제품 40만원 이상",
+     "value": "연 5.5%",
+     "valueType": "제공",
+     "minimumSpend": null,
+     "cap": null,
+     "limits": "24·36개월, 원금균등상환"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20241021001",
+   "queueKey": "kj-CDR20241021001",
+   "name": "TOGETHER 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20241021001",
+   "termsUrl": null,
+   "docDate": "2024-09-27",
+   "issueTarget": "외국인 등록증·국내거소증 보유 외국인 거주자",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 승인일 기준 정상 매입 금액",
+   "grace": "카드 수령일부터 다음 월 말일까지 실적 미달이어도 통합 캐시백 한도 5,000원 기본 제공",
+   "spendExclusions": [
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "제수수료(SMS 수수료 등)"
+   ],
+   "benefitExclusions": [
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "제수수료(SMS 수수료 등)"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "기본 캐시백",
+     "place": "국내·외 가맹점",
+     "value": "0.2%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "실적·통합 한도 제한 없음"
+    },
+    {
+     "label": "추가 캐시백",
+     "place": "커피·쇼핑 할인점·주유·백화점·슈퍼마켓·영화·교통·편의점",
+     "value": "추가 0.2%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "통합 5천/1만/2만원",
+     "conditions": [
+      "시내버스·지하철은 후불교통 신청 시 적용"
+     ]
+    },
+    {
+     "label": "금융수수료",
+     "place": "광주은행 자동화기기 출금·전자금융 타행이체",
+     "value": "수수료 면제",
+     "valueType": "면제",
+     "minimumSpend": 200000,
+     "cap": null,
+     "limits": "각 월 3회"
+    },
+    {
+     "label": "해외송금·환전",
+     "place": "당발송금(USD·JPY·EUR), 외화 현찰 환전",
+     "value": "최대 5천원·50%",
+     "valueType": "면제",
+     "minimumSpend": 200000,
+     "cap": 5000,
+     "capScope": "건",
+     "limits": "송금 수수료 최대 5천원, 환율 스프레드 50% 우대"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20180228001",
+   "queueKey": "kj-CDR20180228001",
+   "name": "광주·전남愛사랑카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20180228001",
+   "termsUrl": null,
+   "docDate": "2019-01-07",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 8000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불 및 할부 이용금액",
+   "grace": "사용등록일부터 다음달 말일까지 실적이 없어도 30만원 구간 서비스 제공",
+   "spendExclusions": [
+    "포인트 적립서비스를 받은 이용건(매출 전체)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "(부분)무이자할부 이용금액",
+    "국세·지방세·공과금",
+    "대학(대학원) 등록금",
+    "각종 수수료·이자·연체료",
+    "연회비",
+    "상품권·선불카드 구입·충전",
+    "취소금액"
+   ],
+   "benefitExclusions": [
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "(부분)무이자할부 이용금액",
+    "각종 수수료·이자·연체료",
+    "연회비",
+    "상품권·선불카드 구입·충전",
+    "취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "고향사랑 기부",
+     "place": "광주·전남 24개 시군 사회복지공동모금회",
+     "value": "0.5%",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "이용금액의 0.5%를 고객 명의로 기부"
+    },
+    {
+     "label": "골프",
+     "place": "전국 모든 골프장",
+     "value": "10만원당 5,000P",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "월간 통합적립한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 1회, 건당 10만원 이상"
+    },
+    {
+     "label": "패밀리레스토랑",
+     "place": "아웃백·TGIF·VIPS",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "월간 통합적립한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 1회, 3만원 이상 승인건"
+    },
+    {
+     "label": "커피",
+     "place": "스타벅스·카페베네·엔젤리너스·드롭탑·파스쿠찌",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "월간 통합적립한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 4회, 1만원 이상 승인건"
+    },
+    {
+     "label": "온라인쇼핑·예매",
+     "place": "쿠팡·위메프·G마켓·11번가·옥션·티켓링크·인터파크",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "월간 통합적립한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 3만원 이상 승인건"
+    },
+    {
+     "label": "교통",
+     "place": "시내버스·지하철·고속버스·기차·택시",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "월간 통합적립한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 최대 1만원"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20180228002",
+   "queueKey": "kj-CDR20180228002",
+   "name": "광주·전남愛사랑플래티늄카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20180228002",
+   "termsUrl": null,
+   "docDate": "2019-01-07",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 118000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 120000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불 및 할부 이용금액",
+   "grace": "사용등록일부터 다음달 말일까지 실적이 없어도 30만원 구간 서비스 제공",
+   "spendExclusions": [
+    "포인트 적립서비스를 받은 이용건(매출 전체)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "(부분)무이자할부 이용금액",
+    "국세·지방세·공과금",
+    "대학(대학원) 등록금",
+    "각종 수수료·이자·연체료",
+    "연회비",
+    "상품권·선불카드 구입·충전",
+    "취소금액"
+   ],
+   "benefitExclusions": [
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "(부분)무이자할부 이용금액",
+    "각종 수수료·이자·연체료",
+    "연회비",
+    "상품권·선불카드 구입·충전",
+    "취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "고향사랑 기부",
+     "place": "광주·전남 24개 시군 사회복지공동모금회",
+     "value": "0.5%",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "이용금액의 0.5%를 고객 명의로 기부"
+    },
+    {
+     "label": "바우처",
+     "place": "상품권 바우처",
+     "value": "10만원",
+     "valueType": "제공",
+     "minimumSpend": null,
+     "cap": null,
+     "limits": "연회비·실적 조건"
+    },
+    {
+     "label": "골프",
+     "place": "전국 모든 골프장",
+     "value": "10만원당 5,000P",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "월 1회, 건당 10만원 이상"
+    },
+    {
+     "label": "패밀리레스토랑",
+     "place": "아웃백·TGIF·VIPS",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "월 1회, 3만원 이상 승인건"
+    },
+    {
+     "label": "커피",
+     "place": "스타벅스·카페베네·엔젤리너스·드롭탑·파스쿠찌",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "월 4회, 1만원 이상 승인건"
+    },
+    {
+     "label": "온라인쇼핑·예매",
+     "place": "쿠팡·위메프·G마켓·11번가·옥션·티켓링크·인터파크",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "월 2회, 3만원 이상 승인건"
+    },
+    {
+     "label": "교통",
+     "place": "시내버스·지하철·고속버스·기차·택시",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "월 최대 1만원"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20190319001",
+   "queueKey": "kj-CDR20190319001",
+   "name": "광주상생카드체크",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20190319001",
+   "termsUrl": null,
+   "docDate": "2022-06-16",
+   "issueTarget": "만 14세 이상 본인회원",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인일 기준 정상 매입 금액(광주 소재 가맹점)",
+   "grace": "카드 수령일부터 다음 월 말일까지 실적 미달이어도 통합 캐시백 한도 1만원 기본 제공",
+   "spendExclusions": [
+    "광주 소재 백화점·대형마트·SSM",
+    "유흥업소",
+    "국세·지방세·공과금",
+    "대학(원) 등록금",
+    "상품권·선불카드 구입·충전",
+    "4대보험료",
+    "온라인 가맹점(PG·인터넷몰)",
+    "타지역 소재 가맹점"
+   ],
+   "benefitExclusions": [
+    "광주 소재 백화점·대형마트·SSM",
+    "유흥업소",
+    "국세·지방세·공과금",
+    "대학(원) 등록금",
+    "상품권·선불카드 구입·충전",
+    "4대보험료",
+    "온라인 가맹점(PG·인터넷몰)",
+    "타지역 소재 가맹점"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "전통시장",
+     "place": "국세청 기준 전통시장 등록 가맹점(광주 소재)",
+     "value": "0.2%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "전월실적·한도 제한 없음"
+    },
+    {
+     "label": "수퍼·편의점",
+     "place": "수퍼·편의점 업종(광주 소재)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 3000,
+     "capScope": "건",
+     "shared": "오매 서비스 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 400000,
+       "cap": 20000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 건당 최대 3,000원"
+    },
+    {
+     "label": "주유",
+     "place": "전 주유소(광주 소재)",
+     "value": "리터당 50원",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 3000,
+     "capScope": "건",
+     "shared": "오매 서비스 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 400000,
+       "cap": 20000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 건당 최대 3,000원"
+    },
+    {
+     "label": "교통",
+     "place": "시내버스·지하철",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "오매 서비스 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 400000,
+       "cap": 20000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 최대 2,000원"
+    },
+    {
+     "label": "이·미용",
+     "place": "이·미용 업종(광주 소재)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 3000,
+     "capScope": "건",
+     "shared": "오매 서비스 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 400000,
+       "cap": 20000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 건당 최대 3,000원"
+    },
+    {
+     "label": "커피",
+     "place": "엔제리너스·드롭탑·파스쿠치·투썸플레이스",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 3000,
+     "capScope": "건",
+     "shared": "오매 서비스 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 400000,
+       "cap": 20000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 건당 최대 3,000원"
+    },
+    {
+     "label": "금융수수료",
+     "place": "광주은행 자동화기기 출금",
+     "value": "수수료 면제",
+     "valueType": "면제",
+     "minimumSpend": 200000,
+     "cap": null,
+     "limits": "월 3회"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20210929001",
+   "queueKey": "kj-CDR20210929001",
+   "name": "광주전남愛사랑 HONORS V2 CARD",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20210929001",
+   "termsUrl": null,
+   "docDate": "2025-12-29",
+   "issueTarget": "만 18세 이상 본인회원",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 298000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 300000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불 및 할부 이용금액",
+   "grace": "카드 수령일부터 다음 월 말일까지 실적 30만원 미달이어도 포인트 적립 서비스 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "기본 적립",
+     "place": "국내 전가맹점·해외 전가맹점",
+     "value": "국내 0.1%·해외 0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "실적·한도 조건 없음",
+     "conditions": [
+      "ATM 인출·현금서비스 제외"
+     ]
+    },
+    {
+     "label": "주유",
+     "place": "전국 주유소·충전소(전기차 충전 포함)",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "월 2회, 1회 5만원까지, 월 1만P"
+    },
+    {
+     "label": "커피",
+     "place": "스타벅스(사이렌오더 포함)·할리스·투썸·엔제리너스·탐앤탐스·이디야·카페베네·커피빈·드롭탑",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "월 2회, 1회 5만원까지, 월 1만P"
+    },
+    {
+     "label": "패밀리레스토랑",
+     "place": "아웃백·VIPS",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "월 1회, 1회 3만원 이상, 월 1만P"
+    },
+    {
+     "label": "골프",
+     "place": "전국 골프장",
+     "value": "10만원당 5,000P",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "월 1회, 월 최대 1만P"
+    },
+    {
+     "label": "영화",
+     "place": "CGV·메가박스·롯데시네마(모바일·온라인·현장)",
+     "value": "5,000P",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "월 2회, 1회 1만원 이상, 월 1만P"
+    },
+    {
+     "label": "프로야구",
+     "place": "기아타이거즈·LG트윈스 홈구장",
+     "value": "2,500P",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 2500,
+     "capScope": "월",
+     "limits": "월 1회, 정규시즌 홈경기만"
+    },
+    {
+     "label": "공항라운지",
+     "place": "전세계 주요 공항",
+     "value": "무료입장",
+     "valueType": "무료",
+     "minimumSpend": null,
+     "cap": null,
+     "limits": "Priority Pass 카드 제공"
+    },
+    {
+     "label": "바우처",
+     "place": "상품권 바우처",
+     "value": "20만원",
+     "valueType": "제공",
+     "minimumSpend": null,
+     "cap": null,
+     "limits": "연회비·실적 조건"
+    },
+    {
+     "label": "기부",
+     "place": "광주광역시·전라남도 사회복지공동모금회",
+     "value": "0.2%",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "신용판매 이용액의 0.2% 기부"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20171202007",
+   "queueKey": "kj-CDR20171202007",
+   "name": "국민행복카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20171202007",
+   "termsUrl": null,
+   "docDate": "2025-10-23",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인일 기준 이용금액",
+   "spendExclusions": [
+    "할인받은 서비스 매출액 전체",
+    "병원·의원·조산원·산후조리원",
+    "어린이집·유치원·유아원",
+    "각종 상품권 구입",
+    "대학·대학원 등록금",
+    "공과금·지방세·국세",
+    "정부 지원금 매출액",
+    "취소금액",
+    "장기·단기카드대출",
+    "각종 수수료·이자",
+    "무이자할부",
+    "기프트카드 구입·충전",
+    "대중교통 이용대금"
+   ],
+   "benefitExclusions": [
+    "상품권 구매·기프트카드 충전",
+    "백화점·대형마트 입점 점포",
+    "정부지원금 결제분"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "의료·육아",
+     "place": "병원·의원·조산원·산후조리원(A형) / 어린이집·유치원·학원(B형)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 20000,
+     "capScope": "월",
+     "limits": "월 2회, 정부지원금 제외",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "label": "온라인쇼핑",
+     "place": "G마켓·옥션·11번가·쿠팡·위메프·티몬·보리보리",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "limits": "월 2회, 3만원 이상 승인건",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "label": "커피",
+     "place": "스타벅스·커피빈·카페베네",
+     "value": "20%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "limits": "월 4회, 1만원 이상 승인건",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "label": "패밀리레스토랑",
+     "place": "아웃백·TGIF·VIPS",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "limits": "월 1회",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "label": "이동통신",
+     "place": "이동통신요금 자동이체",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 1000,
+     "capScope": "월",
+     "limits": "월 1회, 최초 접수분, 1천원 이상"
+    },
+    {
+     "label": "키즈할인",
+     "place": "딸기가 좋아 매장",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "limits": "일 1회, 1만원 이상 승인건"
+    },
+    {
+     "label": "그린카드",
+     "place": "친환경 제품·에코머니 가맹점, 지자체 공공시설",
+     "value": "에코머니 적립",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "실적 무관, 공공시설 무료입장·할인"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20250319001",
+   "queueKey": "kj-CDR20250319001",
+   "name": "기아 챔피언스카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20250319001",
+   "termsUrl": null,
+   "docDate": "2025-03-19",
+   "issueTarget": "만 19세 이상 개인 본인·가족회원",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 14000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인일 기준 이용금액",
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "상품권·선불카드 구입·충전",
+    "국세·지방세·공과금",
+    "4대보험",
+    "대학 등록금",
+    "아파트 관리비",
+    "무이자할부",
+    "장기·단기카드대출"
+   ],
+   "benefitExclusions": [
+    "상품권·선불카드 구입·충전",
+    "국세·지방세·공과금",
+    "4대보험",
+    "대학 등록금",
+    "아파트 관리비"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "경기장 입장료",
+     "place": "광주-기아 챔피언스 필드 입장권",
+     "value": "5,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": 5000,
+     "capScope": "일",
+     "limits": "현장할인 2,500원+캐시백 2,500원, 1일 1회",
+     "conditions": [
+      "정규시즌 홈경기, EV·K5·K8·K9 내야지정석·외야자유석"
+     ]
+    },
+    {
+     "label": "팀스토어",
+     "place": "경기장 내 팀스토어(온·오프라인)",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "경기장 내 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 건별 5만원 이상, 최대 1만원"
+    },
+    {
+     "label": "편의점·F&B",
+     "place": "경기장 내 편의점·F&B 매장(햄버거·떡볶이·치킨·PUB 등)",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": "경기장 내 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "1일 2회·월 5회, 건별 1만원 이상, 최대 2만원"
+    },
+    {
+     "label": "주유",
+     "place": "SK에너지·GS칼텍스·S-OIL·HD현대오일뱅크·알뜰주유소·E1(LPG 포함)",
+     "value": "리터당 100원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "shared": "생활영역 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 1회 10만원까지"
+    },
+    {
+     "label": "영화",
+     "place": "CGV·메가박스·롯데시네마",
+     "value": "1,500원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "생활영역 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 1만원 이상, 회당 1,500원"
+    },
+    {
+     "label": "커피",
+     "place": "커피 21개 브랜드(스타벅스·메가MGC·빽다방·투썸 등)",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 4000,
+     "capScope": "월",
+     "shared": "생활영역 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "1일 1회·월 4회, 1만원 이상, 회당 1,000원"
+    },
+    {
+     "label": "철도",
+     "place": "KTX·SRT",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "생활영역 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "1일 1회·월 4회, 1만원 이상, 월 최대 1만원"
+    },
+    {
+     "label": "놀이공원·레저",
+     "place": "중흥골드스파 워터락·금호리조트 화순아쿠아나·광주패밀리랜드·디오션 워터파크·보성다비치콘도",
+     "value": "최대 50%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": null,
+     "limits": "시설별 20~50%, 본인·동반 할인"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20260324001",
+   "queueKey": "kj-CDR20260324001",
+   "name": "기아챔피언스 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20260324001",
+   "termsUrl": null,
+   "docDate": "2026-03-12",
+   "issueTarget": "만 12세 이상 개인 본인회원",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불 이용금액",
+   "grace": "카드 수령일부터 다음 월 말일까지 실적 미달이어도 경기장 내·외 통합 캐시백 한도 1만원 제공",
+   "spendExclusions": [
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "제수수료(SMS 수수료 등)"
+   ],
+   "benefitExclusions": [
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "제수수료(SMS 수수료 등)"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "경기장 입장료",
+     "place": "광주-기아 챔피언스 필드 입장권",
+     "value": "3,500원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": 3500,
+     "capScope": "일",
+     "limits": "현장할인 2,500원+캐시백 1,000원, 1일 1회",
+     "conditions": [
+      "정규시즌 홈경기, EV·K5·K8·K9 내야지정석·외야자유석"
+     ]
+    },
+    {
+     "label": "팀스토어",
+     "place": "경기장 내 팀스토어(온·오프라인)",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "경기장 내 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 건별 5만원 이상, 최대 1만원"
+    },
+    {
+     "label": "편의점·F&B",
+     "place": "경기장 내 편의점·F&B 매장(오프라인)",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "경기장 내 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "1일 2회·월 5회, 건별 1만원 이상, 최대 1만원"
+    },
+    {
+     "label": "영화",
+     "place": "CGV·메가박스·롯데시네마",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "생활영역 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 1000000,
+       "cap": 10000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 1만원 이상, 회당 1,000원"
+    },
+    {
+     "label": "커피",
+     "place": "커피 21개 브랜드",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "생활영역 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 1000000,
+       "cap": 10000
+      }
+     ],
+     "limits": "1일 1회·월 3회, 1만원 이상, 회당 1,000원"
+    },
+    {
+     "label": "철도",
+     "place": "KTX·SRT",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "생활영역 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 1000000,
+       "cap": 10000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 1만원 이상, 월 최대 5천원"
+    },
+    {
+     "label": "레저",
+     "place": "디오션 워터파크·보성다비치콘도 해수온천",
+     "value": "30%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "본인·동반 1인 포함, 통합 한도 무관"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20240111001",
+   "queueKey": "kj-CDR20240111001",
+   "name": "다자녀행복카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20240111001",
+   "termsUrl": null,
+   "docDate": "2026-06-26",
+   "issueTarget": "광주 거주 2자녀 이상(막내 18세 이하) 가정",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 9000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불 및 할부 이용금액",
+   "grace": "카드 수령일부터 다음 월 말일까지 실적 미달이어도 통합 캐시백 한도 1만원 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료",
+    "상하수도 요금"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "연회비·각종 수수료",
+    "상하수도 요금"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "주유",
+     "place": "국내 주유소·LPG 충전소",
+     "value": "리터당 100원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 1회 10만원까지, 통합 최대 1만원"
+    },
+    {
+     "label": "병원·약국",
+     "place": "병원·약국 업종",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 통합 최대 5천원"
+    },
+    {
+     "label": "학원",
+     "place": "학원 업종",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 통합 최대 5천원"
+    },
+    {
+     "label": "대중교통",
+     "place": "버스(시외·고속 포함)·지하철·KTX·SRT",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "1일 1회, 통합 최대 5천원"
+    },
+    {
+     "label": "커피",
+     "place": "스타벅스·엔제리너스·할리스·이디야·투썸·카페베네",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 통합 최대 5천원",
+     "conditions": [
+      "오프라인 결제만(사이렌오더 제외)"
+     ]
+    },
+    {
+     "label": "대형마트·온라인",
+     "place": "이마트·롯데마트·홈플러스·농협하나로마트(창고형 포함), 인터넷쇼핑몰(PG 포함)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 통합 최대 5천원"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20210429002",
+   "queueKey": "kj-CDR20210429002",
+   "name": "더프라임에이지 베테랑 신용카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20210429002",
+   "termsUrl": null,
+   "docDate": "2024-06-04",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 10000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 12000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불 및 할부 이용금액",
+   "grace": "카드 수령일부터 다음 월 말일까지 실적 미달이어도 통합 캐시백 한도 1만원 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "연회비·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "병원·의원",
+     "place": "병원·의원·요양병원 업종",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 3000,
+     "capScope": "건",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 건당 3,000원까지"
+    },
+    {
+     "label": "약국",
+     "place": "약국 업종",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 5000,
+     "capScope": "건",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 건당 5,000원까지"
+    },
+    {
+     "label": "주유",
+     "place": "주유 업종",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 13000,
+     "capScope": "건",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 건당 13,000원까지"
+    },
+    {
+     "label": "대형마트·백화점",
+     "place": "이마트·롯데마트·홈플러스, 롯데·신세계·현대·갤러리아·AK플라자",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 3000,
+     "capScope": "건",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 건당 3,000원까지"
+    },
+    {
+     "label": "슈퍼·사우나",
+     "place": "슈퍼마켓·사우나 업종",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 3000,
+     "capScope": "건",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 건당 3,000원까지"
+    },
+    {
+     "label": "기본 캐시백",
+     "place": "국내/외 가맹점",
+     "value": "0.1%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "실적·통합 한도 제한 없음",
+     "conditions": [
+      "더프라임에이지적금 가입·납부 시 0.1% 추가"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20210429001",
+   "queueKey": "kj-CDR20210429001",
+   "name": "더프라임에이지 베테랑 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20210429001",
+   "termsUrl": null,
+   "docDate": "2024-06-04",
+   "issueTarget": "만 12세 이상 본인회원",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불 및 할부 이용금액",
+   "grace": "카드 수령일부터 다음 월 말일까지 실적 미달이어도 통합 캐시백 한도 5,000원 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "연회비·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "병원·의원",
+     "place": "병원·의원·요양병원 업종",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 3000,
+     "capScope": "건",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 20000
+      }
+     ],
+     "limits": "월 2회, 건당 3,000원까지"
+    },
+    {
+     "label": "약국",
+     "place": "약국 업종",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 3000,
+     "capScope": "건",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 20000
+      }
+     ],
+     "limits": "월 2회, 건당 3,000원까지"
+    },
+    {
+     "label": "주유",
+     "place": "주유 업종",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 1000,
+     "capScope": "건",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 20000
+      }
+     ],
+     "limits": "월 2회, 건당 1,000원까지"
+    },
+    {
+     "label": "대형마트·백화점",
+     "place": "이마트·롯데마트·홈플러스, 롯데·신세계·현대·갤러리아·AK플라자",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 1000,
+     "capScope": "건",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 20000
+      }
+     ],
+     "limits": "월 2회, 건당 1,000원까지"
+    },
+    {
+     "label": "슈퍼·사우나",
+     "place": "슈퍼마켓·사우나 업종",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 1000,
+     "capScope": "건",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 20000
+      }
+     ],
+     "limits": "월 2회, 건당 1,000원까지"
+    },
+    {
+     "label": "기본 캐시백",
+     "place": "국내/외 가맹점",
+     "value": "0.1%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "실적·통합 한도 제한 없음",
+     "conditions": [
+      "더프라임에이지적금 가입·납부 시 0.1% 추가"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20200910001",
+   "queueKey": "kj-CDR20200910001",
+   "name": "롯데하이마트 하트♥러브카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20200910001",
+   "termsUrl": null,
+   "docDate": "2020-09-10",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 14000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불 및 할부 이용금액",
+   "grace": "사용등록일·최초 승인일 중 빠른 날부터 다음달 말까지 실적 30만원 미만이어도 13,000원 캐시백 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "연회비·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "장기할부 캐시백",
+     "place": "롯데하이마트 장기할부",
+     "value": "월 최대 2.3만원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 23000,
+     "capScope": "월",
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 13000
+      },
+      {
+       "spend": 700000,
+       "cap": 17000
+      },
+      {
+       "spend": 1200000,
+       "cap": 23000
+      }
+     ],
+     "limits": "횟수 제한 없이 합산, 장기할부 이용 필수",
+     "conditions": [
+      "월 할부금 선결제·상환 종료 시 제외"
+     ]
+    },
+    {
+     "label": "장기할부 금리",
+     "place": "롯데하이마트 40만원 이상",
+     "value": "연 5.5%",
+     "valueType": "제공",
+     "minimumSpend": null,
+     "cap": null,
+     "limits": "24·36개월, 원금균등상환"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20200421001",
+   "queueKey": "kj-CDR20200421001",
+   "name": "멍이냥이카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20200421001",
+   "termsUrl": null,
+   "docDate": "2020-05-04",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 10000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 11000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불 및 할부 이용금액",
+   "grace": "카드 수령일부터 다음 월 말일까지 실적 미달이어도 통합 캐시백 한도 1만원 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "연회비·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "반려동물",
+     "place": "애완동물·동물병원 업종(용품·사료·미용 등)",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "건",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 건당 최대 5,000원",
+     "conditions": [
+      "오프라인 가맹점만"
+     ]
+    },
+    {
+     "label": "대형마트",
+     "place": "이마트·롯데마트·홈플러스",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 3000,
+     "capScope": "건",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 건당 최대 3,000원"
+    },
+    {
+     "label": "온라인쇼핑",
+     "place": "G마켓·옥션·11번가·티몬·쿠팡·위메프",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 3000,
+     "capScope": "건",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 건당 최대 3,000원"
+    },
+    {
+     "label": "커피",
+     "place": "스타벅스(사이렌오더 포함)·할리스·투썸·엔제리너스·이디야·탐앤탐스·카페베네·커피빈·드롭탑",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 3000,
+     "capScope": "건",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 건당 최대 3,000원"
+    },
+    {
+     "label": "백화점·편의점",
+     "place": "롯데·신세계·현대·갤러리아·AK플라자, GS25·CU·세븐일레븐·미니스톱·이마트24",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 3000,
+     "capScope": "건",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "업종별 각 월 2회, 건당 최대 3,000원"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20220519001",
+   "queueKey": "kj-CDR20220519001",
+   "name": "메가박스 신용카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20220519001",
+   "termsUrl": null,
+   "docDate": "2022-06-10",
+   "issueTarget": "만 19세 이상 본인회원",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 10000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 12000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 400000,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불 및 할부 이용금액",
+   "grace": "카드 수령일부터 다음 월 말일까지 실적 미달이어도 통합 캐시백 한도 1만원 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "연회비·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "메가박스",
+     "place": "메가박스 영화관(현장·홈페이지·앱)",
+     "value": "1만원",
+     "valueType": "캐시백",
+     "minimumSpend": 400000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 1회",
+     "conditions": [
+      "예매대행 사이트 제외"
+     ]
+    },
+    {
+     "label": "메가박스 할인",
+     "place": "메가박스 영화관",
+     "value": "3,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": 3000,
+     "capScope": "월",
+     "limits": "월 1회, 건당 1만원 이상, 통합 한도 무관"
+    },
+    {
+     "label": "핫트렌드",
+     "place": "넷플릭스·멜론·유튜브·웨이브 정기결제",
+     "value": "20%",
+     "valueType": "캐시백",
+     "minimumSpend": 400000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 월 최대 5,000원"
+    },
+    {
+     "label": "인터넷쇼핑",
+     "place": "쿠팡·티몬·위메프",
+     "value": "20%",
+     "valueType": "캐시백",
+     "minimumSpend": 400000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 월 최대 5,000원"
+    },
+    {
+     "label": "편의점",
+     "place": "CU·GS25·세븐일레븐·미니스톱·이마트24",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 400000,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 월 최대 3,000원"
+    },
+    {
+     "label": "패스트푸드",
+     "place": "롯데리아·버거킹·맥도널드·KFC",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 400000,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 월 최대 3,000원"
+    },
+    {
+     "label": "커피",
+     "place": "스타벅스(사이렌오더 포함)·할리스·투썸·엔제리너스·탐앤탐스·이디야·카페베네·커피빈·드롭탑",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 400000,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 월 최대 3,000원"
+    },
+    {
+     "label": "대중교통",
+     "place": "시내버스·지하철",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 400000,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 최대 3,000원"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20220519002",
+   "queueKey": "kj-CDR20220519002",
+   "name": "메가박스 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20220519002",
+   "termsUrl": null,
+   "docDate": "2022-06-10",
+   "issueTarget": "만 12세 이상 본인회원",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 400000,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불 및 할부 이용금액",
+   "grace": "카드 수령일부터 다음 월 말일까지 실적 미달이어도 통합 캐시백 한도 5,000원 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "연회비·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "메가박스",
+     "place": "메가박스 영화관(현장·홈페이지·앱)",
+     "value": "5,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 400000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "limits": "월 1회",
+     "conditions": [
+      "예매대행 사이트 제외"
+     ]
+    },
+    {
+     "label": "메가박스 할인",
+     "place": "메가박스 영화관",
+     "value": "3,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": 3000,
+     "capScope": "월",
+     "limits": "월 1회, 건당 1만원 이상, 통합 한도 무관"
+    },
+    {
+     "label": "핫트렌드",
+     "place": "넷플릭스·멜론·유튜브·웨이브 정기결제",
+     "value": "20%",
+     "valueType": "캐시백",
+     "minimumSpend": 400000,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "limits": "월 2회, 월 최대 3,000원"
+    },
+    {
+     "label": "인터넷쇼핑",
+     "place": "쿠팡·티몬·위메프",
+     "value": "20%",
+     "valueType": "캐시백",
+     "minimumSpend": 400000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "limits": "월 2회, 월 최대 2,000원"
+    },
+    {
+     "label": "편의점",
+     "place": "CU·GS25·세븐일레븐·미니스톱·이마트24",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 400000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "limits": "월 2회, 월 최대 2,000원"
+    },
+    {
+     "label": "패스트푸드",
+     "place": "롯데리아·버거킹·맥도널드·KFC",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 400000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "limits": "월 2회, 월 최대 2,000원"
+    },
+    {
+     "label": "커피",
+     "place": "스타벅스(사이렌오더 포함)·할리스·투썸·엔제리너스·탐앤탐스·이디야·카페베네·커피빈·드롭탑",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 400000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "limits": "월 2회, 월 최대 2,000원"
+    },
+    {
+     "label": "대중교통",
+     "place": "시내버스·지하철",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 400000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "limits": "월 최대 2,000원"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20200623001",
+   "queueKey": "kj-CDR20200623001",
+   "name": "목포사랑체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20200623001",
+   "termsUrl": null,
+   "docDate": "2022-04-01",
+   "issueTarget": "만 14세 이상 본인회원",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인일 기준 정상 매입 금액(목포 소재 가맹점)",
+   "grace": "카드 수령일부터 다음 월 말일까지 실적 미달이어도 통합 캐시백 한도 1만원 제공",
+   "spendExclusions": [
+    "백화점·대형마트·SSM",
+    "온라인 가맹점(PG·인터넷몰)",
+    "유흥업소",
+    "국세·지방세·공과금",
+    "대학(원) 등록금",
+    "상품권·선불카드 구입·충전",
+    "아파트 관리비",
+    "4대보험료"
+   ],
+   "benefitExclusions": [
+    "백화점·대형마트·SSM",
+    "온라인 가맹점(PG·인터넷몰)",
+    "유흥업소",
+    "국세·지방세·공과금",
+    "대학(원) 등록금",
+    "상품권·선불카드 구입·충전",
+    "아파트 관리비",
+    "4대보험료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "전통시장",
+     "place": "국세청 기준 전통시장 가맹점(목포 소재)",
+     "value": "0.2%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "limits": "전월실적·한도 제한 없음"
+    },
+    {
+     "label": "수퍼·편의점",
+     "place": "수퍼·편의점 업종",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 3000,
+     "capScope": "건",
+     "shared": "기본 서비스Ⅱ 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 400000,
+       "cap": 20000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 건당 최대 3,000원"
+    },
+    {
+     "label": "주유",
+     "place": "전 주유소",
+     "value": "리터당 50원",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 3000,
+     "capScope": "건",
+     "shared": "기본 서비스Ⅱ 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 400000,
+       "cap": 20000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 건당 최대 3,000원"
+    },
+    {
+     "label": "교통",
+     "place": "시내버스·지하철",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "기본 서비스Ⅱ 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 400000,
+       "cap": 20000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 최대 2,000원"
+    },
+    {
+     "label": "이·미용",
+     "place": "이·미용 업종",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 3000,
+     "capScope": "건",
+     "shared": "기본 서비스Ⅱ 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 400000,
+       "cap": 20000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 건당 최대 3,000원"
+    },
+    {
+     "label": "영화",
+     "place": "CGV·롯데시네마·메가박스",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 3000,
+     "capScope": "건",
+     "shared": "기본 서비스Ⅱ 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 400000,
+       "cap": 20000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 건당 최대 3,000원"
+    },
+    {
+     "label": "커피",
+     "place": "엔제리너스·드롭탑·파스쿠치·투썸플레이스",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": 3000,
+     "capScope": "건",
+     "shared": "기본 서비스Ⅱ 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 400000,
+       "cap": 20000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      }
+     ],
+     "limits": "월 2회, 건당 최대 3,000원"
+    },
+    {
+     "label": "금융수수료",
+     "place": "광주은행 자동화기기 출금",
+     "value": "수수료 면제",
+     "valueType": "면제",
+     "minimumSpend": 200000,
+     "cap": null,
+     "limits": "월 3회"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20260417001",
+   "queueKey": "kj-CDR20260417001",
+   "name": "삼성AI구독 장기할부 광주은행BC카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20260417001",
+   "termsUrl": null,
+   "docDate": "2026-04-09",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 29000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 30000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불 및 할부 이용금액",
+   "grace": "카드 수령일부터 다음 월 말일까지 실적 미달이어도 30만원 구간 10,000원 캐시백 제공",
+   "spendExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "연회비·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "AI구독·장기할부",
+     "place": "삼성전자 AI구독 자동납부·삼성스토어 장기할부",
+     "value": "월 최대 14,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 14000,
+     "capScope": "월",
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 12000
+      },
+      {
+       "spend": 1000000,
+       "cap": 14000
+      }
+     ],
+     "limits": "횟수 제한 없이 합산, 구독·장기할부 필수",
+     "conditions": [
+      "삼성전자(삼성스토어·삼성닷컴) 구매분만",
+      "구독료·장기할부 캐시백 중복 불가"
+     ]
+    },
+    {
+     "label": "장기할부 금리",
+     "place": "삼성스토어 50만원 이상",
+     "value": "연 5.5%",
+     "valueType": "제공",
+     "minimumSpend": null,
+     "cap": null,
+     "limits": "24·36개월"
+    },
+    {
+     "label": "레저",
+     "place": "중흥골드스파 워터락·금호 화순아쿠아나·디오션 워터파크·보성다비치콘도",
+     "value": "최대 35%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": null,
+     "limits": "워터락 본인 35%·동반 20%(20만), 그 외 30%"
+    },
+    {
+     "label": "야구장",
+     "place": "광주-기아 챔피언스 필드 입장권",
+     "value": "2,500원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": 2500,
+     "capScope": "일",
+     "limits": "전월실적 조건 없음"
+    },
+    {
+     "label": "패밀리레스토랑",
+     "place": "아웃백(입점매장 제외)·빕스(광주)·베네치아(광주지산점)",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": 40000,
+     "capScope": "월",
+     "limits": "1일 1회, 월 최대 4만원"
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20240710002",
+   "queueKey": "kj-CDR20240710002",
+   "name": "에듀플러스카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20240710002",
+   "termsUrl": null,
+   "docDate": "2024-07-02",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 14000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불 및 할부 이용금액",
+   "grace": "카드 수령일부터 다음 월 말일까지 실적 미달이어도 통합 캐시백 한도 1만5천원 제공",
+   "spendExclusions": [
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "유아원·유치원·유학원",
+    "대학 등록금",
+    "취업전문학원·연수원·평생교육시설",
+    "제세공과금·국세·지방세",
+    "상품권 구매",
+    "연회비·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "학원",
+     "place": "보습·입시·외국어·컴퓨터·독서실·예체능 학원, 초·중·고 교육기관",
+     "value": "20%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 15000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "limits": "1일 1회, 건당 10만원 이상, 통합 월 2만원"
+    },
+    {
+     "label": "학습지",
+     "place": "대교·재능·교원·웅진씽크빅·NE능률·기탄·천재·아이스크림·단비·아이템플·장원 등 12대",
+     "value": "20%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 15000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "limits": "1일 1회, 건당 10만원 이상, 통합 월 2만원"
+    },
+    {
+     "label": "서점",
+     "place": "교보문고·영풍문고·알라딘·예스24·리디북스·밀리의서재 등",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 15000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "limits": "1일 1회·월 4회, 1만원 이상, 통합 월 1만원"
+    },
+    {
+     "label": "온라인교육",
+     "place": "메가스터디교육·이투스·EBS Book Story",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 15000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "limits": "1일 1회·월 3회, 통합 월 1만원"
+    },
+    {
+     "label": "커피",
+     "place": "커피 20개 브랜드",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 15000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 1만원 이상, 월 5천원"
+    },
+    {
+     "label": "영화",
+     "place": "CGV·메가박스·롯데시네마",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 15000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 1만원 이상, 월 5천원"
+    },
+    {
+     "label": "OTT",
+     "place": "넷플릭스·디즈니플러스·쿠팡플레이·티빙·웨이브·왓챠·유튜브 프리미엄",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 15000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 월 5천원",
+     "conditions": [
+      "PC 버전 결제만(인앱결제 제외)"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "kj-CDR20240710001",
+   "queueKey": "kj-CDR20240710001",
+   "name": "오일모아카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20240710001",
+   "termsUrl": null,
+   "docDate": "2024-07-04",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 14000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불 및 할부 이용금액",
+   "grace": "카드 수령일부터 다음 월 말일까지 실적 미달이어도 통합 캐시백 한도 1만원 제공",
+   "spendExclusions": [
+    "모든 주유소 주유·LPG 이용금액",
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세·관세·과태료",
+    "건강보험·국민연금·고용보험",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "이자",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "거래 취소 건",
+    "연회비·각종 수수료"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "제세공과금·국세·지방세",
+    "아파트 관리비",
+    "대학교(대학원) 등록금",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매",
+    "연회비·각종 수수료"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "주유",
+     "place": "SK·GS칼텍스·S-OIL·현대오일뱅크·알뜰·E1(LPG 포함)",
+     "value": "리터당 80~120원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "limits": "1일 1회·월 4회, 1회 10만원까지",
+     "conditions": [
+      "30~70만 80원, 70~100만 100원, 100만+ 120원"
+     ]
+    },
+    {
+     "label": "자동차정비",
+     "place": "블루핸즈·기아오토큐(광주·전남), 스피드메이트·오토오아시스·티스테이션(전국)",
+     "value": "건당 5,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 건당 10만원 이상, 통합 최대 1만원"
+    },
+    {
+     "label": "커피",
+     "place": "커피 20개 브랜드",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 1만원 이상, 월 5천원"
+    },
+    {
+     "label": "영화",
+     "place": "CGV·메가박스·롯데시네마",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 1만원 이상, 월 5천원"
+    },
+    {
+     "label": "OTT",
+     "place": "넷플릭스·디즈니플러스·쿠팡플레이·티빙·웨이브·왓챠·유튜브 프리미엄",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월간 통합 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "limits": "1일 1회·월 2회, 월 5천원",
+     "conditions": [
+      "PC 버전 결제만(인앱결제 제외)"
+     ]
+    }
+   ]
+  }
+ ]
+}
