@@ -47,7 +47,9 @@ class CountLimitedRateTest(unittest.TestCase):
         tiers = row("체크인 캐시백", "5%", "구간별 2,000원·5,000원")
         rates, skipped = self.rates(special, base, tiers)
         self.assertEqual(rates, {"국내 전 가맹점": None})
-        self.assertEqual(sum("월 한도 값 미확인" in s for s in skipped), 2)
+        # '상품설명서 기준'만 적힌 줄은 그 이유로, 구간 한도만 적힌 줄은 '월 한도 값 미확인'으로 빠집니다(#864).
+        self.assertTrue(any("상품설명서 기준" in s for s in skipped))
+        self.assertEqual(sum("월 한도 값 미확인" in s for s in skipped), 1)
 
     def test_target_spend_limit_and_conditions_are_read(self):
         rates, _ = self.rates(row("기본 할인", "0.2%", "월 할인대상 300만원까지", ["건당 2만원 이상"]),

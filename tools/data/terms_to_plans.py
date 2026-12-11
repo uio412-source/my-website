@@ -68,6 +68,8 @@ ANNUAL_OR_CHOICE = re.compile(r"택\s*1|택일|중\s*택")
 # '1회 이용금액 2만원 한도'는 할인액 한도가 아니라 한 번에 쓸 수 있는 결제금액 한도입니다.
 # 10% × 2만원 = 건당 2,000원, 월 2회면 4,000원 — 2만원을 할인 한도로 쓰면 네 배로 부풀려집니다
 # (2026-12-01 Ahn 지적, AK IBK 체크카드).
+# 정리본에 실적·한도를 옮기지 않고 '상품설명서 기준'으로만 적은 줄 — 무실적·무한도로 읽으면 안 됩니다.
+UNSTATED_TERMS = re.compile(r"상품설명서\s*(?:기준|참조|확인)|세부\s*(?:조건|한도)\s*(?:은|는)?\s*상품설명서")
 VISIT_SPEND = re.compile(r"1회\s*(?:이용금액|결제금액|승인금액|이용|결제|승인)?\s*([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*(?:한도|까지)")
 # '월 20만원 이용금액까지 할인' — 이 금액은 할인액이 아니라 혜택을 받을 수 있는 결제금액 한도입니다.
 PER_POINT = re.compile(r"([\d,]+)\s*(만|천)?\s*원\s*당\s*([\d,.]+)\s*(?:하나머니|포인트리|마이신한포인트|포인트|P|점)")
@@ -625,6 +627,9 @@ def build_rates(card: dict, db_card: dict) -> tuple[list[dict], list[str]]:
             skipped.append(f"{label}(실적 구간 또는 통합 한도는 배분 계산 필요)")
             continue
         proof = proof_text(benefit)
+        if UNSTATED_TERMS.search(proof):
+            skipped.append(f"{label}(실적·한도가 '상품설명서 기준'으로만 적힘 — 무실적·무한도로 옮기지 않음)")
+            continue
         annual = annual_limit(benefit)
         if annual:
             skipped.append(f"{label}({annual} — 월 혜택 아님)")
