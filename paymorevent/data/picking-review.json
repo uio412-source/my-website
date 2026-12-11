@@ -5479,6 +5479,26 @@
           ]
         }
       ]
+    },
+    "nh-90000378": {
+      "rewardRates": [
+        {
+          "label": "전가맹점 적립(건당 1만원 이상)",
+          "spendUnit": 100,
+          "rewardUnits": 0.1,
+          "rewardUnit": "원",
+          "unitValue": 1,
+          "minimumSpend": 0,
+          "monthlyCapValue": null,
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000378&WRS_TUP_C=M21015",
+          "note": "공식 페이지(2026-12-11): 건당 승인금액 1만원↑ 0.1%, 10만원↑ 0.3%, 100만원↑ 0.5%. 계산기는 건당 금액을 모르므로 일반 결제 구간 0.1%로 계산. 에코머니 제휴가맹점 '최대 5%'는 가맹점마다 달라 요율로 넣지 않음.",
+          "verified": true
+        }
+      ],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "전가맹점 적립은 건당 금액 구간(1만원↑0.1%·10만원↑0.3%·100만원↑0.5%)이라 일반 결제 기준 0.1%로 계산합니다. 에코머니 제휴가맹점 최대 5%와 농협몰 6차산업 10% 할인은 가맹점·상품 한정이라 피킹률에 넣지 않았습니다."
     }
   },
   "reviewedAt": "2026-12-10",
