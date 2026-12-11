@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T17:08:52+09:00",
+  "generatedAt": "2026-12-11T17:19:15+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -723,6 +723,22 @@
             "newIssues": 0,
             "note": "A2·A4·A8·A9·A10·A11·A15·A16·C1·C2 0건, A3 44건 그대로, B1 166→158, 피킹률 1397→1405장"
           }
+        },
+        {
+          "at": "2026-12-11",
+          "kind": "card-db",
+          "what": "하나멤버스 1Q 카드 ALL in(hana-4985): 규칙이 비어 있던 손 검수 배분 계획을 지우고 드라이브 상품설명서 기준 자동 변환 계획 반영(영역별 1만/2만, 생활 5대 통합 1만, 학원·병원 통합 2만, 해외 1만, 관리비 5천)",
+          "picking": {
+            "cards": 1,
+            "changed": {
+              "hana-4985": [
+                null,
+                4.032
+              ]
+            },
+            "newProblems": 0,
+            "B1": "158→157"
+          }
         }
       ],
       "openIssues": 36
@@ -1425,10 +1441,10 @@
       "updatedAt": null,
       "lock": null,
       "lastMergedPR": {
-        "number": 888,
-        "title": "마일 수만 적힌 마일리지 줄 변환·최소 결제를 한도로 읽던 문제 수정",
-        "mergedAt": "2026-12-11T07:54:14Z",
-        "mergedAtKST": "2026-12-11 16:54"
+        "number": 889,
+        "title": "feat(cards): 적립 단위 표기(N원당 M하나머니·포인트)를 비율로 계산",
+        "mergedAt": "2026-12-11T08:10:21Z",
+        "mergedAtKST": "2026-12-11 17:10"
       },
       "runs": [],
       "openIssues": 0
@@ -1447,7 +1463,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 201.6,
+      "ageHours": 201.8,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -1594,6 +1610,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 889,
+      "title": "feat(cards): 적립 단위 표기(N원당 M하나머니·포인트)를 비율로 계산",
+      "agent": "기타",
+      "branch": "claude/per-unit-points",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T08:10:21Z",
+      "mergedAtKST": "2026-12-11 17:10",
+      "createdAt": "2026-12-11T08:09:07Z",
+      "createdAtKST": "2026-12-11 17:09",
+      "area": "9파일 · docs/ 3 · data/ 2 · tools/data 2 외 2곳",
+      "files": 9,
+      "url": "https://github.com/uio412-source/my-website/pull/889"
+    },
     {
       "number": 888,
       "title": "마일 수만 적힌 마일리지 줄 변환·최소 결제를 한도로 읽던 문제 수정",
@@ -2125,20 +2155,6 @@
       "area": "7파일 · assets/ 2 · data/ 2 · docs/ 2 외 1곳",
       "files": 7,
       "url": "https://github.com/uio412-source/my-website/pull/850"
-    },
-    {
-      "number": 849,
-      "title": "cards: 화면 정리 — 금액 쉼표 표시, 데이터 수집 현황 접기, Travel 설명",
-      "agent": "Claude",
-      "branch": "ai/claude/cards-ui-cleanup",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T01:51:31Z",
-      "mergedAtKST": "2026-12-11 10:51",
-      "createdAt": "2026-12-11T01:48:43Z",
-      "createdAtKST": "2026-12-11 10:48",
-      "area": "7파일 · paymorevent/ 3 · data/ 2 · docs/ 2",
-      "files": 7,
-      "url": "https://github.com/uio412-source/my-website/pull/849"
     }
   ],
   "queue": {

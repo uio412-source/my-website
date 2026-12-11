@@ -3,7 +3,7 @@
 > `python3 tools/data/picking_audit.py --md docs/picking-audit.md`가 만든 검사 결과입니다. 손으로 고치지 말고 다시 생성하세요.
 > 화면과 같은 순서(`catalog-snapshot.json` → `verified-card-rules.json.gz` → `terms-rules.json.gz` → `picking-review.json`)로 계산하고, `pickingOptions()`(lib/catalog-model.ts)를 그대로 옮겨 쓴 사본입니다.
 
-- 검사일 2026-12-11 17:07 · 카드 1,579장 · 요율 모델 있음 483장 · 피킹률 계산됨 1,405장 · 상품설명서 정리본 1,553장 · 요율 확인 대기(rewardCoveragePending) 83장
+- 검사일 2026-12-11 17:19 · 카드 1,579장 · 요율 모델 있음 483장 · 피킹률 계산됨 1,406장 · 상품설명서 정리본 1,553장 · 요율 확인 대기(rewardCoveragePending) 82장
 
 ## A1 수수료 면제를 요율에 더한 카드(가정과 원문 확인) — 6건
 
@@ -286,7 +286,7 @@
 
 없음.
 
-## B1 상품설명서 정리본은 있는데 피킹률이 비는 카드 — 158건
+## B1 상품설명서 정리본은 있는데 피킹률이 비는 카드 — 157건
 
 - BC 후불하이패스카드_SIM타입 (`bc-103132`) {"issuer": "BC 바로카드", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
 - BC 후불하이패스카드_카드형 (`bc-103183`) {"issuer": "BC 바로카드", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
@@ -348,7 +348,7 @@
 - 디지로카 Golf (`lotte-P15608-A15608`) {"issuer": "롯데카드", "termBenefits": 3, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
 - 롯데 국민행복 체크카드 (`lotte-C10991-A10991`) {"issuer": "롯데카드", "termBenefits": 2, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
 - 롯데 국민행복카드 (`lotte-P10989-A10989`) {"issuer": "롯데카드", "termBenefits": 2, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
-- … 외 98건 (--detail 로 전체 표)
+- … 외 97건 (--detail 로 전체 표)
 
 ## B2 정리본 혜택 표가 카드 DB보다 자세한 카드 — 720건
 
