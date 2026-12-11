@@ -5479,6 +5479,871 @@
           ]
         }
       ]
+    },
+    "nh-90000319": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "A형 전월 30만원 · 통합 할인한도 5,000원",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "happy",
+              "cap": 5000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-medical",
+              "label": "병·의원·조산원·산후조리원 5%",
+              "ratePercent": 5,
+              "monthlyCap": 20000,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "월 2회, 월 최대 2만원. 정부지원금 제외. 병·의원 이용은 전월실적에서 제외.",
+              "spendExcluded": true
+            },
+            {
+              "id": "2-online",
+              "label": "지정 온라인쇼핑몰 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "월 2회, 건당 3만원 이상. G마켓·옥션·11번가·쿠팡·롯데홈쇼핑·티몬·보리보리.",
+              "spendExcluded": false
+            },
+            {
+              "id": "3-coffee",
+              "label": "스타벅스·커피빈·카페베네 20%",
+              "ratePercent": 20,
+              "monthlyCap": null,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "월 4회, 건당 1만원 이상. 백화점·대형마트 입점 점포 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "4-transit",
+              "label": "시내버스·지하철 5%",
+              "ratePercent": 5,
+              "monthlyCap": 1500,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "월 1,500원 한도.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+          "notes": [
+            "A·B형 할인은 전월실적 30만원 구간 통합 월 할인한도 5,000원 안에서만 받습니다(원문 표: 30만 5천·50만 1만·100만 2만·200만 3만원).",
+            "B형(육아·교육 5%)도 같은 통합 한도라 최대치는 A형과 같습니다."
+          ]
+        },
+        {
+          "label": "A형 전월 50만원 · 통합 할인한도 10,000원",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "happy",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-medical",
+              "label": "병·의원·조산원·산후조리원 5%",
+              "ratePercent": 5,
+              "monthlyCap": 20000,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "월 2회, 월 최대 2만원. 정부지원금 제외. 병·의원 이용은 전월실적에서 제외.",
+              "spendExcluded": true
+            },
+            {
+              "id": "2-online",
+              "label": "지정 온라인쇼핑몰 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "월 2회, 건당 3만원 이상. G마켓·옥션·11번가·쿠팡·롯데홈쇼핑·티몬·보리보리.",
+              "spendExcluded": false
+            },
+            {
+              "id": "3-coffee",
+              "label": "스타벅스·커피빈·카페베네 20%",
+              "ratePercent": 20,
+              "monthlyCap": null,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "월 4회, 건당 1만원 이상. 백화점·대형마트 입점 점포 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "4-transit",
+              "label": "시내버스·지하철 5%",
+              "ratePercent": 5,
+              "monthlyCap": 1500,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "월 1,500원 한도.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+          "notes": [
+            "A·B형 할인은 전월실적 50만원 구간 통합 월 할인한도 10,000원 안에서만 받습니다(원문 표: 30만 5천·50만 1만·100만 2만·200만 3만원).",
+            "B형(육아·교육 5%)도 같은 통합 한도라 최대치는 A형과 같습니다."
+          ]
+        },
+        {
+          "label": "A형 전월 100만원 · 통합 할인한도 20,000원",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "happy",
+              "cap": 20000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-medical",
+              "label": "병·의원·조산원·산후조리원 5%",
+              "ratePercent": 5,
+              "monthlyCap": 20000,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "월 2회, 월 최대 2만원. 정부지원금 제외. 병·의원 이용은 전월실적에서 제외.",
+              "spendExcluded": true
+            },
+            {
+              "id": "2-online",
+              "label": "지정 온라인쇼핑몰 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "월 2회, 건당 3만원 이상. G마켓·옥션·11번가·쿠팡·롯데홈쇼핑·티몬·보리보리.",
+              "spendExcluded": false
+            },
+            {
+              "id": "3-coffee",
+              "label": "스타벅스·커피빈·카페베네 20%",
+              "ratePercent": 20,
+              "monthlyCap": null,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "월 4회, 건당 1만원 이상. 백화점·대형마트 입점 점포 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "4-transit",
+              "label": "시내버스·지하철 5%",
+              "ratePercent": 5,
+              "monthlyCap": 1500,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "월 1,500원 한도.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+          "notes": [
+            "A·B형 할인은 전월실적 100만원 구간 통합 월 할인한도 20,000원 안에서만 받습니다(원문 표: 30만 5천·50만 1만·100만 2만·200만 3만원).",
+            "B형(육아·교육 5%)도 같은 통합 한도라 최대치는 A형과 같습니다."
+          ]
+        },
+        {
+          "label": "A형 전월 200만원 · 통합 할인한도 30,000원",
+          "minimumSpend": 2000000,
+          "budget": 2000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "happy",
+              "cap": 30000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-medical",
+              "label": "병·의원·조산원·산후조리원 5%",
+              "ratePercent": 5,
+              "monthlyCap": 20000,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "월 2회, 월 최대 2만원. 정부지원금 제외. 병·의원 이용은 전월실적에서 제외.",
+              "spendExcluded": true
+            },
+            {
+              "id": "2-online",
+              "label": "지정 온라인쇼핑몰 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "월 2회, 건당 3만원 이상. G마켓·옥션·11번가·쿠팡·롯데홈쇼핑·티몬·보리보리.",
+              "spendExcluded": false
+            },
+            {
+              "id": "3-coffee",
+              "label": "스타벅스·커피빈·카페베네 20%",
+              "ratePercent": 20,
+              "monthlyCap": null,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "월 4회, 건당 1만원 이상. 백화점·대형마트 입점 점포 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "4-transit",
+              "label": "시내버스·지하철 5%",
+              "ratePercent": 5,
+              "monthlyCap": 1500,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "월 1,500원 한도.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+          "notes": [
+            "A·B형 할인은 전월실적 200만원 구간 통합 월 할인한도 30,000원 안에서만 받습니다(원문 표: 30만 5천·50만 1만·100만 2만·200만 3만원).",
+            "B형(육아·교육 5%)도 같은 통합 한도라 최대치는 A형과 같습니다."
+          ]
+        },
+        {
+          "label": "C형 전월 20만원 · 에코머니 적립",
+          "minimumSpend": 200000,
+          "budget": 200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "transit",
+              "cap": 5000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-base",
+              "label": "국내 기본 적립 0.2%",
+              "ratePercent": 0.2,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "후불교통·무이자할부·제세공과금·APT관리비·대학등록금·정부지원금 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "2-medical",
+              "label": "의료 추가 적립 1%",
+              "ratePercent": 1,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "업종별 월 5천점(의료·육아 합산 1만점). 병·의원 이용은 전월실적에서 제외.",
+              "spendExcluded": true
+            },
+            {
+              "id": "3-transit",
+              "label": "시내버스·지하철 10%",
+              "ratePercent": 10,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "transit"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "월 이용 1만원 이상일 때. 대중교통 통합 적립 월 5,000점.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+          "notes": [
+            "에코머니 1점 = 1원으로 계산합니다. KTX·고속버스 5%(일 1회·월 2회)는 넣지 않았습니다."
+          ]
+        },
+        {
+          "label": "C형 전월 100만원 · 에코머니 적립",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "transit",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-base",
+              "label": "국내 기본 적립 0.6%",
+              "ratePercent": 0.6,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "후불교통·무이자할부·제세공과금·APT관리비·대학등록금·정부지원금 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "2-medical",
+              "label": "의료 추가 적립 3%",
+              "ratePercent": 3,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "업종별 월 5천점(의료·육아 합산 1만점). 병·의원 이용은 전월실적에서 제외.",
+              "spendExcluded": true
+            },
+            {
+              "id": "3-transit",
+              "label": "시내버스·지하철 20%",
+              "ratePercent": 20,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "transit"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+              "note": "월 이용 1만원 이상일 때. 대중교통 통합 적립 월 10,000점.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000319&WRS_TUP_C=176222",
+          "notes": [
+            "에코머니 1점 = 1원으로 계산합니다. KTX·고속버스 5%(일 1회·월 2회)는 넣지 않았습니다."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "국민행복카드 A형 할인은 전월실적 구간별 통합 월 할인한도(5천·1만·2만·3만원), C형 에코머니 적립은 구간별 적립률과 대중교통·의료 한도로 계산합니다. 혜택별 한도만 더해 통합 한도를 넘던 계산을 고쳤습니다(2026-12-11 원문 대조)."
+    },
+    "ibk-755999": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "A형 전월 30만원 · 통합 할인한도 5,000원",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "happy",
+              "cap": 5000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-medical",
+              "label": "병·의원·조산원·산후조리원 5%",
+              "ratePercent": 5,
+              "monthlyCap": 20000,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "월 2회, 월 최대 2만원. 정부지원금 제외. 병·의원 이용은 전월실적에서 제외.",
+              "spendExcluded": true
+            },
+            {
+              "id": "2-online",
+              "label": "지정 온라인쇼핑몰 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "월 2회, 건당 3만원 이상. G마켓·옥션·11번가·쿠팡·티몬·위메프·보리보리. 상품권 구매 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "3-coffee",
+              "label": "스타벅스·커피빈·카페베네 20%",
+              "ratePercent": 20,
+              "monthlyCap": null,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "월 4회, 건당 1만원 이상. 백화점·대형마트 입점 점포 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "4-transit",
+              "label": "시내버스·지하철 5%",
+              "ratePercent": 5,
+              "monthlyCap": 1500,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "월 1,500원 한도.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+          "notes": [
+            "A·B형 할인은 전월실적 30만원 구간 통합 월 할인한도 5,000원 안에서만 받습니다(원문 표: 30만 5천·50만 1만·100만 2만·200만 3만원).",
+            "B형(육아·교육 5%)도 같은 통합 한도라 최대치는 A형과 같습니다."
+          ]
+        },
+        {
+          "label": "A형 전월 50만원 · 통합 할인한도 10,000원",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "happy",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-medical",
+              "label": "병·의원·조산원·산후조리원 5%",
+              "ratePercent": 5,
+              "monthlyCap": 20000,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "월 2회, 월 최대 2만원. 정부지원금 제외. 병·의원 이용은 전월실적에서 제외.",
+              "spendExcluded": true
+            },
+            {
+              "id": "2-online",
+              "label": "지정 온라인쇼핑몰 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "월 2회, 건당 3만원 이상. G마켓·옥션·11번가·쿠팡·티몬·위메프·보리보리. 상품권 구매 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "3-coffee",
+              "label": "스타벅스·커피빈·카페베네 20%",
+              "ratePercent": 20,
+              "monthlyCap": null,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "월 4회, 건당 1만원 이상. 백화점·대형마트 입점 점포 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "4-transit",
+              "label": "시내버스·지하철 5%",
+              "ratePercent": 5,
+              "monthlyCap": 1500,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "월 1,500원 한도.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+          "notes": [
+            "A·B형 할인은 전월실적 50만원 구간 통합 월 할인한도 10,000원 안에서만 받습니다(원문 표: 30만 5천·50만 1만·100만 2만·200만 3만원).",
+            "B형(육아·교육 5%)도 같은 통합 한도라 최대치는 A형과 같습니다."
+          ]
+        },
+        {
+          "label": "A형 전월 100만원 · 통합 할인한도 20,000원",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "happy",
+              "cap": 20000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-medical",
+              "label": "병·의원·조산원·산후조리원 5%",
+              "ratePercent": 5,
+              "monthlyCap": 20000,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "월 2회, 월 최대 2만원. 정부지원금 제외. 병·의원 이용은 전월실적에서 제외.",
+              "spendExcluded": true
+            },
+            {
+              "id": "2-online",
+              "label": "지정 온라인쇼핑몰 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "월 2회, 건당 3만원 이상. G마켓·옥션·11번가·쿠팡·티몬·위메프·보리보리. 상품권 구매 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "3-coffee",
+              "label": "스타벅스·커피빈·카페베네 20%",
+              "ratePercent": 20,
+              "monthlyCap": null,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "월 4회, 건당 1만원 이상. 백화점·대형마트 입점 점포 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "4-transit",
+              "label": "시내버스·지하철 5%",
+              "ratePercent": 5,
+              "monthlyCap": 1500,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "월 1,500원 한도.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+          "notes": [
+            "A·B형 할인은 전월실적 100만원 구간 통합 월 할인한도 20,000원 안에서만 받습니다(원문 표: 30만 5천·50만 1만·100만 2만·200만 3만원).",
+            "B형(육아·교육 5%)도 같은 통합 한도라 최대치는 A형과 같습니다."
+          ]
+        },
+        {
+          "label": "A형 전월 200만원 · 통합 할인한도 30,000원",
+          "minimumSpend": 2000000,
+          "budget": 2000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "happy",
+              "cap": 30000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-medical",
+              "label": "병·의원·조산원·산후조리원 5%",
+              "ratePercent": 5,
+              "monthlyCap": 20000,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "월 2회, 월 최대 2만원. 정부지원금 제외. 병·의원 이용은 전월실적에서 제외.",
+              "spendExcluded": true
+            },
+            {
+              "id": "2-online",
+              "label": "지정 온라인쇼핑몰 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "월 2회, 건당 3만원 이상. G마켓·옥션·11번가·쿠팡·티몬·위메프·보리보리. 상품권 구매 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "3-coffee",
+              "label": "스타벅스·커피빈·카페베네 20%",
+              "ratePercent": 20,
+              "monthlyCap": null,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "월 4회, 건당 1만원 이상. 백화점·대형마트 입점 점포 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "4-transit",
+              "label": "시내버스·지하철 5%",
+              "ratePercent": 5,
+              "monthlyCap": 1500,
+              "groupIds": [
+                "happy"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "월 1,500원 한도.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+          "notes": [
+            "A·B형 할인은 전월실적 200만원 구간 통합 월 할인한도 30,000원 안에서만 받습니다(원문 표: 30만 5천·50만 1만·100만 2만·200만 3만원).",
+            "B형(육아·교육 5%)도 같은 통합 한도라 최대치는 A형과 같습니다."
+          ]
+        },
+        {
+          "label": "C형 전월 20만원 · 에코머니 적립",
+          "minimumSpend": 200000,
+          "budget": 200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "transit",
+              "cap": 5000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-base",
+              "label": "국내 기본 적립 0.2%",
+              "ratePercent": 0.2,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "후불교통·무이자할부·제세공과금·APT관리비·대학등록금·정부지원금 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "2-medical",
+              "label": "의료 추가 적립 1%",
+              "ratePercent": 1,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "업종별 월 5천점(의료·육아 합산 1만점). 병·의원 이용은 전월실적에서 제외.",
+              "spendExcluded": true
+            },
+            {
+              "id": "3-transit",
+              "label": "시내버스·지하철 10%",
+              "ratePercent": 10,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "transit"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "월 이용 1만원 이상일 때. 대중교통 통합 적립 월 5,000점.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+          "notes": [
+            "에코머니 1점 = 1원으로 계산합니다. KTX·고속버스 5%(일 1회·월 2회)는 넣지 않았습니다."
+          ]
+        },
+        {
+          "label": "C형 전월 100만원 · 에코머니 적립",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "transit",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-base",
+              "label": "국내 기본 적립 0.6%",
+              "ratePercent": 0.6,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "후불교통·무이자할부·제세공과금·APT관리비·대학등록금·정부지원금 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "2-medical",
+              "label": "의료 추가 적립 3%",
+              "ratePercent": 3,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "업종별 월 5천점(의료·육아 합산 1만점). 병·의원 이용은 전월실적에서 제외.",
+              "spendExcluded": true
+            },
+            {
+              "id": "3-transit",
+              "label": "시내버스·지하철 20%",
+              "ratePercent": 20,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "transit"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+              "note": "월 이용 1만원 이상일 때. 대중교통 통합 적립 월 10,000점.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=755999&mbkNo=003",
+          "notes": [
+            "에코머니 1점 = 1원으로 계산합니다. KTX·고속버스 5%(일 1회·월 2회)는 넣지 않았습니다."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "국민행복카드 A형 할인은 전월실적 구간별 통합 월 할인한도(5천·1만·2만·3만원), C형 에코머니 적립은 구간별 적립률과 대중교통·의료 한도로 계산합니다. 혜택별 한도만 더해 통합 한도를 넘던 계산을 고쳤습니다(2026-12-11 원문 대조)."
+    },
+    "kb-04451": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 30만원 · 병원·약국 선택",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-medical",
+              "label": "병원·약국 5%(골든초이스 선택)",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04451&mainCC=a",
+              "note": "전월 30만원 이상 월 10,000원, 일 1만원 한도. 주유·대형마트와 택1. 할인받은 이용분은 전월실적에서 제외.",
+              "spendExcluded": true
+            },
+            {
+              "id": "2-basic6",
+              "label": "6대 영역 2%(연금 우대계좌 결제)",
+              "ratePercent": 2,
+              "monthlyCap": 24000,
+              "groupIds": [],
+              "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04451&mainCC=a",
+              "note": "골프·헬스·여행·홈쇼핑·대중교통·통신 영역별 월 20만원 이용분까지(영역당 4천원). 우대계좌가 아니면 1%. 전월 30만원 이상.",
+              "spendExcluded": false
+            },
+            {
+              "id": "3-overseas",
+              "label": "해외 가맹점 2% 캐시백",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04451&mainCC=a",
+              "note": "전월 30만원 이상, 월 1만원 한도.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04451&mainCC=a",
+          "notes": [
+            "원문(KB국민카드 상품 페이지)의 구간별 한도를 그대로 옮겼습니다. 기본 적립은 원문에 따로 없습니다."
+          ]
+        },
+        {
+          "label": "전월 60만원 · 병원·약국 선택",
+          "minimumSpend": 600000,
+          "budget": 600000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-medical",
+              "label": "병원·약국 5%(골든초이스 선택)",
+              "ratePercent": 5,
+              "monthlyCap": 20000,
+              "groupIds": [],
+              "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04451&mainCC=a",
+              "note": "전월 60만원 이상 월 20,000원, 일 1만원 한도. 주유·대형마트와 택1. 할인받은 이용분은 전월실적에서 제외.",
+              "spendExcluded": true
+            },
+            {
+              "id": "2-basic6",
+              "label": "6대 영역 2%(연금 우대계좌 결제)",
+              "ratePercent": 2,
+              "monthlyCap": 24000,
+              "groupIds": [],
+              "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04451&mainCC=a",
+              "note": "골프·헬스·여행·홈쇼핑·대중교통·통신 영역별 월 20만원 이용분까지(영역당 4천원). 우대계좌가 아니면 1%. 전월 30만원 이상.",
+              "spendExcluded": false
+            },
+            {
+              "id": "3-overseas",
+              "label": "해외 가맹점 2% 캐시백",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04451&mainCC=a",
+              "note": "전월 30만원 이상, 월 1만원 한도.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04451&mainCC=a",
+          "notes": [
+            "원문(KB국민카드 상품 페이지)의 구간별 한도를 그대로 옮겼습니다. 기본 적립은 원문에 따로 없습니다."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardCoverageNote": "병원·약국 5%(30만 1만·60만 2만원), 6대 영역 2%(영역별 20만원), 해외 2%(월 1만원)를 전월 30만원 조건과 함께 계산합니다(2026-12-11 원문 대조)."
     }
   },
   "reviewedAt": "2026-12-10",
