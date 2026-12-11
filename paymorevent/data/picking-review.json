@@ -1,5 +1,588 @@
 {
   "cardOverrides": {
+    "lotte-P13846-A13846": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 75만원 · 생활 5% 4개 영역",
+          "minimumSpend": 750000,
+          "budget": 750000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-fuel",
+              "label": "주유 5%",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13846-A13846",
+              "note": "월 1만원."
+            },
+            {
+              "id": "2-ins",
+              "label": "보험료 5%",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13846-A13846",
+              "note": "월 1만원."
+            },
+            {
+              "id": "3-tel",
+              "label": "이동통신 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13846-A13846",
+              "note": "월 5천원."
+            },
+            {
+              "id": "4-med",
+              "label": "병원·약국 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13846-A13846",
+              "note": "월 5천원."
+            }
+          ],
+          "sourceUrl": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13846-A13846",
+          "notes": [
+            "자동차보험료 3만원은 연 1회 정액, 신규 발급 5%는 이벤트라 계산에서 뺌.",
+            "전월 75만원 미만 0.5%는 구간 기준을 원문에서 따로 확인하지 못해 넣지 않음."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "LOCA 100 Life는 전월 75만원 이상일 때 주유·보험료 5%(각 월 1만원), 이동통신·병원·약국 5%(각 월 5천원)를 줍니다. 신규 발급 5%(이벤트)를 한도 없이 보던 값을 고쳤습니다(2026-12-11 원문 대조)."
+    },
+    "samsung-aap1544": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 30만원 · 일상팩",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-npay",
+              "label": "네이버페이 온라인 10%",
+              "ratePercent": 10,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1544",
+              "note": "월 5천P."
+            },
+            {
+              "id": "2-daily",
+              "label": "커피·편의점·배달 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1544",
+              "note": "통합 월 5천P."
+            },
+            {
+              "id": "3-base",
+              "label": "기본 0.5%",
+              "ratePercent": 0.5,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1544",
+              "note": "기본 0.5%는 국내외 전 가맹점, 한도 없음. 다른 혜택과 중복 안 됨.",
+              "maxSpend": 300000
+            }
+          ],
+          "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1544",
+          "notes": [
+            "1P=1원."
+          ]
+        },
+        {
+          "label": "전월 30만원 · 온라인팩",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-npay",
+              "label": "네이버페이 온라인 10%",
+              "ratePercent": 10,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1544",
+              "note": "월 1만P."
+            },
+            {
+              "id": "3-base",
+              "label": "기본 0.5%",
+              "ratePercent": 0.5,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1544",
+              "note": "기본 0.5%는 국내외 전 가맹점, 한도 없음. 다른 혜택과 중복 안 됨.",
+              "maxSpend": 300000
+            }
+          ],
+          "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1544",
+          "notes": [
+            "7만원 이상 이용 시 3천P(월 1회)는 정액이라 계산에서 뺌.",
+            "1P=1원."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "네이버페이 taptap은 전월 30만원 이상일 때 일상팩(네이버페이 온라인 10% 월 5천P, 커피·편의점·배달 5% 월 5천P) 또는 온라인팩(네이버페이 10% 월 1만P) 중 하나를 고르고, 기본 0.5%는 한도 없이 붙습니다(2026-12-11 원문 대조)."
+    },
+    "samsung-aap1668": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 30만원 · 자동납부 2건 이상 · 쇼핑 7,000원",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shop",
+              "cap": 7000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-online",
+              "label": "온라인쇼핑 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shop"
+              ],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1668",
+              "note": "할인점몰·오픈마켓·면세점·홈쇼핑·마켓컬리. 통합 월 한도 안에서."
+            },
+            {
+              "id": "2-offline",
+              "label": "오프라인쇼핑 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shop"
+              ],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1668",
+              "note": "할인점·백화점·프리미엄 아울렛·면세점·슈퍼마켓. 통합 월 한도 안에서."
+            },
+            {
+              "id": "3-overseas",
+              "label": "해외 1.5%",
+              "ratePercent": 1.5,
+              "monthlyCap": 500000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1668",
+              "note": "전월 실적 무관, 할인한도 월 50만원.",
+              "maxSpend": 300000
+            }
+          ],
+          "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1668",
+          "notes": [
+            "통합 한도는 전월 생활요금(아파트 관리비·통신·렌탈) 자동납부 0건 5천·8천·1.2만원, 1건 6천·1만·1.5만원, 2건 이상 7천·1.3만·2만원. 2건 이상 기준으로 계산.",
+            "스트리밍 3천원(월 1회)은 정액이라 계산에서 뺌."
+          ]
+        },
+        {
+          "label": "전월 60만원 · 자동납부 2건 이상 · 쇼핑 13,000원",
+          "minimumSpend": 600000,
+          "budget": 600000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shop",
+              "cap": 13000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-online",
+              "label": "온라인쇼핑 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shop"
+              ],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1668",
+              "note": "할인점몰·오픈마켓·면세점·홈쇼핑·마켓컬리. 통합 월 한도 안에서."
+            },
+            {
+              "id": "2-offline",
+              "label": "오프라인쇼핑 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shop"
+              ],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1668",
+              "note": "할인점·백화점·프리미엄 아울렛·면세점·슈퍼마켓. 통합 월 한도 안에서."
+            },
+            {
+              "id": "3-overseas",
+              "label": "해외 1.5%",
+              "ratePercent": 1.5,
+              "monthlyCap": 500000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1668",
+              "note": "전월 실적 무관, 할인한도 월 50만원.",
+              "maxSpend": 600000
+            }
+          ],
+          "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1668",
+          "notes": [
+            "통합 한도는 전월 생활요금(아파트 관리비·통신·렌탈) 자동납부 0건 5천·8천·1.2만원, 1건 6천·1만·1.5만원, 2건 이상 7천·1.3만·2만원. 2건 이상 기준으로 계산.",
+            "스트리밍 3천원(월 1회)은 정액이라 계산에서 뺌."
+          ]
+        },
+        {
+          "label": "전월 90만원 · 자동납부 2건 이상 · 쇼핑 20,000원",
+          "minimumSpend": 900000,
+          "budget": 900000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "shop",
+              "cap": 20000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-online",
+              "label": "온라인쇼핑 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shop"
+              ],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1668",
+              "note": "할인점몰·오픈마켓·면세점·홈쇼핑·마켓컬리. 통합 월 한도 안에서."
+            },
+            {
+              "id": "2-offline",
+              "label": "오프라인쇼핑 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "shop"
+              ],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1668",
+              "note": "할인점·백화점·프리미엄 아울렛·면세점·슈퍼마켓. 통합 월 한도 안에서."
+            },
+            {
+              "id": "3-overseas",
+              "label": "해외 1.5%",
+              "ratePercent": 1.5,
+              "monthlyCap": 500000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1668",
+              "note": "전월 실적 무관, 할인한도 월 50만원.",
+              "maxSpend": 900000
+            }
+          ],
+          "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1668",
+          "notes": [
+            "통합 한도는 전월 생활요금(아파트 관리비·통신·렌탈) 자동납부 0건 5천·8천·1.2만원, 1건 6천·1만·1.5만원, 2건 이상 7천·1.3만·2만원. 2건 이상 기준으로 계산.",
+            "스트리밍 3천원(월 1회)은 정액이라 계산에서 뺌."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "taptap SHOPPING은 온라인·오프라인 쇼핑 5%가 전월 30·60·90만원 구간과 생활요금 자동납부 건수에 따라 통합 월 5천~2만원 한도 안에서, 해외 1.5%는 전월 실적과 상관없이 제공됩니다. 자동납부 2건 이상(최대 한도)으로 계산했습니다(2026-12-11 원문 대조)."
+    },
+    "samsung-aap1748": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 40만원 · NS 12,000원·생활 6,000원",
+          "minimumSpend": 400000,
+          "budget": 400000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 6000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-ns",
+              "label": "NS홈쇼핑 10%",
+              "ratePercent": 10,
+              "monthlyCap": 12000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1748",
+              "note": "공식 홈페이지·앱·ARS 결제만."
+            },
+            {
+              "id": "2-life",
+              "label": "주유·커피·제과·편의점·다이소 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1748",
+              "note": "오프라인 결제만(스타벅스 사이렌오더 포함). LPG 제외. 통합 월 한도 안에서."
+            }
+          ],
+          "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1748",
+          "notes": [
+            "생활요금 자동납부 건당 1천원(월 3회)은 정액이라 계산에서 뺌."
+          ]
+        },
+        {
+          "label": "전월 80만원 · NS 18,000원·생활 8,000원",
+          "minimumSpend": 800000,
+          "budget": 800000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 8000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-ns",
+              "label": "NS홈쇼핑 10%",
+              "ratePercent": 10,
+              "monthlyCap": 18000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1748",
+              "note": "공식 홈페이지·앱·ARS 결제만."
+            },
+            {
+              "id": "2-life",
+              "label": "주유·커피·제과·편의점·다이소 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1748",
+              "note": "오프라인 결제만(스타벅스 사이렌오더 포함). LPG 제외. 통합 월 한도 안에서."
+            }
+          ],
+          "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1748",
+          "notes": [
+            "생활요금 자동납부 건당 1천원(월 3회)은 정액이라 계산에서 뺌."
+          ]
+        },
+        {
+          "label": "전월 120만원 · NS 25,000원·생활 12,000원",
+          "minimumSpend": 1200000,
+          "budget": 1200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 12000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-ns",
+              "label": "NS홈쇼핑 10%",
+              "ratePercent": 10,
+              "monthlyCap": 25000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1748",
+              "note": "공식 홈페이지·앱·ARS 결제만."
+            },
+            {
+              "id": "2-life",
+              "label": "주유·커피·제과·편의점·다이소 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1748",
+              "note": "오프라인 결제만(스타벅스 사이렌오더 포함). LPG 제외. 통합 월 한도 안에서."
+            }
+          ],
+          "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1748",
+          "notes": [
+            "생활요금 자동납부 건당 1천원(월 3회)은 정액이라 계산에서 뺌."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "NS홈쇼핑 삼성카드는 전월 40·80·120만원 구간별로 NS홈쇼핑 10%(월 1.2만·1.8만·2.5만원)와 주유·커피·제과·편의점·다이소 5%(통합 월 6천·8천·1.2만원)를 줍니다. 생활편의 5%가 빠져 있던 값을 고쳤습니다(2026-12-11 원문 대조)."
+    },
+    "woori-500102": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 50만원 · 특별적립",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "sp1",
+              "cap": 120000
+            },
+            {
+              "id": "sp2",
+              "cap": 30000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-fashion",
+              "label": "패션 5%",
+              "ratePercent": 5,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "sp1"
+              ],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500102",
+              "note": "29CM·무신사·W컨셉 공식 온라인."
+            },
+            {
+              "id": "2-luxury",
+              "label": "럭셔리 5%",
+              "ratePercent": 5,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "sp1"
+              ],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500102",
+              "note": "백화점·프리미엄 아울렛·스타필드 오프라인."
+            },
+            {
+              "id": "3-mall",
+              "label": "온라인몰 5%",
+              "ratePercent": 5,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "sp1"
+              ],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500102",
+              "note": "쿠팡·11번가·SSG.COM·컬리·오늘의집 공식 온라인."
+            },
+            {
+              "id": "4-life",
+              "label": "라이프 3%",
+              "ratePercent": 3,
+              "monthlyCap": 30000,
+              "groupIds": [
+                "sp1"
+              ],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500102",
+              "note": "편의점·올리브영·다이소, 건당 1만원 이상."
+            },
+            {
+              "id": "5-easypay",
+              "label": "간편결제 3%",
+              "ratePercent": 3,
+              "monthlyCap": 30000,
+              "groupIds": [
+                "sp1"
+              ],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500102",
+              "note": "우리WON페이·네이버페이·카카오페이 온라인, 건당 1만원 이상."
+            },
+            {
+              "id": "6-overseas",
+              "label": "해외 3%",
+              "ratePercent": 3,
+              "monthlyCap": 30000,
+              "groupIds": [
+                "sp1"
+              ],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500102",
+              "note": "해외 가맹점."
+            },
+            {
+              "id": "7-shopmem",
+              "label": "쇼핑 멤버십 30%",
+              "ratePercent": 30,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "sp2"
+              ],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500102",
+              "note": "쿠팡 와우·네이버플러스·컬리멤버스·T우주패스 정기결제."
+            },
+            {
+              "id": "8-ott",
+              "label": "OTT 구독 30%",
+              "ratePercent": 30,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "sp2"
+              ],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500102",
+              "note": "유튜브 프리미엄·넷플릭스·디즈니플러스 정기결제."
+            },
+            {
+              "id": "9-ai",
+              "label": "AI 구독 30%",
+              "ratePercent": 30,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "sp2"
+              ],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500102",
+              "note": "ChatGPT·Grok·Claude 정기결제."
+            },
+            {
+              "id": "10-base",
+              "label": "국내외 기본 1%",
+              "ratePercent": 1,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500102",
+              "note": "전월 실적·한도 없음. 특별적립과 중복 안 되고, 특별 한도를 넘으면 기본 1%.",
+              "maxSpend": 500000
+            }
+          ],
+          "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500102",
+          "notes": [
+            "프리미엄 바우처(연 1회)는 바우처라 계산에서 뺌.",
+            "1포인트=1원."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "THE SHOPPER는 전월 50만원 이상일 때 쇼핑 5%(패션·럭셔리·온라인몰 영역별 월 5만점)와 생활 3%(라이프·간편결제·해외 영역별 월 3만점)를 통합 월 12만점, 멤버십·OTT·AI 구독 30%(영역별 1만점)를 통합 월 3만점까지 주고, 나머지는 기본 1%를 한도 없이 줍니다(2026-12-11 원문 대조)."
+    },
     "shinhan-201811090001": {
       "rewardRates": [],
       "spendingPlans": [
@@ -13408,55 +13991,6 @@
             "moa"
           ],
           "monthlyCap": 10000
-        }
-      }
-    },
-    {
-      "why": "패션·럭셔리·온라인몰 5%와 라이프·간편결제·해외 3%는 '특별적립 통합 한도(월 12만점, 영역별 5만/3만점)'를 함께 씁니다. 50만원 계획에 통합 120,000점(=120,000원) 그룹과 영역별 한도를 넣습니다 — 우리카드 상세 혜택 탭(2026-12-11 원문 대조)",
-      "card": "woori-500102",
-      "plan": "전월 50만원 · 혜택 영역 한도 배분",
-      "groups": [
-        {
-          "id": "shopper",
-          "cap": 120000
-        }
-      ],
-      "rules": {
-        "패션-1": {
-          "groupIds": [
-            "shopper"
-          ],
-          "monthlyCap": 50000
-        },
-        "럭셔리-2": {
-          "groupIds": [
-            "shopper"
-          ],
-          "monthlyCap": 50000
-        },
-        "온라인몰-3": {
-          "groupIds": [
-            "shopper"
-          ],
-          "monthlyCap": 50000
-        },
-        "라이프-4": {
-          "groupIds": [
-            "shopper"
-          ],
-          "monthlyCap": 30000
-        },
-        "간편결제-5": {
-          "groupIds": [
-            "shopper"
-          ],
-          "monthlyCap": 30000
-        },
-        "해외-6": {
-          "groupIds": [
-            "shopper"
-          ],
-          "monthlyCap": 30000
         }
       }
     }
