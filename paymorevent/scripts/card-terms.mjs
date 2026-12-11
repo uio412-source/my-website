@@ -93,6 +93,23 @@ export function termsFor(card, terms, today = koreaDay()) {
   return {...out, minimumSpend: spend, table, cover: Math.round(cover.rate * 100) / 100};
 }
 
+// 카드마다 출처 표시(2026-12-11, HJ 요청): HJ가 드라이브에 모은 상품설명서 원본으로 채운 카드와
+// 원본 없이 카드사 공식 페이지만 읽고 채운 카드를 상세 화면에서 구분합니다(docs/data-update.md 7장 '출처 표시').
+//  - guide: 드라이브 보관 목록(data/guide-archive.json, tools/data/guide_archive.py)에 있거나 정리본 sources에 fileId가 있음
+//  - page : 그 밖의 카드(공식 상품 페이지·공개 상품설명서 링크로 확인)
+// 확인일은 정리본 collectedAt, 없으면 카드 DB verifiedAt입니다.
+export const ARCHIVE_FILE = new URL('../data/guide-archive.json', import.meta.url);
+export function readGuideArchive(file = ARCHIVE_FILE) {
+  if (!existsSync(file)) return new Set();
+  const data = JSON.parse(readFileSync(file, 'utf8'));
+  return new Set(Array.isArray(data?.cards) ? data.cards : []);
+}
+export function dataSource(card, archive = new Set()) {
+  const fromDrive = archive.has(card.id) || (card.terms?.sources ?? []).some(s => s && s.fileId);
+  const checkedAt = card.terms?.collectedAt || card.verifiedAt || null;
+  return {kind: fromDrive ? 'guide' : 'page', checkedAt};
+}
+
 /** cards에 terms를 붙이고 몇 장에 붙였는지 셉니다 */
 export function attachTerms(cards, list) {
   const byId = new Map(list.filter(t => t?.cardId).map(t => [t.cardId, t]));
