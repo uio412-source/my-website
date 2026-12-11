@@ -106,6 +106,36 @@ def proof_text(benefit: dict) -> str:
     return " ".join(str(benefit.get(k) or "") for k in ("limits", "conditions", "place", "label"))
 
 
+# 건당 한도는 한 번만 받는 한도가 아닙니다(2026-12-11 HJ 결정): 전월실적 안에서 결제를 나눠 여러 번 받는다고 보고,
+# 월 n회가 있으면 '건당 한도 × n', 1일 n회만 있으면 '× n × 30일', 월 금액 한도가 있으면 그 금액까지, 둘 다 없으면 한도 없이 계산합니다.
+DAY_LIMIT = re.compile(r"(?:1일|일)\s*(?:최대\s*)?(\d+)\s*회")
+MONTH_AMOUNT = re.compile(r"월\s*(?:최대|한도|통합|합산)?\s*(?:할인|적립|캐시백)?\s*(?:한도)?\s*([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원(?!\s*(?:이상|미만|초과|이용|사용|결제|승인|까지\s*(?:이용|결제|사용)))")
+
+
+def repeat_tx_cap(benefit: dict, per_tx: int) -> tuple[int | None, str, int | None]:
+    """건당 혜택 한도(per_tx)를 한 달 한도로: (월 한도 또는 None, note, 한 달 받는 횟수 또는 None)."""
+    text = " ".join(str(benefit.get(k) or "") for k in ("limits", "conditions"))
+    month = MONTH_LIMIT.search(text)
+    times = int(month.group(1)) if month else None
+    note = ""
+    if times is None:
+        day = DAY_LIMIT.search(text)
+        if day and ANNUAL_TIMES.search(text) is None:
+            times = int(day.group(1)) * 30
+            note = f" · 1일 {day.group(1)}회 × 30일"
+    amount = None
+    for m in MONTH_AMOUNT.finditer(text):
+        value = to_won(m.group(1), m.group(2))
+        if value > 0 and value != per_tx:
+            amount = value if amount is None else min(amount, value)
+    cap = per_tx * times if times else None
+    if amount is not None:
+        cap = amount if cap is None else min(cap, amount)
+    note = (f" · 건당 한도 {per_tx:,}원을 여러 번 받는다고 봄" + (f"(월 {times}회)" if times and not note else note)
+            + (f" · 월 {amount:,}원까지" if amount is not None else ""))
+    return cap, note, times
+
+
 FUEL_VISIT = re.compile(r"(?:1회|회당|건당|매출\s*건당)\s*(?:이용금액|결제금액|승인금액|주유금액|주유매출|이용액|주유)?\s*(?:최대\s*)?([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원")
 
 
@@ -357,13 +387,19 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
         # 정리본이 '건(capScope 건)' 한도로 적어 둔 줄만 바꿉니다: '월' 한도 줄의 '1회 N원까지'는
         # 할인액 한도일 수 있어 그대로 두고, 한도가 아예 없는 줄도 예전처럼 건너뜁니다.
         visit = VISIT_SPEND.search(proof) if benefit.get("capScope") == "건" and cap is not None else None
-        if visit:
-            per_visit = to_won(visit.group(1), visit.group(2))
+        tx_note = ""
+        if benefit.get("capScope") == "건" and cap is not None and not fuel_note:
+            per_tx = cap
+            per_visit = to_won(visit.group(1), visit.group(2)) if visit else 0
             if per_visit > 0:
-                visit_count = times_per_month(benefit) or 1
-                visit_cap = int(round(per_visit * pct / 100)) * visit_count
-                cap = min(cap, visit_cap)
-                benefit = {**benefit, "_spend_limit": per_visit * visit_count, "_visit": (per_visit, visit_count)}
+                per_tx = min(cap, int(round(per_visit * pct / 100)))
+            cap, tx_note, tx_times = repeat_tx_cap(benefit, per_tx)
+            if cap is None and pct > 5:
+                # 5% 초과는 월 한도 근거가 있어야 한도 없이 옮깁니다. 근거가 없으면 예전처럼 1회만 셉니다.
+                cap, tx_note = per_tx, f" · 건당 한도 {per_tx:,}원(월 한도 미확인이라 1회만 계산)"
+            if per_visit > 0 and tx_times:
+                benefit = {**benefit, "_spend_limit": per_visit * tx_times}
+            note += tx_note
         if cap is None and pct > 5:
             skipped.append(f"{label}(한도 미확인 {pct:.2f}%)")
             continue
@@ -377,20 +413,22 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
         # '주유서비스 월 이용금액 한도 30만원'처럼 순서가 반대인 줄도 결제금액 한도입니다
         # (2026-12-01 Ahn 지적, 신한 Deep Oil — 30만원을 할인 한도로 읽어 6.67%가 났음).
         usage_limit = usage_limit_amount(" ".join([str(benefit.get(k) or "") for k in ("limits", "conditions")]))
+        if " × 월 " in fuel_note:
+            usage_limit = None  # '1회 이용금액 10만원'은 1회 상한이라 fuel_limits가 '× 월 n회'로 이미 셌습니다
         if usage_limit:
             month_cap = int(round(usage_limit * pct / 100))
             cap = month_cap if cap is None else min(cap, month_cap)
             benefit = {**benefit, "_spend_limit": min(usage_limit, benefit.get("_spend_limit") or usage_limit)}
-        if cap is not None and benefit.get("capScope") == "건" and not visit:
-            count_for_cap = times_per_month(benefit)
-            if count_for_cap and count_for_cap > 1:
-                cap = cap * count_for_cap
         shared = benefit.get("shared")
         if shared and shared not in shared_caps:
             skipped.append(f"{label}(월 통합한도 근거 없음)")
             continue
         max_spend = benefit.get("_spend_limit")
         count = times_per_month(benefit)
+        if count == 1 and not MONTH_LIMIT.search(" ".join(str(benefit.get(k) or "") for k in ("limits", "conditions"))):
+            # '1일 1회'만 있는 줄은 한 달 1회가 아닙니다(2026-12-11 HJ 결정 — 여러 번 받는다고 봄).
+            day = DAY_LIMIT.search(" ".join(str(benefit.get(k) or "") for k in ("limits", "conditions")))
+            count = int(day.group(1)) * 30 if day else count
         pay = min_payment(benefit)
         if count and pay:
             max_spend = count * pay
@@ -421,7 +459,10 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
             rule["note"] += f" · 1회 {per_visit:,}원 이용×월 {visit_count}회(건당 {per_visit * pct / 100:,.0f}원)"
         elif max_spend is not None:
             rule["maxSpend"] = int(max_spend)
-            rule["note"] += f" · 건당 {pay:,}원×월 {count}회로 계산" if (pay and count) else f" · 월 {count}회"
+            if pay and count:
+                rule["note"] += f" · 건당 {pay:,}원×월 {count}회로 계산"
+            elif count:
+                rule["note"] += f" · 월 {count}회"
         rules.append((rule, shared))
     if not rules:
         return None
@@ -633,12 +674,18 @@ def build_rates(card: dict, db_card: dict) -> tuple[list[dict], list[str]]:
             # '1회 이용금액 2만원 한도'(capScope 건)는 결제금액 한도라 비율을 곱해 건당 할인액으로 바꿉니다.
             visit = VISIT_SPEND.search(proof) if benefit.get("capScope") == "건" and cap is not None else None
             visit_note = ""
-            if visit:
-                per_visit = to_won(visit.group(1), visit.group(2))
+            tx_repeat = False
+            if benefit.get("capScope") == "건" and cap is not None and not fuel_note:
+                tx_repeat = True
+                per_tx = cap
+                per_visit = to_won(visit.group(1), visit.group(2)) if visit else 0
                 if per_visit > 0:
-                    visit_count = times_per_month(benefit) or 1
-                    cap = min(cap, int(round(per_visit * pct / 100)) * visit_count)
-                    visit_note = f" · 1회 {per_visit:,}원 이용×{visit_count}회"
+                    per_tx = min(cap, int(round(per_visit * pct / 100)))
+                    visit_note = f" · 1회 {per_visit:,}원 이용"
+                cap, tx_note, _ = repeat_tx_cap(benefit, per_tx)
+                if cap is None and pct > 5:
+                    cap, tx_note = per_tx, f" · 건당 한도 {per_tx:,}원(월 한도 미확인이라 1회만 계산)"
+                visit_note += tx_note
             # 월 한도 없이 '월 2회'처럼 횟수만 제한된 줄은 무제한 요율이 아닙니다(2026-12-11 전수검사,
             # IBK K-패스 체크 편의점 5% '월 2회 · 1회 1만원 한도'가 한도 없는 5%로 올라갔음).
             # 1회 결제금액 상한이 있으면 '상한 × 요율 × 횟수', 건당 최소 결제만 있으면 배분 계획과 같이
@@ -675,7 +722,7 @@ def build_rates(card: dict, db_card: dict) -> tuple[list[dict], list[str]]:
                     if target_spend > 0:
                         cap = int(round(target_spend * pct / 100))
                         visit_note = f" · 월 혜택 대상 {target_spend:,}원까지"
-            if cap is None and not NO_AMOUNT_LIMIT.search(" ".join(str(benefit.get(k) or "") for k in ("limits", "conditions"))):
+            if cap is None and not tx_repeat and not NO_AMOUNT_LIMIT.search(" ".join(str(benefit.get(k) or "") for k in ("limits", "conditions"))):
                 limits_text = str(benefit.get("limits") or "")
                 if (benefit.get("capScope") == "월" and pct >= 1) or AMOUNT_IN_LIMIT.search(limits_text):
                     if index == 0:
