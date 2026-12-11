@@ -162,6 +162,8 @@
 }
 .tv-until.soon { color: var(--color-text); background: color-mix(in srgb, var(--cat-4) 22%, transparent); }
 .tv-until.over { color: var(--color-up); background: color-mix(in srgb, var(--color-up) 12%, transparent); white-space: normal; }
+.tv-until-note { display: block; margin-top: 3px; font-size: .72rem; color: var(--color-muted); }
+.tv-chip-d { font-size: .66rem; font-weight: 800; color: var(--color-muted); }
 .tv-apply { display: flex; flex-direction: column; gap: 4px; }
 .tv-apply a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; text-decoration: none; color: var(--color-text); }
 .tv-apply b { color: var(--color-primary); font-weight: 800; white-space: nowrap; }

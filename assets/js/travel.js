@@ -118,9 +118,15 @@
     const regionTabs = () => {
       $('regions').innerHTML = regions.map((r) => `<button type="button" role="tab" data-id="${r.id}" aria-selected="${r.id === region}">${esc(r.name)}<span>${r.id === 'all' ? places.length : places.filter((p) => p.region === r.id).length}</span></button>`).join('');
     };
+    // 칩에도 끝나기 60일 안이면 남은 날을 작게 (지도에서 고를 때부터 보이게)
+    const chipDay = (p) => {
+      if (!p.entryUntil) return '';
+      const d = Math.round((Date.parse(p.entryUntil) - Date.parse(TODAY)) / 864e5);
+      return d >= 0 && d <= 60 ? ` <small class="tv-chip-d">무비자 D-${d}</small>` : '';
+    };
     const chipsRow = () => {
       const list = places.filter((p) => region === 'all' || p.region === region);
-      $('chips').innerHTML = list.map((p) => `<button type="button" role="listitem" class="tv-chip" data-id="${p.id}" aria-pressed="${p.id === sel}">${p.flag} ${esc(p.name)}</button>`).join('');
+      $('chips').innerHTML = list.map((p) => `<button type="button" role="listitem" class="tv-chip" data-id="${p.id}" aria-pressed="${p.id === sel}">${p.flag} ${esc(p.name)}${chipDay(p)}</button>`).join('');
     };
 
     // ----- 상세 -----
@@ -137,7 +143,9 @@
       const d = Math.round((Date.parse(p.entryUntil) - Date.parse(TODAY)) / 864e5);
       if (d < 0) return `<span class="tv-until over">한시 기한(${ymd(p.entryUntil)}) 지남 · 연장됐는지 확인</span>`;
       if (d > 60) return `<span class="tv-until">${ymd(p.entryUntil)} 입국분까지 한시</span>`;
-      return `<span class="tv-until soon">${ymd(p.entryUntil)} 입국분까지 한시 · ${d ? 'D-' + d : '오늘까지'}</span>`;
+      // 60일 안: 끝난다고 분명히 말하고(연장 소식이 오면 entryUntil을 고치므로 여기 오면 아직 발표 전), 그 뒤 일정은 확인하라고 안내
+      return `<span class="tv-until soon">${ymd(p.entryUntil)} 입국분까지 · ${d ? 'D-' + d : '오늘'} 종료 예정</span>`
+        + `<small class="tv-until-note">연장 발표는 아직 없어요. 이후 입국이면 출발 전에 대사관 공지를 확인하세요.</small>`;
     };
     const seasonCells = (s, big) => s.map((v, i) => `<span class="m s${v}${i === MONTH ? ' now' : ''}" title="${i + 1}월 ${SEASON[v]}">${big ? `<b>${i + 1}</b>` : ''}</span>`).join('');
     function detail() {
