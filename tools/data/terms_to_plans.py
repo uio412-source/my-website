@@ -72,6 +72,9 @@ MILE_PER = re.compile(r"^([\d,.]+)\s*(천|만|백만)?\s*원\s*당\s*(?:대한�
 # 별도 신청하고 이용료를 내는 부가 적립 서비스(예: 크리스플라이어 '부스터마일즈' 이용금액의 1% 이용료)는
 # 기본 혜택이 아니라서 계획에 옮기지 않습니다(2026-12-11).
 PAID_ADDON = re.compile(r"서비스\s*이용료|이용료\s*(?:청구|부과|납부)|유료\s*(?:부가\s*)?서비스")
+# 항공 마일리지 적립 결제는 원문 실적 제외 목록에 적립·마일리지가 적혀 있을 때만 전월실적에서 뺍니다(2026-12-11 HJ).
+# '할인 받은 금액' 제외는 할인 혜택에만 해당합니다.
+MILE_SPEND_EXCLUDED = re.compile(r"적립|마일")
 MILE_AMOUNT = re.compile(r"([\d,.]+)\s*(천|만)?\s*마일(?:리지)?")
 UNIT = {None: 1, "": 1, "천": 1000, "만": 10000, "백만": 1000000}
 MAX_ONLY = re.compile(r"^최대\s*[\d,.]+\s*(?:만)?\s*원$")
@@ -550,7 +553,11 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
             "note": "상품설명서 혜택 표에서 변환" + (f" · {note}" if note else "")
                     + (f" · 월 한도 {cap:,}원" if cap is not None else " · 한도 없음"),
             # spendExcluded는 적지 않음: 값이 없으면 둘째 달 기준(혜택 결제는 실적 제외)으로 계산합니다.
+            # 예외: 마일리지 적립 줄은 아래에서 원문 실적 제외 목록을 보고 정합니다.
         }
+        if benefit.get("_mile") and not MILE_SPEND_EXCLUDED.search(" ".join(str(x) for x in card.get("spendExclusions") or [])):
+            # 마일리지 적립 결제는 상품설명서 실적 제외 목록에 적립·마일리지가 적힌 카드만 실적에서 뺍니다(2026-12-11 HJ).
+            rule["spendExcluded"] = False
         if place_exclusion(benefit):
             rule["pickingExclude"] = place_exclusion(benefit)
         visit_info = benefit.get("_visit")

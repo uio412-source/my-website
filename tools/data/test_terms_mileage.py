@@ -65,6 +65,11 @@ class MileageWonTest(unittest.TestCase):
         self.assertTrue(PAID_ADDON.search("별도 신청, 대상 이용금액의 1% 서비스 이용료(2개월 뒤 청구)"))
         self.assertFalse(PAID_ADDON.search("전월 50만원 이상"))
 
+    def test_mile_spend_excluded_pattern(self):
+        from terms_to_plans import MILE_SPEND_EXCLUDED
+        self.assertTrue(MILE_SPEND_EXCLUDED.search("MAX 적립 #1~2 대상 가맹점 이용금액"))
+        self.assertFalse(MILE_SPEND_EXCLUDED.search("상품권 등 현금성 유가증권 구매 | 할인 받은 이용금액"))
+
     def test_unknown_program_stays(self):
         c = card("델타 스카이마일스 카드", {"label": "기본", "value": "1,500원당 1마일", "valueType": "적립"})
         b = mileage_to_won(c)["benefits"][0]
