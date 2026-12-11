@@ -240,7 +240,11 @@ function fromPlans(card: Card): SpendRule[] {
       if (NON_PAYMENT.test(rule.label)) continue;
       const note = rule.note ?? '';
       const source = benefitText(card, rule.label, rule.ratePercent);
-      const terms = rule as typeof rule & RuleTerms;
+      const ruleTerms = rule as typeof rule & RuleTerms;
+      // 손 검수 배분 계획의 건당 한도(transactionCap, '결제 건당 최대 1천원')도 단건 결제 상한으로 겁니다.
+      const verifiedTx = typeof rule.transactionCap === 'number' && rule.transactionCap > 0 ? rule.transactionCap : null;
+      const terms: RuleTerms = verifiedTx === null ? ruleTerms
+        : {...ruleTerms, perPaymentCap: Math.min(verifiedTx, ruleTerms.perPaymentCap ?? Infinity)};
       const cond = conditionsOf(rule.label, note, source, terms);
       let cap = rule.monthlyCap ?? null;
       if (cap === null && rule.maxSpend) cap = Math.round(rule.maxSpend * rule.ratePercent / 100);

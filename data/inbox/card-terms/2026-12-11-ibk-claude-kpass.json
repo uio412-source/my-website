@@ -1,0 +1,197 @@
+{
+ "type": "card-terms",
+ "issuer": "IBK기업은행",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "ibk-103109",
+   "queueKey": "ibk-103109",
+   "name": "K-패스(체크)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=103109&mbkNo=003",
+   "termsUrl": null,
+   "docDate": "2024-04-08",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 국내 가맹점 이용금액(할인·금융우대 서비스 기준, 환율우대는 실적 무관)",
+   "grace": "카드 사용등록일부터 다음 월말까지 이용금액과 관계없이 통합 월 할인한도 5천원",
+   "spendExclusions": [
+    "세금·공과금(국세·지방세·도시가스·공공요금 등)",
+    "4대보험",
+    "아파트관리비",
+    "대학등록금",
+    "상품권(선불카드 포함) 구입·충전",
+    "후불교통"
+   ],
+   "benefitExclusions": [
+    "상품권·선불카드 구입·충전",
+    "커피: 백화점·아울렛 입점 매장, 브랜드 상품권·선불카드",
+    "편의점: 온라인(간편결제 등) 결제",
+    "영화: 예매 대행 사이트 예매"
+   ],
+   "benefits": [
+    {
+     "group": "교통",
+     "label": "버스·지하철",
+     "place": "후불교통카드 이용분(환승요금 제외)",
+     "value": "100원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 1000,
+     "capScope": "월",
+     "limits": "건당 100원 · 월 10회·월 최대 1천원",
+     "shared": "통합 월 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      }
+     ],
+     "countLimit": 10,
+     "countScope": "월"
+    },
+    {
+     "group": "생활",
+     "label": "커피",
+     "place": "스타벅스·커피빈·카페베네·탐앤탐스·엔제리너스·투썸플레이스·할리스·달.콤",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "limits": "통합 1일 1회·월 2회 · 1회 1만원 한도",
+     "shared": "통합 월 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      }
+     ],
+     "perPaymentSpendCap": 10000,
+     "conditions": [
+      "커피·쇼핑·편의점 통합 1일 1회·월 2회"
+     ]
+    },
+    {
+     "group": "생활",
+     "label": "쇼핑",
+     "place": "쿠팡·티몬·위메프",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "limits": "통합 1일 1회·월 2회 · 1회 1만원 한도",
+     "shared": "통합 월 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      }
+     ],
+     "perPaymentSpendCap": 10000,
+     "conditions": [
+      "커피·쇼핑·편의점 통합 1일 1회·월 2회"
+     ]
+    },
+    {
+     "group": "생활",
+     "label": "편의점",
+     "place": "GS25·CU·세븐일레븐·올리브영",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "limits": "통합 1일 1회·월 2회 · 1회 1만원 한도",
+     "shared": "통합 월 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      }
+     ],
+     "perPaymentSpendCap": 10000,
+     "conditions": [
+      "커피·쇼핑·편의점 통합 1일 1회·월 2회"
+     ]
+    },
+    {
+     "group": "문화",
+     "label": "영화",
+     "place": "CGV·롯데시네마·메가박스",
+     "value": "4,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 4000,
+     "capScope": "건",
+     "shared": "통합 월 할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      }
+     ],
+     "minPayment": 10000,
+     "countLimit": 1,
+     "countScope": "월",
+     "limits": "통합 월 1회·연 12회 · 건당 1만원 이상 결제"
+    },
+    {
+     "group": "문화",
+     "label": "놀이공원",
+     "place": "서울랜드·에버랜드·롯데월드·한국민속촌·이월드·통도환타지아·경주월드 등",
+     "value": "자유이용권 최대 50%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "limits": "통합 월 1회·연 2회 · 통합 월 할인한도와 별도",
+     "conditions": [
+      "카드 발급월에는 제공 안 함"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "file": "BC카드 상품 페이지 gdsno=103109 mbkNo=003 (2026-12-11 확인, 준법감시인 제2024-2062호)",
+     "docDate": "2024-04-08"
+    }
+   ],
+   "unverified": [
+    "버스·지하철이 통합 월 할인한도에 들어가는지: 원문은 놀이공원만 별도라고 적어 포함으로 둠"
+   ]
+  }
+ ]
+}
