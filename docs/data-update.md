@@ -996,3 +996,11 @@ node scripts/label-audit.mjs --card samsung-aap1452 --all    # 카드 하나 · 
 - **8일차 저장 원문(`/workspace/work/night1209/orig2`) 20장은 정리본 근거로 쓰지 마세요.** 카카오뱅크·토스뱅크·BC 후불하이패스·수협은 내비게이션/메뉴 텍스트만, 우체국은 셸, 하나 대구로·KB 보탬e는 약관 본문입니다.
 - **통합 한도가 있는 카드의 모델 그룹**은 `picking-review.json`의 `plans`에 `groups`·`rules.groupIds`로 적고, `terms-plans.json.gz`는 손으로 패치합니다. `terms_to_plans.py` 전체 재생성은 993 → 639장 드리프트라 커밋하지 않습니다(2026-12-11 확인).
 - **우리카드 '통합 월 할인한도'가 서비스별로 적힌 표**(D4카드의정석Ⅱ 등)는 카드 전체 통합이 아니므로 `shared`를 걸지 않고 줄마다 `cap`을 적습니다.
+
+### 2026-12-12 (11일차) 확인한 원문 경로·규칙
+
+- **광주은행 30장은 같은 출처 iframe으로 한 번에 읽습니다**: 브라우저로 카드 상세를 한 번 연 뒤, `document.createElement('iframe')`에 `/ib20/mnu/FPMCARD020103?INBN_GDS_NO=<번호>`를 넣고 `contentDocument.body.innerText`를 읽습니다. `#content_jump`는 머리말만 담고 있어 쓰지 말고, `글자크기` ~ `QUICK MENU` 구간만 잘라 쓰면 혜택 표·연회비·심의필이 모두 들어옵니다(카드당 약 2,500자, 회차 3장).
+- **우리카드 50장은 첫 탭만 읽으면 안 됩니다**: 첫 `[role=tabpanel]`이 '프리미엄 기프트'인 카드(Diners Club POINT 등)가 있어, **모든 `[role=tabpanel]`의 textContent를 이어 붙여야** 혜택 표를 놓치지 않습니다. 심의필 날짜는 `body.innerText`의 `심의필 … (YYYY.MM.DD)` 정규식으로 뽑아 `docDate`로 씁니다.
+- **통합 한도 정리본을 새로 붙이면 배분 계획에 그룹을 같이 넣어야 합니다**: 자동 변환은 `groups`를 만들지 않아, 같은 통합 한도를 쓰는 혜택의 월 한도가 각각 잡혀 합계가 부풀 수 있습니다(A14). 정리본의 `shared`/`sharedTiers` 이름을 보고 해당 실적 구간 cap으로 `groups: [{id, cap}]`를 만들고, 그 혜택에서 나온 규칙에 `groupIds`를 답니다. 규칙이 정의되지 않은 그룹을 참조하면 계산이 아예 비므로, `groupIds`는 계획의 `groups`에 있는 id만 쓰세요.
+- **`terms_to_plans.py` 전체 재생성은 1,198 → 851장 드리프트**(2026-12-12 확인). 계속 전체 재생성 금지, 바뀐 카드만 `terms-plans.json.gz`에 패치합니다.
+- 디자인 카드·프리미엄 카드의 **연 1회 기프트 바우처**는 금액이 커도 월 피킹률에 넣지 않습니다(A11 유지). 정리본에는 `limits`에 조건(초년도·차년도 이용금액, 연회비 완납)을 적어 둡니다.
