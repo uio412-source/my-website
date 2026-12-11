@@ -38,6 +38,21 @@ class MileageWonTest(unittest.TestCase):
         pct, _, _ = benefit_rate(mileage_to_won(c)["benefits"][0])
         self.assertAlmostEqual(pct, 2.6667, places=3)
 
+    def test_choice_row_uses_skypass(self):
+        c = card("신협 카드", {"label": "항공 마일리지", "place": "대한항공 1,500원당 1마일 또는 아시아나 1,000원당 1마일",
+                             "value": "1,500원당 1마일", "valueType": "적립"})
+        pct, note, _ = benefit_rate(mileage_to_won(c)["benefits"][0])
+        self.assertAlmostEqual(pct, 1.3333, places=3)
+        self.assertIn("스카이패스 기준", note)
+
+    def test_separate_rows_keep_own_value(self):
+        cond = ["스카이패스·아시아나클럽 중 발급 시 선택"]
+        c = card("ACE", {"label": "대한항공 마일", "value": "1,500원당 1마일", "valueType": "적립", "conditions": cond},
+                 {"label": "아시아나 마일", "value": "1,000원당 1마일", "valueType": "적립", "conditions": cond})
+        rows = mileage_to_won(c)["benefits"]
+        self.assertAlmostEqual(benefit_rate(rows[0])[0], 1.3333, places=3)
+        self.assertAlmostEqual(benefit_rate(rows[1])[0], 1.5)
+
     def test_unknown_program_stays(self):
         c = card("크리스플라이어 카드", {"label": "기본", "value": "1,500원당 1마일", "valueType": "적립"})
         b = mileage_to_won(c)["benefits"][0]

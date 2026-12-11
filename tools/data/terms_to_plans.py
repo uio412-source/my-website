@@ -61,8 +61,9 @@ LITER_LIMIT = re.compile(r"(?:월|1개월)\s*(?:최대\s*)?([\d,]+)\s*(?:리터|
 MILE_WON = {"대한항공 스카이패스": 20, "아시아나클럽": 15}
 SKYPASS = re.compile(r"스카이패스|SKY\s*PASS|대한항공", re.I)
 ASIANA = re.compile(r"아시아나|ASIANA", re.I)
-SKY_PROGRAM = re.compile(r"스카이패스|SKY\s*PASS|대한항공\s*마일", re.I)
-ASIANA_PROGRAM = re.compile(r"아시아나\s*(?:클럽|마일)|ASIANA\s*CLUB", re.I)
+SKY_PROGRAM = re.compile(r"스카이패스|SKY\s*PASS|대한항공\s*마일|대한항공\s*[\d,.]+\s*천?\s*원\s*당", re.I)
+MILE_CHOICE = re.compile(r"또는|중\s*(?:발급\s*시\s*)?선택|택\s*1|선택", re.I)
+ASIANA_PROGRAM = re.compile(r"아시아나\s*(?:클럽|마일)|ASIANA\s*CLUB|아시아나\s*[\d,.]+\s*천?\s*원\s*당", re.I)
 MILE_PER = re.compile(r"^([\d,.]+)\s*(천|만|백만)?\s*원\s*당\s*(?:대한항공|스카이패스|SKYPASS|아시아나)?\s*([\d.]+)\s*마일(?:리지)?(?:\s*적립)?$", re.I)
 MILE_AMOUNT = re.compile(r"([\d,.]+)\s*(천|만)?\s*마일(?:리지)?")
 UNIT = {None: 1, "": 1, "천": 1000, "만": 10000, "백만": 1000000}
@@ -206,9 +207,10 @@ def annual_limit(benefit: dict) -> str | None:
 
 
 
-def mile_program(benefit: dict, card: dict) -> str | None:
-    """마일리지 줄이 어느 항공사 마일인지. 순서: ① 그 줄에 적힌 마일리지 프로그램 ② 카드 이름
-    ③ 같은 카드의 다른 마일리지 줄에 적힌 프로그램(모두 같을 때). 셋 다 한쪽으로 정해지지 않으면 None.
+def mile_program(benefit: dict, card: dict) -> tuple[str | None, bool]:
+    """마일리지 줄이 어느 항공사 마일인지와, 대한항공·아시아나 중 고르는 줄인지.
+    순서: ① 줄 이름(label·group) ② 그 줄 전체에 적힌 마일리지 프로그램 — 둘 다 적힌 택1 줄은
+    스카이패스 기준(1마일 원 가치가 더 높은 쪽, 2026-12-11) ③ 카드 이름 ④ 같은 카드의 다른 마일리지 줄.
     적용처에 '대한항공/아시아나 항공권'처럼 가맹점으로 적힌 항공사 이름은 보지 않습니다."""
     def one(text: str, sky_rx, asi_rx) -> str | None:
         sky, asi = bool(sky_rx.search(text)), bool(asi_rx.search(text))
@@ -216,13 +218,19 @@ def mile_program(benefit: dict, card: dict) -> str | None:
 
     def row_text(b: dict) -> str:
         return " ".join(str(b.get(k) or "") for k in ("group", "label", "place", "value", "limits", "conditions"))
-    if found := one(row_text(benefit), SKY_PROGRAM, ASIANA_PROGRAM):
-        return found
+    head = " ".join(str(benefit.get(k) or "") for k in ("group", "label"))
+    if found := one(head, SKYPASS, ASIANA):
+        return found, False
+    row = row_text(benefit)
+    if found := one(row, SKY_PROGRAM, ASIANA_PROGRAM):
+        return found, False
+    if SKY_PROGRAM.search(row) and ASIANA_PROGRAM.search(row) and MILE_CHOICE.search(row):
+        return "대한항공 스카이패스", True
     if found := one(str(card.get("name") or ""), SKYPASS, ASIANA):
-        return found
+        return found, False
     others = {one(row_text(b), SKY_PROGRAM, ASIANA_PROGRAM) for b in card.get("benefits") or []
-              if MILE_PER.match(str(b.get("value") or "").strip())} - {None}
-    return others.pop() if len(others) == 1 else None
+              if b is not benefit and "마일" in row_text(b)} - {None}
+    return (others.pop(), False) if len(others) == 1 else (None, False)
 
 
 def mileage_to_won(card: dict) -> dict:
@@ -232,7 +240,7 @@ def mileage_to_won(card: dict) -> dict:
         m = MILE_PER.match(str(benefit.get("value") or "").strip())
         if not m:
             continue
-        program = mile_program(benefit, card)
+        program, choice = mile_program(benefit, card)
         if not program:
             continue
         won_per_mile = MILE_WON[program]
@@ -243,7 +251,8 @@ def mileage_to_won(card: dict) -> dict:
         pct = miles * won_per_mile / unit * 100
         b = dict(benefit)
         b["value"] = f"{pct:g}%"
-        b["_mile"] = (f"{program} {m.group(0)} × 1마일 {won_per_mile}원 가정 = {pct:.2f}%")
+        b["_mile"] = (f"{program} {m.group(0)} × 1마일 {won_per_mile}원 가정 = {pct:.2f}%"
+                      + (" (대한항공·아시아나 중 고르는 줄이라 스카이패스 기준)" if choice else ""))
 
         def won(x):
             return int(round(x * won_per_mile)) if isinstance(x, (int, float)) else x
