@@ -57,14 +57,21 @@ FUEL_PRICE_PER_LITER = 2000
 PER_LITER = re.compile(r"^(?:휘발유\s*)?(?:리터|L|ℓ)\s*당\s*(?:휘발유\s*)?([\d,]+)\s*(?:원|하나머니)\s*(?:할인|적립|캐시백|청구할인)?$")
 LITER_LIMIT = re.compile(r"(?:월|1개월)\s*(?:최대\s*)?([\d,]+)\s*(?:리터|L|ℓ)(?![가-힣]*당)")
 # 항공 마일리지는 1마일의 원 가치를 정해 비율로 바꿉니다(2026-12-11 HJ 결정, data-update.md 14장).
-# 대한항공 스카이패스 1마일 = 20원, 아시아나클럽 1마일 = 15원. 다른 마일리지·항공사를 알 수 없는 줄은 예전처럼 뺍니다.
-MILE_WON = {"대한항공 스카이패스": 20, "아시아나클럽": 15}
+# 대한항공 스카이패스 1마일 = 20원, 아시아나클럽 1마일 = 15원(HJ). 그 밖의 항공사 마일은 HJ 지시로 널리 인용되는
+# 평가값의 가운데 값을 씁니다: 싱가포르항공 크리스플라이어 1마일 = 18원(One Mile at a Time 2026-09: 크리스플라이어·
+# 스카이패스 모두 1.3센트 → 20원, AwardWallet 2026-04: 2.58센트 vs 스카이패스 2.86센트 → 18원, 낮은 쪽 18원).
+# 항공사를 알 수 없는 줄은 예전처럼 뺍니다.
+MILE_WON = {"대한항공 스카이패스": 20, "아시아나클럽": 15, "싱가포르항공 크리스플라이어": 18}
+KRISFLYER = re.compile(r"크리스\s*플라이어|KRIS\s*FLYER", re.I)
 SKYPASS = re.compile(r"스카이패스|SKY\s*PASS|대한항공", re.I)
 ASIANA = re.compile(r"아시아나|ASIANA", re.I)
 SKY_PROGRAM = re.compile(r"스카이패스|SKY\s*PASS|대한항공\s*마일|대한항공\s*[\d,.]+\s*천?\s*원\s*당", re.I)
 MILE_CHOICE = re.compile(r"또는|중\s*(?:발급\s*시\s*)?선택|택\s*1|선택", re.I)
 ASIANA_PROGRAM = re.compile(r"아시아나\s*(?:클럽|마일)|ASIANA\s*CLUB|아시아나\s*[\d,.]+\s*천?\s*원\s*당", re.I)
 MILE_PER = re.compile(r"^([\d,.]+)\s*(천|만|백만)?\s*원\s*당\s*(?:대한항공|스카이패스|SKYPASS|아시아나)?\s*([\d.]+)\s*마일(?:리지)?(?:\s*적립)?$", re.I)
+# 별도 신청하고 이용료를 내는 부가 적립 서비스(예: 크리스플라이어 '부스터마일즈' 이용금액의 1% 이용료)는
+# 기본 혜택이 아니라서 계획에 옮기지 않습니다(2026-12-11).
+PAID_ADDON = re.compile(r"서비스\s*이용료|이용료\s*(?:청구|부과|납부)|유료\s*(?:부가\s*)?서비스")
 MILE_AMOUNT = re.compile(r"([\d,.]+)\s*(천|만)?\s*마일(?:리지)?")
 UNIT = {None: 1, "": 1, "천": 1000, "만": 10000, "백만": 1000000}
 MAX_ONLY = re.compile(r"^최대\s*[\d,.]+\s*(?:만)?\s*원$")
@@ -210,7 +217,7 @@ def annual_limit(benefit: dict) -> str | None:
 def mile_program(benefit: dict, card: dict) -> tuple[str | None, bool]:
     """마일리지 줄이 어느 항공사 마일인지와, 대한항공·아시아나 중 고르는 줄인지.
     순서: ① 줄 이름(label·group) ② 그 줄 전체에 적힌 마일리지 프로그램 — 둘 다 적힌 택1 줄은
-    스카이패스 기준(1마일 원 가치가 더 높은 쪽, 2026-12-11) ③ 카드 이름 ④ 같은 카드의 다른 마일리지 줄.
+    스카이패스 기준(1마일 원 가치가 더 높은 쪽, 2026-12-11) ③ 카드 이름(크리스플라이어 포함) ④ 같은 카드의 다른 마일리지 줄.
     적용처에 '대한항공/아시아나 항공권'처럼 가맹점으로 적힌 항공사 이름은 보지 않습니다."""
     def one(text: str, sky_rx, asi_rx) -> str | None:
         sky, asi = bool(sky_rx.search(text)), bool(asi_rx.search(text))
@@ -228,6 +235,8 @@ def mile_program(benefit: dict, card: dict) -> tuple[str | None, bool]:
         return "대한항공 스카이패스", True
     if found := one(str(card.get("name") or ""), SKYPASS, ASIANA):
         return found, False
+    if KRISFLYER.search(head) or KRISFLYER.search(row) or KRISFLYER.search(str(card.get("name") or "")):
+        return "싱가포르항공 크리스플라이어", False
     others = {one(row_text(b), SKY_PROGRAM, ASIANA_PROGRAM) for b in card.get("benefits") or []
               if b is not benefit and "마일" in row_text(b)} - {None}
     return (others.pop(), False) if len(others) == 1 else (None, False)
@@ -441,6 +450,9 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
         annual = annual_limit(benefit)
         if annual:
             skipped.append(f"{label}({annual} — 월 혜택 아님)")
+            continue
+        if PAID_ADDON.search(" ".join(str(x) for x in [benefit.get("limits") or ""] + list(benefit.get("conditions") or []))):
+            skipped.append(f"{label}(별도 신청·이용료가 드는 유료 부가 서비스)")
             continue
         pct, note, fixed = benefit_rate(benefit, monthly=True)
         if pct is None:
@@ -722,6 +734,9 @@ def build_rates(card: dict, db_card: dict) -> tuple[list[dict], list[str]]:
         annual = annual_limit(benefit)
         if annual:
             skipped.append(f"{label}({annual} — 월 혜택 아님)")
+            continue
+        if PAID_ADDON.search(" ".join(str(x) for x in [benefit.get("limits") or ""] + list(benefit.get("conditions") or []))):
+            skipped.append(f"{label}(별도 신청·이용료가 드는 유료 부가 서비스)")
             continue
         pct, note, fixed = benefit_rate(benefit)
         if pct is None:

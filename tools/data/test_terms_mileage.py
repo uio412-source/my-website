@@ -14,7 +14,7 @@ class MileageWonTest(unittest.TestCase):
     """항공 마일리지 원 가치(2026-12-11 HJ 결정): 스카이패스 20원, 아시아나 15원."""
 
     def test_values(self):
-        self.assertEqual(MILE_WON, {"대한항공 스카이패스": 20, "아시아나클럽": 15})
+        self.assertEqual(MILE_WON, {"대한항공 스카이패스": 20, "아시아나클럽": 15, "싱가포르항공 크리스플라이어": 18})
 
     def test_skypass_rate_and_cap(self):
         c = card("대한항공SKYPASS카드", {"label": "기본", "value": "1,500원당 1마일", "valueType": "적립",
@@ -53,8 +53,20 @@ class MileageWonTest(unittest.TestCase):
         self.assertAlmostEqual(benefit_rate(rows[0])[0], 1.3333, places=3)
         self.assertAlmostEqual(benefit_rate(rows[1])[0], 1.5)
 
+    def test_krisflyer_card_18won(self):
+        c = card("싱가포르항공 크리스플라이어 더 베스트 신한카드",
+                 {"label": "기본적립", "place": "국내·해외 이용금액", "value": "1,500원당 2마일", "valueType": "적립"})
+        pct, note, _ = benefit_rate(mileage_to_won(c)["benefits"][0])
+        self.assertAlmostEqual(pct, 2.4)
+        self.assertIn("크리스플라이어", note)
+
+    def test_paid_addon_pattern(self):
+        from terms_to_plans import PAID_ADDON
+        self.assertTrue(PAID_ADDON.search("별도 신청, 대상 이용금액의 1% 서비스 이용료(2개월 뒤 청구)"))
+        self.assertFalse(PAID_ADDON.search("전월 50만원 이상"))
+
     def test_unknown_program_stays(self):
-        c = card("크리스플라이어 카드", {"label": "기본", "value": "1,500원당 1마일", "valueType": "적립"})
+        c = card("델타 스카이마일스 카드", {"label": "기본", "value": "1,500원당 1마일", "valueType": "적립"})
         b = mileage_to_won(c)["benefits"][0]
         self.assertEqual(b["value"], "1,500원당 1마일")
         self.assertIsNone(benefit_rate(b)[0])
