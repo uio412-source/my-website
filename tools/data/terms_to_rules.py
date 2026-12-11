@@ -158,11 +158,17 @@ def loose_name(name: str) -> str:
     return re.sub(r"[^0-9a-z가-힣]", "", text)
 
 
+def _same_name(terms_name, card_name) -> bool:
+    a, b = loose_name(terms_name), loose_name(card_name)
+    return True if a == b else (len(a) >= 2 and len(b) >= 2 and (a in b or b in a))
+
+
 def same_card(terms: dict, card: dict) -> bool:
     if terms.get("cardType") != card.get("type"):
         return False
-    a, b = loose_name(terms.get("name")), loose_name(card.get("name"))
-    return a == b if a == b else (len(a) >= 2 and len(b) >= 2 and (a in b or b in a))
+    # 카드사가 이름만 바꾼 카드(K-패스 → 모두의카드)는 정리본이 옛 이름일 수 있어 검색 별칭(옛 이름)도 봅니다.
+    aliases = card.get("searchAliases") if isinstance(card.get("searchAliases"), list) else []
+    return any(_same_name(terms.get("name"), name) for name in [card.get("name"), *aliases])
 
 
 def build(dry_run: bool, limit: int | None):
