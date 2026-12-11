@@ -1,9 +1,10 @@
 # 수집 PR(ai/chatgpt/data-*) 자동 머지 → 배포. 조건·동작은 tools/data/automerge.py 맨 위 설명.
-# pull_request_target이라 이 파일과 스크립트는 항상 main 것이 실행되고, PR에서는 data/inbox JSON만 가져와 검사합니다.
+# 2026-12-02부터 GitHub가 공개 저장소의 pull_request_target을 기본으로 막아(startup_failure) pull_request로 바꿨습니다.
+# 이 저장소 브랜치 PR만 돌고(포크 PR 제외), 스크립트는 항상 main 것을 체크아웃해 실행하며 PR에서는 data/inbox JSON만 가져와 검사합니다.
 name: 수집 PR 자동 머지
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, reopened, synchronize, ready_for_review]
     branches: [main]
   schedule:
@@ -19,11 +20,14 @@ permissions:
 concurrency:
   # PR 이벤트는 PR마다 하나만: 대기 중에 새 커밋이 오면 이전 실행을 취소하고 다시 기다림
   group: data-automerge-${{ github.event.pull_request.number || 'all' }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request_target' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   automerge:
-    if: github.event_name != 'pull_request_target' || startsWith(github.head_ref, 'ai/chatgpt/data-')
+    if: >-
+      github.event_name != 'pull_request' ||
+      (startsWith(github.head_ref, 'ai/chatgpt/data-') &&
+       github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -34,7 +38,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: 수집기가 커밋을 다 올릴 때까지 10분 대기
-        if: github.event_name == 'pull_request_target'
+        if: github.event_name == 'pull_request'
         run: sleep 600
       - name: 검사 후 머지
         env:
