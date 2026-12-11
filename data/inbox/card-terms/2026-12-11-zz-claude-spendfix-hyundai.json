@@ -1,0 +1,222 @@
+{
+ "type": "card-terms",
+ "issuer": "현대카드",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "hyundai-nexon-unlimited",
+   "queueKey": "hyundai-nexon-unlimited",
+   "name": "넥슨 현대카드 UNLIMITED",
+   "cardType": "credit",
+   "url": "https://www.hyundaicard.com/upload/card/T_AWO-20260609-1745-84_%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EB%84%A5%EC%8A%A8_UNLIMITED_V4.pdf",
+   "termsUrl": null,
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 150000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 150000
+    }
+   ],
+   "variantGroup": "넥슨 현대카드 UNLIMITED",
+   "docDate": "2026-12-08",
+   "minimumSpend": 1000000,
+   "spendBasis": "전월 1일~말일 본인+하이패스카드 일시불·할부 이용금액(할부·리볼빙은 최초 승인일 기준)",
+   "grace": "신규 발급 시 발급월 기준 다음 달 이용 건까지 전월 이용금액 100만원 미만이어도 3% 적립률 적용",
+   "spendInclusions": [
+    "대중교통·하이패스 등 사후 승인 가맹점 이용금액(매출전표 접수일 기준)"
+   ],
+   "spendExclusions": [
+    "넥슨 홈페이지(PC·모바일)·앱에서 결제한 넥슨 게임 이용금액",
+    "장기카드대출(카드론)",
+    "단기카드대출(현금서비스)",
+    "연회비",
+    "제수수료",
+    "이자",
+    "공과금(국세·관세·지방세·지방세외수입·상하수도요금·벌과금·과태료 등)",
+    "전기요금",
+    "도시가스요금",
+    "아파트관리비",
+    "초·중·고교 학교납입금",
+    "대학·대학원 등록금",
+    "자동납부서비스 이용수수료",
+    "상품권 등 현금성 유가증권 구매",
+    "선불카드 충전금액",
+    "건강보험·국민연금·고용보험·산재보험·장애인 고용부담금",
+    "고속도로 통행요금",
+    "고속버스(차내 단말기·고속버스 앱 결제 포함)",
+    "당사의 모든 할인서비스 이용금액",
+    "무이자할부 이용금액",
+    "다른 카드 이용금액"
+   ],
+   "benefitInclusions": [
+    "부분 무이자할부 시 수수료 납부 개월 이용금액(포인트 적립)"
+   ],
+   "benefitExclusions": [
+    "장기카드대출(카드론)",
+    "단기카드대출(현금서비스)",
+    "연회비",
+    "제수수료",
+    "이자",
+    "공과금(국세·관세·지방세 등)",
+    "전기요금",
+    "도시가스요금",
+    "아파트관리비",
+    "초·중·고교 학교납입금",
+    "대학·대학원 등록금",
+    "자동납부서비스 이용수수료",
+    "상품권 등 현금성 유가증권 구매",
+    "선불카드 충전금액",
+    "건강보험·국민연금·고용보험·산재보험·장애인 고용부담금",
+    "고속도로 통행요금",
+    "고속버스",
+    "당사의 모든 할인서비스 이용금액",
+    "무이자할부 이용금액",
+    "국제브랜드 수수료·해외서비스 수수료"
+   ],
+   "sources": [
+    {
+     "fileId": "1-gjCbnF0Cobiezz5KlJDPk3EjfiWVtFj",
+     "file": "넥슨_현대카드_UNLIMITED__12aa80e48298.pdf",
+     "page": null,
+     "docDate": "2026-12-08"
+    }
+   ],
+   "unverified": [
+    "docDate: 안내장 텍스트에 심의필·표지 날짜 없음 → Drive 수정일(2026-12-08)로 대신 적음",
+    "생활 편의 청구 할인의 할인율·금액: 안내장에 '결제 건당 3만원 한도(연간 통합 6만원)'만 있어 value를 '건당 최대 3만원'으로 적음"
+   ],
+   "benefits": [
+    {
+     "group": "포인트",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "conditions": [
+      "전월 이용금액 100만원 미만 시",
+      "매출 건별 소수점 이하 반올림, 매출전표 매입 1~2영업일 후 적립"
+     ],
+     "source": {
+      "page": null
+     },
+     "label": "기본 적립",
+     "place": "국내외 가맹점",
+     "value": "1%",
+     "valueType": "적립",
+     "limits": "적립한도 제한없음"
+    },
+    {
+     "group": "포인트",
+     "minimumSpend": 1000000,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "conditions": [
+      "전월 이용금액 100만원 이상 시(1%와 중복 아님)",
+      "매출 건별 소수점 이하 반올림, 매출전표 매입 1~2영업일 후 적립"
+     ],
+     "source": {
+      "page": null
+     },
+     "label": "우대 적립",
+     "place": "국내외 가맹점",
+     "value": "3%",
+     "valueType": "적립",
+     "limits": "적립한도 제한없음"
+    },
+    {
+     "group": "연간 혜택",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": "연",
+     "spendCounted": null,
+     "conditions": [
+      "발급 1차년도 누적 이용금액 100만원 이상 시 제공, 2차년도부터 전년도 이용금액 1,000만원 이상 시 제공"
+     ],
+     "source": {
+      "page": null
+     },
+     "label": "게임 바우처",
+     "place": "넥슨 현대카드 포인트 바우처",
+     "value": "6만 포인트",
+     "valueType": "제공",
+     "limits": "연간 6만 포인트"
+    },
+    {
+     "group": "연간 혜택",
+     "minimumSpend": null,
+     "cap": 60000,
+     "capScope": "연",
+     "spendCounted": null,
+     "conditions": [
+      "청구 할인",
+      "발급 1차년도 누적 이용금액 100만원 이상 시 제공, 2차년도부터 전년도 이용금액 1,000만원 이상 시 제공",
+      "온라인몰: 네이버쇼핑·쿠팡·G마켓·옥션·11번가·SSG.COM·마켓컬리·티몬·위메프·인터파크·현대Hmall·GS SHOP·CJ ONSTYLE·롯데ON",
+      "배달앱: 배달의민족·요기요·쿠팡이츠 / 스트리밍: 유튜브프리미엄·넷플릭스·디즈니+·왓챠·멜론·지니·리디북스"
+     ],
+     "source": {
+      "page": null
+     },
+     "label": "생활 편의",
+     "place": "온라인쇼핑몰(네이버쇼핑·쿠팡·G마켓·옥션·11번가·SSG.COM 등 14곳)·배달앱·디지털 스트리밍·커피전문점·편의점·택시",
+     "value": "건당 최대 3만원",
+     "valueType": "할인",
+     "perPaymentCap": 30000,
+     "limits": "결제 건당 3만원, 연간 통합 6만원"
+    },
+    {
+     "group": "청구 할인",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "conditions": [
+      "청구 할인"
+     ],
+     "source": {
+      "page": null
+     },
+     "label": "PC방",
+     "place": "PC방",
+     "value": "최대 3천원",
+     "valueType": "할인",
+     "perPaymentCap": 3000,
+     "countLimit": 1,
+     "countScope": "월",
+     "limits": "월 1회, 최대 3천원"
+    },
+    {
+     "group": "청구 할인",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "conditions": [
+      "청구 할인"
+     ],
+     "source": {
+      "page": null
+     },
+     "label": "넥슨컴퓨터박물관",
+     "place": "넥슨컴퓨터박물관 메가티켓",
+     "value": "2장 결제금액",
+     "valueType": "할인",
+     "countLimit": 1,
+     "countScope": "연",
+     "merchants": [
+      "넥슨컴퓨터박물관"
+     ],
+     "limits": "연 1회"
+    }
+   ]
+  }
+ ]
+}
