@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-11 16:33 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-11 16:40 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-11 16:33 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#886](https://github.com/uio412-source/my-website/pull/886) | 기타 | 연간 금액 한도·법인 한도·가족카드 전용 줄 정리, 호텔 식음료·객실 할인 피킹률 제외 | 2026-12-11 16:35 | 11파일 · docs/ 3 · tools/data 3 · data/ 2 외 2곳 | 머지 |
 | [#885](https://github.com/uio412-source/my-website/pull/885) | 기타 | 마일리지 적립 결제는 상품설명서대로 전월실적에 포함 | 2026-12-11 16:21 | 9파일 · docs/ 3 · data/ 2 · tools/data 2 외 2곳 | 머지 |
 | [#884](https://github.com/uio412-source/my-website/pull/884) | 기타 | 크리스플라이어 마일 18원으로 계산 | 2026-12-11 16:13 | 9파일 · data/ 2 · docs/ 2 · tools/data 2 외 3곳 | 머지 |
 | [#883](https://github.com/uio412-source/my-website/pull/883) | 기타 | 마일리지 택1 카드를 스카이패스 기준으로 계산 | 2026-12-11 16:08 | 7파일 · data/ 2 · docs/ 2 · tools/data 2 외 1곳 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-11 16:33 KST · `python tools/data/agent_sync.py` · 기�
 | [#859](https://github.com/uio412-source/my-website/pull/859) | Claude | fix(cards): IBK포인트체크 50만원 구간 커피 적립 한도 5천 → 8천P | 2026-12-11 12:52 | 1파일 · paymorevent/ 1 | 머지 |
 | [#858](https://github.com/uio412-source/my-website/pull/858) | Claude | fix(cards): K-패스 → 모두의카드 이름 13장 갱신 + 쇼핑앤조이 표기 정정 | 2026-12-11 12:52 | 8파일 · paymorevent/ 5 · tools/data 2 · docs/ 1 | 머지 |
 | [#855](https://github.com/uio412-source/my-website/pull/855) | Claude | fix(calc): 손 검수 건당 한도(transactionCap)를 계산기 단건 결제에 적용 | 2026-12-11 12:52 | 2파일 · paymorevent/ 2 | 머지 |
-| [#857](https://github.com/uio412-source/my-website/pull/857) | 기타 | card-terms: 상품안내장 기반 정밀 DB 123장 + 정밀 칸 스키마 | 2026-12-11 12:50 | 20파일 · data/inbox/card-terms 13 · data/ 2 · doc… | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -110,7 +110,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | Claude | `data/agent-notes/claude.json` | #876 fix(cards): 피킹률 정정 묶음 4 — 브라우저 원문… | 2026-12-11 13:59 | 36건 |
 | Pickle | `data/agent-notes/pickle.json` | - | - | 216건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
-| 기타 | **없음 — 만들어 주세요** | #885 마일리지 적립 결제는 상품설명서대로 전월실적에 포함 | 2026-12-11 16:21 | 0건 |
+| 기타 | **없음 — 만들어 주세요** | #886 연간 금액 한도·법인 한도·가족카드 전용 줄 정리, 호텔 식… | 2026-12-11 16:35 | 0건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
