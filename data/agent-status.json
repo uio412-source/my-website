@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T16:33:05+09:00",
+  "generatedAt": "2026-12-11T16:40:05+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -689,6 +689,17 @@
             "cards": 1579,
             "newIssues": 0,
             "note": "A2·A9·A10·A11·A15·A16·C1·C2 0건, A3 44건 그대로, 완전 계산 1,221→1,223장"
+          }
+        },
+        {
+          "at": "2026-12-11T16:45:00+09:00",
+          "kind": "model",
+          "summary": "삼성 스페셜마일리지(스카이패스)·SFC 스페셜마일리지(스카이패스): 상품권 판정을 Pickle이 2026-11-30 1:1로 대조한 공식 실적·혜택 제외 전체 목록(2604_AMEX_P_001.pdf)으로 다시 봄 — 실적 인정·혜택 제외(상품권 구매). 상품권 '?'가 풀려 배분 계획을 붙임. 두 장 피킹률 없음→4.0%.",
+          "queueKeys": [],
+          "picking": {
+            "cards": 1579,
+            "newIssues": 0,
+            "note": "A2·A4·A8·A9·A10·A11·A15·A16·C1·C2 0건, A3 44건 그대로, 피킹률 계산 1,390→1,392장"
           }
         }
       ],
@@ -1392,10 +1403,10 @@
       "updatedAt": null,
       "lock": null,
       "lastMergedPR": {
-        "number": 885,
-        "title": "마일리지 적립 결제는 상품설명서대로 전월실적에 포함",
-        "mergedAt": "2026-12-11T07:21:53Z",
-        "mergedAtKST": "2026-12-11 16:21"
+        "number": 886,
+        "title": "연간 금액 한도·법인 한도·가족카드 전용 줄 정리, 호텔 식음료·객실 할인 피킹률 제외",
+        "mergedAt": "2026-12-11T07:35:00Z",
+        "mergedAtKST": "2026-12-11 16:35"
       },
       "runs": [],
       "openIssues": 0
@@ -1414,7 +1425,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 201.1,
+      "ageHours": 201.2,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -1561,6 +1572,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 886,
+      "title": "연간 금액 한도·법인 한도·가족카드 전용 줄 정리, 호텔 식음료·객실 할인 피킹률 제외",
+      "agent": "기타",
+      "branch": "claude/club1-limits",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T07:35:00Z",
+      "mergedAtKST": "2026-12-11 16:35",
+      "createdAt": "2026-12-11T07:33:19Z",
+      "createdAtKST": "2026-12-11 16:33",
+      "area": "11파일 · docs/ 3 · tools/data 3 · data/ 2 외 2곳",
+      "files": 11,
+      "url": "https://github.com/uio412-source/my-website/pull/886"
+    },
     {
       "number": 885,
       "title": "마일리지 적립 결제는 상품설명서대로 전월실적에 포함",
@@ -2092,20 +2117,6 @@
       "area": "5파일 · data/ 2 · docs/ 2 · data/inbox/card-events 1",
       "files": 5,
       "url": "https://github.com/uio412-source/my-website/pull/847"
-    },
-    {
-      "number": 846,
-      "title": "수집 PR 자동 머지: GitHub의 pull_request_target 기본 차단 대응 (pull_request로 전환)",
-      "agent": "Claude",
-      "branch": "ai/claude/fix-automerge-trigger",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T00:56:09Z",
-      "mergedAtKST": "2026-12-11 09:56",
-      "createdAt": "2026-12-11T00:50:37Z",
-      "createdAtKST": "2026-12-11 09:50",
-      "area": "2파일 · .github/ 1 · 루트 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/846"
     }
   ],
   "queue": {
@@ -5060,9 +5071,9 @@
     {
       "date": "",
       "agent": "Claude",
-      "target": "samsung-aap1484·samsung-aap1485·shinhan-201507300001",
+      "target": "shinhan-201507300001 The CLASSIC+",
       "status": "held",
-      "reason": "계획을 붙이면 C2(상품권 등 실적 인정 '?'): 공식 원문 실적 제외 목록 확인 전이라 계획 반영 보류",
+      "reason": "관리비·국세가 혜택 인정인데 실적 인정 '?'(C2). 신한 상세 페이지의 실적 제외 목록이 전체인지 확인 못 함(shinhancard.com 컨테이너에서 막힘), 공과금·지방세 적립 제외 문구와도 엇갈려 계획 반영 보류. 삼성 스페셜마일리지 2장은 2026-12-11 해결",
       "retry": "삼성·신한 공식 상품 페이지에서 실적 제외 목록을 읽어 paymentEligibility spend를 정한 뒤 재변환",
       "ref": ""
     },
