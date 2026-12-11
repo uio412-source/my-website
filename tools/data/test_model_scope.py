@@ -8,6 +8,10 @@ class ScopeTest(unittest.TestCase):
         for text in ('전전월 이용실적', '이용일 2일 전부터 92일', '최근 3개월간 월평균 이용금액'):
             self.assertIsNotNone(auto_review_reason({'spendBasis': text}))
         self.assertIsNone(auto_review_reason({'spendBasis': '전월 실적, 등록월 포함 3개월 유예'}))
+        # 교통카드 이용분만 전전월로 잡히는 공통 안내는 전월 실적 카드입니다.
+        self.assertIsNone(auto_review_reason({'spendBasis': '전월 1일~말일 이용금액. 교통카드는 전전월, 해외는 매입일 기준'}))
+        self.assertIsNone(auto_review_reason({'spendBasis': '전월 이용금액(후불교통은 전전월 이용분)'}))
+        self.assertIsNotNone(auto_review_reason({'spendBasis': '전전월 1일~말일 이용금액, 교통 포함'}))
 
     def test_shared_cap_missing_cannot_leak(self):
         rows = [{'label': label, 'valueType': '할인', 'value': '5%', 'shared': '쇼핑 공유',

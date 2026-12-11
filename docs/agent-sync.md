@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-11 12:16 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-11 13:31 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,15 @@ _자동 생성 2026-12-11 12:16 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#869](https://github.com/uio412-source/my-website/pull/869) | 기타 | docs: card-terms 정밀 칸 작성 예시·지킬 것을 규칙서에 추가 | 2026-12-11 13:30 | 5파일 · data/ 2 · docs/ 2 · 루트 1 | 머지 |
+| [#871](https://github.com/uio412-source/my-website/pull/871) | Claude | feat(cards): 주유 리터당 할인을 리터당 2,000원 가정으로 피킹률에 반영 | 2026-12-11 13:09 | 5파일 · tools/data 2 · docs/ 1 · paymorevent/ 1 외… | 머지 |
+| [#870](https://github.com/uio412-source/my-website/pull/870) | Claude | fix(cards): 수수료 면제 미확인 카드도 상세 피킹률을 목록과 같게 | 2026-12-11 13:02 | 5파일 · paymorevent/ 2 · docs/ 1 · tools/data 1 외… | 머지 |
+| [#856](https://github.com/uio412-source/my-website/pull/856) | Claude | fix(cards): 한도 있는 혜택 줄을 '한도 없음' 요율로 옮기지 않기 (월 n회·빈 월 한도) | 2026-12-11 12:56 | 5파일 · tools/data 2 · docs/ 1 · paymorevent/ 1 외… | 머지 |
+| [#860](https://github.com/uio412-source/my-website/pull/860) | Claude | fix(cards): ALL 우리카드 Infinite·Premium 아코르 적립 총액 한도 제거 | 2026-12-11 12:53 | 1파일 · paymorevent/ 1 | 머지 |
+| [#859](https://github.com/uio412-source/my-website/pull/859) | Claude | fix(cards): IBK포인트체크 50만원 구간 커피 적립 한도 5천 → 8천P | 2026-12-11 12:52 | 1파일 · paymorevent/ 1 | 머지 |
+| [#858](https://github.com/uio412-source/my-website/pull/858) | Claude | fix(cards): K-패스 → 모두의카드 이름 13장 갱신 + 쇼핑앤조이 표기 정정 | 2026-12-11 12:52 | 8파일 · paymorevent/ 5 · tools/data 2 · docs/ 1 | 머지 |
+| [#855](https://github.com/uio412-source/my-website/pull/855) | Claude | fix(calc): 손 검수 건당 한도(transactionCap)를 계산기 단건 결제에 적용 | 2026-12-11 12:52 | 2파일 · paymorevent/ 2 | 머지 |
+| [#857](https://github.com/uio412-source/my-website/pull/857) | 기타 | card-terms: 상품안내장 기반 정밀 DB 123장 + 정밀 칸 스키마 | 2026-12-11 12:50 | 20파일 · data/inbox/card-terms 13 · data/ 2 · doc… | 머지 |
 | [#854](https://github.com/uio412-source/my-website/pull/854) | Claude | Hotels: 아코르 프로모 등록·예약 마감 표시 + 빠진 2건 추가 | 2026-12-11 11:39 | 7파일 · assets/ 1 · data/inbox/hotel-events 1 · d… | 머지 |
 | [#853](https://github.com/uio412-source/my-website/pull/853) | Claude | Hotels: 성급 없는 호텔을 '미확인'으로 표시 | 2026-12-11 11:05 | 6파일 · assets/ 2 · data/ 2 · docs/ 2 | 머지 |
 | [#852](https://github.com/uio412-source/my-website/pull/852) | Claude | travel: 여행준비 끝난 행사 숨김, 라운지 쓸모 순 정렬 | 2026-12-11 11:02 | 5파일 · data/ 2 · docs/ 2 · assets/ 1 | 머지 |
@@ -53,15 +62,6 @@ _자동 생성 2026-12-11 12:16 KST · `python tools/data/agent_sync.py` · 기�
 | [#841](https://github.com/uio412-source/my-website/pull/841) | Pickle | chore(agent): Pickle 10일차 야간 검수 기록 — PR #840·배포 확인 | 2026-12-11 02:52 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#840](https://github.com/uio412-source/my-website/pull/840) | Pickle | fix(cards): 카드 10일차 야간 검수 — 우리·광주 정리본 12장 신설, A14 2→0 | 2026-12-11 02:48 | 8파일 · data/inbox/card-terms 3 · docs/ 2 · paymo… | 머지 |
 | [#839](https://github.com/uio412-source/my-website/pull/839) | Pickle | chore(agent): Pickle 12-10 이벤트 최신화 기록 — PR #838·배포 확인 | 2026-12-10 06:23 | 4파일 · data/ 2 · docs/ 2 | 머지 |
-| [#838](https://github.com/uio412-source/my-website/pull/838) | Pickle | data(events): 12-10 최신화 — 하나·KB 카드 이벤트 15건, 카카오뱅크 트래블 체크 신규… | 2026-12-10 06:16 | 8파일 · data/inbox/hotel-events 3 · data/inbox/ca… | 머지 |
-| [#837](https://github.com/uio412-source/my-website/pull/837) | Pickle | chore(agent): Pickle 9일차 야간 검수 기록 — PR #836·배포 확인 | 2026-12-10 03:01 | 3파일 · data/ 2 · docs/ 1 | 머지 |
-| [#836](https://github.com/uio412-source/my-website/pull/836) | Pickle | fix(cards): 카드 9일차 야간 검수 — 통합 한도 4장 정정·변환기 정리본 반영 | 2026-12-10 02:54 | 11파일 · data/inbox/card-terms 3 · docs/ 3 · data… | 머지 |
-| [#835](https://github.com/uio412-source/my-website/pull/835) | Pickle | chore(data): 수집 대기열 갱신(이벤트 12-09) | 2026-12-09 06:25 | 3파일 · data/ 2 · docs/ 1 | 머지 |
-| [#834](https://github.com/uio412-source/my-website/pull/834) | Pickle | docs(agents): 공용 현황판 갱신 — Pickle 이벤트 실행 기록 | 2026-12-09 06:24 | 2파일 · data/ 1 · docs/ 1 | 머지 |
-| [#833](https://github.com/uio412-source/my-website/pull/833) | Pickle | data(events): Mr. Hotels 12월 최신화·중복 정리 + 삼성카드 12월 이벤트 | 2026-12-09 06:19 | 9파일 · data/inbox/hotel-events 6 · data/ 1 · dat… | 머지 |
-| [#832](https://github.com/uio412-source/my-website/pull/832) | Pickle | fix(cards): 8일차 정정 카드의 중복 조건 문구 제거 | 2026-12-09 03:00 | 2파일 · data/inbox/card-terms 2 | 머지 |
-| [#831](https://github.com/uio412-source/my-website/pull/831) | Pickle | fix(cards): 카드 8일차 야간 검수 — 혜택별 전월실적·통합 한도 6장 정정 | 2026-12-09 02:54 | 14파일 · data/inbox/card-terms 5 · docs/ 4 · data… | 머지 |
-| [#830](https://github.com/uio412-source/my-website/pull/830) | Pickle | docs(cards): 7일차 문서에 중복 줄 발견·정정 경위 기록 | 2026-12-08 03:57 | 1파일 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 197시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 198시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -79,12 +79,18 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#860](https://github.com/uio412-source/my-website/pull/860) (초안) | Claude | `ai/claude/fix-woori-all-accor-cap` | 2026-12-11 12:12 | 1파일 · paymorevent/ 1 | fix(cards): ALL 우리카드 Infinite·Premium 아코르 적립 총액 한… |
-| [#859](https://github.com/uio412-source/my-website/pull/859) (초안) | Claude | `ai/claude/fix-ibk-point-check-cap` | 2026-12-11 12:06 | 1파일 · paymorevent/ 1 | fix(cards): IBK포인트체크 50만원 구간 커피 적립 한도 5천 → 8천P |
-| [#858](https://github.com/uio412-source/my-website/pull/858) (초안) | Claude | `ai/claude/fix-card-names-modu` | 2026-12-11 12:04 | 8파일 · paymorevent/ 5 · tools/data 2 · d… | fix(cards): K-패스 → 모두의카드 이름 13장 갱신 + 쇼핑앤조이 표기 정정 |
-| [#857](https://github.com/uio412-source/my-website/pull/857) (초안) | 기타 | `claude/card-db-guides` | 2026-12-11 11:50 | 19파일 · data/inbox/card-terms 12 · data/… | card-terms: 상품안내장 기반 정밀 DB 123장 + 정밀 칸 스키마 |
-| [#856](https://github.com/uio412-source/my-website/pull/856) (초안) | Claude | `ai/claude/fix-terms-rate-count-li…` | 2026-12-11 11:45 | 3파일 · tools/data 2 · paymorevent/ 1 | fix(cards): 한도 있는 혜택 줄을 '한도 없음' 요율로 옮기지 않기 (월 n회·… |
-| [#855](https://github.com/uio412-source/my-website/pull/855) (초안) | Claude | `ai/claude/fix-calc-transaction-cap` | 2026-12-11 11:37 | 2파일 · paymorevent/ 2 | fix(calc): 손 검수 건당 한도(transactionCap)를 계산기 단건 결제에… |
+| [#876](https://github.com/uio412-source/my-website/pull/876) (초안) | Claude | `ai/claude/picking-fixes-batch4` | 2026-12-11 13:29 | 1파일 · paymorevent/ 1 | fix(cards): 피킹률 정정 묶음 4 — 브라우저 원문 대조 5장 |
+| [#875](https://github.com/uio412-source/my-website/pull/875) (초안) | 기타 | `claude/card-db-guides-2` | 2026-12-11 13:27 | 10파일 · data/ 2 · data/inbox/card-terms … | 카드 DB: 신한 공식 페이지 정리·원더라이프 바로잡기·교통 전전월 규칙 |
+| [#874](https://github.com/uio412-source/my-website/pull/874) (초안) | Claude | `ai/claude/picking-fixes-batch3` | 2026-12-11 13:21 | 1파일 · paymorevent/ 1 | fix(cards): 피킹률 원문 대조 3차 — 신한 6장 한도 반영 |
+| [#873](https://github.com/uio412-source/my-website/pull/873) (초안) | Claude | `ai/claude/picking-fixes-batch2` | 2026-12-11 13:17 | 1파일 · paymorevent/ 1 | fix(cards): 피킹률 원문 대조 2차 — 15장 한도·주유 반영 |
+| [#872](https://github.com/uio412-source/my-website/pull/872) (초안) | Claude | `ai/claude/per-tx-cap-repeat` | 2026-12-11 13:13 | 5파일 · tools/data 2 · docs/ 1 · paymorev… | feat(cards): 건당 한도를 한 달에 여러 번 받는 것으로 피킹률 계산 |
+| [#868](https://github.com/uio412-source/my-website/pull/868) (초안) | Claude | `ai/claude/picking-fixes-batch1` | 2026-12-11 12:40 | 1파일 · paymorevent/ 1 | fix(cards): 피킹률 한도 정정 묶음 1 (#862·#863·#865~#867 합… |
+| [#867](https://github.com/uio412-source/my-website/pull/867) (초안) | Claude | `ai/claude/fix-shared-caps-bliss-g…` | 2026-12-11 12:38 | 1파일 · paymorevent/ 1 | fix(cards): BLISS Point·가온 Biz·EVerywhere 영역·통합 한… |
+| [#866](https://github.com/uio412-source/my-website/pull/866) (초안) | Claude | `ai/claude/fix-woori-happy-nubiz-k…` | 2026-12-11 12:34 | 1파일 · paymorevent/ 1 | fix(cards): 우리 국민행복S2·NU Biz, IBK K-패스(체크) 실적·통합 … |
+| [#865](https://github.com/uio412-source/my-website/pull/865) (초안) | Claude | `ai/claude/fix-tonghap-limits` | 2026-12-11 12:27 | 1파일 · paymorevent/ 1 | fix(cards): 국민행복(NH·IBK)·골든라이프올림 통합 한도·실적 조건 반영 |
+| [#864](https://github.com/uio412-source/my-website/pull/864) (초안) | Claude | `ai/claude/terms-plans-skip-unstat…` | 2026-12-11 12:24 | 3파일 · tools/data 2 · paymorevent/ 1 | fix(cards): '상품설명서 기준'으로만 적힌 혜택을 무실적·무한도로 옮기지 않기 |
+| [#863](https://github.com/uio412-source/my-website/pull/863) (초안) | Claude | `ai/claude/fix-samsung-porsche-rat…` | 2026-12-11 12:20 | 1파일 · paymorevent/ 1 | fix(cards): PORSCHE 삼성카드 적립 조건 정정 (전월 50만원·주유/전기차… |
+| [#862](https://github.com/uio412-source/my-website/pull/862) (초안) | Claude | `ai/claude/fix-nh-kokcheck-rates` | 2026-12-11 12:18 | 1파일 · paymorevent/ 1 | fix(cards): 콕체크카드 피킹률 5%→0.1% (건당 구간 적립·에코머니 최대값 … |
 | [#861](https://github.com/uio412-source/my-website/pull/861) (초안) | Claude | `ai/claude/fix-hana-cashback-starb…` | 2026-12-11 12:16 | 2파일 · paymorevent/ 2 | fix(cards): 하나증권 캐시백 투자 카드 스타벅스 캐시백 5%→10% |
 | [#795](https://github.com/uio412-source/my-website/pull/795) (초안) | Claude | `ai/claude/data-2026-12-05` | 2026-12-05 04:56 | 5파일 · data/ 3 · data/inbox/card-terms 1… | data: 수집 2026-12-05 (Claude · 상품설명서 1종) |
 | [#734](https://github.com/uio412-source/my-website/pull/734) | ChatGPT | `ai/chatgpt/fix-issuance-december-…` | 2026-12-01 16:01 | 7파일 · paymorevent/ 5 · tools/data 2 | fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정 |
@@ -113,10 +119,10 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | - | - | 0건 |
-| Claude | `data/agent-notes/claude.json` | #854 Hotels: 아코르 프로모 등록·예약 마감 표시 + 빠진 … | 2026-12-11 11:39 | 35건 |
+| Claude | `data/agent-notes/claude.json` | #871 feat(cards): 주유 리터당 할인을 리터당 2,000… | 2026-12-11 13:09 | 35건 |
 | Pickle | `data/agent-notes/pickle.json` | #845 chore(agent): Pickle 호텔 도메인·신년 패키… | 2026-12-11 07:39 | 216건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
-| 기타 | **없음 — 만들어 주세요** | - | - | 0건 |
+| 기타 | **없음 — 만들어 주세요** | #869 docs: card-terms 정밀 칸 작성 예시·지킬 것을… | 2026-12-11 13:30 | 0건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 

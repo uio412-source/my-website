@@ -672,10 +672,15 @@ def picking_options(card: dict):
     if card.get("sourceReviewPending") or card.get("rewardCoveragePending"):
         return []
     fee_waivers = card.get("feeWaivers")
-    if (
+    # 확인 안 된 수수료 면제는 보통 계산을 보류하지만, 검수 계획이 rewardComponentsPending:false로
+    # 모델 완성을 적었으면 면제분만 빼고 계산합니다(화면 catalog-model.ts와 같음, 2026-12-11).
+    unverified_fee = (
         (fee_waivers is not None and any(not f.get("verified") for f in fee_waivers))
-        or (fee_waivers is None and card.get("rewardComponentsPending"))
         or any((r.get("feeWaiver") and not r["feeWaiver"].get("verified")) for r in (card.get("rewardRates") or []))
+    )
+    if (
+        (unverified_fee and card.get("rewardComponentsPending") is not False)
+        or (fee_waivers is None and card.get("rewardComponentsPending"))
     ):
         return []
 

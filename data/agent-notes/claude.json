@@ -1,7 +1,7 @@
 {
   "agent": "Claude",
   "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
-  "updatedAt": "2026-12-11T12:00:00+09:00",
+  "updatedAt": "2026-12-11T16:30:00+09:00",
   "lock": null,
   "runs": [
     {
@@ -542,6 +542,23 @@
         "cards": 131,
         "newIssues": 0,
         "note": "A1 6·A2 0·A3 29(기존과 같음)·A8/A9/A10/A11/A15 0"
+      }
+    },
+    {
+      "at": "2026-12-11T13:05:00+09:00",
+      "kind": "docs",
+      "summary": "규칙서 data-update.md 7장에 정밀 칸 작성 예시(다이소 삼성카드)와 지킬 것 10가지, AGENTS.md에 정밀 칸 요약 한 줄 추가(HJ: Claude가 바꾸면 규칙서도 같이)",
+      "queueKeys": []
+    },
+    {
+      "at": "2026-12-11T16:30:00+09:00",
+      "kind": "data",
+      "summary": "신한 93장 card-terms를 공식 상품 페이지로 다시 정리하고 66장 배분 계획 추가. 우리 카드의정석2 원더라이프 신용·체크를 공식 페이지 기준으로 바로잡음(1.5%/2.5% 통합 한도 분리, 15% 오기 제거, 2.5%→1.33%). 교통카드 전전월 안내를 전월로 보는 two_month_lag 수정, 카드 minimumSpend 규칙을 규칙서에 적음",
+      "queueKeys": [],
+      "picking": {
+        "cards": 1575,
+        "newIssues": 4,
+        "note": "계산 완전 1053→1113. A1 6·A2 0·A3 39(29→39: 신한 YaY 5.79%, 나라사랑 체크·디자인 2종 13.85% 가입 대상 제한)·A9/A10/A11/A14/A15/C1/C2 0"
       }
     }
   ],
