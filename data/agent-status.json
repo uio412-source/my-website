@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T10:56:15+09:00",
+  "generatedAt": "2026-12-11T10:59:02+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -35,13 +35,13 @@
     "Claude": {
       "noteFile": "data/agent-notes/claude.json",
       "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
-      "updatedAt": "2026-12-11T16:40:00+09:00",
+      "updatedAt": "2026-12-11T17:00:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 850,
-        "title": "travel: 한시 무비자 종료 예정 표시 (몽골 D-20)",
-        "mergedAt": "2026-12-11T01:55:15Z",
-        "mergedAtKST": "2026-12-11 10:55"
+        "number": 851,
+        "title": "hotels: 탭·발레 숫자 맞추기(휴업 제외), 요금 칸 '수집 전' 정리",
+        "mergedAt": "2026-12-11T01:57:33Z",
+        "mergedAtKST": "2026-12-11 10:57"
       },
       "runs": [
         {
@@ -550,6 +550,12 @@
           "at": "2026-12-11T16:40:00+09:00",
           "kind": "code",
           "summary": "Hotels 숫자 맞추기: 체인 탭 숫자도 휴업 호텔 빼고 셈(전체 291→290, 지도·목록과 같게), 발레 페이지 '서울 호텔 N곳'도 휴업 제외(40→39), 요금 칸 '수집 전'을 '날짜별 확인'+참고 시세로",
+          "queueKeys": []
+        },
+        {
+          "at": "2026-12-11T17:00:00+09:00",
+          "kind": "code",
+          "summary": "Travel 여행준비: 배포 뒤 끝난 행사(예: 하얏트 12-08)를 '오늘 마감'으로 보이던 것을 숫자·목록에서 빼고, 라운지 137종을 국내·해외 둘 다→해외→입국 포함→연회비 낮은 순으로 정렬. KB·NH 12-31 종료일은 공식 목록 기간 확인 메모가 있어 그대로 둠",
           "queueKeys": []
         }
       ],
@@ -1266,21 +1272,11 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 195.4,
+      "ageHours": 195.5,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
-    {
-      "number": 851,
-      "title": "hotels: 탭·발레 숫자 맞추기(휴업 제외), 요금 칸 '수집 전' 정리",
-      "agent": "Claude",
-      "branch": "ai/claude/hotels-counts",
-      "createdAtKST": "2026-12-11 10:53",
-      "area": "6파일 · assets/ 2 · data/ 2 · docs/ 2",
-      "url": "https://github.com/uio412-source/my-website/pull/851",
-      "draft": true
-    },
     {
       "number": 795,
       "title": "data: 수집 2026-12-05 (Claude · 상품설명서 1종)",
@@ -1413,6 +1409,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 851,
+      "title": "hotels: 탭·발레 숫자 맞추기(휴업 제외), 요금 칸 '수집 전' 정리",
+      "agent": "Claude",
+      "branch": "ai/claude/hotels-counts",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T01:57:33Z",
+      "mergedAtKST": "2026-12-11 10:57",
+      "createdAt": "2026-12-11T01:53:31Z",
+      "createdAtKST": "2026-12-11 10:53",
+      "area": "6파일 · assets/ 2 · data/ 2 · docs/ 2",
+      "files": 6,
+      "url": "https://github.com/uio412-source/my-website/pull/851"
+    },
     {
       "number": 850,
       "title": "travel: 한시 무비자 종료 예정 표시 (몽골 D-20)",
