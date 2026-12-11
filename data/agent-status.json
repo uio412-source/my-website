@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T17:24:42+09:00",
+  "generatedAt": "2026-12-12T03:00:35+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -763,10 +763,65 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-11T08:05:00+09:00",
+      "updatedAt": "2026-12-12T03:05:00+09:00",
       "lock": null,
-      "lastMergedPR": null,
+      "lastMergedPR": {
+        "number": 892,
+        "title": "fix(cards): 카드 11일차 야간 검수 — 광주 30·우리 50 정리본 신설, A14 10→2",
+        "mergedAt": "2026-12-11T17:59:23Z",
+        "mergedAtKST": "2026-12-12 02:59"
+      },
       "runs": [
+        {
+          "at": "2026-12-12T03:05:00+09:00",
+          "kind": "audit",
+          "pr": 892,
+          "summary": "11일차 야간 검수 — 10일차가 넘긴 광주은행 30장·우리카드 50장(80장)을 원문에서 전부 판독해 card-terms 정리본을 신설했습니다(혜택 줄 296개). 광주은행은 브라우저로 상세를 한 번 열고 같은 출처 iframe으로 body.innerText를 읽었고(#content_jump는 머리말만 담아 실패), 우리카드는 모든 [role=tabpanel] textContent를 이어 붙였습니다(첫 탭이 '프리미엄 기프트'인 카드가 있어 첫 탭만 읽으면 혜택 표를 놓침). 심의필 날짜는 body.innerText 정규식으로 docDate에 넣었습니다. 정리본을 붙이자 A14가 10건으로 늘어 통합 한도를 쓰는 광주 8장(S-OIL 주유·광주상생·다자녀·메가박스 2종·목포사랑·에듀플러스·오일모아)에 groups/groupIds를 terms-plans.json.gz에 보완했습니다(정의되지 않은 그룹 g0 참조로 계산이 비던 에듀플러스도 정리). 보완 후 계산값 S-OIL 2.00%·에듀플러스 4.00%·다자녀 3.64%·오일모아 1.43%. A14 10→2(남은 2건 삼성 트레이더스), A3 44·A13 20·A12 23·A6 49 그대로, A8/A9/A10/A11/A15/A16 0 유지, B1 141→157·B2 590→726, validate 643파일, unittest 34건 OK, 유료 모델 0회. 누적 1,133→1,213/1,579.",
+          "picking": {
+            "checked": 80,
+            "source": 80,
+            "compared": 80,
+            "fixed": 80,
+            "pending": 366,
+            "note": "정리본 신설 80장(광주 30·우리 50) · A14 10→2 · 누적 1,213/1,579 · 유료 모델 0회"
+          },
+          "changedCards": [
+            "kj-CDR20220817001",
+            "kj-CDR20190319001",
+            "kj-CDR20240111001",
+            "kj-CDR20220519001",
+            "kj-CDR20220519002",
+            "kj-CDR20200623001",
+            "kj-CDR20240710002",
+            "kj-CDR20240710001"
+          ],
+          "skipped": [
+            {
+              "target": "MG새마을금고 16장 대조",
+              "reason": "정리본은 있으나 카드별 '더보기' 클릭 대조가 남음(이번 회차는 신규 80장에 집중)",
+              "retry": "상세에서 항목별 더보기 클릭 후 표 비교, 4장/회차",
+              "status": "open"
+            },
+            {
+              "target": "A13 20 · A12 23 · A3 44",
+              "reason": "원문이 열린 카드부터 재검수(이번 회차 신규 카드에서는 생기지 않음)",
+              "retry": "docs/picking-audit-cards-2026-12-12-pickle.md 보류 목록",
+              "status": "open"
+            },
+            {
+              "target": "전북 4 · 부산 2 · 우체국 1 · 수협·신협",
+              "reason": "상세에 혜택 표가 없거나 PDF 다운로드 차단",
+              "retry": "발급사 상품공시실 PDF 또는 브라우저 다운로드",
+              "status": "open"
+            },
+            {
+              "target": "collect-queue card-events(오래된 출처)",
+              "reason": "이번 회차는 카드 정리본에 집중",
+              "retry": "lastCollected 오래된 순으로 다음 실행에서",
+              "status": "open"
+            }
+          ]
+        },
         {
           "at": "2026-12-11T07:55:00+09:00",
           "kind": "events",
@@ -1458,10 +1513,10 @@
       "updatedAt": null,
       "lock": null,
       "lastMergedPR": {
-        "number": 890,
-        "title": "fix(cards): 1Q 카드 ALL in 빈 손 검수 계획 정리 — 상품설명서 기준 4.03%",
-        "mergedAt": "2026-12-11T08:21:22Z",
-        "mergedAtKST": "2026-12-11 17:21"
+        "number": 891,
+        "title": "feat(cards): 카드 상세에 데이터 출처 표시 — 상품설명서 원본 / 공식 페이지",
+        "mergedAt": "2026-12-11T08:26:03Z",
+        "mergedAtKST": "2026-12-11 17:26"
       },
       "runs": [],
       "openIssues": 0
@@ -1480,7 +1535,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 201.9,
+      "ageHours": 211.5,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -1627,6 +1682,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 892,
+      "title": "fix(cards): 카드 11일차 야간 검수 — 광주 30·우리 50 정리본 신설, A14 10→2",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-12-12-pickle",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T17:59:23Z",
+      "mergedAtKST": "2026-12-12 02:59",
+      "createdAt": "2026-12-11T17:57:44Z",
+      "createdAtKST": "2026-12-12 02:57",
+      "area": "6파일 · data/inbox/card-terms 2 · docs/ 2 · data/ 1 외 1곳",
+      "files": 6,
+      "url": "https://github.com/uio412-source/my-website/pull/892"
+    },
+    {
+      "number": 891,
+      "title": "feat(cards): 카드 상세에 데이터 출처 표시 — 상품설명서 원본 / 공식 페이지",
+      "agent": "기타",
+      "branch": "claude/card-data-source",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T08:26:03Z",
+      "mergedAtKST": "2026-12-11 17:26",
+      "createdAt": "2026-12-11T08:24:52Z",
+      "createdAtKST": "2026-12-11 17:24",
+      "area": "12파일 · paymorevent/ 6 · data/ 2 · docs/ 2 외 2곳",
+      "files": 12,
+      "url": "https://github.com/uio412-source/my-website/pull/891"
+    },
     {
       "number": 890,
       "title": "fix(cards): 1Q 카드 ALL in 빈 손 검수 계획 정리 — 상품설명서 기준 4.03%",
@@ -2144,46 +2227,18 @@
       "area": "6파일 · assets/ 2 · data/ 2 · docs/ 2",
       "files": 6,
       "url": "https://github.com/uio412-source/my-website/pull/853"
-    },
-    {
-      "number": 852,
-      "title": "travel: 여행준비 끝난 행사 숨김, 라운지 쓸모 순 정렬",
-      "agent": "Claude",
-      "branch": "ai/claude/travel-prep-sort",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T02:02:55Z",
-      "mergedAtKST": "2026-12-11 11:02",
-      "createdAt": "2026-12-11T01:59:12Z",
-      "createdAtKST": "2026-12-11 10:59",
-      "area": "5파일 · data/ 2 · docs/ 2 · assets/ 1",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/852"
-    },
-    {
-      "number": 851,
-      "title": "hotels: 탭·발레 숫자 맞추기(휴업 제외), 요금 칸 '수집 전' 정리",
-      "agent": "Claude",
-      "branch": "ai/claude/hotels-counts",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T01:57:33Z",
-      "mergedAtKST": "2026-12-11 10:57",
-      "createdAt": "2026-12-11T01:53:31Z",
-      "createdAtKST": "2026-12-11 10:53",
-      "area": "6파일 · assets/ 2 · data/ 2 · docs/ 2",
-      "files": 6,
-      "url": "https://github.com/uio412-source/my-website/pull/851"
     }
   ],
   "queue": {
-    "built": "2026-12-11",
+    "built": "2026-12-12",
     "nextStart": {
-      "cards": "kb-09084",
+      "cards": "internet-1",
       "brandPrograms": "shinhan-mastercard-titanium"
     },
     "counts": {
       "cards": {
-        "done": 1441,
-        "todo": 22,
+        "done": 1450,
+        "todo": 13,
         "total": 1463
       },
       "brandPrograms": {
@@ -2198,12 +2253,12 @@
       }
     },
     "lastCollected": {
-      "card-terms": "2026-12-11",
+      "card-terms": "2026-12-12",
       "brand-services": "2026-12-02",
-      "card-events": "2026-12-10",
-      "hotel-events": "2026-12-10",
+      "card-events": "2026-12-11",
+      "hotel-events": "2026-12-11",
       "travel-events": "2026-12-05",
-      "card-products": "2026-12-10"
+      "card-products": "2026-12-11"
     }
   },
   "skipped": [
