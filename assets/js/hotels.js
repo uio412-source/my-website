@@ -525,7 +525,7 @@
         if (m.kind === 'hotel') {
           const f = m.f;
           const cls = f.closed ? 'off' : f.bf || f.lounge ? 'full' : f.up ? 'up' : 'off';
-          return `<button type="button" class="hm-pin ${cls}" data-i="${i}" aria-label="${esc(m.e.h.name)} · ${m.e.h.stars || ''}성 · ${DOT.filter(([k]) => f[k]).map(([, l]) => l).join('·') || '혜택 없음'}" title="${esc(m.e.h.name)}"><i>${m.e.h.stars || ''}</i></button>`;
+          return `<button type="button" class="hm-pin ${cls}" data-i="${i}" aria-label="${esc(m.e.h.name)} · ${m.e.h.stars ? m.e.h.stars + '성' : '성급 미확인'} · ${DOT.filter(([k]) => f[k]).map(([, l]) => l).join('·') || '혜택 없음'}" title="${esc(m.e.h.name)}"><i>${m.e.h.stars || ''}</i></button>`;
         }
         return `<button type="button" class="hm-bub k-${m.kind}${m.dim ? ' dim' : ''}${m.lp ? ' lp-' + m.lp : ' nolab'}" data-i="${i}" style="--r:${m.r.toFixed(1)}px" aria-label="${esc(m.label)} 호텔 ${m.n}곳"><b>${m.n}</b><span>${esc(m.label)}</span></button>`;
       }).join('');
@@ -639,13 +639,13 @@
       const head = `<div class="hx-h hx-head" aria-hidden="true"><span></span><span>호텔명</span><span>성급</span><span>위치</span>${DOT.map(([, l]) => `<span>${l}</span>`).join('')}</div>`;
       return `<div class="wl-rows hx-table">${head}${rows.map(({ e, f }) => {
         const img = imageOf(e);
-        const star = e.h.stars ? e.h.stars + '성' : '—';
+        const star = e.h.stars ? e.h.stars + '성' : '';
         const prog = current === 'all' ? `<em class="hm-prog" data-p="${e.pg}">${esc(P[e.pg].name)}</em>` : '';
         return `<button type="button" class="hx-h${f.bf || f.lounge || f.up ? '' : ' off'}" data-key="${esc(e.key)}">
           <span class="hx-img">${img ? `<img src="${esc(img)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}<span class="hx-ph" aria-hidden="true">${esc(star)}</span></span>
           <span class="hx-name"><b>${esc(e.h.name)}</b>${prog || f.note ? `<small>${prog}${esc(f.note || '')}</small>` : ''}</span>
-          <span class="hx-star">${esc(star)}</span>
-          <span class="hx-loc"><span class="m">${esc(star)} · </span>${esc(cityLabel(e))}</span>
+          <span class="hx-star${star ? '' : ' none'}">${star || '미확인'}</span>
+          <span class="hx-loc"><span class="m">${star || '성급 미확인'} · </span>${esc(cityLabel(e))}</span>
           ${DOT.map(([k, l]) => `<span class="hx-dot" data-k="${k}"${f[k] ? ' data-on' : ''} aria-label="${l} ${f[k] ? '있음' : '없음'}"><i aria-hidden="true"></i><em>${l}</em></span>`).join('')}
         </button>`;
       }).join('')}</div>`;
@@ -726,7 +726,7 @@
       if (!e) return;
       const info = P[e.pg];
       const img = imageOf(e);
-      const star = e.h.stars ? `${'★'.repeat(e.h.stars)} ${e.h.stars}성` : '성급 정보 없음';
+      const star = e.h.stars ? `${'★'.repeat(e.h.stars)} ${e.h.stars}성` : '성급 미확인';
       const closed = e.h.closedFrom && e.h.closedFrom <= day;
       const mine = myTier(e.pg);
       const tiers = info.noTier ? [{ n: '혜택 포함 요금' }] : info.tiers;
@@ -747,14 +747,14 @@
       const vk = [e.key, e.h.same, ...(alsoVia[e.key] || []).map((x) => x.key)].find((k) => k && valetOf[k]);
       const vl = vk ? valetOf[vk] : null;
       $('card').innerHTML = `
-        <div class="hm-c-img">${img ? `<img src="${esc(img)}" alt="${esc(e.h.name)}" decoding="async" referrerpolicy="no-referrer">` : ''}<span class="hx-ph" aria-hidden="true">${e.h.stars || ''}성</span>
+        <div class="hm-c-img">${img ? `<img src="${esc(img)}" alt="${esc(e.h.name)}" decoding="async" referrerpolicy="no-referrer">` : ''}<span class="hx-ph" aria-hidden="true">${e.h.stars ? e.h.stars + '성' : ''}</span>
           <button class="sheet-x hm-c-x" type="button" data-close aria-label="닫기">✕</button></div>
         <div class="hm-c-body">
           <div class="hm-c-top"><span class="hm-prog" data-p="${e.pg}">${esc(info.name)}</span><span class="hm-c-star">${star}</span></div>
           <h2 id="hx-h-title">${esc(e.h.name)}</h2>
           <p class="hm-c-loc">${esc(e.country)} · ${esc(cityLabel(e))}${A.hotels[e.key] ? '' : ' 일대'}</p>
           <dl class="hm-c-facts">
-            <div><dt>성급</dt><dd><b>${e.h.stars ? e.h.stars + '성' : '—'}</b><small>${e.country === '한국' ? '호텔업 등급 기준' : '브랜드 등급 기준 추정'}</small></dd></div>
+            <div><dt>성급</dt><dd>${e.h.stars ? `<b>${e.h.stars}성</b><small>${e.country === '한국' ? '호텔업 등급 기준' : '브랜드 등급 기준 추정'}</small>` : '<b class="muted">미확인</b><small>공식 성급 정보를 찾지 못했어요</small>'}</dd></div>
             <div><dt>1박 평균가</dt><dd>${priceText(e)}</dd></div>
           </dl>
           ${closed ? `<p class="hm-c-closed">${esc(e.h.closureNote || '휴업 중')}</p>` : ''}

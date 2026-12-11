@@ -108,6 +108,7 @@ a.hx-h:focus-visible, button.hx-h:focus-visible { outline: 2px solid var(--color
 .hx-name small { font-size: .74rem; color: var(--color-muted); line-height: 1.4; }
 .hx-star, .hx-loc { font-size: .82rem; color: var(--color-muted); white-space: nowrap; }
 .hx-star { font-weight: 700; color: var(--color-text); }
+.hx-star.none { font-weight: 600; color: var(--color-muted); }
 .hx-loc .m { display: none; }
 .hx-dot { display: flex; flex-direction: column; align-items: center; gap: 3px; }
 .hx-dot i { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--color-border); }
