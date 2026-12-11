@@ -765,6 +765,10 @@ def picking_options(card: dict):
                 outside = excluded and fill != float("inf")
                 if outside:
                     spend = min(fill, SUBSCRIPTION_SPEND if sub else float("inf"))
+                    if fixed and not sub:
+                        # 자동납부 정액(월 N원을 요율 1로 적은 줄): 청구액을 실적과 같은 금액으로 봄
+                        # (14장 '렌탈은 보수적으로', 시나리오와 같은 값 — 2026-12-11 전수검사)
+                        spend = r["minimumSpend"]
                 result = reward_at_spend(r, spend)
                 if not result:
                     continue
