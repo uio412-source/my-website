@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import {defineConfig, type Plugin} from 'vite';
 import {buildCardFiles} from './scripts/card-list.mjs';
 import {attachTerms, readCardTerms} from './scripts/card-terms.mjs';
+import {attachRuleTerms} from './scripts/rule-terms.mjs';
 import {dbProgress, kstToday} from './scripts/db-progress.mjs';
 import {applyVerifiedCardRules, readVerifiedCardRules} from './scripts/verified-card-rules.mjs';
 import {buildIssuanceBadgeFile, ISSUANCE_BADGE_FILE} from './scripts/issuance-badges.mjs';
@@ -18,7 +19,8 @@ function cardListFiles(): Plugin {
     const snapshot = readJSON('./data/catalog-snapshot.json');
     const cards = applyVerifiedCardRules(snapshot.cards, readVerifiedCardRules(), {summary: true});
     // 카드 목록·검색만 앱이 읽습니다. catalog-snapshot.json은 빌드·검증용이라 dist에 내보내지 않습니다(12.5MB 절감).
-    return buildCardFiles({...snapshot, cards: attachTerms(cards, readCardTerms()).cards}, readJSON('./data/card-images.json'));
+    // 계산기 정확도: 정리본의 건당 한도·가맹점 목록·발급 대상을 계산 규칙에 붙입니다(scripts/rule-terms.mjs).
+    return buildCardFiles({...snapshot, cards: attachRuleTerms(attachTerms(cards, readCardTerms()).cards).cards}, readJSON('./data/card-images.json'));
   };
   const initial = build();
   return {

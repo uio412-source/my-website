@@ -184,13 +184,16 @@ test('DB 회귀: 미미카드(오전 5~9시·일 1회)와 삼성라이온즈카�
   assert.ok(engine.rankExcluded(db, 50000, 'food', 40).some(p => p.profile.card.id === mimi.id), '조건부 혜택으로는 따로 보여 준다');
   const venueRow = engine.rankExcluded(db, 50000, 'other', 40).find(p => p.profile.card.id === lions.id);
   assert.ok(venueRow);
-  assert.match(String(venueRow.condition), /삼성라이온즈에서만/);
+  // 정리본 적용처가 있으면 그 가맹점 이름으로('삼성라이온즈 홈경기 입장권·삼성라이온즈몰 등에서만')
+  assert.match(String(venueRow.condition), /삼성라이온즈.*에서만/);
 });
 
 test('DB 회귀: 뱅크샐러드 빨대카드는 최저 실적 구간 한도(5,000원)로 계산된다', {skip}, () => {
   const straw = byName('뱅크샐러드 빨대카드');
-  const top = engine.rankPayment(db, 50000, 'food', 300).find(p => p.profile.card.id === straw.id);
-  assert.ok(top, '일반 음식점 혜택으로는 남는다');
+  // 커피 혜택은 스타벅스·투썸플레이스·폴바셋에서만(상품설명서 적용처) — 정리본이 붙으면 특정 가맹점 목록으로 갑니다(2026-12-11).
+  const top = engine.rankPayment(db, 50000, 'food', 300).find(p => p.profile.card.id === straw.id)
+    ?? engine.rankExcluded(db, 50000, 'food', 300).find(p => p.profile.card.id === straw.id);
+  assert.ok(top, '음식점 혜택으로 남는다');
   assert.equal(top.benefit, 5000, '150만원 구간 한도(25,000원)를 붙이지 않는다');
 });
 

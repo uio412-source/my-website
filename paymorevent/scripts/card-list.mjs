@@ -16,6 +16,8 @@ const LIST_FIELDS = [
   'id', 'issuer', 'issuerGroup', 'name', 'type', 'familyId', 'familyName', 'searchAliases',
   // Filters
   'brands', 'annualFeeMin', 'minimumSpend', 'issuanceStatus', 'discontinuedAt', 'discontinuationSourceUrl', 'termsUrl',
+  // Calculator: issue-target restriction (scripts/rule-terms.mjs)
+  'issueTarget',
   // Benefit chips and hashtags (browseThemes, featureTags, cardThemes, benefitKinds)
   'tags', 'themeTags', 'benefitKinds', 'networkServices',
   // Picking rate (pickingOptions)

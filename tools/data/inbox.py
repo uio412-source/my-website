@@ -477,7 +477,7 @@ def check_card_terms(doc: dict, where: str, p: Problems):
     for i, c in enumerate(cards):
         w = f"{where} cards[{i}]"
         if not _keys(p, w, c, {"name", "cardType", "url", "termsUrl", "docDate", "annualFee", "brands", "minimumSpend", "spendExclusions", "benefitExclusions", "benefits"},
-                     {"cardId", "queueKey", "spendBasis", "grace", "brandPrograms", "status", "discontinuedAt", "discontinuationSourceUrl"}):
+                     {"cardId", "queueKey", "spendBasis", "grace", "brandPrograms", "status", "discontinuedAt", "discontinuationSourceUrl", "issueTarget"}):
             continue
         if "cardId" in c and c["cardId"] is not None and not (isinstance(c["cardId"], str) and CARD_ID.match(c["cardId"])):
             p.add(w, "cardId는 catalog-snapshot의 id 또는 null")
@@ -522,6 +522,8 @@ def check_card_terms(doc: dict, where: str, p: Problems):
         for k in ("spendBasis", "grace"):
             if k in c and c[k] is not None and not _text(c[k], 2, 100):
                 p.add(w, f"{k}는 100자 이내 문장 또는 null")
+        if "issueTarget" in c and c["issueTarget"] is not None and not _text(c["issueTarget"], 2, 40):
+            p.add(w, "issueTarget은 발급 대상 제한(예: '국제학생증 소지자', '용인시 거주자', '개인사업자') 40자 이내 또는 null")
         if "brandPrograms" in c and (not isinstance(c["brandPrograms"], list) or not all(isinstance(x, str) and ID.match(x) for x in c["brandPrograms"])):
             p.add(w, "brandPrograms는 brand-services 프로그램 id 배열")
         bens = c.get("benefits")
@@ -530,7 +532,8 @@ def check_card_terms(doc: dict, where: str, p: Problems):
             continue
         for j, b in enumerate(bens):
             bw = f"{w} benefits[{j}]"
-            if not _keys(p, bw, b, {"label", "place", "value", "valueType"}, {"group", "minimumSpend", "tiers", "cap", "capScope", "shared", "sharedCap", "sharedTiers", "limits", "conditions"}):
+            if not _keys(p, bw, b, {"label", "place", "value", "valueType"}, {"group", "minimumSpend", "tiers", "cap", "capScope", "shared", "sharedCap", "sharedTiers", "limits", "conditions",
+                                                                  "perPaymentCap", "perPaymentSpendCap", "merchants"}):
                 continue
             if not _text(b.get("label"), 1, 20):
                 p.add(bw, "label은 구분 칸(20자 이내, 예: 커피·대중교통·해외)")
@@ -568,6 +571,12 @@ def check_card_terms(doc: dict, where: str, p: Problems):
             for k in ("shared", "limits"):
                 if k in b and b[k] is not None and not _text(b[k], 1, 40):
                     p.add(bw, f"{k}는 40자 이내 (shared: 통합 한도 묶음 이름, limits: '월 1회' 등)")
+            for k in ("perPaymentCap", "perPaymentSpendCap"):
+                if k in b and not _int_or_none(b[k]):
+                    p.add(bw, f"{k}는 원 단위 정수 또는 null (perPaymentCap: 건당 할인·적립 한도, perPaymentSpendCap: 1회 이용금액 한도)")
+            merchants = b.get("merchants")
+            if merchants is not None and (not isinstance(merchants, list) or not merchants or len(merchants) > 30 or not all(_text(x, 1, 30) for x in merchants)):
+                p.add(bw, "merchants는 적용 가맹점 이름 배열(1~30개, 각 30자 이내) 또는 null — 업종 전체에 주는 혜택이면 생략")
             cond = b.get("conditions")
             if cond is not None and (not isinstance(cond, list) or len(cond) > 6 or not all(_text(x, 2, 100) for x in cond)):
                 p.add(bw, "conditions는 0~6개, 각 100자 이내")
