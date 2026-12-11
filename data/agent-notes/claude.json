@@ -1,7 +1,7 @@
 {
   "agent": "Claude",
   "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
-  "updatedAt": "2026-12-11T16:00:00+09:00",
+  "updatedAt": "2026-12-11T16:20:00+09:00",
   "lock": null,
   "runs": [
     {
@@ -498,6 +498,12 @@
       "at": "2026-12-11T16:00:00+09:00",
       "kind": "code",
       "summary": "Cards 화면 정리: 계산기 금액 입력칸 쉼표 표시·만원 요약, 바닥글 DB 진행률 상자를 '데이터 수집 현황' 접힘 상자로, Travel 설명 '여행지 · 여행준비'",
+      "queueKeys": []
+    },
+    {
+      "at": "2026-12-11T16:20:00+09:00",
+      "kind": "code",
+      "summary": "Travel 몽골 무비자 종료 예정 표시: 60일 안이면 'D-N 종료 예정'+연장 발표 전 안내, 나라 칩에 '무비자 D-N', 몽골 입국 조건 12-11 주몽골 대사관 공지로 다시 확인(2026-12-31까지, 연장 공지 없음)",
       "queueKeys": []
     }
   ],
