@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T03:00:35+09:00",
+  "generatedAt": "2026-12-12T03:04:14+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -776,14 +776,14 @@
           "at": "2026-12-12T03:05:00+09:00",
           "kind": "audit",
           "pr": 892,
-          "summary": "11일차 야간 검수 — 10일차가 넘긴 광주은행 30장·우리카드 50장(80장)을 원문에서 전부 판독해 card-terms 정리본을 신설했습니다(혜택 줄 296개). 광주은행은 브라우저로 상세를 한 번 열고 같은 출처 iframe으로 body.innerText를 읽었고(#content_jump는 머리말만 담아 실패), 우리카드는 모든 [role=tabpanel] textContent를 이어 붙였습니다(첫 탭이 '프리미엄 기프트'인 카드가 있어 첫 탭만 읽으면 혜택 표를 놓침). 심의필 날짜는 body.innerText 정규식으로 docDate에 넣었습니다. 정리본을 붙이자 A14가 10건으로 늘어 통합 한도를 쓰는 광주 8장(S-OIL 주유·광주상생·다자녀·메가박스 2종·목포사랑·에듀플러스·오일모아)에 groups/groupIds를 terms-plans.json.gz에 보완했습니다(정의되지 않은 그룹 g0 참조로 계산이 비던 에듀플러스도 정리). 보완 후 계산값 S-OIL 2.00%·에듀플러스 4.00%·다자녀 3.64%·오일모아 1.43%. A14 10→2(남은 2건 삼성 트레이더스), A3 44·A13 20·A12 23·A6 49 그대로, A8/A9/A10/A11/A15/A16 0 유지, B1 141→157·B2 590→726, validate 643파일, unittest 34건 OK, 유료 모델 0회. 누적 1,133→1,213/1,579.",
+          "summary": "11일차 야간 검수 — 10일차가 넘긴 광주은행 30장·우리카드 50장(80장)을 원문에서 전부 판독해 card-terms 정리본을 신설했습니다(혜택 줄 296개). 광주은행은 브라우저로 상세를 한 번 열고 같은 출처 iframe으로 body.innerText를 읽었고(#content_jump는 머리말만 담아 실패), 우리카드는 모든 [role=tabpanel] textContent를 이어 붙였습니다(첫 탭이 '프리미엄 기프트'인 카드가 있어 첫 탭만 읽으면 혜택 표를 놓침). 심의필 날짜는 body.innerText 정규식으로 docDate에 넣었습니다. 정리본을 붙이자 A14가 10건으로 늘어 통합 한도를 쓰는 광주 8장(S-OIL 주유·광주상생·다자녀·메가박스 2종·목포사랑·에듀플러스·오일모아)에 groups/groupIds를 terms-plans.json.gz에 보완했습니다(정의되지 않은 그룹 g0 참조로 계산이 비던 에듀플러스도 정리). 보완 후 계산값 S-OIL 2.00%·에듀플러스 4.00%·다자녀 3.64%·오일모아 1.43%. A14 10→2(남은 2건 삼성 트레이더스), A3 44·A13 20·A12 23·A6 49 그대로, A8/A9/A10/A11/A15/A16 0 유지, B1 141→157·B2 590→726, validate 643파일, unittest 34건 OK, 유료 모델 0회. 누적 1,133→1,213/1,579. 시간이 남아 MG새마을금고 6장(15273·15417·15066·15272·15486·15822)을 대조해 3장을 보완했습니다 — mg-15417 연회비 null→17,000원, mg-15486 전월실적·통합 한도(30~60만 1만/60~100만 2만/100만+ 4만)·연회비 19,000원·영역 그룹 연결, mg-15822 해외 수수료 면제 추가(2026-12-12-mg-pickle.json). validate 644파일, A14 2건 유지.",
           "picking": {
             "checked": 80,
             "source": 80,
             "compared": 80,
             "fixed": 80,
             "pending": 366,
-            "note": "정리본 신설 80장(광주 30·우리 50) · A14 10→2 · 누적 1,213/1,579 · 유료 모델 0회"
+            "note": "정리본 신설 80장(광주 30·우리 50)+MG 보완 3장 · A14 10→2 · 누적 1,213/1,579 · 유료 모델 0회"
           },
           "changedCards": [
             "kj-CDR20220817001",
@@ -793,13 +793,16 @@
             "kj-CDR20220519002",
             "kj-CDR20200623001",
             "kj-CDR20240710002",
-            "kj-CDR20240710001"
+            "kj-CDR20240710001",
+            "mg-15417",
+            "mg-15486",
+            "mg-15822"
           ],
           "skipped": [
             {
-              "target": "MG새마을금고 16장 대조",
-              "reason": "정리본은 있으나 카드별 '더보기' 클릭 대조가 남음(이번 회차는 신규 80장에 집중)",
-              "retry": "상세에서 항목별 더보기 클릭 후 표 비교, 4장/회차",
+              "target": "MG새마을금고 나머지 10장 대조",
+              "reason": "6장은 12일차 새벽에 대조·3장 보완, 나머지 10장(mg-105023·104064·103827·102341·101488·100754·100133·104566·mg-deonaun·101353)이 남음",
+              "retry": "카드 상세 요약 4줄로 1차 대조 후 '더보기' 표 확인, 4~5장/회차",
               "status": "open"
             },
             {
@@ -1535,11 +1538,21 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 211.5,
+      "ageHours": 211.6,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
+    {
+      "number": 893,
+      "title": "chore(agent): Pickle 11일차 야간 검수 기록 — PR #892, 대기열 갱신",
+      "agent": "Pickle",
+      "branch": "ai/pickle/agent-notes-2026-12-12",
+      "createdAtKST": "2026-12-12 03:00",
+      "area": "4파일 · data/ 3 · docs/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/893",
+      "draft": false
+    },
     {
       "number": 877,
       "title": "feat(cards): 카드 계산기 첫 탭에 '받을 혜택' 추가",
@@ -2213,20 +2226,6 @@
       "area": "7파일 · assets/ 1 · data/inbox/hotel-events 1 · docs/ 1 외 4곳",
       "files": 7,
       "url": "https://github.com/uio412-source/my-website/pull/854"
-    },
-    {
-      "number": 853,
-      "title": "Hotels: 성급 없는 호텔을 '미확인'으로 표시",
-      "agent": "Claude",
-      "branch": "ai/claude/hotels-star-unknown",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T02:05:17Z",
-      "mergedAtKST": "2026-12-11 11:05",
-      "createdAt": "2026-12-11T02:04:09Z",
-      "createdAtKST": "2026-12-11 11:04",
-      "area": "6파일 · assets/ 2 · data/ 2 · docs/ 2",
-      "files": 6,
-      "url": "https://github.com/uio412-source/my-website/pull/853"
     }
   ],
   "queue": {
