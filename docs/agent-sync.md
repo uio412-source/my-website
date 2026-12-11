@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-11 15:57 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-11 16:06 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-11 15:57 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#882](https://github.com/uio412-source/my-website/pull/882) | 기타 | 카드 계산기: 스카이패스 1마일 20원·아시아나 15원으로 마일리지 카드 계산 | 2026-12-11 15:59 | 8파일 · data/ 2 · docs/ 2 · tools/data 2 외 2곳 | 머지 |
 | [#881](https://github.com/uio412-source/my-website/pull/881) | 기타 | 카드 DB: 전월실적 정리 45장·정리본 없던 46장 추가·통합 한도 26장 재정리 | 2026-12-11 15:17 | 45파일 · data/inbox/card-terms 36 · paymorevent/ … | 머지 |
 | [#880](https://github.com/uio412-source/my-website/pull/880) | 기타 | 피킹률 7차: 원문 대조 7장 보정 | 2026-12-11 14:33 | 1파일 · paymorevent/ 1 | 머지 |
 | [#879](https://github.com/uio412-source/my-website/pull/879) | 기타 | fix(cards): 피킹률 정정 묶음 6 — 비율 줄 구간 한도 시나리오 1,563건 제거 + A16 검사 | 2026-12-11 14:17 | 4파일 · docs/ 1 · paymorevent/ 1 · tools/data 1 외… | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-11 15:57 KST · `python tools/data/agent_sync.py` · 기�
 | [#867](https://github.com/uio412-source/my-website/pull/867) | Claude | fix(cards): BLISS Point·가온 Biz·EVerywhere 영역·통합 한도 반영 | 2026-12-11 12:38 | 1파일 · paymorevent/ 1 | 닫힘 |
 | [#866](https://github.com/uio412-source/my-website/pull/866) | Claude | fix(cards): 우리 국민행복S2·NU Biz, IBK K-패스(체크) 실적·통합 한도 반영 | 2026-12-11 12:34 | 1파일 · paymorevent/ 1 | 닫힘 |
 | [#865](https://github.com/uio412-source/my-website/pull/865) | Claude | fix(cards): 국민행복(NH·IBK)·골든라이프올림 통합 한도·실적 조건 반영 | 2026-12-11 12:27 | 1파일 · paymorevent/ 1 | 닫힘 |
-| [#863](https://github.com/uio412-source/my-website/pull/863) | Claude | fix(cards): PORSCHE 삼성카드 적립 조건 정정 (전월 50만원·주유/전기차 월 3만P) | 2026-12-11 12:20 | 1파일 · paymorevent/ 1 | 닫힘 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 200시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 201시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -110,7 +110,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | Claude | `data/agent-notes/claude.json` | #876 fix(cards): 피킹률 정정 묶음 4 — 브라우저 원문… | 2026-12-11 13:59 | 37건 |
 | Pickle | `data/agent-notes/pickle.json` | #845 chore(agent): Pickle 호텔 도메인·신년 패키… | 2026-12-11 07:39 | 216건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
-| 기타 | **없음 — 만들어 주세요** | #881 카드 DB: 전월실적 정리 45장·정리본 없던 46장 추가·… | 2026-12-11 15:17 | 0건 |
+| 기타 | **없음 — 만들어 주세요** | #882 카드 계산기: 스카이패스 1마일 20원·아시아나 15원으로 … | 2026-12-11 15:59 | 0건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
