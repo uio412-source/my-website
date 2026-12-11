@@ -5479,6 +5479,330 @@
           ]
         }
       ]
+    },
+    "ibk-104561": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 50만원 · 기본적립 1%",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "9-basic",
+              "label": "기본적립 1%(국내·외 전 가맹점)",
+              "ratePercent": 1,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=104561&mbkNo=003",
+              "note": "전월 50만원 이상. 한도 없음.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=104561&mbkNo=003",
+          "notes": [
+            "특화적립은 전월 80만원부터."
+          ]
+        },
+        {
+          "label": "전월 80만원 · 특화 영역별 1만P",
+          "minimumSpend": 800000,
+          "budget": 800000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-mart",
+              "label": "이마트·롯데마트·하나로마트 5%",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=104561&mbkNo=003",
+              "note": "영역별 월 1만 포인트. 한도 초과분은 기본 1%.",
+              "spendExcluded": false
+            },
+            {
+              "id": "2-online",
+              "label": "지정 온라인(쿠팡·스마트스토어·SSG·컬리·OTT·배민 등) 2%",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=104561&mbkNo=003",
+              "note": "가맹점 공식 사이트·앱 직접 결제만. PG·간편결제는 기본적립.",
+              "spendExcluded": false
+            },
+            {
+              "id": "3-dining",
+              "label": "음식점 2%",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=104561&mbkNo=003",
+              "note": "영역별 월 1만 포인트.",
+              "spendExcluded": false
+            },
+            {
+              "id": "4-abroad",
+              "label": "해외 2%",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=104561&mbkNo=003",
+              "note": "영역별 월 1만 포인트.",
+              "spendExcluded": false
+            },
+            {
+              "id": "9-basic",
+              "label": "기본적립 1%(국내·외 전 가맹점)",
+              "ratePercent": 1,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=104561&mbkNo=003",
+              "note": "전월 50만원 이상. 한도 없음.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=104561&mbkNo=003",
+          "notes": [
+            "주유 특화적립은 원문 표에서 적립률을 읽을 수 없어 계산에서 뺌.",
+            "특화적립과 기본적립은 중복되지 않음."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "IBK BLISS Point 특화적립(이마트·롯데마트·하나로마트 5%, 온라인·외식·해외 2%)은 전월 80만원 이상, 영역별 월 1만 포인트까지이고 기본적립과 중복되지 않습니다. 5% 무한도로 보던 값을 고쳤습니다(2026-12-11 원문 대조)."
+    },
+    "kb-09176": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 50만원 · 해외 1만점·추가적립 통합 5만점",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "biz",
+              "cap": 50000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-abroad",
+              "label": "해외(해외직구 포함) 2%",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09176&mainCC=a",
+              "note": "월 1만점.",
+              "spendExcluded": false
+            },
+            {
+              "id": "2-biz",
+              "label": "사업지원영역(주유·통신·전자상거래) 0.3%+0.6%",
+              "ratePercent": 0.9,
+              "monthlyCap": 50000,
+              "groupIds": [
+                "biz"
+              ],
+              "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09176&mainCC=a",
+              "note": "건당 1만원 이상. 추가적립을 받은 이용건은 전월실적에서 제외.",
+              "spendExcluded": true
+            },
+            {
+              "id": "3-base",
+              "label": "국내 가맹점 0.3%",
+              "ratePercent": 0.3,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09176&mainCC=a",
+              "note": "건당 1만원 이상 전표만.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09176&mainCC=a",
+          "notes": [
+            "고액결제 추가적립(건당 50만원↑ 0.6%, 100만원↑ 1.0%, 사업지원영역과 통합 5만점)은 건당 금액 조건이라 계산에서 뺌."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "KB 가온 Biz는 국내 0.3%, 해외 2%(월 1만점)에 사업지원영역 0.6%·고액결제(건당 50만원↑ 0.6%, 100만원↑ 1.0%) 추가적립이 통합 월 5만점까지입니다. 고액결제 5만점을 전월 50만원에 받는 것으로 본 5% 시나리오를 뺐습니다(2026-12-11 원문 대조)."
+    },
+    "shinhan-202211210005": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 40만원 · 충전 30%·생활 통합 5천원",
+          "minimumSpend": 400000,
+          "budget": 400000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 5000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-ev",
+              "label": "전기차 충전 30%",
+              "ratePercent": 30,
+              "monthlyCap": 15000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1219683_2207.html",
+              "note": "월 1만5천원.",
+              "spendExcluded": false
+            },
+            {
+              "id": "2-sub",
+              "label": "디지털 구독 20%(넷플릭스·웨이브·티빙·유튜브 프리미엄·멜론·지니·FLO)",
+              "ratePercent": 20,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1219683_2207.html",
+              "note": "생활 캐시백 4개 영역 통합 월 5천원. 인앱·앱마켓 결제 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "3-tel",
+              "label": "이동통신 5%(SKT·KT·LG U+)",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1219683_2207.html",
+              "note": "생활 캐시백 통합 월 5천원. 알뜰폰 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "4-cvs",
+              "label": "편의점 5%(CU·GS25·세븐일레븐)",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1219683_2207.html",
+              "note": "생활 캐시백 통합 월 5천원.",
+              "spendExcluded": false
+            },
+            {
+              "id": "5-cafe",
+              "label": "베이커리·커피 5%(파리바게뜨·뚜레쥬르·스타벅스·투썸)",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1219683_2207.html",
+              "note": "생활 캐시백 통합 월 5천원.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1219683_2207.html",
+          "notes": [
+            "주차 캐시백(5천원 이상 결제 시 5천원, 월 2회)은 정액이라 계산에서 뺌."
+          ]
+        },
+        {
+          "label": "전월 80만원 · 충전 50%·생활 통합 5천원",
+          "minimumSpend": 800000,
+          "budget": 800000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 5000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-ev",
+              "label": "전기차 충전 50%",
+              "ratePercent": 50,
+              "monthlyCap": 20000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1219683_2207.html",
+              "note": "월 2만원.",
+              "spendExcluded": false
+            },
+            {
+              "id": "2-sub",
+              "label": "디지털 구독 20%(넷플릭스·웨이브·티빙·유튜브 프리미엄·멜론·지니·FLO)",
+              "ratePercent": 20,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1219683_2207.html",
+              "note": "생활 캐시백 4개 영역 통합 월 5천원. 인앱·앱마켓 결제 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "3-tel",
+              "label": "이동통신 5%(SKT·KT·LG U+)",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1219683_2207.html",
+              "note": "생활 캐시백 통합 월 5천원. 알뜰폰 제외.",
+              "spendExcluded": false
+            },
+            {
+              "id": "4-cvs",
+              "label": "편의점 5%(CU·GS25·세븐일레븐)",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1219683_2207.html",
+              "note": "생활 캐시백 통합 월 5천원.",
+              "spendExcluded": false
+            },
+            {
+              "id": "5-cafe",
+              "label": "베이커리·커피 5%(파리바게뜨·뚜레쥬르·스타벅스·투썸)",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1219683_2207.html",
+              "note": "생활 캐시백 통합 월 5천원.",
+              "spendExcluded": false
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1219683_2207.html",
+          "notes": [
+            "주차 캐시백(5천원 이상 결제 시 5천원, 월 2회)은 정액이라 계산에서 뺌."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "신한 EVerywhere 생활 캐시백(구독 20%, 통신·편의점·커피 5%)은 네 영역 통합 월 5천원이고, 전기차 충전은 전월 40만원 30%(월 1.5만원)·80만원 50%(월 2만원)입니다. 생활 캐시백을 무한도로 보던 값을 고쳤습니다(2026-12-11 원문 대조)."
     }
   },
   "reviewedAt": "2026-12-10",
