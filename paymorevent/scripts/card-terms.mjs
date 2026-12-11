@@ -68,7 +68,7 @@ const positiveSpend = card => [card.minimumSpend, ...(card.benefits ?? []).map(b
 // explicit card-wide statement (or an existing canonical zero) confirms it.
 const NO_SPEND = /(?:카드\s*전체\s*실적|전월\s*(?:(?:이용|결제)\s*(?:실적|금액)|실적))\s*(?:(?:조건|제한)\s*)?(?:없음|없습니다|없으며|무관)/;
 
-const KEEP = ['name', 'docDate', 'collectedAt', 'url', 'termsUrl', 'spendBasis', 'grace', 'spendExclusions', 'benefitExclusions', 'benefits', 'issueTarget'];
+const KEEP = ['name', 'docDate', 'collectedAt', 'url', 'termsUrl', 'spendBasis', 'grace', 'spendExclusions', 'benefitExclusions', 'benefits', 'issueTarget', 'spendInclusions', 'benefitInclusions', 'vouchers', 'sources', 'unverified'];
 
 /** 카드 상세에 붙일 정리본(없거나 맞지 않으면 null) */
 export function termsFor(card, terms, today = koreaDay()) {
