@@ -1,5 +1,1115 @@
 {
   "cardOverrides": {
+    "shinhan-202504150002": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 20만원 · 생활비 0.8%·한도 5,000P",
+          "minimumSpend": 200000,
+          "budget": 200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 5000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-dom",
+              "label": "국내 0.8%(건당 금액별)",
+              "ratePercent": 0.8,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1232610_2206.html",
+              "note": "건당 2만원 미만 0.2%, 2만~10만원 0.4%, 10만~50만원 0.8%, 50만원 이상 1%. 전월실적 안에서 가장 높은 건당 구간으로 결제한다고 봄(건당 한도 계산 규칙).",
+              "maxSpend": 200000
+            },
+            {
+              "id": "2-ovs",
+              "label": "해외 일시불 1%",
+              "ratePercent": 1,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1232610_2206.html",
+              "note": "해외겸용(VISA)만, 생활비 통합 한도 안에서."
+            },
+            {
+              "id": "3-cvs",
+              "label": "편의점 5%",
+              "ratePercent": 5,
+              "monthlyCap": 3000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1232610_2206.html",
+              "note": "CU·GS25·세븐일레븐 오프라인, 일 1회, 월 3천P. 생활비 적립과 중복 안 됨."
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1232610_2206.html",
+          "notes": [
+            "적립받은 결제의 실적 포함 문구가 원문에 없어 기본값(둘째 달 기준, 실적에서 빠짐)으로 계산.",
+            "주말 배달앱(2만원 이상 1천P, 월 3회)은 건당 정액이라 계산에서 뺌.",
+            "5·12월 가족행사월 한도 추가는 넣지 않음.",
+            "SOL페이 추가 0.1%는 적용 범위가 원문 표와 본문이 달라 넣지 않음.",
+            "1P=1원."
+          ]
+        },
+        {
+          "label": "전월 50만원 · 생활비 1%·한도 10,000P",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-dom",
+              "label": "국내 1%(건당 금액별)",
+              "ratePercent": 1,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1232610_2206.html",
+              "note": "건당 2만원 미만 0.2%, 2만~10만원 0.4%, 10만~50만원 0.8%, 50만원 이상 1%. 전월실적 안에서 가장 높은 건당 구간으로 결제한다고 봄(건당 한도 계산 규칙).",
+              "maxSpend": 500000
+            },
+            {
+              "id": "2-ovs",
+              "label": "해외 일시불 1%",
+              "ratePercent": 1,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1232610_2206.html",
+              "note": "해외겸용(VISA)만, 생활비 통합 한도 안에서."
+            },
+            {
+              "id": "3-cvs",
+              "label": "편의점 5%",
+              "ratePercent": 5,
+              "monthlyCap": 3000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1232610_2206.html",
+              "note": "CU·GS25·세븐일레븐 오프라인, 일 1회, 월 3천P. 생활비 적립과 중복 안 됨."
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1232610_2206.html",
+          "notes": [
+            "적립받은 결제의 실적 포함 문구가 원문에 없어 기본값(둘째 달 기준, 실적에서 빠짐)으로 계산.",
+            "주말 배달앱(2만원 이상 1천P, 월 3회)은 건당 정액이라 계산에서 뺌.",
+            "5·12월 가족행사월 한도 추가는 넣지 않음.",
+            "SOL페이 추가 0.1%는 적용 범위가 원문 표와 본문이 달라 넣지 않음.",
+            "1P=1원."
+          ]
+        },
+        {
+          "label": "전월 80만원 · 생활비 1%·한도 15,000P",
+          "minimumSpend": 800000,
+          "budget": 800000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 15000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-dom",
+              "label": "국내 1%(건당 금액별)",
+              "ratePercent": 1,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1232610_2206.html",
+              "note": "건당 2만원 미만 0.2%, 2만~10만원 0.4%, 10만~50만원 0.8%, 50만원 이상 1%. 전월실적 안에서 가장 높은 건당 구간으로 결제한다고 봄(건당 한도 계산 규칙).",
+              "maxSpend": 800000
+            },
+            {
+              "id": "2-ovs",
+              "label": "해외 일시불 1%",
+              "ratePercent": 1,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1232610_2206.html",
+              "note": "해외겸용(VISA)만, 생활비 통합 한도 안에서."
+            },
+            {
+              "id": "3-cvs",
+              "label": "편의점 5%",
+              "ratePercent": 5,
+              "monthlyCap": 3000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1232610_2206.html",
+              "note": "CU·GS25·세븐일레븐 오프라인, 일 1회, 월 3천P. 생활비 적립과 중복 안 됨."
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1232610_2206.html",
+          "notes": [
+            "적립받은 결제의 실적 포함 문구가 원문에 없어 기본값(둘째 달 기준, 실적에서 빠짐)으로 계산.",
+            "주말 배달앱(2만원 이상 1천P, 월 3회)은 건당 정액이라 계산에서 뺌.",
+            "5·12월 가족행사월 한도 추가는 넣지 않음.",
+            "SOL페이 추가 0.1%는 적용 범위가 원문 표와 본문이 달라 넣지 않음.",
+            "1P=1원."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "여댕냥 PET 신한카드 Point Plan 체크는 국내 결제를 건당 금액별 0.2~1%(10만~50만원 0.8%, 50만원 이상 1%)로, 해외 1%와 함께 전월 20·50·80만원 구간별 월 5천·1만·1.5만P까지 적립하고 편의점 5%(월 3천P)를 따로 줍니다. 최저 0.2%로만 보던 값을 건당 최고 구간으로 고쳤습니다(2026-12-11 원문 대조)."
+    },
+    "shinhan-202608270001": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 20만원 · 생활비 0.8%·한도 5,000P",
+          "minimumSpend": 200000,
+          "budget": 200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 5000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-dom",
+              "label": "국내 0.8%(건당 금액별)",
+              "ratePercent": 0.8,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/2014281_2206.html",
+              "note": "건당 2만원 미만 0.2%, 2만~10만원 0.4%, 10만~50만원 0.8%, 50만원 이상 1%. 전월실적 안에서 가장 높은 건당 구간으로 결제한다고 봄(건당 한도 계산 규칙).",
+              "maxSpend": 200000
+            },
+            {
+              "id": "2-ovs",
+              "label": "해외 일시불 1%",
+              "ratePercent": 1,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/2014281_2206.html",
+              "note": "해외겸용(VISA)만, 생활비 통합 한도 안에서."
+            },
+            {
+              "id": "3-cvs",
+              "label": "편의점 5%",
+              "ratePercent": 5,
+              "monthlyCap": 3000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/2014281_2206.html",
+              "note": "CU·GS25·세븐일레븐 오프라인, 일 1회, 월 3천P. 생활비 적립과 중복 안 됨."
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/2014281_2206.html",
+          "notes": [
+            "적립받은 결제의 실적 포함 문구가 원문에 없어 기본값(둘째 달 기준, 실적에서 빠짐)으로 계산.",
+            "주말 배달앱(2만원 이상 1천P, 월 3회)은 건당 정액이라 계산에서 뺌.",
+            "5·12월 가족행사월 한도 추가는 넣지 않음.",
+            "SOL페이 추가 0.1%는 적용 범위가 원문 표와 본문이 달라 넣지 않음.",
+            "1P=1원."
+          ]
+        },
+        {
+          "label": "전월 50만원 · 생활비 1%·한도 10,000P",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-dom",
+              "label": "국내 1%(건당 금액별)",
+              "ratePercent": 1,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/2014281_2206.html",
+              "note": "건당 2만원 미만 0.2%, 2만~10만원 0.4%, 10만~50만원 0.8%, 50만원 이상 1%. 전월실적 안에서 가장 높은 건당 구간으로 결제한다고 봄(건당 한도 계산 규칙).",
+              "maxSpend": 500000
+            },
+            {
+              "id": "2-ovs",
+              "label": "해외 일시불 1%",
+              "ratePercent": 1,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/2014281_2206.html",
+              "note": "해외겸용(VISA)만, 생활비 통합 한도 안에서."
+            },
+            {
+              "id": "3-cvs",
+              "label": "편의점 5%",
+              "ratePercent": 5,
+              "monthlyCap": 3000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/2014281_2206.html",
+              "note": "CU·GS25·세븐일레븐 오프라인, 일 1회, 월 3천P. 생활비 적립과 중복 안 됨."
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/2014281_2206.html",
+          "notes": [
+            "적립받은 결제의 실적 포함 문구가 원문에 없어 기본값(둘째 달 기준, 실적에서 빠짐)으로 계산.",
+            "주말 배달앱(2만원 이상 1천P, 월 3회)은 건당 정액이라 계산에서 뺌.",
+            "5·12월 가족행사월 한도 추가는 넣지 않음.",
+            "SOL페이 추가 0.1%는 적용 범위가 원문 표와 본문이 달라 넣지 않음.",
+            "1P=1원."
+          ]
+        },
+        {
+          "label": "전월 80만원 · 생활비 1%·한도 15,000P",
+          "minimumSpend": 800000,
+          "budget": 800000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 15000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-dom",
+              "label": "국내 1%(건당 금액별)",
+              "ratePercent": 1,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/2014281_2206.html",
+              "note": "건당 2만원 미만 0.2%, 2만~10만원 0.4%, 10만~50만원 0.8%, 50만원 이상 1%. 전월실적 안에서 가장 높은 건당 구간으로 결제한다고 봄(건당 한도 계산 규칙).",
+              "maxSpend": 800000
+            },
+            {
+              "id": "2-ovs",
+              "label": "해외 일시불 1%",
+              "ratePercent": 1,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/2014281_2206.html",
+              "note": "해외겸용(VISA)만, 생활비 통합 한도 안에서."
+            },
+            {
+              "id": "3-cvs",
+              "label": "편의점 5%",
+              "ratePercent": 5,
+              "monthlyCap": 3000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/2014281_2206.html",
+              "note": "CU·GS25·세븐일레븐 오프라인, 일 1회, 월 3천P. 생활비 적립과 중복 안 됨."
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/2014281_2206.html",
+          "notes": [
+            "적립받은 결제의 실적 포함 문구가 원문에 없어 기본값(둘째 달 기준, 실적에서 빠짐)으로 계산.",
+            "주말 배달앱(2만원 이상 1천P, 월 3회)은 건당 정액이라 계산에서 뺌.",
+            "5·12월 가족행사월 한도 추가는 넣지 않음.",
+            "SOL페이 추가 0.1%는 적용 범위가 원문 표와 본문이 달라 넣지 않음.",
+            "1P=1원."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "SOL LINK 신한카드 Point Plan 체크는 국내 결제를 건당 금액별 0.2~1%(10만~50만원 0.8%, 50만원 이상 1%)로, 해외 1%와 함께 전월 20·50·80만원 구간별 월 5천·1만·1.5만P까지 적립하고 편의점 5%(월 3천P)를 따로 줍니다. 최저 0.2%로만 보던 값을 건당 최고 구간으로 고쳤습니다(2026-12-11 원문 대조)."
+    },
+    "nh-90000367": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 30만원 · 아모레 5%·생활 10,000원",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-amore",
+              "label": "아모레퍼시픽 5%",
+              "ratePercent": 5,
+              "monthlyCap": 20000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000367&WRS_TUP_C=M11069",
+              "note": "방판·로드숍(아리따움·이니스프리·에뛰드 등)·공식 온라인몰, 건당 5만원 이상. 백화점·면세점·마트 입점 매장 제외."
+            },
+            {
+              "id": "2-coffee",
+              "label": "커피 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000367&WRS_TUP_C=M11069",
+              "note": "스타벅스·이디야. 생활할인 통합 월 한도 안에서."
+            },
+            {
+              "id": "3-bakery",
+              "label": "베이커리·아이스크림 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000367&WRS_TUP_C=M11069",
+              "note": "파리바게뜨·파리크라상·던킨·배스킨라빈스. 생활할인 통합 월 한도 안에서."
+            }
+          ],
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000367&WRS_TUP_C=M11069",
+          "notes": [
+            "CGV 1,000원 현장할인은 건당 정액, 놀이공원 50%는 입장형(월 1회·연 6회)이라 계산에서 뺌.",
+            "원문 생활할인 통합 한도(전월 30·70·150만원 월 1·2·3만원)를 커피·베이커리·CGV가 함께 쓴다고 봄."
+          ]
+        },
+        {
+          "label": "전월 50만원 · 아모레 7%·생활 10,000원",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-amore",
+              "label": "아모레퍼시픽 7%",
+              "ratePercent": 7,
+              "monthlyCap": 30000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000367&WRS_TUP_C=M11069",
+              "note": "방판·로드숍(아리따움·이니스프리·에뛰드 등)·공식 온라인몰, 건당 5만원 이상. 백화점·면세점·마트 입점 매장 제외."
+            },
+            {
+              "id": "2-coffee",
+              "label": "커피 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000367&WRS_TUP_C=M11069",
+              "note": "스타벅스·이디야. 생활할인 통합 월 한도 안에서."
+            },
+            {
+              "id": "3-bakery",
+              "label": "베이커리·아이스크림 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000367&WRS_TUP_C=M11069",
+              "note": "파리바게뜨·파리크라상·던킨·배스킨라빈스. 생활할인 통합 월 한도 안에서."
+            }
+          ],
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000367&WRS_TUP_C=M11069",
+          "notes": [
+            "CGV 1,000원 현장할인은 건당 정액, 놀이공원 50%는 입장형(월 1회·연 6회)이라 계산에서 뺌.",
+            "원문 생활할인 통합 한도(전월 30·70·150만원 월 1·2·3만원)를 커피·베이커리·CGV가 함께 쓴다고 봄."
+          ]
+        },
+        {
+          "label": "전월 70만원 · 아모레 7%·생활 20,000원",
+          "minimumSpend": 700000,
+          "budget": 700000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 20000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-amore",
+              "label": "아모레퍼시픽 7%",
+              "ratePercent": 7,
+              "monthlyCap": 30000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000367&WRS_TUP_C=M11069",
+              "note": "방판·로드숍(아리따움·이니스프리·에뛰드 등)·공식 온라인몰, 건당 5만원 이상. 백화점·면세점·마트 입점 매장 제외."
+            },
+            {
+              "id": "2-coffee",
+              "label": "커피 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000367&WRS_TUP_C=M11069",
+              "note": "스타벅스·이디야. 생활할인 통합 월 한도 안에서."
+            },
+            {
+              "id": "3-bakery",
+              "label": "베이커리·아이스크림 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000367&WRS_TUP_C=M11069",
+              "note": "파리바게뜨·파리크라상·던킨·배스킨라빈스. 생활할인 통합 월 한도 안에서."
+            }
+          ],
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000367&WRS_TUP_C=M11069",
+          "notes": [
+            "CGV 1,000원 현장할인은 건당 정액, 놀이공원 50%는 입장형(월 1회·연 6회)이라 계산에서 뺌.",
+            "원문 생활할인 통합 한도(전월 30·70·150만원 월 1·2·3만원)를 커피·베이커리·CGV가 함께 쓴다고 봄."
+          ]
+        },
+        {
+          "label": "전월 100만원 · 아모레 10%·생활 20,000원",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 20000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-amore",
+              "label": "아모레퍼시픽 10%",
+              "ratePercent": 10,
+              "monthlyCap": 50000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000367&WRS_TUP_C=M11069",
+              "note": "방판·로드숍(아리따움·이니스프리·에뛰드 등)·공식 온라인몰, 건당 5만원 이상. 백화점·면세점·마트 입점 매장 제외."
+            },
+            {
+              "id": "2-coffee",
+              "label": "커피 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000367&WRS_TUP_C=M11069",
+              "note": "스타벅스·이디야. 생활할인 통합 월 한도 안에서."
+            },
+            {
+              "id": "3-bakery",
+              "label": "베이커리·아이스크림 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000367&WRS_TUP_C=M11069",
+              "note": "파리바게뜨·파리크라상·던킨·배스킨라빈스. 생활할인 통합 월 한도 안에서."
+            }
+          ],
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000367&WRS_TUP_C=M11069",
+          "notes": [
+            "CGV 1,000원 현장할인은 건당 정액, 놀이공원 50%는 입장형(월 1회·연 6회)이라 계산에서 뺌.",
+            "원문 생활할인 통합 한도(전월 30·70·150만원 월 1·2·3만원)를 커피·베이커리·CGV가 함께 쓴다고 봄."
+          ]
+        },
+        {
+          "label": "전월 150만원 · 아모레 10%·생활 30,000원",
+          "minimumSpend": 1500000,
+          "budget": 1500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 30000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-amore",
+              "label": "아모레퍼시픽 10%",
+              "ratePercent": 10,
+              "monthlyCap": 50000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000367&WRS_TUP_C=M11069",
+              "note": "방판·로드숍(아리따움·이니스프리·에뛰드 등)·공식 온라인몰, 건당 5만원 이상. 백화점·면세점·마트 입점 매장 제외."
+            },
+            {
+              "id": "2-coffee",
+              "label": "커피 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000367&WRS_TUP_C=M11069",
+              "note": "스타벅스·이디야. 생활할인 통합 월 한도 안에서."
+            },
+            {
+              "id": "3-bakery",
+              "label": "베이커리·아이스크림 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000367&WRS_TUP_C=M11069",
+              "note": "파리바게뜨·파리크라상·던킨·배스킨라빈스. 생활할인 통합 월 한도 안에서."
+            }
+          ],
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000367&WRS_TUP_C=M11069",
+          "notes": [
+            "CGV 1,000원 현장할인은 건당 정액, 놀이공원 50%는 입장형(월 1회·연 6회)이라 계산에서 뺌.",
+            "원문 생활할인 통합 한도(전월 30·70·150만원 월 1·2·3만원)를 커피·베이커리·CGV가 함께 쓴다고 봄."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "NH올원 Shopping&AMOREPACIFIC카드는 아모레퍼시픽 가맹점을 전월 30·50·100만원 구간별 5·7·10%(월 2·3·5만원, 건당 5만원 이상) 할인하고, 커피 10%·베이커리 5%·CGV를 생활할인 통합 월 1·2·3만원(전월 30·70·150만원)까지 할인합니다. 아모레를 5%로만, 커피를 빼고 보던 값을 고쳤습니다(2026-12-11 원문 대조)."
+    },
+    "shinhan-202309010001": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 40만원 · 통합 40,000P",
+          "minimumSpend": 400000,
+          "budget": 400000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "all",
+              "cap": 40000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-vcg",
+              "label": "빕스·뚜레쥬르·CGV 30%",
+              "ratePercent": 30,
+              "monthlyCap": 20000,
+              "groupIds": [
+                "all"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1223638_2207.html",
+              "note": "건당 1만P, 일 1회·월 2회 → 월 2만P. 빕스·뚜레쥬르는 오프라인, 백화점·마트·몰 입점 매장 제외."
+            },
+            {
+              "id": "2-oy",
+              "label": "올리브영 10%",
+              "ratePercent": 10,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "all"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1223638_2207.html",
+              "note": "3만원 이상, 건당 1만P, 월 1회. 백화점·마트·몰 입점 매장 제외."
+            },
+            {
+              "id": "3-cj",
+              "label": "CJ 7개 브랜드 3%",
+              "ratePercent": 3,
+              "monthlyCap": null,
+              "groupIds": [
+                "all"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1223638_2207.html",
+              "note": "올리브영·빕스·뚜레쥬르·CGV·CJ온스타일·티빙·CJ더마켓, 건당 4천P, 일 1회. 10%·30%와 중복 안 됨."
+            },
+            {
+              "id": "4-base",
+              "label": "국내외 기본 0.3%",
+              "ratePercent": 0.3,
+              "monthlyCap": null,
+              "groupIds": [
+                "all"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1223638_2207.html",
+              "note": "CJ 7개 브랜드 제외 전 가맹점.",
+              "maxSpend": 400000
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1223638_2207.html",
+          "notes": [
+            "CJ ONE 포인트 1P=1원.",
+            "간편결제(가맹점명이 결제사로 찍히는 건) 제외."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "CJ ONE 프리즘 신한카드는 전월 40만원 이상이면 빕스·뚜레쥬르·CGV 30%(건당 1만P·월 2회), 올리브영 10%(건당 1만P·월 1회), CJ 7개 브랜드 3%(건당 4천P), 기본 0.3%를 통합 월 4만P까지 주고, 40만원 미만이면 CJ 1%·기본 0.2%를 월 1만P까지 줍니다(40만원 미만 구간은 실적 기준이 없어 계획에서 뺌). 한도 없이 3%·0.3%만 보던 값을 고쳤습니다(2026-12-11 원문 대조)."
+    },
+    "samsung-aap1602": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 40만원 · 트레이더스 3%",
+          "minimumSpend": 400000,
+          "budget": 400000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-traders",
+              "label": "트레이더스 3%",
+              "ratePercent": 3,
+              "monthlyCap": 30000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1602",
+              "note": "오프라인 일반 결제. 삼성카드 다른 결제일할인과 중복 안 됨."
+            },
+            {
+              "id": "2-edu",
+              "label": "학원·서점·학습지·인터넷강의 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1602",
+              "note": "학원은 입시·보습·외국어·예체능 오프라인, 인터넷강의는 지정 4곳."
+            },
+            {
+              "id": "3-med",
+              "label": "병원·약국 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1602",
+              "note": "오프라인, 요양병원·보건소 제외."
+            },
+            {
+              "id": "4-tel",
+              "label": "이동통신 자동납부 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1602",
+              "note": "SKT·KT·LG U+ 자동납부. 결합상품·알뜰폰 제외."
+            },
+            {
+              "id": "5-coffee",
+              "label": "커피전문점 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1602",
+              "note": "지정 10개 브랜드 오프라인(스타벅스 사이렌오더 포함)."
+            }
+          ],
+          "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1602",
+          "notes": [
+            "혜택별 한도 표가 각 혜택 안에 따로 있어 혜택마다 따로 본 한도로 계산.",
+            "40만원 미만은 트레이더스 1%(월 1만원)만 줌."
+          ]
+        },
+        {
+          "label": "전월 100만원 · 트레이더스 5%",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-traders",
+              "label": "트레이더스 5%",
+              "ratePercent": 5,
+              "monthlyCap": 50000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1602",
+              "note": "오프라인 일반 결제. 삼성카드 다른 결제일할인과 중복 안 됨."
+            },
+            {
+              "id": "2-edu",
+              "label": "학원·서점·학습지·인터넷강의 5%",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1602",
+              "note": "학원은 입시·보습·외국어·예체능 오프라인, 인터넷강의는 지정 4곳."
+            },
+            {
+              "id": "3-med",
+              "label": "병원·약국 5%",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1602",
+              "note": "오프라인, 요양병원·보건소 제외."
+            },
+            {
+              "id": "4-tel",
+              "label": "이동통신 자동납부 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1602",
+              "note": "SKT·KT·LG U+ 자동납부. 결합상품·알뜰폰 제외."
+            },
+            {
+              "id": "5-coffee",
+              "label": "커피전문점 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1602",
+              "note": "지정 10개 브랜드 오프라인(스타벅스 사이렌오더 포함)."
+            }
+          ],
+          "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1602",
+          "notes": [
+            "혜택별 한도 표가 각 혜택 안에 따로 있어 혜택마다 따로 본 한도로 계산.",
+            "40만원 미만은 트레이더스 1%(월 1만원)만 줌."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "트레이더스신세계 삼성카드는 트레이더스를 전월 40만원 미만·40만·100만원 이상 구간별 1·3·5%(월 1·3·5만원) 할인하고, 40만원 이상이면 교육·병원약국 5%(각 월 5천원, 100만원 이상 1만원), 이동통신·커피 5%(각 월 5천원)를 줍니다. 트레이더스를 1%로만 보던 값을 고쳤습니다(2026-12-11 원문 대조)."
+    },
+    "samsung-aap1656": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 50만원 · 트레이더스 3%",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-traders",
+              "label": "트레이더스 3%",
+              "ratePercent": 3,
+              "monthlyCap": 30000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1656",
+              "note": "오프라인 일반 결제, 할인점 내 임대매장 제외. 삼성카드 다른 결제일할인과 중복 안 됨."
+            },
+            {
+              "id": "3-base",
+              "label": "국내외 기본 0.5%",
+              "ratePercent": 0.5,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1656",
+              "note": "실적·한도 없음. 다른 결제일할인과 중복 안 됨.",
+              "maxSpend": 500000
+            }
+          ],
+          "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1656",
+          "notes": [
+            "50만원 미만은 트레이더스 1%(월 1만원)와 기본 0.5%만 줌."
+          ]
+        },
+        {
+          "label": "전월 100만원 · 트레이더스 5%",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-traders",
+              "label": "트레이더스 5%",
+              "ratePercent": 5,
+              "monthlyCap": 50000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1656",
+              "note": "오프라인 일반 결제, 할인점 내 임대매장 제외. 삼성카드 다른 결제일할인과 중복 안 됨."
+            },
+            {
+              "id": "2-biz5",
+              "label": "4대보험·전기·인터넷·손해보험·보안 5%",
+              "ratePercent": 5,
+              "monthlyCap": 20000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1656",
+              "note": "4대보험·전기·인터넷·보안은 자동납부만. 통합 월 2만원."
+            },
+            {
+              "id": "3-base",
+              "label": "국내외 기본 0.5%",
+              "ratePercent": 0.5,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1656",
+              "note": "실적·한도 없음. 다른 결제일할인과 중복 안 됨.",
+              "maxSpend": 1000000
+            }
+          ],
+          "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1656",
+          "notes": [
+            "50만원 미만은 트레이더스 1%(월 1만원)와 기본 0.5%만 줌."
+          ]
+        },
+        {
+          "label": "전월 150만원 · 트레이더스 7%",
+          "minimumSpend": 1500000,
+          "budget": 1500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-traders",
+              "label": "트레이더스 7%",
+              "ratePercent": 7,
+              "monthlyCap": 50000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1656",
+              "note": "오프라인 일반 결제, 할인점 내 임대매장 제외. 삼성카드 다른 결제일할인과 중복 안 됨."
+            },
+            {
+              "id": "2-biz5",
+              "label": "4대보험·전기·인터넷·손해보험·보안 5%",
+              "ratePercent": 5,
+              "monthlyCap": 20000,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1656",
+              "note": "4대보험·전기·인터넷·보안은 자동납부만. 통합 월 2만원."
+            },
+            {
+              "id": "3-base",
+              "label": "국내외 기본 0.5%",
+              "ratePercent": 0.5,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1656",
+              "note": "실적·한도 없음. 다른 결제일할인과 중복 안 됨.",
+              "maxSpend": 1500000
+            }
+          ],
+          "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1656",
+          "notes": [
+            "50만원 미만은 트레이더스 1%(월 1만원)와 기본 0.5%만 줌."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "트레이더스 삼성카드 BIZ는 트레이더스를 전월 50만원 미만·50·100·150만원 이상 구간별 1·3·5·7%(월 1·3·5·5만원) 할인하고, 100만원 이상이면 4대보험·전기·인터넷·손해보험·보안 5%(통합 월 2만원), 전 가맹점 0.5%를 한도 없이 줍니다. 트레이더스를 1%로만 보던 값을 고쳤습니다(2026-12-11 원문 대조)."
+    },
+    "woori-104156": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 50만원 · KREAM·해외 통합 20,000원",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "kream",
+              "cap": 20000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-kream",
+              "label": "KREAM 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "kream"
+              ],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104156",
+              "note": "백화점·마트 등 입점 매장, 결제사 명의 간편결제 제외."
+            },
+            {
+              "id": "2-ovs",
+              "label": "해외 3%",
+              "ratePercent": 3,
+              "monthlyCap": null,
+              "groupIds": [
+                "kream"
+              ],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104156",
+              "note": "KREAM과 통합 월 한도."
+            },
+            {
+              "id": "3-hv",
+              "label": "국내 고액 결제 1%",
+              "ratePercent": 1,
+              "monthlyCap": 30000,
+              "groupIds": [],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104156",
+              "note": "건당 50만~100만원 1%, 100만원 이상 2%, 월 3만원. 전월 KREAM·해외 이용 50만원 이상일 때(이 조건을 채운다고 봄), KREAM·해외 결제는 제외.",
+              "maxSpend": 500000
+            }
+          ],
+          "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104156",
+          "notes": [
+            "고액 결제 요율은 전월실적 안에서 가장 높은 건당 구간으로 봄(건당 한도 계산 규칙)."
+          ]
+        },
+        {
+          "label": "전월 100만원 · KREAM·해외 통합 30,000원",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "kream",
+              "cap": 30000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-kream",
+              "label": "KREAM 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "kream"
+              ],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104156",
+              "note": "백화점·마트 등 입점 매장, 결제사 명의 간편결제 제외."
+            },
+            {
+              "id": "2-ovs",
+              "label": "해외 3%",
+              "ratePercent": 3,
+              "monthlyCap": null,
+              "groupIds": [
+                "kream"
+              ],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104156",
+              "note": "KREAM과 통합 월 한도."
+            },
+            {
+              "id": "3-hv",
+              "label": "국내 고액 결제 2%",
+              "ratePercent": 2,
+              "monthlyCap": 30000,
+              "groupIds": [],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104156",
+              "note": "건당 50만~100만원 1%, 100만원 이상 2%, 월 3만원. 전월 KREAM·해외 이용 50만원 이상일 때(이 조건을 채운다고 봄), KREAM·해외 결제는 제외.",
+              "maxSpend": 1000000
+            }
+          ],
+          "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104156",
+          "notes": [
+            "고액 결제 요율은 전월실적 안에서 가장 높은 건당 구간으로 봄(건당 한도 계산 규칙)."
+          ]
+        },
+        {
+          "label": "전월 200만원 · KREAM·해외 통합 50,000원",
+          "minimumSpend": 2000000,
+          "budget": 2000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "kream",
+              "cap": 50000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-kream",
+              "label": "KREAM 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "kream"
+              ],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104156",
+              "note": "백화점·마트 등 입점 매장, 결제사 명의 간편결제 제외."
+            },
+            {
+              "id": "2-ovs",
+              "label": "해외 3%",
+              "ratePercent": 3,
+              "monthlyCap": null,
+              "groupIds": [
+                "kream"
+              ],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104156",
+              "note": "KREAM과 통합 월 한도."
+            },
+            {
+              "id": "3-hv",
+              "label": "국내 고액 결제 2%",
+              "ratePercent": 2,
+              "monthlyCap": 30000,
+              "groupIds": [],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104156",
+              "note": "건당 50만~100만원 1%, 100만원 이상 2%, 월 3만원. 전월 KREAM·해외 이용 50만원 이상일 때(이 조건을 채운다고 봄), KREAM·해외 결제는 제외.",
+              "maxSpend": 2000000
+            }
+          ],
+          "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104156",
+          "notes": [
+            "고액 결제 요율은 전월실적 안에서 가장 높은 건당 구간으로 봄(건당 한도 계산 규칙)."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "KREAM Platinum 우리카드는 전월 50만원 이상이면 KREAM 10%·해외 3%를 통합 월 2·3·5만원(전월 50·100·200만원)까지, 전월 KREAM·해외 50만원 이상이면 국내 건당 50만원 이상 결제를 1~2%(월 3만원) 할인합니다. 고액 할인을 1%로만 보던 값을 고쳤습니다(2026-12-11 원문 대조)."
+    },
     "shinhan-202406240001": {
       "rewardRates": [],
       "spendingPlans": [
