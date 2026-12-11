@@ -259,6 +259,10 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
 /* DB 작업 진행률 (푸터 아래 작은 상자) — 막대는 한 색, 빈 칸은 같은 색을 옅게 */
 .mc-dbp { max-width: 360px; margin-top: 14px; padding: 10px 12px; border: 1px solid var(--mc-border); border-radius: 10px; background: var(--mc-bg-alt); font-size: .72rem; }
 .mc-dbp-head { display: flex; align-items: baseline; gap: 6px; margin-bottom: 5px; }
+.mc-dbp summary { list-style: none; cursor: pointer; }
+.mc-dbp summary::-webkit-details-marker { display: none; }
+.mc-dbp-head small::after { content: ' ▾'; }
+.mc-dbp[open] .mc-dbp-head small::after { content: ' ▴'; }
 .mc-dbp-head span { font-weight: 700; color: var(--mc-text); }
 .mc-dbp-head b { font-size: 1rem; font-weight: 800; color: var(--mc-text); font-variant-numeric: tabular-nums; }
 .mc-dbp-head small { margin-left: auto; font-size: .68rem; }

@@ -1,7 +1,7 @@
 {
   "agent": "Claude",
   "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
-  "updatedAt": "2026-12-11T15:00:00+09:00",
+  "updatedAt": "2026-12-11T16:00:00+09:00",
   "lock": null,
   "runs": [
     {
@@ -492,6 +492,12 @@
       "kind": "code",
       "pr": 98,
       "summary": "발레파킹 카드 이름 묶기(cardNorm)·카드 DB 연결(catalogId) 보강, inbox.py card_key/card_finder 추가 (카드 90→79종)",
+      "queueKeys": []
+    },
+    {
+      "at": "2026-12-11T16:00:00+09:00",
+      "kind": "code",
+      "summary": "Cards 화면 정리: 계산기 금액 입력칸 쉼표 표시·만원 요약, 바닥글 DB 진행률 상자를 '데이터 수집 현황' 접힘 상자로, Travel 설명 '여행지 · 여행준비'",
       "queueKeys": []
     }
   ],
