@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-11 15:00 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-11 15:14 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -79,7 +79,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#881](https://github.com/uio412-source/my-website/pull/881) (초안) | 기타 | `claude/card-db-full-1` | 2026-12-11 14:44 | 13파일 · data/inbox/card-terms 9 · data/ … | 카드 DB: 무실적 기본·조건부 혜택 카드 45장 전월실적 정리 |
+| [#881](https://github.com/uio412-source/my-website/pull/881) (초안) | 기타 | `claude/card-db-full-1` | 2026-12-11 14:44 | 33파일 · data/inbox/card-terms 25 · data/… | 카드 DB: 전월실적 정리 45장·정리본 없던 46장 추가(선불카드 포함) |
 | [#877](https://github.com/uio412-source/my-website/pull/877) (초안) | Claude | `ai/claude/calc-my-benefits` | 2026-12-11 14:00 | 14파일 · paymorevent/ 9 · data/ 2 · docs/… | feat(cards): 카드 계산기 첫 탭에 '받을 혜택' 추가 |
 | [#795](https://github.com/uio412-source/my-website/pull/795) (초안) | Claude | `ai/claude/data-2026-12-05` | 2026-12-05 04:56 | 5파일 · data/ 3 · data/inbox/card-terms 1… | data: 수집 2026-12-05 (Claude · 상품설명서 1종) |
 | [#734](https://github.com/uio412-source/my-website/pull/734) | ChatGPT | `ai/chatgpt/fix-issuance-december-…` | 2026-12-01 16:01 | 7파일 · paymorevent/ 5 · tools/data 2 | fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정 |

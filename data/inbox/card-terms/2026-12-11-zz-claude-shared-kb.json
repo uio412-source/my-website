@@ -1,0 +1,1990 @@
+{
+ "type": "card-terms",
+ "issuer": "KB국민카드",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "kb-01506",
+   "queueKey": "kb-01506",
+   "name": "T 라이트 KB국민카드",
+   "cardType": "credit",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=01506&mainCC=a",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/01506__prdctOpmn_20260626.pdf",
+   "brands": [
+    "국내전용",
+    "JCB",
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    },
+    {
+     "brand": "JCB",
+     "amount": 20000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    }
+   ],
+   "variantGroup": "T 라이트 KB국민카드",
+   "docDate": "2025-01-09",
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(승인시점) 일시불·할부 승인금액(가족카드 포함). 해외 일시불은 매입완료 기준",
+   "grace": "최초 사용등록일~익월 말 실적 미달에도 1구간 제공(라이트할부 약정 및 신용판매 5만원 이상 사용 필요)",
+   "spendInclusions": [
+    "가족카드 이용금액",
+    "해외 일시불 이용금액(매입완료 기준)"
+   ],
+   "spendExclusions": [
+    "(부분)무이자할부 이용금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세",
+    "지방세",
+    "공과금(전기/수도)",
+    "아파트관리비",
+    "초/중/고 학교납입금 전체",
+    "정부지원금(보육료/유치원보조비/바우처 이용금액 등)",
+    "대학(원) 등록금",
+    "4대 사회보험료",
+    "도시가스",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "상품권 및 선불카드(선불전자지급수단 포함) 구입/충전금액",
+    "무승인전표(대중교통, 공항버스, 자판기, 터널이용료, 항공기내 이용 등)",
+    "취소금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "결제대행업체(PG)·간편결제 전용 가맹점으로 분류되는 이용분"
+   ],
+   "sources": [
+    {
+     "fileId": "1XEIj5UOtB3hnnQIIrnNoaMNIgk2eUXfv",
+     "file": "T라이트_KB국민카드__1c21801f0adc.pdf",
+     "page": null,
+     "docDate": "2025-01-09"
+    }
+   ],
+   "unverified": [
+    "라이트할부 미이용 시 4,000원 할인의 실적 구간별 차이: 원문 표에 한 값만 있음",
+    "기본 포인트리 미적립(스타샵 가맹점 제외)",
+    "할부 이용 8천/1.2만/1.4만원과 미이용 4천원은 둘 중 하나만 받는 통합 청구할인이라 같은 shared(통합 청구할인)·sharedTiers로 묶음"
+   ],
+   "benefits": [
+    {
+     "group": "통합 청구할인",
+     "label": "통신요금(할부 이용)",
+     "place": "T 라이트 KB국민카드 월 청구금액",
+     "value": "8,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 700000,
+       "cap": 12000
+      },
+      {
+       "spend": 1000000,
+       "cap": 14000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "30만↑ 8천/70만↑ 1.2만/100만↑ 1.4만원",
+     "conditions": [
+      "전월 이용금액 30만원 이상 8,000원, 70만원 이상 12,000원, 100만원 이상 14,000원",
+      "라이트할부 이용 여부는 전월 말일 기준 라이트할부 잔액 유무로 판단",
+      "청구금액이 할인금액보다 적으면 잔여분 환급(캐시백)"
+     ],
+     "source": {
+      "page": 1
+     },
+     "shared": "통합 청구할인",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 700000,
+       "cap": 12000
+      },
+      {
+       "spend": 1000000,
+       "cap": 14000
+      }
+     ]
+    },
+    {
+     "group": "통합 청구할인",
+     "label": "통합할인(할부 미이용)",
+     "place": "T 라이트 KB국민카드 월 청구금액",
+     "value": "4,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 4000,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "라이트할부 미이용 시 4천원",
+     "conditions": [
+      "전월 이용금액 30만원 이상 시 제공",
+      "청구금액이 할인금액보다 적으면 잔여분 환급(캐시백)"
+     ],
+     "source": {
+      "page": 1
+     },
+     "shared": "통합 청구할인",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 700000,
+       "cap": 12000
+      },
+      {
+       "spend": 1000000,
+       "cap": 14000
+      }
+     ]
+    },
+    {
+     "group": "정기결제",
+     "label": "아파트관리비",
+     "place": "아파트관리비 자동납부",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "정기결제 추가",
+     "sharedCap": 3000,
+     "spendCounted": null,
+     "limits": "정기결제 추가할인 월 최대 3천원",
+     "conditions": [
+      "전월 이용금액 30만원 이상 시 제공",
+      "T라이트 KB국민카드로 자동납부 결제 시 월 청구금액에서 할인"
+     ],
+     "source": {
+      "page": 1
+     }
+    },
+    {
+     "group": "정기결제",
+     "label": "4대보험·도시가스·전기",
+     "place": "4대보험 또는 도시가스 또는 전기요금 자동납부",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 1000,
+     "capScope": "월",
+     "shared": "정기결제 추가",
+     "sharedCap": 3000,
+     "spendCounted": null,
+     "limits": "정기결제 추가할인 월 최대 3천원",
+     "conditions": [
+      "전월 이용금액 30만원 이상 시 제공",
+      "T라이트 KB국민카드로 자동납부 결제 시 월 청구금액에서 할인"
+     ],
+     "source": {
+      "page": 1
+     }
+    },
+    {
+     "group": "라이트할부",
+     "label": "SKT 라이트할부",
+     "place": "SKT 매장 통신단말기 구매",
+     "value": "할부 연 5.9~7.0%",
+     "valueType": "제공",
+     "minimumSpend": null,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "minPayment": 50000,
+     "countLimit": 2,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "월 2건·연 5건, 5만원 이상",
+     "conditions": [
+      "24개월 연 5.9%, 36개월 연 7.0% 원금균등상환",
+      "가족회원 이용 건수 본인 합산",
+      "중도상환 위약금 없음, 통신사 약정과 무관"
+     ],
+     "source": {
+      "page": 1
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "kb-01507",
+   "queueKey": "kb-01507",
+   "name": "KT 할부 Plus KB국민카드",
+   "cardType": "credit",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=01507&mainCC=a",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/01507__prdctOpmn_20260702.pdf",
+   "brands": [
+    "국내전용",
+    "JCB",
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    },
+    {
+     "brand": "JCB",
+     "amount": 20000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    }
+   ],
+   "variantGroup": "KT 할부 Plus KB국민카드",
+   "docDate": "2025-01-10",
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(승인시점) 일시불·할부 승인금액(가족카드 포함). 해외 일시불은 매입완료 기준",
+   "grace": "최초 사용등록일~익월 말 실적 미달에도 1구간 제공(장기할부 약정 및 신용판매 5만원 이상 사용 필요)",
+   "spendInclusions": [
+    "가족카드 이용금액",
+    "해외 일시불 이용금액(매입완료 기준)"
+   ],
+   "spendExclusions": [
+    "(부분)무이자할부 이용금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세",
+    "지방세",
+    "공과금(전기/수도)",
+    "아파트관리비",
+    "초/중/고 학교납입금 전체",
+    "정부지원금(보육료/유치원보조비/바우처 이용금액 등)",
+    "대학(원) 등록금",
+    "4대 사회보험료",
+    "도시가스",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "상품권 및 선불카드(선불전자지급수단 포함) 구입/충전금액",
+    "무승인전표(대중교통, 공항버스, 자판기, 터널이용료, 항공기내 이용 등)",
+    "취소금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "결제대행업체(PG)·간편결제 전용 가맹점으로 분류되는 이용분"
+   ],
+   "sources": [
+    {
+     "fileId": "1xtgkK-B2gldnVq0I6DU3wac8CI8E56RD",
+     "file": "kt_할부_Plus_KB국민카드__5a8889c747b5.pdf",
+     "page": null,
+     "docDate": "2025-01-10"
+    }
+   ],
+   "unverified": [
+    "장기할부 미이용 시 4,000원 할인의 실적 구간별 차이: 원문 표에 한 값만 있음",
+    "기본 포인트리 미적립(스타샵 가맹점 제외)",
+    "할부 이용 8천/1.2만/1.4만원과 미이용 4천원은 둘 중 하나만 받는 통합 청구할인이라 같은 shared(통합 청구할인)·sharedTiers로 묶음"
+   ],
+   "benefits": [
+    {
+     "group": "통합 청구할인",
+     "label": "통합할인(할부 이용)",
+     "place": "kt 할부 Plus KB국민카드 월 청구금액",
+     "value": "8,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 700000,
+       "cap": 12000
+      },
+      {
+       "spend": 1000000,
+       "cap": 14000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "30만↑ 8천/70만↑ 1.2만/100만↑ 1.4만원",
+     "conditions": [
+      "전월 이용금액 30만원 이상 8,000원, 70만원 이상 12,000원, 100만원 이상 14,000원",
+      "장기할부 이용 여부는 전월 말일 기준 장기할부 잔액 유무로 판단",
+      "청구금액이 할인금액보다 적으면 잔여분 환급(캐시백)"
+     ],
+     "source": {
+      "page": 1
+     },
+     "shared": "통합 청구할인",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 700000,
+       "cap": 12000
+      },
+      {
+       "spend": 1000000,
+       "cap": 14000
+      }
+     ]
+    },
+    {
+     "group": "통합 청구할인",
+     "label": "통합할인(할부 미이용)",
+     "place": "kt 할부 Plus KB국민카드 월 청구금액",
+     "value": "4,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 4000,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "장기할부 미이용 시 4천원",
+     "conditions": [
+      "전월 이용금액 30만원 이상 시 제공",
+      "청구금액이 할인금액보다 적으면 잔여분 환급(캐시백)"
+     ],
+     "source": {
+      "page": 1
+     },
+     "shared": "통합 청구할인",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 700000,
+       "cap": 12000
+      },
+      {
+       "spend": 1000000,
+       "cap": 14000
+      }
+     ]
+    },
+    {
+     "group": "정기결제",
+     "label": "아파트관리비",
+     "place": "아파트관리비 자동납부",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "정기결제 추가",
+     "sharedCap": 3000,
+     "spendCounted": null,
+     "limits": "정기결제 추가할인 월 최대 3천원",
+     "conditions": [
+      "전월 이용금액 30만원 이상 시 제공",
+      "kt 할부 Plus KB국민카드로 자동납부 결제 시 월 청구금액에서 할인"
+     ],
+     "source": {
+      "page": 1
+     }
+    },
+    {
+     "group": "정기결제",
+     "label": "4대보험·도시가스·전기",
+     "place": "4대보험 또는 도시가스 또는 전기요금 자동납부",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 1000,
+     "capScope": "월",
+     "shared": "정기결제 추가",
+     "sharedCap": 3000,
+     "spendCounted": null,
+     "limits": "정기결제 추가할인 월 최대 3천원",
+     "conditions": [
+      "전월 이용금액 30만원 이상 시 제공",
+      "kt 할부 Plus KB국민카드로 자동납부 결제 시 월 청구금액에서 할인"
+     ],
+     "source": {
+      "page": 1
+     }
+    },
+    {
+     "group": "장기할부",
+     "label": "kt 장기할부",
+     "place": "kt 매장 통신단말기 구매",
+     "value": "할부 연 5.9~7.0%",
+     "valueType": "제공",
+     "minimumSpend": null,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "minPayment": 50000,
+     "countLimit": 2,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "월 2건·연 5건, 5만원 이상",
+     "conditions": [
+      "24개월 연 5.9%, 36개월 연 7.0% 원금균등상환",
+      "가족회원 이용 건수 본인 합산",
+      "중도상환 위약금 없음, 통신사 약정과 무관"
+     ],
+     "source": {
+      "page": 1
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "kb-01508",
+   "queueKey": "kb-01508",
+   "name": "LGU+ 라이트할부 Ⅱ KB국민카드",
+   "cardType": "credit",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=01508&mainCC=a",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/01508__prdctOpmn_20260626.pdf",
+   "brands": [
+    "국내전용",
+    "JCB",
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    },
+    {
+     "brand": "JCB",
+     "amount": 20000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    }
+   ],
+   "variantGroup": "LGU+ 라이트할부 Ⅱ KB국민카드",
+   "docDate": "2023-03-13",
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(승인시점) 일시불·할부 승인금액(가족카드 포함), 해외 일시불은 매입완료 기준",
+   "grace": "최초 사용등록일~익월 말: 라이트할부 약정·신용판매 5만원 이상 시 1구간 8천원(미이용 4천원)",
+   "spendInclusions": [
+    "가족카드 이용금액"
+   ],
+   "spendExclusions": [
+    "(부분)무이자할부 이용금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세",
+    "지방세",
+    "공과금(전기/수도)",
+    "아파트관리비",
+    "초/중/고 학교납입금 전체",
+    "정부지원금(보육료/유치원보조비/바우처 이용금액 등)",
+    "대학(원)등록금",
+    "4대 사회보험료",
+    "도시가스",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "상품권 및 선불카드(선불전자지급수단 포함) 구입/충전금액",
+    "무승인전표(대중교통, 공항버스, 자판기, 터널이용료, 항공기내 이용 등)",
+    "취소금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "결제대행업체(PG) 또는 간편결제 전용 가맹점 결제"
+   ],
+   "sources": [
+    {
+     "fileId": "1JI9uNyyd44Z99i_FkUcUGPhJdNn302Vp",
+     "file": "LGU__라이트할부Ⅱ_KB국민카드__b3fef12c081a.pdf",
+     "page": null,
+     "docDate": "2023-03-13"
+    }
+   ],
+   "unverified": [
+    "라이트할부 미이용 시 4,000원이 실적 구간과 무관한 단일 금액인지 표 배치상 불분명(30만원 이상 전제로 둠)",
+    "spendCounted: 안내장에 언급 없음",
+    "할부 이용 8천/1.2만/1.4만원과 미이용 4천원은 둘 중 하나만 받는 통합 청구할인이라 같은 shared(통합 청구할인)·sharedTiers로 묶음"
+   ],
+   "benefits": [
+    {
+     "group": "통합 청구할인",
+     "label": "라이트할부 이용",
+     "place": "이 카드 월 청구금액(LGU+ 라이트할부 잔액 보유 시)",
+     "value": "8,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 700000,
+       "cap": 12000
+      },
+      {
+       "spend": 1000000,
+       "cap": 14000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "30만↑ 8천/70만↑ 1.2만/100만↑ 1.4만원",
+     "conditions": [
+      "전월 이용금액 30만원 이상 8,000원, 70만원 이상 12,000원, 100만원 이상 14,000원",
+      "라이트할부 이용 여부는 전월 말일 기준 라이트할부 잔액 유무로 판단",
+      "LGU+ 매장 통신단말기 24/36개월 라이트할부(연 5.9%/7.0%, 할부금액 5만원부터, 원금균등)",
+      "청구금액이 할인금액보다 적으면 잔여만큼 환급(캐시백)"
+     ],
+     "source": {
+      "page": 1
+     },
+     "shared": "통합 청구할인",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 700000,
+       "cap": 12000
+      },
+      {
+       "spend": 1000000,
+       "cap": 14000
+      }
+     ]
+    },
+    {
+     "group": "통합 청구할인",
+     "label": "라이트할부 미이용",
+     "place": "이 카드 월 청구금액",
+     "value": "4,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 4000,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 4천원",
+     "conditions": [
+      "전월 이용금액 30만원 이상 시 제공",
+      "전월 말일 기준 라이트할부 잔액이 없을 때"
+     ],
+     "source": {
+      "page": 1
+     },
+     "shared": "통합 청구할인",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 700000,
+       "cap": 12000
+      },
+      {
+       "spend": 1000000,
+       "cap": 14000
+      }
+     ]
+    },
+    {
+     "group": "정기결제",
+     "label": "아파트관리비",
+     "place": "아파트관리비 자동납부",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "정기결제 추가",
+     "sharedCap": 3000,
+     "spendCounted": false,
+     "limits": "월 2천원(정기결제 합산 최대 3천원)",
+     "conditions": [
+      "전월 이용금액 30만원 이상 시 제공",
+      "이 카드로 자동납부 결제 시 월 청구금액에서 할인"
+     ],
+     "source": {
+      "page": 1
+     }
+    },
+    {
+     "group": "정기결제",
+     "label": "4대보험·가스·전기",
+     "place": "4대보험 또는 도시가스 또는 전기요금 자동납부",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 1000,
+     "capScope": "월",
+     "shared": "정기결제 추가",
+     "sharedCap": 3000,
+     "spendCounted": false,
+     "limits": "월 1천원(정기결제 합산 최대 3천원)",
+     "conditions": [
+      "전월 이용금액 30만원 이상 시 제공",
+      "이 카드로 자동납부 결제 시 월 청구금액에서 할인",
+      "간편결제(예: 네이버페이)로 결제 시 간편결제 가맹점으로 분류돼 제외"
+     ],
+     "source": {
+      "page": 1
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "kb-01914",
+   "queueKey": "kb-01914",
+   "name": "첵첵 체크카드",
+   "cardType": "debit",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=01914&mainCC=a",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/01914__prdctOpmn_20260818.pdf",
+   "brands": [
+    "국내전용",
+    "Mastercard",
+    "Visa"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "첵첵 체크카드",
+   "docDate": "2026-05-22",
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(승인시점) 승인금액(동일계열 위글위글 첵첵 포함), 해외는 매입완료 기준",
+   "grace": "최초 사용등록일~다음달 말일 1구간 서비스 제공",
+   "spendInclusions": [
+    "동일계열카드(KB국민 위글위글 첵첵 체크카드) 이용금액"
+   ],
+   "spendExclusions": [
+    "후불교통요금",
+    "무승인 금액(자판기, 터널통행료, 유료도로, 기차/고속버스 취소 반환수수료 등)",
+    "정부지원금 이용금액(보육료, 유치원보조비, 바우처 등)",
+    "포인트리 충전금액",
+    "대학(대학원)등록금",
+    "상품권 및 선불카드 구입(충전)금액",
+    "연체료",
+    "지방세(지방세, 상하수도, 세외수입)",
+    "취소금액",
+    "각종 수수료 및 이자"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "상품권 및 선불카드 구입·충전 금액",
+    "PG(결제대행) 또는 할인 미제공 간편결제 결제",
+    "호텔·백화점·대형마트·철도역사 등 입점 가맹점"
+   ],
+   "sources": [
+    {
+     "fileId": "1p3oH5C4L2o4fuBlzA86AbKIU3ANokuLy",
+     "file": "KB국민_첵첵_체크카드__bfcf0537973f.pdf",
+     "page": null,
+     "docDate": "2026-05-22"
+    }
+   ],
+   "unverified": [
+    "docDate: 여신협회 심의필 없음, 준법감시인 심의필 번호(260522)의 날짜로 적음",
+    "spendCounted: 안내장에 언급 없음",
+    "value는 1구간 건당 1,000원(2구간 2,000원은 conditions), 영역당 한도는 tiers, 월간 통합할인한도는 sharedTiers"
+   ],
+   "benefits": [
+    {
+     "group": "9개 영역",
+     "label": "편의점",
+     "place": "CU편의점",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 2000
+      },
+      {
+       "spend": 600000,
+       "cap": 4000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "minPayment": 10000,
+     "shared": "첵첵 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 20000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "30만↑ 건당 1천원 / 60만↑ 건당 2천원",
+     "conditions": [
+      "이용금액 건당 1만원 이상 시",
+      "전월 60만원 이상(2구간)은 건당 2,000원, 영역당 월 4,000원",
+      "월간 통합할인한도 1구간 1만원, 2구간 2만원",
+      "상품권, 선불카드 구입(충전) 제외"
+     ],
+     "source": {
+      "page": 2
+     },
+     "merchants": [
+      "CU"
+     ],
+     "perPaymentCap": 1000
+    },
+    {
+     "group": "9개 영역",
+     "label": "커피",
+     "place": "스타벅스(사이렌오더 포함)",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 2000
+      },
+      {
+       "spend": 600000,
+       "cap": 4000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "minPayment": 10000,
+     "shared": "첵첵 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 20000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "30만↑ 건당 1천원 / 60만↑ 건당 2천원",
+     "conditions": [
+      "이용금액 건당 1만원 이상 시",
+      "전월 60만원 이상(2구간)은 건당 2,000원, 영역당 월 4,000원",
+      "월간 통합할인한도 1구간 1만원, 2구간 2만원",
+      "상품권, 선불카드 구입(충전) 제외",
+      "백화점/대형마트 등 일부 매장 제외"
+     ],
+     "source": {
+      "page": 2
+     },
+     "merchants": [
+      "스타벅스"
+     ],
+     "perPaymentCap": 1000
+    },
+    {
+     "group": "9개 영역",
+     "label": "영화",
+     "place": "CGV",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 2000
+      },
+      {
+       "spend": 600000,
+       "cap": 4000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "minPayment": 10000,
+     "shared": "첵첵 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 20000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "30만↑ 건당 1천원 / 60만↑ 건당 2천원",
+     "conditions": [
+      "이용금액 건당 1만원 이상 시",
+      "전월 60만원 이상(2구간)은 건당 2,000원, 영역당 월 4,000원",
+      "월간 통합할인한도 1구간 1만원, 2구간 2만원",
+      "상품권 구매, 매점 이용분 제외",
+      "인터넷 예매 시 직영 홈페이지/App 이용분만"
+     ],
+     "source": {
+      "page": 2
+     },
+     "merchants": [
+      "CGV"
+     ],
+     "perPaymentCap": 1000
+    },
+    {
+     "group": "9개 영역",
+     "label": "쇼핑",
+     "place": "텐바이텐 직영 온라인몰/매장",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 2000
+      },
+      {
+       "spend": 600000,
+       "cap": 4000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "minPayment": 10000,
+     "shared": "첵첵 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 20000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "30만↑ 건당 1천원 / 60만↑ 건당 2천원",
+     "conditions": [
+      "이용금액 건당 1만원 이상 시",
+      "전월 60만원 이상(2구간)은 건당 2,000원, 영역당 월 4,000원",
+      "월간 통합할인한도 1구간 1만원, 2구간 2만원"
+     ],
+     "source": {
+      "page": 2
+     },
+     "merchants": [
+      "텐바이텐"
+     ],
+     "perPaymentCap": 1000
+    },
+    {
+     "group": "9개 영역",
+     "label": "간편결제",
+     "place": "네이버/카카오/SSG페이 온라인 가맹점",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 2000
+      },
+      {
+       "spend": 600000,
+       "cap": 4000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "minPayment": 20000,
+     "shared": "첵첵 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 20000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "30만↑ 건당 1천원 / 60만↑ 건당 2천원",
+     "conditions": [
+      "이용금액 건당 2만원 이상 시",
+      "전월 60만원 이상(2구간)은 건당 2,000원, 영역당 월 4,000원",
+      "월간 통합할인한도 1구간 1만원, 2구간 2만원",
+      "온라인 가맹점 이용분만(QR/바코드 결제, 카카오T, 택시 등 제외)"
+     ],
+     "source": {
+      "page": 2
+     },
+     "merchants": [
+      "네이버페이",
+      "카카오페이",
+      "SSG페이"
+     ],
+     "perPaymentCap": 1000
+    },
+    {
+     "group": "9개 영역",
+     "label": "뷰티",
+     "place": "올리브영, 안경(렌즈)점",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 2000
+      },
+      {
+       "spend": 600000,
+       "cap": 4000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "minPayment": 20000,
+     "shared": "첵첵 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 20000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "30만↑ 건당 1천원 / 60만↑ 건당 2천원",
+     "conditions": [
+      "이용금액 건당 2만원 이상 시",
+      "전월 60만원 이상(2구간)은 건당 2,000원, 영역당 월 4,000원",
+      "월간 통합할인한도 1구간 1만원, 2구간 2만원",
+      "상품권, 선불카드 구입(충전) 제외",
+      "백화점/대형마트 등 일부 매장 제외"
+     ],
+     "source": {
+      "page": 2
+     },
+     "perPaymentCap": 1000
+    },
+    {
+     "group": "9개 영역",
+     "label": "서점",
+     "place": "YES24, 교보문고 온라인(직영 홈페이지/App)",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 2000
+      },
+      {
+       "spend": 600000,
+       "cap": 4000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "minPayment": 20000,
+     "shared": "첵첵 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 20000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "30만↑ 건당 1천원 / 60만↑ 건당 2천원",
+     "conditions": [
+      "이용금액 건당 2만원 이상 시",
+      "전월 60만원 이상(2구간)은 건당 2,000원, 영역당 월 4,000원",
+      "월간 통합할인한도 1구간 1만원, 2구간 2만원"
+     ],
+     "source": {
+      "page": 2
+     },
+     "merchants": [
+      "YES24",
+      "교보문고"
+     ],
+     "perPaymentCap": 1000
+    },
+    {
+     "group": "9개 영역",
+     "label": "문화",
+     "place": "인터파크티켓 공연 예매",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 2000
+      },
+      {
+       "spend": 600000,
+       "cap": 4000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "minPayment": 20000,
+     "shared": "첵첵 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 20000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "30만↑ 건당 1천원 / 60만↑ 건당 2천원",
+     "conditions": [
+      "이용금액 건당 2만원 이상 시",
+      "전월 60만원 이상(2구간)은 건당 2,000원, 영역당 월 4,000원",
+      "월간 통합할인한도 1구간 1만원, 2구간 2만원"
+     ],
+     "source": {
+      "page": 2
+     },
+     "merchants": [
+      "인터파크티켓"
+     ],
+     "perPaymentCap": 1000
+    },
+    {
+     "group": "9개 영역",
+     "label": "대중교통",
+     "place": "버스, 지하철(후불교통 청구할인), 고속/시외버스(환급할인)",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 2000
+      },
+      {
+       "spend": 600000,
+       "cap": 4000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "minPayment": 30000,
+     "shared": "첵첵 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 20000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "30만↑ 건당 1천원 / 60만↑ 건당 2천원",
+     "conditions": [
+      "월간 통합할인한도 1구간 1만원, 2구간 2만원",
+      "전월 60만원 이상(2구간)은 건당 2,000원, 영역당 월 4,000원",
+      "이용금액 건당 3만원 이상 시",
+      "후불교통은 이메일 이용내역서상 이용일 기준"
+     ],
+     "source": {
+      "page": 2
+     },
+     "perPaymentCap": 1000
+    }
+   ]
+  },
+  {
+   "cardId": "kb-04425",
+   "queueKey": "kb-04425",
+   "name": "LG전자 KB국민카드",
+   "cardType": "credit",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04425&mainCC=a",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/04425__prdctOpmn_20250512.pdf",
+   "brands": [
+    "JCB",
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "JCB",
+     "amount": 15000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 15000
+    }
+   ],
+   "variantGroup": "LG전자 KB국민카드",
+   "docDate": "2025-05-08",
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(승인시점) 일시불·할부 승인금액, 해외는 매입완료 기준",
+   "grace": "최초 사용등록일~다음 달 말: 라이트할부는 실적 5만~30만원 미만도 1만원, 구독료는 1구간 1만원",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "구독(렌탈)요금 할인 받은 이용금액(해당 이용금액 전체)",
+    "무이자할부 이용금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 세금 및 공과금",
+    "정부지원금",
+    "대학(원) 등록금",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "상품권 및 선불카드 구입·충전금액",
+    "무승인전표(대중교통, 자판기, 터널이용료, 항공기 내 이용 등)",
+    "취소금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [],
+   "sources": [
+    {
+     "fileId": "1vdIWKcSWAMFFGMQRZOlrkF-lXbJBhG0O",
+     "file": "LG전자_KB국민카드__97c4ef0bdb5a.pdf",
+     "page": null,
+     "docDate": "2025-05-08"
+    }
+   ],
+   "unverified": [
+    "할인 제외 대상: 안내장에 별도 항목 없음",
+    "value는 1구간 월 10,000원(80만원 이상 15,000원은 tiers·conditions); 라이트할부·구독 할인 중복불가라 같은 sharedTiers로 묶음"
+   ],
+   "benefits": [
+    {
+     "group": "LG전자",
+     "label": "라이트할부 할인",
+     "place": "LG전자 베스트샵 가전제품 24/36개월 라이트할부 이용 시 월 청구금액",
+     "value": "10,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "LG전자 할인(중복불가)",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "30만↑ 월 1만원 / 80만↑ 월 1.5만원",
+     "conditions": [
+      "전월 이용금액 30만원 이상 월 10,000원, 80만원 이상 월 15,000원",
+      "전월 말일 기준 라이트할부 잔액 유무로 판단, 본인회원 월 1회",
+      "라이트할부와 구독(렌탈)요금 할인은 중복 적용 안 됨",
+      "라이트할부: 24개월 연 5.9%, 36개월 연 7.0%, 할부금액 5만원부터, 원금균등상환",
+      "라이트할부 이용 월 2건, 연 5건(가족 포함)",
+      "청구금액이 할인금액보다 적으면 잔여만큼 환급(캐시백)"
+     ],
+     "source": {
+      "page": 1
+     }
+    },
+    {
+     "group": "LG전자",
+     "label": "구독(렌탈)요금",
+     "place": "LG전자 구독(렌탈)요금 자동이체(이 카드로 등록)",
+     "value": "10,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "merchants": [
+      "LG전자"
+     ],
+     "shared": "LG전자 할인(중복불가)",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      }
+     ],
+     "spendCounted": false,
+     "limits": "30만↑ 월 1만원 / 80만↑ 월 1.5만원",
+     "conditions": [
+      "전월 이용금액 30만원 이상 월 10,000원, 80만원 이상 월 15,000원",
+      "라이트할부와 구독(렌탈)요금 할인은 중복 적용 안 됨",
+      "자동이체 승인금액이 할인금액보다 작으면 승인금액만큼 할인",
+      "여러 건이면 합산해 월 할인금액 내 할인",
+      "카드 수령 후 LG전자 고객센터에서 자동이체 별도 신청"
+     ],
+     "source": {
+      "page": 1
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "kb-09139",
+   "queueKey": "kb-09139",
+   "name": "HERITAGE Classic[스카이패스형]",
+   "cardType": "credit",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09139&mainCC=a",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/09139__prdctOpmn_20260626.pdf",
+   "brands": [
+    "국내전용",
+    "Mastercard",
+    "Visa"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 157000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 157000
+    },
+    {
+     "brand": "Visa",
+     "amount": 157000
+    }
+   ],
+   "variantGroup": "HERITAGE Classic[스카이패스형]",
+   "docDate": "2025-01-15",
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일(승인시점) 일시불·할부 승인금액, 해외는 일시불 매입완료 기준",
+   "grace": "최초 사용등록일~다음달 말일: 기본 적립 제공, 추가 적립 월 5백 마일·카라이프 월 5천원 한도",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "카 라이프 서비스/쿠폰 서비스 적용받은 매출",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "상품권 및 선불카드(선불전자지급수단 포함) 구입·충전금액",
+    "아파트관리비",
+    "유치원/초·중·고 학교 납입금 전체",
+    "정부지원금(보육료/유치원보조비/바우처 이용금액 등)",
+    "대학(원) 등록금",
+    "국세",
+    "지방세",
+    "공과금(전기/수도 등)",
+    "4대 사회보험료",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "무승인전표(RF후불교통요금/자판기/터널 이용료/항공기내 이용 등)",
+    "취소금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "쿠폰 서비스 적용받은 매출",
+    "무이자할부 이용금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "상품권 및 선불카드(선불전자지급수단 포함) 구입·충전금액",
+    "아파트관리비",
+    "유치원/초·중·고 학교 납입금 전체",
+    "정부지원금(보육료/유치원보조비/바우처 이용금액 등)",
+    "대학(원) 등록금",
+    "국세",
+    "지방세",
+    "공과금(전기/수도 등)",
+    "4대 사회보험료",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "신차구매 청구(환급) 할인 전표 전체",
+    "RF후불교통요금",
+    "취소금액"
+   ],
+   "vouchers": [
+    {
+     "name": "연 1회 쿠폰(4가지 중 택1)",
+     "value": "대한항공 5천 마일/포인트리 10만점/롯데상품권 10만원/CINE de CHEF 11만원",
+     "minimumSpend": 6000000,
+     "spendPeriod": "전년도 연회비 약정기간(발급월부터 12개월, 승인시점)",
+     "spendInclusions": [
+      "일시불·할부 승인금액(해외는 일시불 매입완료)"
+     ],
+     "spendExclusions": [
+      "카 라이프 서비스/쿠폰 서비스 적용받은 매출",
+      "단기카드대출(현금서비스)",
+      "장기카드대출(카드론)",
+      "상품권 및 선불카드(선불전자지급수단 포함) 구입·충전금액",
+      "아파트관리비",
+      "유치원/초·중·고 학교 납입금 전체",
+      "정부지원금(보육료/유치원보조비/바우처 이용금액 등)",
+      "대학(원) 등록금",
+      "국세",
+      "지방세",
+      "공과금(전기/수도 등)",
+      "4대 사회보험료",
+      "각종 수수료 및 이자",
+      "연체료",
+      "연회비",
+      "무승인전표(RF후불교통요금/자판기/터널 이용료/항공기내 이용 등)",
+      "취소금액"
+     ],
+     "conditions": [
+      "카드 발급 첫해: 연회비 전액 납부 후 이용",
+      "다음해 이후: 연회비 전액 납부 및 전년도 연간 이용실적 600만원 이상",
+      "본인·가족 합산 연 1회, 분할 신청 불가",
+      "CINE de CHEF는 영화 포함 11만원 이상 현장 결제 시"
+     ],
+     "source": {
+      "page": 4
+     }
+    }
+   ],
+   "sources": [
+    {
+     "fileId": "1axFdvCFJ0JjhYBhYP2BfbRAMx7v6UYkz",
+     "file": "HERITAGE_Classic40스카이패스형41__1b76e5d79c05.pdf",
+     "page": null,
+     "docDate": "2025-01-15"
+    }
+   ],
+   "unverified": [
+    "생활밀착 4개 영역의 업종 배정(쇼핑/생활/교육/건강)은 표 텍스트 배치로 읽음",
+    "spendCounted: 실적 제외 목록에 적립 매출이 없어 true로 둠(카라이프는 실적 제외)",
+    "Mastercard World·Visa Signature 서비스는 brand 안내장 몫으로 미포함",
+    "마일리지 통합 한도(추가 마일 통합 월 1천 마일)는 원 단위가 아니라 shared·sharedCap 대신 limits에만 적음(통합 한도는 원문에 있음)"
+   ],
+   "benefits": [
+    {
+     "group": "기본",
+     "label": "기본 적립",
+     "place": "국내외 가맹점",
+     "value": "1,500원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": true,
+     "limits": "적립한도 없음",
+     "conditions": [
+      "건별 결제납부 금액÷1,500원, 소수점 첫째 자리 반올림",
+      "대한항공 스카이패스 마일리지"
+     ],
+     "source": {
+      "page": 10
+     }
+    },
+    {
+     "group": "생활밀착",
+     "label": "쇼핑",
+     "place": "백화점, 대형마트, 슈퍼마켓, 온라인몰(네이버플러스 스토어/쿠팡/G마켓/11번가/SSG.COM)",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": true,
+     "limits": "추가 1마일분 통합 월 1천 마일",
+     "conditions": [
+      "기본 1마일 + 추가 1마일, 추가 한도 초과 시 기본 1마일만",
+      "특별 서비스 간 중복 적용 불가",
+      "유예기간 중 추가 적립 월 5백 마일 한도",
+      "온라인몰은 KB Pay 결제 시에만, 상품권·여행·티켓·도서·배달·구독료 등 제외",
+      "오프라인 결제 건 한정, 일부 입점 매장 제외"
+     ],
+     "source": {
+      "page": 10
+     }
+    },
+    {
+     "group": "생활밀착",
+     "label": "생활",
+     "place": "음식점(한식/일식/중식/양식/뷔페/패스트푸드 등), 커피, 편의점, 택시",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": true,
+     "limits": "추가 1마일분 통합 월 1천 마일",
+     "conditions": [
+      "기본 1마일 + 추가 1마일, 추가 한도 초과 시 기본 1마일만",
+      "특별 서비스 간 중복 적용 불가",
+      "유예기간 중 추가 적립 월 5백 마일 한도",
+      "커피는 커피전문점 업종·스타벅스 사이렌오더(앱 일반결제) 한정",
+      "음식·편의점은 오프라인 결제 건 한정"
+     ],
+     "source": {
+      "page": 10
+     }
+    },
+    {
+     "group": "생활밀착",
+     "label": "교육",
+     "place": "학원(문리계/외국어/예체능/기술/자동차 등), 학습지, 독서실",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": true,
+     "limits": "추가 1마일분 통합 월 1천 마일",
+     "conditions": [
+      "기본 1마일 + 추가 1마일, 추가 한도 초과 시 기본 1마일만",
+      "특별 서비스 간 중복 적용 불가",
+      "유예기간 중 추가 적립 월 5백 마일 한도"
+     ],
+     "source": {
+      "page": 10
+     }
+    },
+    {
+     "group": "생활밀착",
+     "label": "건강",
+     "place": "종합병원, 일반병원(치과/한방), 일반의원(치과/한의원), 건강검진센터",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": true,
+     "limits": "추가 1마일분 통합 월 1천 마일",
+     "conditions": [
+      "기본 1마일 + 추가 1마일, 추가 한도 초과 시 기본 1마일만",
+      "특별 서비스 간 중복 적용 불가",
+      "유예기간 중 추가 적립 월 5백 마일 한도"
+     ],
+     "source": {
+      "page": 10
+     }
+    },
+    {
+     "group": "Flex",
+     "label": "Flex 영역",
+     "place": "온라인항공(대한항공/아시아나), 호텔(특급/일반/기타관광), 온라인면세(롯데/신라/신세계), 스포츠, 미용실",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": true,
+     "limits": "추가 1마일분 통합 월 1천 마일",
+     "conditions": [
+      "기본 1마일 + 추가 1마일, 추가 한도 초과 시 기본 1마일만",
+      "특별 서비스 간 중복 적용 불가",
+      "유예기간 중 추가 적립 월 5백 마일 한도",
+      "온라인항공은 공식 홈페이지·앱 직판항공권, 외화 결제 제외",
+      "호텔은 오프라인 결제 건, 온라인면세는 공식 홈페이지·앱 결제 건"
+     ],
+     "source": {
+      "page": 10
+     }
+    },
+    {
+     "group": "카 라이프",
+     "label": "주차·세차",
+     "place": "주차장, 세차장 업종",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월",
+     "spendCounted": false,
+     "limits": "월 1만원",
+     "conditions": [
+      "청구할인, 기본 마일리지 적립과 중복 적용",
+      "주유소 내 세차장은 업종 기준에 따라 제외될 수 있음",
+      "유예기간 중 월 5천원 한도"
+     ],
+     "source": {
+      "page": 11
+     }
+    },
+    {
+     "group": "라운지",
+     "label": "공항 라운지",
+     "place": "전세계 공항 라운지(THE LOUNGE)",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 3,
+     "countScope": "연",
+     "spendCounted": null,
+     "limits": "연 3회(동반 1인 포함)",
+     "conditions": [
+      "전월 50만원 이상, 실적유예기간 없음",
+      "본인회원만, 국내외겸용 카드만(Local 미제공)",
+      "본인+동반 1인 동시 이용 시 2회 차감"
+     ],
+     "source": {
+      "page": 8
+     }
+    },
+    {
+     "group": "금융",
+     "label": "금융 서비스",
+     "place": "KB국민은행 송금·자동통지·증명서 수수료, 해외송금 수수료",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "conditions": [
+      "KB국민은행/타은행 송금, 입출금 자동통지, 증명서·사고신고 수수료 면제(일부 제외)",
+      "환전 시 현금매매율 1% 감면, 해외 송금 수수료 면제(전신환·웨스턴유니온 등 제외)",
+      "본인명의 KB국민은행 계좌 거래 한정, 발급 2영업일 후 제공"
+     ],
+     "source": {
+      "page": 12
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "kb-09306",
+   "queueKey": "kb-09306",
+   "name": "BeV Ⅴ카드 (스카이패스형)",
+   "cardType": "credit",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09306&mainCC=a",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/09306__prdctOpmn_20260430.pdf",
+   "brands": [
+    "Union Pay(K-WORLD)",
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "Union Pay(K-WORLD)",
+     "amount": 295000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 300000
+    }
+   ],
+   "variantGroup": "BeV Ⅴ카드 (스카이패스형)",
+   "docDate": "2026-03-24",
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일(승인시점) 일시불·할부 승인금액, 해외는 일시불 매입완료 기준",
+   "grace": "최초 카드 사용 등록일~다음 달 말일: 실적 50만원 미만도 적립·도서·금융 서비스 제공",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 세금 및 공과금",
+    "대학(대학원) 등록금",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "상품권/선불카드 및 포인트리 구입/충전금액",
+    "무승인전표(교통요금, 자판기, 터널 통행료, 항공기 내 이용 등)",
+    "취소금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종세금 및 공과금",
+    "대학(대학원) 등록금",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "상품권/선불카드 및 포인트리 구입/충전금액",
+    "취소금액"
+   ],
+   "vouchers": [
+    {
+     "name": "연 1회 쿠폰(4가지 중 택1)",
+     "value": "웹투어 25만원 할인/호텔뷔페 25만원/롯데상품권 22만원/포인트리 22만점",
+     "minimumSpend": 10000000,
+     "spendPeriod": "발급월부터 1년(첫해는 연회비 납부+100만원 이상)",
+     "spendInclusions": [
+      "일시불+할부 이용금액 중 정상 매입 금액"
+     ],
+     "spendExclusions": [
+      "단기카드대출(현금서비스)",
+      "장기카드대출(카드론)",
+      "각종세금 및 공과금",
+      "대학(대학원)등록금",
+      "각종 수수료 및 이자",
+      "연체료",
+      "연회비",
+      "상품권 및 선불카드 구입/충전금액",
+      "무승인전표(교통요금, 자판기, 터널통행료, 항공기 내 이용 등)",
+      "취소금액"
+     ],
+     "conditions": [
+      "카드 발급 첫해: 연회비 납부 및 이 카드로 100만원 이상 이용 시",
+      "다음해 이후: 연회비 납부 및 전년도(발급월 기준 1년) 1,000만원 이상 이용 시",
+      "국내여행/숙박: KB국민카드 앱 웹투어 예약 시 최대 25만원 청구할인(분할사용 불가)",
+      "호텔 뷔페: 플래티넘외식통합이용권 25만원(10만원권 2매, 5만원권 1매)",
+      "롯데백화점 상품권 22만원(현장 교환, 관악점 제외) 또는 포인트리 22만점",
+      "조건 충족 후 미사용 시 유효기간 종료 3개월 후 포인트리 20만점 일괄 적립"
+     ],
+     "source": {
+      "page": 6
+     }
+    }
+   ],
+   "sources": [
+    {
+     "fileId": "1Fl60V009HaIMcykVBiQWwvFPJmsBW2Dy",
+     "file": "BeV_Ⅴ카드40스카이패스형41__5eb6a26ceb77.pdf",
+     "page": null,
+     "docDate": "2026-03-24"
+    }
+   ],
+   "unverified": [
+    "국제브랜드(Master World·UPI Diamond) 서비스는 별도 brand 안내장 몫으로 미포함",
+    "공통 서비스 쪽 번호는 안내장 쪽 표기 기준(추정)",
+    "마일리지 통합 한도(월 최대 3만 마일(합산))는 원 단위가 아니라 shared·sharedCap 대신 limits에만 적음(통합 한도는 원문에 있음)"
+   ],
+   "benefits": [
+    {
+     "group": "스카이패스형",
+     "label": "주중 기본",
+     "place": "전 가맹점, 주중(월~목)",
+     "value": "1,500원당 1.2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 최대 3만 마일(합산)",
+     "conditions": [
+      "결제금액(선결제 포함) 기준, 결제 순서대로 한도 내 적립",
+      "건별 결제금액÷1,500원 소수점 첫째 자리 반올림",
+      "결제일이 속한 주 금요일 적립"
+     ],
+     "source": {
+      "page": 13
+     }
+    },
+    {
+     "group": "스카이패스형",
+     "label": "주중 특별",
+     "place": "일상 업종(커피/편의점/자동납부: 이동통신·아파트관리비·도시가스), 주중",
+     "value": "1,500원당 1.5마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 최대 3만 마일(합산)",
+     "conditions": [
+      "결제금액(선결제 포함) 기준, 결제 순서대로 한도 내 적립",
+      "건별 결제금액÷1,500원 소수점 첫째 자리 반올림",
+      "결제일이 속한 주 금요일 적립",
+      "국내 가맹점만, PG·입점 가맹점·해외 이용은 기본 적립"
+     ],
+     "source": {
+      "page": 13
+     }
+    },
+    {
+     "group": "스카이패스형",
+     "label": "주말 기본",
+     "place": "전 가맹점, 주말(금~일)",
+     "value": "1,500원당 1.5마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 최대 3만 마일(합산)",
+     "conditions": [
+      "결제금액(선결제 포함) 기준, 결제 순서대로 한도 내 적립",
+      "건별 결제금액÷1,500원 소수점 첫째 자리 반올림",
+      "결제일이 속한 주 금요일 적립"
+     ],
+     "source": {
+      "page": 13
+     }
+    },
+    {
+     "group": "스카이패스형",
+     "label": "주말 특별",
+     "place": "프리미엄 업종(골프장/호텔/면세점(기내 제외)), 주말",
+     "value": "1,500원당 3마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 최대 3만 마일(합산)",
+     "conditions": [
+      "결제금액(선결제 포함) 기준, 결제 순서대로 한도 내 적립",
+      "건별 결제금액÷1,500원 소수점 첫째 자리 반올림",
+      "결제일이 속한 주 금요일 적립",
+      "국내 가맹점만, PG·입점 가맹점·해외 이용은 기본 적립"
+     ],
+     "source": {
+      "page": 13
+     }
+    },
+    {
+     "group": "공통",
+     "label": "해외여행상품",
+     "place": "KB국민카드 앱 하나투어·모두투어 해외 패키지 상품",
+     "value": "3~5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "merchants": [
+      "하나투어",
+      "모두투어"
+     ],
+     "spendCounted": null,
+     "conditions": [
+      "현장 할인, 담당자 통화 시 BeV V카드 결제 의사 고지",
+      "본인 또는 가족 신청·동반 시",
+      "일부 특가 상품 제외"
+     ],
+     "source": {
+      "page": 16
+     }
+    },
+    {
+     "group": "공통",
+     "label": "롯데호텔 객실",
+     "place": "롯데호텔 서울·월드·부산·울산·제주·마포시티·김포시티점 객실(유선 예약)",
+     "value": "20~30%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "merchants": [
+      "롯데호텔"
+     ],
+     "spendCounted": null,
+     "conditions": [
+      "서울 20%, 월드 25%, 부산·울산 30%, 마포시티·김포시티 20%",
+      "제주 비수기 평일 30%, 주말·공휴일·성수기 평일 10%",
+      "정상가 기준, 패키지 제외, 점별 할인 제외일 있음",
+      "다른 혜택·쿠폰과 중복 불가, 실물카드 지참"
+     ],
+     "source": {
+      "page": 17
+     }
+    },
+    {
+     "group": "공통",
+     "label": "롯데호텔 F&B",
+     "place": "롯데호텔 서울·월드·제주·부산·울산점 식음료",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "merchants": [
+      "롯데호텔"
+     ],
+     "spendCounted": null,
+     "conditions": [
+      "현장 할인, 다른 혜택·쿠폰과 중복 불가, 실물카드 지참"
+     ],
+     "source": {
+      "page": 17
+     }
+    },
+    {
+     "group": "공통",
+     "label": "제주 렌트카",
+     "place": "제주 자연 렌트카 48시간 이상 예약(중·소형 승용차)",
+     "value": "24시간 요금",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 2,
+     "countScope": "연",
+     "merchants": [
+      "제주 자연 렌트카"
+     ],
+     "spendCounted": null,
+     "limits": "연 2회",
+     "conditions": [
+      "48시간 이용 시 24시간 이용요금을 KB국민카드가 지원",
+      "사전 유선예약 시 회원 고지, 실물카드 지참",
+      "성수기·명절 기간 내 선착순 80명"
+     ],
+     "source": {
+      "page": 18
+     }
+    },
+    {
+     "group": "공통",
+     "label": "비전힐스 PAR3",
+     "place": "비전힐스 PAR3(9홀) 주중(월~금) 1라운드",
+     "value": "10,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 1,
+     "countScope": "일",
+     "merchants": [
+      "비전힐스"
+     ],
+     "spendCounted": null,
+     "limits": "1일 1회(본인+가족 합산)",
+     "conditions": [
+      "현장할인, 주말·공휴일·휴장일 제외",
+      "1조당 3인 이상 플레이"
+     ],
+     "source": {
+      "page": 19
+     }
+    },
+    {
+     "group": "공통",
+     "label": "도서 요약",
+     "place": "북코스모스 도서 요약본·오디오북",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "conditions": [
+      "전월 일시불+할부 50만원 이상(최초 사용등록일~다음달 말 실적 무관)"
+     ],
+     "source": {
+      "page": 20
+     }
+    },
+    {
+     "group": "공통",
+     "label": "금융 서비스",
+     "place": "KB국민은행 송금·SMS·증명서 수수료, 해외송금 수수료",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "conditions": [
+      "KB국민은행/타행 송금, 입출금 SMS, 증명서·사고신고 수수료 면제(일부 제외)",
+      "환전 시 현금매매율 1% 감면, 해외 송금 수수료 면제(전신환·웨스턴유니온 제외)",
+      "전월 일시불+할부 50만원 이상(최초 사용등록일~다음달 말 실적 무관)",
+      "본인 명의 KB국민은행 계좌 거래에 한함"
+     ],
+     "source": {
+      "page": 21
+     }
+    },
+    {
+     "group": "공통",
+     "label": "롯데 문화센터",
+     "place": "롯데백화점 문화센터 전점 정기강좌(방문 결제)",
+     "value": "30%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "merchants": [
+      "롯데백화점 문화센터"
+     ],
+     "spendCounted": null,
+     "limits": "학기(3개월)당 1인 2강좌",
+     "conditions": [
+      "현장 할인, 인터넷 신청 제외",
+      "엄마랑·자녀 강좌 제외, 실물카드 지참"
+     ],
+     "source": {
+      "page": 22
+     }
+    },
+    {
+     "group": "공통",
+     "label": "VVIP 초청",
+     "place": "KB국민카드 VVIP 초청 행사(Noble Fiesta)",
+     "value": "우선 참여",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "conditions": [
+      "선착순·이용금액별 초대 등으로 운영, 인원 제한 가능"
+     ],
+     "source": {
+      "page": 23
+     }
+    }
+   ]
+  }
+ ]
+}

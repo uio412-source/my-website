@@ -1,0 +1,242 @@
+{
+ "type": "card-terms",
+ "issuer": "BC 바로카드",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "bc-104453",
+   "queueKey": "bc-104453",
+   "name": "BC 바로 에어맥스",
+   "cardType": "credit",
+   "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=104453&mbkNo=050",
+   "termsUrl": "https://www.bccard.com/down/individual/customer/104453.pdf",
+   "brands": [
+    "국내전용",
+    "American Express"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 43000
+    },
+    {
+     "brand": "American Express",
+     "amount": 43000
+    }
+   ],
+   "variantGroup": "BC 바로 에어맥스",
+   "docDate": "2026-08-21",
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 국내 가맹점 이용금액(승인일 기준, 무승인 결제는 매입일 기준)",
+   "grace": "최초 신규 발급 회원은 사용 등록일~다음 달 말일까지 실적 무관 특별·보너스 적립과 한도 적용(재발급 제외)",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "현금서비스·카드론",
+    "연회비·연체료·각종 수수료 및 이자",
+    "국세·관세·지방세·과태료 등 공과금",
+    "건강보험·국민연금·고용보험·산재보험",
+    "상하수도·전기·도시가스 요금, TV수신료",
+    "학교 납입금·대학 등록금",
+    "상품권·기프트/선불카드 구매 및 충전",
+    "대중교통·고속버스·고속도로 통행료·후불하이패스",
+    "무이자할부",
+    "거래 취소금액",
+    "BC카드 할인서비스 적용 건",
+    "아파트관리비·부동산 임대료·자동납부 수수료",
+    "MAX 적립 #1~2 대상 가맹점 이용금액"
+   ],
+   "benefitInclusions": [
+    "보너스 적립은 국세·지방세 포함"
+   ],
+   "benefitExclusions": [
+    "현금서비스·카드론·연회비·연체료·수수료 및 이자",
+    "공과금·4대보험·공공요금·TV수신료",
+    "학교 납입금·대학 등록금",
+    "상품권·기프트/선불카드 구매 및 충전",
+    "대중교통·고속버스·통행료·후불하이패스",
+    "무이자할부",
+    "BC카드 할인서비스 적용 건",
+    "아파트관리비(MAX 적립 #2만 대상)·부동산 임대료"
+   ],
+   "sources": [
+    {
+     "file": "BC 바로카드 상품 페이지 gdsno 104453 (2026-12-11 확인, 심의필 여신금융협회 제2026-C1h-12574호)",
+     "docDate": "2026-08-21"
+    }
+   ],
+   "unverified": [
+    "WebFetch 요약으로 읽음, 상품설명서 PDF는 텍스트 없음",
+    "MAX 적립 #1 월 2천 마일은 4개 영역 통합 한도지만 마일 단위라 shared·sharedCap 대신 limits에 적음",
+    "MAX 적립 #2 월 5백 마일, 보너스 월 2천 마일도 마일 단위라 limits에만 적음",
+    "스카이패스 마일리지 적립이라 원 단위 금전 혜택 계산 대상 아님"
+   ],
+   "benefits": [
+    {
+     "group": "기본",
+     "label": "기본 적립",
+     "place": "국내외 전 가맹점",
+     "value": "1,500원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "대한항공 스카이패스 마일리지, 매월 15일경 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "MAX 적립 #1",
+     "label": "온라인 쇼핑",
+     "place": "쿠팡, 컬리",
+     "value": "1,500원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "merchants": [
+      "쿠팡",
+      "컬리"
+     ],
+     "spendCounted": false,
+     "limits": "MAX #1 4개 영역 통합 월 2천 마일",
+     "conditions": [
+      "기본 적립에 추가 적립",
+      "MAX 적립 대상 가맹점 이용금액은 전월실적 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "MAX 적립 #1",
+     "label": "라이프 쇼핑",
+     "place": "다이소, 올리브영",
+     "value": "1,500원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "merchants": [
+      "다이소",
+      "올리브영"
+     ],
+     "spendCounted": false,
+     "limits": "MAX #1 4개 영역 통합 월 2천 마일",
+     "conditions": [
+      "기본 적립에 추가 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "MAX 적립 #1",
+     "label": "카페",
+     "place": "스타벅스, 투썸플레이스",
+     "value": "1,500원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "merchants": [
+      "스타벅스",
+      "투썸플레이스"
+     ],
+     "spendCounted": false,
+     "limits": "MAX #1 4개 영역 통합 월 2천 마일",
+     "conditions": [
+      "기본 적립에 추가 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "MAX 적립 #1",
+     "label": "해외",
+     "place": "해외 가맹점",
+     "value": "1,500원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": false,
+     "limits": "MAX #1 4개 영역 통합 월 2천 마일",
+     "conditions": [
+      "기본 적립에 추가 적립",
+      "해외겸용(AMEX) 카드 이용 시"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "MAX 적립 #2",
+     "label": "아파트관리비",
+     "place": "아파트관리비 자동납부",
+     "value": "1,500원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": false,
+     "limits": "월 최대 5백 마일",
+     "conditions": [
+      "아파트관리비는 기본·보너스 적립 제외, MAX 적립 #2만 대상"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "보너스 적립",
+     "label": "보너스 적립",
+     "place": "전 가맹점 이용금액(국세·지방세 포함, 적립 제외 대상 제외)",
+     "value": "1백만원당 200마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 최대 2천 마일",
+     "conditions": [
+      "월 이용금액÷100만원(소수점 이하 버림)×200마일"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "label": "무이자 할부",
+     "place": "국내 대상 가맹점 5만원 이상",
+     "value": "2~3개월 무이자",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "limits": "5만원 이상",
+     "conditions": [
+      "무이자할부 이용금액은 기본·MAX 적립 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  }
+ ]
+}

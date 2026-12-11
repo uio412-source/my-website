@@ -1,0 +1,271 @@
+{
+ "type": "card-terms",
+ "issuer": "경남은행",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "kn-0000206293",
+   "queueKey": "kn-0000206293",
+   "name": "SK 오일엔엘피지 카드",
+   "cardType": "credit",
+   "url": "https://www.knbank.co.kr/ib20/mnu/FPMCRD060101000?FNC_PRD_DIS_CD=05&FNC_PRD_NO=0000206293&ib20_wc=FPMCRD210LSTV00M%3AFPMCRD220DETV00M",
+   "termsUrl": null,
+   "brands": [
+    "국내전용",
+    "American Express"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 5000
+    },
+    {
+     "brand": "American Express",
+     "amount": 10000
+    }
+   ],
+   "variantGroup": "SK 오일엔엘피지 카드",
+   "docDate": "2023-03-14",
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(승인일) 국내 가맹점 일시불·할부 이용금액",
+   "grace": "최초 카드 수령일~다음달 말일 실적 무관 주유 월 3회·생활 통합한도 5천원(실적 구간이 더 높으면 그 구간)",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "주유소·충전소",
+    "후불교통",
+    "초중고 납입금·대학등록금",
+    "공과금·제세금·사회보험·과태료·관세",
+    "LH임대료",
+    "상품권(기프트카드) 구매·충전",
+    "취소금액",
+    "해외이용금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "구글플레이·앱스토어 등 앱마켓 내부결제",
+    "구독 서비스의 1회성 일반구매",
+    "간편결제(카카오페이·네이버페이·PAYCO 등) 결제는 제외될 수 있음"
+   ],
+   "sources": [
+    {
+     "file": "경남은행 상품 페이지 FNC_PRD_NO 0000206293 (2026-12-11 확인, 심의필 여신금융협회 제2023-C1a-02266호)",
+     "docDate": "2023-03-14"
+    }
+   ],
+   "unverified": [
+    "WebFetch 요약으로 읽음",
+    "생활 할인 건당 한도는 원문에 없음",
+    "주유 월 횟수는 30만원 미만 구간 없음(신규 유예 기간만 월 3회)",
+    "준법감시인 심의필 2026-H-4225(2026-06-19)도 있으나 docDate는 여신금융협회 심의필 날짜로 씀"
+   ],
+   "benefits": [
+    {
+     "group": "주유",
+     "label": "SK주유소",
+     "place": "전국 SK주유소·충전소",
+     "value": "리터당 50원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "perPaymentSpendCap": 100000,
+     "countLimit": 3,
+     "countScope": "월",
+     "merchants": [
+      "SK주유소",
+      "SK충전소"
+     ],
+     "spendCounted": false,
+     "limits": "1회 주유금액 10만원, 월 3회(60만↑ 4회)",
+     "conditions": [
+      "전월 30만원 이상 월 3회, 60만원 이상 월 4회",
+      "부산·울산·경남 지역은 리터당 70원 추가(최대 120원)",
+      "SK에너지 고시 휘발유가 기준 환산",
+      "주유 할인은 생활 할인 통합한도와 별개",
+      "주유소·충전소 이용금액은 전월실적 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "생활",
+     "label": "스타벅스",
+     "place": "스타벅스(사이렌오더 포함)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "minPayment": 10000,
+     "countLimit": 2,
+     "countScope": "월",
+     "shared": "생활 할인 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "merchants": [
+      "스타벅스"
+     ],
+     "spendCounted": null,
+     "limits": "건당 1만원 이상, 월 2회",
+     "conditions": [
+      "생활 통합 월 5천원(60만원 이상 1만원)"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "생활",
+     "label": "스크린골프·영화",
+     "place": "스크린골프 업종, CGV·롯데시네마·메가박스(앱·온라인 결제 포함)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "countLimit": 2,
+     "countScope": "월",
+     "shared": "생활 할인 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "월 2회",
+     "conditions": [
+      "생활 통합 월 5천원(60만원 이상 1만원)"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "생활",
+     "label": "편의점",
+     "place": "GS25·CU 현장 결제",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "countLimit": 2,
+     "countScope": "월",
+     "shared": "생활 할인 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "merchants": [
+      "GS25",
+      "CU"
+     ],
+     "spendCounted": null,
+     "limits": "월 2회",
+     "conditions": [
+      "현장 결제만",
+      "생활 통합 월 5천원(60만원 이상 1만원)"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "생활",
+     "label": "구독",
+     "place": "넷플릭스·멜론 공식 사이트·앱 정기결제",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "minPayment": 8000,
+     "countLimit": 2,
+     "countScope": "월",
+     "shared": "생활 할인 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "merchants": [
+      "넷플릭스",
+      "멜론"
+     ],
+     "spendCounted": null,
+     "limits": "건당 8천원 이상, 월 2회",
+     "conditions": [
+      "정기결제만, 1회성 일반구매·앱마켓 내부결제 제외",
+      "생활 통합 월 5천원(60만원 이상 1만원)"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "생활",
+     "label": "주차",
+     "place": "주차장 업종",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "countLimit": 4,
+     "countScope": "월",
+     "shared": "생활 할인 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "월 4회",
+     "conditions": [
+      "생활 통합 월 5천원(60만원 이상 1만원)"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  }
+ ]
+}
