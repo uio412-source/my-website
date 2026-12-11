@@ -31,6 +31,21 @@ test('업종 분류: 이름의 업종이 우선, 국내외 가맹점은 전체',
   assert.deepEqual(engine.scopeOf('지정 요금 자동납부'), {kind: 'cats', cats: ['telecom']});
 });
 
+test('손 검수 배분 계획의 건당 한도(transactionCap)를 단건 결제에 건다 — BC 바로 On&Off 결제 건당 최대 1천원', () => {
+  const onoff = card({
+    id: 'onoff', name: '건당 한도 카드', minimumSpend: 300000,
+    spendingPlans: [plan(300000, [
+      rule('온라인/간편결제', 10, 5000, {transactionCap: 1000, splitTransactionsVerified: true}),
+      rule('해외', 10, 5000, {transactionCap: null, splitTransactionsVerified: true}),
+    ])],
+  });
+  const online = engine.rankPayment([onoff], 100000, 'online').find(p => p.ruleLabel === '온라인/간편결제');
+  assert.equal(online.benefit, 1000);
+  assert.equal(online.txCap, 1000);
+  const overseas = engine.rankPayment([onoff], 100000, 'overseas')[0];
+  assert.equal(overseas.benefit, 5000);
+});
+
 test('혜택 표 원문은 혜택으로 더하지 않는다 — 배분 계획이 없는 카드는 계산에서 빠진다', () => {
   const textOnly = card({
     id: 'text-only', name: '원문만 있는 카드', minimumSpend: 200000,

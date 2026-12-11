@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-11 11:03 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-11 12:16 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,8 @@ _자동 생성 2026-12-11 11:03 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#854](https://github.com/uio412-source/my-website/pull/854) | Claude | Hotels: 아코르 프로모 등록·예약 마감 표시 + 빠진 2건 추가 | 2026-12-11 11:39 | 7파일 · assets/ 1 · data/inbox/hotel-events 1 · d… | 머지 |
+| [#853](https://github.com/uio412-source/my-website/pull/853) | Claude | Hotels: 성급 없는 호텔을 '미확인'으로 표시 | 2026-12-11 11:05 | 6파일 · assets/ 2 · data/ 2 · docs/ 2 | 머지 |
 | [#852](https://github.com/uio412-source/my-website/pull/852) | Claude | travel: 여행준비 끝난 행사 숨김, 라운지 쓸모 순 정렬 | 2026-12-11 11:02 | 5파일 · data/ 2 · docs/ 2 · assets/ 1 | 머지 |
 | [#851](https://github.com/uio412-source/my-website/pull/851) | Claude | hotels: 탭·발레 숫자 맞추기(휴업 제외), 요금 칸 '수집 전' 정리 | 2026-12-11 10:57 | 6파일 · assets/ 2 · data/ 2 · docs/ 2 | 머지 |
 | [#850](https://github.com/uio412-source/my-website/pull/850) | Claude | travel: 한시 무비자 종료 예정 표시 (몽골 D-20) | 2026-12-11 10:55 | 7파일 · assets/ 2 · data/ 2 · docs/ 2 외 1곳 | 머지 |
@@ -60,8 +62,6 @@ _자동 생성 2026-12-11 11:03 KST · `python tools/data/agent_sync.py` · 기�
 | [#832](https://github.com/uio412-source/my-website/pull/832) | Pickle | fix(cards): 8일차 정정 카드의 중복 조건 문구 제거 | 2026-12-09 03:00 | 2파일 · data/inbox/card-terms 2 | 머지 |
 | [#831](https://github.com/uio412-source/my-website/pull/831) | Pickle | fix(cards): 카드 8일차 야간 검수 — 혜택별 전월실적·통합 한도 6장 정정 | 2026-12-09 02:54 | 14파일 · data/inbox/card-terms 5 · docs/ 4 · data… | 머지 |
 | [#830](https://github.com/uio412-source/my-website/pull/830) | Pickle | docs(cards): 7일차 문서에 중복 줄 발견·정정 경위 기록 | 2026-12-08 03:57 | 1파일 · docs/ 1 | 머지 |
-| [#829](https://github.com/uio412-source/my-website/pull/829) | Pickle | chore(agent): 7일차 기록에 후속 PR #828(중복 줄 제거) 반영 | 2026-12-08 03:47 | 3파일 · data/ 2 · docs/ 1 | 머지 |
-| [#828](https://github.com/uio412-source/my-website/pull/828) | Pickle | fix(cards): 7일차 정정 카드의 중복 혜택 줄 제거 — 기준 정리본에서 다시 생성 | 2026-12-08 03:41 | 12파일 · data/inbox/card-terms 6 · data/ 3 · docs… | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 196시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 197시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -79,6 +79,13 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
+| [#860](https://github.com/uio412-source/my-website/pull/860) (초안) | Claude | `ai/claude/fix-woori-all-accor-cap` | 2026-12-11 12:12 | 1파일 · paymorevent/ 1 | fix(cards): ALL 우리카드 Infinite·Premium 아코르 적립 총액 한… |
+| [#859](https://github.com/uio412-source/my-website/pull/859) (초안) | Claude | `ai/claude/fix-ibk-point-check-cap` | 2026-12-11 12:06 | 1파일 · paymorevent/ 1 | fix(cards): IBK포인트체크 50만원 구간 커피 적립 한도 5천 → 8천P |
+| [#858](https://github.com/uio412-source/my-website/pull/858) (초안) | Claude | `ai/claude/fix-card-names-modu` | 2026-12-11 12:04 | 8파일 · paymorevent/ 5 · tools/data 2 · d… | fix(cards): K-패스 → 모두의카드 이름 13장 갱신 + 쇼핑앤조이 표기 정정 |
+| [#857](https://github.com/uio412-source/my-website/pull/857) (초안) | 기타 | `claude/card-db-guides` | 2026-12-11 11:50 | 19파일 · data/inbox/card-terms 12 · data/… | card-terms: 상품안내장 기반 정밀 DB 123장 + 정밀 칸 스키마 |
+| [#856](https://github.com/uio412-source/my-website/pull/856) (초안) | Claude | `ai/claude/fix-terms-rate-count-li…` | 2026-12-11 11:45 | 3파일 · tools/data 2 · paymorevent/ 1 | fix(cards): 한도 있는 혜택 줄을 '한도 없음' 요율로 옮기지 않기 (월 n회·… |
+| [#855](https://github.com/uio412-source/my-website/pull/855) (초안) | Claude | `ai/claude/fix-calc-transaction-cap` | 2026-12-11 11:37 | 2파일 · paymorevent/ 2 | fix(calc): 손 검수 건당 한도(transactionCap)를 계산기 단건 결제에… |
+| [#861](https://github.com/uio412-source/my-website/pull/861) (초안) | Claude | `ai/claude/fix-hana-cashback-starb…` | 2026-12-11 12:16 | 2파일 · paymorevent/ 2 | fix(cards): 하나증권 캐시백 투자 카드 스타벅스 캐시백 5%→10% |
 | [#795](https://github.com/uio412-source/my-website/pull/795) (초안) | Claude | `ai/claude/data-2026-12-05` | 2026-12-05 04:56 | 5파일 · data/ 3 · data/inbox/card-terms 1… | data: 수집 2026-12-05 (Claude · 상품설명서 1종) |
 | [#734](https://github.com/uio412-source/my-website/pull/734) | ChatGPT | `ai/chatgpt/fix-issuance-december-…` | 2026-12-01 16:01 | 7파일 · paymorevent/ 5 · tools/data 2 | fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
@@ -106,9 +113,10 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | - | - | 0건 |
-| Claude | `data/agent-notes/claude.json` | #852 travel: 여행준비 끝난 행사 숨김, 라운지 쓸모 순 정렬 | 2026-12-11 11:02 | 35건 |
+| Claude | `data/agent-notes/claude.json` | #854 Hotels: 아코르 프로모 등록·예약 마감 표시 + 빠진 … | 2026-12-11 11:39 | 35건 |
 | Pickle | `data/agent-notes/pickle.json` | #845 chore(agent): Pickle 호텔 도메인·신년 패키… | 2026-12-11 07:39 | 216건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
+| 기타 | **없음 — 만들어 주세요** | - | - | 0건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 

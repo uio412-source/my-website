@@ -25,3 +25,10 @@ test('a zero does not replace a known positive gate from the catalogue', () => {
   assert.equal(listCard(connected(c, zero), {}).minimumSpend, null);
   assert.equal(listCard(connected(c, {...zero, spendBasis:'전월 이용실적 조건 없음'}), {}).minimumSpend, 0);
 });
+
+test('a renamed card still matches terms filed under its former name (search alias)', () => {
+  const renamed = {id:'kb-09321', issuer:'KB국민카드', name:'KB국민 모두의카드', type:'credit', minimumSpend:null, benefits:[], searchAliases:['K-패스카드', 'K-패스']};
+  const old = {cardId:renamed.id, name:'K-패스카드', cardType:'credit', minimumSpend:400000, benefits:[{label:'대중교통', minimumSpend:400000}]};
+  assert.equal(connected(renamed, old).terms.name, 'K-패스카드');
+  assert.ok(!('terms' in connected({...renamed, searchAliases:undefined}, old)));
+});

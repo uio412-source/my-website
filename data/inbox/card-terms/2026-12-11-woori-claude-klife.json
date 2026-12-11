@@ -1,0 +1,416 @@
+{
+ "type": "card-terms",
+ "issuer": "우리카드",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "woori-102490",
+   "queueKey": "woori-102490",
+   "name": "카드의정석 K-LIFE CHECK",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102490",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/1/20/67f7a61a-ca0e-46a1-af55-ba87fd7e25c3.pdf",
+   "docDate": "2024-05-21",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 국내 가맹점 이용실적(1일~말일)",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "아파트관리비(임대료)",
+    "정부지원금(보육료·유치원보조비·바우처 이용금액 등)",
+    "대학(대학원) 등록금",
+    "국세·지방세",
+    "공공요금(공과금: 4대보험·전기·우편·도시가스·상하수도·과태료·범칙금·벌금·여권발급, 국가·공공기관 가맹점)",
+    "상품권·기프트카드·선불카드 구매 및 충전",
+    "교통카드(모바일 포함) 구매 및 충전",
+    "고속버스(차내 단말기·고속버스 앱 결제)",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "해외",
+     "label": "해외",
+     "place": "해외 가맹점(해외 직구 포함) 온·오프라인",
+     "value": "1%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 50000,
+     "capScope": "월",
+     "shared": null,
+     "minPayment": 10000,
+     "limits": null,
+     "conditions": [
+      "건당 1만원 이상 결제 시",
+      "국내 통합 한도와 별도로 월 5만원 한도",
+      "우리카드 전산상 해외 가맹점 매출만, 결제일에 일괄 입금"
+     ]
+    },
+    {
+     "group": "간편결제",
+     "label": "간편결제",
+     "place": "우리페이, 카카오페이, 네이버페이(온라인)",
+     "value": "2%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "국내 통합 월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      }
+     ],
+     "minPayment": 30000,
+     "countLimit": 3,
+     "countScope": "월",
+     "limits": null,
+     "conditions": [
+      "건당 3만원 이상 결제 시",
+      "통합 월 3회 제공",
+      "상품권·선불카드(선불전자지급수단) 구매·충전 제외",
+      "오프라인 결제 제외",
+      "쇼핑·일상·교육 5% 가맹점은 간편결제 캐시백 제외"
+     ]
+    },
+    {
+     "group": "쇼핑",
+     "label": "11번가·G마켓",
+     "place": "11번가, G마켓(공식 앱·홈페이지)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 6000,
+     "capScope": "월",
+     "shared": "국내 통합 월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      }
+     ],
+     "minPayment": 30000,
+     "countLimit": 2,
+     "countScope": "월",
+     "limits": null,
+     "conditions": [
+      "건당 3만원 이상 결제 시",
+      "통합 월 2회 제공",
+      "상품권·선불카드(선불전자지급수단) 구매·충전 제외",
+      "연결된 다른 사이트·앱 결제 제외"
+     ]
+    },
+    {
+     "group": "쇼핑",
+     "label": "올리브영·다이소",
+     "place": "올리브영, 다이소(오프라인)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 4000,
+     "capScope": "월",
+     "shared": "국내 통합 월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      }
+     ],
+     "minPayment": 10000,
+     "countLimit": 4,
+     "countScope": "월",
+     "limits": null,
+     "conditions": [
+      "건당 1만원 이상 결제 시",
+      "통합 월 4회 제공",
+      "상품권·선불카드(선불전자지급수단) 구매·충전 제외",
+      "온라인 매장 제외",
+      "백화점·대형할인점 등 임대매장 제외"
+     ]
+    },
+    {
+     "group": "일상",
+     "label": "편의점",
+     "place": "CU, GS25, 세븐일레븐",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "국내 통합 월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      }
+     ],
+     "minPayment": 10000,
+     "countLimit": 2,
+     "countScope": "월",
+     "limits": null,
+     "conditions": [
+      "건당 1만원 이상 결제 시",
+      "통합 월 2회 제공",
+      "상품권·선불카드(선불전자지급수단) 구매·충전 제외",
+      "백화점·대형할인점 등 임대매장 제외"
+     ]
+    },
+    {
+     "group": "일상",
+     "label": "영화",
+     "place": "CGV, 롯데시네마, 메가박스",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "국내 통합 월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      }
+     ],
+     "minPayment": 20000,
+     "countLimit": 2,
+     "countScope": "월",
+     "limits": null,
+     "conditions": [
+      "건당 2만원 이상 결제 시",
+      "통합 월 2회 제공",
+      "상품권·선불카드(선불전자지급수단) 구매·충전 제외",
+      "예매 대행사이트 예매 제외"
+     ]
+    },
+    {
+     "group": "일상",
+     "label": "대중교통",
+     "place": "시내버스, 지하철(후불교통 터치 결제)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "국내 통합 월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      }
+     ],
+     "minPayment": 50000,
+     "countLimit": 1,
+     "countScope": "월",
+     "limits": null,
+     "conditions": [
+      "건당 5만원 이상 결제 시",
+      "통합 월 1회 제공",
+      "후불교통 기능 터치(RF) 거래만",
+      "고속·시외·공항버스, 공항철도 직통열차 제외"
+     ]
+    },
+    {
+     "group": "일상",
+     "label": "이동통신",
+     "place": "SKT, KT, LG U+ 휴대전화 요금 자동납부",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "국내 통합 월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      }
+     ],
+     "minPayment": 50000,
+     "countLimit": 1,
+     "countScope": "월",
+     "limits": null,
+     "conditions": [
+      "건당 5만원 이상 결제 시",
+      "통합 월 1회 제공",
+      "본 카드로 통신사 자동납부 신청한 결제만",
+      "알뜰폰·인터넷·집전화 결합상품 제외"
+     ]
+    },
+    {
+     "group": "교육",
+     "label": "교보문고",
+     "place": "교보문고(온·오프라인)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "국내 통합 월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      }
+     ],
+     "minPayment": 20000,
+     "countLimit": 2,
+     "countScope": "월",
+     "limits": null,
+     "conditions": [
+      "건당 2만원 이상 결제 시",
+      "통합 월 2회 제공",
+      "상품권·선불카드(선불전자지급수단) 구매·충전 제외",
+      "온라인은 공식 앱·홈페이지 결제만"
+     ]
+    },
+    {
+     "group": "교육",
+     "label": "어학원·어학시험",
+     "place": "해커스, 파고다 / TOEIC, TOPIK, OPIc, HSK",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "국내 통합 월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      }
+     ],
+     "minPayment": 20000,
+     "countLimit": 2,
+     "countScope": "월",
+     "limits": null,
+     "conditions": [
+      "건당 2만원 이상 결제 시",
+      "통합 월 2회 제공",
+      "상품권·선불카드(선불전자지급수단) 구매·충전 제외"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "file": "우리카드 상품 페이지 cdPrdCd=102490 혜택 탭 (2026-12-11 확인, 준법 심의필 2024-C01139)",
+     "docDate": "2024-05-21"
+    }
+   ],
+   "unverified": [
+    "spendExclusions는 이전 정리본 값(이용안내 탭 미확인)",
+    "'통합 월 N회'가 같은 묶음 안 통합인지 가맹점별인지 원문만으로 불분명, 가맹점 줄마다 적음"
+   ]
+  }
+ ]
+}
