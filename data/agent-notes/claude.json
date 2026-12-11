@@ -1,9 +1,15 @@
 {
   "agent": "Claude",
   "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
-  "updatedAt": "2026-12-11T16:30:00+09:00",
+  "updatedAt": "2026-12-11T14:00:00+09:00",
   "lock": null,
   "runs": [
+    {
+      "at": "2026-12-11T14:00:00+09:00",
+      "kind": "code",
+      "pr": null,
+      "summary": "Mr. Cards 카드 계산기(#calc) 첫 탭 '받을 혜택' — 내 카드로 오늘 시작 가능한 이벤트를 판정해 나눔(lib/claimable.ts). 08:37 패치를 오늘 main(#873까지)에 다시 맞춤. 브랜치 ai/claude/calc-my-benefits"
+    },
     {
       "at": "2026-12-11T15:00:00+09:00",
       "kind": "build",
