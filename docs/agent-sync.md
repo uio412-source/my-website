@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-11 12:00 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-11 12:01 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -79,7 +79,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#857](https://github.com/uio412-source/my-website/pull/857) (초안) | 기타 | `claude/card-db-guides` | 2026-12-11 11:50 | 9파일 · data/inbox/card-terms 5 · paymore… | card-terms: 상품안내장 기반 정밀 DB 123장 + 정밀 칸 스키마 |
+| [#857](https://github.com/uio412-source/my-website/pull/857) (초안) | 기타 | `claude/card-db-guides` | 2026-12-11 11:50 | 19파일 · data/inbox/card-terms 12 · data/… | card-terms: 상품안내장 기반 정밀 DB 123장 + 정밀 칸 스키마 |
 | [#856](https://github.com/uio412-source/my-website/pull/856) (초안) | Claude | `ai/claude/fix-terms-rate-count-li…` | 2026-12-11 11:45 | 3파일 · tools/data 2 · paymorevent/ 1 | fix(cards): 한도 있는 혜택 줄을 '한도 없음' 요율로 옮기지 않기 (월 n회·… |
 | [#855](https://github.com/uio412-source/my-website/pull/855) (초안) | Claude | `ai/claude/fix-calc-transaction-cap` | 2026-12-11 11:37 | 2파일 · paymorevent/ 2 | fix(calc): 손 검수 건당 한도(transactionCap)를 계산기 단건 결제에… |
 | [#795](https://github.com/uio412-source/my-website/pull/795) (초안) | Claude | `ai/claude/data-2026-12-05` | 2026-12-05 04:56 | 5파일 · data/ 3 · data/inbox/card-terms 1… | data: 수집 2026-12-05 (Claude · 상품설명서 1종) |

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T12:00:08+09:00",
+  "generatedAt": "2026-12-11T12:01:18+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -35,7 +35,7 @@
     "Claude": {
       "noteFile": "data/agent-notes/claude.json",
       "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
-      "updatedAt": "2026-12-11T23:30:00+09:00",
+      "updatedAt": "2026-12-11T12:00:00+09:00",
       "lock": null,
       "lastMergedPR": {
         "number": 854,
@@ -565,7 +565,7 @@
           "queueKeys": []
         },
         {
-          "at": "2026-12-11T23:30:00+09:00",
+          "at": "2026-12-11T12:00:00+09:00",
           "kind": "data",
           "summary": "상품안내장(드라이브) 기반 정밀 card-terms 123장(현대·하나·삼성·KB) + 정밀 칸 스키마. 감사 지적 반영: BC 바로 On&Off 통합 한도·건당 1천원, IBK K-패스 체크 전월 30만원, 우리 위비트래블·K-LIFE 체크·오하 체크·NU Biz·국민행복S2 신용/체크 한도를 공식 상품 페이지로 채움",
           "queueKeys": [
@@ -1317,7 +1317,7 @@
       "agent": "기타",
       "branch": "claude/card-db-guides",
       "createdAtKST": "2026-12-11 11:50",
-      "area": "9파일 · data/inbox/card-terms 5 · paymorevent/ 2 · docs/ 1 외 1곳",
+      "area": "19파일 · data/inbox/card-terms 12 · data/ 2 · docs/ 2 외 2곳",
       "url": "https://github.com/uio412-source/my-website/pull/857",
       "draft": true
     },
