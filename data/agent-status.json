@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T16:20:21+09:00",
+  "generatedAt": "2026-12-11T16:33:05+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -679,21 +679,27 @@
             "newIssues": 2,
             "note": "A3 새 2건(현대 대한항공카드 300·the First Edition2 해외·호텔 1천원당 3마일=6%, 월 6천 마일=12만원 한도 원문 근거) 외 A2·A9·A10·A11·A15·A16·C1·C2 0건"
           }
+        },
+        {
+          "at": "2026-12-11T16:40:00+09:00",
+          "kind": "model",
+          "summary": "상품설명서 변환기: 연간 금액 한도만 있는 줄은 월 혜택에서 뺌, 괄호 속 법인 한도 무시, 가족카드 회원 전용 줄 제외. 호텔 식음료·호텔 객실 할인은 특급호텔 레스토랑·호텔 예약사이트와 같이 피킹률에서 뺌. CLUB1카드 200 없음→1.5%, 간호협회 신한카드 RN 5.0→1.8%, 경차사랑 체크 없음→1.25%.",
+          "queueKeys": [],
+          "picking": {
+            "cards": 1579,
+            "newIssues": 0,
+            "note": "A2·A9·A10·A11·A15·A16·C1·C2 0건, A3 44건 그대로, 완전 계산 1,221→1,223장"
+          }
         }
       ],
-      "openIssues": 37
+      "openIssues": 36
     },
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
       "updatedAt": "2026-12-11T08:05:00+09:00",
       "lock": null,
-      "lastMergedPR": {
-        "number": 845,
-        "title": "chore(agent): Pickle 호텔 도메인·신년 패키지 기록 — PR #844·배포 확인, 잠금 해제",
-        "mergedAt": "2026-12-10T22:39:28Z",
-        "mergedAtKST": "2026-12-11 07:39"
-      },
+      "lastMergedPR": null,
       "runs": [
         {
           "at": "2026-12-11T07:55:00+09:00",
@@ -1386,10 +1392,10 @@
       "updatedAt": null,
       "lock": null,
       "lastMergedPR": {
-        "number": 884,
-        "title": "크리스플라이어 마일 18원으로 계산",
-        "mergedAt": "2026-12-11T07:13:05Z",
-        "mergedAtKST": "2026-12-11 16:13"
+        "number": 885,
+        "title": "마일리지 적립 결제는 상품설명서대로 전월실적에 포함",
+        "mergedAt": "2026-12-11T07:21:53Z",
+        "mergedAtKST": "2026-12-11 16:21"
       },
       "runs": [],
       "openIssues": 0
@@ -1408,7 +1414,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 200.8,
+      "ageHours": 201.1,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -1555,6 +1561,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 885,
+      "title": "마일리지 적립 결제는 상품설명서대로 전월실적에 포함",
+      "agent": "기타",
+      "branch": "claude/mile-spend-counted",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T07:21:53Z",
+      "mergedAtKST": "2026-12-11 16:21",
+      "createdAt": "2026-12-11T07:20:33Z",
+      "createdAtKST": "2026-12-11 16:20",
+      "area": "9파일 · docs/ 3 · data/ 2 · tools/data 2 외 2곳",
+      "files": 9,
+      "url": "https://github.com/uio412-source/my-website/pull/885"
+    },
     {
       "number": 884,
       "title": "크리스플라이어 마일 18원으로 계산",
@@ -2086,20 +2106,6 @@
       "area": "2파일 · .github/ 1 · 루트 1",
       "files": 2,
       "url": "https://github.com/uio412-source/my-website/pull/846"
-    },
-    {
-      "number": 845,
-      "title": "chore(agent): Pickle 호텔 도메인·신년 패키지 기록 — PR #844·배포 확인, 잠금 해제",
-      "agent": "Pickle",
-      "branch": "ai/pickle/hotel-domains-record-2026-12-11",
-      "state": "MERGED",
-      "mergedAt": "2026-12-10T22:39:28Z",
-      "mergedAtKST": "2026-12-11 07:39",
-      "createdAt": "2026-12-10T22:38:40Z",
-      "createdAtKST": "2026-12-11 07:38",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/845"
     }
   ],
   "queue": {
@@ -3284,15 +3290,6 @@
       "target": "hana-17767 JADE First · hana-17307 건설올패스 MULTI Any 체크 · hana-16736 국민연금증 1Q 체크 · hana-16351 등유나눔 1Q 체크 · hana-16145 금쪽이 Young Hana+ 체크 · hana-15005 HoYoverse 체크 · hana-13824 MULTI Any 체크 · hana-12954 부산 동백전 체크 · hana-12796 국민행복 체크 · hana-11459 VIVA+ Allpoint 체크 · hana-11306 L.PAY 체크 · hana-10539 리틀프렌즈 체크 · hana-10223 길한통 체크 · hana-9049 VIVA+ 체크 · hana-2635 해피포인트 체크 · hana-2622 CJ ONE 체크",
       "status": "open",
       "reason": "심의필·준법심의 모두 2019~2024년(올해·작년 규칙 밖)",
-      "retry": "새 판이 올라오면 같은 페이지에서",
-      "ref": ""
-    },
-    {
-      "date": "",
-      "agent": "Claude",
-      "target": "hana-17768 JADE First Centum · hana-17766 JADE Prime · hana-19217 JADE Prime 골드클럽 · hana-18242 카카오페이 트래블로그 체크 · hana-17668 토스하나 2.0 · hana-10764 CLUB1 200",
-      "status": "open",
-      "reason": "심의필·준법심의 모두 2022~2024년(올해·작년 규칙 밖)",
       "retry": "새 판이 올라오면 같은 페이지에서",
       "ref": ""
     },
@@ -5058,15 +5055,6 @@
       "status": "done",
       "reason": "시간 안에 '상품설명서 및 이용약관' 영역 PDF를 받지 못함 → 11-30 재시도: internet-0(안내장 PDF)·internet-2(상품페이지) 수집(#645). internet-1 모임은 아래 별도",
       "retry": "kakaobank.com/Help/Documents/ProductManuals 또는 카드 페이지 아코디언에서 PDF 받기",
-      "ref": ""
-    },
-    {
-      "date": "",
-      "agent": "Claude",
-      "target": "hana-10764, samsung-aap1484, samsung-aap1485, shinhan-201507300001",
-      "status": "todo",
-      "reason": "마일리지 환산으로 계획을 만들 수 있게 됐지만 다른 줄(백화점 10%·호텔 5%)의 근거 또는 결제 판정 전월실적 칸 확인이 먼저 필요",
-      "retry": "상품설명서로 해당 줄·paymentEligibility spend를 확인한 뒤 terms-plans에 붙임",
       "ref": ""
     },
     {

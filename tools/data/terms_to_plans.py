@@ -86,6 +86,14 @@ LIMIT_WON = re.compile(r"(?:한도|까지)[^0-9]{0,10}([\d,]+(?:\.\d+)?)\s*(만|
 ANNUAL_TIMES = re.compile(r"(?:연|년|매년|연간|1년)\s*(?:최대\s*)?\d+\s*(?:[~∼-]\s*\d+\s*)?회")
 # '택1'은 조건 칸에 있을 때만 고르는 혜택입니다(적용처의 '(온라인 또는 오프라인 택1)'은 채널 선택).
 ANNUAL_OR_CHOICE = re.compile(r"택\s*1|택일|중\s*택")
+# '할인금액 연 100만원 한도'처럼 월 한도 없이 연간 금액 한도만 적힌 줄은 월 한도로 읽지 않습니다(2026-12-11,
+# CLUB1카드 200 기내면세점 10%가 '월 100만원 한도'로 읽혀 10%로 올라감). capScope 연과 같이 월 혜택에서 뺍니다.
+ANNUAL_WON = re.compile(r"(?:연|연간|년|매년)\s*(?:최대\s*)?[\d,.]+\s*(?:만|천)?\s*원(?!\s*(?:이상|초과|미만|당))|(?:연|연간)\s*한도\s*[\d,.]+\s*(?:만|천)?\s*원")
+MONTH_WON = re.compile(r"월\s*(?:최대\s*|한도\s*)?[\d,.]+\s*(?:만|천)?\s*원")
+# 법인카드에만 걸리는 한도('적립한도 없음(법인 연 6만 마일)')는 개인 카드 계산에 쓰지 않습니다(2026-12-11).
+CORPORATE = re.compile(r"\(\s*법인[^)]*\)|법인\s*(?:카드\s*)?(?:연|월)?\s*[\d,.]+\s*(?:만|천)?\s*(?:마일(?:리지)?|원|회)")
+# 가족카드 회원만 받는 혜택은 본인 카드 계산에서 뺍니다(2026-12-11, CLUB1카드 200 '백화점(가족카드)' 10%).
+FAMILY_ONLY = re.compile(r"가족\s*카드\s*(?:회원\s*)?(?:만|전용)|\(\s*가족\s*카드\s*\)")
 # '1회 이용금액 2만원 한도'는 할인액 한도가 아니라 한 번에 쓸 수 있는 결제금액 한도입니다.
 # 10% × 2만원 = 건당 2,000원, 월 2회면 4,000원 — 2만원을 할인 한도로 쓰면 네 배로 부풀려집니다
 # (2026-12-01 Ahn 지적, AK IBK 체크카드).
@@ -209,6 +217,11 @@ def annual_limit(benefit: dict) -> str | None:
     """
     if benefit.get("capScope") == "연":
         return "한도 주기 연"
+    limits = CORPORATE.sub(" ", str(benefit.get("limits") or ""))
+    if ((isinstance(benefit.get("annualCap"), (int, float)) or ANNUAL_WON.search(limits))
+            and benefit.get("capScope") not in ("월", "건") and not MONTH_WON.search(limits)
+            and not any(isinstance(t.get("cap"), (int, float)) for t in benefit.get("tiers") or [])):
+        return "연간 금액 한도"
     found = ANNUAL_TIMES.search(proof_text(benefit))
     if found:
         return found.group(0)
@@ -300,8 +313,14 @@ def parse_percent(value: str) -> float | None:
     return None
 
 
+def family_only(benefit: dict) -> bool:
+    """가족카드 회원만 받는 줄인지(본인 카드 계산에서 뺌)."""
+    return bool(FAMILY_ONLY.search(" ".join(str(x) for x in [benefit.get("label") or ""] + list(benefit.get("conditions") or []))))
+
+
 def limit_cap(text: str) -> int | None:
-    if not text:
+    text = CORPORATE.sub(" ", text or "")
+    if not text.strip():
         return None
     m = LIMIT_WON.search(text)
     if not m:
@@ -450,6 +469,9 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
         if isinstance(benefit_min, (int, float)) and benefit_min > spend:
             continue
         proof = proof_text(benefit)
+        if family_only(benefit):
+            skipped.append(f"{label}(가족카드 회원 전용 — 본인 카드 계산에서 뺌)")
+            continue
         annual = annual_limit(benefit)
         if annual:
             skipped.append(f"{label}({annual} — 월 혜택 아님)")
@@ -644,6 +666,8 @@ def build_scenarios(card: dict, spends: list[int]) -> list[dict]:
         if not label:
             continue
         proof = proof_text(benefit)
+        if family_only(benefit):
+            continue
         annual = annual_limit(benefit)
         if annual:
             continue
@@ -737,6 +761,9 @@ def build_rates(card: dict, db_card: dict) -> tuple[list[dict], list[str]]:
         proof = proof_text(benefit)
         if UNSTATED_TERMS.search(proof):
             skipped.append(f"{label}(실적·한도가 '상품설명서 기준'으로만 적힘 — 무실적·무한도로 옮기지 않음)")
+            continue
+        if family_only(benefit):
+            skipped.append(f"{label}(가족카드 회원 전용 — 본인 카드 계산에서 뺌)")
             continue
         annual = annual_limit(benefit)
         if annual:
