@@ -144,6 +144,7 @@
 | `register` | 사전 등록 필요하면 `true` |
 | `stayFrom` / `stayTo` | 투숙 기간(모르면 `null`) |
 | `endsAt` | 마지막 투숙일과 예약 마감 중 **늦은 날** |
+| `bookBy` | (선택) 등록·예약 마감일. 투숙 기간보다 먼저 닫히면 꼭 적습니다. 화면 D-day·정렬과 여행준비 마감은 이 날이 남아 있는 동안 이 날 기준입니다 |
 | `points` | 1~5줄, 각 80자 이내. 꼭 알아야 할 조건만 |
 | `url` | 호텔·카드사 공식 프로모션 주소(직접 연 페이지) |
 
@@ -516,7 +517,7 @@
 | Marriott | https://www.marriott.com/ko/offers.mi |
 | Hilton | https://www.hilton.com/en/offers/ |
 | IHG | https://www.ihg.com/content/kr/ko/offers |
-| Accor | https://all.accor.com/a/ko/deals-corner.html |
+| Accor | https://all.accor.com/a/ko/deals-corner.html (2쪽까지) · 초대 회원 대상 오퍼(예: 2026-12 숙박 1회 5,000P `offers/50m-loyalty-reward-points.html`)·파트너 연동 보너스는 이 목록에 안 나오니 ALL 오퍼 주소를 검색해 공식 페이지에서 확인 |
 | Hyatt | https://world.hyatt.com/content/gp/ko/offers.html |
 
 

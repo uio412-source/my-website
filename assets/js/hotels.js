@@ -831,8 +831,10 @@
   async function eventsPage() {
     const data = await MS.getJSON('events.json');
     const KST = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
+    // 마감(D-day·정렬)은 행동 마감: 등록·예약 마감(bookBy)이 남았으면 그날, 아니면 endsAt
+    const due = (e) => (e.bookBy && e.bookBy >= KST ? e.bookBy : e.endsAt);
     const events = data.events.filter((e) => !e.endsAt || e.endsAt >= KST)
-      .sort((a, b) => (a.endsAt || '9999').localeCompare(b.endsAt || '9999'));
+      .sort((a, b) => (due(a) || '9999').localeCompare(due(b) || '9999'));
     const groupOf = (e) => (P[e.program] ? e.program : 'other');
     const list = ['all', ...ids(ORDER).filter((id) => events.some((e) => groupOf(e) === id)), ...(events.some((e) => groupOf(e) === 'other') ? ['other'] : [])];
     const counts = { all: events.length };
@@ -845,7 +847,7 @@
       tile(e.brand.includes('Hyatt') ? 'WOH' : e.brand.includes('신라') ? '신라' : e.brand.slice(0, 3), 'o');
     const period = (e) => {
       const rows = [];
-      if (e.bookBy) rows.push(['예약', `~ ${dfmt(e.bookBy)}`]);
+      if (e.bookBy) rows.push([e.register ? '등록·예약' : '예약', `~ ${dfmt(e.bookBy)}`]);
       if (e.stayFrom || e.stayTo) rows.push(['투숙', `${e.stayFrom ? dfmt(e.stayFrom) : ''} ~ ${e.stayTo ? dfmt(e.stayTo) : ''}`]);
       if (!rows.length) rows.push(['기간', '상시 · 예약 화면 기준']);
       return rows;
@@ -861,10 +863,10 @@
     };
     function draw() {
       const shown = events.filter((e) => current === 'all' || groupOf(e) === current);
-      const soon = shown.filter((e) => e.endsAt && dday(e.endsAt) <= 14).length;
+      const soon = shown.filter((e) => due(e) && dday(due(e)) <= 14).length;
       $('sub').textContent = `${shown.length}건 · 2주 안에 마감 ${soon}건 · ${data.updated.replaceAll('-', '.')} 확인`;
       $('events').innerHTML = shown.length ? `<div class="hx-cards">${shown.map((e) => {
-        const d = e.endsAt ? dday(e.endsAt) : null;
+        const d = due(e) ? dday(due(e)) : null;
         return `<article class="hx-card">
           <div class="hx-card-top">${brandTile(e)}<span class="hx-brand">${esc(e.brand)}</span>${d != null ? `<span class="hx-dday${d <= 14 ? ' soon' : ''}">${d === 0 ? '오늘 마감' : 'D-' + d}</span>` : ''}</div>
           <h3>${esc(e.title)}</h3>

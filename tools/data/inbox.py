@@ -256,7 +256,7 @@ def check_hotel_events(doc: dict, where: str, p: Problems):
         return
     for i, e in enumerate(events):
         w = f"{where} events[{i}]"
-        if not _keys(p, w, e, {"id", "program", "brand", "title", "benefit", "kind", "register", "stayFrom", "stayTo", "endsAt", "region", "points", "url"}, set()):
+        if not _keys(p, w, e, {"id", "program", "brand", "title", "benefit", "kind", "register", "stayFrom", "stayTo", "endsAt", "region", "points", "url"}, {"bookBy"}):
             continue
         if not isinstance(e.get("id"), str) or not ID.match(e["id"]) or len(e["id"]) > 64:
             p.add(w, "id는 영문 소문자·숫자·하이픈 64자 이내")
@@ -279,6 +279,8 @@ def check_hotel_events(doc: dict, where: str, p: Problems):
             p.add(w, "endsAt은 YYYY-MM-DD (마지막 투숙일 또는 예약 마감 중 늦은 날)")
         elif _day(got) and e["endsAt"] < got:
             p.add(w, "이미 끝난 프로모션은 넣지 않습니다")
+        if e.get("bookBy") is not None and (not _day(e.get("bookBy")) or (_day(e.get("endsAt")) and e["bookBy"] > e["endsAt"])):
+            p.add(w, "bookBy는 등록·예약 마감일 YYYY-MM-DD (endsAt보다 늦을 수 없음)")
         if not _text(e.get("region"), 2, 30):
             p.add(w, "region은 2~30자 (예: 전 세계, 아시아태평양, 서울)")
         pts = e.get("points")
