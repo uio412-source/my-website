@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T16:40:05+09:00",
+  "generatedAt": "2026-12-11T16:52:44+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -700,6 +700,17 @@
             "cards": 1579,
             "newIssues": 0,
             "note": "A2·A4·A8·A9·A10·A11·A15·A16·C1·C2 0건, A3 44건 그대로, 피킹률 계산 1,390→1,392장"
+          }
+        },
+        {
+          "at": "2026-12-11T17:00:00+09:00",
+          "kind": "model",
+          "summary": "상품설명서 변환기: 값 칸이 '1마일'뿐인 마일리지 줄은 같은 줄 적용처·조건의 기준 금액(1,000원당)으로 옮기고, '1 HANA Mile = 11원'처럼 원문에 원 가치가 적힌 자체 마일은 그 값으로 바꿈. '7만 5천 마일' 한도 읽기. 결제금액 한도 판정에서 '이용금액 1,500원 미만 절사'·'최소 결제 금액 10만원 이상' 같은 절사·최소 결제 조건을 뺌. 새로 계산: Mile 1.6 대한항공 1.32%, SC 스페셜마일리지 2.0%, SC 대한항공 060 2.0%, The PREMIER GOLD 1.33%, The BEST+ 1.33%. 바로잡음: ZERO Up(할인형) 2장 0.8→1.6%, 해피포인트 체크 1.3→2.1%, 첵첵 0.3→0.56%, LG전자 KB 0.62→0.91%, ROYAL BLUE MILEAGE 2.5→3.62%.",
+          "queueKeys": [],
+          "picking": {
+            "cards": 1579,
+            "newIssues": 0,
+            "note": "A2·A4·A8·A9·A10·A11·A15·A16·C1·C2 0건, A3 44건 그대로, 피킹률 계산 1,392→1,397장, 완전 계산 1,223→1,230장"
           }
         }
       ],
@@ -1403,10 +1414,10 @@
       "updatedAt": null,
       "lock": null,
       "lastMergedPR": {
-        "number": 886,
-        "title": "연간 금액 한도·법인 한도·가족카드 전용 줄 정리, 호텔 식음료·객실 할인 피킹률 제외",
-        "mergedAt": "2026-12-11T07:35:00Z",
-        "mergedAtKST": "2026-12-11 16:35"
+        "number": 887,
+        "title": "삼성 스페셜마일리지(스카이패스) 2장 상품권 판정 정정·피킹률 4.0%",
+        "mergedAt": "2026-12-11T07:43:02Z",
+        "mergedAtKST": "2026-12-11 16:43"
       },
       "runs": [],
       "openIssues": 0
@@ -1425,7 +1436,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 201.2,
+      "ageHours": 201.4,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -1572,6 +1583,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 887,
+      "title": "삼성 스페셜마일리지(스카이패스) 2장 상품권 판정 정정·피킹률 4.0%",
+      "agent": "기타",
+      "branch": "claude/samsung-skypass-giftcard",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T07:43:02Z",
+      "mergedAtKST": "2026-12-11 16:43",
+      "createdAt": "2026-12-11T07:40:17Z",
+      "createdAtKST": "2026-12-11 16:40",
+      "area": "6파일 · data/ 2 · docs/ 2 · paymorevent/ 2",
+      "files": 6,
+      "url": "https://github.com/uio412-source/my-website/pull/887"
+    },
     {
       "number": 886,
       "title": "연간 금액 한도·법인 한도·가족카드 전용 줄 정리, 호텔 식음료·객실 할인 피킹률 제외",
@@ -2103,20 +2128,6 @@
       "area": "17파일 · paymorevent/ 11 · docs/ 3 · data/ 2 외 1곳",
       "files": 17,
       "url": "https://github.com/uio412-source/my-website/pull/848"
-    },
-    {
-      "number": 847,
-      "title": "data: 현대카드 이벤트 12월 갱신 30건 (Claude)",
-      "agent": "Claude",
-      "branch": "ai/claude/data-2026-12-11",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T01:28:07Z",
-      "mergedAtKST": "2026-12-11 10:28",
-      "createdAt": "2026-12-11T01:26:17Z",
-      "createdAtKST": "2026-12-11 10:26",
-      "area": "5파일 · data/ 2 · docs/ 2 · data/inbox/card-events 1",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/847"
     }
   ],
   "queue": {

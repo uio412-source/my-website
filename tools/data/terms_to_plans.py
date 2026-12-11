@@ -76,6 +76,15 @@ PAID_ADDON = re.compile(r"서비스\s*이용료|이용료\s*(?:청구|부과|납
 # '할인 받은 금액' 제외는 할인 혜택에만 해당합니다.
 MILE_SPEND_EXCLUDED = re.compile(r"적립|마일")
 MILE_AMOUNT = re.compile(r"([\d,.]+)\s*(천|만)?\s*마일(?:리지)?")
+# 값 칸에 마일 수만 있고(`1마일`·`1.5마일`) 기준 금액은 같은 줄의 적용처·조건에 적힌 경우
+# (`1,000원당 스카이패스 1마일리지`, `대한항공 1,500원당·아시아나 1천원당`, `국내외 가맹점 (1,000원당)`) — 2026-12-11
+MILE_BARE = re.compile(r"^([\d.]+)\s*마일(?:리지)?$")
+PER_WON = re.compile(r"([\d,.]+)\s*(천|만)?\s*원\s*당")
+# 원 가치가 같은 줄에 적힌 자체 마일·포인트(`1,500원당 1.6 Mile` + `1 HANA Mile = 11원`) — 2026-12-11
+STATED_PER = re.compile(r"^([\d,.]+)\s*(천|만)?\s*원\s*당\s*([\d.]+)\s*(?:HANA\s*)?(Mile|마일)$", re.I)
+STATED_WON = re.compile(r"1\s*(?:HANA\s*)?(?:Mile|마일)\s*=\s*([\d.]+)\s*원", re.I)
+# 한도의 '7만 5천 마일'·'7천 5백 마일'을 한 숫자로 읽습니다(MILE_AMOUNT가 '5천 마일'만 읽지 않게)
+MILE_COMPOUND = re.compile(r"(\d+)\s*만\s*(\d+)\s*천(?=\s*(?:HANA\s*)?(?:마일|Mile))|(\d+)\s*천\s*(\d+)\s*백(?=\s*(?:HANA\s*)?(?:마일|Mile))", re.I)
 UNIT = {None: 1, "": 1, "천": 1000, "만": 10000, "백만": 1000000}
 MAX_ONLY = re.compile(r"^최대\s*[\d,.]+\s*(?:만)?\s*원$")
 WON = re.compile(r"^([\d,]+(?:\.\d+)?)\s*(만)?\s*원$")
@@ -258,25 +267,76 @@ def mile_program(benefit: dict, card: dict) -> tuple[str | None, bool]:
     return (others.pop(), False) if len(others) == 1 else (None, False)
 
 
+def bare_mile_unit(benefit: dict, program: str, miles: float) -> tuple[float, str] | None:
+    """값이 `1마일`뿐인 줄의 기준 금액을 같은 줄의 적용처·조건에서 찾습니다.
+    금액이 하나면 그 금액, 둘 이상이면 고른 항공사 이름 바로 뒤의 금액. 금액 뒤에 마일 수가 적혀 있으면
+    값 칸의 마일 수와 같아야 합니다. 못 정하면 None(옮기지 않음)."""
+    text = " ".join(str(x) for x in [benefit.get("place"), benefit.get("label"), benefit.get("limits")]
+                    + list(benefit.get("conditions") or []) if x)
+    found = []
+    for mm in PER_WON.finditer(text):
+        after = re.match(r"\s*(?:대한항공|스카이패스|SKY\s*PASS|아시아나(?:클럽)?)?\s*([\d.]+)\s*마일", text[mm.end():], re.I)
+        if after and float(after.group(1)) != miles:
+            continue
+        before = text[max(0, mm.start() - 12):mm.start()]
+        found.append((float(mm.group(1).replace(",", "")) * UNIT[mm.group(2)], mm.group(0), before))
+    units = {f[0] for f in found}
+    if len(units) == 1:
+        return found[0][0], found[0][1]
+    want = SKYPASS if program == "대한항공 스카이패스" else ASIANA if program == "아시아나클럽" else None
+    if want is None:
+        return None
+    picked = {f[0]: f[1] for f in found if want.search(f[2].split("·")[-1].split("또는")[-1])}
+    return (next(iter(picked)), picked[next(iter(picked))]) if len(picked) == 1 else None
+
+
 def mileage_to_won(card: dict) -> dict:
-    """'1,500원당 1마일' 줄을 정해 둔 1마일 원 가치로 비율 줄로 바꾼 사본. 한도(마일)도 원으로 바꿉니다."""
+    """'1,500원당 1마일' 줄을 정해 둔 1마일 원 가치로 비율 줄로 바꾼 사본. 한도(마일)도 원으로 바꿉니다.
+    값이 `1마일`뿐이면 같은 줄에 적힌 기준 금액을 쓰고, `1 HANA Mile = 11원`처럼 원 가치가 같은 줄에
+    적힌 자체 마일은 그 값을 씁니다(2026-12-11)."""
     out = None
     for i, benefit in enumerate(card.get("benefits") or []):
-        m = MILE_PER.match(str(benefit.get("value") or "").strip())
-        if not m:
+        value = str(benefit.get("value") or "").strip()
+        m = MILE_PER.match(value)
+        bare = None if m else MILE_BARE.match(value)
+        stated = None if (m or bare) else STATED_PER.match(value)
+        if not (m or bare or stated):
             continue
-        program, choice = mile_program(benefit, card)
-        if not program:
-            continue
-        won_per_mile = MILE_WON[program]
-        unit = float(m.group(1).replace(",", "")) * UNIT[m.group(2)]
-        miles = float(m.group(3))
+        if stated:
+            row = " ".join(str(x) for x in [benefit.get("limits")] + list(benefit.get("conditions") or []) if x)
+            if not STATED_WON.search(row) and benefit.get("group"):
+                # 같은 묶음(group)의 다른 줄에 한 번만 적힌 원 가치(`1 HANA Mile = 11원`)
+                row = " ".join(" ".join(str(x) for x in [o.get("limits")] + list(o.get("conditions") or []) if x)
+                               for o in card.get("benefits") or [] if o.get("group") == benefit["group"])
+            w = STATED_WON.search(row)
+            if not w:
+                continue
+            program, choice, won_per_mile = "원문 원 가치", False, float(w.group(1))
+            unit = float(stated.group(1).replace(",", "")) * UNIT[stated.group(2)]
+            miles = float(stated.group(3))
+            shown = f"{stated.group(0)} × 원문 '{w.group(0)}'"
+        else:
+            program, choice = mile_program(benefit, card)
+            if not program:
+                continue
+            won_per_mile = MILE_WON[program]
+            if m:
+                unit = float(m.group(1).replace(",", "")) * UNIT[m.group(2)]
+                miles = float(m.group(3))
+                shown = f"{program} {m.group(0)} × 1마일 {won_per_mile}원 가정"
+            else:
+                miles = float(bare.group(1))
+                per = bare_mile_unit(benefit, program, miles)
+                if not per:
+                    continue
+                unit = per[0]
+                shown = f"{program} {per[1]} {bare.group(1)}마일(같은 줄 기준 금액) × 1마일 {won_per_mile}원 가정"
         if unit <= 0 or miles <= 0:
             continue
         pct = miles * won_per_mile / unit * 100
         b = dict(benefit)
         b["value"] = f"{pct:g}%"
-        b["_mile"] = (f"{program} {m.group(0)} × 1마일 {won_per_mile}원 가정 = {pct:.2f}%"
+        b["_mile"] = (f"{shown} = {pct:.2f}%"
                       + (" (대한항공·아시아나 중 고르는 줄이라 스카이패스 기준)" if choice else ""))
 
         def won(x):
@@ -291,10 +351,18 @@ def mileage_to_won(card: dict) -> dict:
             def sub(mm, _w=won_per_mile):
                 n = float(mm.group(1).replace(",", "")) * UNIT[mm.group(2)]
                 return f"{int(round(n * _w)):,}원"
+
+            def conv(x, _w=won_per_mile):
+                x = MILE_COMPOUND.sub(lambda c: str(int(c.group(1)) * 10000 + int(c.group(2)) * 1000) if c.group(1)
+                                      else str(int(c.group(3)) * 1000 + int(c.group(4)) * 100), str(x))
+                if stated:
+                    x = STATED_WON.sub("", x)  # '1 HANA Mile = 11원'은 한도가 아니라 원 가치라 지웁니다
+                    x = re.sub(r"([\d,.]+)\s*(천|만)?\s*HANA\s*Mile", lambda mm: sub(mm, _w), x, flags=re.I)
+                return MILE_AMOUNT.sub(sub, x)
             if isinstance(benefit.get(key), str):
-                b[key] = MILE_AMOUNT.sub(sub, benefit[key])
+                b[key] = conv(benefit[key])
             elif isinstance(benefit.get(key), list):
-                b[key] = [MILE_AMOUNT.sub(sub, str(x)) for x in benefit[key]]
+                b[key] = [conv(x) for x in benefit[key]]
         if out is None:
             out = dict(card, benefits=list(card.get("benefits") or []))
         out["benefits"][i] = b
