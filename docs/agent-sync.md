@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-11 10:59 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-11 11:03 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-11 10:59 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#852](https://github.com/uio412-source/my-website/pull/852) | Claude | travel: 여행준비 끝난 행사 숨김, 라운지 쓸모 순 정렬 | 2026-12-11 11:02 | 5파일 · data/ 2 · docs/ 2 · assets/ 1 | 머지 |
 | [#851](https://github.com/uio412-source/my-website/pull/851) | Claude | hotels: 탭·발레 숫자 맞추기(휴업 제외), 요금 칸 '수집 전' 정리 | 2026-12-11 10:57 | 6파일 · assets/ 2 · data/ 2 · docs/ 2 | 머지 |
 | [#850](https://github.com/uio412-source/my-website/pull/850) | Claude | travel: 한시 무비자 종료 예정 표시 (몽골 D-20) | 2026-12-11 10:55 | 7파일 · assets/ 2 · data/ 2 · docs/ 2 외 1곳 | 머지 |
 | [#849](https://github.com/uio412-source/my-website/pull/849) | Claude | cards: 화면 정리 — 금액 쉼표 표시, 데이터 수집 현황 접기, Travel 설명 | 2026-12-11 10:51 | 7파일 · paymorevent/ 3 · data/ 2 · docs/ 2 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-11 10:59 KST · `python tools/data/agent_sync.py` · 기�
 | [#830](https://github.com/uio412-source/my-website/pull/830) | Pickle | docs(cards): 7일차 문서에 중복 줄 발견·정정 경위 기록 | 2026-12-08 03:57 | 1파일 · docs/ 1 | 머지 |
 | [#829](https://github.com/uio412-source/my-website/pull/829) | Pickle | chore(agent): 7일차 기록에 후속 PR #828(중복 줄 제거) 반영 | 2026-12-08 03:47 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#828](https://github.com/uio412-source/my-website/pull/828) | Pickle | fix(cards): 7일차 정정 카드의 중복 혜택 줄 제거 — 기준 정리본에서 다시 생성 | 2026-12-08 03:41 | 12파일 · data/inbox/card-terms 6 · data/ 3 · docs… | 머지 |
-| [#827](https://github.com/uio412-source/my-website/pull/827) | Pickle | chore(agent): Pickle 2026-12-08 7일차 가속 검수 기록 — PR #826·배포 확인 | 2026-12-08 03:36 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -106,7 +106,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | - | - | 0건 |
-| Claude | `data/agent-notes/claude.json` | #851 hotels: 탭·발레 숫자 맞추기(휴업 제외), 요금 칸 … | 2026-12-11 10:57 | 35건 |
+| Claude | `data/agent-notes/claude.json` | #852 travel: 여행준비 끝난 행사 숨김, 라운지 쓸모 순 정렬 | 2026-12-11 11:02 | 35건 |
 | Pickle | `data/agent-notes/pickle.json` | #845 chore(agent): Pickle 호텔 도메인·신년 패키… | 2026-12-11 07:39 | 216건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T10:59:02+09:00",
+  "generatedAt": "2026-12-11T11:03:59+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -35,13 +35,13 @@
     "Claude": {
       "noteFile": "data/agent-notes/claude.json",
       "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
-      "updatedAt": "2026-12-11T17:00:00+09:00",
+      "updatedAt": "2026-12-11T17:30:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 851,
-        "title": "hotels: 탭·발레 숫자 맞추기(휴업 제외), 요금 칸 '수집 전' 정리",
-        "mergedAt": "2026-12-11T01:57:33Z",
-        "mergedAtKST": "2026-12-11 10:57"
+        "number": 852,
+        "title": "travel: 여행준비 끝난 행사 숨김, 라운지 쓸모 순 정렬",
+        "mergedAt": "2026-12-11T02:02:55Z",
+        "mergedAtKST": "2026-12-11 11:02"
       },
       "runs": [
         {
@@ -556,6 +556,12 @@
           "at": "2026-12-11T17:00:00+09:00",
           "kind": "code",
           "summary": "Travel 여행준비: 배포 뒤 끝난 행사(예: 하얏트 12-08)를 '오늘 마감'으로 보이던 것을 숫자·목록에서 빼고, 라운지 137종을 국내·해외 둘 다→해외→입국 포함→연회비 낮은 순으로 정렬. KB·NH 12-31 종료일은 공식 목록 기간 확인 메모가 있어 그대로 둠",
+          "queueKeys": []
+        },
+        {
+          "at": "2026-12-11T17:30:00+09:00",
+          "kind": "code",
+          "summary": "Hotels 성급 없는 호텔 표시: 목록 성급 칸 '—'를 '미확인'(흐린 글씨), 모바일 위치 줄 '성급 미확인 · 동네', 상세 성급 칸 '미확인 · 공식 성급 정보를 찾지 못했어요', 사진 자리·지도 핀 읽기 문구에 '성'만 남던 것 정리. 대상 4곳(안다즈 서울 강남 등)은 공식 성급을 못 찾아 값은 그대로 비움",
           "queueKeys": []
         }
       ],
@@ -1272,7 +1278,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 195.5,
+      "ageHours": 195.6,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -1409,6 +1415,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 852,
+      "title": "travel: 여행준비 끝난 행사 숨김, 라운지 쓸모 순 정렬",
+      "agent": "Claude",
+      "branch": "ai/claude/travel-prep-sort",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T02:02:55Z",
+      "mergedAtKST": "2026-12-11 11:02",
+      "createdAt": "2026-12-11T01:59:12Z",
+      "createdAtKST": "2026-12-11 10:59",
+      "area": "5파일 · data/ 2 · docs/ 2 · assets/ 1",
+      "files": 5,
+      "url": "https://github.com/uio412-source/my-website/pull/852"
+    },
     {
       "number": 851,
       "title": "hotels: 탭·발레 숫자 맞추기(휴업 제외), 요금 칸 '수집 전' 정리",
@@ -1954,20 +1974,6 @@
       "area": "8파일 · 루트 5 · assets/ 2 · docs/ 1",
       "files": 8,
       "url": "https://github.com/uio412-source/my-website/pull/813"
-    },
-    {
-      "number": 812,
-      "title": "feat(cards): 발급이벤트를 상단 메뉴에서 빼고 바닥글 전체 메뉴로 모음",
-      "agent": "Pickle",
-      "branch": "ai/pickle/mrcards-nav-footer",
-      "state": "MERGED",
-      "mergedAt": "2026-12-06T02:49:11Z",
-      "mergedAtKST": "2026-12-06 11:49",
-      "createdAt": "2026-12-06T02:48:15Z",
-      "createdAtKST": "2026-12-06 11:48",
-      "area": "4파일 · paymorevent/ 4",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/812"
     }
   ],
   "queue": {
