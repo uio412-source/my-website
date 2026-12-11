@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T11:03:59+09:00",
+  "generatedAt": "2026-12-11T12:00:08+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -35,13 +35,13 @@
     "Claude": {
       "noteFile": "data/agent-notes/claude.json",
       "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
-      "updatedAt": "2026-12-11T17:30:00+09:00",
+      "updatedAt": "2026-12-11T23:30:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 852,
-        "title": "travel: 여행준비 끝난 행사 숨김, 라운지 쓸모 순 정렬",
-        "mergedAt": "2026-12-11T02:02:55Z",
-        "mergedAtKST": "2026-12-11 11:02"
+        "number": 854,
+        "title": "Hotels: 아코르 프로모 등록·예약 마감 표시 + 빠진 2건 추가",
+        "mergedAt": "2026-12-11T02:39:20Z",
+        "mergedAtKST": "2026-12-11 11:39"
       },
       "runs": [
         {
@@ -563,6 +563,25 @@
           "kind": "code",
           "summary": "Hotels 성급 없는 호텔 표시: 목록 성급 칸 '—'를 '미확인'(흐린 글씨), 모바일 위치 줄 '성급 미확인 · 동네', 상세 성급 칸 '미확인 · 공식 성급 정보를 찾지 못했어요', 사진 자리·지도 핀 읽기 문구에 '성'만 남던 것 정리. 대상 4곳(안다즈 서울 강남 등)은 공식 성급을 못 찾아 값은 그대로 비움",
           "queueKeys": []
+        },
+        {
+          "at": "2026-12-11T23:30:00+09:00",
+          "kind": "data",
+          "summary": "상품안내장(드라이브) 기반 정밀 card-terms 123장(현대·하나·삼성·KB) + 정밀 칸 스키마. 감사 지적 반영: BC 바로 On&Off 통합 한도·건당 1천원, IBK K-패스 체크 전월 30만원, 우리 위비트래블·K-LIFE 체크·오하 체크·NU Biz·국민행복S2 신용/체크 한도를 공식 상품 페이지로 채움",
+          "queueKeys": [
+            "ibk-103109",
+            "woori-103489",
+            "woori-102490",
+            "woori-500054",
+            "woori-101655",
+            "woori-100860",
+            "woori-100861"
+          ],
+          "picking": {
+            "cards": 130,
+            "newIssues": 0,
+            "note": "A1 6·A2 0·A3 29(기존과 같음)·A8/A9/A10/A11/A15 0"
+          }
         }
       ],
       "openIssues": 35
@@ -1263,6 +1282,15 @@
         }
       ],
       "openIssues": 50
+    },
+    "기타": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": null,
+      "runs": [],
+      "openIssues": 0
     }
   },
   "locks": [
@@ -1278,11 +1306,41 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 195.6,
+      "ageHours": 196.5,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
+    {
+      "number": 857,
+      "title": "card-terms: 상품안내장 기반 정밀 DB 123장 + 정밀 칸 스키마",
+      "agent": "기타",
+      "branch": "claude/card-db-guides",
+      "createdAtKST": "2026-12-11 11:50",
+      "area": "9파일 · data/inbox/card-terms 5 · paymorevent/ 2 · docs/ 1 외 1곳",
+      "url": "https://github.com/uio412-source/my-website/pull/857",
+      "draft": true
+    },
+    {
+      "number": 856,
+      "title": "fix(cards): 한도 있는 혜택 줄을 '한도 없음' 요율로 옮기지 않기 (월 n회·빈 월 한도)",
+      "agent": "Claude",
+      "branch": "ai/claude/fix-terms-rate-count-limit",
+      "createdAtKST": "2026-12-11 11:45",
+      "area": "3파일 · tools/data 2 · paymorevent/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/856",
+      "draft": true
+    },
+    {
+      "number": 855,
+      "title": "fix(calc): 손 검수 건당 한도(transactionCap)를 계산기 단건 결제에 적용",
+      "agent": "Claude",
+      "branch": "ai/claude/fix-calc-transaction-cap",
+      "createdAtKST": "2026-12-11 11:37",
+      "area": "2파일 · paymorevent/ 2",
+      "url": "https://github.com/uio412-source/my-website/pull/855",
+      "draft": true
+    },
     {
       "number": 795,
       "title": "data: 수집 2026-12-05 (Claude · 상품설명서 1종)",
@@ -1415,6 +1473,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 854,
+      "title": "Hotels: 아코르 프로모 등록·예약 마감 표시 + 빠진 2건 추가",
+      "agent": "Claude",
+      "branch": "ai/claude/accor-promos",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T02:39:20Z",
+      "mergedAtKST": "2026-12-11 11:39",
+      "createdAt": "2026-12-11T02:35:17Z",
+      "createdAtKST": "2026-12-11 11:35",
+      "area": "7파일 · assets/ 1 · data/inbox/hotel-events 1 · docs/ 1 외 4곳",
+      "files": 7,
+      "url": "https://github.com/uio412-source/my-website/pull/854"
+    },
+    {
+      "number": 853,
+      "title": "Hotels: 성급 없는 호텔을 '미확인'으로 표시",
+      "agent": "Claude",
+      "branch": "ai/claude/hotels-star-unknown",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T02:05:17Z",
+      "mergedAtKST": "2026-12-11 11:05",
+      "createdAt": "2026-12-11T02:04:09Z",
+      "createdAtKST": "2026-12-11 11:04",
+      "area": "6파일 · assets/ 2 · data/ 2 · docs/ 2",
+      "files": 6,
+      "url": "https://github.com/uio412-source/my-website/pull/853"
+    },
     {
       "number": 852,
       "title": "travel: 여행준비 끝난 행사 숨김, 라운지 쓸모 순 정렬",
@@ -1904,76 +1990,6 @@
       "area": "1파일 · paymorevent/ 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/819"
-    },
-    {
-      "number": 817,
-      "title": "fix(cards): woori-102865 검색 별칭을 searchText에 반영",
-      "agent": "Pickle",
-      "branch": "ai/pickle/woori-search-alias",
-      "state": "MERGED",
-      "mergedAt": "2026-12-06T03:13:18Z",
-      "mergedAtKST": "2026-12-06 12:13",
-      "createdAt": "2026-12-06T03:11:41Z",
-      "createdAtKST": "2026-12-06 12:11",
-      "area": "1파일 · paymorevent/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/817"
-    },
-    {
-      "number": 815,
-      "title": "fix(cards): 바닥글 구분선·비교함 가림·모바일 행 높이 (Fable 검수 반영)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/mrcards-footer-polish",
-      "state": "MERGED",
-      "mergedAt": "2026-12-06T03:03:38Z",
-      "mergedAtKST": "2026-12-06 12:03",
-      "createdAt": "2026-12-06T03:02:38Z",
-      "createdAtKST": "2026-12-06 12:02",
-      "area": "1파일 · paymorevent/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/815"
-    },
-    {
-      "number": 816,
-      "title": "refactor(travel): 카드 혜택 연결 요소 전부 제거 — 여행지 · 여행준비 두 칸",
-      "agent": "Pickle",
-      "branch": "ai/pickle/travel-remove-cards",
-      "state": "MERGED",
-      "mergedAt": "2026-12-06T03:03:18Z",
-      "mergedAtKST": "2026-12-06 12:03",
-      "createdAt": "2026-12-06T03:02:52Z",
-      "createdAtKST": "2026-12-06 12:02",
-      "area": "9파일 · travel/ 3 · assets/ 2 · 루트 2 외 2곳",
-      "files": 9,
-      "url": "https://github.com/uio412-source/my-website/pull/816"
-    },
-    {
-      "number": 814,
-      "title": "fix(cards): 카드 225장 가속 검수 5일차 — 11장 정정·woori-102865 명칭 갱신",
-      "agent": "Pickle",
-      "branch": "ai/pickle/card-audit-accel-1206",
-      "state": "MERGED",
-      "mergedAt": "2026-12-06T02:59:18Z",
-      "mergedAtKST": "2026-12-06 11:59",
-      "createdAt": "2026-12-06T02:55:38Z",
-      "createdAtKST": "2026-12-06 11:55",
-      "area": "15파일 · data/inbox/card-terms 6 · paymorevent/ 4 · docs/ 3 외 1곳",
-      "files": 15,
-      "url": "https://github.com/uio412-source/my-website/pull/814"
-    },
-    {
-      "number": 813,
-      "title": "feat(stocks): AI 트레이딩 메뉴·페이지 제거",
-      "agent": "Pickle",
-      "branch": "ai/pickle/stocks-remove-ai-trading",
-      "state": "MERGED",
-      "mergedAt": "2026-12-06T02:54:00Z",
-      "mergedAtKST": "2026-12-06 11:54",
-      "createdAt": "2026-12-06T02:53:28Z",
-      "createdAtKST": "2026-12-06 11:53",
-      "area": "8파일 · 루트 5 · assets/ 2 · docs/ 1",
-      "files": 8,
-      "url": "https://github.com/uio412-source/my-website/pull/813"
     }
   ],
   "queue": {

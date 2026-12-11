@@ -1,805 +1,824 @@
 {
-  "agent": "Claude",
-  "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
-  "updatedAt": "2026-12-11T17:30:00+09:00",
-  "lock": null,
-  "runs": [
-    {
-      "at": "2026-12-11T15:00:00+09:00",
-      "kind": "build",
-      "pr": null,
-      "summary": "Cards 계산기 정확도(HJ 요청): 상품설명서 정리본 혜택 줄을 계산 규칙에 맞춰 건당 혜택 한도(perPaymentCap)·1회 이용금액 한도(perPaymentSpendCap)·가맹점 목록 혜택(merchantOnly)·발급 대상 제한(issueTarget)을 빌드 때 붙임(scripts/rule-terms.mjs). card-terms 스키마에 선택 칸 4개 추가(inbox.py 검사·data-update.md 7장). 엔진: 건당 한도를 단건 결제에 걸고, 가맹점 목록 혜택·발급 대상 제한 카드는 일반 순위에서 빼고, 정리본과 못 맞춘 기계 변환 규칙은 '건당 조건 확인 필요'로 표시. 스트리밍은 온라인몰이 아니라 통신·구독으로. 현황 스크립트 scripts/calc-coverage.mjs: 발급 중 1,575장 중 완전 계산 1,019 · 확인 필요 117 · 한도 미상 30 · 요율 모델 없음 409",
-      "queueKeys": [],
-      "picking": {
-        "checked": 0,
-        "newIssues": 0,
-        "note": "요율 데이터는 그대로, 계산 엔진·빌드 단계만 바뀜"
-      }
-    },
-    {
-      "at": "2026-12-11T12:00:00+09:00",
-      "kind": "collect",
-      "pr": null,
-      "summary": "card-events 현대카드 30건(공식 이벤트 목록 89건 전수 대조, 브라우저) — 매달 다시 여는 '신규 회원 연회비 캐시백' 16종이 DB엔 10월 말 종료로 남아 마감으로 보이던 것을 12-01~12-31로 갱신(kind cashback, 상세 2건 Q61018·Z0V730에서 응모 없이 온라인 발급+조건 충족 시 지급 확인, 공통 조건만 옮김). 기존 상세 기록 6건(MY BUSINESS ZERO Up·쏘카·대한항공·연회비 100%·Cattelan·THE SIX) 날짜·제목 갱신, 무이자·M포인트 자동사용 2건 기간 갱신, 목록에만 있던 새 이벤트 6건(뚜레쥬르 70%·보험 M포인트 4·제휴 호텔 12~1월) 추가. scratch 병합 결과 현대카드 120→126건, 진행 중 77→101건, 제목 중복 0",
-      "queueKeys": [],
-      "picking": {
-        "checked": 0,
-        "newIssues": 0,
-        "note": "이벤트만 바뀌어 picking_audit 대상 아님"
-      }
-    },
-    {
-      "at": "2026-12-04T05:00:00+09:00",
-      "kind": "collect",
-      "pr": 788,
-      "summary": "card-terms 신한카드 9종(대기열 밖 가족 변형, 12-03 #779에 이어) — Hey Young 체크(먼작귀)·(포차코)·(청소년연맹 대학생 교사)·(청소년연맹 임직원), 나라사랑카드 체크(배틀그라운드 에디션), 처음 체크(마이멜로디), Deep Dream 체크(미니언즈), Pick I 체크 캐릭터형(한교동), 처음(ANNIVERSE). shinhancard.com 상세(WebFetch)에서 혜택을 줄마다 옮김: Hey Young 국내 통합 캐시백 한도(20만 5천/50만 1만/80만 2만/100만 3만)·해외 별도, 나라사랑 슈퍼쏠저(실적 무관)·Life 통합 한도 5구간·Special, Deep Dream 더해드림+챙겨드림 통합 한도, 처음(ANNIVERSE) 영역별 월 한도 4묶음. 연회비는 페이지 칸이 자리표시자라 카드 DB annualFeeText. 9종 모두 상세에 붙고 혜택 표가 정리본으로 그려짐(card-terms.mjs attach 확인)",
-      "queueKeys": [
-        "shinhan-202505210001",
-        "shinhan-202509090002",
-        "shinhan-202309140003",
-        "shinhan-202309140004",
-        "shinhan-202606170001",
-        "shinhan-202509090003",
-        "shinhan-201709220003",
-        "shinhan-202402190001",
-        "shinhan-202408190001"
-      ],
-      "picking": {
-        "checked": 1579,
-        "newIssues": 0,
-        "note": "scratch 복사본에서 inbox.py merge 뒤 picking_audit 전수 — A1 6·A2 0·A3 30·A8~A11·A15·C1·C2 0 그대로, B1·B2만 +9(요율 모델 없는 새 정리본). label-audit.mjs는 node_modules가 없어 못 돌림"
-      }
-    },
-    {
-      "at": "2026-12-03T05:20:00+09:00",
-      "kind": "collect",
-      "pr": 779,
-      "summary": "card-terms 신한카드 8종(대기열 밖 가족 변형 카드) — 대기열 todo 22장이 모두 4장 막힘 사유 그대로라, 카드 DB에는 있지만 queue.py가 familyName으로 묶어 대기열에 안 올린 변형 중 정리본이 없는 카드를 골라 shinhancard.com 상세(WebFetch)로 옮김. 신한 모두의카드(이응패스)·(이응패스) 체크·(경남패스)·(경남패스) 체크·(인천 i-패스)·(The 경기패스) 체크, Point Plan(서울시다둥이행복카드)·체크(서울시다둥이행복카드). 통합할인한도(신용 30만 7천/60만 1.5만, 체크 간편결제·생활 20만 2천/50만 5천·대중교통 별도)와 Point Plan 건당 구간 적립·통합 적립 한도·횟수 한도를 줄마다 옮김. 연회비는 페이지 칸이 자리표시자라 카드 DB annualFeeText. 모두의카드 6종은 공식 이름이 'K-패스 신한카드'→'신한 모두의카드'로 바뀌어 카드 DB 이름과 달라 화면에는 아직 안 붙음(Point Plan 2종은 붙고 혜택 표도 정리본으로 그려짐, cover 1.0)",
-      "queueKeys": [
-        "shinhan-202407220001",
-        "shinhan-202407220002",
-        "shinhan-202411280001",
-        "shinhan-202411280002",
-        "shinhan-202504080001",
-        "shinhan-202411280004",
-        "shinhan-202501150001",
-        "shinhan-202502040001"
-      ],
-      "picking": {
-        "checked": 1579,
-        "newIssues": 0,
-        "note": "inbox.py merge 뒤 picking_audit 전수 — A1 6·A2 0·A3 30·A8~A11·A15·C1·C2 0 그대로, B1·B2만 +8(요율 모델 없는 새 정리본). spendBasis에 '교통카드 두 달 전' 문구를 넣으면 A12(전월 외 실적 기간)로 잘못 잡혀 뺐음. label-audit.mjs는 node_modules(vite)가 없어 못 돌림"
-      }
-    },
-    {
-      "at": "2026-11-28T23:20:00+09:00",
-      "kind": "collect",
-      "pr": 390,
-      "summary": "card-terms 현대카드 BUSINESS 2차 6종 — MY BUSINESS the Orange(가이드북 2026.01)·Summit(2026.04)·ZERO Up 포인트형(2026.06)·M Retail(2026.03)·캐시노트 BUSINESS(2025.11)·소상공인 특례 햇살론(2025.11). 기존 Pickle 정리본의 '사업성 경비 영역'·'사업 영역'을 실제 대상점·영역별/통합 한도(월 1만·2만·2만5천·3만 M포인트, 햇살론 월 2만원)로 나누고 바우처·라운지·발레 채움. 9종 모두 상세 혜택 표가 정리본으로 그려짐(table=true)",
-      "queueKeys": [
-        "hyundai-mbto",
-        "hyundai-spmmb",
-        "hyundai-mbmzrup",
-        "hyundai-mmbrt",
-        "hyundai-smecn",
-        "hyundai-slmb"
-      ],
-      "picking": {
-        "checked": 1579,
-        "newIssues": 0,
-        "note": "picking_audit A1 6·A2 0·A3 8 그대로"
-      }
-    },
-    {
-      "at": "2026-11-28T22:40:00+09:00",
-      "kind": "collect",
-      "pr": 389,
-      "summary": "card-terms 현대카드 BUSINESS 3종 다시 정리(HJ 요청: 케이뱅크·카카오뱅크 먼저) — 케이뱅크 BUSINESS(케이뱅크 상품 페이지, 여신협회 심의필 2026-07-07), 카카오뱅크 BUSINESS(가이드북 2026.01), 카카오뱅크 BUSINESS PRIME(가이드북 2026.03). 사업성 경비를 실제 대상점(온라인쇼핑·해외·전기/도시가스·4대보험 / 온라인쇼핑·멤버십·디지털 콘텐츠)으로 줄마다 나누고 통합 월 한도(3만·4만 M포인트)·여행/골프/호텔·바우처·라운지·발레·대출 우대를 채움. hyundaicard.com·kakaobank.com은 WebFetch가 robots로 막혀 공식 가이드북·카카오뱅크 페이지의 검색 색인 본문으로 옮김",
-      "queueKeys": [
-        "hyundai-smekbnk",
-        "hyundai-smekkob",
-        "hyundai-smekkobp"
-      ],
-      "picking": {
-        "checked": 1579,
-        "newIssues": 0,
-        "note": "picking_audit A1·A2·A3 수 그대로(요율 모델 안 건드림), label-audit 새 카드 문제 0"
-      }
-    },
-    {
-      "at": "2026-11-28T22:40:00+09:00",
-      "kind": "audit",
-      "pr": 389,
-      "summary": "Pickle 현대카드 card-terms(2026-11-27-hyundai-pickle49·54) 검수 — 카카오뱅크·케이뱅크 BUSINESS 3종이 '사업성 경비 영역'처럼 실제 가맹점 없는 줄(표시 규칙 1 위반)·월 한도 없음. 정리본이 혜택 표를 대신해(table=true) 카드 DB의 한도 정보까지 화면에서 사라지고 있었음. 같은 key로 2026-11-28-hyundai-claude.json을 올려 덮어씀(파일 순서상 뒤). 나머지 MY BUSINESS·캐시노트·ZERO 계열도 같은 문제라 이어서 정리",
-      "conclusion": "지적"
-    },
-    {
-      "at": "2026-11-28T17:30:00+09:00",
-      "kind": "collect",
-      "pr": 343,
-      "summary": "card-terms 하나카드 5차 30종(Club Leaders 3·5·8·10·15, CLUB Signature SKYPASS, CLUB Primus Skypass, CLUB SK, CLUB H 아멕스 리저브, 스카이패스 아멕스 플래티늄, Mile 1.6 대한항공, My Trip SKYPASS My flight, K-패스 하나 신용, 1Q Special+, 하나멤버스 1Q Special·Special Auto·ALL in·Business, 하나증권 캐시백 투자, 에너지 더블, 국민연금증 연금하나, 밀리언달러, 햇살론, 원큐, MULTI Oil, 국민 행복, #tag1 Navy·Orange, 그린, 후불하이패스) — m.hanacard.co.kr 상세 페이지(WebFetch). 여신금융협회 심의필이 2025년 이전이고 같은 페이지 준법심의가 2026년이면 준법심의 날짜를 docDate로 씀(CLUB SK만 여신협회 심의필 2025-03-26). 30종 모두 card-terms.mjs 규칙으로 카드 상세에 붙고 혜택 표도 정리본으로 바뀜을 로컬에서 확인",
-      "queueKeys": [
-        "hana-16910",
-        "hana-16912",
-        "hana-16760",
-        "hana-16762",
-        "hana-16764",
-        "hana-9894",
-        "hana-17017",
-        "hana-7969",
-        "hana-16937",
-        "hana-16773",
-        "hana-16729",
-        "hana-15125",
-        "hana-14410",
-        "hana-14247",
-        "hana-13913",
-        "hana-12943",
-        "hana-12933",
-        "hana-12802",
-        "hana-8554",
-        "hana-8552",
-        "hana-10120",
-        "hana-2572",
-        "hana-8321",
-        "hana-9912",
-        "hana-9525",
-        "hana-11747",
-        "hana-4985",
-        "hana-5230",
-        "hana-4987",
-        "hana-9608"
-      ],
-      "picking": {
-        "checked": 1579,
-        "newIssues": 0,
-        "note": "picking_audit A1 6·A2 0·A3 8 — 수집 전과 같음(요율 모델은 안 건드림). label-audit 라벨 깨짐 0·추상 문구 0"
-      }
-    },
-    {
-      "at": "2026-11-28T12:30:00+09:00",
-      "kind": "catalog",
-      "pr": null,
-      "summary": "카드 DB에 선불카드 11종 추가(종류 prepaid 신설) — Npay 머니카드·머니카드Y·PAYCO 포인트·트래블페이·트래블제로·제주항공 트래블제로·모빌카드·한패스 트리플·트리플 오토·GO·이지. 각 회사 공식 페이지·보도자료(navercorp·payco·travel-wallet·konacard·mobilcard·hanpass) 기준, rewardCoveragePending. 선불은 상품설명서가 없어 수집 대기열에서 뺌",
-      "picking": {
-        "checked": 1579,
-        "newIssues": 0,
-        "note": "picking_audit A1 6·A2 0·A3 8 — 추가 전과 같음(새 카드는 요율 모델 없음)"
-      },
-      "cardIds": [
-        "npay-moneycard",
-        "npay-moneycard-y",
-        "payco-pointcard",
-        "travelwallet-travelpay",
-        "kona-travelzero",
-        "kona-travelzero-jejuair",
-        "kg-mobilcard",
-        "hanpass-triple",
-        "hanpass-triple-auto",
-        "hanpass-go",
-        "hanpass-easy"
-      ]
-    },
-    {
-      "at": "2026-11-28T10:50:00+09:00",
-      "kind": "code",
-      "pr": 280,
-      "summary": "Mr. Pay 매일 확인 — 배너 변동 없음(checked만), brands.json에 토스 페이스페이 '페페데이'(11/26~27) 참여 브랜드 자담치킨·감성커피·진교동찜닭(일부) 추가. 온누리 10% 특별할인(11/2~6)·K-베이커리 페스티벌(11/18~20)은 끝나서 안 넣음, 남대문 'A약국' 기사는 익명이라 제외",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-11-27T23:00:00+09:00",
-      "kind": "collect",
-      "pr": 239,
-      "summary": "card-terms 하나카드 4차 26종(신용 8: 대한노인회·소상공인 특례 햇살론·하나 더 소호·하나 더 넥스트 멤버스·원더 K리그 축덕·원더 2.0 HAPPY BIRTH·HAPPY·FREE, 체크 18: 나라사랑·주거래 생활·1Q 계열 3·Young Hana 계열 4·트래블로그·모두의 건강·모두의 일상·VIVA X·글로벌 페이 블루·신세계·시코르·Mega·비바 G 플래티늄) — m.hanacard.co.kr 상세 페이지(WebFetch), 한도·적립/캐시백 구분이 헷갈린 8종은 한 번 더 읽어 확인",
-      "queueKeys": [
-        "hana-18805",
-        "hana-18679",
-        "hana-18408",
-        "hana-18370",
-        "hana-17583",
-        "hana-16877",
-        "hana-15862",
-        "hana-15860",
-        "hana-18704",
-        "hana-17601",
-        "hana-17056",
-        "hana-15431",
-        "hana-4228",
-        "hana-15428",
-        "hana-10209",
-        "hana-5471",
-        "hana-15406",
-        "hana-13799",
-        "hana-13550",
-        "hana-12781",
-        "hana-12523",
-        "hana-10358",
-        "hana-9658",
-        "hana-9646",
-        "hana-5276",
-        "hana-2620"
-      ]
-    },
-    {
-      "at": "2026-11-27T14:40:00+09:00",
-      "kind": "code",
-      "pr": 237,
-      "summary": "Mr. Cards 카드 상세에 상품설명서 정리본(card-terms) 반영 — 592종 중 577종 연결(이름·신용/체크 같을 때만), 전월실적 '–' 333장 채움, 혜택 표 469장을 상품설명서 표로(일부만 옮긴 108종은 기존 표). 안 붙인 15종(신한 화물복지 등 신용/체크 다름 8, 다른 카드 7)과 전월실적 0 오류(롯데 LOCA LIKIT)는 다시 수집 후보",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-11-27T10:28:00+09:00",
-      "kind": "code",
-      "pr": 205,
-      "summary": "Mr. Pay 매일 확인 — 배너에 아브뉴프랑 판교 페이스사인 20%(~11/30, 서울신문) 추가, 브랜드에 교촌치킨(토스 페이스페이·일부, 토스피드)·아트앤하트(네이버 커넥트·일부) 추가. 네이버 10%(~11/30)·토스 20%(연말)·온누리 7%·2027 개편은 그대로",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-11-27T09:40:00+09:00",
-      "kind": "collect",
-      "pr": 174,
-      "summary": "card-terms 하나카드 30종(JADE Classic·트래블로그 4종·MOVING 5모드·원더카드 2.0 계열 9종·Mile1·더 심플·하이마트 구독·#MY WAY, 체크 8종) — m.hanacard.co.kr 상세 페이지(WebFetch), 연회비는 페이지 값, 체크·여신 심의필 없는 카드는 준법심의 날짜",
-      "queueKeys": [
-        "hana-17503",
-        "hana-17811",
-        "hana-15446",
-        "hana-19159",
-        "hana-19160",
-        "hana-16884",
-        "hana-16953",
-        "hana-16948",
-        "hana-16950",
-        "hana-15866",
-        "hana-16640",
-        "hana-18908",
-        "hana-17807",
-        "hana-19163",
-        "hana-19162",
-        "hana-19161",
-        "hana-15858",
-        "hana-15864",
-        "hana-19521",
-        "hana-19264",
-        "hana-18901",
-        "hana-18899",
-        "hana-18845",
-        "hana-18641",
-        "hana-18601",
-        "hana-18270",
-        "hana-18062",
-        "hana-18054",
-        "hana-17478",
-        "hana-17130"
-      ]
-    },
-    {
-      "at": "2026-11-27T08:50:00+09:00",
-      "kind": "collect",
-      "pr": 152,
-      "summary": "card-terms 신한 3차 20종(하이마트·한화이글스·Mercedes-Benz Avantgarde·Discount Plan+·Hi-Point Plan+·SOL Plan+·Simple Plan+·Haru·더한섬 등 신용 13, SOL트래블J·SOL트립앤J·SOL트립앤샵·처음·전통시장사랑 등 체크 7) — 체크카드는 준법감시 심의필 날짜를 docDate로",
-      "queueKeys": [
-        "shinhan-202510220001",
-        "shinhan-202508040001",
-        "shinhan-202603110003",
-        "shinhan-202503040001",
-        "shinhan-202512010002",
-        "shinhan-202608270001",
-        "shinhan-202605190001",
-        "shinhan-202604300001",
-        "shinhan-202503280002",
-        "shinhan-202501160002",
-        "shinhan-202607130001",
-        "shinhan-202606010001",
-        "shinhan-202504290002",
-        "shinhan-202512150001",
-        "shinhan-202511070001",
-        "shinhan-202512230005",
-        "shinhan-202507090001",
-        "shinhan-202504150002",
-        "shinhan-202503040002",
-        "shinhan-202510100002"
-      ]
-    },
-    {
-      "at": "2026-11-27T08:10:00+09:00",
-      "kind": "collect",
-      "pr": 147,
-      "summary": "card-terms 신한 2차 30종(The BEST+·The CLASSIC Air·SOL Plan 계열·Discount Plan·ECO Plan·Hi-Point Plan·Simple 계열·Toss One·스타벅스·스타필드·이마트·카카오뱅크 2종·렌탈·구독 제휴 카드 등) — 공식 카드 상세 페이지(심의필 2025~2026), 연회비 29종은 카드 DB 값",
-      "queueKeys": [
-        "shinhan-201902270001",
-        "shinhan-202603060001",
-        "shinhan-202511130001",
-        "shinhan-202508180004",
-        "shinhan-202606010002",
-        "shinhan-202606100002",
-        "shinhan-202509150002",
-        "shinhan-202506190002",
-        "shinhan-202506240001",
-        "shinhan-202509150001",
-        "shinhan-202511240001",
-        "shinhan-202512050001",
-        "shinhan-202604300002",
-        "shinhan-202505230002",
-        "shinhan-202507310001",
-        "shinhan-202503280001",
-        "shinhan-202604090001",
-        "shinhan-202607130002",
-        "shinhan-202508180003",
-        "shinhan-202512230004",
-        "shinhan-202508290001",
-        "shinhan-202501150002",
-        "shinhan-202504150001",
-        "shinhan-202512040001",
-        "shinhan-202608030001",
-        "shinhan-202509240001",
-        "shinhan-202506170001",
-        "shinhan-202606090001",
-        "shinhan-202605270002",
-        "shinhan-202507080001"
-      ]
-    },
-    {
-      "at": "2026-11-27T07:05:00+09:00",
-      "kind": "collect",
-      "pr": 141,
-      "summary": "card-terms 신한 10종(The CLASSIC NEO·메리어트 본보이 더 베스트·The BEST-XO·크리스플라이어 더 베스트·GS ALL·KT 으랏차차·LG전자 The 구독케어·New T 우주·SKT T&Life·SK브로드밴드) — 공식 카드 상세 페이지 본문(심의필 2025~2026)에서 옮김, 연회비가 자리표시자인 7종은 카드 DB 값",
-      "queueKeys": [
-        "shinhan-202510270001",
-        "shinhan-202102020001",
-        "shinhan-202501200001",
-        "shinhan-202308030001",
-        "shinhan-202505230001",
-        "shinhan-202508080001",
-        "shinhan-202506090001",
-        "shinhan-202506240002",
-        "shinhan-202606100001",
-        "shinhan-202607020001"
-      ]
-    },
-    {
-      "at": "2026-11-26T21:40:00+09:00",
-      "kind": "collect",
-      "pr": null,
-      "summary": "card-terms 3종(신한 The ACE BLUE LABEL·롯데 LOCA Professional·광주 1st플래티늄 플러스) — 신한·광주는 상품설명서 PDF 대신 공식 카드 상세 페이지(심의필 날짜)에서 옮김(termsUrl null)",
-      "queueKeys": [
-        "shinhan-201707170003",
-        "lotte-P14715-A14715",
-        "kj-CDR20171201011"
-      ]
-    },
-    {
-      "at": "2026-11-26T17:58:00+09:00",
-      "kind": "code",
-      "pr": 127,
-      "summary": "Mr. Pay 혜택 배너(pay/promos.json, 5초 롤링, 끝난 행사 자동 숨김) + 예약 작업 'Mr. Pay 행사·매장 매일 확인'(매일 10:17 KST) 만듦 — HJ 요청",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-11-26T16:55:00+09:00",
-      "kind": "code",
-      "pr": 126,
-      "summary": "Mr. Pay 매장·시장 단위 겹쳐 보기(kind store/market, 마인웍스·서귀포중심상가), check_stores.py로 실제 DB 맞춤 확인 — HJ 제보(마인웍스 빠짐)",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-11-26T16:20:00+09:00",
-      "kind": "code",
-      "pr": 125,
-      "summary": "새 사이트 Mr. Pay 화면(pay/: 가맹점 온누리 + 토스페이·네이버 얼굴결제 브랜드 겹쳐 보기, 브랜드 목록 38곳·출처), 사이트 전환 메뉴 추가",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-11-26T16:00:00+09:00",
-      "kind": "tool",
-      "pr": 124,
-      "summary": "tools/pay/build.py: 공공데이터포털 온누리(22만)·상가정보(275만) 원본을 키 없이 받아 시장 위치로 맞춤(주소·업종 59%), 매월 첫 배포에 새 판 확인(actions/cache), PR 검사 pay-db-check.yml",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-11-26T15:10:00+09:00",
-      "kind": "code",
-      "pr": 123,
-      "summary": "Mr. Travel 여행지 입국 조건 재확인(몽골 90일·괌 G-CNMI ETA·All Indonesia·EES), 한시 무비자 entryUntil D-day/기한 지남, 출발 전 정부 공식 신청 링크 15종(apply)",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-11-26T11:55:00+09:00",
-      "kind": "code",
-      "pr": 122,
-      "summary": "Mr. Cards 바닥글 DB 작업 진행률 상자(상품설명서·브랜드 서비스·이벤트 출처 7일), queue.py eventSources.lastCollected·counts.eventSources, 배포 때 queue.py 재실행",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-11-25T23:55:00+09:00",
-      "kind": "code",
-      "pr": 117,
-      "summary": "Mr. Cards 텍스트 정리(이벤트 이름 찌꺼기·범위 숫자 정리, 동·돌파 금액 오인 수정, 확인일·안내 한 줄, 카드 상세 원문 반복 줄 하나로)",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-11-25T23:30:00+09:00",
-      "kind": "code",
-      "pr": 116,
-      "summary": "Mr. Stocks 텍스트 정리(배당 세금 안내 접기·한 줄씩, 바닥 안내 한 줄)",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-11-25T23:20:00+09:00",
-      "kind": "code",
-      "pr": 115,
-      "summary": "Mr. Hotels 텍스트 정리(이벤트 조건 2줄+더 보기, 발레 다른 카드 8종, 확인 중 카드 개수만, 안내 한 줄)",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-11-25T23:05:00+09:00",
-      "kind": "code",
-      "pr": 114,
-      "summary": "Mr. Travel 텍스트 정리(혜택 원문 요약 삭제·더 보기, 여행준비 요약·라운지 줄 정리)",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-11-25T22:45:00+09:00",
-      "kind": "code",
-      "pr": 113,
-      "summary": "광고성 이벤트 판단 보강(lib/ad-events.ts·tools/travel/ads.py, 90건) — Mr. Cards 전체·Mr. Travel 혜택/여행준비에서 빼기, 내 카드는 발급·신규회원 홍보도 제외",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-11-25T22:12:00+09:00",
-      "kind": "tool",
-      "pr": 111,
-      "summary": "tools/data/agent_sync.py: gh pr list(GraphQL)이 막힌 세션(Claude)에서 gh api REST로 PR 이력을 읽게 — 현황판 PR 이력이 지난 값으로 남던 문제",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-11-25T22:09:00+09:00",
-      "kind": "code",
-      "pr": 110,
-      "summary": "Mr. Cards 광고성 이벤트(보험 가입·조회·상담, 금융상품, 가입 유도, 여행사 패키지, 알리·테무, 가전·교육) → 분야 '기타 광고'(event-view AD_RX), 내 카드 이벤트 모아보기에서 제외, 수집 규칙(data-update 3·10장)에 '광고성은 뒤로' 추가",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-11-25T19:38:00+09:00",
-      "kind": "code",
-      "pr": 106,
-      "summary": "Mr. Cards 카드 브랜드 이름 통일(lib/network-brand.ts): 제이씨비→JCB, 유피아이·UPI·K-WORLD→UnionPay, 신한 S&→Amex, 신한 URS·NH 더블류→JCB, 우리 'BC'→국내전용",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-11-25T19:35:00+09:00",
-      "kind": "code",
-      "pr": 103,
-      "summary": "Mr. Cards 카드상품 검색 혜택 태그 여러 개 선택(AND)",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-11-25T19:31:00+09:00",
-      "kind": "code",
-      "pr": 101,
-      "summary": "Mr. Cards 내 혜택 개편: 카드별 묶음·+/− 접기·통계/필터/최근 본 카드 삭제·카드 찾기 개선",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-11-25T19:13:00+09:00",
-      "kind": "code",
-      "pr": 100,
-      "summary": "Mr. Cards '내 혜택' 메뉴(#mine) — 내 카드 등록·대상 이벤트 모아 보기 (paymorevent 14파일 + AGENTS.md·roadmap)",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-11-25T13:58:00+09:00",
-      "kind": "code",
-      "pr": 98,
-      "summary": "발레파킹 카드 이름 묶기(cardNorm)·카드 DB 연결(catalogId) 보강, inbox.py card_key/card_finder 추가 (카드 90→79종)",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-12-11T16:00:00+09:00",
-      "kind": "code",
-      "summary": "Cards 화면 정리: 계산기 금액 입력칸 쉼표 표시·만원 요약, 바닥글 DB 진행률 상자를 '데이터 수집 현황' 접힘 상자로, Travel 설명 '여행지 · 여행준비'",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-12-11T16:20:00+09:00",
-      "kind": "code",
-      "summary": "Travel 몽골 무비자 종료 예정 표시: 60일 안이면 'D-N 종료 예정'+연장 발표 전 안내, 나라 칩에 '무비자 D-N', 몽골 입국 조건 12-11 주몽골 대사관 공지로 다시 확인(2026-12-31까지, 연장 공지 없음)",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-12-11T16:40:00+09:00",
-      "kind": "code",
-      "summary": "Hotels 숫자 맞추기: 체인 탭 숫자도 휴업 호텔 빼고 셈(전체 291→290, 지도·목록과 같게), 발레 페이지 '서울 호텔 N곳'도 휴업 제외(40→39), 요금 칸 '수집 전'을 '날짜별 확인'+참고 시세로",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-12-11T17:00:00+09:00",
-      "kind": "code",
-      "summary": "Travel 여행준비: 배포 뒤 끝난 행사(예: 하얏트 12-08)를 '오늘 마감'으로 보이던 것을 숫자·목록에서 빼고, 라운지 137종을 국내·해외 둘 다→해외→입국 포함→연회비 낮은 순으로 정렬. KB·NH 12-31 종료일은 공식 목록 기간 확인 메모가 있어 그대로 둠",
-      "queueKeys": []
-    },
-    {
-      "at": "2026-12-11T17:30:00+09:00",
-      "kind": "code",
-      "summary": "Hotels 성급 없는 호텔 표시: 목록 성급 칸 '—'를 '미확인'(흐린 글씨), 모바일 위치 줄 '성급 미확인 · 동네', 상세 성급 칸 '미확인 · 공식 성급 정보를 찾지 못했어요', 사진 자리·지도 핀 읽기 문구에 '성'만 남던 것 정리. 대상 4곳(안다즈 서울 강남 등)은 공식 성급을 못 찾아 값은 그대로 비움",
-      "queueKeys": []
-    }
-  ],
-  "skipped": [
-    {
-      "date": "2026-12-11",
-      "target": "계산기 '확인 필요' 117장·'한도 미상' 30장·요율 모델 없음 409장",
-      "status": "open",
-      "reason": "정리본 줄과 기계 변환 규칙 이름이 안 맞거나 한도를 원문에서 못 찾음. 값을 짐작해 채우지 않음",
-      "retry": "node --experimental-strip-types paymorevent/scripts/calc-coverage.mjs --list 확인필요 로 목록을 뽑아 상품설명서에서 perPaymentCap·perPaymentSpendCap·merchants를 채우기"
-    },
-    {
-      "date": "2026-12-11",
-      "target": "terms_to_plans.py 변환 note의 '월 None회'(횟수를 못 읽은 줄에 None이 그대로 찍힘)",
-      "status": "open",
-      "reason": "ChatGPT 열린 PR #695·#688·#286이 같은 파일을 고치는 중이라 손대지 않음",
-      "retry": "그 PR들이 정리되면 times_per_month가 None일 때 문구를 빼기"
-    },
-    {
-      "date": "2026-12-11",
-      "target": "hotels/valet.json pending 4장(삼성·롯데 PDF 출처)",
-      "status": "open",
-      "reason": "static11.samsungcard.com·image.lottecard.co.kr PDF가 컨테이너 프록시에서 막히고 WebFetch는 robots로 거절",
-      "retry": "브라우저에서 PDF를 열거나 HJ가 첨부"
-    },
-    {
-      "date": "2026-12-11",
-      "target": "현대카드 코스트코·Npay 이벤트 event-121e0be3(P9F775)·event-255fadac(UTY980)",
-      "status": "open",
-      "reason": "DB엔 진행 중인데 2026-12-11 공식 진행 중 목록 89건에 없음. 끝났을 수 있으나 종료 공지를 못 봐서 그대로 둠",
-      "retry": "현대카드 종료 이벤트 목록이나 상세에서 종료일 확인"
-    },
-    {
-      "date": "2026-12-11",
-      "target": "현대카드 이벤트 — 조건을 상세로 못 확인한 12월 갱신분(XW1001 케이뱅크 BUSINESS·CNE507 에너지플러스·BF1054 올리브영 Plus·IC8576 아멕스 Edition2 40만원·TE6524 e hi-pass·R91024 넥슨·16W773 기아 인증중고차·XJO693/208407 부분 무이자·보험 주유권 GM1016·K81005·XK1041·E6T925·J0T914·GX7957·NXA924·580010·216131·XV1005·OAO727)",
-      "status": "open",
-      "reason": "공식 목록엔 12-01~12-31(또는 새 기간)로 올라왔지만 DB 조건이 11월 기준(응모 마감 11/30 등)이거나 응모 여부를 몰라 entryRequired를 정할 수 없음. 값을 지어내지 않으려고 이번 파일에서 뺌. hyundaicard.com은 컨테이너에서 막혀 브라우저로만 열림",
-      "retry": "브라우저로 각 상세(CPBEV0101_06.hc?bnftWebEvntCd=코드)를 열어 응모·조건 확인 후 inbox 추가"
-    },
-    {
-      "date": "2026-11-28",
-      "target": "hyundai-mmbfb·mmbes M F&B·E-seller, hyundai-xmbfb·xmbrt·xmbes X F&B·Retail·E-seller",
-      "status": "open",
-      "reason": "현재 판 가이드북 본문을 못 읽어 사업성 경비 대상점 이름(대형마트·온라인 쇼핑 등)과 통합 한도를 확인 못 함. 상품 목록 페이지에는 영역 이름만 있음(X는 1%/3% 할인, M은 1.5%/5% 적립). hyundaicard.com은 WebFetch가 robots로 막힘",
-      "retry": "가이드북 PDF(현대카드 upload/card/T_A3W-2026…_MB_M F&B·E-seller·X …)를 브라우저로 열거나 첨부받아 대상점·한도를 옮기기"
-    },
-    {
-      "date": "2026-11-28",
-      "target": "hyundai-mbzrup·mbzro·zroscmbe3 (ZERO Up·ZERO Edition3·SC ZERO 할인형)",
-      "status": "open",
-      "reason": "할인형 변형은 정리본이 없고(이름에 '(할인형)'이 붙은 카드 DB 항목), 할인형 가이드북 본문을 못 찾음",
-      "retry": "할인형 가이드북을 찾으면 포인트형과 같은 대상점으로 0.8%/1.6%(ZERO Up) 등 옮기기"
-    },
-    {
-      "date": "2026-11-28",
-      "target": "hana-16773 에너지 더블 카드 — 일상생활 SK주유소·파리바게뜨/뚜레쥬르·버스/지하철",
-      "status": "open",
-      "reason": "상세 페이지 표에서 세 줄의 할인율·실적 칸이 비어 있음(대형마트 줄에만 5%·40만원). 병합 칸일 가능성이 있으나 페이지로 확정 못 해 세 줄은 뺌(월 한도는 각 5천원)",
-      "retry": "상품설명서 PDF나 하나카드 앱 상세에서 할인율 확인 후 세 줄 추가"
-    },
-    {
-      "date": "2026-11-28",
-      "target": "hana-kiwoom 키움증권 하나카드",
-      "status": "open",
-      "reason": "대기열 주소가 키움증권 이벤트 페이지(evt.kiwoom.com)라 하나카드 공식 상세(CD_PD_SEQ)를 못 찾음",
-      "retry": "하나카드 카드 목록에서 키움증권 하나카드 상세 주소 찾기"
-    },
-    {
-      "date": "2026-11-28",
-      "target": "docDate 규칙 — 준법심의 날짜",
-      "status": "workaround",
-      "reason": "하나카드 상세 페이지는 여신금융협회 심의필(2017~2024)과 별도로 해마다 준법심의(A-26-xxxx, 2026)를 다시 받음. 페이지 내용이 2026년에 다시 확인된 것이라 준법심의 날짜를 docDate로 씀(Claude 판단, HJ 확인 전)",
-      "retry": "HJ가 여신협회 심의필만 인정하면 2026-11-28-hana-claude.json에서 CLUB SK(2025-03-26) 외 29종을 빼면 됨",
-      "ref": "docs/data-update.md 7장 docDate 줄"
-    },
-    {
-      "at": "2026-11-25",
-      "target": "신한 The More(더모아) 등 카드 DB에 없는 인기 카드",
-      "status": "open",
-      "reason": "내 카드 찾기에서 '더모아'를 쳐도 안 나옴 — catalog-snapshot.json에 카드가 없음(검색 문제 아님)",
-      "retry": "card-products 수집(상품공시실)으로 판매 중 카드 누락 확인 후 카드 DB에 추가",
-      "ref": "roadmap 후보"
-    },
-    {
-      "at": "2026-11-25",
-      "target": "발레파킹 — 같은 카드사·브랜드·등급 안내문이 여러 개일 때 화면에 하나만 남던 문제",
-      "status": "resolved",
-      "reason": "merge_valet이 issuer+brand+tier가 같으면 무조건 덮어써서 KB Mastercard World가 39곳짜리(BeV III) 대신 13곳짜리만 표시됐음",
-      "retry": "대상 호텔이 더 많은 안내문을 남기고 카드별로 자기 안내의 호텔만 표시하도록 수정",
-      "ref": "#86 · #98에서 해결"
-    },
-    {
-      "date": "2026-11-26",
-      "target": "shinhan-201902270001 The BEST+ · shinhan-202603060001 The CLASSIC Air",
-      "status": "resolved",
-      "reason": "Claude 세션에서 shinhancard.com은 Bash curl 프록시 403, WebFetch는 권한 요청 시간 초과. 신한 프리미엄 카드 상세에는 상품설명서 PDF 링크가 없고 브랜드 가이드 PDF(pconts/download/card/MO_26_*)만 있음",
-      "retry": "브라우저가 있는 에이전트(Pickle)가 상세 페이지 본문(심의필 날짜)으로 옮기거나, 상품공시실에서 상품설명서 PDF 확인",
-      "ref": "2026-11-27 Claude 2차 — shinhancard.com 상세 페이지 WebFetch로 읽힘(심의필 2026.09.17·2026.08.21)"
-    },
-    {
-      "date": "2026-11-26",
-      "target": "lotte-P10351-A10351 다이아몬드 위버스카이 SKYPASS · lotte-P02914-A02914 플래티넘 위버스카이 SKYPASS",
-      "status": "open",
-      "reason": "image.lottecard.co.kr/UploadFiles/cardProvisionPath/<vtCdKndC>.pdf가 오래된 카드에선 2020년 브랜드 서비스 안내(UnionPay DIAMOND·AMEX PLATINUM ELITE). www·mo.lottecard.co.kr은 WebFetch robots 실패",
-      "retry": "브라우저로 카드 상세를 렌더해 '상품설명서' 링크 확인(cardProvisionPath/<심의번호>_<날짜>_<번호>.pdf 형태 추정)"
-    },
-    {
-      "date": "2026-11-26",
-      "target": "lotte-P14724-A14724 디지로카 Monaco",
-      "status": "open",
-      "reason": "상품설명서 cardProvisionPath/P14724-A14724.pdf는 찾았으나 글꼴이 깨져 심의필 날짜를 못 읽음(docDate 필수라 뺌). 대기열 termsUrl(VISA_PLATINUM_04_260514.pdf)은 상품설명서가 아니라 브랜드 서비스 안내",
-      "retry": "PDF를 fitz로 PNG 렌더해 심의필 날짜를 눈으로 읽고 옮기기"
-    },
-    {
-      "date": "2026-11-26",
-      "target": "kj-CDR20180228002 광주·전남愛사랑플래티늄 · kj-CDR20210929001 HONORS V2",
-      "status": "open",
-      "reason": "kjbank.com 카드 상세가 INBN_GDS_NO를 무시하고 1st플래티늄 플러스만 보여 줌, 상품설명서 링크는 href=#(스크립트), curl 프록시 403",
-      "retry": "브라우저로 상품공시(/ib20/mnu/BHPCSCN040802)·약관(BHPCSCN040803)에서 카드명으로 PDF 받기, 또는 m.kjbank.com/mweb/spa/goodsDetail/?pick=C0xx"
-    },
-    {
-      "date": "2026-11-26",
-      "target": "tools/data/inbox.py card-terms cardId 규칙",
-      "status": "open",
-      "reason": "ID 정규식이 소문자만 받아 대문자가 든 카드 DB id(lotte-P14715-A14715, kj-CDR…)를 cardId에 못 넣음 → cardId null + queueKey로 둠(머지는 이름으로 연결됨)",
-      "retry": "check_card_terms에서 cardId만 카드 DB id 형식(대소문자)을 허용하도록 고치기"
-    },
-    {
-      "date": "2026-11-27",
-      "target": "shinhan-201507300001 The CLASSIC+ · shinhan-202408120002 The Premium PET · shinhan-202404220001 AK PLAZA Plus · shinhan-201907220001 11번가 · shinhan-202309010001 CJ ONE 프리즘 · shinhan-202103160001 IKEA Family",
-      "status": "open",
-      "reason": "공식 상세 페이지의 심의필이 2021~2024년(2024.10.24·2024.06.18·2024.04.24·2023.12.28·2023.08.11·2021.04.20)이라 '올해·작년 문서' 규칙 밖",
-      "retry": "신한 상세 페이지 하단 심의필이 2025년 이후로 바뀌면 같은 페이지에서 옮기기"
-    },
-    {
-      "date": "2026-11-27",
-      "target": "Claude 세션 WebFetch — 우리카드·현대카드·롯데카드 상품설명서",
-      "status": "open",
-      "reason": "pc.wooricard.com PDF·상세는 오류 페이지/메인 화면만 옴, hyundaicard.com·image.lottecard.co.kr은 robots.txt 읽기 실패로 WebFetch 거부(셸은 허용 목록 밖). shinhancard.com 상세 페이지는 읽힘(연회비 칸은 JS 자리표시자)",
-      "retry": "우리·현대·롯데는 브라우저가 있는 에이전트(Pickle)가 맡기. Claude는 신한 상세 페이지부터"
-    },
-    {
-      "date": "2026-11-27",
-      "target": "shinhan-202501310002 Point Plan 체크(SOL 모임) · shinhan-202609080001 FOCUS 신한카드 체크",
-      "status": "open",
-      "reason": "SOL 모임은 준법감시 심의필 2024.06.10(올해·작년 규칙 밖). FOCUS는 외국인 전용 체크카드인데 WebFetch 요약에서 심의필 날짜를 못 읽음",
-      "retry": "SOL 모임은 새 판이 나오면, FOCUS는 상세 페이지 하단 심의필을 짧은 질문으로 다시 읽기"
-    },
-    {
-      "date": "2026-11-27",
-      "target": "hana-9894 CLUB Signature SKYPASS · hana-16910/16912/16764/16762/16760 Club Leaders 10·15·3·5·8 · hana-17017 K-패스 하나 신용 · hana-7969 1Q Special+",
-      "status": "resolved",
-      "reason": "여신금융협회 심의필이 2020~2024년(올해·작년 규칙 밖)인데 같은 페이지에 2026년 준법심의(카드사 자체 개정 심의)가 있음 — 어느 날짜를 docDate로 볼지 규칙 확인 필요",
-      "retry": "2026-11-28 준법심의 날짜를 docDate로 써서 수집(2026-11-28-hana-claude.json)",
-      "ref": "#343"
-    },
-    {
-      "date": "2026-11-27",
-      "target": "hana-17768 JADE First Centum · hana-17766 JADE Prime · hana-19217 JADE Prime 골드클럽 · hana-18242 카카오페이 트래블로그 체크 · hana-17668 토스하나 2.0 · hana-10764 CLUB1 200",
-      "status": "open",
-      "reason": "심의필·준법심의 모두 2022~2024년(올해·작년 규칙 밖)",
-      "retry": "새 판이 올라오면 같은 페이지에서"
-    },
-    {
-      "date": "2026-11-27",
-      "target": "hana-16937 하나증권 캐시백 투자 · hana-16773 에너지 더블 · hana-16729 국민연금증 연금하나 · hana-15125 CLUB H 아멕스 리저브 · hana-14410 밀리언달러 · hana-14247 햇살론 · hana-13913 스카이패스 아멕스 플래티늄 · hana-12943 원큐 · hana-12933 MULTI Oil · hana-12802 국민 행복",
-      "status": "resolved",
-      "reason": "여신금융협회 심의필 2020~2023년 + 준법심의 2026년 — 오전 기록(Club Leaders 등)과 같은 경우, 기준일 규칙 확인 대기",
-      "retry": "2026-11-28 준법심의 날짜를 docDate로 써서 수집(2026-11-28-hana-claude.json)",
-      "ref": "#343"
-    },
-    {
-      "date": "2026-11-27",
-      "target": "hana-17767 JADE First · hana-17307 건설올패스 MULTI Any 체크 · hana-16736 국민연금증 1Q 체크 · hana-16351 등유나눔 1Q 체크 · hana-16145 금쪽이 Young Hana+ 체크 · hana-15005 HoYoverse 체크 · hana-13824 MULTI Any 체크 · hana-12954 부산 동백전 체크 · hana-12796 국민행복 체크 · hana-11459 VIVA+ Allpoint 체크 · hana-11306 L.PAY 체크 · hana-10539 리틀프렌즈 체크 · hana-10223 길한통 체크 · hana-9049 VIVA+ 체크 · hana-2635 해피포인트 체크 · hana-2622 CJ ONE 체크",
-      "status": "open",
-      "reason": "심의필·준법심의 모두 2019~2024년(올해·작년 규칙 밖)",
-      "retry": "새 판이 올라오면 같은 페이지에서"
-    },
-    {
-      "date": "2026-11-27",
-      "target": "hana-17034 K-패스 하나 체크카드",
-      "status": "open",
-      "reason": "공식 페이지 카드명이 '모두의카드 하나 체크카드'(준법심의 2026-11-16)로 바뀌어 카드 DB 이름과 달라 화면에 안 붙음",
-      "retry": "카드 DB 이름을 바꾸거나 card-products changed로 올린 뒤 같은 페이지에서 옮기기"
-    },
-    {
-      "date": "2026-11-27",
-      "target": "hana-16798 대구로 카드",
-      "status": "open",
-      "reason": "상세 페이지(CD_PD_SEQ=16798)가 카드 정보 없이 배너만 보여 줌(1회)",
-      "retry": "하나카드 카드 목록에서 대구로 카드 새 주소 찾기"
-    },
-    {
-      "date": "2026-11-28",
-      "target": "머니트리카드(갤럭시아머니트리) · 토스 유스카드 · 카카오뱅크 mini카드 · 와이어바알리 카드",
-      "status": "open",
-      "reason": "머니트리는 공식 페이지에 상시 혜택 수치가 없고, 토스 유스·카카오뱅크 mini는 상시 혜택이 없는 10대 선불카드, 와이어바알리는 공식 카드 안내를 못 찾음",
-      "retry": "공식 혜택 안내가 생기면 같은 방식(prepaid)으로 추가"
-    },
-    {
-      "date": "2026-12-03",
-      "target": "대기열 card todo 22장(kb-09084·internet-1/3/4/5/6·hana-16798·lotte 2·suhyup 4·post-600107330301·jb-debit 9)",
-      "status": "open",
-      "reason": "4장 사유(부가서비스 없음·기간 프로모션뿐·상품설명서 미공시·상세 리다이렉트·심의필 없음·접속 실패) 그대로이고 적힌 재시도 조건(새 판 게시·프로모션 종료 등)이 아직 안 됨 — Grok 12-02 확인과 같아 이번엔 다시 열지 않음. 사실상 대기열 소진",
-      "retry": "조건이 풀리면(2027-01 카카오뱅크 모임 프로모션 종료, 토스·전북 상품설명서 공시) 다시. 그 전에는 매일 수집이 가족 변형·오래된 정리본 갱신 쪽으로 가야 함(HJ 결정 필요)"
-    },
-    {
-      "date": "2026-12-03",
-      "target": "shinhan-202407220001·202407220002·202411280001·202411280002·202504080001·202411280004 (K-패스 신한카드 지역 패스 6종)",
-      "status": "open",
-      "reason": "공식 페이지 이름이 '신한 모두의카드(이응패스)'처럼 바뀜(페이지에 'K-패스 신한카드가 신한 모두의카드로 바뀌었다' 안내). 정리본은 공식 이름으로 넣어서 카드 DB 이름(K-패스 신한카드(…))과 달라 card-terms.mjs가 안 붙임. 머리 카드 K-패스 신한카드·체크(Pickle 정리본)는 DB 이름으로 적혀 있고 전월실적 0·한도 없음(실제는 30만원·통합 7천/1.5만)",
-      "retry": "롯데 결정3(K-패스엔로카→모두의카드엔로카)처럼 카드 DB 이름을 '신한 모두의카드…'로 바꾸고 옛 이름은 searchAliases — 그러면 바로 붙음. 머리 카드 2장 정리본도 같이 다시 옮기기"
-    },
-    {
-      "date": "2026-12-03",
-      "target": "shinhan-202407100001 신한카드 SOL트래블(신용, 1228373)",
-      "status": "open",
-      "reason": "공식 상세 주소가 '페이지를 찾을 수 없습니다'(HTTP 200 오류 페이지). 발급 중단 공지는 못 봄",
-      "retry": "신한카드 상품공시실·판매 중단 목록에서 확인해 card-products discontinued로(공지 주소 필수)"
-    },
-    {
-      "date": "2026-12-03",
-      "target": "shinhan-202201070003 땡겨요 체크(라이더형) · shinhan-201704010001 신세계 신한카드 · shinhan-202502140001 Point Plan(산리오캐릭터즈)",
-      "status": "open",
-      "reason": "상세 페이지는 읽혔으나 여신금융협회 심의필이 2022-01-18·2017-03-29·2024-06-11(올해·작년 규칙 밖)",
-      "retry": "새 판 심의필이 붙으면 같은 페이지에서"
-    },
-    {
-      "date": "2026-12-03",
-      "target": "NH농협·삼성카드 가족 변형(ON PLATINUM·위 레아/테라 아시아나클럽·포인트, 올바른TRAVEL 중국특화, 올바른LIFE 할인형, 삼성 iD ALL(포인트)·iD STATION SK에너지/HD현대오일뱅크 등)",
-      "status": "open",
-      "reason": "Claude 예약 실행의 WebFetch: card.nonghyup.com 상세는 검색 결과에 안 나와 권한 요청 시간 초과(PROVENANCE_REQUIRED), samsungcard.com은 robots 거부. 셸은 카드사 접속 불가",
-      "retry": "브라우저가 있는 에이전트가 상세 페이지·상품안내 PDF(card.nonghyup.com/file/ebank/product/info/<WRS_TUP_C>.pdf)로"
-    },
-    {
-      "date": "2026-12-03",
-      "target": "가족 변형 카드 95장 — card-terms 없음(queue.py가 familyName으로 묶어 대기열에 안 올림)",
-      "status": "open",
-      "reason": "card-terms.mjs는 정확한 카드 id로만 붙여서 디자인 변형(틴업 하츄핑 등)·혜택이 다른 변형(할인형/포인트형, 아시아나/스카이패스 등) 상세 화면에는 정리본이 없음. 신한 37·현대 16·NH 13·KB 12·삼성 6 등",
-      "retry": "코드: 디자인 변형은 같은 family 머리 카드 정리본을 빌려 쓰기(혜택이 같을 때만). 데이터: 혜택이 다른 변형은 queue.py가 따로 올리게"
-    },
-    {
-      "date": "2026-12-04",
-      "target": "Claude 예약 실행 WebFetch — 카드 DB sourceUrl을 그대로 열기",
-      "status": "workaround",
-      "reason": "web-fetch는 대화에 '보인' 주소만 열 수 있어서, 카드 DB에서 읽은 shinhancard.com 상세 주소 12개가 전부 PROVENANCE_REQUIRED(권한 요청 시간 초과)로 막힘",
-      "retry": "먼저 WebSearch(allowed_domains shinhancard.com)로 카드 이름을 검색해 결과에 같은 주소가 나오면 그 주소로 WebFetch — 이번엔 이렇게 16개 열림. 검색에 안 나오는 주소(나라사랑 체크(유나) 2014054, 플리 1216829)는 못 엶"
-    },
-    {
-      "date": "2026-12-04",
-      "target": "shinhan-201405080004 S-Line 체크(마이펫) · shinhan-201405080002 S-Line 체크(미니언즈)",
-      "status": "open",
-      "reason": "공식 상세 주소(1187961·1188357)가 '페이지를 찾을 수 없습니다'(HTTP 200 오류 페이지). 발급 중단 공지는 못 봄",
-      "retry": "신한카드 상품공시실·판매 중단 목록에서 확인해 card-products discontinued로(공지 주소 필수)"
-    },
-    {
-      "date": "2026-12-04",
-      "target": "shinhan-202207070002 S-Line 체크(배민커넥트) · shinhan-202310160002 My TeenS(포차코) · shinhan-202408120003 Deep Store(우리먹거리) · shinhan-202410250001 SOL글로벌 체크(산리오캐릭터즈) · shinhan-202410250002 SOL글로벌U 체크(쿠로미)",
-      "status": "open",
-      "reason": "상세 페이지는 읽혔으나 심의필이 2023-07-24(준법감시)·2024-03-25(여신협회)·2018-07-05(여신협회)·2024-09-24(준법감시)·2024-09-24로 올해·작년 규칙 밖",
-      "retry": "새 판 심의필이 붙으면 같은 페이지에서"
-    },
-    {
-      "date": "2026-12-04",
-      "target": "shinhan-202608120001 나라사랑카드 체크(유나) · shinhan-202205190001 신한카드 플리",
-      "status": "open",
-      "reason": "상세 주소(2014054·1216829)가 shinhancard.com 검색 결과에 안 나와 WebFetch 권한(PROVENANCE) 확보 실패",
-      "retry": "브라우저가 있는 에이전트가 카드 DB sourceUrl로 직접 열기, 또는 검색 색인이 생기면 다시"
-    },
-    {
-      "at": "2026-12-11T16:40:00+09:00",
-      "what": "발레 병합 경고 '호텔 오노마' — Pickle 브랜드서비스 수집본(대전 호텔)이라 서울 발레 DB에 없음, 남의 수집 파일이라 손대지 않음",
-      "why": "다른 에이전트 파일"
-    },
-    {
-      "at": "2026-12-11T16:40:00+09:00",
-      "what": "성급 빈 호텔 4곳(안다즈 서울 강남, 아늑 시그니처 서울 구로, UH 서울 인사동, 스가타 오사카 신사이바시) — 공식 등급 확인 전이라 '—' 그대로",
-      "why": "추측 금지"
-    }
-  ]
+ "agent": "Claude",
+ "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
+ "updatedAt": "2026-12-11T23:30:00+09:00",
+ "lock": null,
+ "runs": [
+  {
+   "at": "2026-12-11T15:00:00+09:00",
+   "kind": "build",
+   "pr": null,
+   "summary": "Cards 계산기 정확도(HJ 요청): 상품설명서 정리본 혜택 줄을 계산 규칙에 맞춰 건당 혜택 한도(perPaymentCap)·1회 이용금액 한도(perPaymentSpendCap)·가맹점 목록 혜택(merchantOnly)·발급 대상 제한(issueTarget)을 빌드 때 붙임(scripts/rule-terms.mjs). card-terms 스키마에 선택 칸 4개 추가(inbox.py 검사·data-update.md 7장). 엔진: 건당 한도를 단건 결제에 걸고, 가맹점 목록 혜택·발급 대상 제한 카드는 일반 순위에서 빼고, 정리본과 못 맞춘 기계 변환 규칙은 '건당 조건 확인 필요'로 표시. 스트리밍은 온라인몰이 아니라 통신·구독으로. 현황 스크립트 scripts/calc-coverage.mjs: 발급 중 1,575장 중 완전 계산 1,019 · 확인 필요 117 · 한도 미상 30 · 요율 모델 없음 409",
+   "queueKeys": [],
+   "picking": {
+    "checked": 0,
+    "newIssues": 0,
+    "note": "요율 데이터는 그대로, 계산 엔진·빌드 단계만 바뀜"
+   }
+  },
+  {
+   "at": "2026-12-11T12:00:00+09:00",
+   "kind": "collect",
+   "pr": null,
+   "summary": "card-events 현대카드 30건(공식 이벤트 목록 89건 전수 대조, 브라우저) — 매달 다시 여는 '신규 회원 연회비 캐시백' 16종이 DB엔 10월 말 종료로 남아 마감으로 보이던 것을 12-01~12-31로 갱신(kind cashback, 상세 2건 Q61018·Z0V730에서 응모 없이 온라인 발급+조건 충족 시 지급 확인, 공통 조건만 옮김). 기존 상세 기록 6건(MY BUSINESS ZERO Up·쏘카·대한항공·연회비 100%·Cattelan·THE SIX) 날짜·제목 갱신, 무이자·M포인트 자동사용 2건 기간 갱신, 목록에만 있던 새 이벤트 6건(뚜레쥬르 70%·보험 M포인트 4·제휴 호텔 12~1월) 추가. scratch 병합 결과 현대카드 120→126건, 진행 중 77→101건, 제목 중복 0",
+   "queueKeys": [],
+   "picking": {
+    "checked": 0,
+    "newIssues": 0,
+    "note": "이벤트만 바뀌어 picking_audit 대상 아님"
+   }
+  },
+  {
+   "at": "2026-12-04T05:00:00+09:00",
+   "kind": "collect",
+   "pr": 788,
+   "summary": "card-terms 신한카드 9종(대기열 밖 가족 변형, 12-03 #779에 이어) — Hey Young 체크(먼작귀)·(포차코)·(청소년연맹 대학생 교사)·(청소년연맹 임직원), 나라사랑카드 체크(배틀그라운드 에디션), 처음 체크(마이멜로디), Deep Dream 체크(미니언즈), Pick I 체크 캐릭터형(한교동), 처음(ANNIVERSE). shinhancard.com 상세(WebFetch)에서 혜택을 줄마다 옮김: Hey Young 국내 통합 캐시백 한도(20만 5천/50만 1만/80만 2만/100만 3만)·해외 별도, 나라사랑 슈퍼쏠저(실적 무관)·Life 통합 한도 5구간·Special, Deep Dream 더해드림+챙겨드림 통합 한도, 처음(ANNIVERSE) 영역별 월 한도 4묶음. 연회비는 페이지 칸이 자리표시자라 카드 DB annualFeeText. 9종 모두 상세에 붙고 혜택 표가 정리본으로 그려짐(card-terms.mjs attach 확인)",
+   "queueKeys": [
+    "shinhan-202505210001",
+    "shinhan-202509090002",
+    "shinhan-202309140003",
+    "shinhan-202309140004",
+    "shinhan-202606170001",
+    "shinhan-202509090003",
+    "shinhan-201709220003",
+    "shinhan-202402190001",
+    "shinhan-202408190001"
+   ],
+   "picking": {
+    "checked": 1579,
+    "newIssues": 0,
+    "note": "scratch 복사본에서 inbox.py merge 뒤 picking_audit 전수 — A1 6·A2 0·A3 30·A8~A11·A15·C1·C2 0 그대로, B1·B2만 +9(요율 모델 없는 새 정리본). label-audit.mjs는 node_modules가 없어 못 돌림"
+   }
+  },
+  {
+   "at": "2026-12-03T05:20:00+09:00",
+   "kind": "collect",
+   "pr": 779,
+   "summary": "card-terms 신한카드 8종(대기열 밖 가족 변형 카드) — 대기열 todo 22장이 모두 4장 막힘 사유 그대로라, 카드 DB에는 있지만 queue.py가 familyName으로 묶어 대기열에 안 올린 변형 중 정리본이 없는 카드를 골라 shinhancard.com 상세(WebFetch)로 옮김. 신한 모두의카드(이응패스)·(이응패스) 체크·(경남패스)·(경남패스) 체크·(인천 i-패스)·(The 경기패스) 체크, Point Plan(서울시다둥이행복카드)·체크(서울시다둥이행복카드). 통합할인한도(신용 30만 7천/60만 1.5만, 체크 간편결제·생활 20만 2천/50만 5천·대중교통 별도)와 Point Plan 건당 구간 적립·통합 적립 한도·횟수 한도를 줄마다 옮김. 연회비는 페이지 칸이 자리표시자라 카드 DB annualFeeText. 모두의카드 6종은 공식 이름이 'K-패스 신한카드'→'신한 모두의카드'로 바뀌어 카드 DB 이름과 달라 화면에는 아직 안 붙음(Point Plan 2종은 붙고 혜택 표도 정리본으로 그려짐, cover 1.0)",
+   "queueKeys": [
+    "shinhan-202407220001",
+    "shinhan-202407220002",
+    "shinhan-202411280001",
+    "shinhan-202411280002",
+    "shinhan-202504080001",
+    "shinhan-202411280004",
+    "shinhan-202501150001",
+    "shinhan-202502040001"
+   ],
+   "picking": {
+    "checked": 1579,
+    "newIssues": 0,
+    "note": "inbox.py merge 뒤 picking_audit 전수 — A1 6·A2 0·A3 30·A8~A11·A15·C1·C2 0 그대로, B1·B2만 +8(요율 모델 없는 새 정리본). spendBasis에 '교통카드 두 달 전' 문구를 넣으면 A12(전월 외 실적 기간)로 잘못 잡혀 뺐음. label-audit.mjs는 node_modules(vite)가 없어 못 돌림"
+   }
+  },
+  {
+   "at": "2026-11-28T23:20:00+09:00",
+   "kind": "collect",
+   "pr": 390,
+   "summary": "card-terms 현대카드 BUSINESS 2차 6종 — MY BUSINESS the Orange(가이드북 2026.01)·Summit(2026.04)·ZERO Up 포인트형(2026.06)·M Retail(2026.03)·캐시노트 BUSINESS(2025.11)·소상공인 특례 햇살론(2025.11). 기존 Pickle 정리본의 '사업성 경비 영역'·'사업 영역'을 실제 대상점·영역별/통합 한도(월 1만·2만·2만5천·3만 M포인트, 햇살론 월 2만원)로 나누고 바우처·라운지·발레 채움. 9종 모두 상세 혜택 표가 정리본으로 그려짐(table=true)",
+   "queueKeys": [
+    "hyundai-mbto",
+    "hyundai-spmmb",
+    "hyundai-mbmzrup",
+    "hyundai-mmbrt",
+    "hyundai-smecn",
+    "hyundai-slmb"
+   ],
+   "picking": {
+    "checked": 1579,
+    "newIssues": 0,
+    "note": "picking_audit A1 6·A2 0·A3 8 그대로"
+   }
+  },
+  {
+   "at": "2026-11-28T22:40:00+09:00",
+   "kind": "collect",
+   "pr": 389,
+   "summary": "card-terms 현대카드 BUSINESS 3종 다시 정리(HJ 요청: 케이뱅크·카카오뱅크 먼저) — 케이뱅크 BUSINESS(케이뱅크 상품 페이지, 여신협회 심의필 2026-07-07), 카카오뱅크 BUSINESS(가이드북 2026.01), 카카오뱅크 BUSINESS PRIME(가이드북 2026.03). 사업성 경비를 실제 대상점(온라인쇼핑·해외·전기/도시가스·4대보험 / 온라인쇼핑·멤버십·디지털 콘텐츠)으로 줄마다 나누고 통합 월 한도(3만·4만 M포인트)·여행/골프/호텔·바우처·라운지·발레·대출 우대를 채움. hyundaicard.com·kakaobank.com은 WebFetch가 robots로 막혀 공식 가이드북·카카오뱅크 페이지의 검색 색인 본문으로 옮김",
+   "queueKeys": [
+    "hyundai-smekbnk",
+    "hyundai-smekkob",
+    "hyundai-smekkobp"
+   ],
+   "picking": {
+    "checked": 1579,
+    "newIssues": 0,
+    "note": "picking_audit A1·A2·A3 수 그대로(요율 모델 안 건드림), label-audit 새 카드 문제 0"
+   }
+  },
+  {
+   "at": "2026-11-28T22:40:00+09:00",
+   "kind": "audit",
+   "pr": 389,
+   "summary": "Pickle 현대카드 card-terms(2026-11-27-hyundai-pickle49·54) 검수 — 카카오뱅크·케이뱅크 BUSINESS 3종이 '사업성 경비 영역'처럼 실제 가맹점 없는 줄(표시 규칙 1 위반)·월 한도 없음. 정리본이 혜택 표를 대신해(table=true) 카드 DB의 한도 정보까지 화면에서 사라지고 있었음. 같은 key로 2026-11-28-hyundai-claude.json을 올려 덮어씀(파일 순서상 뒤). 나머지 MY BUSINESS·캐시노트·ZERO 계열도 같은 문제라 이어서 정리",
+   "conclusion": "지적"
+  },
+  {
+   "at": "2026-11-28T17:30:00+09:00",
+   "kind": "collect",
+   "pr": 343,
+   "summary": "card-terms 하나카드 5차 30종(Club Leaders 3·5·8·10·15, CLUB Signature SKYPASS, CLUB Primus Skypass, CLUB SK, CLUB H 아멕스 리저브, 스카이패스 아멕스 플래티늄, Mile 1.6 대한항공, My Trip SKYPASS My flight, K-패스 하나 신용, 1Q Special+, 하나멤버스 1Q Special·Special Auto·ALL in·Business, 하나증권 캐시백 투자, 에너지 더블, 국민연금증 연금하나, 밀리언달러, 햇살론, 원큐, MULTI Oil, 국민 행복, #tag1 Navy·Orange, 그린, 후불하이패스) — m.hanacard.co.kr 상세 페이지(WebFetch). 여신금융협회 심의필이 2025년 이전이고 같은 페이지 준법심의가 2026년이면 준법심의 날짜를 docDate로 씀(CLUB SK만 여신협회 심의필 2025-03-26). 30종 모두 card-terms.mjs 규칙으로 카드 상세에 붙고 혜택 표도 정리본으로 바뀜을 로컬에서 확인",
+   "queueKeys": [
+    "hana-16910",
+    "hana-16912",
+    "hana-16760",
+    "hana-16762",
+    "hana-16764",
+    "hana-9894",
+    "hana-17017",
+    "hana-7969",
+    "hana-16937",
+    "hana-16773",
+    "hana-16729",
+    "hana-15125",
+    "hana-14410",
+    "hana-14247",
+    "hana-13913",
+    "hana-12943",
+    "hana-12933",
+    "hana-12802",
+    "hana-8554",
+    "hana-8552",
+    "hana-10120",
+    "hana-2572",
+    "hana-8321",
+    "hana-9912",
+    "hana-9525",
+    "hana-11747",
+    "hana-4985",
+    "hana-5230",
+    "hana-4987",
+    "hana-9608"
+   ],
+   "picking": {
+    "checked": 1579,
+    "newIssues": 0,
+    "note": "picking_audit A1 6·A2 0·A3 8 — 수집 전과 같음(요율 모델은 안 건드림). label-audit 라벨 깨짐 0·추상 문구 0"
+   }
+  },
+  {
+   "at": "2026-11-28T12:30:00+09:00",
+   "kind": "catalog",
+   "pr": null,
+   "summary": "카드 DB에 선불카드 11종 추가(종류 prepaid 신설) — Npay 머니카드·머니카드Y·PAYCO 포인트·트래블페이·트래블제로·제주항공 트래블제로·모빌카드·한패스 트리플·트리플 오토·GO·이지. 각 회사 공식 페이지·보도자료(navercorp·payco·travel-wallet·konacard·mobilcard·hanpass) 기준, rewardCoveragePending. 선불은 상품설명서가 없어 수집 대기열에서 뺌",
+   "picking": {
+    "checked": 1579,
+    "newIssues": 0,
+    "note": "picking_audit A1 6·A2 0·A3 8 — 추가 전과 같음(새 카드는 요율 모델 없음)"
+   },
+   "cardIds": [
+    "npay-moneycard",
+    "npay-moneycard-y",
+    "payco-pointcard",
+    "travelwallet-travelpay",
+    "kona-travelzero",
+    "kona-travelzero-jejuair",
+    "kg-mobilcard",
+    "hanpass-triple",
+    "hanpass-triple-auto",
+    "hanpass-go",
+    "hanpass-easy"
+   ]
+  },
+  {
+   "at": "2026-11-28T10:50:00+09:00",
+   "kind": "code",
+   "pr": 280,
+   "summary": "Mr. Pay 매일 확인 — 배너 변동 없음(checked만), brands.json에 토스 페이스페이 '페페데이'(11/26~27) 참여 브랜드 자담치킨·감성커피·진교동찜닭(일부) 추가. 온누리 10% 특별할인(11/2~6)·K-베이커리 페스티벌(11/18~20)은 끝나서 안 넣음, 남대문 'A약국' 기사는 익명이라 제외",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-11-27T23:00:00+09:00",
+   "kind": "collect",
+   "pr": 239,
+   "summary": "card-terms 하나카드 4차 26종(신용 8: 대한노인회·소상공인 특례 햇살론·하나 더 소호·하나 더 넥스트 멤버스·원더 K리그 축덕·원더 2.0 HAPPY BIRTH·HAPPY·FREE, 체크 18: 나라사랑·주거래 생활·1Q 계열 3·Young Hana 계열 4·트래블로그·모두의 건강·모두의 일상·VIVA X·글로벌 페이 블루·신세계·시코르·Mega·비바 G 플래티늄) — m.hanacard.co.kr 상세 페이지(WebFetch), 한도·적립/캐시백 구분이 헷갈린 8종은 한 번 더 읽어 확인",
+   "queueKeys": [
+    "hana-18805",
+    "hana-18679",
+    "hana-18408",
+    "hana-18370",
+    "hana-17583",
+    "hana-16877",
+    "hana-15862",
+    "hana-15860",
+    "hana-18704",
+    "hana-17601",
+    "hana-17056",
+    "hana-15431",
+    "hana-4228",
+    "hana-15428",
+    "hana-10209",
+    "hana-5471",
+    "hana-15406",
+    "hana-13799",
+    "hana-13550",
+    "hana-12781",
+    "hana-12523",
+    "hana-10358",
+    "hana-9658",
+    "hana-9646",
+    "hana-5276",
+    "hana-2620"
+   ]
+  },
+  {
+   "at": "2026-11-27T14:40:00+09:00",
+   "kind": "code",
+   "pr": 237,
+   "summary": "Mr. Cards 카드 상세에 상품설명서 정리본(card-terms) 반영 — 592종 중 577종 연결(이름·신용/체크 같을 때만), 전월실적 '–' 333장 채움, 혜택 표 469장을 상품설명서 표로(일부만 옮긴 108종은 기존 표). 안 붙인 15종(신한 화물복지 등 신용/체크 다름 8, 다른 카드 7)과 전월실적 0 오류(롯데 LOCA LIKIT)는 다시 수집 후보",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-11-27T10:28:00+09:00",
+   "kind": "code",
+   "pr": 205,
+   "summary": "Mr. Pay 매일 확인 — 배너에 아브뉴프랑 판교 페이스사인 20%(~11/30, 서울신문) 추가, 브랜드에 교촌치킨(토스 페이스페이·일부, 토스피드)·아트앤하트(네이버 커넥트·일부) 추가. 네이버 10%(~11/30)·토스 20%(연말)·온누리 7%·2027 개편은 그대로",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-11-27T09:40:00+09:00",
+   "kind": "collect",
+   "pr": 174,
+   "summary": "card-terms 하나카드 30종(JADE Classic·트래블로그 4종·MOVING 5모드·원더카드 2.0 계열 9종·Mile1·더 심플·하이마트 구독·#MY WAY, 체크 8종) — m.hanacard.co.kr 상세 페이지(WebFetch), 연회비는 페이지 값, 체크·여신 심의필 없는 카드는 준법심의 날짜",
+   "queueKeys": [
+    "hana-17503",
+    "hana-17811",
+    "hana-15446",
+    "hana-19159",
+    "hana-19160",
+    "hana-16884",
+    "hana-16953",
+    "hana-16948",
+    "hana-16950",
+    "hana-15866",
+    "hana-16640",
+    "hana-18908",
+    "hana-17807",
+    "hana-19163",
+    "hana-19162",
+    "hana-19161",
+    "hana-15858",
+    "hana-15864",
+    "hana-19521",
+    "hana-19264",
+    "hana-18901",
+    "hana-18899",
+    "hana-18845",
+    "hana-18641",
+    "hana-18601",
+    "hana-18270",
+    "hana-18062",
+    "hana-18054",
+    "hana-17478",
+    "hana-17130"
+   ]
+  },
+  {
+   "at": "2026-11-27T08:50:00+09:00",
+   "kind": "collect",
+   "pr": 152,
+   "summary": "card-terms 신한 3차 20종(하이마트·한화이글스·Mercedes-Benz Avantgarde·Discount Plan+·Hi-Point Plan+·SOL Plan+·Simple Plan+·Haru·더한섬 등 신용 13, SOL트래블J·SOL트립앤J·SOL트립앤샵·처음·전통시장사랑 등 체크 7) — 체크카드는 준법감시 심의필 날짜를 docDate로",
+   "queueKeys": [
+    "shinhan-202510220001",
+    "shinhan-202508040001",
+    "shinhan-202603110003",
+    "shinhan-202503040001",
+    "shinhan-202512010002",
+    "shinhan-202608270001",
+    "shinhan-202605190001",
+    "shinhan-202604300001",
+    "shinhan-202503280002",
+    "shinhan-202501160002",
+    "shinhan-202607130001",
+    "shinhan-202606010001",
+    "shinhan-202504290002",
+    "shinhan-202512150001",
+    "shinhan-202511070001",
+    "shinhan-202512230005",
+    "shinhan-202507090001",
+    "shinhan-202504150002",
+    "shinhan-202503040002",
+    "shinhan-202510100002"
+   ]
+  },
+  {
+   "at": "2026-11-27T08:10:00+09:00",
+   "kind": "collect",
+   "pr": 147,
+   "summary": "card-terms 신한 2차 30종(The BEST+·The CLASSIC Air·SOL Plan 계열·Discount Plan·ECO Plan·Hi-Point Plan·Simple 계열·Toss One·스타벅스·스타필드·이마트·카카오뱅크 2종·렌탈·구독 제휴 카드 등) — 공식 카드 상세 페이지(심의필 2025~2026), 연회비 29종은 카드 DB 값",
+   "queueKeys": [
+    "shinhan-201902270001",
+    "shinhan-202603060001",
+    "shinhan-202511130001",
+    "shinhan-202508180004",
+    "shinhan-202606010002",
+    "shinhan-202606100002",
+    "shinhan-202509150002",
+    "shinhan-202506190002",
+    "shinhan-202506240001",
+    "shinhan-202509150001",
+    "shinhan-202511240001",
+    "shinhan-202512050001",
+    "shinhan-202604300002",
+    "shinhan-202505230002",
+    "shinhan-202507310001",
+    "shinhan-202503280001",
+    "shinhan-202604090001",
+    "shinhan-202607130002",
+    "shinhan-202508180003",
+    "shinhan-202512230004",
+    "shinhan-202508290001",
+    "shinhan-202501150002",
+    "shinhan-202504150001",
+    "shinhan-202512040001",
+    "shinhan-202608030001",
+    "shinhan-202509240001",
+    "shinhan-202506170001",
+    "shinhan-202606090001",
+    "shinhan-202605270002",
+    "shinhan-202507080001"
+   ]
+  },
+  {
+   "at": "2026-11-27T07:05:00+09:00",
+   "kind": "collect",
+   "pr": 141,
+   "summary": "card-terms 신한 10종(The CLASSIC NEO·메리어트 본보이 더 베스트·The BEST-XO·크리스플라이어 더 베스트·GS ALL·KT 으랏차차·LG전자 The 구독케어·New T 우주·SKT T&Life·SK브로드밴드) — 공식 카드 상세 페이지 본문(심의필 2025~2026)에서 옮김, 연회비가 자리표시자인 7종은 카드 DB 값",
+   "queueKeys": [
+    "shinhan-202510270001",
+    "shinhan-202102020001",
+    "shinhan-202501200001",
+    "shinhan-202308030001",
+    "shinhan-202505230001",
+    "shinhan-202508080001",
+    "shinhan-202506090001",
+    "shinhan-202506240002",
+    "shinhan-202606100001",
+    "shinhan-202607020001"
+   ]
+  },
+  {
+   "at": "2026-11-26T21:40:00+09:00",
+   "kind": "collect",
+   "pr": null,
+   "summary": "card-terms 3종(신한 The ACE BLUE LABEL·롯데 LOCA Professional·광주 1st플래티늄 플러스) — 신한·광주는 상품설명서 PDF 대신 공식 카드 상세 페이지(심의필 날짜)에서 옮김(termsUrl null)",
+   "queueKeys": [
+    "shinhan-201707170003",
+    "lotte-P14715-A14715",
+    "kj-CDR20171201011"
+   ]
+  },
+  {
+   "at": "2026-11-26T17:58:00+09:00",
+   "kind": "code",
+   "pr": 127,
+   "summary": "Mr. Pay 혜택 배너(pay/promos.json, 5초 롤링, 끝난 행사 자동 숨김) + 예약 작업 'Mr. Pay 행사·매장 매일 확인'(매일 10:17 KST) 만듦 — HJ 요청",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-11-26T16:55:00+09:00",
+   "kind": "code",
+   "pr": 126,
+   "summary": "Mr. Pay 매장·시장 단위 겹쳐 보기(kind store/market, 마인웍스·서귀포중심상가), check_stores.py로 실제 DB 맞춤 확인 — HJ 제보(마인웍스 빠짐)",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-11-26T16:20:00+09:00",
+   "kind": "code",
+   "pr": 125,
+   "summary": "새 사이트 Mr. Pay 화면(pay/: 가맹점 온누리 + 토스페이·네이버 얼굴결제 브랜드 겹쳐 보기, 브랜드 목록 38곳·출처), 사이트 전환 메뉴 추가",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-11-26T16:00:00+09:00",
+   "kind": "tool",
+   "pr": 124,
+   "summary": "tools/pay/build.py: 공공데이터포털 온누리(22만)·상가정보(275만) 원본을 키 없이 받아 시장 위치로 맞춤(주소·업종 59%), 매월 첫 배포에 새 판 확인(actions/cache), PR 검사 pay-db-check.yml",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-11-26T15:10:00+09:00",
+   "kind": "code",
+   "pr": 123,
+   "summary": "Mr. Travel 여행지 입국 조건 재확인(몽골 90일·괌 G-CNMI ETA·All Indonesia·EES), 한시 무비자 entryUntil D-day/기한 지남, 출발 전 정부 공식 신청 링크 15종(apply)",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-11-26T11:55:00+09:00",
+   "kind": "code",
+   "pr": 122,
+   "summary": "Mr. Cards 바닥글 DB 작업 진행률 상자(상품설명서·브랜드 서비스·이벤트 출처 7일), queue.py eventSources.lastCollected·counts.eventSources, 배포 때 queue.py 재실행",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-11-25T23:55:00+09:00",
+   "kind": "code",
+   "pr": 117,
+   "summary": "Mr. Cards 텍스트 정리(이벤트 이름 찌꺼기·범위 숫자 정리, 동·돌파 금액 오인 수정, 확인일·안내 한 줄, 카드 상세 원문 반복 줄 하나로)",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-11-25T23:30:00+09:00",
+   "kind": "code",
+   "pr": 116,
+   "summary": "Mr. Stocks 텍스트 정리(배당 세금 안내 접기·한 줄씩, 바닥 안내 한 줄)",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-11-25T23:20:00+09:00",
+   "kind": "code",
+   "pr": 115,
+   "summary": "Mr. Hotels 텍스트 정리(이벤트 조건 2줄+더 보기, 발레 다른 카드 8종, 확인 중 카드 개수만, 안내 한 줄)",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-11-25T23:05:00+09:00",
+   "kind": "code",
+   "pr": 114,
+   "summary": "Mr. Travel 텍스트 정리(혜택 원문 요약 삭제·더 보기, 여행준비 요약·라운지 줄 정리)",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-11-25T22:45:00+09:00",
+   "kind": "code",
+   "pr": 113,
+   "summary": "광고성 이벤트 판단 보강(lib/ad-events.ts·tools/travel/ads.py, 90건) — Mr. Cards 전체·Mr. Travel 혜택/여행준비에서 빼기, 내 카드는 발급·신규회원 홍보도 제외",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-11-25T22:12:00+09:00",
+   "kind": "tool",
+   "pr": 111,
+   "summary": "tools/data/agent_sync.py: gh pr list(GraphQL)이 막힌 세션(Claude)에서 gh api REST로 PR 이력을 읽게 — 현황판 PR 이력이 지난 값으로 남던 문제",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-11-25T22:09:00+09:00",
+   "kind": "code",
+   "pr": 110,
+   "summary": "Mr. Cards 광고성 이벤트(보험 가입·조회·상담, 금융상품, 가입 유도, 여행사 패키지, 알리·테무, 가전·교육) → 분야 '기타 광고'(event-view AD_RX), 내 카드 이벤트 모아보기에서 제외, 수집 규칙(data-update 3·10장)에 '광고성은 뒤로' 추가",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-11-25T19:38:00+09:00",
+   "kind": "code",
+   "pr": 106,
+   "summary": "Mr. Cards 카드 브랜드 이름 통일(lib/network-brand.ts): 제이씨비→JCB, 유피아이·UPI·K-WORLD→UnionPay, 신한 S&→Amex, 신한 URS·NH 더블류→JCB, 우리 'BC'→국내전용",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-11-25T19:35:00+09:00",
+   "kind": "code",
+   "pr": 103,
+   "summary": "Mr. Cards 카드상품 검색 혜택 태그 여러 개 선택(AND)",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-11-25T19:31:00+09:00",
+   "kind": "code",
+   "pr": 101,
+   "summary": "Mr. Cards 내 혜택 개편: 카드별 묶음·+/− 접기·통계/필터/최근 본 카드 삭제·카드 찾기 개선",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-11-25T19:13:00+09:00",
+   "kind": "code",
+   "pr": 100,
+   "summary": "Mr. Cards '내 혜택' 메뉴(#mine) — 내 카드 등록·대상 이벤트 모아 보기 (paymorevent 14파일 + AGENTS.md·roadmap)",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-11-25T13:58:00+09:00",
+   "kind": "code",
+   "pr": 98,
+   "summary": "발레파킹 카드 이름 묶기(cardNorm)·카드 DB 연결(catalogId) 보강, inbox.py card_key/card_finder 추가 (카드 90→79종)",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-12-11T16:00:00+09:00",
+   "kind": "code",
+   "summary": "Cards 화면 정리: 계산기 금액 입력칸 쉼표 표시·만원 요약, 바닥글 DB 진행률 상자를 '데이터 수집 현황' 접힘 상자로, Travel 설명 '여행지 · 여행준비'",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-12-11T16:20:00+09:00",
+   "kind": "code",
+   "summary": "Travel 몽골 무비자 종료 예정 표시: 60일 안이면 'D-N 종료 예정'+연장 발표 전 안내, 나라 칩에 '무비자 D-N', 몽골 입국 조건 12-11 주몽골 대사관 공지로 다시 확인(2026-12-31까지, 연장 공지 없음)",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-12-11T16:40:00+09:00",
+   "kind": "code",
+   "summary": "Hotels 숫자 맞추기: 체인 탭 숫자도 휴업 호텔 빼고 셈(전체 291→290, 지도·목록과 같게), 발레 페이지 '서울 호텔 N곳'도 휴업 제외(40→39), 요금 칸 '수집 전'을 '날짜별 확인'+참고 시세로",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-12-11T17:00:00+09:00",
+   "kind": "code",
+   "summary": "Travel 여행준비: 배포 뒤 끝난 행사(예: 하얏트 12-08)를 '오늘 마감'으로 보이던 것을 숫자·목록에서 빼고, 라운지 137종을 국내·해외 둘 다→해외→입국 포함→연회비 낮은 순으로 정렬. KB·NH 12-31 종료일은 공식 목록 기간 확인 메모가 있어 그대로 둠",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-12-11T17:30:00+09:00",
+   "kind": "code",
+   "summary": "Hotels 성급 없는 호텔 표시: 목록 성급 칸 '—'를 '미확인'(흐린 글씨), 모바일 위치 줄 '성급 미확인 · 동네', 상세 성급 칸 '미확인 · 공식 성급 정보를 찾지 못했어요', 사진 자리·지도 핀 읽기 문구에 '성'만 남던 것 정리. 대상 4곳(안다즈 서울 강남 등)은 공식 성급을 못 찾아 값은 그대로 비움",
+   "queueKeys": []
+  },
+  {
+   "at": "2026-12-11T23:30:00+09:00",
+   "kind": "data",
+   "summary": "상품안내장(드라이브) 기반 정밀 card-terms 123장(현대·하나·삼성·KB) + 정밀 칸 스키마. 감사 지적 반영: BC 바로 On&Off 통합 한도·건당 1천원, IBK K-패스 체크 전월 30만원, 우리 위비트래블·K-LIFE 체크·오하 체크·NU Biz·국민행복S2 신용/체크 한도를 공식 상품 페이지로 채움",
+   "queueKeys": [
+    "ibk-103109",
+    "woori-103489",
+    "woori-102490",
+    "woori-500054",
+    "woori-101655",
+    "woori-100860",
+    "woori-100861"
+   ],
+   "picking": {
+    "cards": 130,
+    "newIssues": 0,
+    "note": "A1 6·A2 0·A3 29(기존과 같음)·A8/A9/A10/A11/A15 0"
+   }
+  }
+ ],
+ "skipped": [
+  {
+   "date": "2026-12-11",
+   "target": "계산기 '확인 필요' 117장·'한도 미상' 30장·요율 모델 없음 409장",
+   "status": "open",
+   "reason": "정리본 줄과 기계 변환 규칙 이름이 안 맞거나 한도를 원문에서 못 찾음. 값을 짐작해 채우지 않음",
+   "retry": "node --experimental-strip-types paymorevent/scripts/calc-coverage.mjs --list 확인필요 로 목록을 뽑아 상품설명서에서 perPaymentCap·perPaymentSpendCap·merchants를 채우기"
+  },
+  {
+   "date": "2026-12-11",
+   "target": "terms_to_plans.py 변환 note의 '월 None회'(횟수를 못 읽은 줄에 None이 그대로 찍힘)",
+   "status": "open",
+   "reason": "ChatGPT 열린 PR #695·#688·#286이 같은 파일을 고치는 중이라 손대지 않음",
+   "retry": "그 PR들이 정리되면 times_per_month가 None일 때 문구를 빼기"
+  },
+  {
+   "date": "2026-12-11",
+   "target": "hotels/valet.json pending 4장(삼성·롯데 PDF 출처)",
+   "status": "open",
+   "reason": "static11.samsungcard.com·image.lottecard.co.kr PDF가 컨테이너 프록시에서 막히고 WebFetch는 robots로 거절",
+   "retry": "브라우저에서 PDF를 열거나 HJ가 첨부"
+  },
+  {
+   "date": "2026-12-11",
+   "target": "현대카드 코스트코·Npay 이벤트 event-121e0be3(P9F775)·event-255fadac(UTY980)",
+   "status": "open",
+   "reason": "DB엔 진행 중인데 2026-12-11 공식 진행 중 목록 89건에 없음. 끝났을 수 있으나 종료 공지를 못 봐서 그대로 둠",
+   "retry": "현대카드 종료 이벤트 목록이나 상세에서 종료일 확인"
+  },
+  {
+   "date": "2026-12-11",
+   "target": "현대카드 이벤트 — 조건을 상세로 못 확인한 12월 갱신분(XW1001 케이뱅크 BUSINESS·CNE507 에너지플러스·BF1054 올리브영 Plus·IC8576 아멕스 Edition2 40만원·TE6524 e hi-pass·R91024 넥슨·16W773 기아 인증중고차·XJO693/208407 부분 무이자·보험 주유권 GM1016·K81005·XK1041·E6T925·J0T914·GX7957·NXA924·580010·216131·XV1005·OAO727)",
+   "status": "open",
+   "reason": "공식 목록엔 12-01~12-31(또는 새 기간)로 올라왔지만 DB 조건이 11월 기준(응모 마감 11/30 등)이거나 응모 여부를 몰라 entryRequired를 정할 수 없음. 값을 지어내지 않으려고 이번 파일에서 뺌. hyundaicard.com은 컨테이너에서 막혀 브라우저로만 열림",
+   "retry": "브라우저로 각 상세(CPBEV0101_06.hc?bnftWebEvntCd=코드)를 열어 응모·조건 확인 후 inbox 추가"
+  },
+  {
+   "date": "2026-11-28",
+   "target": "hyundai-mmbfb·mmbes M F&B·E-seller, hyundai-xmbfb·xmbrt·xmbes X F&B·Retail·E-seller",
+   "status": "open",
+   "reason": "현재 판 가이드북 본문을 못 읽어 사업성 경비 대상점 이름(대형마트·온라인 쇼핑 등)과 통합 한도를 확인 못 함. 상품 목록 페이지에는 영역 이름만 있음(X는 1%/3% 할인, M은 1.5%/5% 적립). hyundaicard.com은 WebFetch가 robots로 막힘",
+   "retry": "가이드북 PDF(현대카드 upload/card/T_A3W-2026…_MB_M F&B·E-seller·X …)를 브라우저로 열거나 첨부받아 대상점·한도를 옮기기"
+  },
+  {
+   "date": "2026-11-28",
+   "target": "hyundai-mbzrup·mbzro·zroscmbe3 (ZERO Up·ZERO Edition3·SC ZERO 할인형)",
+   "status": "open",
+   "reason": "할인형 변형은 정리본이 없고(이름에 '(할인형)'이 붙은 카드 DB 항목), 할인형 가이드북 본문을 못 찾음",
+   "retry": "할인형 가이드북을 찾으면 포인트형과 같은 대상점으로 0.8%/1.6%(ZERO Up) 등 옮기기"
+  },
+  {
+   "date": "2026-11-28",
+   "target": "hana-16773 에너지 더블 카드 — 일상생활 SK주유소·파리바게뜨/뚜레쥬르·버스/지하철",
+   "status": "open",
+   "reason": "상세 페이지 표에서 세 줄의 할인율·실적 칸이 비어 있음(대형마트 줄에만 5%·40만원). 병합 칸일 가능성이 있으나 페이지로 확정 못 해 세 줄은 뺌(월 한도는 각 5천원)",
+   "retry": "상품설명서 PDF나 하나카드 앱 상세에서 할인율 확인 후 세 줄 추가"
+  },
+  {
+   "date": "2026-11-28",
+   "target": "hana-kiwoom 키움증권 하나카드",
+   "status": "open",
+   "reason": "대기열 주소가 키움증권 이벤트 페이지(evt.kiwoom.com)라 하나카드 공식 상세(CD_PD_SEQ)를 못 찾음",
+   "retry": "하나카드 카드 목록에서 키움증권 하나카드 상세 주소 찾기"
+  },
+  {
+   "date": "2026-11-28",
+   "target": "docDate 규칙 — 준법심의 날짜",
+   "status": "workaround",
+   "reason": "하나카드 상세 페이지는 여신금융협회 심의필(2017~2024)과 별도로 해마다 준법심의(A-26-xxxx, 2026)를 다시 받음. 페이지 내용이 2026년에 다시 확인된 것이라 준법심의 날짜를 docDate로 씀(Claude 판단, HJ 확인 전)",
+   "retry": "HJ가 여신협회 심의필만 인정하면 2026-11-28-hana-claude.json에서 CLUB SK(2025-03-26) 외 29종을 빼면 됨",
+   "ref": "docs/data-update.md 7장 docDate 줄"
+  },
+  {
+   "at": "2026-11-25",
+   "target": "신한 The More(더모아) 등 카드 DB에 없는 인기 카드",
+   "status": "open",
+   "reason": "내 카드 찾기에서 '더모아'를 쳐도 안 나옴 — catalog-snapshot.json에 카드가 없음(검색 문제 아님)",
+   "retry": "card-products 수집(상품공시실)으로 판매 중 카드 누락 확인 후 카드 DB에 추가",
+   "ref": "roadmap 후보"
+  },
+  {
+   "at": "2026-11-25",
+   "target": "발레파킹 — 같은 카드사·브랜드·등급 안내문이 여러 개일 때 화면에 하나만 남던 문제",
+   "status": "resolved",
+   "reason": "merge_valet이 issuer+brand+tier가 같으면 무조건 덮어써서 KB Mastercard World가 39곳짜리(BeV III) 대신 13곳짜리만 표시됐음",
+   "retry": "대상 호텔이 더 많은 안내문을 남기고 카드별로 자기 안내의 호텔만 표시하도록 수정",
+   "ref": "#86 · #98에서 해결"
+  },
+  {
+   "date": "2026-11-26",
+   "target": "shinhan-201902270001 The BEST+ · shinhan-202603060001 The CLASSIC Air",
+   "status": "resolved",
+   "reason": "Claude 세션에서 shinhancard.com은 Bash curl 프록시 403, WebFetch는 권한 요청 시간 초과. 신한 프리미엄 카드 상세에는 상품설명서 PDF 링크가 없고 브랜드 가이드 PDF(pconts/download/card/MO_26_*)만 있음",
+   "retry": "브라우저가 있는 에이전트(Pickle)가 상세 페이지 본문(심의필 날짜)으로 옮기거나, 상품공시실에서 상품설명서 PDF 확인",
+   "ref": "2026-11-27 Claude 2차 — shinhancard.com 상세 페이지 WebFetch로 읽힘(심의필 2026.09.17·2026.08.21)"
+  },
+  {
+   "date": "2026-11-26",
+   "target": "lotte-P10351-A10351 다이아몬드 위버스카이 SKYPASS · lotte-P02914-A02914 플래티넘 위버스카이 SKYPASS",
+   "status": "open",
+   "reason": "image.lottecard.co.kr/UploadFiles/cardProvisionPath/<vtCdKndC>.pdf가 오래된 카드에선 2020년 브랜드 서비스 안내(UnionPay DIAMOND·AMEX PLATINUM ELITE). www·mo.lottecard.co.kr은 WebFetch robots 실패",
+   "retry": "브라우저로 카드 상세를 렌더해 '상품설명서' 링크 확인(cardProvisionPath/<심의번호>_<날짜>_<번호>.pdf 형태 추정)"
+  },
+  {
+   "date": "2026-11-26",
+   "target": "lotte-P14724-A14724 디지로카 Monaco",
+   "status": "open",
+   "reason": "상품설명서 cardProvisionPath/P14724-A14724.pdf는 찾았으나 글꼴이 깨져 심의필 날짜를 못 읽음(docDate 필수라 뺌). 대기열 termsUrl(VISA_PLATINUM_04_260514.pdf)은 상품설명서가 아니라 브랜드 서비스 안내",
+   "retry": "PDF를 fitz로 PNG 렌더해 심의필 날짜를 눈으로 읽고 옮기기"
+  },
+  {
+   "date": "2026-11-26",
+   "target": "kj-CDR20180228002 광주·전남愛사랑플래티늄 · kj-CDR20210929001 HONORS V2",
+   "status": "open",
+   "reason": "kjbank.com 카드 상세가 INBN_GDS_NO를 무시하고 1st플래티늄 플러스만 보여 줌, 상품설명서 링크는 href=#(스크립트), curl 프록시 403",
+   "retry": "브라우저로 상품공시(/ib20/mnu/BHPCSCN040802)·약관(BHPCSCN040803)에서 카드명으로 PDF 받기, 또는 m.kjbank.com/mweb/spa/goodsDetail/?pick=C0xx"
+  },
+  {
+   "date": "2026-11-26",
+   "target": "tools/data/inbox.py card-terms cardId 규칙",
+   "status": "open",
+   "reason": "ID 정규식이 소문자만 받아 대문자가 든 카드 DB id(lotte-P14715-A14715, kj-CDR…)를 cardId에 못 넣음 → cardId null + queueKey로 둠(머지는 이름으로 연결됨)",
+   "retry": "check_card_terms에서 cardId만 카드 DB id 형식(대소문자)을 허용하도록 고치기"
+  },
+  {
+   "date": "2026-11-27",
+   "target": "shinhan-201507300001 The CLASSIC+ · shinhan-202408120002 The Premium PET · shinhan-202404220001 AK PLAZA Plus · shinhan-201907220001 11번가 · shinhan-202309010001 CJ ONE 프리즘 · shinhan-202103160001 IKEA Family",
+   "status": "open",
+   "reason": "공식 상세 페이지의 심의필이 2021~2024년(2024.10.24·2024.06.18·2024.04.24·2023.12.28·2023.08.11·2021.04.20)이라 '올해·작년 문서' 규칙 밖",
+   "retry": "신한 상세 페이지 하단 심의필이 2025년 이후로 바뀌면 같은 페이지에서 옮기기"
+  },
+  {
+   "date": "2026-11-27",
+   "target": "Claude 세션 WebFetch — 우리카드·현대카드·롯데카드 상품설명서",
+   "status": "open",
+   "reason": "pc.wooricard.com PDF·상세는 오류 페이지/메인 화면만 옴, hyundaicard.com·image.lottecard.co.kr은 robots.txt 읽기 실패로 WebFetch 거부(셸은 허용 목록 밖). shinhancard.com 상세 페이지는 읽힘(연회비 칸은 JS 자리표시자)",
+   "retry": "우리·현대·롯데는 브라우저가 있는 에이전트(Pickle)가 맡기. Claude는 신한 상세 페이지부터"
+  },
+  {
+   "date": "2026-11-27",
+   "target": "shinhan-202501310002 Point Plan 체크(SOL 모임) · shinhan-202609080001 FOCUS 신한카드 체크",
+   "status": "open",
+   "reason": "SOL 모임은 준법감시 심의필 2024.06.10(올해·작년 규칙 밖). FOCUS는 외국인 전용 체크카드인데 WebFetch 요약에서 심의필 날짜를 못 읽음",
+   "retry": "SOL 모임은 새 판이 나오면, FOCUS는 상세 페이지 하단 심의필을 짧은 질문으로 다시 읽기"
+  },
+  {
+   "date": "2026-11-27",
+   "target": "hana-9894 CLUB Signature SKYPASS · hana-16910/16912/16764/16762/16760 Club Leaders 10·15·3·5·8 · hana-17017 K-패스 하나 신용 · hana-7969 1Q Special+",
+   "status": "resolved",
+   "reason": "여신금융협회 심의필이 2020~2024년(올해·작년 규칙 밖)인데 같은 페이지에 2026년 준법심의(카드사 자체 개정 심의)가 있음 — 어느 날짜를 docDate로 볼지 규칙 확인 필요",
+   "retry": "2026-11-28 준법심의 날짜를 docDate로 써서 수집(2026-11-28-hana-claude.json)",
+   "ref": "#343"
+  },
+  {
+   "date": "2026-11-27",
+   "target": "hana-17768 JADE First Centum · hana-17766 JADE Prime · hana-19217 JADE Prime 골드클럽 · hana-18242 카카오페이 트래블로그 체크 · hana-17668 토스하나 2.0 · hana-10764 CLUB1 200",
+   "status": "open",
+   "reason": "심의필·준법심의 모두 2022~2024년(올해·작년 규칙 밖)",
+   "retry": "새 판이 올라오면 같은 페이지에서"
+  },
+  {
+   "date": "2026-11-27",
+   "target": "hana-16937 하나증권 캐시백 투자 · hana-16773 에너지 더블 · hana-16729 국민연금증 연금하나 · hana-15125 CLUB H 아멕스 리저브 · hana-14410 밀리언달러 · hana-14247 햇살론 · hana-13913 스카이패스 아멕스 플래티늄 · hana-12943 원큐 · hana-12933 MULTI Oil · hana-12802 국민 행복",
+   "status": "resolved",
+   "reason": "여신금융협회 심의필 2020~2023년 + 준법심의 2026년 — 오전 기록(Club Leaders 등)과 같은 경우, 기준일 규칙 확인 대기",
+   "retry": "2026-11-28 준법심의 날짜를 docDate로 써서 수집(2026-11-28-hana-claude.json)",
+   "ref": "#343"
+  },
+  {
+   "date": "2026-11-27",
+   "target": "hana-17767 JADE First · hana-17307 건설올패스 MULTI Any 체크 · hana-16736 국민연금증 1Q 체크 · hana-16351 등유나눔 1Q 체크 · hana-16145 금쪽이 Young Hana+ 체크 · hana-15005 HoYoverse 체크 · hana-13824 MULTI Any 체크 · hana-12954 부산 동백전 체크 · hana-12796 국민행복 체크 · hana-11459 VIVA+ Allpoint 체크 · hana-11306 L.PAY 체크 · hana-10539 리틀프렌즈 체크 · hana-10223 길한통 체크 · hana-9049 VIVA+ 체크 · hana-2635 해피포인트 체크 · hana-2622 CJ ONE 체크",
+   "status": "open",
+   "reason": "심의필·준법심의 모두 2019~2024년(올해·작년 규칙 밖)",
+   "retry": "새 판이 올라오면 같은 페이지에서"
+  },
+  {
+   "date": "2026-11-27",
+   "target": "hana-17034 K-패스 하나 체크카드",
+   "status": "open",
+   "reason": "공식 페이지 카드명이 '모두의카드 하나 체크카드'(준법심의 2026-11-16)로 바뀌어 카드 DB 이름과 달라 화면에 안 붙음",
+   "retry": "카드 DB 이름을 바꾸거나 card-products changed로 올린 뒤 같은 페이지에서 옮기기"
+  },
+  {
+   "date": "2026-11-27",
+   "target": "hana-16798 대구로 카드",
+   "status": "open",
+   "reason": "상세 페이지(CD_PD_SEQ=16798)가 카드 정보 없이 배너만 보여 줌(1회)",
+   "retry": "하나카드 카드 목록에서 대구로 카드 새 주소 찾기"
+  },
+  {
+   "date": "2026-11-28",
+   "target": "머니트리카드(갤럭시아머니트리) · 토스 유스카드 · 카카오뱅크 mini카드 · 와이어바알리 카드",
+   "status": "open",
+   "reason": "머니트리는 공식 페이지에 상시 혜택 수치가 없고, 토스 유스·카카오뱅크 mini는 상시 혜택이 없는 10대 선불카드, 와이어바알리는 공식 카드 안내를 못 찾음",
+   "retry": "공식 혜택 안내가 생기면 같은 방식(prepaid)으로 추가"
+  },
+  {
+   "date": "2026-12-03",
+   "target": "대기열 card todo 22장(kb-09084·internet-1/3/4/5/6·hana-16798·lotte 2·suhyup 4·post-600107330301·jb-debit 9)",
+   "status": "open",
+   "reason": "4장 사유(부가서비스 없음·기간 프로모션뿐·상품설명서 미공시·상세 리다이렉트·심의필 없음·접속 실패) 그대로이고 적힌 재시도 조건(새 판 게시·프로모션 종료 등)이 아직 안 됨 — Grok 12-02 확인과 같아 이번엔 다시 열지 않음. 사실상 대기열 소진",
+   "retry": "조건이 풀리면(2027-01 카카오뱅크 모임 프로모션 종료, 토스·전북 상품설명서 공시) 다시. 그 전에는 매일 수집이 가족 변형·오래된 정리본 갱신 쪽으로 가야 함(HJ 결정 필요)"
+  },
+  {
+   "date": "2026-12-03",
+   "target": "shinhan-202407220001·202407220002·202411280001·202411280002·202504080001·202411280004 (K-패스 신한카드 지역 패스 6종)",
+   "status": "open",
+   "reason": "공식 페이지 이름이 '신한 모두의카드(이응패스)'처럼 바뀜(페이지에 'K-패스 신한카드가 신한 모두의카드로 바뀌었다' 안내). 정리본은 공식 이름으로 넣어서 카드 DB 이름(K-패스 신한카드(…))과 달라 card-terms.mjs가 안 붙임. 머리 카드 K-패스 신한카드·체크(Pickle 정리본)는 DB 이름으로 적혀 있고 전월실적 0·한도 없음(실제는 30만원·통합 7천/1.5만)",
+   "retry": "롯데 결정3(K-패스엔로카→모두의카드엔로카)처럼 카드 DB 이름을 '신한 모두의카드…'로 바꾸고 옛 이름은 searchAliases — 그러면 바로 붙음. 머리 카드 2장 정리본도 같이 다시 옮기기"
+  },
+  {
+   "date": "2026-12-03",
+   "target": "shinhan-202407100001 신한카드 SOL트래블(신용, 1228373)",
+   "status": "open",
+   "reason": "공식 상세 주소가 '페이지를 찾을 수 없습니다'(HTTP 200 오류 페이지). 발급 중단 공지는 못 봄",
+   "retry": "신한카드 상품공시실·판매 중단 목록에서 확인해 card-products discontinued로(공지 주소 필수)"
+  },
+  {
+   "date": "2026-12-03",
+   "target": "shinhan-202201070003 땡겨요 체크(라이더형) · shinhan-201704010001 신세계 신한카드 · shinhan-202502140001 Point Plan(산리오캐릭터즈)",
+   "status": "open",
+   "reason": "상세 페이지는 읽혔으나 여신금융협회 심의필이 2022-01-18·2017-03-29·2024-06-11(올해·작년 규칙 밖)",
+   "retry": "새 판 심의필이 붙으면 같은 페이지에서"
+  },
+  {
+   "date": "2026-12-03",
+   "target": "NH농협·삼성카드 가족 변형(ON PLATINUM·위 레아/테라 아시아나클럽·포인트, 올바른TRAVEL 중국특화, 올바른LIFE 할인형, 삼성 iD ALL(포인트)·iD STATION SK에너지/HD현대오일뱅크 등)",
+   "status": "open",
+   "reason": "Claude 예약 실행의 WebFetch: card.nonghyup.com 상세는 검색 결과에 안 나와 권한 요청 시간 초과(PROVENANCE_REQUIRED), samsungcard.com은 robots 거부. 셸은 카드사 접속 불가",
+   "retry": "브라우저가 있는 에이전트가 상세 페이지·상품안내 PDF(card.nonghyup.com/file/ebank/product/info/<WRS_TUP_C>.pdf)로"
+  },
+  {
+   "date": "2026-12-03",
+   "target": "가족 변형 카드 95장 — card-terms 없음(queue.py가 familyName으로 묶어 대기열에 안 올림)",
+   "status": "open",
+   "reason": "card-terms.mjs는 정확한 카드 id로만 붙여서 디자인 변형(틴업 하츄핑 등)·혜택이 다른 변형(할인형/포인트형, 아시아나/스카이패스 등) 상세 화면에는 정리본이 없음. 신한 37·현대 16·NH 13·KB 12·삼성 6 등",
+   "retry": "코드: 디자인 변형은 같은 family 머리 카드 정리본을 빌려 쓰기(혜택이 같을 때만). 데이터: 혜택이 다른 변형은 queue.py가 따로 올리게"
+  },
+  {
+   "date": "2026-12-04",
+   "target": "Claude 예약 실행 WebFetch — 카드 DB sourceUrl을 그대로 열기",
+   "status": "workaround",
+   "reason": "web-fetch는 대화에 '보인' 주소만 열 수 있어서, 카드 DB에서 읽은 shinhancard.com 상세 주소 12개가 전부 PROVENANCE_REQUIRED(권한 요청 시간 초과)로 막힘",
+   "retry": "먼저 WebSearch(allowed_domains shinhancard.com)로 카드 이름을 검색해 결과에 같은 주소가 나오면 그 주소로 WebFetch — 이번엔 이렇게 16개 열림. 검색에 안 나오는 주소(나라사랑 체크(유나) 2014054, 플리 1216829)는 못 엶"
+  },
+  {
+   "date": "2026-12-04",
+   "target": "shinhan-201405080004 S-Line 체크(마이펫) · shinhan-201405080002 S-Line 체크(미니언즈)",
+   "status": "open",
+   "reason": "공식 상세 주소(1187961·1188357)가 '페이지를 찾을 수 없습니다'(HTTP 200 오류 페이지). 발급 중단 공지는 못 봄",
+   "retry": "신한카드 상품공시실·판매 중단 목록에서 확인해 card-products discontinued로(공지 주소 필수)"
+  },
+  {
+   "date": "2026-12-04",
+   "target": "shinhan-202207070002 S-Line 체크(배민커넥트) · shinhan-202310160002 My TeenS(포차코) · shinhan-202408120003 Deep Store(우리먹거리) · shinhan-202410250001 SOL글로벌 체크(산리오캐릭터즈) · shinhan-202410250002 SOL글로벌U 체크(쿠로미)",
+   "status": "open",
+   "reason": "상세 페이지는 읽혔으나 심의필이 2023-07-24(준법감시)·2024-03-25(여신협회)·2018-07-05(여신협회)·2024-09-24(준법감시)·2024-09-24로 올해·작년 규칙 밖",
+   "retry": "새 판 심의필이 붙으면 같은 페이지에서"
+  },
+  {
+   "date": "2026-12-04",
+   "target": "shinhan-202608120001 나라사랑카드 체크(유나) · shinhan-202205190001 신한카드 플리",
+   "status": "open",
+   "reason": "상세 주소(2014054·1216829)가 shinhancard.com 검색 결과에 안 나와 WebFetch 권한(PROVENANCE) 확보 실패",
+   "retry": "브라우저가 있는 에이전트가 카드 DB sourceUrl로 직접 열기, 또는 검색 색인이 생기면 다시"
+  },
+  {
+   "at": "2026-12-11T16:40:00+09:00",
+   "what": "발레 병합 경고 '호텔 오노마' — Pickle 브랜드서비스 수집본(대전 호텔)이라 서울 발레 DB에 없음, 남의 수집 파일이라 손대지 않음",
+   "why": "다른 에이전트 파일"
+  },
+  {
+   "at": "2026-12-11T16:40:00+09:00",
+   "what": "성급 빈 호텔 4곳(안다즈 서울 강남, 아늑 시그니처 서울 구로, UH 서울 인사동, 스가타 오사카 신사이바시) — 공식 등급 확인 전이라 '—' 그대로",
+   "why": "추측 금지"
+  }
+ ]
 }

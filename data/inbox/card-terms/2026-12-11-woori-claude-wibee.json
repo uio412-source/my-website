@@ -1,0 +1,260 @@
+{
+ "type": "card-terms",
+ "issuer": "우리카드",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "woori-103489",
+   "queueKey": "woori-103489",
+   "name": "위비트래블 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103489",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/12/12/3acfde70-fa11-45e7-8e61-04b472c70fec.pdf",
+   "docDate": "2026-08-27",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 국내 가맹점 이용실적(1일~말일)",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "국세·지방세·공공요금(공과금: 4대보험·전기·우편·도시가스·상하수도·과태료·여권발급 등)",
+    "대학(대학원) 등록금",
+    "상품권·기프트카드·선불카드 구매 및 충전",
+    "교통카드(모바일 포함) 구매 및 충전",
+    "고속버스(차내 단말기·고속버스 앱 결제)",
+    "정부지원금(보육료·유치원 보조비·바우처)",
+    "아파트 관리비(임대료)",
+    "각종 수수료·이자",
+    "매출취소금액",
+    "당사 이벤트 혜택을 받은 매출(이벤트별 상이)"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "해외",
+     "label": "해외",
+     "place": "해외 온·오프라인 가맹점",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 2000
+      },
+      {
+       "spend": 500000,
+       "cap": 4000
+      },
+      {
+       "spend": 700000,
+       "cap": 6000
+      }
+     ],
+     "shared": "통합 월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      }
+     ],
+     "perPaymentCap": 1000,
+     "conditions": [
+      "우리카드 전산상 해외 가맹점 매출만",
+      "해외 캐시백은 결제일에 일괄 입금"
+     ]
+    },
+    {
+     "group": "쇼핑",
+     "label": "쇼핑",
+     "place": "우리WON페이, 네이버페이(온라인) / 쿠팡, 무신사, 29CM(공식 앱·홈페이지 온라인), 올리브영(오프라인)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 2000
+      },
+      {
+       "spend": 500000,
+       "cap": 4000
+      },
+      {
+       "spend": 700000,
+       "cap": 6000
+      }
+     ],
+     "shared": "통합 월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      }
+     ],
+     "perPaymentCap": 1000,
+     "conditions": [
+      "오프라인 결제 제외",
+      "간편결제와 다른 서비스가 겹치면 간편결제로 적용",
+      "쿠팡 멤버십 정기결제 제외",
+      "올리브영 백화점·대형마트 등 임대매장 제외",
+      "우리WON페이·네이버페이 승인 매출 제외"
+     ]
+    },
+    {
+     "group": "푸드",
+     "label": "푸드",
+     "place": "스타벅스 사이렌오더 / 배달의민족, 쿠팡이츠, 컬리(공식 앱·홈페이지)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 3000
+      },
+      {
+       "spend": 500000,
+       "cap": 6000
+      },
+      {
+       "spend": 700000,
+       "cap": 9000
+      }
+     ],
+     "shared": "통합 월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      }
+     ],
+     "perPaymentCap": 1000,
+     "conditions": [
+      "스타벅스카드 구매·충전, 임대매장 제외",
+      "우리WON페이·네이버페이 승인 매출 제외",
+      "컬리 멤버십 정기결제 제외"
+     ]
+    },
+    {
+     "group": "일상",
+     "label": "일상",
+     "place": "시내버스, 지하철 / SKT, KT, LG U+ 휴대전화 요금 자동납부",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 3000
+      },
+      {
+       "spend": 500000,
+       "cap": 6000
+      },
+      {
+       "spend": 700000,
+       "cap": 9000
+      }
+     ],
+     "shared": "통합 월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      }
+     ],
+     "perPaymentCap": 1000,
+     "conditions": [
+      "고속·시외·공항버스, 공항철도 직통 제외",
+      "우리WON페이·네이버페이 승인 매출 제외",
+      "결합상품·알뜰폰 제외"
+     ]
+    },
+    {
+     "group": "수수료",
+     "label": "해외 이용 수수료",
+     "place": "해외 가맹점·해외 ATM",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "해외 가맹점 이용 수수료 면제"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "file": "우리카드 상품 페이지 cdPrdCd=103489 혜택 탭 (2026-12-11 확인, 준법 심의필 2026-A02435)",
+     "docDate": "2026-08-27"
+    }
+   ],
+   "unverified": [
+    "spendExclusions는 이전 정리본 값(이용안내 탭 미확인)"
+   ]
+  }
+ ]
+}
