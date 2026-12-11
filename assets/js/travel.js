@@ -236,6 +236,12 @@
   // 1 항공권 → 2 호텔 → 3 이동수단 → 4 면세점 → 5 라운지 순서로, 각 칸은 카드사 이벤트 + 카드/공식 사이트
   async function prepPage() {
     const d = await MS.getJSON('prep.json');
+    // prep.json은 배포 때 만들어져 그 뒤 끝난 행사가 남을 수 있음 → 오늘 기준으로 지난 것은 숫자·목록에서 모두 뺌('오늘 마감'으로 잘못 보이지 않게)
+    const live = (e) => !realEnd(e.end) || e.end >= TODAY;
+    for (const v of Object.values(d)) if (v && typeof v === 'object') for (const k of ['events', 'chains']) if (Array.isArray(v[k])) v[k] = v[k].filter(live);
+    // 라운지 카드: 카드사 순이 아니라 쓸모 순(국내·해외 둘 다 → 해외 → 입국 라운지 포함 → 연회비 낮은 순)
+    const lrank = (c) => (c.domestic && c.overseas ? 0 : c.overseas ? 1 : 2) * 2 + (c.arrival ? 0 : 1);
+    d.lounge.cards.sort((a, b) => lrank(a) - lrank(b) || (a.fee ?? 1e9) - (b.fee ?? 1e9) || a.name.localeCompare(b.name, 'ko'));
     const STEPS = [['air', '항공권'], ['hotel', '호텔 예약'], ['move', '공항 이동'], ['dutyfree', '면세점'], ['lounge', '공항 라운지']];
     $('steps').innerHTML = STEPS.map(([id, label], i) => `<a href="#prep-${id}"><b>${i + 1}</b>${label}</a>`).join('');
     const open = {};
@@ -309,7 +315,7 @@
     const loungeBody = () => {
       const list = loungeList();
       const shown = lq || open.lounge ? list : list.slice(0, 6);
-      return `<p class="tv-count">${list.length}종${lq ? ` · '${esc(lq)}'` : ''}</p>` + (list.length ? `<div class="wl-rows">${shown.map((c) => `<article class="wl-row tv-lounge">
+      return `<p class="tv-count">${list.length}종${lq ? ` · '${esc(lq)}'` : ''} · 국내·해외 모두 되는 카드 먼저, 그다음 연회비 낮은 순</p>` + (list.length ? `<div class="wl-rows">${shown.map((c) => `<article class="wl-row tv-lounge">
           ${issuerTile(c.issuer)}
           <div class="tv-ev-body">
             <span class="tv-ev-title">${cardLink(c)}</span>
