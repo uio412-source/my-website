@@ -3,7 +3,7 @@
 > `python3 tools/data/picking_audit.py --md docs/picking-audit.md`가 만든 검사 결과입니다. 손으로 고치지 말고 다시 생성하세요.
 > 화면과 같은 순서(`catalog-snapshot.json` → `verified-card-rules.json.gz` → `terms-rules.json.gz` → `picking-review.json`)로 계산하고, `pickingOptions()`(lib/catalog-model.ts)를 그대로 옮겨 쓴 사본입니다.
 
-- 검사일 2026-12-11 16:39 · 카드 1,579장 · 요율 모델 있음 482장 · 피킹률 계산됨 1,392장 · 상품설명서 정리본 1,553장 · 요율 확인 대기(rewardCoveragePending) 87장
+- 검사일 2026-12-11 16:52 · 카드 1,579장 · 요율 모델 있음 482장 · 피킹률 계산됨 1,397장 · 상품설명서 정리본 1,553장 · 요율 확인 대기(rewardCoveragePending) 84장
 
 ## A1 수수료 면제를 요율에 더한 카드(가정과 원문 확인) — 6건
 
@@ -161,7 +161,7 @@
 - KB국민 군인연금증 신용카드(비사진) (`kb-04131`) {"excluded": ["군 복지시설 할인 0.4%(건당 정액(쿠폰형))"], "picking": 2.0}
 - KT 할부 Plus KB국민카드 (`kb-01507`) {"excluded": ["통합할인(할부 이용) 1.14%(건당 정액(쿠폰형))"], "picking": 0.67}
 - LGU+ 라이트할부 Ⅱ KB국민카드 (`kb-01508`) {"excluded": ["라이트할부 이용 1.14%(건당 정액(쿠폰형))"], "picking": 0.67}
-- LG전자 KB국민카드 (`kb-04425`) {"excluded": ["라이트할부 할인 1.25%(건당 정액(쿠폰형))"], "picking": 0.62}
+- LG전자 KB국민카드 (`kb-04425`) {"excluded": ["라이트할부 할인 1.25%(건당 정액(쿠폰형))"], "picking": 0.91}
 - YOU Wish 카드 (`kb-09780`) {"excluded": ["영화관 30%(정액·입장형 업종)"], "picking": 1.67}
 - Youth Club 체크카드 (`kb-04124`) {"excluded": ["쇼핑멤버십 50%(A팩·B팩 택1 — A팩 기준 계산(2026-12-02 Pickle 정정))", "통신요금 30%(A팩·B팩 택1 — A팩 기준 계산(2026-12-02 Pickle 정정))"], "picking": 6.23}
 - 가온 플래티늄바우처카드 (`kb-09200`) {"excluded": ["국내 면세점 1.3%(면세점 할인)"], "picking": 1.43}
@@ -172,7 +172,7 @@
 - 랭킹닭컴 신용카드 (`kb-04289`) {"excluded": ["골프 5%(이용률 낮은 업종)"], "picking": 4.0}
 - 스마트 지킴이카드 (`kb-09283`) {"excluded": ["SKT 지킴이2 단말기 1%(건당 정액(쿠폰형))"], "picking": 1.59}
 - 스타트럭Ⅱ GS칼텍스카드 (`kb-04095`) {"excluded": ["현장할인(현장할인형)"], "picking": 0.0}
-- 첵첵 체크카드 (`kb-01914`) {"excluded": ["편의점 10%(건당 정액(쿠폰형))", "커피 10%(건당 정액(쿠폰형))", "영화 10%(정액·입장형 업종)", "쇼핑 10%(건당 정액(쿠폰형))", "간편결제 5%(건당 정액(쿠폰형))", "뷰티 5%(건당 정액(쿠폰형))", "서점 5%(건당 정액(쿠폰형))", "문화 5%(적용처 인터파크티켓 공연 예매 — 정액·입장형 업종)"], "picking": 0.3}
+- 첵첵 체크카드 (`kb-01914`) {"excluded": ["편의점 10%(건당 정액(쿠폰형))", "커피 10%(건당 정액(쿠폰형))", "영화 10%(정액·입장형 업종)", "쇼핑 10%(건당 정액(쿠폰형))", "간편결제 5%(건당 정액(쿠폰형))", "뷰티 5%(건당 정액(쿠폰형))", "서점 5%(건당 정액(쿠폰형))", "문화 5%(적용처 인터파크티켓 공연 예매 — 정액·입장형 업종)"], "picking": 0.56}
 - 트래블러스 체크카드 (`kb-09563`) {"excluded": ["KB Pay 2%(건당 정액(쿠폰형))", "빵집 20%(건당 정액(쿠폰형))", "철도 25%(건당 정액(쿠폰형))", "고속버스 20%(건당 정액(쿠폰형))", "전국맛집 25%(건당 정액(쿠폰형))"], "picking": 3.33}
 - 트래블러스 체크카드(스페셜) (`kb-09562`) {"excluded": ["KB Pay 추가 할인 2%(건당 정액(쿠폰형))", "빵집 20%(건당 정액(쿠폰형))", "철도 25%(건당 정액(쿠폰형))", "고속버스 20%(건당 정액(쿠폰형))", "전국맛집 25%(건당 정액(쿠폰형))"], "picking": 3.33}
 - 트래블러스 체크카드(캐릭터형) (`kb-09565`) {"excluded": ["KB Pay 추가 할인 2%(건당 정액(쿠폰형))", "빵집 20%(건당 정액(쿠폰형))", "철도 25%(건당 정액(쿠폰형))", "고속버스 20%(건당 정액(쿠폰형))", "전국맛집 25%(건당 정액(쿠폰형))"], "picking": 3.33}
@@ -286,7 +286,7 @@
 
 없음.
 
-## B1 상품설명서 정리본은 있는데 피킹률이 비는 카드 — 171건
+## B1 상품설명서 정리본은 있는데 피킹률이 비는 카드 — 166건
 
 - BC 후불하이패스카드_SIM타입 (`bc-103132`) {"issuer": "BC 바로카드", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
 - BC 후불하이패스카드_카드형 (`bc-103183`) {"issuer": "BC 바로카드", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
@@ -330,10 +330,8 @@
 - 올바른TRAVEL카드(일본특화) (`nh-90000387`) {"issuer": "NH농협카드", "termBenefits": 3, "minimumSpend": 300000, "rates": 0, "pending": false, "benefits": 2}
 - 올바른TRAVEL카드(중국특화) (`nh-90000388`) {"issuer": "NH농협카드", "termBenefits": 12, "minimumSpend": 300000, "rates": 0, "pending": false, "benefits": 2}
 - 위 테라카드(스카이패스) (`nh-90010026`) {"issuer": "NH농협카드", "termBenefits": 5, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
-- SC제일은행 삼성카드 스페셜마일리지(스카이패스) (`sc-5349`) {"issuer": "SC제일은행", "termBenefits": 6, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
 - SC제일은행-the Red (`sc-6296`) {"issuer": "SC제일은행", "termBenefits": 11, "minimumSpend": 500000, "rates": 2, "pending": true, "benefits": 11}
 - SC제일은행-the Red Stripe Edition2 (`sc-6295`) {"issuer": "SC제일은행", "termBenefits": 12, "minimumSpend": 500000, "rates": 2, "pending": true, "benefits": 12}
-- SC제일은행-대한항공카드 060 (`sc-6273`) {"issuer": "SC제일은행", "termBenefits": 5, "minimumSpend": 500000, "rates": 0, "pending": true, "benefits": 2}
 - 신세계이마트 SC제일은행 삼성카드 2 (`sc-4420`) {"issuer": "SC제일은행", "termBenefits": 10, "minimumSpend": 300000, "rates": 6, "pending": true, "benefits": 10}
 - iM 트래블 카드 (`im-103995`) {"issuer": "iM뱅크", "termBenefits": 13, "minimumSpend": 300000, "rates": 0, "pending": true, "benefits": 13}
 - 그린카드 v2 (`im-311692`) {"issuer": "iM뱅크", "termBenefits": 6, "minimumSpend": 400000, "rates": 0, "pending": true, "benefits": 2}
@@ -348,7 +346,9 @@
 - LOCA PLATINUM 마일리지형 (`lotte-P13387-A13387`) {"issuer": "롯데카드", "termBenefits": 3, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
 - LOCA X LG전자 (`lotte-P13354-A13354`) {"issuer": "롯데카드", "termBenefits": 2, "minimumSpend": 700000, "rates": 0, "pending": true, "benefits": 2}
 - LOCA 나누기 카드 (`lotte-P14123-A14123`) {"issuer": "롯데카드", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
-- … 외 111건 (--detail 로 전체 표)
+- 디지로카 Golf (`lotte-P15608-A15608`) {"issuer": "롯데카드", "termBenefits": 3, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
+- 롯데 국민행복 체크카드 (`lotte-C10991-A10991`) {"issuer": "롯데카드", "termBenefits": 2, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
+- … 외 106건 (--detail 로 전체 표)
 
 ## B2 정리본 혜택 표가 카드 DB보다 자세한 카드 — 720건
 
