@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T10:54:11+09:00",
+  "generatedAt": "2026-12-11T10:56:15+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -35,13 +35,13 @@
     "Claude": {
       "noteFile": "data/agent-notes/claude.json",
       "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
-      "updatedAt": "2026-12-11T16:20:00+09:00",
+      "updatedAt": "2026-12-11T16:40:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 849,
-        "title": "cards: 화면 정리 — 금액 쉼표 표시, 데이터 수집 현황 접기, Travel 설명",
-        "mergedAt": "2026-12-11T01:51:31Z",
-        "mergedAtKST": "2026-12-11 10:51"
+        "number": 850,
+        "title": "travel: 한시 무비자 종료 예정 표시 (몽골 D-20)",
+        "mergedAt": "2026-12-11T01:55:15Z",
+        "mergedAtKST": "2026-12-11 10:55"
       },
       "runs": [
         {
@@ -545,9 +545,15 @@
           "kind": "code",
           "summary": "Travel 몽골 무비자 종료 예정 표시: 60일 안이면 'D-N 종료 예정'+연장 발표 전 안내, 나라 칩에 '무비자 D-N', 몽골 입국 조건 12-11 주몽골 대사관 공지로 다시 확인(2026-12-31까지, 연장 공지 없음)",
           "queueKeys": []
+        },
+        {
+          "at": "2026-12-11T16:40:00+09:00",
+          "kind": "code",
+          "summary": "Hotels 숫자 맞추기: 체인 탭 숫자도 휴업 호텔 빼고 셈(전체 291→290, 지도·목록과 같게), 발레 페이지 '서울 호텔 N곳'도 휴업 제외(40→39), 요금 칸 '수집 전'을 '날짜별 확인'+참고 시세로",
+          "queueKeys": []
         }
       ],
-      "openIssues": 33
+      "openIssues": 35
     },
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
@@ -1276,16 +1282,6 @@
       "draft": true
     },
     {
-      "number": 850,
-      "title": "travel: 한시 무비자 종료 예정 표시 (몽골 D-20)",
-      "agent": "Claude",
-      "branch": "ai/claude/travel-mongolia",
-      "createdAtKST": "2026-12-11 10:51",
-      "area": "7파일 · assets/ 2 · data/ 2 · docs/ 2 외 1곳",
-      "url": "https://github.com/uio412-source/my-website/pull/850",
-      "draft": true
-    },
-    {
       "number": 795,
       "title": "data: 수집 2026-12-05 (Claude · 상품설명서 1종)",
       "agent": "Claude",
@@ -1417,6 +1413,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 850,
+      "title": "travel: 한시 무비자 종료 예정 표시 (몽골 D-20)",
+      "agent": "Claude",
+      "branch": "ai/claude/travel-mongolia",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T01:55:15Z",
+      "mergedAtKST": "2026-12-11 10:55",
+      "createdAt": "2026-12-11T01:51:17Z",
+      "createdAtKST": "2026-12-11 10:51",
+      "area": "7파일 · assets/ 2 · data/ 2 · docs/ 2 외 1곳",
+      "files": 7,
+      "url": "https://github.com/uio412-source/my-website/pull/850"
+    },
     {
       "number": 849,
       "title": "cards: 화면 정리 — 금액 쉼표 표시, 데이터 수집 현황 접기, Travel 설명",
@@ -1983,6 +1993,24 @@
     }
   },
   "skipped": [
+    {
+      "date": "2026-12-11",
+      "agent": "Claude",
+      "target": "",
+      "status": "open",
+      "reason": "",
+      "retry": "",
+      "ref": ""
+    },
+    {
+      "date": "2026-12-11",
+      "agent": "Claude",
+      "target": "",
+      "status": "open",
+      "reason": "",
+      "retry": "",
+      "ref": ""
+    },
     {
       "date": "2026-12-11",
       "agent": "Pickle",
