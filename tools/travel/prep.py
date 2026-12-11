@@ -352,7 +352,9 @@ def merge_valet_rows(valet):
 
 def hotel_chain_events():
     data = json.loads(HOTEL_EVENTS.read_text(encoding="utf-8"))
-    out = [{"id": e["id"], "brand": e["brand"], "title": e["title"], "text": e.get("benefit") or "", "end": e.get("endsAt"),
+    out = [{"id": e["id"], "brand": e["brand"], "title": e["title"], "text": e.get("benefit") or "",
+            # 등록·예약 마감(bookBy)이 남았으면 그날이 행동 마감
+            "end": e["bookBy"] if (e.get("bookBy") or "") >= TODAY else e.get("endsAt"),
             "url": e.get("url"), "register": bool(e.get("register"))}
            for e in data.get("events", []) if (e.get("endsAt") or "9999") >= TODAY]
     out.sort(key=lambda x: x["end"] or "9999")
