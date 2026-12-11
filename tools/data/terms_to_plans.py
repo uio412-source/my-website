@@ -77,6 +77,16 @@ RECURRING_BILL = re.compile(r"요금|이용료|보안\s*서비스|결제\s*계�
 MIN_BILL = re.compile(r"(?:청구|납부|요금|렌탈료|자동\s*이체)\s*(?:금액|액)?\s*([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*이상")
 MONTH_TIMES = re.compile(r"(?:월|1개월)\s*(\d+)\s*회")
 TIMES = re.compile(r"(?:월|1개월)\s*(\d+)\s*회|(\d+)\s*회")
+# 월 제공 횟수 제한('월 2회'). '월 1회 변경'처럼 선택을 바꾸는 횟수는 제공 횟수가 아닙니다.
+MONTH_LIMIT = re.compile(r"(?<!전)(?:월|1개월)\s*(?:최대\s*)?(\d+)\s*회(?!\s*(?:변경|선택|이상))")
+# '월 3회·이용금액 조건 없음'처럼 금액 제한이 없다고 적힌 줄은 횟수만으로 한도를 만들지 않습니다.
+# 한도 칸의 금액. '1회 10만원 한도'·'건당 2만원'처럼 한 번 결제 상한은 월 한도가 아니라서 뺍니다.
+AMOUNT_IN_LIMIT = re.compile(r"(?<![회당]\s)(?<![회당\d,.])[\d,]+(?:\.\d+)?\s*(?:만|천)?\s*원(?!\s*(?:이상|초과|당|미만))")
+# '월 할인대상 300만원까지'·'월 이용금액 1억원까지' — 혜택을 받는 결제금액 한도(할인액 아님)
+TARGET_SPEND = re.compile(r"(?:이용금액|할인\s*대상|적립\s*대상|캐시백\s*대상)\s*(?:월\s*)?([\d,]+(?:\.\d+)?)\s*(억|만|천)?\s*원\s*까지")
+NO_AMOUNT_LIMIT = re.compile(r"이용금액[^,]{0,12}(?:조건|제한)\s*없|한도[^,]{0,6}없|금액\s*제한\s*없|제한\s*없음|무제한")
+# 한 번에 혜택을 받는 결제금액 상한('건당 10만원', '1회 1만원 한도'). '건당 2만원 이상'은 최소 결제라 아님.
+PER_TX_SPEND = re.compile(r"(?:건당|건별|1회)\s*(?:이용금액|결제금액|승인금액|이용|결제|승인)?\s*([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원(?!\s*(?:이상|초과))")
 
 
 def to_won(number: str, man: str | None) -> int:
@@ -559,6 +569,48 @@ def build_rates(card: dict, db_card: dict) -> tuple[list[dict], list[str]]:
                     visit_count = times_per_month(benefit) or 1
                     cap = min(cap, int(round(per_visit * pct / 100)) * visit_count)
                     visit_note = f" · 1회 {per_visit:,}원 이용×{visit_count}회"
+            # 월 한도 없이 '월 2회'처럼 횟수만 제한된 줄은 무제한 요율이 아닙니다(2026-12-11 전수검사,
+            # IBK K-패스 체크 편의점 5% '월 2회 · 1회 1만원 한도'가 한도 없는 5%로 올라갔음).
+            # 1회 결제금액 상한이 있으면 '상한 × 요율 × 횟수', 건당 최소 결제만 있으면 배분 계획과 같이
+            # '최소 결제 × 횟수'를 혜택 결제로 보고, 둘 다 없으면 옮기지 않습니다.
+            if cap is None:
+                limit_text = " ".join(str(benefit.get(k) or "") for k in ("limits", "conditions"))
+                month_limit = MONTH_LIMIT.search(limit_text)
+                if month_limit and (fixed is not None or NO_AMOUNT_LIMIT.search(limit_text)):
+                    # 정액(쿠폰형)은 횟수로 한도를 만들지 않고 예전처럼 비율 한도 검사에 맡깁니다.
+                    month_limit = None
+                if month_limit:
+                    month_count = int(month_limit.group(1))
+                    per_tx = PER_TX_SPEND.search(limit_text)
+                    pay = min_payment(benefit)
+                    if per_tx and to_won(per_tx.group(1), per_tx.group(2)) > 0:
+                        per_visit = to_won(per_tx.group(1), per_tx.group(2))
+                        cap = int(round(per_visit * pct / 100)) * month_count
+                        visit_note = f" · 1회 {per_visit:,}원 이용×월 {month_count}회"
+                    elif pay:
+                        cap = int(round(pay * pct / 100)) * month_count
+                        visit_note = f" · 건당 {pay:,}원×월 {month_count}회로 계산"
+                    else:
+                        if index == 0:
+                            skipped.append(f"{label}(월 {month_count}회 제한·금액 한도 미확인)")
+                        continue
+            # 월 한도가 있다고 적혔는데(capScope 월, 한도 칸의 금액) 값을 못 읽은 줄도 '한도 없음'이 아닙니다
+            # (2026-12-11 전수검사: 우리 위비트래블 체크 '상세 실적·한도는 상품설명서 기준' 줄이 무제한 5%로 올라감.
+            # 공식은 전월 20만원 이상·통합 월 1만~3만원). '한도 없음'·'제한 없음'이 적힌 줄만 한도 없이 옮깁니다.
+            if cap is None:
+                target = TARGET_SPEND.search(str(benefit.get("limits") or ""))
+                if target:
+                    unit = {"억": 100000000, "만": 10000, "천": 1000}.get(target.group(2) or "", 1)
+                    target_spend = int(round(float(target.group(1).replace(",", "")) * unit))
+                    if target_spend > 0:
+                        cap = int(round(target_spend * pct / 100))
+                        visit_note = f" · 월 혜택 대상 {target_spend:,}원까지"
+            if cap is None and not NO_AMOUNT_LIMIT.search(" ".join(str(benefit.get(k) or "") for k in ("limits", "conditions"))):
+                limits_text = str(benefit.get("limits") or "")
+                if (benefit.get("capScope") == "월" and pct >= 1) or AMOUNT_IN_LIMIT.search(limits_text):
+                    if index == 0:
+                        skipped.append(f"{label}(월 한도 값 미확인)")
+                    continue
             if cap is None and pct > 5:
                 if index == 0:
                     skipped.append(f"{label}(한도 미확인 {pct:.2f}%)")
