@@ -111,6 +111,17 @@ UNSTATED_TERMS = re.compile(r"상품설명서\s*(?:기준|참조|확인)|세부\
 VISIT_SPEND = re.compile(r"1회\s*(?:이용금액|결제금액|승인금액|이용|결제|승인)?\s*([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*(?:한도|까지)")
 # '월 20만원 이용금액까지 할인' — 이 금액은 할인액이 아니라 혜택을 받을 수 있는 결제금액 한도입니다.
 PER_POINT = re.compile(r"([\d,]+)\s*(만|천)?\s*원\s*당\s*([\d,.]+)\s*(?:하나머니|포인트리|마이신한포인트|포인트|P|점)")
+# 'N원당 M원·하나머니·포인트'(적립 단위 표기)는 1원짜리 포인트로 확인된 것만 비율로 바꿉니다(2026-12-11, data-update.md 14장).
+# 포인트 1점의 원 가치는 ① 같은 줄이나 같은 카드 원문의 '10P=10원'·'1포인트=1원' ② 카드사가 1점 1원으로 정한
+# 하나머니·포인트리·마이신한포인트·L.POINT 이름(다른 적립 프로그램 이름이 같은 카드에 없을 때)으로만 정합니다.
+# 1원이 아닌 비율이거나 근거가 없는 포인트(본보이·힐튼·블루멤버스·M포인트 등)는 예전처럼 옮기지 않습니다.
+UNIT_VALUE = re.compile(r"^([\d,]+)\s*(만|천)?\s*원\s*당\s*([\d,.]+)\s*(만|천)?\s*"
+                        r"(원|하나머니|머니|포인트리|마이신한포인트|포인트|P|점)?\s*(?:적립|할인|청구할인|캐시백)?$")
+LITER_POINT = re.compile(r"^(?:휘발유\s*)?(?:리터|L|ℓ)\s*당\s*([\d,]+)\s*(포인트리|마이신한포인트|포인트|P|점)\s*(?:적립)?$")
+POINT_STATED = re.compile(r"([\d,]+)\s*(?:P|포인트|점)\s*=\s*([\d,]+)\s*원")
+ONE_WON_POINT = re.compile(r"하나머니|포인트리|마이신한포인트|L\.?\s*POINT|엘포인트", re.I)
+OTHER_POINT = re.compile(r"본보이|Bonvoy|메리어트|힐튼|Hilton|아코르|블루멤버스|M\s*포인트|J\s*포인트|CJ\s*ONE|GS&POINT|해피포인트|"
+                         r"Membership\s*Rewards|MR\b|별\s*\d|스타벅스\s*별|UniMile|마일", re.I)
 SPEND_LIMIT = re.compile(r"([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*(?:이용|사용|결제|승인)\s*(?:금액|분)?\s*까지")
 MIN_PAY = re.compile(r"(?:건당|건별|1회|건)\s*([\d,]+(?:\.\d+)?)\s*(만)?\s*원\s*이상")
 MIN_PAY2 = re.compile(r"([\d,]+(?:\.\d+)?)\s*(만)?\s*원\s*이상")
@@ -369,6 +380,82 @@ def mileage_to_won(card: dict) -> dict:
     return out or card
 
 
+def point_won(benefit: dict, card: dict) -> tuple[bool, str]:
+    """(포인트 1점 = 1원이 원문으로 확인되는지, 근거). 같은 줄 → 같은 카드 순서로 봅니다."""
+    row = " ".join(str(x) for x in [benefit.get(k) for k in ("label", "place", "value", "limits")]
+                   + list(benefit.get("conditions") or []) if x)
+    whole = json.dumps(card.get("benefits") or [], ensure_ascii=False) + " " + " ".join(
+        str(card.get(k) or "") for k in ("notes", "spendBasis", "name"))
+    for text in (row, whole):
+        stated = [m for m in POINT_STATED.finditer(text)]
+        if stated:
+            m = stated[0]
+            if all(int(x.group(1).replace(",", "")) == int(x.group(2).replace(",", "")) for x in stated):
+                return True, f"원문 '{m.group(0)}'"
+            return False, ""
+    for text in (row, whole):
+        if OTHER_POINT.search(text):
+            return False, ""
+        names = {re.sub(r"\s|엘포인트", "", n.group(0)).upper().replace("엘포인트", "L.POINT") for n in ONE_WON_POINT.finditer(text)}
+        if names:
+            return True, f"{'·'.join(sorted(n.replace('LPOINT', 'L.POINT') for n in names))} 1점 1원"
+    return False, ""
+
+
+def unit_to_won(card: dict) -> dict:
+    """'2만원당 200하나머니'·'1,000원당 50원'·'리터당 40P' 같은 적립 단위 표기를 비율 줄로 바꾼 사본(2026-12-11).
+
+    포인트는 1점 1원이 원문으로 확인될 때만 바꿉니다(point_won). 단위 없는 '10만원당 5천'은 같은 줄 한도에
+    '하나머니'·'원'이 적혀 있을 때만 그 단위로 봅니다. 'N원당 M'은 N원을 다 채워야 M을 주는 단위 적립이라
+    줄에 '월 n회'만 있고 한도 금액이 없으면 N원을 한 번의 결제로 보고(건당 N원 × 월 n회) 계산합니다.
+    """
+    out = None
+    for i, benefit in enumerate(card.get("benefits") or []):
+        if benefit.get("valueType") not in MONEY_TYPES or benefit.get("_mile"):
+            continue
+        value = str(benefit.get("value") or "").strip()
+        m = UNIT_VALUE.match(value)
+        liter = None if m else LITER_POINT.match(value)
+        if not (m or liter):
+            continue
+        b = dict(benefit)
+        if liter:
+            ok, why = point_won(benefit, card)
+            if not ok:
+                continue
+            b["value"] = f"리터당 {liter.group(1)}원"
+            b["_unit_note"] = f"리터당 {liter.group(1)}{liter.group(2)}({why})"
+        else:
+            unit = to_won(m.group(1), m.group(2))
+            gain = float(m.group(3).replace(",", "")) * UNIT[m.group(4)]
+            kind = m.group(5)
+            row = " ".join(str(x) for x in [benefit.get("limits")] + list(benefit.get("conditions") or []) if x)
+            why = ""
+            if kind is None:
+                # '10만원당 5천' — 같은 줄 한도에 '5천 하나머니'·'5천원'처럼 단위가 적혀 있어야 합니다.
+                kind = "하나머니" if "하나머니" in row else "원" if re.search(r"[\d천만]\s*원(?!\s*당)", row) else None
+                if kind is None:
+                    continue
+            if kind in ("원",):
+                why = ""
+            elif kind in ("하나머니", "머니"):
+                why = "하나머니 1점 1원"
+            else:
+                ok, why = point_won(benefit, card)
+                if not ok:
+                    continue
+            if unit <= 0 or gain <= 0:
+                continue
+            pct = gain / unit * 100
+            b["value"] = f"{pct:g}%"
+            b["_unit_note"] = (f"{value} = {pct:.2f}%" + (f"({why})" if why else ""))
+            b["_unit_won"] = unit
+        if out is None:
+            out = dict(card, benefits=list(card.get("benefits") or []))
+        out["benefits"][i] = b
+    return out or card
+
+
 def parse_percent(value: str) -> float | None:
     """'12%'·'최대 12%'·'5~10%' → 비율. 범위는 낮은 쪽(보수적)."""
     m = RANGE_PCT.search(value)
@@ -481,6 +568,10 @@ def tier_cap(benefit: dict, spend: int) -> tuple[int | None, bool]:
 def benefit_rate(benefit: dict, monthly: bool = False) -> tuple[float | None, str, int | None]:
     """(비율, 환산 근거 note, 정액 금액) — 정액은 비율로 바꾸지 못하면 비율 None."""
     value = str(benefit.get("value") or "").strip()
+    if benefit.get("_unit_note") and not PER_LITER.match(value):
+        pct = parse_percent(value)
+        if pct is not None:
+            return pct, benefit["_unit_note"], None
     if benefit.get("_mile"):
         pct = parse_percent(value)
         if pct is not None:
@@ -490,7 +581,8 @@ def benefit_rate(benefit: dict, monthly: bool = False) -> tuple[float | None, st
         won = int(liter.group(1).replace(",", ""))
         if won > 0:
             pct = won / FUEL_PRICE_PER_LITER * 100
-            return pct, f"리터당 {won:,}원 ÷ 휘발유 리터당 {FUEL_PRICE_PER_LITER:,}원 가정 = {pct:.2f}%", None
+            shown = benefit.get("_unit_note") or f"리터당 {won:,}원"
+            return pct, f"{shown} ÷ 휘발유 리터당 {FUEL_PRICE_PER_LITER:,}원 가정 = {pct:.2f}%", None
     if PER_UNIT.search(value) or MILE.search(value):
         return None, "", None
     # '2만원당 200하나머니'·'1,000원당 10포인트' — 1:1 원화 포인트는 비율로 바꿉니다.
@@ -622,6 +714,10 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
             day = DAY_LIMIT.search(" ".join(str(benefit.get(k) or "") for k in ("limits", "conditions")))
             count = int(day.group(1)) * 30 if day else count
         pay = min_payment(benefit)
+        if count and not pay and benefit.get("_unit_won"):
+            pay = benefit["_unit_won"]  # 'N원당 M'·월 n회 — N원을 한 번 채울 때마다 1회(unit_to_won)
+            if cap is None:
+                cap = int(round(pay * count * pct / 100))
         if count and pay:
             max_spend = count * pay
         elif max_spend is not None:
@@ -635,7 +731,8 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
             "id": re.sub(r"[^0-9a-zA-Z가-힣]+", "-", label)[:40]
                   + (f"-L{len(rules)}" if fuel_note or "휘발유 리터당" in note
                      else f"-M{len(rules)}" if benefit.get("_mile")
-                     else f"-{sum(1 for r, _ in rules if '휘발유 리터당' not in r['note'] and '1마일' not in r['note'])}"),
+                     else f"-U{len(rules)}" if benefit.get("_unit_note")
+                     else f"-{sum(1 for r, _ in rules if '휘발유 리터당' not in r['note'] and '1마일' not in r['note'] and not r.get('_unit'))}"),
             "label": f"{label} {pct:.2f}".rstrip("0").rstrip(".") + "%",
             "ratePercent": round(pct, 3),
             "monthlyCap": cap,
@@ -645,6 +742,8 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
             # spendExcluded는 적지 않음: 값이 없으면 둘째 달 기준(혜택 결제는 실적 제외)으로 계산합니다.
             # 예외: 마일리지 적립 줄은 아래에서 원문 실적 제외 목록을 보고 정합니다.
         }
+        if benefit.get("_unit_note"):
+            rule["_unit"] = True  # 번호 매기기용 표시 — 아래에서 지웁니다
         if benefit.get("_mile") and not MILE_SPEND_EXCLUDED.search(" ".join(str(x) for x in card.get("spendExclusions") or [])):
             # 마일리지 적립 결제는 상품설명서 실적 제외 목록에 적립·마일리지가 적힌 카드만 실적에서 뺍니다(2026-12-11 HJ).
             rule["spendExcluded"] = False
@@ -674,6 +773,7 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
         group_ids[shared] = gid
     final_rules = []
     for rule, shared in rules:
+        rule.pop("_unit", None)
         if shared and shared in group_ids:
             rule["groupIds"] = [group_ids[shared]]
         final_rules.append(rule)
@@ -1003,7 +1103,7 @@ def build(dry_run: bool = False, report: dict | None = None) -> int:
         if not cid or cid not in built:
             continue
         db_card = built[cid]
-        card = mileage_to_won(card)
+        card = unit_to_won(mileage_to_won(card))
         if not same_card(card, db_card):
             skipped["카드 이름·신용/체크 불일치"] = skipped.get("카드 이름·신용/체크 불일치", 0) + 1
             continue
