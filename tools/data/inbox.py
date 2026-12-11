@@ -70,6 +70,10 @@ ISSUERS = {
     "신협": "cu", "우체국예금": "post", "전북은행": "jb", "카카오뱅크": "kakaobank", "케이뱅크": "kbank", "토스뱅크": "tossbank",
     "MG새마을금고": "mg", "새마을금고": "mg",
 }
+# 선불카드(충전식)를 내는 핀테크 회사 — card-terms에서만 받습니다(카드 DB type prepaid, 2026-12-11).
+# 여신금융협회 상품설명서가 없어 회사 공식 상품 페이지·상품설명서(없으면 회사 공식 보도자료)가 근거입니다.
+PREPAID_ISSUERS = {"KG파이낸셜": "kg", "NHN페이코": "payco", "네이버페이": "npay", "코나카드": "kona", "트래블월렛": "travelwallet", "한패스": "hanpass"}
+PREPAID_DOMAINS = ("mobilcard.co.kr", "payco.com", "navercorp.com", "konacard.co.kr", "travel-wallet.com", "hanpass.com")
 # 출처로 인정하는 도메인 (카드사 공식 + 발급 이벤트를 여는 플랫폼)
 CARD_DOMAINS = (
     "shinhancard.com", "kbcard.com", "samsungcard.com", "hyundaicard.com", "wooricard.com", "hanacard.co.kr",
@@ -535,8 +539,10 @@ def check_benefit_detail(b: dict, bw: str, p: "Problems"):
 def check_card_terms(doc: dict, where: str, p: Problems):
     if not _keys(p, where, doc, {"type", "issuer", "collectedAt", "collector", "cards"}, set()):
         return
-    if doc.get("issuer") not in ISSUERS:
-        p.add(where, f"issuer는 {', '.join(ISSUERS)} 중 하나")
+    prepaid = doc.get("issuer") in PREPAID_ISSUERS
+    if doc.get("issuer") not in ISSUERS and not prepaid:
+        p.add(where, f"issuer는 {', '.join([*ISSUERS, *PREPAID_ISSUERS])} 중 하나")
+    official = OFFICIAL_CARD + PREPAID_DOMAINS if prepaid else OFFICIAL_CARD
     if not _day(doc.get("collectedAt")):
         p.add(where, "collectedAt은 YYYY-MM-DD")
     cards = doc.get("cards")
@@ -553,11 +559,11 @@ def check_card_terms(doc: dict, where: str, p: Problems):
             p.add(w, "cardId는 catalog-snapshot의 id 또는 null")
         if not _text(c.get("name"), 2, 60):
             p.add(w, "name은 카드사 표기 그대로")
-        if c.get("cardType") not in ("credit", "debit"):
-            p.add(w, "cardType은 credit 또는 debit")
-        if not _url(c.get("url"), OFFICIAL_CARD):
+        if c.get("cardType") not in (("prepaid",) if prepaid else ("credit", "debit")):
+            p.add(w, "cardType은 credit 또는 debit (선불카드 회사는 prepaid)")
+        if not _url(c.get("url"), official):
             p.add(w, "url은 카드사 상품 페이지 https")
-        if c.get("termsUrl") is not None and not _url(c.get("termsUrl"), OFFICIAL_CARD):
+        if c.get("termsUrl") is not None and not _url(c.get("termsUrl"), official):
             p.add(w, "termsUrl은 상품설명서 PDF https 또는 null")
         if not _day(c.get("docDate")):
             p.add(w, "docDate는 상품설명서 기준일(심의필 날짜) YYYY-MM-DD")

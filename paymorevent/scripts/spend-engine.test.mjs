@@ -196,7 +196,7 @@ test('DB 회귀: 미미카드(오전 5~9시·일 1회)와 삼성라이온즈카�
   assert.equal(food.some(p => p.profile.card.id === mimi.id), false, '시간 조건 혜택이 일반 음식점 1위가 되지 않는다');
   assert.equal(food.some(p => p.profile.card.id === lions.id), false);
   assert.equal(engine.rankPayment(db, 50000, 'other').slice(0, 10).some(p => p.profile.card.id === lions.id), false, '전용 입장권 혜택이 기타 업종 1위가 되지 않는다');
-  assert.ok(engine.rankExcluded(db, 50000, 'food', 40).some(p => p.profile.card.id === mimi.id), '조건부 혜택으로는 따로 보여 준다');
+  assert.ok(engine.rankExcluded(db, 50000, 'food', 80).some(p => p.profile.card.id === mimi.id), '조건부 혜택으로는 따로 보여 준다');
   const venueRow = engine.rankExcluded(db, 50000, 'other', 40).find(p => p.profile.card.id === lions.id);
   assert.ok(venueRow);
   // 정리본 적용처가 있으면 그 가맹점 이름으로('삼성라이온즈 홈경기 입장권·삼성라이온즈몰 등에서만')

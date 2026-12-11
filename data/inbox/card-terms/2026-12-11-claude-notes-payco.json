@@ -1,0 +1,135 @@
+{
+ "type": "card-terms",
+ "issuer": "NHN페이코",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "payco-pointcard",
+   "queueKey": "payco-pointcard",
+   "name": "PAYCO 포인트 카드",
+   "cardType": "prepaid",
+   "url": "https://www.payco.com/point/pointcard.nhn",
+   "termsUrl": null,
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    },
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "PAYCO 포인트 카드",
+   "docDate": "2026-12-11",
+   "minimumSpend": 0,
+   "spendBasis": null,
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "일부 제외 업종(목록 없음)",
+    "타사 간편결제",
+    "해외 결제"
+   ],
+   "sources": [
+    {
+     "file": "PAYCO 상품 페이지 point/pointcard (2026-12-11 확인, 심의필 표시 없음)",
+     "docDate": null
+    }
+   ],
+   "unverified": [
+    "docDate: 페이지에 심의필·날짜 없어 확인일로 둠",
+    "적립 제외 업종 목록: 페이지에 없음",
+    "0.3%는 '오프라인' 항목에만 표시, 온라인 적용 여부 없음",
+    "해외 수수료: '별도 안내 전까지 면제' 조건부 안내",
+    "발급사·카드사(국내 결제망): 페이지에 없음"
+   ],
+   "benefits": [
+    {
+     "group": "국내",
+     "label": "오프라인",
+     "place": "국내 오프라인 가맹점",
+     "value": "0.3%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "적립 횟수 제한 없음",
+     "conditions": [
+      "전월실적 없음",
+      "일부 제외 업종·타사 간편결제 제외"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "해외결제 수수료",
+     "place": "해외 가맹점 결제(해외겸용 Visa만)",
+     "value": "1.1%+0.25%",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "국제브랜드 수수료 1.1%·해외 이용 수수료 0.25% PAYCO 부담",
+      "별도 안내 전까지 면제",
+      "해외 결제는 포인트 적립 제외"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "해외 ATM 수수료",
+     "place": "해외 ATM 출금(해외겸용 Visa만)",
+     "value": "건당 US$3",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "해외 ATM 이용 수수료 건당 $3 PAYCO 부담",
+      "국제브랜드 수수료 1.1%는 별도(별도 안내 전까지 해외 이용 수수료 면제)"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내",
+     "label": "국내 ATM 수수료",
+     "place": "국내 ATM(실물카드)",
+     "value": "회당 최대 1,200원",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "perPaymentCap": 1200,
+     "countLimit": 2,
+     "countScope": "월",
+     "limits": "월 2회, 회당 최대 1,200원",
+     "conditions": [
+      "실물카드 사용 시"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  }
+ ]
+}

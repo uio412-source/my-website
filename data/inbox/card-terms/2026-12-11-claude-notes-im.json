@@ -1,0 +1,981 @@
+{
+ "type": "card-terms",
+ "issuer": "iM뱅크",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "im-311091",
+   "queueKey": "im-311091",
+   "name": "Y+체크카드(월드)",
+   "cardType": "debit",
+   "url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=311091&mbkNo=031",
+   "termsUrl": null,
+   "brands": [
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": null
+    }
+   ],
+   "variantGroup": "Y+체크카드(월드)",
+   "docDate": "2021-09-14",
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 국내 가맹점 이용실적, 매출취소는 취소 접수월에서 차감",
+   "grace": "발급월 포함 2개월(익월 말까지) 실적 20만원 간주. 금융수수료 감면·놀이공원·국제선 항공권 제외",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "선불교통 충전금액",
+    "교통이용액",
+    "제세공과금",
+    "아파트관리비",
+    "대학등록금"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "대형마트·백화점·쇼핑몰·역사 입점 점포(외식·커피 캐시백)",
+    "상품권(선불카드) 구매"
+   ],
+   "sources": [
+    {
+     "file": "BC카드 상품 페이지 311091 (iM뱅크, 2026-12-11 확인, 준법감시인 심의필 제21-356호)",
+     "docDate": "2021-09-14"
+    }
+   ],
+   "unverified": [
+    "WebFetch 요약으로 읽음",
+    "연회비 금액 페이지에 없음(발급수수료 2천원만)",
+    "발급 캐시백 금액 페이지에 없음(3만원 이상 이용 시 익익월 23일 캐시백)",
+    "국내면세점 쿠폰은 BC 공통 안내라 제외, Oh!Point는 금액 없음",
+    "여신협회 심의필 없음: docDate는 준법감시인 심의필 날짜"
+   ],
+   "benefits": [
+    {
+     "group": "주요 서비스",
+     "label": "패밀리레스토랑",
+     "place": "블랙스미스, 아웃백",
+     "value": "20%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "shared": "월간 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 300000,
+       "cap": 20000
+      },
+      {
+       "spend": 500000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "minPayment": 30000,
+     "perPaymentSpendCap": 50000,
+     "perPaymentCap": 10000,
+     "countLimit": 1,
+     "countScope": "월",
+     "merchants": [
+      "블랙스미스",
+      "아웃백"
+     ],
+     "limits": "건당 3만원 이상, 5만원까지, 1회 1만원, 월 1회",
+     "conditions": [
+      "서비스제공처 통합 월 1회",
+      "대형마트·백화점·쇼핑몰·역사 입점 점포, 상품권(선불카드) 구매 제외"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "배스킨라빈스·던킨",
+     "place": "배스킨라빈스, 던킨도너츠",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "shared": "월간 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 300000,
+       "cap": 20000
+      },
+      {
+       "spend": 500000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "minPayment": 10000,
+     "perPaymentSpendCap": 20000,
+     "perPaymentCap": 1000,
+     "countLimit": 3,
+     "countScope": "월",
+     "merchants": [
+      "배스킨라빈스",
+      "던킨도너츠"
+     ],
+     "limits": "건당 1만원 이상, 2만원까지, 1회 1천원, 월 3회",
+     "conditions": [
+      "서비스제공처 통합 월 3회",
+      "대형마트·백화점·쇼핑몰·역사 입점 점포, 상품권(선불카드) 구매 제외"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "스타벅스",
+     "place": "스타벅스",
+     "value": "20%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "shared": "월간 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 300000,
+       "cap": 20000
+      },
+      {
+       "spend": 500000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "minPayment": 10000,
+     "perPaymentSpendCap": 20000,
+     "perPaymentCap": 4000,
+     "countLimit": 3,
+     "countScope": "월",
+     "merchants": [
+      "스타벅스"
+     ],
+     "limits": "건당 1만원 이상, 2만원까지, 1회 4천원, 월 3회",
+     "conditions": [
+      "대형마트·백화점·쇼핑몰·역사 입점 점포, 상품권(선불카드) 구매 제외"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "시애틀·다빈치 커피",
+     "place": "슬립리스 인 시애틀, 다빈치 커피",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "슬립리스 인 시애틀",
+      "다빈치 커피"
+     ],
+     "limits": "이용횟수·전월실적 제한 없음",
+     "conditions": [
+      "대형마트·백화점·쇼핑몰·역사 입점 점포, 상품권(선불카드) 구매 제외",
+      "월간 통합한도 적용 여부 원문에 없음"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "CGV",
+     "place": "CGV(현장발권)",
+     "value": "3,000~6,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "shared": "월간 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 300000,
+       "cap": 20000
+      },
+      {
+       "spend": 500000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "minPayment": 10000,
+     "perPaymentCap": 6000,
+     "countLimit": 6,
+     "countScope": "연",
+     "merchants": [
+      "CGV"
+     ],
+     "limits": "1만원↑ 3천원, 2만원↑ 6천원, 연 6회",
+     "conditions": [
+      "온라인 발권 제외"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "편의점",
+     "place": "CU, GS25",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "shared": "월간 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 300000,
+       "cap": 20000
+      },
+      {
+       "spend": 500000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "minPayment": 10000,
+     "perPaymentSpendCap": 20000,
+     "perPaymentCap": 1000,
+     "countLimit": 3,
+     "countScope": "월",
+     "merchants": [
+      "CU",
+      "GS25"
+     ],
+     "limits": "건당 1만원 이상, 2만원까지, 1회 1천원, 월 3회",
+     "conditions": [
+      "서비스제공처 통합 월 3회"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "이동통신",
+     "place": "이동통신요금 자동이체",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": 3000,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "shared": "월간 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 300000,
+       "cap": 20000
+      },
+      {
+       "spend": 500000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "minPayment": 50000,
+     "perPaymentCap": 3000,
+     "countLimit": 1,
+     "countScope": "월",
+     "limits": "자동이체 5만원 이상, 월 1회 최대 3천원",
+     "conditions": [
+      "월 1회(최초 승인분)"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "서적",
+     "place": "교보문고 오프라인 매장",
+     "value": "2,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "shared": "월간 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 300000,
+       "cap": 20000
+      },
+      {
+       "spend": 500000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "minPayment": 40000,
+     "perPaymentCap": 2000,
+     "countLimit": 6,
+     "countScope": "연",
+     "merchants": [
+      "교보문고"
+     ],
+     "limits": "건당 4만원 이상, 서적·토익 합산 연 6회",
+     "conditions": [
+      "서적·토익응시료 할인 합산 연 6회"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "토익",
+     "place": "토익 응시료",
+     "value": "2,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "shared": "월간 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 300000,
+       "cap": 20000
+      },
+      {
+       "spend": 500000,
+       "cap": 30000
+      },
+      {
+       "spend": 1000000,
+       "cap": 50000
+      }
+     ],
+     "perPaymentCap": 2000,
+     "countLimit": 6,
+     "countScope": "연",
+     "merchants": [
+      "TOEIC"
+     ],
+     "limits": "서적·토익 합산 연 6회",
+     "conditions": [
+      "서적·토익응시료 할인 합산 연 6회"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "놀이공원",
+     "place": "이월드, 경주월드, 에버랜드",
+     "value": "50%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "minPayment": 30000,
+     "perPaymentSpendCap": 50000,
+     "perPaymentCap": 25000,
+     "countLimit": 4,
+     "countScope": "연",
+     "merchants": [
+      "이월드",
+      "경주월드",
+      "에버랜드"
+     ],
+     "limits": "건당 3만원↑, 5만원까지, 1회 2.5만원, 분기 1회",
+     "conditions": [
+      "분기 1회, 연 최대 4회",
+      "발급 익월부터 제공",
+      "월간 통합한도 적용 제외"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "국제선 항공권",
+     "place": "비씨투어(1566-7977) 발권 국제선 항공권",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 100000,
+     "countLimit": 1,
+     "countScope": "연",
+     "merchants": [
+      "비씨투어"
+     ],
+     "limits": "연 1회, 1회 최대 10만원",
+     "conditions": [
+      "발급 익월부터 제공",
+      "월간 통합한도 적용 제외"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "해외호텔",
+     "place": "비씨투어 예약·결제 해외호텔",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "비씨투어"
+     ],
+     "conditions": [
+      "월간 통합한도 적용 제외",
+      "전월실적 조건은 여행할인 실적 제한 없음 문구와 20만원 문구가 함께 있음"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "시간외 출금수수료",
+     "place": "iM뱅크 시간외 현금인출 수수료",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "countLimit": 10,
+     "countScope": "월",
+     "limits": "월 10회",
+     "conditions": [
+      "Y+체크카드 이용 시"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "외화 환전·송금",
+     "place": "외화환전수수료(USD·JPY·EUR 50%, CNY 30%), 외화송금수수료 50%",
+     "value": "30~50%",
+     "valueType": "면제",
+     "minimumSpend": null,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "conditions": [
+      "환전: USD·JPY·EUR 50%, CNY 30%",
+      "송금: 통화 제한 없이 50%",
+      "전월실적 조건 원문에 명시 없음"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "im-554242",
+   "queueKey": "im-554242",
+   "name": "대백-iM 뱅크카드(향기카드)",
+   "cardType": "credit",
+   "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=554242&mbkNo=031",
+   "termsUrl": null,
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 2000
+    },
+    {
+     "brand": "Visa",
+     "amount": 5000
+    }
+   ],
+   "variantGroup": "대백-iM 뱅크카드(향기카드)",
+   "docDate": "2020-05-08",
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(승인 시점) 국내 가맹점 일시불·할부 이용금액(주유금액 제외), 가족카드 미합산",
+   "grace": "카드사용등록일~다음 달 말일 실적 미달에도 30만원 충족으로 간주",
+   "spendInclusions": [
+    "통신료 자동이체 금액(매출표 접수일 기준)"
+   ],
+   "spendExclusions": [
+    "주유금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "무이자할부: 백화점 내 일부 임대매장·국세·지방세·일시불/해외매출 할부전환",
+    "매출 취소 시 할인금액 재청구"
+   ],
+   "sources": [
+    {
+     "file": "BC카드 상품 페이지 554242 (iM뱅크, 2026-12-11 확인, 심의필 제2020-C1a호-04006호)",
+     "docDate": "2020-05-08"
+    }
+   ],
+   "unverified": [
+    "WebFetch 요약으로 읽음",
+    "연회비 2차년도부터 전년도 이용 300만원 이상 시 면제",
+    "놀이공원·테마파크 개별 할인 표 미확인",
+    "실적 제외 목록은 주유금액만 페이지에 있음",
+    "대구백화점 쿠폰·주차권의 전월실적 조건 원문에 없음"
+   ],
+   "benefits": [
+    {
+     "group": "주요 서비스",
+     "label": "주유",
+     "place": "전 주유소(LPG 포함)",
+     "value": "리터당 60원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "perPaymentSpendCap": 100000,
+     "countLimit": 4,
+     "countScope": "월",
+     "limits": "1일 1회, 월 4회, 1회 주유 10만원까지",
+     "conditions": [
+      "정유사별 공시 휘발유가 기준, 기타 유종은 휘발유가로 환산",
+      "전월실적 산정 시 주유금액 제외"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "대구백화점 무이자",
+     "place": "대구백화점(토·일요일은 전 가맹점)",
+     "value": "2~3개월",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "대구백화점"
+     ],
+     "limits": "2~3개월 무이자",
+     "conditions": [
+      "토·일요일 전 가맹점 2~3개월 무이자",
+      "백화점 내 일부 임대매장·국세·지방세·일시불·해외매출 할부전환 제외"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "영화",
+     "place": "전국 주요 영화관 관람료",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 2000,
+     "countLimit": 2,
+     "countScope": "월",
+     "limits": "월 2회, 연 12회",
+     "conditions": [
+      "현장할인",
+      "연 12회"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "놀이공원",
+     "place": "주요 놀이공원",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "countLimit": 1,
+     "countScope": "월",
+     "limits": "통합 월 1회",
+     "conditions": [
+      "무료입장 및 최대 50% 할인",
+      "놀이공원별 내용은 페이지 표 미확인"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "테마파크",
+     "place": "주요 테마파크",
+     "value": "40%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "countLimit": 1,
+     "countScope": "일",
+     "limits": "테마파크별 1일 1회",
+     "conditions": [
+      "최대 40% 할인"
+     ]
+    },
+    {
+     "group": "업종 청구할인",
+     "label": "철도",
+     "place": "철도",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "shared": "업종 통합",
+     "sharedCap": 15000,
+     "perPaymentCap": 5000,
+     "countLimit": 1,
+     "countScope": "월",
+     "limits": "월 1회, 건당 최대 5천원",
+     "conditions": [
+      "이용금액 2,000원 이하·대행사(여행사·편의점 등) 이용 제외"
+     ]
+    },
+    {
+     "group": "업종 청구할인",
+     "label": "패밀리레스토랑",
+     "place": "아웃백, TGIF, VIPS",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": 10000,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "shared": "업종 통합",
+     "sharedCap": 15000,
+     "perPaymentCap": 10000,
+     "countLimit": 1,
+     "countScope": "월",
+     "merchants": [
+      "아웃백",
+      "TGIF",
+      "VIPS"
+     ],
+     "limits": "월 1회, 최대 1만원",
+     "conditions": [
+      "대형마트·백화점 입점 점포 제외"
+     ]
+    },
+    {
+     "group": "업종 청구할인",
+     "label": "통신",
+     "place": "SKT·KT·LGU+ 통신요금 자동이체",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": 5000,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "shared": "업종 통합",
+     "sharedCap": 15000,
+     "perPaymentCap": 5000,
+     "countLimit": 1,
+     "countScope": "월",
+     "merchants": [
+      "SKT",
+      "KT",
+      "LGU+"
+     ],
+     "limits": "월 1회, 최대 5천원"
+    },
+    {
+     "group": "업종 청구할인",
+     "label": "서적",
+     "place": "교보문고, 영풍문고, YES24",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "shared": "업종 통합",
+     "sharedCap": 15000,
+     "perPaymentCap": 5000,
+     "countLimit": 1,
+     "countScope": "월",
+     "merchants": [
+      "교보문고",
+      "영풍문고",
+      "YES24"
+     ],
+     "limits": "월 1회, 연 12회, 1회 최대 5천원",
+     "conditions": [
+      "연 12회"
+     ]
+    },
+    {
+     "group": "업종 청구할인",
+     "label": "커피",
+     "place": "스타벅스, 투썸플레이스",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": 5000,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "shared": "업종 통합",
+     "sharedCap": 15000,
+     "merchants": [
+      "스타벅스",
+      "투썸플레이스"
+     ],
+     "limits": "월 최대 5천원",
+     "conditions": [
+      "대형마트·백화점 입점 매장, 상품권·선불카드 충전 제외"
+     ]
+    },
+    {
+     "group": "업종 청구할인",
+     "label": "시애틀·다빈치 커피",
+     "place": "슬립인시애틀, 다빈치커피",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "shared": "업종 통합",
+     "sharedCap": 15000,
+     "merchants": [
+      "슬립인시애틀",
+      "다빈치커피"
+     ],
+     "limits": "이용횟수·전월실적 제한 없음",
+     "conditions": [
+      "대형마트·백화점 입점 점포 제외",
+      "실적 체크 제외"
+     ]
+    },
+    {
+     "group": "대구백화점",
+     "label": "대구백화점 쿠폰",
+     "place": "대구백화점 정상상품",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "countLimit": 3,
+     "countScope": "월",
+     "merchants": [
+      "대구백화점"
+     ],
+     "limits": "5% 할인 전자쿠폰 매월 3장",
+     "conditions": [
+      "임대매장·명품 일부·식품 등 일부 매장, 가전 등 일부 상품 제외",
+      "전월실적 조건 원문에 명시 없음"
+     ]
+    },
+    {
+     "group": "대구백화점",
+     "label": "대구백화점 주차",
+     "place": "대구백화점 주차",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": null,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "countLimit": 3,
+     "countScope": "월",
+     "merchants": [
+      "대구백화점"
+     ],
+     "limits": "무료 전자주차권 매월 3장",
+     "conditions": [
+      "출차 시 요금정산소에 카드 제시"
+     ]
+    },
+    {
+     "group": "대백포인트",
+     "label": "대백포인트(대백)",
+     "place": "대구백화점 매출",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "대구백화점"
+     ],
+     "conditions": [
+      "1,000원당 10포인트",
+      "대구백화점에서 현금처럼 사용, 유효기간 24개월"
+     ]
+    },
+    {
+     "group": "대백포인트",
+     "label": "대백포인트(일반)",
+     "place": "일반 가맹점 매출",
+     "value": "0.2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "conditions": [
+      "1,000원당 2포인트",
+      "가족카드 사용분은 본인 회원에게 적립"
+     ]
+    }
+   ]
+  }
+ ]
+}

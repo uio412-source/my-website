@@ -1,0 +1,324 @@
+{
+ "type": "card-terms",
+ "issuer": "KG파이낸셜",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "kg-mobilcard",
+   "queueKey": "kg-mobilcard",
+   "name": "모빌카드",
+   "cardType": "prepaid",
+   "url": "https://www.mobilcard.co.kr/?site=edu",
+   "termsUrl": null,
+   "brands": [],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "모빌카드",
+   "docDate": "2026-12-11",
+   "minimumSpend": 0,
+   "spendBasis": null,
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "무상 제공 모빌포인트 결제분(모빌마켓 2%)",
+    "해외 결제(이용 불가)",
+    "통신요금(이용 불가)"
+   ],
+   "sources": [
+    {
+     "file": "모빌카드 상품 페이지 mobilcard.co.kr ?site=edu (2026-12-11 확인, 심의필 표시 없음)",
+     "docDate": null
+    }
+   ],
+   "unverified": [
+    "docDate: 심의필·날짜 없어 확인일로 둠",
+    "발급사: 페이지에 없음(BC카드 가맹점망 사용)",
+    "모빌마켓 쿠폰(신규 3천원·생일 10%·장바구니 5%)은 쇼핑몰 쿠폰이라 넣지 않음",
+    "바코드결제는 앱 결제(실물카드 아님)",
+    "적립 포인트 유효기간 1년"
+   ],
+   "benefits": [
+    {
+     "group": "기본",
+     "label": "온라인",
+     "place": "계좌연결 충전 후 온라인 결제",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "계좌연결 충전 후 결제 시",
+      "실적 조건 없음",
+      "모빌포인트 적립"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "기본",
+     "label": "오프라인",
+     "place": "계좌연결 충전 후 오프라인 결제",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "계좌연결 충전 후 결제 시",
+      "실적 조건 없음",
+      "모빌포인트 적립"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "기본",
+     "label": "모빌마켓",
+     "place": "모빌마켓 잔액 결제",
+     "value": "2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "무상 제공받은 모빌포인트 결제 금액 제외"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "바코드결제",
+     "label": "CU",
+     "place": "CU 앱 바코드결제",
+     "value": "2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "merchants": [
+      "CU"
+     ],
+     "limits": "한도 없음",
+     "conditions": [
+      "모빌카드 앱 바코드결제 즉시적립",
+      "실적 조건 없음"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "바코드결제",
+     "label": "GS25",
+     "place": "GS25 앱 바코드결제",
+     "value": "2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "merchants": [
+      "GS25"
+     ],
+     "limits": "한도 없음",
+     "conditions": [
+      "모빌카드 앱 바코드결제 즉시적립",
+      "실적 조건 없음"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "바코드결제",
+     "label": "이마트",
+     "place": "이마트 앱 바코드결제",
+     "value": "2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "merchants": [
+      "이마트"
+     ],
+     "limits": "한도 없음",
+     "conditions": [
+      "모빌카드 앱 바코드결제 즉시적립",
+      "실적 조건 없음"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "바코드결제",
+     "label": "매머드커피",
+     "place": "매머드커피 앱 바코드결제",
+     "value": "7.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "merchants": [
+      "매머드커피"
+     ],
+     "limits": "한도 없음",
+     "conditions": [
+      "모빌카드 앱 바코드결제 즉시적립",
+      "실적 조건 없음"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "바코드결제",
+     "label": "롯데리아",
+     "place": "롯데리아 앱 바코드결제",
+     "value": "4.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "merchants": [
+      "롯데리아"
+     ],
+     "limits": "한도 없음",
+     "conditions": [
+      "모빌카드 앱 바코드결제 즉시적립",
+      "실적 조건 없음"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "바코드결제",
+     "label": "할리스",
+     "place": "할리스 앱 바코드결제",
+     "value": "6%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "merchants": [
+      "할리스"
+     ],
+     "limits": "한도 없음",
+     "conditions": [
+      "모빌카드 앱 바코드결제 즉시적립",
+      "실적 조건 없음"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "바코드결제",
+     "label": "다이소",
+     "place": "다이소 앱 바코드결제",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "merchants": [
+      "다이소"
+     ],
+     "limits": "한도 없음",
+     "conditions": [
+      "모빌카드 앱 바코드결제 즉시적립",
+      "실적 조건 없음"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "즉시할인",
+     "label": "KFC",
+     "place": "KFC 실물카드 결제",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "merchants": [
+      "KFC"
+     ],
+     "limits": "한도 없음",
+     "conditions": [
+      "실물카드 결제만",
+      "키오스크는 '신용카드' 선택 시, 일부 특수 매장 불가"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "즉시할인",
+     "label": "할리스",
+     "place": "할리스 실물카드 결제",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "merchants": [
+      "할리스"
+     ],
+     "limits": "한도 없음",
+     "conditions": [
+      "실물카드 결제 또는 키오스크 '신용카드/모빌카드' 버튼 매장"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "제휴",
+     "label": "KG모바일 페이백",
+     "place": "모빌카드 충전·사용액",
+     "value": "최대 4.5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "KG모바일 함께 사용 시 추가 페이백"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    }
+   ],
+   "issueTarget": "만 14세 이상"
+  }
+ ]
+}

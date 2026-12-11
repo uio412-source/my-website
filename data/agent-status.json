@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T14:43:49+09:00",
+  "generatedAt": "2026-12-11T15:00:26+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -611,9 +611,20 @@
             "newIssues": 1,
             "note": "계산 완전 1134→1148. A3 신규 1장(hana-17768 JADE First Centum 5.36%: EV충전 50%, 주유/EV 통합 월 3만 하나머니 한도 근거 상품설명서 7쪽). A2/A9/A10/A11/A15/A16/C1/C2 0"
           }
+        },
+        {
+          "at": "2026-12-11T19:10:00+09:00",
+          "kind": "data",
+          "summary": "상품설명서 정리본이 없던 62장을 발급사 공식 상품 페이지로 조사해 46장 정리(NH 11·BC 2·IBK 1·iM 2·광주 1·전북 5·토스뱅크 4·KB 5·SC 1·신한 3·핀테크 선불 11). 선불카드 정리본을 받도록 inbox.py에 PREPAID_ISSUERS·PREPAID_DOMAINS 추가, 규칙서 7장·AGENTS.md 갱신. 배분 계획·요율 30장 추가",
+          "queueKeys": [],
+          "picking": {
+            "cards": 1575,
+            "newIssues": 0,
+            "note": "계산 완전 1148→1175, 모델없음 308→278. A3 42(새 카드 없음)·A2/A9/A10/A11/A15/A16/C1/C2 0. 한패스 트리플·Npay 머니카드 해외 3% 한도 없음은 원문 '한도 없이'·'무제한' 직접 확인"
+          }
         }
       ],
-      "openIssues": 36
+      "openIssues": 37
     },
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
@@ -1340,11 +1351,21 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 199.2,
+      "ageHours": 199.5,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
+    {
+      "number": 881,
+      "title": "카드 DB: 무실적 기본·조건부 혜택 카드 45장 전월실적 정리",
+      "agent": "기타",
+      "branch": "claude/card-db-full-1",
+      "createdAtKST": "2026-12-11 14:44",
+      "area": "13파일 · data/inbox/card-terms 9 · data/ 2 · docs/ 1 외 1곳",
+      "url": "https://github.com/uio412-source/my-website/pull/881",
+      "draft": true
+    },
     {
       "number": 877,
       "title": "feat(cards): 카드 계산기 첫 탭에 '받을 혜택' 추가",
@@ -2018,20 +2039,6 @@
       "area": "13파일 · data/inbox/travel-events 9 · data/inbox/card-events 2 · data/ 1 외 1곳",
       "files": 13,
       "url": "https://github.com/uio412-source/my-website/pull/842"
-    },
-    {
-      "number": 841,
-      "title": "chore(agent): Pickle 10일차 야간 검수 기록 — PR #840·배포 확인",
-      "agent": "Pickle",
-      "branch": "ai/pickle/agent-record-2026-12-11",
-      "state": "MERGED",
-      "mergedAt": "2026-12-10T17:52:06Z",
-      "mergedAtKST": "2026-12-11 02:52",
-      "createdAt": "2026-12-10T17:51:11Z",
-      "createdAtKST": "2026-12-11 02:51",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/841"
     }
   ],
   "queue": {
@@ -3424,6 +3431,15 @@
       "status": "open",
       "reason": "머니트리는 공식 페이지에 상시 혜택 수치가 없고, 토스 유스·카카오뱅크 mini는 상시 혜택이 없는 10대 선불카드, 와이어바알리는 공식 카드 안내를 못 찾음",
       "retry": "공식 혜택 안내가 생기면 같은 방식(prepaid)으로 추가",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Claude",
+      "target": "정리본 없는 카드 16장: 수협 국고·보탬e 4장·우체국 2장(JS 전용), 수협 비자플래티늄(단종), 전북 K패스·PLUS YOUNG·원프렌즈·군산교육(페이지 없음), 롯데 손해보험 2장(사이트 접근 불가), SC THE 1 스카이패스·하나 대구로(JS 전용), 카카오뱅크 모임 체크(robots 차단)",
+      "status": "open",
+      "reason": "발급사 공식 페이지를 읽지 못함. 짐작해 채우지 않음",
+      "retry": "브라우저로 상품 페이지를 열어 혜택 표를 읽거나 Drive 안내장을 찾기",
       "ref": ""
     },
     {
