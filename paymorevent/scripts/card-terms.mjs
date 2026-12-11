@@ -30,11 +30,15 @@ export function looseName(name) {
     .replace(/\([^)]*\)|\[[^\]]*\]/g, ' ').replace(PREFIX, '').replace(/bc\s*바로/g, '')
     .replace(/카드|체크|신용/g, '').replace(/[^0-9a-z가-힣]/g, '');
 }
-export function sameCard(terms, card) {
-  if (terms.cardType !== card.type) return false;
-  const a = looseName(terms.name), b = looseName(card.name);
+function sameName(termsName, cardName) {
+  const a = looseName(termsName), b = looseName(cardName);
   // '신한카드 봄'·'신한카드 집'처럼 이름이 한 글자면 똑같을 때만
   return a === b ? a.length > 0 : a.length >= 2 && b.length >= 2 && (a.includes(b) || b.includes(a));
+}
+export function sameCard(terms, card) {
+  if (terms.cardType !== card.type) return false;
+  // 카드사가 이름만 바꾼 카드(K-패스 → 모두의카드)는 정리본이 옛 이름일 수 있어 검색 별칭(옛 이름)도 봅니다.
+  return [card.name, ...(Array.isArray(card.searchAliases) ? card.searchAliases : [])].some(name => sameName(terms.name, name));
 }
 
 // 혜택 표 대조: 카드 DB 혜택 제목(없으면 설명 앞부분)의 낱말이 정리본(구분·적용처·조건)에 있으면 담은 것으로 봄.
