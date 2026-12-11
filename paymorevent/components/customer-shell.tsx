@@ -142,9 +142,12 @@ function DbProgress() {
   if (!data?.rows.length) return null;
   const all = share(data.rows.reduce((n, r) => n + r.done, 0), data.rows.reduce((n, r) => n + r.total, 0));
   const [, month, day] = data.asOf.split('-').map(Number);
-  return <section className="mc-dbp" aria-label="DB 작업 진행률">
-    <span className="mc-dbp-head"><span>DB 작업</span><b>{shareText(all)}</b><small>{month}/{day} 기준</small></span>
-    <Meter value={all} label="DB 작업 전체" />
+  // 손님에게는 한 줄 요약만 보이고, 항목별 진행률은 펼쳐서 봅니다(2026-12-11 Cards 화면 정리).
+  return <details className="mc-dbp">
+    <summary>
+      <span className="mc-dbp-head"><span>데이터 수집 현황</span><b>{shareText(all)}</b><small>{month}/{day} 기준</small></span>
+      <Meter value={all} label="데이터 수집 전체" />
+    </summary>
     <ul>
       {data.rows.map(row => {
         const p = share(row.done, row.total);
@@ -157,7 +160,7 @@ function DbProgress() {
       })}
     </ul>
     <small>이벤트 출처는 최근 7일 안에 모은 곳</small>
-  </section>;
+  </details>;
 }
 
 // 바닥글 '전체 메뉴'에 붙는 한 줄 설명 (상단에서 뺀 메뉴는 여기서 찾을 수 있게)
@@ -167,7 +170,7 @@ const MENU_HINT: Record<string, string> = {cashback: '발급 지원금 비교'};
 const FAMILY_SITES = [
   {id: 'stocks', name: 'Mr. Stocks', desc: '마켓뷰 · 분배금', href: () => sitePath('../ungjup.html')},
   {id: 'hotels', name: 'Mr. Hotels', desc: '호텔 지도 · 등급표', href: () => sitePath('../hotels/')},
-  {id: 'travel', name: 'Mr. Travel', desc: '여행 혜택 · 여행지', href: () => sitePath('../travel/')},
+  {id: 'travel', name: 'Mr. Travel', desc: '여행지 · 여행준비', href: () => sitePath('../travel/')},
 ] as const;
 
 export function SiteFooter({current, onNav}: {current?: string; onNav?: (id: string) => void} = {}) {

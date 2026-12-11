@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-11 10:44 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-11 10:48 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-11 10:44 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#848](https://github.com/uio412-source/my-website/pull/848) | Claude | cards: 계산기 정확도 — 건당 한도·가맹점 한정·발급 대상 구조화 | 2026-12-11 10:46 | 17파일 · paymorevent/ 11 · docs/ 3 · data/ 2 외 1곳 | 머지 |
 | [#847](https://github.com/uio412-source/my-website/pull/847) | Claude | data: 현대카드 이벤트 12월 갱신 30건 (Claude) | 2026-12-11 10:28 | 5파일 · data/ 2 · docs/ 2 · data/inbox/card-event… | 머지 |
 | [#846](https://github.com/uio412-source/my-website/pull/846) | Claude | 수집 PR 자동 머지: GitHub의 pull_request_target 기본 차단 대응 (pull_req… | 2026-12-11 09:56 | 2파일 · .github/ 1 · 루트 1 | 머지 |
 | [#845](https://github.com/uio412-source/my-website/pull/845) | Pickle | chore(agent): Pickle 호텔 도메인·신년 패키지 기록 — PR #844·배포 확인, 잠금 해제 | 2026-12-11 07:39 | 3파일 · data/ 2 · docs/ 1 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-11 10:44 KST · `python tools/data/agent_sync.py` · 기�
 | [#826](https://github.com/uio412-source/my-website/pull/826) | Pickle | fix(cards): 카드 618장 원문 대조 7일차 — 통합 한도·전월실적 29장 정정 | 2026-12-08 03:30 | 13파일 · data/inbox/card-terms 9 · docs/ 2 · data… | 머지 |
 | [#825](https://github.com/uio412-source/my-website/pull/825) | Pickle | feat(cards): 카드 DB 엑셀 내려받기 기능 제거 | 2026-12-07 10:05 | 5파일 · paymorevent/ 4 · 루트 1 | 머지 |
 | [#824](https://github.com/uio412-source/my-website/pull/824) | Pickle | docs(cards): 6일차 검수 결과 수치 정정 — 응답 154장·이상 없음 135장 | 2026-12-07 03:57 | 1파일 · docs/ 1 | 머지 |
-| [#823](https://github.com/uio412-source/my-website/pull/823) | Pickle | chore(agent): Pickle 2026-12-07 6일차 검수 기록 — PR #822·배포 확인 | 2026-12-07 03:52 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -106,7 +106,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | - | - | 0건 |
-| Claude | `data/agent-notes/claude.json` | #847 data: 현대카드 이벤트 12월 갱신 30건 (Claude) | 2026-12-11 10:28 | 33건 |
+| Claude | `data/agent-notes/claude.json` | #848 cards: 계산기 정확도 — 건당 한도·가맹점 한정·발급 … | 2026-12-11 10:46 | 33건 |
 | Pickle | `data/agent-notes/pickle.json` | #845 chore(agent): Pickle 호텔 도메인·신년 패키… | 2026-12-11 07:39 | 216건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 

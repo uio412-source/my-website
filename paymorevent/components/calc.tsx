@@ -23,6 +23,10 @@ const PRESETS: {id: string; label: string; shares: Partial<CategoryMix>}[] = [
   {id: 'online', label: '온라인 쇼핑 위주', shares: {online: 40, food: 14, mart: 12, telecom: 9, transit: 6, overseas: 6, fuel: 3, giftcard: 5, other: 5}},
 ];
 const defaultMix = () => Object.fromEntries(CATEGORIES.map(c => [c.id, c.share])) as CategoryMix;
+/** 입력칸 금액은 쉼표로 끊어 보여 줍니다(1500000 → 1,500,000) */
+const commas = (digits: string) => digits ? Number(digits).toLocaleString('ko-KR') : '';
+/** 1500000 → 150만원, 1234567 → 약 123만원 */
+const manwon = (n: number) => `${n % 10000 ? '약 ' : ''}${Math.round(n / 10000).toLocaleString('ko-KR')}만원`;
 const rateText = (value: number) => `${Number(value.toFixed(2)).toLocaleString('ko-KR')}%`;
 
 /** 지갑에 담은 카드 + 같은 상품의 다른 브랜드·디자인 변형 */
@@ -81,13 +85,13 @@ export function PayCalc({cards}: {cards: Card[]}) {
         <span className="cl-label" id="cl-amount-label">결제 금액</span>
         <div className="cl-amount">
           <label className="cl-amount-in">
-            <input inputMode="numeric" value={amountText} aria-labelledby="cl-amount-label"
+            <input inputMode="numeric" value={commas(amountText)} aria-labelledby="cl-amount-label"
               onChange={e => changeAmount(e.target.value)} placeholder="0"/>
             <span>원</span>
           </label>
           <div className="cl-quick">{AMOUNTS.map(v => <button key={v} type="button" aria-pressed={amount === v} onClick={() => { setAmountText(String(v)); setMore(5); }}>{v / 10000}만</button>)}</div>
         </div>
-        {amount >= 10000 && <small className="cl-hint">{Number(amount).toLocaleString('ko-KR')}원</small>}
+        {amount >= 10000 && <small className="cl-hint">{manwon(amount)}</small>}
       </div>
       <div className="cl-field">
         <span className="cl-label" id="cl-category-label">어디서 결제하나요</span>
@@ -285,13 +289,13 @@ function PlanPanel({totalText, setTotalText, shares, sum, setShare, applyPreset,
       <label className="cl-label" htmlFor="cl-total">한 달 카드 소비</label>
       <div className="cl-amount">
         <div className="cl-amount-in">
-          <input id="cl-total" inputMode="numeric" value={totalText} aria-describedby="cl-total-format"
+          <input id="cl-total" inputMode="numeric" value={commas(totalText)} aria-describedby="cl-total-format"
             onChange={e => setTotalText(e.target.value.replace(/[^\d]/g, '').slice(0, 9))} placeholder="0"/>
           <span>원</span>
         </div>
         <div className="cl-quick">{TOTALS.map(v => <button key={v} type="button" aria-pressed={total === v} onClick={() => setTotalText(String(v))}>{v / 10000}만</button>)}</div>
       </div>
-      <small className="cl-hint" id="cl-total-format">{total > 0 ? `${total.toLocaleString('ko-KR')}원 (${Math.round(total / 10000).toLocaleString('ko-KR')}만원)` : '예: 1500000'}</small>
+      <small className="cl-hint" id="cl-total-format">{total > 0 ? manwon(total) : '예: 1,500,000'}</small>
     </div>
     <div className="cl-field">
       <div className="cl-mix-head"><span className="cl-label">어디에 쓰나요 <small>합계 {sum}%</small></span><button type="button" className="mc-link" onClick={() => applyPreset({})}>기본 비중으로</button></div>

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T10:44:41+09:00",
+  "generatedAt": "2026-12-11T10:48:31+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -35,13 +35,13 @@
     "Claude": {
       "noteFile": "data/agent-notes/claude.json",
       "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
-      "updatedAt": "2026-12-11T15:00:00+09:00",
+      "updatedAt": "2026-12-11T16:00:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 847,
-        "title": "data: 현대카드 이벤트 12월 갱신 30건 (Claude)",
-        "mergedAt": "2026-12-11T01:28:07Z",
-        "mergedAtKST": "2026-12-11 10:28"
+        "number": 848,
+        "title": "cards: 계산기 정확도 — 건당 한도·가맹점 한정·발급 대상 구조화",
+        "mergedAt": "2026-12-11T01:46:20Z",
+        "mergedAtKST": "2026-12-11 10:46"
       },
       "runs": [
         {
@@ -532,6 +532,12 @@
           "kind": "code",
           "pr": 98,
           "summary": "발레파킹 카드 이름 묶기(cardNorm)·카드 DB 연결(catalogId) 보강, inbox.py card_key/card_finder 추가 (카드 90→79종)",
+          "queueKeys": []
+        },
+        {
+          "at": "2026-12-11T16:00:00+09:00",
+          "kind": "code",
+          "summary": "Cards 화면 정리: 계산기 금액 입력칸 쉼표 표시·만원 요약, 바닥글 DB 진행률 상자를 '데이터 수집 현황' 접힘 상자로, Travel 설명 '여행지 · 여행준비'",
           "queueKeys": []
         }
       ],
@@ -1248,7 +1254,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 195.2,
+      "ageHours": 195.3,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -1385,6 +1391,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 848,
+      "title": "cards: 계산기 정확도 — 건당 한도·가맹점 한정·발급 대상 구조화",
+      "agent": "Claude",
+      "branch": "ai/claude/calc-accuracy",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T01:46:20Z",
+      "mergedAtKST": "2026-12-11 10:46",
+      "createdAt": "2026-12-11T01:45:03Z",
+      "createdAtKST": "2026-12-11 10:45",
+      "area": "17파일 · paymorevent/ 11 · docs/ 3 · data/ 2 외 1곳",
+      "files": 17,
+      "url": "https://github.com/uio412-source/my-website/pull/848"
+    },
     {
       "number": 847,
       "title": "data: 현대카드 이벤트 12월 갱신 30건 (Claude)",
@@ -1930,20 +1950,6 @@
       "area": "3파일 · data/ 2 · docs/ 1",
       "files": 3,
       "url": "https://github.com/uio412-source/my-website/pull/809"
-    },
-    {
-      "number": 808,
-      "title": "fix(cards): 계산기가 첫 화면 일부 카드로 먼저 계산해 1위가 바뀌던 문제",
-      "agent": "Pickle",
-      "branch": "ai/pickle/calc-ready",
-      "state": "MERGED",
-      "mergedAt": "2026-12-06T01:23:06Z",
-      "mergedAtKST": "2026-12-06 10:23",
-      "createdAt": "2026-12-06T01:22:59Z",
-      "createdAtKST": "2026-12-06 10:22",
-      "area": "2파일 · paymorevent/ 2",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/808"
     }
   ],
   "queue": {
