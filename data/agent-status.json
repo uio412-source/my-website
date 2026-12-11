@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T07:38:21+09:00",
+  "generatedAt": "2026-12-11T10:25:56+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -35,10 +35,27 @@
     "Claude": {
       "noteFile": "data/agent-notes/claude.json",
       "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
-      "updatedAt": "2026-12-04T05:00:00+09:00",
+      "updatedAt": "2026-12-11T12:00:00+09:00",
       "lock": null,
-      "lastMergedPR": null,
+      "lastMergedPR": {
+        "number": 846,
+        "title": "수집 PR 자동 머지: GitHub의 pull_request_target 기본 차단 대응 (pull_request로 전환)",
+        "mergedAt": "2026-12-11T00:56:09Z",
+        "mergedAtKST": "2026-12-11 09:56"
+      },
       "runs": [
+        {
+          "at": "2026-12-11T12:00:00+09:00",
+          "kind": "collect",
+          "pr": null,
+          "summary": "card-events 현대카드 30건(공식 이벤트 목록 89건 전수 대조, 브라우저) — 매달 다시 여는 '신규 회원 연회비 캐시백' 16종이 DB엔 10월 말 종료로 남아 마감으로 보이던 것을 12-01~12-31로 갱신(kind cashback, 상세 2건 Q61018·Z0V730에서 응모 없이 온라인 발급+조건 충족 시 지급 확인, 공통 조건만 옮김). 기존 상세 기록 6건(MY BUSINESS ZERO Up·쏘카·대한항공·연회비 100%·Cattelan·THE SIX) 날짜·제목 갱신, 무이자·M포인트 자동사용 2건 기간 갱신, 목록에만 있던 새 이벤트 6건(뚜레쥬르 70%·보험 M포인트 4·제휴 호텔 12~1월) 추가. scratch 병합 결과 현대카드 120→126건, 진행 중 77→101건, 제목 중복 0",
+          "queueKeys": [],
+          "picking": {
+            "checked": 0,
+            "newIssues": 0,
+            "note": "이벤트만 바뀌어 picking_audit 대상 아님"
+          }
+        },
         {
           "at": "2026-12-04T05:00:00+09:00",
           "kind": "collect",
@@ -506,7 +523,7 @@
           "queueKeys": []
         }
       ],
-      "openIssues": 28
+      "openIssues": 31
     },
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
@@ -514,10 +531,10 @@
       "updatedAt": "2026-12-11T08:05:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 844,
-        "title": "feat(hotels): hotel-events 인정 도메인 확장(독립 호텔·카드사 공식) + 신년 패키지 2건",
-        "mergedAt": "2026-12-10T22:34:15Z",
-        "mergedAtKST": "2026-12-11 07:34"
+        "number": 845,
+        "title": "chore(agent): Pickle 호텔 도메인·신년 패키지 기록 — PR #844·배포 확인, 잠금 해제",
+        "mergedAt": "2026-12-10T22:39:28Z",
+        "mergedAtKST": "2026-12-11 07:39"
       },
       "runs": [
         {
@@ -1219,7 +1236,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 192.1,
+      "ageHours": 194.9,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -1356,6 +1373,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 846,
+      "title": "수집 PR 자동 머지: GitHub의 pull_request_target 기본 차단 대응 (pull_request로 전환)",
+      "agent": "Claude",
+      "branch": "ai/claude/fix-automerge-trigger",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T00:56:09Z",
+      "mergedAtKST": "2026-12-11 09:56",
+      "createdAt": "2026-12-11T00:50:37Z",
+      "createdAtKST": "2026-12-11 09:50",
+      "area": "2파일 · .github/ 1 · 루트 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/846"
+    },
+    {
+      "number": 845,
+      "title": "chore(agent): Pickle 호텔 도메인·신년 패키지 기록 — PR #844·배포 확인, 잠금 해제",
+      "agent": "Pickle",
+      "branch": "ai/pickle/hotel-domains-record-2026-12-11",
+      "state": "MERGED",
+      "mergedAt": "2026-12-10T22:39:28Z",
+      "mergedAtKST": "2026-12-11 07:39",
+      "createdAt": "2026-12-10T22:38:40Z",
+      "createdAtKST": "2026-12-11 07:38",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/845"
+    },
     {
       "number": 844,
       "title": "feat(hotels): hotel-events 인정 도메인 확장(독립 호텔·카드사 공식) + 신년 패키지 2건",
@@ -1887,34 +1932,6 @@
       "area": "2파일 · paymorevent/ 2",
       "files": 2,
       "url": "https://github.com/uio412-source/my-website/pull/807"
-    },
-    {
-      "number": 806,
-      "title": "chore(agent): Pickle 계산기 개편(#805) 기록·현황판 갱신",
-      "agent": "Pickle",
-      "branch": "ai/pickle/calc-rebuild-note",
-      "state": "MERGED",
-      "mergedAt": "2026-12-06T01:12:39Z",
-      "mergedAtKST": "2026-12-06 10:12",
-      "createdAt": "2026-12-06T01:12:27Z",
-      "createdAtKST": "2026-12-06 10:12",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/806"
-    },
-    {
-      "number": 805,
-      "title": "fix(cards): 계산기를 검증된 데이터 중심으로 개편 + 메뉴 별빛 아이콘",
-      "agent": "Pickle",
-      "branch": "ai/pickle/calc-rebuild",
-      "state": "MERGED",
-      "mergedAt": "2026-12-06T01:03:11Z",
-      "mergedAtKST": "2026-12-06 10:03",
-      "createdAt": "2026-12-06T01:02:10Z",
-      "createdAtKST": "2026-12-06 10:02",
-      "area": "7파일 · paymorevent/ 6 · 루트 1",
-      "files": 7,
-      "url": "https://github.com/uio412-source/my-website/pull/805"
     }
   ],
   "queue": {
@@ -3105,6 +3122,15 @@
     {
       "date": "",
       "agent": "Claude",
+      "target": "hotels/valet.json pending 4장(삼성·롯데 PDF 출처)",
+      "status": "open",
+      "reason": "static11.samsungcard.com·image.lottecard.co.kr PDF가 컨테이너 프록시에서 막히고 WebFetch는 robots로 거절",
+      "retry": "브라우저에서 PDF를 열거나 HJ가 첨부",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Claude",
       "target": "hyundai-mbzrup·mbzro·zroscmbe3 (ZERO Up·ZERO Edition3·SC ZERO 할인형)",
       "status": "open",
       "reason": "할인형 변형은 정리본이 없고(이름에 '(할인형)'이 붙은 카드 DB 항목), 할인형 가이드북 본문을 못 찾음",
@@ -3253,6 +3279,24 @@
       "status": "open",
       "reason": "머니트리는 공식 페이지에 상시 혜택 수치가 없고, 토스 유스·카카오뱅크 mini는 상시 혜택이 없는 10대 선불카드, 와이어바알리는 공식 카드 안내를 못 찾음",
       "retry": "공식 혜택 안내가 생기면 같은 방식(prepaid)으로 추가",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Claude",
+      "target": "현대카드 이벤트 — 조건을 상세로 못 확인한 12월 갱신분(XW1001 케이뱅크 BUSINESS·CNE507 에너지플러스·BF1054 올리브영 Plus·IC8576 아멕스 Edition2 40만원·TE6524 e hi-pass·R91024 넥슨·16W773 기아 인증중고차·XJO693/208407 부분 무이자·보험 주유권 GM1016·K81005·XK1041·E6T925·J0T914·GX7957·NXA924·580010·216131·XV1005·OAO727)",
+      "status": "open",
+      "reason": "공식 목록엔 12-01~12-31(또는 새 기간)로 올라왔지만 DB 조건이 11월 기준(응모 마감 11/30 등)이거나 응모 여부를 몰라 entryRequired를 정할 수 없음. 값을 지어내지 않으려고 이번 파일에서 뺌. hyundaicard.com은 컨테이너에서 막혀 브라우저로만 열림",
+      "retry": "브라우저로 각 상세(CPBEV0101_06.hc?bnftWebEvntCd=코드)를 열어 응모·조건 확인 후 inbox 추가",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Claude",
+      "target": "현대카드 코스트코·Npay 이벤트 event-121e0be3(P9F775)·event-255fadac(UTY980)",
+      "status": "open",
+      "reason": "DB엔 진행 중인데 2026-12-11 공식 진행 중 목록 89건에 없음. 끝났을 수 있으나 종료 공지를 못 봐서 그대로 둠",
+      "retry": "현대카드 종료 이벤트 목록이나 상세에서 종료일 확인",
       "ref": ""
     },
     {

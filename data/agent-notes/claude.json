@@ -1,9 +1,21 @@
 {
   "agent": "Claude",
   "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
-  "updatedAt": "2026-12-04T05:00:00+09:00",
+  "updatedAt": "2026-12-11T12:00:00+09:00",
   "lock": null,
   "runs": [
+    {
+      "at": "2026-12-11T12:00:00+09:00",
+      "kind": "collect",
+      "pr": null,
+      "summary": "card-events 현대카드 30건(공식 이벤트 목록 89건 전수 대조, 브라우저) — 매달 다시 여는 '신규 회원 연회비 캐시백' 16종이 DB엔 10월 말 종료로 남아 마감으로 보이던 것을 12-01~12-31로 갱신(kind cashback, 상세 2건 Q61018·Z0V730에서 응모 없이 온라인 발급+조건 충족 시 지급 확인, 공통 조건만 옮김). 기존 상세 기록 6건(MY BUSINESS ZERO Up·쏘카·대한항공·연회비 100%·Cattelan·THE SIX) 날짜·제목 갱신, 무이자·M포인트 자동사용 2건 기간 갱신, 목록에만 있던 새 이벤트 6건(뚜레쥬르 70%·보험 M포인트 4·제휴 호텔 12~1월) 추가. scratch 병합 결과 현대카드 120→126건, 진행 중 77→101건, 제목 중복 0",
+      "queueKeys": [],
+      "picking": {
+        "checked": 0,
+        "newIssues": 0,
+        "note": "이벤트만 바뀌어 picking_audit 대상 아님"
+      }
+    },
     {
       "at": "2026-12-04T05:00:00+09:00",
       "kind": "collect",
@@ -472,6 +484,27 @@
     }
   ],
   "skipped": [
+    {
+      "date": "2026-12-11",
+      "target": "hotels/valet.json pending 4장(삼성·롯데 PDF 출처)",
+      "status": "open",
+      "reason": "static11.samsungcard.com·image.lottecard.co.kr PDF가 컨테이너 프록시에서 막히고 WebFetch는 robots로 거절",
+      "retry": "브라우저에서 PDF를 열거나 HJ가 첨부"
+    },
+    {
+      "date": "2026-12-11",
+      "target": "현대카드 코스트코·Npay 이벤트 event-121e0be3(P9F775)·event-255fadac(UTY980)",
+      "status": "open",
+      "reason": "DB엔 진행 중인데 2026-12-11 공식 진행 중 목록 89건에 없음. 끝났을 수 있으나 종료 공지를 못 봐서 그대로 둠",
+      "retry": "현대카드 종료 이벤트 목록이나 상세에서 종료일 확인"
+    },
+    {
+      "date": "2026-12-11",
+      "target": "현대카드 이벤트 — 조건을 상세로 못 확인한 12월 갱신분(XW1001 케이뱅크 BUSINESS·CNE507 에너지플러스·BF1054 올리브영 Plus·IC8576 아멕스 Edition2 40만원·TE6524 e hi-pass·R91024 넥슨·16W773 기아 인증중고차·XJO693/208407 부분 무이자·보험 주유권 GM1016·K81005·XK1041·E6T925·J0T914·GX7957·NXA924·580010·216131·XV1005·OAO727)",
+      "status": "open",
+      "reason": "공식 목록엔 12-01~12-31(또는 새 기간)로 올라왔지만 DB 조건이 11월 기준(응모 마감 11/30 등)이거나 응모 여부를 몰라 entryRequired를 정할 수 없음. 값을 지어내지 않으려고 이번 파일에서 뺌. hyundaicard.com은 컨테이너에서 막혀 브라우저로만 열림",
+      "retry": "브라우저로 각 상세(CPBEV0101_06.hc?bnftWebEvntCd=코드)를 열어 응모·조건 확인 후 inbox 추가"
+    },
     {
       "date": "2026-11-28",
       "target": "hyundai-mmbfb·mmbes M F&B·E-seller, hyundai-xmbfb·xmbrt·xmbes X F&B·Retail·E-seller",
