@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-11 10:25 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-11 10:44 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-11 10:25 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#847](https://github.com/uio412-source/my-website/pull/847) | Claude | data: 현대카드 이벤트 12월 갱신 30건 (Claude) | 2026-12-11 10:28 | 5파일 · data/ 2 · docs/ 2 · data/inbox/card-event… | 머지 |
 | [#846](https://github.com/uio412-source/my-website/pull/846) | Claude | 수집 PR 자동 머지: GitHub의 pull_request_target 기본 차단 대응 (pull_req… | 2026-12-11 09:56 | 2파일 · .github/ 1 · 루트 1 | 머지 |
 | [#845](https://github.com/uio412-source/my-website/pull/845) | Pickle | chore(agent): Pickle 호텔 도메인·신년 패키지 기록 — PR #844·배포 확인, 잠금 해제 | 2026-12-11 07:39 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#844](https://github.com/uio412-source/my-website/pull/844) | Pickle | feat(hotels): hotel-events 인정 도메인 확장(독립 호텔·카드사 공식) + 신년 패키지… | 2026-12-11 07:34 | 6파일 · tools/data 2 · data/ 1 · data/inbox/hotel… | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-11 10:25 KST · `python tools/data/agent_sync.py` · 기�
 | [#825](https://github.com/uio412-source/my-website/pull/825) | Pickle | feat(cards): 카드 DB 엑셀 내려받기 기능 제거 | 2026-12-07 10:05 | 5파일 · paymorevent/ 4 · 루트 1 | 머지 |
 | [#824](https://github.com/uio412-source/my-website/pull/824) | Pickle | docs(cards): 6일차 검수 결과 수치 정정 — 응답 154장·이상 없음 135장 | 2026-12-07 03:57 | 1파일 · docs/ 1 | 머지 |
 | [#823](https://github.com/uio412-source/my-website/pull/823) | Pickle | chore(agent): Pickle 2026-12-07 6일차 검수 기록 — PR #822·배포 확인 | 2026-12-07 03:52 | 3파일 · data/ 2 · docs/ 1 | 머지 |
-| [#822](https://github.com/uio412-source/my-website/pull/822) | Pickle | fix(cards): 카드 359장 야간 가속 검수 6일차 — 월 통합 한도 누락 등 19장 정정 | 2026-12-07 03:48 | 16파일 · data/inbox/card-terms 9 · data/ 3 · docs… | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -106,7 +106,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | - | - | 0건 |
-| Claude | `data/agent-notes/claude.json` | #846 수집 PR 자동 머지: GitHub의 pull_request… | 2026-12-11 09:56 | 31건 |
+| Claude | `data/agent-notes/claude.json` | #847 data: 현대카드 이벤트 12월 갱신 30건 (Claude) | 2026-12-11 10:28 | 33건 |
 | Pickle | `data/agent-notes/pickle.json` | #845 chore(agent): Pickle 호텔 도메인·신년 패키… | 2026-12-11 07:39 | 216건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 
@@ -114,7 +114,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 272건
+### 다시 볼 것 (open) — 274건
 
 - **2026-12-11 · Pickle · 이응패스 여민전 체크카드(2026-12-31 중단, 하나카드 공지 MKANNC0020M.web?AN_NO=14582)**
   - 사유: 공지는 하나카드 발급 카드 기준이고 DB의 nh-90010565는 NH농협 발급 카드라 다른 상품에 적용할 수 없음
@@ -549,12 +549,18 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 - **- · Claude · shinhan-202608120001 나라사랑카드 체크(유나) · shinhan-202205190001 신한카드 플리**
   - 사유: 상세 주소(2014054·1216829)가 shinhancard.com 검색 결과에 안 나와 WebFetch 권한(PROVENANCE) 확보 실패
   - 재시도: 브라우저가 있는 에이전트가 카드 DB sourceUrl로 직접 열기, 또는 검색 색인이 생기면 다시
+- **- · Claude · terms_to_plans.py 변환 note의 '월 None회'(횟수를 못 읽은 줄에 None이 그대로 찍힘)**
+  - 사유: ChatGPT 열린 PR #695·#688·#286이 같은 파일을 고치는 중이라 손대지 않음
+  - 재시도: 그 PR들이 정리되면 times_per_month가 None일 때 문구를 빼기
 - **- · Claude · tools/data/inbox.py card-terms cardId 규칙**
   - 사유: ID 정규식이 소문자만 받아 대문자가 든 카드 DB id(lotte-P14715-A14715, kj-CDR…)를 cardId에 못 넣음 → cardId null + queueKey로 둠(머지는 이름으로 연결됨)
   - 재시도: check_card_terms에서 cardId만 카드 DB id 형식(대소문자)을 허용하도록 고치기
 - **- · Claude · 가족 변형 카드 95장 — card-terms 없음(queue.py가 familyName으로 묶어 대기열에 안 올림)**
   - 사유: card-terms.mjs는 정확한 카드 id로만 붙여서 디자인 변형(틴업 하츄핑 등)·혜택이 다른 변형(할인형/포인트형, 아시아나/스카이패스 등) 상세 화면에는 정리본이 없음. 신한 37·현대 16·NH 13·KB 12·삼성 6 등
   - 재시도: 코드: 디자인 변형은 같은 family 머리 카드 정리본을 빌려 쓰기(혜택이 같을 때만). 데이터: 혜택이 다른 변형은 queue.py가 따로 올리게
+- **- · Claude · 계산기 '확인 필요' 117장·'한도 미상' 30장·요율 모델 없음 409장**
+  - 사유: 정리본 줄과 기계 변환 규칙 이름이 안 맞거나 한도를 원문에서 못 찾음. 값을 짐작해 채우지 않음
+  - 재시도: node --experimental-strip-types paymorevent/scripts/calc-coverage.mjs --list 확인필요 로 목록을 뽑아 상품설명서에서 perPaymentCap·perPaymentSpendCap·merchants를 채우기
 - **- · Claude · 대기열 card todo 22장(kb-09084·internet-1/3/4/5/6·hana-16798·lotte 2·suhyup 4·post-600107330301·jb-debit 9)**
   - 사유: 4장 사유(부가서비스 없음·기간 프로모션뿐·상품설명서 미공시·상세 리다이렉트·심의필 없음·접속 실패) 그대로이고 적힌 재시도 조건(새 판 게시·프로모션 종료 등)이 아직 안 됨 — Grok 12-02 확인과 같아 이번엔 다시 열지 않음. 사실상 대기열 소진
   - 재시도: 조건이 풀리면(2027-01 카카오뱅크 모임 프로모션 종료, 토스·전북 상품설명서 공시) 다시. 그 전에는 매일 수집이 가족 변형·오래된 정리본 갱신 쪽으로 가야 함(HJ 결정 필요)

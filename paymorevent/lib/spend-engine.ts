@@ -13,6 +13,9 @@
 // 4) 전용 가맹점·브랜드 혜택과 시간대·일 회수 조건 혜택은 업종 일반 비교에서 분리합니다.
 //    (삼성라이온즈 입장권, 라온즈파크 식음매장, 오전 5~9시 음식점 50% 등이 일반 업종 상단을 차지하지 않게)
 // 5) '건당 N원 이상'은 최소 결제 조건이지 건당 한도가 아닙니다(A15).
+// 6) 상품설명서 정리본에서 구조화한 조건(scripts/rule-terms.mjs, 2026-12-11 HJ 요청)을 먼저 씁니다:
+//    건당 혜택 한도(perPaymentCap)·1회 이용금액 한도(perPaymentSpendCap)·가맹점 목록 혜택(merchantOnly)·발급 대상 제한(issueTarget).
+//    정리본 줄과 맞추지 못한 기계 변환 규칙은 '건당 조건 확인 필요'로 표시합니다.
 // 모든 값은 카드사 원문을 정리한 추정치이며, 화면에서는 '예상'으로 표시합니다.
 import type {Card, RewardRate} from './catalog-types';
 
@@ -40,10 +43,10 @@ const RULES: {id: SpendCategory; re: RegExp}[] = [
   {id: 'giftcard', re: /상품권|기프트\s*카드|선불\s*카드|온누리|문화상품권|기프트콘/},
   {id: 'transit', re: /대중교통|교통|버스|지하철|택시|철도|KTX|SRT|교통\s*카드|고속버스|기차|하이패스|통행료/},
   {id: 'fuel', re: /주유|LPG|충전소|유류|휘발유|경유/},
-  {id: 'telecom', re: /통신|이동통신|휴대폰|인터넷\s*요금|자동\s*납부|구독|정기결제|렌탈|보험|공과금|관리비|전기\s*요금|가스\s*요금|수도\s*요금|OTT|멤버십/},
+  {id: 'telecom', re: /통신|이동통신|휴대폰|인터넷\s*요금|자동\s*납부|구독|정기결제|스트리밍|렌탈|보험|공과금|관리비|전기\s*요금|가스\s*요금|수도\s*요금|OTT|멤버십/},
   {id: 'food', re: /외식|음식|식당|식음료|식음매장|카페|커피|베이커리|디저트|패스트푸드|배달|푸드|주점|술집|프랜차이즈|레스토랑/},
   {id: 'mart', re: /마트|편의점|슈퍼|할인점|백화점|SSG|이마트|홈플러스|코스트코|생활\s*잡화|잡화|드럭스토어|올리브영|생필품|H&B/},
-  {id: 'online', re: /온라인|인터넷\s*쇼핑|쇼핑|이커머스|간편결제|앱\s*스토어|구글\s*플레이|디지털\s*콘텐츠|스트리밍|넷플릭스|유튜브|배달\s*앱|쿠팡|무신사/},
+  {id: 'online', re: /온라인|인터넷\s*쇼핑|쇼핑|이커머스|간편결제|앱\s*스토어|구글\s*플레이|디지털\s*콘텐츠|배달\s*앱|쿠팡|무신사/},
   {id: 'overseas', re: /해외|외화|글로벌|해외\s*겸용/},
 ];
 const GENERAL_ALL = /국내외|모든\s*가맹점|전\s*가맹점|가맹점\s*(?:구분|제한)\s*없|어디서나|일반\s*적격/;
@@ -121,6 +124,10 @@ export type SpendRule = {
   minSpend: number;
   /** 1회(건당) 혜택 한도 — 한 건 결제에서 이 금액을 넘지 않습니다 */
   txCap: number | null;
+  /** 1회 이용금액 한도 — 한 건 결제에서 이 금액까지만 요율을 곱합니다 */
+  txSpendCap: number | null;
+  /** 기계 변환 규칙인데 상품설명서 정리본 줄과 맞추지 못해 건당 조건을 확인하지 못함 */
+  unchecked: boolean;
   /** 전용 가맹점·브랜드 혜택 — 업종 일반 비교에서 뺍니다 */
   specific: boolean;
   /** 시간대·일 회수 조건 혜택 — 업종 일반 비교에서 뺍니다 */
@@ -164,11 +171,17 @@ function benefitText(card: Card, label: string, rate: number): string {
 }
 
 /** 적용처(규칙 이름)·원문으로 전용 가맹점·시간 조건을 가려냅니다. */
-function conditionsOf(label: string, note: string, source: string) {
-  const merchant = MERCHANTS.exec(label)?.[0] ?? null;
+type RuleTerms = {perPaymentCap?: number | null; perPaymentSpendCap?: number | null; merchantOnly?: boolean; place?: string | null; termsMatched?: boolean};
+
+function conditionsOf(label: string, note: string, source: string, terms: RuleTerms = {}) {
+  // 정리본 적용처는 빌드 때 이미 짧게 줄여 둡니다('스타벅스·투썸플레이스 등').
+  const listed = terms.merchantOnly && terms.place ? terms.place : null;
+  const merchant = listed || (MERCHANTS.exec(label)?.[0] ?? null);
   const text = `${label} ${note} ${source}`;
   const timeText = TIME_RANGE.exec(text)?.[0] ?? TIME_CONDITION.exec(text)?.[0] ?? null;
-  const tx = transactionCap(text);
+  const parsed = transactionCap(text);
+  const caps = [parsed, terms.perPaymentCap ?? null].filter((v): v is number => typeof v === 'number' && v > 0);
+  const tx = caps.length ? Math.min(...caps) : null;
   const labels: string[] = [];
   if (merchant) labels.push(`${merchant}에서만`);
   if (timeText) labels.push(`${timeText.replace(/\s+/g, ' ')}에만`);
@@ -179,6 +192,7 @@ function conditionsOf(label: string, note: string, source: string) {
     conditional: !!timeText,
     condition: labels.length ? labels.join(' · ') : null,
     txCap: tx,
+    txSpendCap: typeof terms.perPaymentSpendCap === 'number' && terms.perPaymentSpendCap > 0 ? terms.perPaymentSpendCap : null,
   };
 }
 
@@ -196,7 +210,8 @@ function fromRewardRate(rate: RewardRate, cardMin: number): SpendRule | null {
   // 한도가 없거나 미상인 규칙이 무제한으로 합산되지 않게: '한도 없음'이 확인되면 그대로,
   // 확인되지 않았으면 2% 이하 기본 적립만 기본 혜택으로 인정합니다.
   if (cap === null && !uncapped && pct > 2) return null;
-  const cond = conditionsOf(rate.label, note, '');
+  const terms = rate as RewardRate & RuleTerms;
+  const cond = conditionsOf(rate.label, note, '', terms);
   return {
     label: rate.label,
     scope: scopeOf(rate.label),
@@ -205,6 +220,8 @@ function fromRewardRate(rate: RewardRate, cardMin: number): SpendRule | null {
     tier: null,
     maxSpend: null,
     txCap: cond.txCap,
+    txSpendCap: cond.txSpendCap,
+    unchecked: terms.termsMatched === false,
     minSpend: rate.minimumSpend ?? cardMin,
     specific: cond.specific,
     conditional: cond.conditional,
@@ -223,7 +240,8 @@ function fromPlans(card: Card): SpendRule[] {
       if (NON_PAYMENT.test(rule.label)) continue;
       const note = rule.note ?? '';
       const source = benefitText(card, rule.label, rule.ratePercent);
-      const cond = conditionsOf(rule.label, note, source);
+      const terms = rule as typeof rule & RuleTerms;
+      const cond = conditionsOf(rule.label, note, source, terms);
       let cap = rule.monthlyCap ?? null;
       if (cap === null && rule.maxSpend) cap = Math.round(rule.maxSpend * rule.ratePercent / 100);
       const uncapped = cap === null && NO_CAP_STATED.test(note);
@@ -237,6 +255,8 @@ function fromPlans(card: Card): SpendRule[] {
         tier: plan.minimumSpend,
         maxSpend: rule.maxSpend ?? null,
         txCap: cond.txCap,
+        txSpendCap: cond.txSpendCap,
+        unchecked: terms.termsMatched === false,
         minSpend: plan.minimumSpend ?? card.minimumSpend ?? 0,
         specific: cond.specific,
         conditional: cond.conditional,
@@ -335,6 +355,8 @@ export function tierAt(profile: CardProfile, spend: number): number | null {
 function benefitOf(rule: SpendRule, amount: number, room: number | null, single = true) {
   let spendable = amount;
   if (rule.maxSpend !== null) spendable = Math.min(spendable, rule.maxSpend);
+  // '1회 이용금액 10만원 한도'는 한 건 결제에서만 겁니다.
+  if (single && rule.txSpendCap !== null) spendable = Math.min(spendable, rule.txSpendCap);
   let benefit = spendable * rule.rate / 100;
   // 1회(건당) 한도는 한 건 결제에서만 겁니다 — 월 합계는 결제를 나눠 쓸 수 있습니다.
   if (single && rule.txCap !== null) benefit = Math.min(benefit, rule.txCap);
@@ -353,6 +375,11 @@ export type PaymentPick = {
   minimumSpend: number;
   /** 전용 가맹점·조건부 혜택이면 이유 */
   condition: string | null;
+  /** 건당 혜택 한도·1회 이용금액 한도 (화면 표시용) */
+  txCap: number | null;
+  txSpendCap: number | null;
+  /** 건당 조건을 상품설명서 정리본과 맞춰 보지 못한 규칙 */
+  unchecked: boolean;
 };
 
 function picksFor(cards: Card[], amount: number, category: SpendCategory, general: boolean, limit = Infinity): PaymentPick[] {
@@ -363,12 +390,15 @@ function picksFor(cards: Card[], amount: number, category: SpendCategory, genera
     if (card.discontinuedAt) continue;
     const profile = cardProfile(card);
     if (!profile.rules.length) continue;
+    // 발급 대상이 정해진 카드(국제학생증·지역 주민·사업자 등)는 일반 순위에서 빼고 조건부 목록에 둡니다.
+    const target = card.issueTarget ?? null;
+    if (general && target) continue;
     const tier = baseTier(profile);
     let best: {rule: SpendRule; benefit: number} | null = null;
     for (const rule of rulesAtTier(profile, tier)) {
       if (!ruleApplies(rule, category)) continue;
       if (general && (rule.specific || rule.conditional)) continue;
-      if (!general && !(rule.specific || rule.conditional)) continue;
+      if (!general && !target && !(rule.specific || rule.conditional)) continue;
       if (rule.minSpend > 0 && tier !== null && rule.minSpend > tier) continue;
       const benefit = benefitOf(rule, amount, null);
       if (benefit <= 0) continue;
@@ -391,7 +421,10 @@ function picksFor(cards: Card[], amount: number, category: SpendCategory, genera
       ruleLabel: best.rule.label,
       cap: best.rule.cap,
       minimumSpend: need,
-      condition: best.rule.condition,
+      condition: [target ? `발급 대상: ${target}` : null, best.rule.condition].filter(Boolean).join(' · ') || null,
+      txCap: best.rule.txCap,
+      txSpendCap: best.rule.txSpendCap,
+      unchecked: best.rule.unchecked,
     });
   }
   return out.sort((a, b) => b.benefit - a.benefit || b.rate - a.rate).slice(0, limit);
@@ -495,7 +528,7 @@ function comboOf(profiles: CardProfile[], total: number, mix: CategoryMix, split
 /** 조합 후보: 한 장·두 장·세 장의 최적 배분을 찾습니다. */
 export function recommendCombos(cards: Card[], total: number, mix: CategoryMix) {
   const ranked = cards
-    .filter(c => !c.discontinuedAt)
+    .filter(c => !c.discontinuedAt && !c.issueTarget)
     .map(card => ({card, single: cardMonthlyBenefit(cardProfile(card), total, mix).benefit}))
     .filter(x => x.single > 0)
     .sort((a, b) => b.single - a.single);

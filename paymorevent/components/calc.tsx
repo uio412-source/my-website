@@ -131,7 +131,7 @@ export function PayCalc({cards}: {cards: Card[]}) {
             </ul>
             {picks.length > more && <button type="button" className="mc-more" onClick={() => setMore(n => n + 10)}>더 보기 ({picks.length - more}장 남음)</button>}
             <ExcludedList picks={excluded} open={excludedOpen} onToggle={setExcludedOpen}/>
-            <p className="mc-note">카드사 상품설명서의 <b>검증된 혜택 영역·월 한도·전월실적</b>으로 계산한 <b>예상</b> 값이에요. 전월실적은 카드마다 적힌 금액을 채웠다고 보고, 한도가 확인되지 않은 혜택과 특정 가맹점·시간대 한정 혜택은 일반 비교에서 뺐습니다. 실제 적용은 카드사 기준을 확인하세요.</p>
+            <p className="mc-note">카드사 상품설명서의 <b>검증된 혜택 영역·월 한도·전월실적</b>으로 계산한 <b>예상</b> 값이에요. 전월실적은 카드마다 적힌 금액을 채웠다고 보고, 건당 할인 한도·1회 이용금액 한도는 상품설명서 값대로 걸었어요. 한도가 확인되지 않은 혜택, 특정 가맹점·시간대 한정 혜택, 발급 대상이 정해진 카드(학생·지역 주민·사업자 등)는 일반 비교에서 뺐습니다. 실제 적용은 카드사 기준을 확인하세요.</p>
           </section>}
     </div>
   </>;
@@ -143,7 +143,7 @@ function ExcludedList({picks, open = false, onToggle}: {picks: PaymentPick[]; op
   const rows = picks.slice(0, 8);
   return <details className="cl-specific" id="cl-specific" open={open || undefined}
     onToggle={e => onToggle?.(e.currentTarget.open)}>
-    <summary><span>특정 가맹점·조건부 혜택 {picks.length}장</span><small>조건이 맞을 때만 적용돼 순위에는 넣지 않았어요</small></summary>
+    <summary><span>특정 가맹점·발급 대상·조건부 혜택 {picks.length}장</span><small>조건이 맞을 때만 적용돼 순위에는 넣지 않았어요</small></summary>
     <ul className="cl-rows">
       {rows.map(pick => <li key={pick.profile.card.id}><PickRow pick={pick} muted/></li>)}
     </ul>
@@ -170,6 +170,9 @@ function PickRow({pick, best = false, bestBenefit, muted = false}: {pick: Paymen
     <div className="cl-conds">
       {pick.minimumSpend > 0 ? <span>전월 {won(pick.minimumSpend)} 채웠을 때</span> : <span>실적 조건 없음</span>}
       {pick.cap !== null && <span>월 한도 {won(Math.round(pick.cap))}</span>}
+      {pick.txCap !== null && <span>건당 최대 {won(pick.txCap)}</span>}
+      {pick.txSpendCap !== null && <span>1회 {won(pick.txSpendCap)} 결제분까지</span>}
+      {pick.unchecked && <span className="cl-cond-tag">건당 조건 확인 필요</span>}
       {pick.condition && <span className="cl-cond-tag">{pick.condition}</span>}
     </div>
     <WalletButton id={card.id} compact/>
@@ -266,7 +269,7 @@ export function PlanCalc({cards}: {cards: Card[]}) {
       <p className="cd-share-status" role="status">{notice}</p>
       {manual && <textarea className="cl-manual" readOnly value={manual} aria-label="복사할 결과 요약" onFocus={e => e.currentTarget.select()}/>}
     </div>
-    <p className="mc-note">월 소비를 업종 비중대로 카드에 나눠 쓸 때의 <b>예상 금액</b>이에요. 카드별 전월실적을 못 채우면 그 카드의 혜택은 0으로 봤고, 월 한도는 혜택마다 따로 적용했어요. 한도가 확인되지 않은 혜택과 특정 가맹점·시간대 한정 혜택, 연회비·상품권 구매·현장할인은 계산에서 뺐고, {result.considered.toLocaleString('ko-KR')}장을 비교했어요.</p>
+    <p className="mc-note">월 소비를 업종 비중대로 카드에 나눠 쓸 때의 <b>예상 금액</b>이에요. 카드별 전월실적을 못 채우면 그 카드의 혜택은 0으로 봤고, 월 한도는 혜택마다 따로 적용했어요. 한도가 확인되지 않은 혜택과 특정 가맹점·시간대 한정 혜택, 발급 대상이 정해진 카드, 연회비·상품권 구매·현장할인은 계산에서 뺐고, {result.considered.toLocaleString('ko-KR')}장을 비교했어요.</p>
     </div>
   </>;
 }

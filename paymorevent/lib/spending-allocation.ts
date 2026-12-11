@@ -1,4 +1,5 @@
 export type AllocationRule={id:string;label:string;ratePercent:number;monthlyCap:number|null;groupIds:string[];sourceUrl:string;note:string;transactionCap?:number|null;splitTransactionsVerified?:boolean;
+ /** 상품설명서 정리본에서 구조화한 건당 조건(scripts/rule-terms.mjs) — 계산기 단건 결제에만 씀 */ perPaymentCap?:number|null;perPaymentSpendCap?:number|null;place?:string|null;merchantOnly?:boolean;termsMatched?:boolean;
  /** 이 영역 결제는 전월실적에서 빠짐: 예산(전월실적) 밖에서 따로 써야 함 */ spendExcluded?:boolean;
  /** 한 달에 현실적으로 쓸 수 있는 최대 금액 (구독료 등) */ maxSpend?:number;
  /** 피킹률 정액·입장형 제외 손 검수: 문자열(이유)이면 뺌, false면 남김 */ pickingExclude?:string|false};
