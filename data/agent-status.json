@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T13:00:32+09:00",
+  "generatedAt": "2026-12-11T13:31:11+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -35,13 +35,13 @@
     "Claude": {
       "noteFile": "data/agent-notes/claude.json",
       "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
-      "updatedAt": "2026-12-11T12:00:00+09:00",
+      "updatedAt": "2026-12-11T16:30:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 856,
-        "title": "fix(cards): 한도 있는 혜택 줄을 '한도 없음' 요율로 옮기지 않기 (월 n회·빈 월 한도)",
-        "mergedAt": "2026-12-11T03:56:02Z",
-        "mergedAtKST": "2026-12-11 12:56"
+        "number": 871,
+        "title": "feat(cards): 주유 리터당 할인을 리터당 2,000원 가정으로 피킹률에 반영",
+        "mergedAt": "2026-12-11T04:09:42Z",
+        "mergedAtKST": "2026-12-11 13:09"
       },
       "runs": [
         {
@@ -589,6 +589,17 @@
           "kind": "docs",
           "summary": "규칙서 data-update.md 7장에 정밀 칸 작성 예시(다이소 삼성카드)와 지킬 것 10가지, AGENTS.md에 정밀 칸 요약 한 줄 추가(HJ: Claude가 바꾸면 규칙서도 같이)",
           "queueKeys": []
+        },
+        {
+          "at": "2026-12-11T16:30:00+09:00",
+          "kind": "data",
+          "summary": "신한 93장 card-terms를 공식 상품 페이지로 다시 정리하고 66장 배분 계획 추가. 우리 카드의정석2 원더라이프 신용·체크를 공식 페이지 기준으로 바로잡음(1.5%/2.5% 통합 한도 분리, 15% 오기 제거, 2.5%→1.33%). 교통카드 전전월 안내를 전월로 보는 two_month_lag 수정, 카드 minimumSpend 규칙을 규칙서에 적음",
+          "queueKeys": [],
+          "picking": {
+            "cards": 1575,
+            "newIssues": 4,
+            "note": "계산 완전 1053→1113. A1 6·A2 0·A3 39(29→39: 신한 YaY 5.79%, 나라사랑 체크·디자인 2종 13.85% 가입 대상 제한)·A9/A10/A11/A14/A15/C1/C2 0"
+          }
         }
       ],
       "openIssues": 35
@@ -1296,10 +1307,10 @@
       "updatedAt": null,
       "lock": null,
       "lastMergedPR": {
-        "number": 857,
-        "title": "card-terms: 상품안내장 기반 정밀 DB 123장 + 정밀 칸 스키마",
-        "mergedAt": "2026-12-11T03:50:41Z",
-        "mergedAtKST": "2026-12-11 12:50"
+        "number": 869,
+        "title": "docs: card-terms 정밀 칸 작성 예시·지킬 것을 규칙서에 추가",
+        "mergedAt": "2026-12-11T04:30:09Z",
+        "mergedAtKST": "2026-12-11 13:30"
       },
       "runs": [],
       "openIssues": 0
@@ -1318,11 +1329,61 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 197.5,
+      "ageHours": 198.0,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
+    {
+      "number": 876,
+      "title": "fix(cards): 피킹률 정정 묶음 4 — 브라우저 원문 대조 5장",
+      "agent": "Claude",
+      "branch": "ai/claude/picking-fixes-batch4",
+      "createdAtKST": "2026-12-11 13:29",
+      "area": "1파일 · paymorevent/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/876",
+      "draft": true
+    },
+    {
+      "number": 875,
+      "title": "카드 DB: 신한 공식 페이지 정리·원더라이프 바로잡기·교통 전전월 규칙",
+      "agent": "기타",
+      "branch": "claude/card-db-guides-2",
+      "createdAtKST": "2026-12-11 13:27",
+      "area": "10파일 · data/ 2 · data/inbox/card-terms 2 · docs/ 2 외 3곳",
+      "url": "https://github.com/uio412-source/my-website/pull/875",
+      "draft": true
+    },
+    {
+      "number": 874,
+      "title": "fix(cards): 피킹률 원문 대조 3차 — 신한 6장 한도 반영",
+      "agent": "Claude",
+      "branch": "ai/claude/picking-fixes-batch3",
+      "createdAtKST": "2026-12-11 13:21",
+      "area": "1파일 · paymorevent/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/874",
+      "draft": true
+    },
+    {
+      "number": 873,
+      "title": "fix(cards): 피킹률 원문 대조 2차 — 15장 한도·주유 반영",
+      "agent": "Claude",
+      "branch": "ai/claude/picking-fixes-batch2",
+      "createdAtKST": "2026-12-11 13:17",
+      "area": "1파일 · paymorevent/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/873",
+      "draft": true
+    },
+    {
+      "number": 872,
+      "title": "feat(cards): 건당 한도를 한 달에 여러 번 받는 것으로 피킹률 계산",
+      "agent": "Claude",
+      "branch": "ai/claude/per-tx-cap-repeat",
+      "createdAtKST": "2026-12-11 13:13",
+      "area": "5파일 · tools/data 2 · docs/ 1 · paymorevent/ 1 외 1곳",
+      "url": "https://github.com/uio412-source/my-website/pull/872",
+      "draft": true
+    },
     {
       "number": 868,
       "title": "fix(cards): 피킹률 한도 정정 묶음 1 (#862·#863·#865~#867 합본)",
@@ -1535,6 +1596,48 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 869,
+      "title": "docs: card-terms 정밀 칸 작성 예시·지킬 것을 규칙서에 추가",
+      "agent": "기타",
+      "branch": "claude/card-terms-rulebook",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T04:30:09Z",
+      "mergedAtKST": "2026-12-11 13:30",
+      "createdAt": "2026-12-11T04:00:46Z",
+      "createdAtKST": "2026-12-11 13:00",
+      "area": "5파일 · data/ 2 · docs/ 2 · 루트 1",
+      "files": 5,
+      "url": "https://github.com/uio412-source/my-website/pull/869"
+    },
+    {
+      "number": 871,
+      "title": "feat(cards): 주유 리터당 할인을 리터당 2,000원 가정으로 피킹률에 반영",
+      "agent": "Claude",
+      "branch": "ai/claude/fuel-per-liter-2000",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T04:09:42Z",
+      "mergedAtKST": "2026-12-11 13:09",
+      "createdAt": "2026-12-11T04:08:04Z",
+      "createdAtKST": "2026-12-11 13:08",
+      "area": "5파일 · tools/data 2 · docs/ 1 · paymorevent/ 1 외 1곳",
+      "files": 5,
+      "url": "https://github.com/uio412-source/my-website/pull/871"
+    },
+    {
+      "number": 870,
+      "title": "fix(cards): 수수료 면제 미확인 카드도 상세 피킹률을 목록과 같게",
+      "agent": "Claude",
+      "branch": "ai/claude/fix-detail-picking-fee-waiver",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T04:02:33Z",
+      "mergedAtKST": "2026-12-11 13:02",
+      "createdAt": "2026-12-11T04:01:15Z",
+      "createdAtKST": "2026-12-11 13:01",
+      "area": "5파일 · paymorevent/ 2 · docs/ 1 · tools/data 1 외 1곳",
+      "files": 5,
+      "url": "https://github.com/uio412-source/my-website/pull/870"
+    },
     {
       "number": 856,
       "title": "fix(cards): 한도 있는 혜택 줄을 '한도 없음' 요율로 옮기지 않기 (월 n회·빈 월 한도)",
@@ -1870,118 +1973,6 @@
       "area": "3파일 · data/ 2 · docs/ 1",
       "files": 3,
       "url": "https://github.com/uio412-source/my-website/pull/837"
-    },
-    {
-      "number": 836,
-      "title": "fix(cards): 카드 9일차 야간 검수 — 통합 한도 4장 정정·변환기 정리본 반영",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-10-pickle",
-      "state": "MERGED",
-      "mergedAt": "2026-12-09T17:54:11Z",
-      "mergedAtKST": "2026-12-10 02:54",
-      "createdAt": "2026-12-09T17:53:15Z",
-      "createdAtKST": "2026-12-10 02:53",
-      "area": "11파일 · data/inbox/card-terms 3 · docs/ 3 · data/ 2 외 2곳",
-      "files": 11,
-      "url": "https://github.com/uio412-source/my-website/pull/836"
-    },
-    {
-      "number": 835,
-      "title": "chore(data): 수집 대기열 갱신(이벤트 12-09)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/queue-1209",
-      "state": "MERGED",
-      "mergedAt": "2026-12-08T21:25:45Z",
-      "mergedAtKST": "2026-12-09 06:25",
-      "createdAt": "2026-12-08T21:25:14Z",
-      "createdAtKST": "2026-12-09 06:25",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/835"
-    },
-    {
-      "number": 834,
-      "title": "docs(agents): 공용 현황판 갱신 — Pickle 이벤트 실행 기록",
-      "agent": "Pickle",
-      "branch": "ai/pickle/agentsync-1209",
-      "state": "MERGED",
-      "mergedAt": "2026-12-08T21:24:27Z",
-      "mergedAtKST": "2026-12-09 06:24",
-      "createdAt": "2026-12-08T21:23:51Z",
-      "createdAtKST": "2026-12-09 06:23",
-      "area": "2파일 · data/ 1 · docs/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/834"
-    },
-    {
-      "number": 833,
-      "title": "data(events): Mr. Hotels 12월 최신화·중복 정리 + 삼성카드 12월 이벤트",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/events-2026-12-09-pickle",
-      "state": "MERGED",
-      "mergedAt": "2026-12-08T21:19:48Z",
-      "mergedAtKST": "2026-12-09 06:19",
-      "createdAt": "2026-12-08T21:17:56Z",
-      "createdAtKST": "2026-12-09 06:17",
-      "area": "9파일 · data/inbox/hotel-events 6 · data/ 1 · data/inbox/card-events 1 외 1곳",
-      "files": 9,
-      "url": "https://github.com/uio412-source/my-website/pull/833"
-    },
-    {
-      "number": 832,
-      "title": "fix(cards): 8일차 정정 카드의 중복 조건 문구 제거",
-      "agent": "Pickle",
-      "branch": "ai/pickle/card-terms-1209-clean",
-      "state": "MERGED",
-      "mergedAt": "2026-12-08T18:00:36Z",
-      "mergedAtKST": "2026-12-09 03:00",
-      "createdAt": "2026-12-08T17:59:40Z",
-      "createdAtKST": "2026-12-09 02:59",
-      "area": "2파일 · data/inbox/card-terms 2",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/832"
-    },
-    {
-      "number": 831,
-      "title": "fix(cards): 카드 8일차 야간 검수 — 혜택별 전월실적·통합 한도 6장 정정",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-09-pickle",
-      "state": "MERGED",
-      "mergedAt": "2026-12-08T17:54:29Z",
-      "mergedAtKST": "2026-12-09 02:54",
-      "createdAt": "2026-12-08T17:53:15Z",
-      "createdAtKST": "2026-12-09 02:53",
-      "area": "14파일 · data/inbox/card-terms 5 · docs/ 4 · data/ 3 외 1곳",
-      "files": 14,
-      "url": "https://github.com/uio412-source/my-website/pull/831"
-    },
-    {
-      "number": 830,
-      "title": "docs(cards): 7일차 문서에 중복 줄 발견·정정 경위 기록",
-      "agent": "Pickle",
-      "branch": "ai/pickle/doc-note-1208",
-      "state": "MERGED",
-      "mergedAt": "2026-12-07T18:57:07Z",
-      "mergedAtKST": "2026-12-08 03:57",
-      "createdAt": "2026-12-07T18:55:49Z",
-      "createdAtKST": "2026-12-08 03:55",
-      "area": "1파일 · docs/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/830"
-    },
-    {
-      "number": 829,
-      "title": "chore(agent): 7일차 기록에 후속 PR #828(중복 줄 제거) 반영",
-      "agent": "Pickle",
-      "branch": "ai/pickle/agent-record-1208b",
-      "state": "MERGED",
-      "mergedAt": "2026-12-07T18:47:44Z",
-      "mergedAtKST": "2026-12-08 03:47",
-      "createdAt": "2026-12-07T18:45:08Z",
-      "createdAtKST": "2026-12-08 03:45",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/829"
     }
   ],
   "queue": {

@@ -16,6 +16,13 @@ def has_weekly_qualification(card: dict) -> bool:
 
 
 TWO_MONTH_LAG = re.compile(r"전\s*전\s*월|두\s*달\s*전")
+# 카드사 공통 안내 '교통카드(후불교통)는 전전월 이용분 반영'은 교통 요금의 청구 시차일 뿐,
+# 전월실적 기간 자체가 두 달 전이라는 뜻이 아닙니다. 교통을 말하는 구절의 전전월은 보지 않습니다.
+CLAUSE = re.compile(r"[^,.;·()（）、]+")
+
+
+def two_month_lag(text: str) -> bool:
+    return any(TWO_MONTH_LAG.search(c) and "교통" not in c for c in CLAUSE.findall(text))
 ROLLING = re.compile(r"최근\s*(?:[23456]\s*개월|\d{2,3}\s*일)[^.;。]{0,28}(?:월\s*평균|평균|이용\s*(?:실적|금액)|결제\s*(?:실적|금액))|92\s*일")
 CONDITIONAL_REWARD = re.compile(r"(?:실제\s*)?멤버십\s*(?:할인|혜택)\s*(?:금액|액)|(?:현장\s*)?적립분\s*만큼")
 PARTIAL_QUALIFICATION = re.compile(r"(?:전월\s*)?실적[^.;。]{0,20}\b(?:[1-9]\d?)\s*%\s*만?\s*(?:반영|인정)|\b(?:[1-9]\d?)\s*%\s*만\s*(?:전월\s*)?실적\s*(?:반영|인정)")
@@ -33,7 +40,7 @@ def nonmonthly_period(card):
     texts = tuple(term_text(card))
     if has_weekly_qualification(card):
         return "weekly"
-    if any(TWO_MONTH_LAG.search(t) for t in texts):
+    if any(two_month_lag(t) for t in texts):
         return "two-month-lag"
     if any(ROLLING.search(t) for t in texts):
         return "rolling"
