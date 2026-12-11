@@ -661,6 +661,31 @@ def to_offer(e: dict, doc: dict, card_ids: dict) -> dict:
     return offer
 
 
+def card_event_replacement(events, by_id, by_title, by_url, offer):
+    """Return (row index, retain verified detail) for one collected card event."""
+    index = by_id.get(offer["id"])
+    # Prefer a campaign-specific URL to a title shared by unrelated offers.
+    if index is None and offer.get("sourceDetailUrl"):
+        index = by_url.get(offer["sourceDetailUrl"])
+    exact = index is not None
+    if not exact:
+        index = by_title.get((offer["issuer"], norm(offer["title"])))
+    if index is None:
+        return None, False
+    previous = events[index]
+    if previous.get("verificationLevel") != "official_detail" or offer["verificationLevel"] != "official_list":
+        return index, False
+    if exact:
+        return index, True
+    # An exact issuer/title with the same end and compatible start is a repeat.
+    # A different window may be a genuinely separate campaign, so keep both.
+    prior_start, seen_start = previous.get("startsAt"), offer.get("startsAt")
+    same_start = not prior_start or not seen_start or prior_start == seen_start
+    if same_start and previous.get("endsAt") == offer.get("endsAt"):
+        return index, True
+    return None, False
+
+
 def merge(docs) -> None:
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))["cards"]
     card_ids: dict = {}
@@ -711,11 +736,10 @@ def merge(docs) -> None:
             for e in doc["events"]:
                 offer = to_offer(e, doc, card_ids)
                 key = (doc["issuer"], norm(e["title"]))
-                i = by_id.get(e["id"])
-                if i is None:
-                    i = by_title.get(key)
-                if i is None and offer.get("sourceDetailUrl"):
-                    i = by_url.get(offer["sourceDetailUrl"])
+                i, retain_detail = card_event_replacement(events, by_id, by_title, by_url, offer)
+                if retain_detail:
+                    # Do not re-date a previously verified detail using a mere list sighting.
+                    continue
                 if i is None:
                     i = len(events)
                     events.append(offer)
