@@ -1,0 +1,280 @@
+{
+ "type": "card-terms",
+ "issuer": "롯데카드",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "lotte-P13586-A13586",
+   "queueKey": "lotte-P13586-A13586",
+   "name": "LOCA 100 카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P13586-A13586",
+   "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P13586-A13586.pdf",
+   "docDate": "2024-11-12",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    },
+    {
+     "brand": "American Express",
+     "amount": 20000
+    },
+    {
+     "brand": "Visa",
+     "amount": 20000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "American Express",
+    "Visa",
+    "국내전용"
+   ],
+   "minimumSpend": 750000,
+   "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "모든 가맹점 0.5%",
+     "place": "국내·해외 모든 가맹점",
+     "value": "0.5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "limits": "지난달 75만원 미만 · 한도 없음"
+    },
+    {
+     "label": "모든 가맹점 1.0%",
+     "place": "국내·해외 모든 가맹점",
+     "value": "1.0%",
+     "valueType": "할인",
+     "minimumSpend": 750000,
+     "limits": "지난달 75만원 이상 · 한도 없음"
+    },
+    {
+     "label": "온라인 1.5%",
+     "place": "온라인 가맹점",
+     "value": "1.5%",
+     "valueType": "할인",
+     "minimumSpend": 750000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "지난달 75만원 이상 · 월 1만원(모든 가맹점 할인과 중복 없음)"
+    },
+    {
+     "label": "Flex Voucher",
+     "place": "100만원 이상 결제 건 결제일 할인",
+     "value": "6만원",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "limits": "연 1회(지난해 1,200만원 이용)"
+    }
+   ]
+  },
+  {
+   "cardId": "lotte-P15769-A15769",
+   "queueKey": "lotte-P15769-A15769",
+   "name": "LOCA Biz+",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15769-A15769",
+   "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P15769-A15769.pdf",
+   "docDate": "2026-05-07",
+   "annualFee": [
+    {
+     "brand": "American Express",
+     "amount": 200000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 200000
+    }
+   ],
+   "brands": [
+    "American Express",
+    "국내전용"
+   ],
+   "minimumSpend": 1000000,
+   "spendBasis": null,
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "기본 할인",
+     "place": "국내외 가맹점",
+     "value": "1%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "limits": "실적·한도 없음"
+    },
+    {
+     "label": "사업경비 3%",
+     "place": "4대 사회보험·도시가스·전기 자동납부·이동통신 자동납부·온라인쇼핑·마트·주유",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 1000000,
+     "cap": 30000,
+     "capScope": "월",
+     "limits": "지난달 100만원 이상 · 월 3만원(기본 할인과 중복 없음)"
+    },
+    {
+     "label": "사업경비 5%(금융 잔액)",
+     "place": "사업경비 영역",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 1000000,
+     "cap": 50000,
+     "capScope": "월",
+     "limits": "지난달 금융 이용잔액 300만원 이상 · 월 5만원",
+     "conditions": [
+      "현금서비스·카드론 월평균 잔액 300만원 이상"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "lotte-P15787-A15787",
+   "queueKey": "lotte-P15787-A15787",
+   "name": "디지로카 Link",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15787-A15787",
+   "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P15787-A15787.pdf",
+   "docDate": "2025-12-30",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 30000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 30000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": null,
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "국내외 가맹점 1.2%",
+     "place": "국내외 가맹점",
+     "value": "1.2%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "지난달 50만원 이상 · 월 1만원(초과 시 0.5%)"
+    },
+    {
+     "label": "국내외 가맹점 0.5%",
+     "place": "국내외 가맹점",
+     "value": "0.5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "limits": "지난달 50만원 미만 또는 1.2% 한도 초과 · 한도 없음"
+    },
+    {
+     "label": "마트·슈퍼",
+     "place": "이마트·트레이더스·롯데마트·하나로마트·이마트에브리데이·롯데슈퍼·GS더프레시(오프라인)",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "지난달 50만원 이상 · 월 5천원"
+    },
+    {
+     "label": "커피·편의점",
+     "place": "스타벅스·투썸·메가MGC·할리스·이디야, CU·GS25·세븐일레븐·이마트24",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "지난달 50만원 이상 · 월 5천원"
+    },
+    {
+     "label": "Link 혜택",
+     "place": "리더+멤버(가족카드) 2명 이상 이용 시 상향 구간",
+     "value": "최대 2%",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "limits": "가족회원 수 조건",
+     "conditions": [
+      "지난달 Link 이용회원 2명 이상(가족카드)"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "lotte-P15630-A15630",
+   "queueKey": "lotte-P15630-A15630",
+   "name": "렉스몬드 X DIGILOCA",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15630-A15630",
+   "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P15630-A15630.pdf",
+   "docDate": "2026-04-24",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 20000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 400000,
+   "spendBasis": null,
+   "grace": null,
+   "spendExclusions": [],
+   "benefitExclusions": [],
+   "benefits": [
+    {
+     "label": "국내외 가맹점 0.5%",
+     "place": "국내외 가맹점",
+     "value": "0.5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "limits": "지난달 40만원 미만 · 한도 없음"
+    },
+    {
+     "label": "국내외 가맹점 1.2%",
+     "place": "국내외 가맹점",
+     "value": "1.2%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "limits": "지난달 40만원 이상 · 한도 없음"
+    },
+    {
+     "label": "렉스몬드 할인 Voucher",
+     "place": "렉스몬드 50만원 이상 결제",
+     "value": "6만원",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "limits": "연 1회(지난해 1,200만원)"
+    }
+   ]
+  }
+ ]
+}

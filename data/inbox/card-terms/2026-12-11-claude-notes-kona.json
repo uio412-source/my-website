@@ -1,0 +1,609 @@
+{
+ "type": "card-terms",
+ "issuer": "코나카드",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "kona-travelzero-jejuair",
+   "queueKey": "kona-travelzero-jejuair",
+   "name": "제주항공 트래블제로카드",
+   "cardType": "prepaid",
+   "url": "https://event.konacard.co.kr/jejuair/landing.html",
+   "termsUrl": null,
+   "brands": [
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": null
+    }
+   ],
+   "variantGroup": "제주항공 트래블제로카드",
+   "docDate": "2026-12-11",
+   "minimumSpend": 0,
+   "spendBasis": null,
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [],
+   "benefitInclusions": [],
+   "benefitExclusions": [],
+   "sources": [
+    {
+     "file": "코나카드 상품 페이지 jejuair/landing (2026-12-11 확인, 심의필 표시 없음)",
+     "docDate": null
+    }
+   ],
+   "unverified": [
+    "docDate: 심의필·날짜 없어 확인일로 둠",
+    "연회비·발급사: 페이지에 없음",
+    "해외 건당 100만원 이상 추가 1% 적립은 2026-03-23 종료라 넣지 않음",
+    "J포인트 5만 추첨 이벤트·대여 혜택(COMING SOON)은 넣지 않음"
+   ],
+   "benefits": [
+    {
+     "group": "해외",
+     "label": "해외 제주항공 적립",
+     "place": "해외 가맹점 결제",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "제주항공 인센티브(J포인트) 적립",
+      "무제한"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "환전·결제 수수료",
+     "place": "해외 결제·환전",
+     "value": "수수료 0%",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "환전·결제 수수료 ZERO"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "해외 ATM 수수료",
+     "place": "해외 ATM 출금",
+     "value": "건당 US$3",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "해외 ATM 출금 수수료 $3 면제"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내",
+     "label": "국내",
+     "place": "국내 가맹점",
+     "value": "0.2%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "국내 결제 무제한 0.2% 캐시백"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "제휴 할인",
+     "label": "커피빈",
+     "place": "커피빈",
+     "value": "15%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "상시 할인(제휴처 안내 기준)"
+     ],
+     "merchants": [
+      "커피빈"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "제휴 할인",
+     "label": "치킨",
+     "place": "부어치킨·코지하우스·또봉이통닭",
+     "value": "7%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "상시 할인(제휴처 안내 기준)"
+     ],
+     "merchants": [
+      "부어치킨",
+      "코지하우스",
+      "또봉이통닭"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "제휴 할인",
+     "label": "밀리의 서재",
+     "place": "밀리의 서재",
+     "value": "최대 24%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "상시 할인(제휴처 안내 기준)"
+     ],
+     "merchants": [
+      "밀리의 서재"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "제휴 할인",
+     "label": "N서울타워",
+     "place": "N서울타워",
+     "value": "최대 20%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "상시 할인(제휴처 안내 기준)"
+     ],
+     "merchants": [
+      "N서울타워"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "제휴 할인",
+     "label": "해외 여행자 보험",
+     "place": "해외 여행자 보험",
+     "value": "최대 10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "상시 할인(제휴처 안내 기준)"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "제휴 할인",
+     "label": "eSIM",
+     "place": "eSIM",
+     "value": "최대 15%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "상시 할인(제휴처 안내 기준)"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "제휴 할인",
+     "label": "쁘띠프랑스",
+     "place": "쁘띠프랑스·이탈리아마을 통합권",
+     "value": "18%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "상시 할인(제휴처 안내 기준)"
+     ],
+     "merchants": [
+      "쁘띠프랑스",
+      "이탈리아마을"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "제휴 할인",
+     "label": "파주시티투어",
+     "place": "파주시티투어",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "상시 할인(제휴처 안내 기준)"
+     ],
+     "merchants": [
+      "파주시티투어"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "제휴 할인",
+     "label": "공연",
+     "place": "페인터즈·난타 공연",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "상시 할인(제휴처 안내 기준)"
+     ],
+     "merchants": [
+      "페인터즈",
+      "난타"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "kona-travelzero",
+   "queueKey": "kona-travelzero",
+   "name": "트래블제로카드",
+   "cardType": "prepaid",
+   "url": "https://event.konacard.co.kr/travelzero/card/intro.html",
+   "termsUrl": null,
+   "brands": [
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "트래블제로카드",
+   "docDate": "2026-12-11",
+   "minimumSpend": 0,
+   "spendBasis": null,
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "국내 직구사이트(국내 PG사 결제)"
+   ],
+   "sources": [
+    {
+     "file": "코나카드 상품 페이지 travelzero/card/intro (2026-12-11 확인, 심의필 표시 없음)",
+     "docDate": null
+    }
+   ],
+   "unverified": [
+    "docDate: 심의필·날짜 없어 확인일로 둠",
+    "국내 캐시백률: 같은 페이지에 0.2%·0.3% 둘 다 있음, 본문 혜택 0.2%로 적음(요약란 0.3%)",
+    "'국내 제휴 가맹점 무제한 15% 할인' 요약 문구는 개별 제휴처 율과 달라 넣지 않음",
+    "공항 라운지·심의필: 페이지에 없음",
+    "연회비: '평생 연회비 무료'"
+   ],
+   "benefits": [
+    {
+     "group": "해외",
+     "label": "해외결제 수수료",
+     "place": "해외 마스터카드 가맹점(해외 사이트 포함)",
+     "value": "수수료 0%",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "해외 결제 수수료 0%",
+      "국내 PG 결제 해외직구 제외"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "환전 수수료",
+     "place": "해외 결제 시 환전",
+     "value": "수수료 0%",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "결제 시 환율우대 100%"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "해외 ATM 수수료",
+     "place": "해외 ATM 출금",
+     "value": "건당 US$3",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "해외 ATM 출금 수수료 $3 면제"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내",
+     "label": "국내",
+     "place": "국내 전 가맹점",
+     "value": "0.2%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "한도·횟수·실적 상관없이",
+      "요약란에는 0.3%로 표기(불일치)"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "제휴 할인",
+     "label": "커피빈",
+     "place": "커피빈",
+     "value": "15%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "상시 할인(제휴처 안내 기준)"
+     ],
+     "merchants": [
+      "커피빈"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "제휴 할인",
+     "label": "치킨",
+     "place": "부어치킨·코지하우스·또봉이통닭",
+     "value": "7%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "상시 할인(제휴처 안내 기준)"
+     ],
+     "merchants": [
+      "부어치킨",
+      "코지하우스",
+      "또봉이통닭"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "제휴 할인",
+     "label": "밀리의 서재",
+     "place": "밀리의 서재",
+     "value": "최대 24%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "상시 할인(제휴처 안내 기준)"
+     ],
+     "merchants": [
+      "밀리의 서재"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "제휴 할인",
+     "label": "N서울타워",
+     "place": "N서울타워",
+     "value": "최대 20%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "상시 할인(제휴처 안내 기준)"
+     ],
+     "merchants": [
+      "N서울타워"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "제휴 할인",
+     "label": "해외 여행자 보험",
+     "place": "해외 여행자 보험",
+     "value": "최대 10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "상시 할인(제휴처 안내 기준)"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "제휴 할인",
+     "label": "eSIM",
+     "place": "eSIM",
+     "value": "최대 15%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "상시 할인(제휴처 안내 기준)"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "제휴 할인",
+     "label": "쁘띠프랑스",
+     "place": "쁘띠프랑스·이탈리아마을 통합권",
+     "value": "18%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "상시 할인(제휴처 안내 기준)"
+     ],
+     "merchants": [
+      "쁘띠프랑스",
+      "이탈리아마을"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "제휴 할인",
+     "label": "파주시티투어",
+     "place": "파주시티투어",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "상시 할인(제휴처 안내 기준)"
+     ],
+     "merchants": [
+      "파주시티투어"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "제휴 할인",
+     "label": "공연",
+     "place": "페인터즈·난타 공연",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "상시 할인(제휴처 안내 기준)"
+     ],
+     "merchants": [
+      "페인터즈",
+      "난타"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "제휴 할인",
+     "label": "부산요트G 투어",
+     "place": "부산요트G 투어",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "상시 할인(제휴처 안내 기준)"
+     ],
+     "merchants": [
+      "부산요트G 투어"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  }
+ ]
+}

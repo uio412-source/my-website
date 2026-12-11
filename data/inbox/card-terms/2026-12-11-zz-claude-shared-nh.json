@@ -1,0 +1,504 @@
+{
+ "type": "card-terms",
+ "issuer": "NH농협카드",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "nh-90010043",
+   "queueKey": "nh-90010043",
+   "name": "인천 New아이모아카드(신용)",
+   "cardType": "credit",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010043&WRS_TUP_C=100638",
+   "termsUrl": null,
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 7000
+    },
+    {
+     "brand": "Visa",
+     "amount": 9000
+    }
+   ],
+   "variantGroup": "인천 New아이모아카드(신용)",
+   "docDate": "2025-01-20",
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(승인일) 국내·외 일시불·할부 이용금액, 해외는 매출표 접수일, 가족카드는 카드별",
+   "grace": "카드사용 등록일~다음 월말 실적 무관 최저한도 1만원(실적 충족 시 해당 구간 한도)",
+   "spendInclusions": [
+    "교통카드 이용금액·통신료 자동이체(매출표 접수일 기준 합산)"
+   ],
+   "spendExclusions": [
+    "국세·지방세·사회보험·과태료 등 제세공과금",
+    "초·중·고 납입금",
+    "대학등록금",
+    "아파트관리비",
+    "도시가스·전기요금",
+    "임대료",
+    "우체국 우편요금",
+    "후불교통",
+    "통신요금",
+    "무이자할부",
+    "상품권·선불카드 구매(충전 포함)",
+    "장기카드대출(카드론)",
+    "각종 수수료·이자",
+    "연체료",
+    "연회비",
+    "거래 취소금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "비씨카드 등록 업종이 다른 가맹점"
+   ],
+   "sources": [
+    {
+     "file": "NH농협카드 상품 페이지 CD_WRS_SQNO 90010043 (2026-12-11 확인, 심의필 여신금융협회 제2025-C1a-00718호)",
+     "docDate": "2025-01-20"
+    }
+   ],
+   "unverified": [
+    "WebFetch 요약으로 읽음",
+    "주요 서비스 통합 한도는 신용카드 서비스 전체에 검(원문 제외는 놀이공원·문화시설뿐)",
+    "주유·영화가 통합 한도에 드는지 원문에 명시 없음(포함으로 둠)",
+    "통신요금은 이번 페이지 기준 전월실적 제외",
+    "인천광역시 협력가맹점 현장할인은 카드사 부가서비스가 아니라 줄에서 뺌"
+   ],
+   "benefits": [
+    {
+     "group": "주유",
+     "label": "GS칼텍스 주유",
+     "place": "GS칼텍스 주유소(충전소 제외)",
+     "value": "리터당 80원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "countLimit": 2,
+     "countScope": "월",
+     "shared": "주요 서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 23000
+      },
+      {
+       "spend": 1500000,
+       "cap": 35000
+      }
+     ],
+     "merchants": [
+      "GS칼텍스"
+     ],
+     "spendCounted": null,
+     "limits": "1일 1회·월 2회, 1회 10만원 이내",
+     "conditions": [
+      "1회 주유금액 10만원 이내",
+      "GS칼텍스 고지 휘발유가 기준, 경유는 휘발유 기준 환산",
+      "주요 서비스 통합 월 할인한도 적용(원문은 놀이공원·문화시설만 제외)"
+     ],
+     "perPaymentSpendCap": 100000,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "생활",
+     "label": "커피",
+     "place": "스타벅스(사이렌오더 포함)·카페베네·엔제리너스·파스쿠찌·커피빈·파리바게뜨",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 2000,
+     "capScope": "월",
+     "minPayment": 10000,
+     "shared": "주요 서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 23000
+      },
+      {
+       "spend": 1500000,
+       "cap": 35000
+      }
+     ],
+     "merchants": [
+      "스타벅스",
+      "카페베네",
+      "엔제리너스",
+      "파스쿠찌",
+      "커피빈",
+      "파리바게뜨"
+     ],
+     "spendCounted": null,
+     "limits": "건당 1만원 이상, 월 2천원",
+     "conditions": [
+      "건당 1만원 이상 이용 시"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "쇼핑",
+     "label": "백화점·대형마트",
+     "place": "롯데·신세계·현대·갤러리아·AK 백화점, 하나로마트·이마트·홈플러스·롯데마트(인터넷몰 제외)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 5000,
+     "capScope": "월",
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "주요 서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 23000
+      },
+      {
+       "spend": 1500000,
+       "cap": 35000
+      }
+     ],
+     "merchants": [
+      "롯데백화점",
+      "신세계백화점",
+      "현대백화점",
+      "갤러리아",
+      "AK플라자",
+      "하나로마트",
+      "이마트",
+      "홈플러스",
+      "롯데마트"
+     ],
+     "spendCounted": null,
+     "limits": "월 1회, 월 5천원",
+     "conditions": [
+      "인터넷몰 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "쇼핑",
+     "label": "온라인쇼핑",
+     "place": "G마켓·옥션·11번가·쿠팡·티몬",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 3000,
+     "capScope": "월",
+     "minPayment": 30000,
+     "shared": "주요 서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 23000
+      },
+      {
+       "spend": 1500000,
+       "cap": 35000
+      }
+     ],
+     "merchants": [
+      "G마켓",
+      "옥션",
+      "11번가",
+      "쿠팡",
+      "티몬"
+     ],
+     "spendCounted": null,
+     "limits": "건당 3만원 이상, 월 3천원",
+     "conditions": [
+      "건당 3만원 이상 이용 시"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "생활",
+     "label": "패밀리레스토랑",
+     "place": "아웃백·온더보더·VIPS",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 10000,
+     "capScope": "월",
+     "shared": "주요 서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 23000
+      },
+      {
+       "spend": 1500000,
+       "cap": 35000
+      }
+     ],
+     "merchants": [
+      "아웃백",
+      "온더보더",
+      "VIPS"
+     ],
+     "spendCounted": null,
+     "limits": "월 1만원",
+     "conditions": [],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "생활",
+     "label": "편의점",
+     "place": "GS25·CU·세븐일레븐",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 3000,
+     "capScope": "월",
+     "minPayment": 10000,
+     "shared": "주요 서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 23000
+      },
+      {
+       "spend": 1500000,
+       "cap": 35000
+      }
+     ],
+     "merchants": [
+      "GS25",
+      "CU",
+      "세븐일레븐"
+     ],
+     "spendCounted": null,
+     "limits": "건당 1만원 이상, 월 3천원",
+     "conditions": [
+      "건당 1만원 이상 이용 시"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "교육·의료",
+     "label": "학원·병원",
+     "place": "학원 업종, 병원·의원·한의원 업종(온라인 학원 제외)",
+     "value": "7%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 10000,
+     "capScope": "월",
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "주요 서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 23000
+      },
+      {
+       "spend": 1500000,
+       "cap": 35000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "월 1회, 월 1만원",
+     "conditions": [
+      "온라인 학원업종 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "문화",
+     "label": "영화",
+     "place": "네이버무비·인터파크·YES24·CGV 홈페이지 인터넷 예매",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 2000,
+     "capScope": "월",
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "주요 서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 23000
+      },
+      {
+       "spend": 1500000,
+       "cap": 35000
+      }
+     ],
+     "merchants": [
+      "네이버무비",
+      "인터파크",
+      "YES24",
+      "CGV"
+     ],
+     "spendCounted": null,
+     "limits": "월 1회",
+     "conditions": [
+      "인터넷 예매 시",
+      "통합 한도 포함 여부: 원문 제외 대상은 놀이공원·문화시설"
+     ],
+     "perPaymentCap": 2000,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "통신",
+     "label": "이동통신",
+     "place": "SKT·KT·LGU+ 이동통신요금 자동이체(알뜰폰 제외)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "주요 서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 23000
+      },
+      {
+       "spend": 1500000,
+       "cap": 35000
+      }
+     ],
+     "merchants": [
+      "SKT",
+      "KT",
+      "LGU+"
+     ],
+     "spendCounted": false,
+     "limits": "월 3천원",
+     "conditions": [
+      "알뜰폰 통신사 제외",
+      "통신요금은 전월실적 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "레저",
+     "label": "놀이공원",
+     "place": "경주월드·통도환타지아·한국민속촌·서울랜드·롯데월드·에버랜드·이월드·캐리비안베이·캘리포니아비치·경주대명 아쿠아월드",
+     "value": "자유이용권 50%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "countLimit": 1,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "월 1회",
+     "conditions": [
+      "현장 할인, 월간 통합할인한도에서 제외",
+      "캐리비안베이·캘리포니아비치 30%, 경주대명 아쿠아월드 무료입장, 경주월드 무료입장 또는 자유이용권 50%"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  }
+ ]
+}

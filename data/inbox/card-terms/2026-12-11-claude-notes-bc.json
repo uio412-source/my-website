@@ -1,0 +1,138 @@
+{
+ "type": "card-terms",
+ "issuer": "BC 바로카드",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "bc-103132",
+   "queueKey": "bc-103132",
+   "name": "BC 후불하이패스카드_SIM타입",
+   "cardType": "credit",
+   "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=103132&mbkNo=050",
+   "termsUrl": "https://www.bccard.com/down/individual/customer/103132.pdf",
+   "brands": [
+    "국내전용"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 2000
+    }
+   ],
+   "variantGroup": "BC 후불하이패스카드",
+   "docDate": "2023-07-18",
+   "minimumSpend": 0,
+   "spendBasis": null,
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [],
+   "benefitInclusions": [],
+   "benefitExclusions": [],
+   "sources": [
+    {
+     "file": "BC카드 상품 페이지 103132 (2026-12-11 확인, 심의필 제2023-C1a-07886호)",
+     "docDate": "2023-07-18"
+    },
+    {
+     "file": "BC카드 상품 페이지 103183 (2026-12-11 확인, 심의필 제2023-C1a-07875호)",
+     "docDate": "2023-07-18"
+    }
+   ],
+   "unverified": [
+    "금전 혜택 없음: 통행료 할인·포인트 등 혜택 페이지에 없음",
+    "전월실적 조건 페이지에 없음(무실적으로 0 기록)",
+    "상품설명서 PDF(103132.pdf)는 텍스트 없는 이미지라 읽지 못함",
+    "SIM타입·카드형은 심의필 번호만 다르고 서비스 같음"
+   ],
+   "benefits": [
+    {
+     "group": "하이패스",
+     "label": "후불 하이패스",
+     "place": "고속도로·유료도로 하이패스 전용차로(차량단말기 장착)",
+     "value": "제공",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "conditions": [
+      "SIM타입은 SIM 부분을 절취해 SIM형 단말기에 장착, 카드형은 단말기에 삽입",
+      "카드형은 요금소 단말기 터치패스 결제 가능",
+      "일반 가맹점에서는 이용 불가",
+      "하이패스 톨게이트 없는 일부 민자도로는 일반 게이트 이용"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "bc-103183",
+   "queueKey": "bc-103183",
+   "name": "BC 후불하이패스카드_카드형",
+   "cardType": "credit",
+   "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=103183&mbkNo=050",
+   "termsUrl": "https://www.bccard.com/down/individual/customer/103183.pdf",
+   "brands": [
+    "국내전용"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 2000
+    }
+   ],
+   "variantGroup": "BC 후불하이패스카드",
+   "docDate": "2023-07-18",
+   "minimumSpend": 0,
+   "spendBasis": null,
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [],
+   "benefitInclusions": [],
+   "benefitExclusions": [],
+   "sources": [
+    {
+     "file": "BC카드 상품 페이지 103132 (2026-12-11 확인, 심의필 제2023-C1a-07886호)",
+     "docDate": "2023-07-18"
+    },
+    {
+     "file": "BC카드 상품 페이지 103183 (2026-12-11 확인, 심의필 제2023-C1a-07875호)",
+     "docDate": "2023-07-18"
+    }
+   ],
+   "unverified": [
+    "금전 혜택 없음: 통행료 할인·포인트 등 혜택 페이지에 없음",
+    "전월실적 조건 페이지에 없음(무실적으로 0 기록)",
+    "상품설명서 PDF(103132.pdf)는 텍스트 없는 이미지라 읽지 못함",
+    "SIM타입·카드형은 심의필 번호만 다르고 서비스 같음"
+   ],
+   "benefits": [
+    {
+     "group": "하이패스",
+     "label": "후불 하이패스",
+     "place": "고속도로·유료도로 하이패스 전용차로(차량단말기 장착)",
+     "value": "제공",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "conditions": [
+      "SIM타입은 SIM 부분을 절취해 SIM형 단말기에 장착, 카드형은 단말기에 삽입",
+      "카드형은 요금소 단말기 터치패스 결제 가능",
+      "일반 가맹점에서는 이용 불가",
+      "하이패스 톨게이트 없는 일부 민자도로는 일반 게이트 이용"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  }
+ ]
+}

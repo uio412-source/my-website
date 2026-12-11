@@ -1,0 +1,831 @@
+{
+ "type": "card-terms",
+ "issuer": "토스뱅크",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "internet-3",
+   "queueKey": "internet-3",
+   "name": "토스뱅크 체크카드",
+   "cardType": "debit",
+   "url": "https://www.tossbank.com/product-service/card/check-card",
+   "termsUrl": null,
+   "brands": [],
+   "annualFee": [
+    {
+     "brand": "미확인",
+     "amount": null
+    }
+   ],
+   "variantGroup": "토스뱅크 체크카드",
+   "docDate": "2026-12-01",
+   "minimumSpend": 0,
+   "spendBasis": null,
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "국세·지방세",
+    "범칙금·벌과금·과태료",
+    "4대보험",
+    "각종 수수료·이자·연체료",
+    "상품권·기프트카드·선불카드 구입·충전",
+    "포인트 구입·충전",
+    "현금 인출",
+    "백화점·할인점·아울렛·쇼핑몰·공항·호텔·리조트·철도역사·푸드코트 내 임대매장",
+    "편의점 택배 결제",
+    "삼성페이 후불교통(캐시비)으로 결제한 편의점 금액",
+    "시외버스·고속버스·택시",
+    "영화관 상품권 구매·매점 이용",
+    "간편결제(네이버페이·카카오페이 등) 결제(제공 안 될 수 있음)",
+    "해외 결제",
+    "매출 접수 시점에 해지된 카드 결제"
+   ],
+   "sources": [
+    {
+     "file": "토스뱅크 상품 페이지 check-card (2026-12-11 확인, 심의필 제2026-3709호)",
+     "docDate": "2026-12-01"
+    },
+    {
+     "file": "토스뱅크 혜택 페이지 card/benefits (2026-12-11 확인, 심의필 제2026-2953호)",
+     "docDate": "2026-09-29"
+    }
+   ],
+   "unverified": [
+    "연회비·국제브랜드: 상품 페이지에 없음",
+    "전월실적 조건: 페이지에 언급 없어 0으로 둠(실적 제외 목록도 없음)",
+    "어디서나·온라인·기부 캐시백: 선택지 이름만 있고 율·한도 없음(JS 접힘)",
+    "상품 페이지 'ATM 수수료 무료 (월 30회)' 문구는 국내/해외 구분 불명이라 넣지 않음",
+    "혜택 페이지 유의사항에 '하나카드' 표기 있음(발급 제휴사 추정, 확인 안 됨)"
+   ],
+   "benefits": [
+    {
+     "group": "오프라인 캐시백",
+     "label": "편의점",
+     "place": "GS25, CU",
+     "value": "500원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 5000,
+     "capScope": "월",
+     "perPaymentCap": 500,
+     "minPayment": 10000,
+     "countLimit": 10,
+     "countScope": "월",
+     "limits": "영역별 일 1회·월 10회·월 5,000원",
+     "conditions": [
+      "오프라인 캐시백 선택 시(스위치 캐시백: 오프라인·어디서나·온라인·기부 중 택1)",
+      "1만원 이상 500원, 3천원~1만원 미만 100원 캐시백",
+      "영역별 당일 첫 결제 1건만, 하루 1회",
+      "2026.04.01~2027.01.20 시즌 6 기간 한정"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "GS25",
+      "CU"
+     ]
+    },
+    {
+     "group": "오프라인 캐시백",
+     "label": "대중교통",
+     "place": "후불 교통카드로 결제하는 버스·공항버스·지하철(시외·고속버스·택시 제외)",
+     "value": "500원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 5000,
+     "capScope": "월",
+     "perPaymentCap": 500,
+     "minPayment": 100,
+     "countLimit": 10,
+     "countScope": "월",
+     "limits": "영역별 일 1회·월 10회·월 5,000원",
+     "conditions": [
+      "오프라인 캐시백 선택 시(스위치 캐시백: 오프라인·어디서나·온라인·기부 중 택1)",
+      "1만원 이상 500원, 1만원 미만 100원(대중교통은 100원 이상 결제부터)",
+      "영역별 당일 첫 결제 1건만, 하루 1회",
+      "2026.04.01~2027.01.20 시즌 6 기간 한정"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "오프라인 캐시백",
+     "label": "음식·음료",
+     "place": "스타벅스·투썸플레이스·메가MGC커피·컴포즈커피·빽다방·맥도날드·버거킹·롯데리아·샐러디",
+     "value": "500원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 5000,
+     "capScope": "월",
+     "perPaymentCap": 500,
+     "minPayment": 10000,
+     "countLimit": 10,
+     "countScope": "월",
+     "limits": "영역별 일 1회·월 10회·월 5,000원",
+     "conditions": [
+      "오프라인 캐시백 선택 시(스위치 캐시백: 오프라인·어디서나·온라인·기부 중 택1)",
+      "1만원 이상 500원, 3천원~1만원 미만 100원 캐시백",
+      "영역별 당일 첫 결제 1건만, 하루 1회",
+      "2026.04.01~2027.01.20 시즌 6 기간 한정"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "스타벅스",
+      "투썸플레이스",
+      "메가MGC커피",
+      "컴포즈커피",
+      "빽다방",
+      "맥도날드",
+      "버거킹",
+      "롯데리아",
+      "샐러디"
+     ]
+    },
+    {
+     "group": "오프라인 캐시백",
+     "label": "마트·백화점",
+     "place": "다이소·이마트·GS더프레시·롯데마트·롯데백화점·신세계백화점·현대백화점",
+     "value": "500원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 5000,
+     "capScope": "월",
+     "perPaymentCap": 500,
+     "minPayment": 10000,
+     "countLimit": 10,
+     "countScope": "월",
+     "limits": "영역별 일 1회·월 10회·월 5,000원",
+     "conditions": [
+      "오프라인 캐시백 선택 시(스위치 캐시백: 오프라인·어디서나·온라인·기부 중 택1)",
+      "1만원 이상 500원, 3천원~1만원 미만 100원 캐시백",
+      "영역별 당일 첫 결제 1건만, 하루 1회",
+      "2026.04.01~2027.01.20 시즌 6 기간 한정"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "다이소",
+      "이마트",
+      "GS더프레시",
+      "롯데마트",
+      "롯데백화점",
+      "신세계백화점",
+      "현대백화점"
+     ]
+    },
+    {
+     "group": "오프라인 캐시백",
+     "label": "서점",
+     "place": "교보문고·영풍문고·알라딘",
+     "value": "500원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 5000,
+     "capScope": "월",
+     "perPaymentCap": 500,
+     "minPayment": 10000,
+     "countLimit": 10,
+     "countScope": "월",
+     "limits": "영역별 일 1회·월 10회·월 5,000원",
+     "conditions": [
+      "오프라인 캐시백 선택 시(스위치 캐시백: 오프라인·어디서나·온라인·기부 중 택1)",
+      "1만원 이상 500원, 3천원~1만원 미만 100원 캐시백",
+      "영역별 당일 첫 결제 1건만, 하루 1회",
+      "2026.04.01~2027.01.20 시즌 6 기간 한정"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "교보문고",
+      "영풍문고",
+      "알라딘"
+     ]
+    },
+    {
+     "group": "오프라인 캐시백",
+     "label": "즉석사진",
+     "place": "포토이즘·포토그레이·모노맨션·하루필름·포토시그니처·인생네컷·돈룩업",
+     "value": "500원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 5000,
+     "capScope": "월",
+     "perPaymentCap": 500,
+     "minPayment": 10000,
+     "countLimit": 10,
+     "countScope": "월",
+     "limits": "영역별 일 1회·월 10회·월 5,000원",
+     "conditions": [
+      "오프라인 캐시백 선택 시(스위치 캐시백: 오프라인·어디서나·온라인·기부 중 택1)",
+      "1만원 이상 500원, 3천원~1만원 미만 100원 캐시백",
+      "영역별 당일 첫 결제 1건만, 하루 1회",
+      "2026.04.01~2027.01.20 시즌 6 기간 한정"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "포토이즘",
+      "포토그레이",
+      "모노맨션",
+      "하루필름",
+      "포토시그니처",
+      "인생네컷",
+      "돈룩업"
+     ]
+    },
+    {
+     "group": "오프라인 캐시백",
+     "label": "영화관",
+     "place": "CGV·롯데시네마·메가박스(상품권·매점 제외)",
+     "value": "500원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 5000,
+     "capScope": "월",
+     "perPaymentCap": 500,
+     "minPayment": 10000,
+     "countLimit": 10,
+     "countScope": "월",
+     "limits": "영역별 일 1회·월 10회·월 5,000원",
+     "conditions": [
+      "오프라인 캐시백 선택 시(스위치 캐시백: 오프라인·어디서나·온라인·기부 중 택1)",
+      "1만원 이상 500원, 3천원~1만원 미만 100원 캐시백",
+      "영역별 당일 첫 결제 1건만, 하루 1회",
+      "2026.04.01~2027.01.20 시즌 6 기간 한정"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "CGV",
+      "롯데시네마",
+      "메가박스"
+     ]
+    },
+    {
+     "group": "해외",
+     "label": "해외결제 수수료",
+     "place": "해외 가맹점 결제",
+     "value": "1%+건당 US$0.5",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "횟수·금액 제한 없음",
+     "conditions": [
+      "국제브랜드수수료 1%·해외이용수수료 건당 US$0.5 면제",
+      "토스뱅크 외화통장 필요"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "해외 ATM 수수료",
+     "place": "해외 ATM 출금",
+     "value": "1%+건당 US$3",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "countLimit": 5,
+     "countScope": "월",
+     "limits": "월 5회 또는 US$700까지",
+     "conditions": [
+      "국제브랜드수수료 1%·해외이용수수료 건당 US$3 면제",
+      "매월 1일~말일(한국시각), 초과 시 1%+US$3 부과",
+      "현지 ATM 운영사 수수료는 면제 안 됨",
+      "토스뱅크 외화통장 필요"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "internet-4",
+   "queueKey": "internet-4",
+   "name": "토스뱅크 K-패스 체크카드",
+   "cardType": "debit",
+   "url": "https://www.tossbank.com/card/k-pass",
+   "termsUrl": null,
+   "brands": [],
+   "annualFee": [
+    {
+     "brand": "미확인",
+     "amount": null
+    }
+   ],
+   "variantGroup": "토스뱅크 K-패스 체크카드",
+   "docDate": "2026-09-29",
+   "minimumSpend": 0,
+   "spendBasis": null,
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "국세·지방세",
+    "범칙금·벌과금·과태료",
+    "4대보험",
+    "각종 수수료·이자·연체료",
+    "상품권·기프트카드·선불카드 구입·충전",
+    "포인트 구입·충전",
+    "현금 인출",
+    "백화점·할인점·아울렛·쇼핑몰·공항·호텔·리조트·철도역사·푸드코트 내 임대매장",
+    "편의점 택배 결제",
+    "삼성페이 후불교통(캐시비)으로 결제한 편의점 금액",
+    "시외버스·고속버스·택시",
+    "영화관 상품권 구매·매점 이용",
+    "간편결제(네이버페이·카카오페이 등) 결제(제공 안 될 수 있음)",
+    "해외 결제",
+    "매출 접수 시점에 해지된 카드 결제"
+   ],
+   "sources": [
+    {
+     "file": "토스뱅크 상품 페이지 card/k-pass (2026-12-11 확인, 심의필 제2026-2943호)",
+     "docDate": "2026-09-29"
+    },
+    {
+     "file": "토스뱅크 혜택 페이지 card/benefits (2026-12-11 확인, 심의필 제2026-2953호)",
+     "docDate": "2026-09-29"
+    }
+   ],
+   "unverified": [
+    "연회비·국제브랜드: 페이지에 없음",
+    "K-패스 환급률: 페이지에 없음(정부 기준, 사람마다 다름)",
+    "결제금액 캐시백: '토스뱅크 체크카드 기본 혜택' 링크만 있어 혜택 페이지(card/benefits)의 오프라인 캐시백을 넣음",
+    "추가 교통비 캐시백 지급 시점·대상 교통수단: 페이지에 없음",
+    "해외결제·ATM 수수료 면제 적용 여부: K-패스 페이지에 없음",
+    "전월실적 조건: 페이지에 언급 없어 0으로 둠"
+   ],
+   "benefits": [
+    {
+     "group": "교통",
+     "label": "K-패스 환급",
+     "place": "전국 대중교통(버스·지하철·GTX)",
+     "value": "정부 기준 환급",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "월 15회 넘게 이용 시",
+     "conditions": [
+      "K-패스(정부) 교통비 환급, 환급액은 사람마다 다름",
+      "매월 25일 환급"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "교통",
+     "label": "추가 교통비 캐시백",
+     "place": "대중교통",
+     "value": "2,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 2000,
+     "capScope": "월",
+     "limits": "월 교통비 4만원 이상",
+     "conditions": [
+      "월 교통비 4만원 이상 이용 시 2천원",
+      "스위치 캐시백 프로모션과 중복 적용"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "오프라인 캐시백",
+     "label": "편의점",
+     "place": "GS25, CU",
+     "value": "500원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 5000,
+     "capScope": "월",
+     "perPaymentCap": 500,
+     "minPayment": 10000,
+     "countLimit": 10,
+     "countScope": "월",
+     "limits": "영역별 일 1회·월 10회·월 5,000원",
+     "conditions": [
+      "오프라인 캐시백 선택 시(스위치 캐시백: 오프라인·어디서나·온라인·기부 중 택1)",
+      "1만원 이상 500원, 3천원~1만원 미만 100원 캐시백",
+      "영역별 당일 첫 결제 1건만, 하루 1회",
+      "2026.04.01~2027.01.20 시즌 6 기간 한정",
+      "K-패스 체크카드는 '토스뱅크 체크카드 기본 혜택'으로 안내"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "GS25",
+      "CU"
+     ]
+    },
+    {
+     "group": "오프라인 캐시백",
+     "label": "대중교통",
+     "place": "후불 교통카드로 결제하는 버스·공항버스·지하철(시외·고속버스·택시 제외)",
+     "value": "500원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 5000,
+     "capScope": "월",
+     "perPaymentCap": 500,
+     "minPayment": 100,
+     "countLimit": 10,
+     "countScope": "월",
+     "limits": "영역별 일 1회·월 10회·월 5,000원",
+     "conditions": [
+      "오프라인 캐시백 선택 시(스위치 캐시백: 오프라인·어디서나·온라인·기부 중 택1)",
+      "1만원 이상 500원, 1만원 미만 100원(대중교통은 100원 이상 결제부터)",
+      "영역별 당일 첫 결제 1건만, 하루 1회",
+      "2026.04.01~2027.01.20 시즌 6 기간 한정",
+      "K-패스 체크카드는 '토스뱅크 체크카드 기본 혜택'으로 안내"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "오프라인 캐시백",
+     "label": "음식·음료",
+     "place": "스타벅스·투썸플레이스·메가MGC커피·컴포즈커피·빽다방·맥도날드·버거킹·롯데리아·샐러디",
+     "value": "500원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 5000,
+     "capScope": "월",
+     "perPaymentCap": 500,
+     "minPayment": 10000,
+     "countLimit": 10,
+     "countScope": "월",
+     "limits": "영역별 일 1회·월 10회·월 5,000원",
+     "conditions": [
+      "오프라인 캐시백 선택 시(스위치 캐시백: 오프라인·어디서나·온라인·기부 중 택1)",
+      "1만원 이상 500원, 3천원~1만원 미만 100원 캐시백",
+      "영역별 당일 첫 결제 1건만, 하루 1회",
+      "2026.04.01~2027.01.20 시즌 6 기간 한정",
+      "K-패스 체크카드는 '토스뱅크 체크카드 기본 혜택'으로 안내"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "스타벅스",
+      "투썸플레이스",
+      "메가MGC커피",
+      "컴포즈커피",
+      "빽다방",
+      "맥도날드",
+      "버거킹",
+      "롯데리아",
+      "샐러디"
+     ]
+    },
+    {
+     "group": "오프라인 캐시백",
+     "label": "마트·백화점",
+     "place": "다이소·이마트·GS더프레시·롯데마트·롯데백화점·신세계백화점·현대백화점",
+     "value": "500원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 5000,
+     "capScope": "월",
+     "perPaymentCap": 500,
+     "minPayment": 10000,
+     "countLimit": 10,
+     "countScope": "월",
+     "limits": "영역별 일 1회·월 10회·월 5,000원",
+     "conditions": [
+      "오프라인 캐시백 선택 시(스위치 캐시백: 오프라인·어디서나·온라인·기부 중 택1)",
+      "1만원 이상 500원, 3천원~1만원 미만 100원 캐시백",
+      "영역별 당일 첫 결제 1건만, 하루 1회",
+      "2026.04.01~2027.01.20 시즌 6 기간 한정",
+      "K-패스 체크카드는 '토스뱅크 체크카드 기본 혜택'으로 안내"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "다이소",
+      "이마트",
+      "GS더프레시",
+      "롯데마트",
+      "롯데백화점",
+      "신세계백화점",
+      "현대백화점"
+     ]
+    },
+    {
+     "group": "오프라인 캐시백",
+     "label": "서점",
+     "place": "교보문고·영풍문고·알라딘",
+     "value": "500원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 5000,
+     "capScope": "월",
+     "perPaymentCap": 500,
+     "minPayment": 10000,
+     "countLimit": 10,
+     "countScope": "월",
+     "limits": "영역별 일 1회·월 10회·월 5,000원",
+     "conditions": [
+      "오프라인 캐시백 선택 시(스위치 캐시백: 오프라인·어디서나·온라인·기부 중 택1)",
+      "1만원 이상 500원, 3천원~1만원 미만 100원 캐시백",
+      "영역별 당일 첫 결제 1건만, 하루 1회",
+      "2026.04.01~2027.01.20 시즌 6 기간 한정",
+      "K-패스 체크카드는 '토스뱅크 체크카드 기본 혜택'으로 안내"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "교보문고",
+      "영풍문고",
+      "알라딘"
+     ]
+    },
+    {
+     "group": "오프라인 캐시백",
+     "label": "즉석사진",
+     "place": "포토이즘·포토그레이·모노맨션·하루필름·포토시그니처·인생네컷·돈룩업",
+     "value": "500원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 5000,
+     "capScope": "월",
+     "perPaymentCap": 500,
+     "minPayment": 10000,
+     "countLimit": 10,
+     "countScope": "월",
+     "limits": "영역별 일 1회·월 10회·월 5,000원",
+     "conditions": [
+      "오프라인 캐시백 선택 시(스위치 캐시백: 오프라인·어디서나·온라인·기부 중 택1)",
+      "1만원 이상 500원, 3천원~1만원 미만 100원 캐시백",
+      "영역별 당일 첫 결제 1건만, 하루 1회",
+      "2026.04.01~2027.01.20 시즌 6 기간 한정",
+      "K-패스 체크카드는 '토스뱅크 체크카드 기본 혜택'으로 안내"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "포토이즘",
+      "포토그레이",
+      "모노맨션",
+      "하루필름",
+      "포토시그니처",
+      "인생네컷",
+      "돈룩업"
+     ]
+    },
+    {
+     "group": "오프라인 캐시백",
+     "label": "영화관",
+     "place": "CGV·롯데시네마·메가박스(상품권·매점 제외)",
+     "value": "500원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 5000,
+     "capScope": "월",
+     "perPaymentCap": 500,
+     "minPayment": 10000,
+     "countLimit": 10,
+     "countScope": "월",
+     "limits": "영역별 일 1회·월 10회·월 5,000원",
+     "conditions": [
+      "오프라인 캐시백 선택 시(스위치 캐시백: 오프라인·어디서나·온라인·기부 중 택1)",
+      "1만원 이상 500원, 3천원~1만원 미만 100원 캐시백",
+      "영역별 당일 첫 결제 1건만, 하루 1회",
+      "2026.04.01~2027.01.20 시즌 6 기간 한정",
+      "K-패스 체크카드는 '토스뱅크 체크카드 기본 혜택'으로 안내"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "CGV",
+      "롯데시네마",
+      "메가박스"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "internet-5",
+   "queueKey": "internet-5",
+   "name": "토스뱅크 모임카드",
+   "cardType": "debit",
+   "url": "https://www.tossbank.com/product-service/card/moim-card",
+   "termsUrl": null,
+   "brands": [],
+   "annualFee": [
+    {
+     "brand": "미확인",
+     "amount": null
+    }
+   ],
+   "variantGroup": "토스뱅크 모임카드",
+   "docDate": "2026-07-23",
+   "minimumSpend": 0,
+   "spendBasis": null,
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [],
+   "benefitInclusions": [],
+   "benefitExclusions": [],
+   "sources": [
+    {
+     "file": "토스뱅크 상품 페이지 moim-card (2026-12-11 확인, 심의필 제2026-2236호)",
+     "docDate": "2026-07-23"
+    }
+   ],
+   "unverified": [
+    "연회비·국제브랜드·제외 대상·기간: 페이지 '혜택 유의 사항'이 접혀 있어 못 읽음",
+    "월 7,500원은 페이지 설명문(meta) 문구, 영역별 월 한도는 원문에 없음",
+    "1만원 미만 100원 캐시백의 횟수 규칙: 원문에 없음",
+    "전월실적 조건: 언급 없어 0으로 둠",
+    "발급 대상: 모임장이 아니어도 발급 가능(모임통장 모임원)"
+   ],
+   "benefits": [
+    {
+     "group": "모임 캐시백",
+     "label": "마트",
+     "place": "이마트·이마트 트레이더스·농협하나로마트&클럽",
+     "value": "500원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 500,
+     "minPayment": 10000,
+     "countLimit": 5,
+     "countScope": "월",
+     "shared": "모임카드 3영역 통합",
+     "sharedCap": 7500,
+     "limits": "영역별 일 1회·월 5회, 통합 월 7,500원",
+     "conditions": [
+      "1만원 이상 500원, 1만원 미만 100원 캐시백",
+      "1만원 이상 결제 시 3가지 영역에서 매일 1회씩 월 5회까지",
+      "캐시백은 모임통장으로 지급"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "이마트",
+      "이마트 트레이더스",
+      "농협하나로마트&클럽"
+     ]
+    },
+    {
+     "group": "모임 캐시백",
+     "label": "식당·주점",
+     "place": "모든 음식점·주점(19시~24시 결제)",
+     "value": "500원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 500,
+     "minPayment": 10000,
+     "countLimit": 5,
+     "countScope": "월",
+     "shared": "모임카드 3영역 통합",
+     "sharedCap": 7500,
+     "limits": "영역별 일 1회·월 5회, 통합 월 7,500원",
+     "conditions": [
+      "1만원 이상 500원, 1만원 미만 100원 캐시백",
+      "1만원 이상 결제 시 3가지 영역에서 매일 1회씩 월 5회까지",
+      "캐시백은 모임통장으로 지급",
+      "19시부터 00시 사이 결제만"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "모임 캐시백",
+     "label": "놀이 문화",
+     "place": "PC방·노래방·볼링장·골프장·골프연습장·당구장",
+     "value": "500원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 500,
+     "minPayment": 10000,
+     "countLimit": 5,
+     "countScope": "월",
+     "shared": "모임카드 3영역 통합",
+     "sharedCap": 7500,
+     "limits": "영역별 일 1회·월 5회, 통합 월 7,500원",
+     "conditions": [
+      "1만원 이상 500원, 1만원 미만 100원 캐시백",
+      "1만원 이상 결제 시 3가지 영역에서 매일 1회씩 월 5회까지",
+      "캐시백은 모임통장으로 지급"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "internet-6",
+   "queueKey": "internet-6",
+   "name": "토스뱅크 개인사업자 체크카드",
+   "cardType": "debit",
+   "url": "https://www.tossbank.com/product-service/card/individual-business-card",
+   "termsUrl": null,
+   "brands": [],
+   "annualFee": [
+    {
+     "brand": "미확인",
+     "amount": null
+    }
+   ],
+   "variantGroup": "토스뱅크 개인사업자 체크카드",
+   "docDate": "2026-11-20",
+   "minimumSpend": 0,
+   "spendBasis": null,
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [],
+   "benefitInclusions": [],
+   "benefitExclusions": [],
+   "sources": [
+    {
+     "file": "토스뱅크 상품 페이지 individual-business-card (2026-12-11 확인, 심의필 제2026-3590호)",
+     "docDate": "2026-11-20"
+    }
+   ],
+   "unverified": [
+    "연회비·국제브랜드·제외 대상·해외 수수료: 페이지에 없음",
+    "'무제한 캐시백' 제목만 있고 상세 조건 없음",
+    "전월실적 조건: 언급 없어 0으로 둠"
+   ],
+   "benefits": [
+    {
+     "group": "기본",
+     "label": "어디서나",
+     "place": "모든 가맹점",
+     "value": "0.3%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "한도 없음",
+     "conditions": [
+      "사업자 캐시백 시즌 2: 2026.12.01~2027.05.31",
+      "현금으로 바로 입금",
+      "페이지 제목 '무제한 캐시백'"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    }
+   ],
+   "issueTarget": "개인사업자"
+  }
+ ]
+}

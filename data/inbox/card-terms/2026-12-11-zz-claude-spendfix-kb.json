@@ -1,0 +1,1044 @@
+{
+ "type": "card-terms",
+ "issuer": "KB국민카드",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "kb-09125",
+   "queueKey": "kb-09125",
+   "name": "HERITAGE Smart [할인형]",
+   "cardType": "credit",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09125&mainCC=a",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/09125__prdctOpmn_20241129.pdf",
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 200000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 200000
+    }
+   ],
+   "variantGroup": "HERITAGE Smart [할인형]",
+   "docDate": "2023-06-13",
+   "minimumSpend": 400000,
+   "spendBasis": "전월 1일~말일(승인시점) 일시불·할부 승인금액(가족카드 포함). 해외는 일시불 매입완료 기준",
+   "grace": "최초 발급 카드 사용등록일(간편결제 등록 포함)~다음달 말일 실적 없어도 40만~80만 구간 제공",
+   "spendInclusions": [
+    "가족카드 이용금액",
+    "해외이용금액(일시불 매입완료 기준)"
+   ],
+   "spendExclusions": [
+    "특별 서비스 할인 받은 이용건(이용금액 전체)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세",
+    "지방세",
+    "각종 공과금(전기/수도 등)",
+    "아파트관리비",
+    "정부지원금(보육료/유치원보조비/바우처이용금액 등)",
+    "초·중·고 학교 납입금 전체",
+    "대학(대학원) 등록금",
+    "4대 사회보험료",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "상품권 및 선불카드(선불전자지급수단 포함) 구입·충전 금액",
+    "교통요금",
+    "무승인전표(교통요금/자판기/터널통행료/항공기내 이용 등)",
+    "취소금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "상품권 및 선불카드(선불전자지급수단 포함) 구입·충전금액",
+    "취소금액"
+   ],
+   "vouchers": [
+    {
+     "name": "쿠폰 서비스(발급 첫해)",
+     "value": "연 1회 택1: 특급호텔·항공권·공연/전시 15만원 할인 쿠폰",
+     "minimumSpend": 500000,
+     "spendPeriod": "카드 발급 첫해(연회비 약정기간: 발급월부터 12개월)",
+     "spendInclusions": [
+      "일시불+할부 이용금액 중 정상 매입금액"
+     ],
+     "spendExclusions": [
+      "단기카드대출(현금서비스)",
+      "장기카드대출(카드론)",
+      "국세",
+      "지방세",
+      "각종 공과금",
+      "아파트관리비",
+      "정부지원금",
+      "초·중·고 학교 납입금 전체",
+      "대학(대학원) 등록금",
+      "4대 사회보험료",
+      "각종 수수료 및 이자",
+      "연체료",
+      "연회비",
+      "상품권 및 선불카드 구입·충전 금액",
+      "교통요금",
+      "무승인전표",
+      "취소금액"
+     ],
+     "conditions": [
+      "연회비 납부 필요",
+      "본인회원만(가족회원 제외)",
+      "쿠폰 사용: 해당 업종 15만원 이상 일시불 결제 후 매입일~첫 결제일 전 영업일까지 신청",
+      "특급호텔: 5성급 관광호텔 현장결제 / 항공권: 대한항공·아시아나·진에어·제주항공·티웨이 공식 홈페이지·앱 원화결제",
+      "공연/전시: 공연/전시 업종 현장결제 및 인터파크 공연/전시"
+     ],
+     "source": {
+      "page": 6
+     }
+    },
+    {
+     "name": "쿠폰 서비스(다음해 이후)",
+     "value": "연 1회 택1: 특급호텔·항공권·공연/전시 15만원 할인 쿠폰",
+     "minimumSpend": 6000000,
+     "spendPeriod": "전년도 연회비 약정기간(발급월부터 12개월) 일시불·할부 이용금액",
+     "spendInclusions": [
+      "일시불+할부 이용금액 중 정상 매입금액"
+     ],
+     "spendExclusions": [
+      "단기카드대출(현금서비스)",
+      "장기카드대출(카드론)",
+      "국세",
+      "지방세",
+      "각종 공과금",
+      "아파트관리비",
+      "정부지원금",
+      "초·중·고 학교 납입금 전체",
+      "대학(대학원) 등록금",
+      "4대 사회보험료",
+      "각종 수수료 및 이자",
+      "연체료",
+      "연회비",
+      "상품권 및 선불카드 구입·충전 금액",
+      "교통요금",
+      "무승인전표",
+      "취소금액"
+     ],
+     "conditions": [
+      "연회비 납부 필요",
+      "본인회원만(가족회원 제외)",
+      "예: 3월 발급 시 3월~다음해 2월 600만원 이상 이용 및 연회비 납부 시 다음해 3월 쿠폰 이용"
+     ],
+     "source": {
+      "page": 6
+     }
+    }
+   ],
+   "sources": [
+    {
+     "fileId": "1QkKotwnnzQlcg9VbGAND-RrP0v8cHN1V",
+     "file": "HERITAGE_Smart40헤리티지_스마트41_할인형__781e97fdd352.pdf",
+     "page": null,
+     "docDate": "2023-06-13"
+    }
+   ],
+   "unverified": [
+    "쪽 번호: 텍스트 추출본의 쪽 표기로 추정"
+   ],
+   "benefits": [
+    {
+     "group": "기본",
+     "label": "국내 가맹점",
+     "place": "국내 가맹점",
+     "value": "1%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "전월실적·할인한도 없음",
+     "conditions": [
+      "청구할인",
+      "특별 영역 5%와 중복 적용",
+      "제외: 국세·지방세·공과금·아파트관리비·등록금·4대보험·신차구매청구 할인 전표·해외이용 전표 등"
+     ],
+     "source": {
+      "page": 11
+     }
+    },
+    {
+     "group": "기본",
+     "label": "해외 가맹점",
+     "place": "해외 가맹점",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "전월실적·할인한도 없음",
+     "conditions": [
+      "청구할인",
+      "제외: 무이자할부, 국내이용 전표 전체, 취소금액"
+     ],
+     "source": {
+      "page": 11
+     }
+    },
+    {
+     "group": "특별",
+     "label": "쇼핑",
+     "place": "백화점(롯데·현대·신세계·갤러리아, 온라인 제외), 인터넷 면세점(롯데·신라·현대·신세계), 온라인 명품(발란·머스트잇·트렌비), 택시",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      },
+      {
+       "spend": 1500000,
+       "cap": 50000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "merchants": [
+      "롯데백화점",
+      "현대백화점",
+      "신세계백화점",
+      "갤러리아백화점",
+      "롯데면세점",
+      "신라면세점",
+      "현대면세점",
+      "신세계면세점",
+      "발란",
+      "머스트잇",
+      "트렌비"
+     ],
+     "spendCounted": false,
+     "limits": "실적별 월 1만/3만/5만원",
+     "conditions": [
+      "청구할인",
+      "면세점·온라인 명품은 공식 홈페이지·앱 결제",
+      "택시는 현장 결제, 택시 업종",
+      "한도 초과 시 국내 1%만 제공"
+     ],
+     "source": {
+      "page": 13
+     }
+    },
+    {
+     "group": "특별",
+     "label": "스포츠",
+     "place": "골프장·골프연습장·테니스·볼링·스키·수영·종합스포츠센터·당구·요가 업종, GS·SK주유소(LPG 포함), 인스타워시 방문세차",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      },
+      {
+       "spend": 1500000,
+       "cap": 50000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": false,
+     "limits": "실적별 월 1만/3만/5만원",
+     "conditions": [
+      "청구할인",
+      "주유는 전기/수소 충전 제외",
+      "인스타워시는 공식 홈페이지·앱 결제",
+      "한도 초과 시 국내 1%만 제공"
+     ],
+     "source": {
+      "page": 13
+     }
+    },
+    {
+     "group": "특별",
+     "label": "학원·편의점·커피",
+     "place": "학원 업종(기술/사무/가정계·예체능·문리·외국어·자동차·기타), 편의점, 커피/음료 전문점(스타벅스 사이렌오더 포함)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      },
+      {
+       "spend": 1500000,
+       "cap": 50000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": false,
+     "limits": "실적별 월 1만/3만/5만원",
+     "conditions": [
+      "청구할인",
+      "현장 결제 시 제공",
+      "한도 초과 시 국내 1%만 제공"
+     ],
+     "source": {
+      "page": 13
+     }
+    },
+    {
+     "group": "금융",
+     "label": "은행 수수료",
+     "place": "KB국민은행 송금수수료·입출금 통지 SMS·증명서 발급·은행 간 자동납부 수수료",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": null,
+     "conditions": [
+      "본인 명의 KB국민은행 계좌 거래에 한함",
+      "발급일부터 2영업일 이후 적용"
+     ],
+     "source": {
+      "page": 15
+     }
+    },
+    {
+     "group": "금융",
+     "label": "환전·해외송금",
+     "place": "KB국민은행 환전, 해외송금",
+     "value": "환전 1% 감면",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": null,
+     "conditions": [
+      "환전 시 현금매매율의 1% 감면(통화 무관), 창구에서 카드 제시",
+      "해외송금 수수료 면제(전신환 수수료·웨스턴유니온 제외)"
+     ],
+     "source": {
+      "page": 15
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "kb-09126",
+   "queueKey": "kb-09126",
+   "name": "HERITAGE Smart[대한항공 마일리지형]",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09126&mainCC=a",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/09126__prdctOpmn_20231101.pdf",
+   "docDate": "2023-01-03",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 200000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 200000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일(승인시점 기준) HERITAGE Smart[대한항공 마일리지형] 일시불·할부 승인 금액",
+   "spendExclusions": [
+    "무이자할부 이용금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "상품권·선불카드 구입·충전",
+    "아파트 관리비",
+    "유치원·초·중·고 납입금",
+    "정부지원금",
+    "대학(원) 등록금",
+    "국세·지방세",
+    "공과금",
+    "4대 사회보험료",
+    "각종 수수료·이자·연체료·연회비",
+    "취소 금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "상품권·선불카드 구입·충전",
+    "취소 금액"
+   ],
+   "benefits": [
+    {
+     "group": "쿠폰",
+     "label": "쿠폰 3택1",
+     "place": "특급호텔 15만원 할인 / 항공권 할인 쿠폰 / 공연·전시 할인 쿠폰",
+     "value": "연 1회 택1",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "연",
+     "conditions": [
+      "발급 첫해는 연회비 납부 및 50만원 이상 이용 시, 다음해부터는 전년도 이용금액 600만원 이상 시",
+      "본인회원 한정, 가족회원 미제공"
+     ]
+    },
+    {
+     "group": "적립",
+     "label": "국내 가맹점",
+     "place": "국내 모든 가맹점",
+     "value": "1천원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "전월 실적 조건·적립 한도 없음"
+    },
+    {
+     "group": "적립",
+     "label": "해외 가맹점",
+     "place": "해외 모든 가맹점",
+     "value": "1천원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "전월 실적 조건·적립 한도 없음"
+    },
+    {
+     "group": "적립",
+     "label": "KB Pay",
+     "place": "KB Pay 결제",
+     "value": "2천원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "월 2천마일리지",
+     "conditions": [
+      "국내 가맹점 1천원당 1마일과 중복 적립"
+     ]
+    },
+    {
+     "group": "금융",
+     "label": "은행 수수료 면제",
+     "place": "KB국민은행·타 은행 송금수수료(인터넷·모바일·폰뱅킹·창구·자동화기기), 입출금 통지 SMS, 증명서 발급·사고신고 수수료",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월"
+    },
+    {
+     "group": "금융",
+     "label": "외환",
+     "place": "KB국민은행 창구 환전·해외송금",
+     "value": "환전 1% 감면·해외송금 수수료 면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "conditions": [
+      "전신환 수수료·웨스턴 유니온 송금 수수료 제외"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "kb-09114",
+   "queueKey": "kb-09114",
+   "name": "KB Pay 챌린지+카드",
+   "cardType": "credit",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09114&mainCC=a",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/09114__prdctOpmn_20210923.pdf",
+   "brands": [
+    "국내전용",
+    "Union Pay(K-WORLD)",
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 30000
+    },
+    {
+     "brand": "Union Pay(K-WORLD)",
+     "amount": 30000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 30000
+    },
+    {
+     "brand": "모바일단독카드",
+     "amount": 24000
+    }
+   ],
+   "variantGroup": "KB Pay 챌린지+카드",
+   "docDate": "2021-05-18",
+   "minimumSpend": 800000,
+   "spendBasis": "이용 리워드: 당월 1일~말일 승인금액 기준(당월 실적)",
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [
+    "취소금액",
+    "무이자할부이용금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세",
+    "지방세",
+    "공과금(전기/수도)",
+    "아파트관리비",
+    "정부지원금(보육료/유치원보조비/바우처 이용금액 등)",
+    "초·중·고등학교 납입금 전체",
+    "대학(대학원) 등록금",
+    "4대 사회보험료",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "상품권 및 선불카드(선불전자지급수단 포함) 구입·충전금액",
+    "기프트카드 구매·충전금액",
+    "무승인거래(항공기내 면세, 도로통행료 결제 등)",
+    "후불 대중교통",
+    "하이패스 이용금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "취소된 이용건",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "국세",
+    "지방세",
+    "공과금(전기/수도)",
+    "아파트관리비",
+    "정부지원금(보육료/유치원보조비/바우처 이용금액 등)",
+    "초·중·고등학교 납입금 전체",
+    "대학(대학원)등록금",
+    "4대 사회보험료",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "상품권 및 선불카드(선불전자지급수단 포함) 구입·충전금액",
+    "기프트카드 구매·충전금액",
+    "무승인거래(항공기내 면세, 도로통행료 결제 등)",
+    "후불 대중교통",
+    "하이패스 이용금액"
+   ],
+   "sources": [
+    {
+     "fileId": "1tQLP4xs3WwpIPeDV7-v1y2SylYleAP0r",
+     "file": "KB국민_KB_Pay_챌린지플러스카드__fdc387ab4aa5.pdf",
+     "page": null,
+     "docDate": "2021-05-18"
+    }
+   ],
+   "unverified": [
+    "전월실적: 안내장에 전월실적 조건 없음(스탬프·출석은 KB Pay 횟수, 리워드는 당월 실적) → 0으로 둠",
+    "spendCounted: 안내장에 언급 없음"
+   ],
+   "benefits": [
+    {
+     "group": "KB Pay",
+     "label": "스탬프",
+     "place": "KB Pay 결제(온·오프라인)",
+     "value": "1,000포인트리",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 50000,
+     "capScope": "월",
+     "minPayment": 10000,
+     "spendCounted": null,
+     "limits": "KB Pay 3회 이용당 1천점, 월 5만점",
+     "conditions": [
+      "KB Pay 이용 횟수 3회당 포인트리 1천점 적립",
+      "이용 건당 1만원 이상, 동일가맹점 1일 1회에 한해 횟수 누적",
+      "월간적립한도 적용기간: 전월 마지막 토요일 다음날~당월 마지막 토요일",
+      "이용 횟수는 매월 마지막 일요일에 0부터 시작, 이월 안 됨",
+      "포인트리 적립일: 적용기간의 다음달 25일"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "KB Pay",
+     "label": "출석체크",
+     "place": "KB Pay 결제(온·오프라인)",
+     "value": "1,000포인트리",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "minPayment": 10000,
+     "countLimit": 1,
+     "countScope": "주",
+     "spendCounted": null,
+     "limits": "주 1회 1천점",
+     "conditions": [
+      "매주 일요일~토요일(승인기준) 매일 1회 이상 KB Pay 이용 시 주 단위로 포인트리 1천점 적립",
+      "이용 건당 1만원 이상 이용에 한함",
+      "취소로 매일 1회 이상 조건 미충족 시 미적립",
+      "포인트리 적립일: 매주 토요일의 다음달 25일 합산 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "리워드",
+     "label": "이용 리워드",
+     "place": "당월 실적(국내외 가맹점)",
+     "value": "4,000포인트리",
+     "valueType": "적립",
+     "minimumSpend": 800000,
+     "tiers": null,
+     "cap": 4000,
+     "capScope": "월",
+     "countLimit": 1,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "당월 실적 80만원 이용 시 4천점",
+     "conditions": [
+      "당월 실적(당월 1일~말일 승인금액) 80만원 이용 시 포인트리 4천점 적립(전월 실적 아님)",
+      "리워드 적립일: 당월 실적 기준 다음달 25일"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "kb-04550",
+   "queueKey": "kb-04550",
+   "name": "SK내트럭 유가보조금카드",
+   "cardType": "credit",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=04550&mainCC=a",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/04550__prdctOpmn_20241129.pdf",
+   "brands": [
+    "Union Pay(K-WORLD)",
+    "Visa",
+    "JCB"
+   ],
+   "annualFee": [
+    {
+     "brand": "Union Pay(K-WORLD)",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    },
+    {
+     "brand": "JCB",
+     "amount": null
+    }
+   ],
+   "variantGroup": "SK내트럭 유가보조금카드(신용)",
+   "docDate": "2023-09-11",
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 SK내트럭 유가보조금카드 승인금액(해외는 일시불 매입완료), 신용·체크 중복소지 시 통합",
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [
+    "주유소 및 충전소업종 이용금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 세금 및 공과금",
+    "아파트관리비",
+    "정부지원금",
+    "대학(대학원) 등록금",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "상품권 및 선불카드 구입·충전금액",
+    "대중교통 등 무승인전표",
+    "취소금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "LPG 충전소 결제(현장·청구할인)",
+    "기존 외상 또는 주유소와 사전 약정 단가 거래(현장할인)"
+   ],
+   "sources": [
+    {
+     "fileId": "1vkT42QNlNUL29rJMYtwldcqmeakzKIio",
+     "file": "KB국민_SK내트럭_유가보조금카드__227bbf650c5e.pdf",
+     "page": null,
+     "docDate": "2023-09-11"
+    }
+   ],
+   "unverified": [
+    "JCB 연회비: 안내장 연회비 표에 JCB 없음(신용은 K-WORLD(UPI)·VISA 면제만 기재)",
+    "spendCounted: 주유소 업종이 실적 제외라 혜택 결제는 실적 미포함으로 봄"
+   ],
+   "benefits": [
+    {
+     "group": "유가보조금",
+     "label": "유가보조금",
+     "place": "모든 주유소 또는 충전소(사업용 화물차)",
+     "value": "보조금 지원",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": false,
+     "conditions": [
+      "사업용 화물차 최대적재량 기준 유가보조금 차등 지원(정부정책에 따라 변경)",
+      "카드표면 유종 및 차량에 한해 사용"
+     ],
+     "source": {
+      "page": 1
+     }
+    },
+    {
+     "group": "SK에너지",
+     "label": "현장할인",
+     "place": "SK에너지 화물특화(내트럭플러스) 주유소, 경유",
+     "value": "리터당 15원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": false,
+     "limits": "실적·한도 제한 없음",
+     "conditions": [
+      "전월 이용실적 및 한도제한 없이 적용",
+      "LPG 충전소·외상·사전 약정 단가 거래 제외"
+     ],
+     "source": {
+      "page": 1
+     }
+    },
+    {
+     "group": "SK에너지",
+     "label": "청구할인 1구간",
+     "place": "SK에너지 화물특화(내트럭플러스) 주유소, 경유",
+     "value": "리터당 15원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": 75000,
+     "capScope": "월",
+     "spendCounted": false,
+     "limits": "전월 30만원 미만, 월 7만5천원",
+     "conditions": [
+      "현장할인 포함 합계 리터당 30원",
+      "LPG 충전소 결제 제외"
+     ],
+     "source": {
+      "page": 1
+     }
+    },
+    {
+     "group": "SK에너지",
+     "label": "청구할인 2구간",
+     "place": "SK에너지 화물특화(내트럭플러스) 주유소, 경유",
+     "value": "리터당 35원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 175000,
+     "capScope": "월",
+     "spendCounted": false,
+     "limits": "전월 30만원 이상, 월 17만5천원",
+     "conditions": [
+      "현장할인 포함 합계 리터당 50원",
+      "LPG 충전소 결제 제외"
+     ],
+     "source": {
+      "page": 1
+     }
+    },
+    {
+     "group": "SK에너지",
+     "label": "청구할인 3구간",
+     "place": "SK에너지 화물특화(내트럭플러스) 주유소, 경유",
+     "value": "리터당 45원",
+     "valueType": "할인",
+     "minimumSpend": 600000,
+     "cap": 225000,
+     "capScope": "월",
+     "spendCounted": false,
+     "limits": "전월 60만원 이상, 월 22만5천원",
+     "conditions": [
+      "현장할인 포함 합계 리터당 60원",
+      "LPG 충전소 결제 제외"
+     ],
+     "source": {
+      "page": 1
+     }
+    },
+    {
+     "group": "SK에너지",
+     "label": "청구할인 4구간",
+     "place": "SK에너지 화물특화(내트럭플러스) 주유소, 경유",
+     "value": "리터당 55원",
+     "valueType": "할인",
+     "minimumSpend": 900000,
+     "cap": 275000,
+     "capScope": "월",
+     "spendCounted": false,
+     "limits": "전월 90만원 이상, 월 27만5천원",
+     "conditions": [
+      "현장할인 포함 합계 리터당 70원",
+      "LPG 충전소 결제 제외"
+     ],
+     "source": {
+      "page": 1
+     }
+    },
+    {
+     "group": "SK에너지",
+     "label": "청구할인 5구간",
+     "place": "SK에너지 화물특화(내트럭플러스) 주유소, 경유",
+     "value": "리터당 85원",
+     "valueType": "할인",
+     "minimumSpend": 1500000,
+     "cap": 425000,
+     "capScope": "월",
+     "spendCounted": false,
+     "limits": "전월 150만원 이상, 월 42만5천원",
+     "conditions": [
+      "현장할인 포함 합계 리터당 100원",
+      "LPG 충전소 결제 제외"
+     ],
+     "source": {
+      "page": 1
+     }
+    },
+    {
+     "group": "기타",
+     "label": "부가세 환급신고",
+     "place": "나이스디앤알㈜ 홈페이지 회원가입 후",
+     "value": "무료",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "conditions": [
+      "카드 이용내역을 부가세 환급 대상/비대상으로 자동 분류해 신고 기초자료 제공"
+     ],
+     "source": {
+      "page": 2
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "kb-09128",
+   "queueKey": "kb-09128",
+   "name": "HERITAGE Reserve 스카이패스형",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09128&mainCC=a",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/09128__prdctOpmn_20260430.pdf",
+   "docDate": "2026-02-12",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 800000
+    },
+    {
+     "brand": "AMEX",
+     "amount": 800000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "AMEX"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 이용실적 조건 없음(특별 서비스는 전월 50만원 이상)",
+   "spendExclusions": [
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "아파트관리비",
+    "초·중·고 학교납입금 전체",
+    "대학(원) 등록금",
+    "정부지원금(보육료·유치원보조비·바우처 이용금액 등)",
+    "각종 세금(국세·지방세 등)",
+    "각종 공과금(전기·수도 등)",
+    "4대 사회보험료(건강·연금·고용·산재)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "상품권 및 선불카드 구입·충전금액",
+    "무승인전표(대중교통·공항버스·자판기 등)",
+    "취소금액"
+   ],
+   "benefitExclusions": [
+    "무이자할부 이용금액",
+    "상품권 및 선불카드 구입·충전금액",
+    "취소금액"
+   ],
+   "benefits": [
+    {
+     "group": "쿠폰서비스",
+     "label": "골프",
+     "place": "제휴 골프클럽 주중 이용권",
+     "value": "60만원",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "conditions": [
+      "골프·호텔 멤버십·항공권 할인 3가지 중 1가지 선택, 연 1회"
+     ]
+    },
+    {
+     "group": "쿠폰서비스",
+     "label": "호텔멤버십",
+     "place": "인터컨티넨탈·워커힐·메이필드 서울 멤버십",
+     "value": "등급 제공",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "conditions": [
+      "쿠폰 3가지 중 1가지 선택, 연 1회"
+     ]
+    },
+    {
+     "group": "쿠폰서비스",
+     "label": "항공권",
+     "place": "국내 항공사 공식 웹/앱 결제 항공권",
+     "value": "60만원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": 600000,
+     "capScope": "연",
+     "conditions": [
+      "60만원 이상 일시불 결제 후 매입완료 시",
+      "연 1회"
+     ]
+    },
+    {
+     "group": "대한항공 마일리지",
+     "label": "국내적립",
+     "place": "국내 가맹점",
+     "value": "1천원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "conditions": [
+      "건별 결제금액 기준",
+      "전월 이용실적 조건·적립한도 없음"
+     ]
+    },
+    {
+     "group": "대한항공 마일리지",
+     "label": "해외적립",
+     "place": "해외 가맹점",
+     "value": "1천원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "conditions": [
+      "건별 결제금액 기준",
+      "적립한도 없음"
+     ]
+    },
+    {
+     "group": "특별 서비스",
+     "label": "골프백",
+     "place": "하이캐디 골프백 딜리버리(제주·부산)",
+     "value": "100% 청구할인",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "conditions": [
+      "연 1회"
+     ]
+    },
+    {
+     "group": "특별 서비스",
+     "label": "의료동행",
+     "place": "엠디에스코트 병원 동행(기본 3시간)",
+     "value": "100% 청구할인",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "conditions": [
+      "연 1회"
+     ]
+    },
+    {
+     "group": "특별 서비스",
+     "label": "전자책",
+     "place": "밀리의 서재 6개월 구독권",
+     "value": "100% 청구할인",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "conditions": [
+      "연 1회"
+     ]
+    },
+    {
+     "group": "특별 서비스",
+     "label": "호텔",
+     "place": "롯데호텔 서울·월드·제주·울산점",
+     "value": "객실 20~30%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null
+    },
+    {
+     "group": "특별 서비스",
+     "label": "호텔F&B",
+     "place": "롯데호텔 서울·월드·제주·울산점 식음료",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null
+    },
+    {
+     "group": "특별 서비스",
+     "label": "호텔발레",
+     "place": "롯데호텔 서울·월드·제주·울산점 발레파킹",
+     "value": "월 5회 무료",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "conditions": [
+      "객실·식음료 매장(연회장 제외) 이용 시"
+     ]
+    },
+    {
+     "group": "특별 서비스",
+     "label": "금융",
+     "place": "KB국민은행 송금·증명서 수수료, 환전·해외송금",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null
+    }
+   ]
+  }
+ ]
+}

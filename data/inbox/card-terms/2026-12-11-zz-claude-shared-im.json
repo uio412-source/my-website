@@ -1,0 +1,466 @@
+{
+ "type": "card-terms",
+ "issuer": "iM뱅크",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "im-310253",
+   "queueKey": "im-310253",
+   "name": "그린카드(전국)",
+   "cardType": "credit",
+   "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=310253&mbkNo=031",
+   "termsUrl": null,
+   "brands": [
+    "Mastercard",
+    "UnionPay"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    },
+    {
+     "brand": "UnionPay",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "그린카드(전국)",
+   "docDate": "2021-09-14",
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 국내 신용카드 가맹점 이용금액, 가족카드는 카드별로 계산",
+   "grace": "신규 발급일~익월 말일 전월실적 20만원 간주",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "후불교통요금",
+    "제세공과금",
+    "대학등록금",
+    "취소금액(취소월 실적에서 차감)"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "후불교통(기본·5대 업종 적립)",
+    "제세공과금",
+    "대학등록금",
+    "무이자할부"
+   ],
+   "sources": [
+    {
+     "file": "iM뱅크 그린카드(전국) 상품 페이지 BC 310253 (2026-12-11 확인, 준법감시인 심의필 제21-356호)",
+     "docDate": "2021-09-14"
+    }
+   ],
+   "unverified": [
+    "WebFetch 요약으로 읽음, 여신금융협회 심의필 번호는 페이지에서 못 찾아 준법감시인 심의필 날짜를 docDate로 씀",
+    "대중교통 적립한도(20만~100만 5천점, 100만 이상 1만점)는 표에 한 줄로만 있어 버스·지하철과 KTX·고속버스 통합 한도로 봄",
+    "KTX·고속버스 100만원 이상 구간 적립률은 원문 표에 없음(5%로 둠)",
+    "5대 업종 추가 적립은 상위 2개 업종 한 줄로 적고 업종별 5천점·통합 1만점은 cap·limits에 적음(기존 shared는 한 줄짜리라 지움)",
+    "발급 브랜드는 원문상 BC글로벌·Master·CUP, 카드 DB 브랜드(Mastercard·UnionPay)로 적음",
+    "그린카드 공통 서비스(공공시설·탄소포인트·친환경 제품·에코머니 가맹점)는 줄로 넣지 않음"
+   ],
+   "benefits": [
+    {
+     "group": "기본",
+     "label": "기본 적립",
+     "place": "국내 가맹점",
+     "value": "0.2%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "실적별 0.2/0.4/0.6/0.8%",
+     "conditions": [
+      "전월 20만원 이상 0.2%, 50만원 이상 0.4%",
+      "100만원 이상 0.6%, 150만원 이상 0.8%",
+      "에코머니 포인트 적립",
+      "대형할인점·백화점·학원·병의원 무이자할부 매출 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "5대 업종",
+     "label": "5대 업종 추가",
+     "place": "대형할인점·백화점·학원·병의원·주유소 중 가장 많이 쓴 2개 업종(비씨가맹점 등록 기준)",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": 10000,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "업종별 월 5천점, 통합 월 1만점",
+     "conditions": [
+      "전월 20만원 이상 1%, 50만원 이상 2%",
+      "100만원 이상 3%, 150만원 이상 4%",
+      "기본 적립에 추가 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "대중교통",
+     "label": "버스·지하철",
+     "place": "버스·지하철 후불교통",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "대중교통 적립",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 1000000,
+       "cap": 10000
+      }
+     ],
+     "spendCounted": false,
+     "limits": "20만↑ 10% / 100만↑ 20%",
+     "conditions": [
+      "후불교통 월 1만원 이상 이용 시",
+      "전월 100만원 이상이면 20%",
+      "후불교통은 전월실적 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "대중교통",
+     "label": "KTX·고속버스",
+     "place": "KTX·고속버스(비씨가맹점 등록 기준)",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "countLimit": 2,
+     "countScope": "월",
+     "shared": "대중교통 적립",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 1000000,
+       "cap": 10000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "일 1회·월 2회",
+     "conditions": [],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "label": "무이자 할부",
+     "place": "전국 대형할인점·백화점·학원·병의원 5만원 이상",
+     "value": "2~3개월 무이자",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "limits": null,
+     "conditions": [],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "label": "슬립리스인시애틀",
+     "place": "Sleepless In Seattle 전국 체인점",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "merchants": [
+      "Sleepless In Seattle"
+     ],
+     "limits": "한도 없음",
+     "conditions": [
+      "전월실적·이용횟수·한도 제한 없음, 청구할인"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "im-311692",
+   "queueKey": "im-311692",
+   "name": "그린카드 v2",
+   "cardType": "credit",
+   "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=311692&mbkNo=031",
+   "termsUrl": null,
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 10000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 12000
+    }
+   ],
+   "variantGroup": "그린카드 v2",
+   "docDate": "2021-09-14",
+   "minimumSpend": 400000,
+   "spendBasis": "전월 1일~말일 국내가맹점 이용금액, 자동납부는 매출표 접수일 기준",
+   "grace": "카드 등록월 포함 익월 말까지 전월실적 40만원으로 간주(실적이 더 높으면 해당 구간)",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "현금서비스",
+    "카드론",
+    "각종 수수료 및 이자",
+    "연회비",
+    "해외매출",
+    "무이자할부",
+    "제세공과금",
+    "상품권",
+    "대학등록금",
+    "아파트관리비",
+    "후불교통",
+    "취소금액(취소전표 접수 월에서 차감)"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "무이자할부",
+    "제세공과금",
+    "상품권",
+    "대학등록금",
+    "아파트관리비",
+    "현금서비스",
+    "카드론",
+    "각종 수수료 및 이자",
+    "연회비",
+    "해외매출"
+   ],
+   "sources": [
+    {
+     "file": "iM뱅크 그린카드 v2 상품 페이지 BC 311692 (2026-12-11 확인, 준법감시인 심의필 제21-356호)",
+     "docDate": "2021-09-14"
+    }
+   ],
+   "unverified": [
+    "WebFetch 요약으로 읽음, 여신금융협회 심의필 번호는 페이지에서 못 찾아 준법감시인 심의필 날짜를 docDate로 씀",
+    "기존 정리본은 특화 통합한도(5천/1만/1.5만점)를 영역별 tiers로 적었으나 원문은 특화서비스 통합 적립한도라 sharedTiers로 고침",
+    "영화 2,000원 청구할인이 특화 통합한도에 포함되는지 원문에 없음(별도 줄로 둠)",
+    "기본 적립률은 실적 구간별(40만 미만 0.1%~300만 이상 1.0%)이라 value는 가장 낮은 0.1%, 나머지는 conditions",
+    "그린 멤버십(공공시설·탄소포인트·녹색제품·에코머니 제휴가맹점)은 카드 공통 그린카드 서비스라 줄로 넣지 않음"
+   ],
+   "benefits": [
+    {
+     "group": "기본",
+     "label": "기본 적립",
+     "place": "국내 전 가맹점",
+     "value": "0.1%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "실적별 0.1/0.3/0.5/0.7/1.0%",
+     "conditions": [
+      "전월 40만원 미만 0.1%, 40만원 이상 0.3%, 80만원 이상 0.5%",
+      "120만원 이상 0.7%, 300만원 이상 1.0%",
+      "에코머니 포인트 적립, 특화서비스 통합한도와 별개"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "특화",
+     "label": "온라인 쇼핑",
+     "place": "BC카드 등록 업종 기준 온라인 가맹점(생활요금·대중교통·영화 대상 가맹점·제세공과금 제외)",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "countLimit": 2,
+     "countScope": "월",
+     "shared": "특화서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 800000,
+       "cap": 10000
+      },
+      {
+       "spend": 1200000,
+       "cap": 15000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "월 2회, 특화 통합 월 5천/1만/1.5만점",
+     "conditions": [
+      "에코머니 포인트 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "특화",
+     "label": "생활요금 자동이체",
+     "place": "생활요금·전기요금·통신요금(통신3사 유무선) 자동이체",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "특화서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 800000,
+       "cap": 10000
+      },
+      {
+       "spend": 1200000,
+       "cap": 15000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "요금별 월 1회, 특화 통합 한도",
+     "conditions": [
+      "통신요금은 통신3사 유무선 자동이체만"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "특화",
+     "label": "버스·지하철",
+     "place": "전국 버스·지하철 후불교통(공항리무진·공항버스·고속·시외버스·통행료 제외)",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "특화서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 800000,
+       "cap": 10000
+      },
+      {
+       "spend": 1200000,
+       "cap": 15000
+      }
+     ],
+     "spendCounted": false,
+     "limits": "40만↑ 10% / 120만↑ 20%",
+     "conditions": [
+      "후불교통 합산 월 1만원 이상 이용 시",
+      "전월 120만원 이상이면 20%",
+      "후불교통은 전월실적 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "특화",
+     "label": "KTX·고속버스",
+     "place": "철도·고속버스터미널 등록 가맹점",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "countLimit": 2,
+     "countScope": "월",
+     "shared": "특화서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 5000
+      },
+      {
+       "spend": 800000,
+       "cap": 10000
+      },
+      {
+       "spend": 1200000,
+       "cap": 15000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "일 1회·월 2회, 특화 통합 한도",
+     "conditions": [],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "특화",
+     "label": "영화",
+     "place": "CGV·롯데시네마 온라인 예매",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": null,
+     "cap": 2000,
+     "capScope": "월",
+     "perPaymentCap": 2000,
+     "minPayment": 10000,
+     "countLimit": 1,
+     "countScope": "월",
+     "merchants": [
+      "CGV",
+      "롯데시네마"
+     ],
+     "spendCounted": null,
+     "limits": "월 1회",
+     "conditions": [
+      "건당 1만원 이상 결제 시 청구할인",
+      "예매 대행업체 이용금액, CGV 티켓/팝콘 스토어 구매 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  }
+ ]
+}
