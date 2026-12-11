@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T16:52:44+09:00",
+  "generatedAt": "2026-12-11T17:08:52+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -712,6 +712,17 @@
             "newIssues": 0,
             "note": "A2·A4·A8·A9·A10·A11·A15·A16·C1·C2 0건, A3 44건 그대로, 피킹률 계산 1,392→1,397장, 완전 계산 1,223→1,230장"
           }
+        },
+        {
+          "at": "2026-12-11T17:15:00+09:00",
+          "kind": "model",
+          "summary": "상품설명서 변환기: '2만원당 200하나머니'·'1만원당 1,500원'·'1,000원당 12P'·'리터당 60포인트' 같은 적립 단위 표기를 비율로 옮김(unit_to_won). 포인트는 1점 1원이 원문(같은 줄·같은 카드의 '1P=1원')이나 하나머니·포인트리·마이신한포인트·L.POINT 이름으로 확인될 때만. '월 n회'만 있는 줄은 'N원 결제 n번'으로 한도. 하나 1Q Special·Business·SHILLA REWARDS 한도는 드라이브 상품설명서로 대조(신라호텔·해외 38P 한도는 각각 5만P). 새로 계산: 1Q Special·Special Auto 3.85%, 1Q Business 3.33%, taptap 2.56%, 동백전 체크 1.0%, J 포인트 KB 0.83%, Mega 체크 0.5%, CJ ONE 체크 0.25%. 바뀜: Easy ring 1.43→2.43%(통신요금 자동납부 15% 반영), SHILLA REWARDS 2.5→2.53%.",
+          "queueKeys": [],
+          "picking": {
+            "cards": 1579,
+            "newIssues": 0,
+            "note": "A2·A4·A8·A9·A10·A11·A15·A16·C1·C2 0건, A3 44건 그대로, B1 166→158, 피킹률 1397→1405장"
+          }
         }
       ],
       "openIssues": 36
@@ -1414,10 +1425,10 @@
       "updatedAt": null,
       "lock": null,
       "lastMergedPR": {
-        "number": 887,
-        "title": "삼성 스페셜마일리지(스카이패스) 2장 상품권 판정 정정·피킹률 4.0%",
-        "mergedAt": "2026-12-11T07:43:02Z",
-        "mergedAtKST": "2026-12-11 16:43"
+        "number": 888,
+        "title": "마일 수만 적힌 마일리지 줄 변환·최소 결제를 한도로 읽던 문제 수정",
+        "mergedAt": "2026-12-11T07:54:14Z",
+        "mergedAtKST": "2026-12-11 16:54"
       },
       "runs": [],
       "openIssues": 0
@@ -1436,7 +1447,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 201.4,
+      "ageHours": 201.6,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -1583,6 +1594,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 888,
+      "title": "마일 수만 적힌 마일리지 줄 변환·최소 결제를 한도로 읽던 문제 수정",
+      "agent": "기타",
+      "branch": "claude/mileage-bare-value",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T07:54:14Z",
+      "mergedAtKST": "2026-12-11 16:54",
+      "createdAt": "2026-12-11T07:53:02Z",
+      "createdAtKST": "2026-12-11 16:53",
+      "area": "10파일 · docs/ 3 · tools/data 3 · data/ 2 외 2곳",
+      "files": 10,
+      "url": "https://github.com/uio412-source/my-website/pull/888"
+    },
     {
       "number": 887,
       "title": "삼성 스페셜마일리지(스카이패스) 2장 상품권 판정 정정·피킹률 4.0%",
@@ -2114,20 +2139,6 @@
       "area": "7파일 · paymorevent/ 3 · data/ 2 · docs/ 2",
       "files": 7,
       "url": "https://github.com/uio412-source/my-website/pull/849"
-    },
-    {
-      "number": 848,
-      "title": "cards: 계산기 정확도 — 건당 한도·가맹점 한정·발급 대상 구조화",
-      "agent": "Claude",
-      "branch": "ai/claude/calc-accuracy",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T01:46:20Z",
-      "mergedAtKST": "2026-12-11 10:46",
-      "createdAt": "2026-12-11T01:45:03Z",
-      "createdAtKST": "2026-12-11 10:45",
-      "area": "17파일 · paymorevent/ 11 · docs/ 3 · data/ 2 외 1곳",
-      "files": 17,
-      "url": "https://github.com/uio412-source/my-website/pull/848"
     }
   ],
   "queue": {

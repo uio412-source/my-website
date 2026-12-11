@@ -3,7 +3,7 @@
 > `python3 tools/data/picking_audit.py --md docs/picking-audit.md`가 만든 검사 결과입니다. 손으로 고치지 말고 다시 생성하세요.
 > 화면과 같은 순서(`catalog-snapshot.json` → `verified-card-rules.json.gz` → `terms-rules.json.gz` → `picking-review.json`)로 계산하고, `pickingOptions()`(lib/catalog-model.ts)를 그대로 옮겨 쓴 사본입니다.
 
-- 검사일 2026-12-11 16:52 · 카드 1,579장 · 요율 모델 있음 482장 · 피킹률 계산됨 1,397장 · 상품설명서 정리본 1,553장 · 요율 확인 대기(rewardCoveragePending) 84장
+- 검사일 2026-12-11 17:07 · 카드 1,579장 · 요율 모델 있음 483장 · 피킹률 계산됨 1,405장 · 상품설명서 정리본 1,553장 · 요율 확인 대기(rewardCoveragePending) 83장
 
 ## A1 수수료 면제를 요율에 더한 카드(가정과 원문 확인) — 6건
 
@@ -143,7 +143,7 @@
 - 현대카드MY BUSINESS the Orange (`hyundai-mbto`) {"label": "이동 경비 10%", "note": "M포인트 1:1 원화 환산 여부 확인"}
 - 현대카드ZERO Edition3(포인트형) (`hyundai-mzroe3`) {"label": "국내외 가맹점", "note": "M포인트 1:1 원화 환산 여부 확인"}
 
-## A7 (자동 제외) 정액·입장형 혜택을 피킹률에서 뺀 카드 — 외식 지정 브랜드·영화관·입장형·쿠폰형 정액·연 n회 — 227건
+## A7 (자동 제외) 정액·입장형 혜택을 피킹률에서 뺀 카드 — 외식 지정 브랜드·영화관·입장형·쿠폰형 정액·연 n회 — 229건
 
 - 신세계 푸빌라 (`bc-102603`) {"excluded": ["특별 할인 (실적, 한도 제한 없음) 신세계백화점 아카데미 2.7% 할인(이용률 낮은 업종)"], "picking": 1.7}
 - Shopping & Joy (쇼핑앤조이) (`ibk-756545`) {"excluded": ["온라인 쇼핑 25%(건당 정액(쿠폰형))", "스타벅스 50%(건당 정액(쿠폰형))"], "picking": 2.0}
@@ -156,7 +156,7 @@
 - BeV Ⅴ카드 (스카이패스형) (`kb-09306`) {"excluded": ["문화센터 30%(이용률 낮은 업종)"], "picking": null}
 - BeV Ⅴ카드 (포인트형) (`kb-09305`) {"excluded": ["문화센터 30%(이용률 낮은 업종)"], "picking": null}
 - E1 LPG KB국민카드 (`kb-04459`) {"excluded": ["골프 10%(이용률 낮은 업종)", "외식 10%(패밀리레스토랑 전용(공식 KB국민카드 04459: VIPS·아웃백·생어거스틴))", "영화 10%(정액·입장형 업종)"], "picking": 2.0}
-- Easy ring 티타늄카드 (`kb-09253`) {"excluded": ["커피·편의점·제과 5%(선택서비스 4개 중 택2 — 온라인쇼핑·대형마트 기준 계산(2026-12-02 Pickle))", "주유 5%(선택서비스 4개 중 택2 — 온라인쇼핑·대형마트 기준 계산(2026-12-02 Pickle))"], "picking": 1.43}
+- Easy ring 티타늄카드 (`kb-09253`) {"excluded": ["커피·편의점·제과 5%(선택서비스 4개 중 택2 — 온라인쇼핑·대형마트 기준 계산(2026-12-02 Pickle))", "주유 5%(선택서비스 4개 중 택2 — 온라인쇼핑·대형마트 기준 계산(2026-12-02 Pickle))"], "picking": 2.43}
 - HERITAGE Reserve[스카이패스형] (`kb-09128`) {"excluded": ["골프백 100% 청구할인(이용률 낮은 업종)", "의료동행 100% 청구할인(연 1~2회 부가 혜택)", "전자책 100% 청구할인(연 1~2회 부가 혜택)", "호텔 객실 20~30%(이용률 낮은 업종)"], "picking": null}
 - KB국민 군인연금증 신용카드(비사진) (`kb-04131`) {"excluded": ["군 복지시설 할인 0.4%(건당 정액(쿠폰형))"], "picking": 2.0}
 - KT 할부 Plus KB국민카드 (`kb-01507`) {"excluded": ["통합할인(할부 이용) 1.14%(건당 정액(쿠폰형))"], "picking": 0.67}
@@ -205,7 +205,7 @@
 - 인천 New아이모아카드(신용) (`nh-90010043`) {"excluded": ["패밀리레스토랑 5%(정액·입장형 업종)", "놀이공원 자유이용권 50%(이용률 낮은 업종)", "지역 협력가맹점 주차료 50%·이용료 20~30%(현장할인형)"], "picking": 2.26}
 - 전북 New 아이조아카드(신용) (`nh-90010210`) {"excluded": ["패밀리 레스토랑 할인 5%(정액·입장형 업종)"], "picking": 2.57}
 - 충남 다자녀행복키움카드(신용) (`nh-90010045`) {"excluded": ["패밀리 레스토랑 할인 5%(정액·입장형 업종)", "놀이공원·문화시설 50%/30%(이용률 낮은 업종)"], "picking": 3.53}
-- … 외 167건 (--detail 로 전체 표)
+- … 외 169건 (--detail 로 전체 표)
 
 ## A8 정리본 적용처가 정액·입장형이거나 쿠폰형·현장할인형인데 계산에 남은 혜택(pickingExclude 누락) — 0건
 
@@ -286,7 +286,7 @@
 
 없음.
 
-## B1 상품설명서 정리본은 있는데 피킹률이 비는 카드 — 166건
+## B1 상품설명서 정리본은 있는데 피킹률이 비는 카드 — 158건
 
 - BC 후불하이패스카드_SIM타입 (`bc-103132`) {"issuer": "BC 바로카드", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
 - BC 후불하이패스카드_카드형 (`bc-103183`) {"issuer": "BC 바로카드", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
@@ -320,7 +320,6 @@
 - 노리2 체크카드(Play) (`kb-07986`) {"issuer": "KB국민카드", "termBenefits": 12, "minimumSpend": 200000, "rates": 6, "pending": true, "benefits": 2}
 - 보탬e전용카드 (`kb-09084`) {"issuer": "KB국민카드", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
 - 스카이패스 티타늄 카드 (`kb-04285`) {"issuer": "KB국민카드", "termBenefits": 5, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
-- 제주항공 J 포인트 KB국민카드 (`kb-04420`) {"issuer": "KB국민카드", "termBenefits": 3, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
 - KT수퍼할부카드(비씨) (`nh-90000396`) {"issuer": "NH농협카드", "termBenefits": 2, "minimumSpend": 300000, "rates": 0, "pending": true, "benefits": 2}
 - NH농협 올바른LIFE카드(할인형) (`nh-90010009`) {"issuer": "NH농협카드", "termBenefits": 11, "minimumSpend": 300000, "rates": 0, "pending": true, "benefits": 2}
 - New후불하이패스카드 (`nh-90000351`) {"issuer": "NH농협카드", "termBenefits": 2, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
@@ -348,7 +347,8 @@
 - LOCA 나누기 카드 (`lotte-P14123-A14123`) {"issuer": "롯데카드", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
 - 디지로카 Golf (`lotte-P15608-A15608`) {"issuer": "롯데카드", "termBenefits": 3, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
 - 롯데 국민행복 체크카드 (`lotte-C10991-A10991`) {"issuer": "롯데카드", "termBenefits": 2, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
-- … 외 106건 (--detail 로 전체 표)
+- 롯데 국민행복카드 (`lotte-P10989-A10989`) {"issuer": "롯데카드", "termBenefits": 2, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
+- … 외 98건 (--detail 로 전체 표)
 
 ## B2 정리본 혜택 표가 카드 DB보다 자세한 카드 — 720건
 
