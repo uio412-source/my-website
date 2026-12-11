@@ -56,6 +56,16 @@ MILE = re.compile(r"마일|M\s*IL|air\s*mile", re.I)
 FUEL_PRICE_PER_LITER = 2000
 PER_LITER = re.compile(r"^(?:휘발유\s*)?(?:리터|L|ℓ)\s*당\s*(?:휘발유\s*)?([\d,]+)\s*(?:원|하나머니)\s*(?:할인|적립|캐시백|청구할인)?$")
 LITER_LIMIT = re.compile(r"(?:월|1개월)\s*(?:최대\s*)?([\d,]+)\s*(?:리터|L|ℓ)(?![가-힣]*당)")
+# 항공 마일리지는 1마일의 원 가치를 정해 비율로 바꿉니다(2026-12-11 HJ 결정, data-update.md 14장).
+# 대한항공 스카이패스 1마일 = 20원, 아시아나클럽 1마일 = 15원. 다른 마일리지·항공사를 알 수 없는 줄은 예전처럼 뺍니다.
+MILE_WON = {"대한항공 스카이패스": 20, "아시아나클럽": 15}
+SKYPASS = re.compile(r"스카이패스|SKY\s*PASS|대한항공", re.I)
+ASIANA = re.compile(r"아시아나|ASIANA", re.I)
+SKY_PROGRAM = re.compile(r"스카이패스|SKY\s*PASS|대한항공\s*마일", re.I)
+ASIANA_PROGRAM = re.compile(r"아시아나\s*(?:클럽|마일)|ASIANA\s*CLUB", re.I)
+MILE_PER = re.compile(r"^([\d,.]+)\s*(천|만|백만)?\s*원\s*당\s*(?:대한항공|스카이패스|SKYPASS|아시아나)?\s*([\d.]+)\s*마일(?:리지)?(?:\s*적립)?$", re.I)
+MILE_AMOUNT = re.compile(r"([\d,.]+)\s*(천|만)?\s*마일(?:리지)?")
+UNIT = {None: 1, "": 1, "천": 1000, "만": 10000, "백만": 1000000}
 MAX_ONLY = re.compile(r"^최대\s*[\d,.]+\s*(?:만)?\s*원$")
 WON = re.compile(r"^([\d,]+(?:\.\d+)?)\s*(만)?\s*원$")
 WON_UPTO = re.compile(r"최대\s*([\d,]+(?:\.\d+)?)\s*(만)?\s*원")
@@ -195,6 +205,68 @@ def annual_limit(benefit: dict) -> str | None:
     return choice.group(0) if choice else None
 
 
+
+def mile_program(benefit: dict, card: dict) -> str | None:
+    """마일리지 줄이 어느 항공사 마일인지. 순서: ① 그 줄에 적힌 마일리지 프로그램 ② 카드 이름
+    ③ 같은 카드의 다른 마일리지 줄에 적힌 프로그램(모두 같을 때). 셋 다 한쪽으로 정해지지 않으면 None.
+    적용처에 '대한항공/아시아나 항공권'처럼 가맹점으로 적힌 항공사 이름은 보지 않습니다."""
+    def one(text: str, sky_rx, asi_rx) -> str | None:
+        sky, asi = bool(sky_rx.search(text)), bool(asi_rx.search(text))
+        return None if sky == asi else ("대한항공 스카이패스" if sky else "아시아나클럽")
+
+    def row_text(b: dict) -> str:
+        return " ".join(str(b.get(k) or "") for k in ("group", "label", "place", "value", "limits", "conditions"))
+    if found := one(row_text(benefit), SKY_PROGRAM, ASIANA_PROGRAM):
+        return found
+    if found := one(str(card.get("name") or ""), SKYPASS, ASIANA):
+        return found
+    others = {one(row_text(b), SKY_PROGRAM, ASIANA_PROGRAM) for b in card.get("benefits") or []
+              if MILE_PER.match(str(b.get("value") or "").strip())} - {None}
+    return others.pop() if len(others) == 1 else None
+
+
+def mileage_to_won(card: dict) -> dict:
+    """'1,500원당 1마일' 줄을 정해 둔 1마일 원 가치로 비율 줄로 바꾼 사본. 한도(마일)도 원으로 바꿉니다."""
+    out = None
+    for i, benefit in enumerate(card.get("benefits") or []):
+        m = MILE_PER.match(str(benefit.get("value") or "").strip())
+        if not m:
+            continue
+        program = mile_program(benefit, card)
+        if not program:
+            continue
+        won_per_mile = MILE_WON[program]
+        unit = float(m.group(1).replace(",", "")) * UNIT[m.group(2)]
+        miles = float(m.group(3))
+        if unit <= 0 or miles <= 0:
+            continue
+        pct = miles * won_per_mile / unit * 100
+        b = dict(benefit)
+        b["value"] = f"{pct:g}%"
+        b["_mile"] = (f"{program} {m.group(0)} × 1마일 {won_per_mile}원 가정 = {pct:.2f}%")
+
+        def won(x):
+            return int(round(x * won_per_mile)) if isinstance(x, (int, float)) else x
+        b["cap"] = won(benefit.get("cap"))
+        for key in ("tiers", "sharedTiers"):
+            if isinstance(benefit.get(key), list):
+                b[key] = [dict(t, cap=won(t.get("cap"))) for t in benefit[key]]
+        if isinstance(benefit.get("sharedCap"), (int, float)):
+            b["sharedCap"] = won(benefit["sharedCap"])
+        for key in ("limits", "conditions"):
+            def sub(mm, _w=won_per_mile):
+                n = float(mm.group(1).replace(",", "")) * UNIT[mm.group(2)]
+                return f"{int(round(n * _w)):,}원"
+            if isinstance(benefit.get(key), str):
+                b[key] = MILE_AMOUNT.sub(sub, benefit[key])
+            elif isinstance(benefit.get(key), list):
+                b[key] = [MILE_AMOUNT.sub(sub, str(x)) for x in benefit[key]]
+        if out is None:
+            out = dict(card, benefits=list(card.get("benefits") or []))
+        out["benefits"][i] = b
+    return out or card
+
+
 def parse_percent(value: str) -> float | None:
     """'12%'·'최대 12%'·'5~10%' → 비율. 범위는 낮은 쪽(보수적)."""
     m = RANGE_PCT.search(value)
@@ -301,6 +373,10 @@ def tier_cap(benefit: dict, spend: int) -> tuple[int | None, bool]:
 def benefit_rate(benefit: dict, monthly: bool = False) -> tuple[float | None, str, int | None]:
     """(비율, 환산 근거 note, 정액 금액) — 정액은 비율로 바꾸지 못하면 비율 None."""
     value = str(benefit.get("value") or "").strip()
+    if benefit.get("_mile"):
+        pct = parse_percent(value)
+        if pct is not None:
+            return pct, benefit["_mile"], None
     liter = PER_LITER.match(value)
     if liter:
         won = int(liter.group(1).replace(",", ""))
@@ -441,10 +517,11 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
             # 실제 구독이 아닌 '멤버십 포인트' 같은 라벨이 그 한도에 걸리지 않도록 예산을 적어 둡니다.
             max_spend = spend
         rule = {
-            # 주유 리터당 줄(2026-12-11 추가)은 번호를 따로 매겨, 예전 규칙 id(picking-review.json이 가리키는 값)가 밀리지 않게 합니다.
+            # 주유 리터당·항공 마일리지 줄(2026-12-11 추가)은 번호를 따로 매겨, 예전 규칙 id(picking-review.json이 가리키는 값)가 밀리지 않게 합니다.
             "id": re.sub(r"[^0-9a-zA-Z가-힣]+", "-", label)[:40]
                   + (f"-L{len(rules)}" if fuel_note or "휘발유 리터당" in note
-                     else f"-{sum(1 for r, _ in rules if '휘발유 리터당' not in r['note'])}"),
+                     else f"-M{len(rules)}" if benefit.get("_mile")
+                     else f"-{sum(1 for r, _ in rules if '휘발유 리터당' not in r['note'] and '1마일' not in r['note'])}"),
             "label": f"{label} {pct:.2f}".rstrip("0").rstrip(".") + "%",
             "ratePercent": round(pct, 3),
             "monthlyCap": cap,
@@ -498,6 +575,9 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
     }
     if any("휘발유 리터당" in rule["note"] for rule in final_rules):
         plan["notes"].append(f"주유 리터당 할인은 휘발유 리터당 {FUEL_PRICE_PER_LITER:,}원으로 가정해 비율로 바꿨어요(리터당 60원 = 3%).")
+    for program, won_per_mile in MILE_WON.items():
+        if any(program in rule["note"] and "1마일" in rule["note"] for rule in final_rules):
+            plan["notes"].append(f"{program} 마일리지는 1마일 {won_per_mile}원으로 가정해 비율로 바꿨어요.")
     if skipped:
         plan["notes"].append("옮기지 않은 줄: " + ", ".join(skipped[:8]))
     return plan
@@ -797,6 +877,7 @@ def build(dry_run: bool = False, report: dict | None = None) -> int:
         if not cid or cid not in built:
             continue
         db_card = built[cid]
+        card = mileage_to_won(card)
         if not same_card(card, db_card):
             skipped["카드 이름·신용/체크 불일치"] = skipped.get("카드 이름·신용/체크 불일치", 0) + 1
             continue

@@ -1,0 +1,49 @@
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from terms_to_plans import MILE_WON, benefit_rate, mileage_to_won  # noqa: E402
+
+
+def card(name, *benefits):
+    return {"cardId": "x", "name": name, "benefits": list(benefits)}
+
+
+class MileageWonTest(unittest.TestCase):
+    """항공 마일리지 원 가치(2026-12-11 HJ 결정): 스카이패스 20원, 아시아나 15원."""
+
+    def test_values(self):
+        self.assertEqual(MILE_WON, {"대한항공 스카이패스": 20, "아시아나클럽": 15})
+
+    def test_skypass_rate_and_cap(self):
+        c = card("대한항공SKYPASS카드", {"label": "기본", "value": "1,500원당 1마일", "valueType": "적립",
+                                         "cap": 2000, "limits": "월 2천 마일"})
+        b = mileage_to_won(c)["benefits"][0]
+        pct, note, _ = benefit_rate(b)
+        self.assertAlmostEqual(pct, 1.3333, places=3)
+        self.assertIn("1마일 20원", note)
+        self.assertEqual(b["cap"], 40000)
+        self.assertEqual(b["limits"], "월 40,000원")
+
+    def test_asiana_by_row_program(self):
+        c = card("어떤 카드", {"label": "아시아나 마일리지", "value": "1천원당 1마일", "valueType": "적립"})
+        pct, _, _ = benefit_rate(mileage_to_won(c)["benefits"][0])
+        self.assertAlmostEqual(pct, 1.5)
+
+    def test_airline_in_place_is_not_program(self):
+        # 적용처의 '대한항공/아시아나'는 가맹점이라 항공사를 정하지 않음 → 카드 이름으로 정함
+        c = card("HERITAGE Classic[스카이패스형]",
+                 {"label": "Flex", "place": "온라인항공(대한항공/아시아나)", "value": "1,500원당 2마일", "valueType": "적립"})
+        pct, _, _ = benefit_rate(mileage_to_won(c)["benefits"][0])
+        self.assertAlmostEqual(pct, 2.6667, places=3)
+
+    def test_unknown_program_stays(self):
+        c = card("크리스플라이어 카드", {"label": "기본", "value": "1,500원당 1마일", "valueType": "적립"})
+        b = mileage_to_won(c)["benefits"][0]
+        self.assertEqual(b["value"], "1,500원당 1마일")
+        self.assertIsNone(benefit_rate(b)[0])
+
+
+if __name__ == "__main__":
+    unittest.main()

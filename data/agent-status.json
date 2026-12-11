@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T15:14:06+09:00",
+  "generatedAt": "2026-12-11T15:57:18+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -632,6 +632,17 @@
             "cards": 26,
             "newIssues": 0,
             "note": "완전 계산 1175→1189, 모델없음 278→267. A2·A9·A10·A11·A15·A16·C1·C2 0건, A3 42건(새 카드 없음). 5% 넘는 새 값 없음. bc-104453(마일리지만), hana-10539·hana-5276·shinhan-201605020001·shinhan-202308030001·woori-102865(통합 한도 근거 부족), im-310253·kb-09306(계산값 20% 초과)은 계획을 만들지 않음."
+          }
+        },
+        {
+          "at": "2026-12-11T16:20:00+09:00",
+          "kind": "card-terms",
+          "summary": "HJ 결정으로 항공 마일리지 원 가치 반영: 대한항공 스카이패스 1마일 20원, 아시아나클럽 1마일 15원. terms_to_plans.py가 'N원당 M마일' 줄과 마일 한도를 원으로 바꾸고 계획 가정 줄에 표시. 38장 계획 붙임(마일리지 때문에 바뀐 카드만 terms-plans에 옮김). 규칙서 14장·AGENTS.md 변환 줄 갱신, test_terms_mileage.py 추가.",
+          "queueKeys": [],
+          "picking": {
+            "cards": 38,
+            "newIssues": 0,
+            "note": "완전 계산 1189→1219, 모델없음 267→239. A2·A9·A10·A11·A15·A16·C1·C2 0건, A3 42건(새 카드 없음). hana-10764는 백화점 10%·호텔 5% 줄이 함께 열려 A3, samsung-aap1484·1485·shinhan-201507300001은 결제 판정 전월실적 ?(C2)가 드러나 이번에는 빼고 검수로 남김."
           }
         }
       ],
@@ -1340,10 +1351,10 @@
       "updatedAt": null,
       "lock": null,
       "lastMergedPR": {
-        "number": 880,
-        "title": "피킹률 7차: 원문 대조 7장 보정",
-        "mergedAt": "2026-12-11T05:33:43Z",
-        "mergedAtKST": "2026-12-11 14:33"
+        "number": 881,
+        "title": "카드 DB: 전월실적 정리 45장·정리본 없던 46장 추가·통합 한도 26장 재정리",
+        "mergedAt": "2026-12-11T06:17:22Z",
+        "mergedAtKST": "2026-12-11 15:17"
       },
       "runs": [],
       "openIssues": 0
@@ -1362,21 +1373,11 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 199.7,
+      "ageHours": 200.5,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
-    {
-      "number": 881,
-      "title": "카드 DB: 전월실적 정리 45장·정리본 없던 46장 추가(선불카드 포함)",
-      "agent": "기타",
-      "branch": "claude/card-db-full-1",
-      "createdAtKST": "2026-12-11 14:44",
-      "area": "33파일 · data/inbox/card-terms 25 · data/ 2 · docs/ 2 외 3곳",
-      "url": "https://github.com/uio412-source/my-website/pull/881",
-      "draft": true
-    },
     {
       "number": 877,
       "title": "feat(cards): 카드 계산기 첫 탭에 '받을 혜택' 추가",
@@ -1519,6 +1520,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 881,
+      "title": "카드 DB: 전월실적 정리 45장·정리본 없던 46장 추가·통합 한도 26장 재정리",
+      "agent": "기타",
+      "branch": "claude/card-db-full-1",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T06:17:22Z",
+      "mergedAtKST": "2026-12-11 15:17",
+      "createdAt": "2026-12-11T05:44:02Z",
+      "createdAtKST": "2026-12-11 14:44",
+      "area": "45파일 · data/inbox/card-terms 36 · paymorevent/ 3 · data/ 2 외 3곳",
+      "files": 45,
+      "url": "https://github.com/uio412-source/my-website/pull/881"
+    },
     {
       "number": 880,
       "title": "피킹률 7차: 원문 대조 7장 보정",
@@ -5008,6 +5023,24 @@
       "status": "done",
       "reason": "시간 안에 '상품설명서 및 이용약관' 영역 PDF를 받지 못함 → 11-30 재시도: internet-0(안내장 PDF)·internet-2(상품페이지) 수집(#645). internet-1 모임은 아래 별도",
       "retry": "kakaobank.com/Help/Documents/ProductManuals 또는 카드 페이지 아코디언에서 PDF 받기",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Claude",
+      "target": "hana-10764, samsung-aap1484, samsung-aap1485, shinhan-201507300001",
+      "status": "todo",
+      "reason": "마일리지 환산으로 계획을 만들 수 있게 됐지만 다른 줄(백화점 10%·호텔 5%)의 근거 또는 결제 판정 전월실적 칸 확인이 먼저 필요",
+      "retry": "상품설명서로 해당 줄·paymentEligibility spend를 확인한 뒤 terms-plans에 붙임",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Claude",
+      "target": "shinhan-202308030001, cu-credit-6, cu-credit-7, shinhan-201707170003, hana-17811, nh-90010023",
+      "status": "todo",
+      "reason": "마일리지 줄의 항공사(또는 원 가치)가 정해지지 않음 — 크리스플라이어, 항공사 이름 없는 줄, 대한항공·아시아나 택1",
+      "retry": "정리본 마일리지 줄에 프로그램 이름을 적거나 HJ가 다른 마일리지 원 가치를 정하면 다시 변환",
       "ref": ""
     },
     {
