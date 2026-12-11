@@ -1,5 +1,1060 @@
 {
   "cardOverrides": {
+    "shinhan-202406240001": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 40만원 · 네스프레소 10%·생활 5,000원",
+          "minimumSpend": 400000,
+          "budget": 400000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 5000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-nes",
+              "label": "네스프레소 10%",
+              "ratePercent": 10,
+              "monthlyCap": 7000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1228268_2207.html",
+              "note": "기본 5% + 전월 생활서비스 10만원 이상 5%p. 월 1회, 할인 전 5만원 이상."
+            },
+            {
+              "id": "2-life",
+              "label": "생활서비스 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1228268_2207.html",
+              "note": "오픈마켓·홈쇼핑·백화점(건당 1,500원)·편의점·잡화·배달앱·온라인서점(건당 1,000원), 영역별 일 1회·월 3회. 통합 월 한도 안에서."
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1228268_2207.html",
+          "notes": [
+            "네스프레소 5%p 추가는 전월 생활서비스 10만원 이상일 때라, 생활서비스 한도를 채우는 결제(10만원 이상)로 조건을 함께 채운다고 봤습니다."
+          ]
+        },
+        {
+          "label": "전월 80만원 · 네스프레소 15%·생활 10,000원",
+          "minimumSpend": 800000,
+          "budget": 800000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-nes",
+              "label": "네스프레소 15%",
+              "ratePercent": 15,
+              "monthlyCap": 15000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1228268_2207.html",
+              "note": "기본 10% + 전월 생활서비스 10만원 이상 5%p. 월 1회, 할인 전 5만원 이상."
+            },
+            {
+              "id": "2-life",
+              "label": "생활서비스 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1228268_2207.html",
+              "note": "오픈마켓·홈쇼핑·백화점(건당 1,500원)·편의점·잡화·배달앱·온라인서점(건당 1,000원), 영역별 일 1회·월 3회. 통합 월 한도 안에서."
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1228268_2207.html",
+          "notes": [
+            "네스프레소 5%p 추가는 전월 생활서비스 10만원 이상일 때라, 생활서비스 한도를 채우는 결제(10만원 이상)로 조건을 함께 채운다고 봤습니다."
+          ]
+        },
+        {
+          "label": "전월 120만원 · 네스프레소 20%·생활 15,000원",
+          "minimumSpend": 1200000,
+          "budget": 1200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "life",
+              "cap": 15000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-nes",
+              "label": "네스프레소 20%",
+              "ratePercent": 20,
+              "monthlyCap": 20000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1228268_2207.html",
+              "note": "기본 15% + 전월 생활서비스 10만원 이상 5%p. 월 1회, 할인 전 5만원 이상."
+            },
+            {
+              "id": "2-life",
+              "label": "생활서비스 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1228268_2207.html",
+              "note": "오픈마켓·홈쇼핑·백화점(건당 1,500원)·편의점·잡화·배달앱·온라인서점(건당 1,000원), 영역별 일 1회·월 3회. 통합 월 한도 안에서."
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1228268_2207.html",
+          "notes": [
+            "네스프레소 5%p 추가는 전월 생활서비스 10만원 이상일 때라, 생활서비스 한도를 채우는 결제(10만원 이상)로 조건을 함께 채운다고 봤습니다."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "네스프레소 신한카드는 전월 40·80·120만원 구간별로 네스프레소 5·10·15%(월 7천·1.5만·2만원, 월 1회, 5만원 이상)에 전월 생활서비스 10만원 이상이면 5%p를 더 주고, 생활서비스 5%는 통합 월 5천·1만·1.5만원까지 줍니다. 생활서비스 5%를 한도 없이 보던 값을 고쳤습니다(2026-12-11 원문 대조)."
+    },
+    "bc-100980": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 20만원 · 업종 1%·교통 5,000점",
+          "minimumSpend": 200000,
+          "budget": 200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "top2",
+              "cap": 10000
+            },
+            {
+              "id": "transit",
+              "cap": 5000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-mart",
+              "label": "대형할인점 1%",
+              "ratePercent": 1,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "top2"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "매출 상위 2개 업종만, 업종별 월 5천점·통합 1만점."
+            },
+            {
+              "id": "2-dept",
+              "label": "백화점 1%",
+              "ratePercent": 1,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "top2"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "매출 상위 2개 업종만."
+            },
+            {
+              "id": "3-academy",
+              "label": "학원 1%",
+              "ratePercent": 1,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "top2"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "매출 상위 2개 업종만, 인터넷 결제 제외."
+            },
+            {
+              "id": "4-clinic",
+              "label": "병·의원 1%",
+              "ratePercent": 1,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "top2"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "매출 상위 2개 업종만, 약국·동물병원 제외."
+            },
+            {
+              "id": "5-fuel",
+              "label": "주유 1%",
+              "ratePercent": 1,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "top2"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "매출 상위 2개 업종만, LPG 포함."
+            },
+            {
+              "id": "6-bus",
+              "label": "버스·지하철 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "transit"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "버스+지하철 월 1만원 이상 이용 시. 교통 통합 한도 안에서."
+            },
+            {
+              "id": "7-ktx",
+              "label": "KTX·고속버스 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "transit"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "일 1회·월 2회. 교통 통합 한도 안에서."
+            },
+            {
+              "id": "8-base",
+              "label": "국내 기본 0.2%",
+              "ratePercent": 0.2,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "후불교통·무이자할부·제세공과금·등록금·관리비 제외.",
+              "maxSpend": 200000
+            }
+          ],
+          "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+          "notes": [
+            "에코머니 포인트 1점=1원으로 계산.",
+            "업종 추가 적립은 기본의 5배(기본 포함 요율)."
+          ]
+        },
+        {
+          "label": "전월 50만원 · 업종 2%·교통 5,000점",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "top2",
+              "cap": 10000
+            },
+            {
+              "id": "transit",
+              "cap": 5000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-mart",
+              "label": "대형할인점 2%",
+              "ratePercent": 2,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "top2"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "매출 상위 2개 업종만, 업종별 월 5천점·통합 1만점."
+            },
+            {
+              "id": "2-dept",
+              "label": "백화점 2%",
+              "ratePercent": 2,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "top2"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "매출 상위 2개 업종만."
+            },
+            {
+              "id": "3-academy",
+              "label": "학원 2%",
+              "ratePercent": 2,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "top2"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "매출 상위 2개 업종만, 인터넷 결제 제외."
+            },
+            {
+              "id": "4-clinic",
+              "label": "병·의원 2%",
+              "ratePercent": 2,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "top2"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "매출 상위 2개 업종만, 약국·동물병원 제외."
+            },
+            {
+              "id": "5-fuel",
+              "label": "주유 2%",
+              "ratePercent": 2,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "top2"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "매출 상위 2개 업종만, LPG 포함."
+            },
+            {
+              "id": "6-bus",
+              "label": "버스·지하철 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "transit"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "버스+지하철 월 1만원 이상 이용 시. 교통 통합 한도 안에서."
+            },
+            {
+              "id": "7-ktx",
+              "label": "KTX·고속버스 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "transit"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "일 1회·월 2회. 교통 통합 한도 안에서."
+            },
+            {
+              "id": "8-base",
+              "label": "국내 기본 0.4%",
+              "ratePercent": 0.4,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "후불교통·무이자할부·제세공과금·등록금·관리비 제외.",
+              "maxSpend": 500000
+            }
+          ],
+          "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+          "notes": [
+            "에코머니 포인트 1점=1원으로 계산.",
+            "업종 추가 적립은 기본의 5배(기본 포함 요율)."
+          ]
+        },
+        {
+          "label": "전월 100만원 · 업종 3%·교통 10,000점",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "top2",
+              "cap": 10000
+            },
+            {
+              "id": "transit",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-mart",
+              "label": "대형할인점 3%",
+              "ratePercent": 3,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "top2"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "매출 상위 2개 업종만, 업종별 월 5천점·통합 1만점."
+            },
+            {
+              "id": "2-dept",
+              "label": "백화점 3%",
+              "ratePercent": 3,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "top2"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "매출 상위 2개 업종만."
+            },
+            {
+              "id": "3-academy",
+              "label": "학원 3%",
+              "ratePercent": 3,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "top2"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "매출 상위 2개 업종만, 인터넷 결제 제외."
+            },
+            {
+              "id": "4-clinic",
+              "label": "병·의원 3%",
+              "ratePercent": 3,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "top2"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "매출 상위 2개 업종만, 약국·동물병원 제외."
+            },
+            {
+              "id": "5-fuel",
+              "label": "주유 3%",
+              "ratePercent": 3,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "top2"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "매출 상위 2개 업종만, LPG 포함."
+            },
+            {
+              "id": "6-bus",
+              "label": "버스·지하철 20%",
+              "ratePercent": 20,
+              "monthlyCap": null,
+              "groupIds": [
+                "transit"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "버스+지하철 월 1만원 이상 이용 시. 교통 통합 한도 안에서."
+            },
+            {
+              "id": "7-ktx",
+              "label": "KTX·고속버스 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "transit"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "일 1회·월 2회. 교통 통합 한도 안에서."
+            },
+            {
+              "id": "8-base",
+              "label": "국내 기본 0.6%",
+              "ratePercent": 0.6,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "후불교통·무이자할부·제세공과금·등록금·관리비 제외.",
+              "maxSpend": 1000000
+            }
+          ],
+          "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+          "notes": [
+            "에코머니 포인트 1점=1원으로 계산.",
+            "업종 추가 적립은 기본의 5배(기본 포함 요율)."
+          ]
+        },
+        {
+          "label": "전월 150만원 · 업종 4%·교통 10,000점",
+          "minimumSpend": 1500000,
+          "budget": 1500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "top2",
+              "cap": 10000
+            },
+            {
+              "id": "transit",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-mart",
+              "label": "대형할인점 4%",
+              "ratePercent": 4,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "top2"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "매출 상위 2개 업종만, 업종별 월 5천점·통합 1만점."
+            },
+            {
+              "id": "2-dept",
+              "label": "백화점 4%",
+              "ratePercent": 4,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "top2"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "매출 상위 2개 업종만."
+            },
+            {
+              "id": "3-academy",
+              "label": "학원 4%",
+              "ratePercent": 4,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "top2"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "매출 상위 2개 업종만, 인터넷 결제 제외."
+            },
+            {
+              "id": "4-clinic",
+              "label": "병·의원 4%",
+              "ratePercent": 4,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "top2"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "매출 상위 2개 업종만, 약국·동물병원 제외."
+            },
+            {
+              "id": "5-fuel",
+              "label": "주유 4%",
+              "ratePercent": 4,
+              "monthlyCap": 5000,
+              "groupIds": [
+                "top2"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "매출 상위 2개 업종만, LPG 포함."
+            },
+            {
+              "id": "6-bus",
+              "label": "버스·지하철 20%",
+              "ratePercent": 20,
+              "monthlyCap": null,
+              "groupIds": [
+                "transit"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "버스+지하철 월 1만원 이상 이용 시. 교통 통합 한도 안에서."
+            },
+            {
+              "id": "7-ktx",
+              "label": "KTX·고속버스 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "transit"
+              ],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "일 1회·월 2회. 교통 통합 한도 안에서."
+            },
+            {
+              "id": "8-base",
+              "label": "국내 기본 0.8%",
+              "ratePercent": 0.8,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+              "note": "후불교통·무이자할부·제세공과금·등록금·관리비 제외.",
+              "maxSpend": 1500000
+            }
+          ],
+          "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=100980&mbkNo=050",
+          "notes": [
+            "에코머니 포인트 1점=1원으로 계산.",
+            "업종 추가 적립은 기본의 5배(기본 포함 요율)."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "그린카드는 전월 20·50·100·150만원 구간별로 국내 기본 0.2·0.4·0.6·0.8%, 매출 상위 2개 업종(대형할인점·백화점·학원·병의원·주유) 1·2·3·4%(업종별 월 5천점, 통합 1만점), 버스·지하철 10%(100만원 이상 20%)와 KTX·고속버스 5%(월 2회)를 교통 통합 월 5천점(100만원 이상 1만점)까지 줍니다. KTX·고속버스 5%를 한도 없이 보던 값을 고쳤습니다(2026-12-11 원문 대조)."
+    },
+    "shinhan-201308020001": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 20만원 · 쇼핑·생활",
+          "minimumSpend": 200000,
+          "budget": 200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-shop",
+              "label": "백화점·롯데마트 5%",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+              "note": "롯데·현대·신세계 백화점, 롯데마트 오프라인. 건당 5천원, 월 2회 → 월 1만원."
+            },
+            {
+              "id": "2-fuel",
+              "label": "S-OIL 주유 3%",
+              "ratePercent": 3,
+              "monthlyCap": 6000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+              "note": "리터당 60포인트 ÷ 리터당 2,000원 가정 = 3%. 월 4회, 할인 전 월 20만원까지.",
+              "maxSpend": 200000
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+          "notes": [
+            "영화·외식(VIPS·투썸·아웃백 등 연 n회)·테마파크는 정액·입장형·연간 횟수라 계산에서 뺌.",
+            "포인트 1점=1원."
+          ]
+        },
+        {
+          "label": "전월 30만원 · 쇼핑·생활",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-shop",
+              "label": "백화점·롯데마트 5%",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+              "note": "롯데·현대·신세계 백화점, 롯데마트 오프라인. 건당 5천원, 월 2회 → 월 1만원."
+            },
+            {
+              "id": "2-fuel",
+              "label": "S-OIL 주유 3%",
+              "ratePercent": 3,
+              "monthlyCap": 6000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+              "note": "리터당 60포인트 ÷ 리터당 2,000원 가정 = 3%. 월 4회, 할인 전 월 20만원까지.",
+              "maxSpend": 200000
+            },
+            {
+              "id": "3-oasis",
+              "label": "오아시스마켓 온라인 3%",
+              "ratePercent": 3,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+              "note": "월 1회, 최대 5천원."
+            },
+            {
+              "id": "4-tel",
+              "label": "이동통신 자동납부 2%",
+              "ratePercent": 2,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+              "note": "SKT·KT·LG U+ 자동납부, 월 1회, 최대 5천원."
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+          "notes": [
+            "영화·외식(VIPS·투썸·아웃백 등 연 n회)·테마파크는 정액·입장형·연간 횟수라 계산에서 뺌.",
+            "포인트 1점=1원."
+          ]
+        },
+        {
+          "label": "전월 40만원 · 쇼핑·생활",
+          "minimumSpend": 400000,
+          "budget": 400000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-shop",
+              "label": "백화점·롯데마트 5%",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+              "note": "롯데·현대·신세계 백화점, 롯데마트 오프라인. 건당 5천원, 월 2회 → 월 1만원."
+            },
+            {
+              "id": "2-fuel",
+              "label": "S-OIL 주유 3%",
+              "ratePercent": 3,
+              "monthlyCap": 6000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+              "note": "리터당 60포인트 ÷ 리터당 2,000원 가정 = 3%. 월 4회, 할인 전 월 20만원까지.",
+              "maxSpend": 200000
+            },
+            {
+              "id": "3-oasis",
+              "label": "오아시스마켓 온라인 3%",
+              "ratePercent": 3,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+              "note": "월 1회, 최대 5천원."
+            },
+            {
+              "id": "4-tel",
+              "label": "이동통신 자동납부 2%",
+              "ratePercent": 2,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+              "note": "SKT·KT·LG U+ 자동납부, 월 1회, 최대 5천원."
+            },
+            {
+              "id": "5-edu",
+              "label": "학원·교육 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+              "note": "전월 40만원 5%(월 5천원), 60만원 10%(월 1만원)."
+            },
+            {
+              "id": "6-med",
+              "label": "병원·약국 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+              "note": "월 5천원."
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+          "notes": [
+            "영화·외식(VIPS·투썸·아웃백 등 연 n회)·테마파크는 정액·입장형·연간 횟수라 계산에서 뺌.",
+            "포인트 1점=1원."
+          ]
+        },
+        {
+          "label": "전월 60만원 · 쇼핑·생활",
+          "minimumSpend": 600000,
+          "budget": 600000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-shop",
+              "label": "백화점·롯데마트 5%",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+              "note": "롯데·현대·신세계 백화점, 롯데마트 오프라인. 건당 5천원, 월 2회 → 월 1만원."
+            },
+            {
+              "id": "2-fuel",
+              "label": "S-OIL 주유 3%",
+              "ratePercent": 3,
+              "monthlyCap": 6000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+              "note": "리터당 60포인트 ÷ 리터당 2,000원 가정 = 3%. 월 4회, 할인 전 월 20만원까지.",
+              "maxSpend": 200000
+            },
+            {
+              "id": "3-oasis",
+              "label": "오아시스마켓 온라인 3%",
+              "ratePercent": 3,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+              "note": "월 1회, 최대 5천원."
+            },
+            {
+              "id": "4-tel",
+              "label": "이동통신 자동납부 2%",
+              "ratePercent": 2,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+              "note": "SKT·KT·LG U+ 자동납부, 월 1회, 최대 5천원."
+            },
+            {
+              "id": "5-edu",
+              "label": "학원·교육 10%",
+              "ratePercent": 10,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+              "note": "전월 40만원 5%(월 5천원), 60만원 10%(월 1만원)."
+            },
+            {
+              "id": "6-med",
+              "label": "병원·약국 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+              "note": "월 5천원."
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188403_2207.html",
+          "notes": [
+            "영화·외식(VIPS·투썸·아웃백 등 연 n회)·테마파크는 정액·입장형·연간 횟수라 계산에서 뺌.",
+            "포인트 1점=1원."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "국세청 신한카드 Lady는 전월 20만원 이상일 때 백화점·롯데마트 5%(건당 5천원·월 2회)와 S-OIL 리터당 60포인트(월 4회·월 20만원까지), 30만원 이상이면 오아시스 3%·이동통신 2%(각 월 5천원), 40만원 이상이면 학원 5%·병원약국 5%(각 월 5천원, 학원은 60만원 이상 10%·1만원)를 줍니다. 생활 2%를 한도 없이 보던 값을 고쳤습니다(2026-12-11 원문 대조)."
+    },
+    "shinhan-201907110001": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 40만원 · Taking 10 통합 10,000P",
+          "minimumSpend": 400000,
+          "budget": 400000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "taking",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-area",
+              "label": "상위 영역 1 2%",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "taking"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188287_2207.html",
+              "note": "월 이용금액 상위 5개 영역에 각 2%, 영역별 월 1만P."
+            },
+            {
+              "id": "2-area",
+              "label": "상위 영역 2 2%",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "taking"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188287_2207.html",
+              "note": "월 이용금액 상위 5개 영역에 각 2%, 영역별 월 1만P."
+            },
+            {
+              "id": "3-area",
+              "label": "상위 영역 3 2%",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "taking"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188287_2207.html",
+              "note": "월 이용금액 상위 5개 영역에 각 2%, 영역별 월 1만P."
+            },
+            {
+              "id": "4-area",
+              "label": "상위 영역 4 2%",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "taking"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188287_2207.html",
+              "note": "월 이용금액 상위 5개 영역에 각 2%, 영역별 월 1만P."
+            },
+            {
+              "id": "5-area",
+              "label": "상위 영역 5 2%",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "taking"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188287_2207.html",
+              "note": "월 이용금액 상위 5개 영역에 각 2%, 영역별 월 1만P."
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188287_2207.html",
+          "notes": [
+            "My Pick(3·6·9번째 이용 1천P)은 건당 정액이라 계산에서 뺌.",
+            "기본 적립률은 원문에 없어 넣지 않음.",
+            "1P=1원."
+          ]
+        },
+        {
+          "label": "전월 80만원 · Taking 10 통합 30,000P",
+          "minimumSpend": 800000,
+          "budget": 800000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "taking",
+              "cap": 30000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-area",
+              "label": "상위 영역 1 2%",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "taking"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188287_2207.html",
+              "note": "월 이용금액 상위 5개 영역에 각 2%, 영역별 월 1만P."
+            },
+            {
+              "id": "2-area",
+              "label": "상위 영역 2 2%",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "taking"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188287_2207.html",
+              "note": "월 이용금액 상위 5개 영역에 각 2%, 영역별 월 1만P."
+            },
+            {
+              "id": "3-area",
+              "label": "상위 영역 3 2%",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "taking"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188287_2207.html",
+              "note": "월 이용금액 상위 5개 영역에 각 2%, 영역별 월 1만P."
+            },
+            {
+              "id": "4-area",
+              "label": "상위 영역 4 2%",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "taking"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188287_2207.html",
+              "note": "월 이용금액 상위 5개 영역에 각 2%, 영역별 월 1만P."
+            },
+            {
+              "id": "5-area",
+              "label": "상위 영역 5 2%",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "taking"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188287_2207.html",
+              "note": "월 이용금액 상위 5개 영역에 각 2%, 영역별 월 1만P."
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188287_2207.html",
+          "notes": [
+            "My Pick(3·6·9번째 이용 1천P)은 건당 정액이라 계산에서 뺌.",
+            "기본 적립률은 원문에 없어 넣지 않음.",
+            "1P=1원."
+          ]
+        },
+        {
+          "label": "전월 120만원 · Taking 10 통합 50,000P",
+          "minimumSpend": 1200000,
+          "budget": 1200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "taking",
+              "cap": 50000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-area",
+              "label": "상위 영역 1 2%",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "taking"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188287_2207.html",
+              "note": "월 이용금액 상위 5개 영역에 각 2%, 영역별 월 1만P."
+            },
+            {
+              "id": "2-area",
+              "label": "상위 영역 2 2%",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "taking"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188287_2207.html",
+              "note": "월 이용금액 상위 5개 영역에 각 2%, 영역별 월 1만P."
+            },
+            {
+              "id": "3-area",
+              "label": "상위 영역 3 2%",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "taking"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188287_2207.html",
+              "note": "월 이용금액 상위 5개 영역에 각 2%, 영역별 월 1만P."
+            },
+            {
+              "id": "4-area",
+              "label": "상위 영역 4 2%",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "taking"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188287_2207.html",
+              "note": "월 이용금액 상위 5개 영역에 각 2%, 영역별 월 1만P."
+            },
+            {
+              "id": "5-area",
+              "label": "상위 영역 5 2%",
+              "ratePercent": 2,
+              "monthlyCap": 10000,
+              "groupIds": [
+                "taking"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188287_2207.html",
+              "note": "월 이용금액 상위 5개 영역에 각 2%, 영역별 월 1만P."
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188287_2207.html",
+          "notes": [
+            "My Pick(3·6·9번째 이용 1천P)은 건당 정액이라 계산에서 뺌.",
+            "기본 적립률은 원문에 없어 넣지 않음.",
+            "1P=1원."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "Deep Taking은 17개 영역 중 이용금액 상위 5개 영역에 2%씩(영역별 월 1만P) 적립하고, 전월 40·80·120만원 구간별 통합 월 한도는 1만·3만·5만P입니다. 한도를 실적과 같은 금액에 붙여 2%를 넘던 값(최대 2.08%)을 고쳤습니다(2026-12-11 원문 대조)."
+    },
     "lotte-P13846-A13846": {
       "rewardRates": [],
       "spendingPlans": [

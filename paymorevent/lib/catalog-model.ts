@@ -213,6 +213,8 @@ function pickingOptionsCore(c:Card){
    if(sub)spend=Math.min(spend,SUBSCRIPTION_SPEND);
    const outside=excluded&&Number.isFinite(fill);
    if(outside)spend=Math.min(fill,sub?SUBSCRIPTION_SPEND:Infinity);
+   // 자동납부 정액(월 N원을 요율 1로 적은 줄)은 청구액을 실적과 같은 금액으로 봅니다(14장, 시나리오와 같은 값 — 2026-12-11 전수검사).
+   if(outside&&fixed&&!sub)spend=r.minimumSpend;
    const result=rewardAtSpend(r,spend);if(!result)continue;
    const total=outside?r.minimumSpend+spend:r.minimumSpend;
    legacy.push({value:result.benefit/total*100,scenario:{label:r.label,monthlySpend:total,monthlyBenefit:result.benefit,annualFee:0,verified:true,maximumVerified:true,calculation:'tier-cap',basis:'minimum-tier',minimumEligibleSpend:r.minimumSpend,totalSpend:total,benefitScope:r.label,sourceUrl:r.sourceUrl,assumptions:[
