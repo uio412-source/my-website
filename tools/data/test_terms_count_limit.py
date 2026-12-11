@@ -39,6 +39,23 @@ class CountLimitedRateTest(unittest.TestCase):
                               row("선택적립", "1.5%", None, ["3개 중 1개 선택(월 1회 변경)"]))
         self.assertEqual(rates, {"현대백화점": None, "국내외 가맹점": None, "선택적립": None})
 
+    def test_monthly_cap_column_without_value_is_not_unlimited(self):
+        # 우리 위비트래블 체크: 정리본은 capScope '월'에 한도 칸이 비어 있고 '상세 실적·한도는 상품설명서 기준'.
+        # 공식은 전월 20만원 이상·통합 월 1만~3만원 → 한도 없는 5%로 옮기면 안 됩니다.
+        special = {**row("해외·간편결제", "5%", None, ["상세 실적·한도는 상품설명서 기준"]), "capScope": "월"}
+        base = {**row("국내 전 가맹점", "0.3%"), "capScope": "월"}
+        tiers = row("체크인 캐시백", "5%", "구간별 2,000원·5,000원")
+        rates, skipped = self.rates(special, base, tiers)
+        self.assertEqual(rates, {"국내 전 가맹점": None})
+        self.assertEqual(sum("월 한도 값 미확인" in s for s in skipped), 2)
+
+    def test_target_spend_limit_and_conditions_are_read(self):
+        rates, _ = self.rates(row("기본 할인", "0.2%", "월 할인대상 300만원까지", ["건당 2만원 이상"]),
+                              {**row("국내외 적립", "2%", "월 이용금액 1억원까지"), "capScope": "월"},
+                              row("하이패스", "2%", "일 2회, 1회 10만원 한도"),
+                              row("기본 적립(실적 미달)", "0.1%", "지난달 30만원 미만"))
+        self.assertEqual(rates, {"기본 할인": 6000, "국내외 적립": 2000000, "하이패스": None, "기본 적립(실적 미달)": None})
+
 
 if __name__ == "__main__":
     unittest.main()
