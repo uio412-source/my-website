@@ -602,7 +602,8 @@
       go({});
     }
     function tabsAndTier() {
-      const inPlace = entries.filter((e) => (!S.country || e.country === S.country) && (!S.city || e.city === S.city));
+      // 탭 숫자도 지도·목록과 같은 기준(휴업 호텔은 '휴업' 칩을 켰을 때만 셈)
+      const inPlace = entries.filter((e) => (!S.country || e.country === S.country) && (!S.city || e.city === S.city) && (showClosed || !isClosedH(e)));
       const counts = { all: inPlace.filter((e) => !(e.h.same && byKey[e.h.same])).length };
       for (const id of list) counts[id] = inPlace.filter((e) => e.pg === id).length;
       renderTabs(tabs, current, counts, (id) => { current = id; saveUrl(); draw(); zoom(true); });
@@ -717,7 +718,8 @@
       if (Array.isArray(pr) && pr.length === 2) return `<b>${pr[0]}~${pr[1]}만원</b><small>1박 평균${at}</small>`;
       if (Number.isFinite(pr)) return `<b>약 ${pr}만원</b><small>1박 평균${at}</small>`;
       const pl = placeOf[A.cities[e.city].place];
-      return `<b class="muted">수집 전</b>${pl && e.h.stars >= 5 ? `<small>${esc(pl.city)} 5성급 1박 시세 ${pl.hotel[0]}~${pl.hotel[1]}만원</small>` : '<small>공식 페이지에서 날짜별 요금 확인</small>'}`;
+      // 호텔별 요금이 아직 없으면 '수집 전' 대신 손님 말로: 날짜별로 공식 페이지에서 확인 + (5성이면) 도시 참고 시세
+      return `<b class="muted">날짜별 확인</b>${pl && e.h.stars >= 5 ? `<small>${esc(pl.city)} 5성급 1박 참고 시세 ${pl.hotel[0]}~${pl.hotel[1]}만원</small>` : '<small>공식 페이지에서 날짜를 골라 확인</small>'}`;
     }
     function openCard(key) {
       const e = byKey[key];

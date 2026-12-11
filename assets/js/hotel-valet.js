@@ -614,7 +614,7 @@ async function load() {
   $('clean').checked = !open && store.get(CLEAN_SAVE, false) === true;
   if (open) $('only').checked = false;
   map.init(geo);
-  $('sub').textContent = `서울 호텔 ${data.hotels.length}곳 · 카드 ${cards.length}종 · 카드사 공식 안내 ${data.updatedAt.slice(2).replace(/-/g, '.')} 확인`;
+  $('sub').textContent = `서울 호텔 ${data.hotels.filter((h) => !isClosed(h)).length}곳 · 카드 ${cards.length}종 · 카드사 공식 안내 ${data.updatedAt.slice(2).replace(/-/g, '.')} 확인`;
   $('note').textContent = '카드사 공식 안내 기준 · 만차·행사 때는 제한될 수 있어요 · 지도 위치는 대략(Natural Earth·통계청) · 고른 카드는 이 브라우저에만 저장';
   renderAll();
   if (open) {
