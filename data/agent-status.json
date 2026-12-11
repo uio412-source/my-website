@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T17:19:15+09:00",
+  "generatedAt": "2026-12-11T17:24:42+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -739,6 +739,23 @@
             "newProblems": 0,
             "B1": "158→157"
           }
+        },
+        {
+          "at": "2026-12-11",
+          "kind": "feature",
+          "what": "카드 상세에 데이터 출처 표시(상품설명서 원본 확인 / 공식 페이지 기준 + 확인일), guide-archive.json(드라이브 원본 보유 401장) 생성기, 규칙서 7장·AGENTS.md 출처 칸 규칙",
+          "checks": {
+            "build": "ok",
+            "nodeTests": "23 pass",
+            "unittest": "ok",
+            "picking": {
+              "A1": 6,
+              "A2": 0,
+              "A3": 44,
+              "new": 0
+            }
+          },
+          "result": "상세 1,579장 중 원본 414장·공식 페이지 1,165장"
         }
       ],
       "openIssues": 36
@@ -1441,10 +1458,10 @@
       "updatedAt": null,
       "lock": null,
       "lastMergedPR": {
-        "number": 889,
-        "title": "feat(cards): 적립 단위 표기(N원당 M하나머니·포인트)를 비율로 계산",
-        "mergedAt": "2026-12-11T08:10:21Z",
-        "mergedAtKST": "2026-12-11 17:10"
+        "number": 890,
+        "title": "fix(cards): 1Q 카드 ALL in 빈 손 검수 계획 정리 — 상품설명서 기준 4.03%",
+        "mergedAt": "2026-12-11T08:21:22Z",
+        "mergedAtKST": "2026-12-11 17:21"
       },
       "runs": [],
       "openIssues": 0
@@ -1463,7 +1480,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 201.8,
+      "ageHours": 201.9,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -1610,6 +1627,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 890,
+      "title": "fix(cards): 1Q 카드 ALL in 빈 손 검수 계획 정리 — 상품설명서 기준 4.03%",
+      "agent": "기타",
+      "branch": "claude/1q-allin-plan",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T08:21:22Z",
+      "mergedAtKST": "2026-12-11 17:21",
+      "createdAt": "2026-12-11T08:19:39Z",
+      "createdAtKST": "2026-12-11 17:19",
+      "area": "6파일 · data/ 2 · docs/ 2 · paymorevent/ 2",
+      "files": 6,
+      "url": "https://github.com/uio412-source/my-website/pull/890"
+    },
     {
       "number": 889,
       "title": "feat(cards): 적립 단위 표기(N원당 M하나머니·포인트)를 비율로 계산",
@@ -2141,20 +2172,6 @@
       "area": "6파일 · assets/ 2 · data/ 2 · docs/ 2",
       "files": 6,
       "url": "https://github.com/uio412-source/my-website/pull/851"
-    },
-    {
-      "number": 850,
-      "title": "travel: 한시 무비자 종료 예정 표시 (몽골 D-20)",
-      "agent": "Claude",
-      "branch": "ai/claude/travel-mongolia",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T01:55:15Z",
-      "mergedAtKST": "2026-12-11 10:55",
-      "createdAt": "2026-12-11T01:51:17Z",
-      "createdAtKST": "2026-12-11 10:51",
-      "area": "7파일 · assets/ 2 · data/ 2 · docs/ 2 외 1곳",
-      "files": 7,
-      "url": "https://github.com/uio412-source/my-website/pull/850"
     }
   ],
   "queue": {

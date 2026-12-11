@@ -389,6 +389,10 @@
   8. **근거 남기기.** 안내장 PDF면 `sources`에 `fileId`·`file`·`page`, 공식 상품 페이지면 `file`에 '발급사 상품 페이지 코드·확인일·심의필 번호'를 적고 `docDate`는 심의필 시작일. 상품 페이지와 안내장이 다르면 심의필이 최신인 쪽을 쓰고 다른 쪽 값은 `unverified`에 남깁니다.
   9. **글자 수 한도**(`inbox.py validate`): `label` 20자, `place` 120자, `limits`·`shared` 40자, `spendBasis` 100자, `conditions` 6개·각 100자, `merchants` 30개·각 30자.
   10. **고친 뒤**: `python3 tools/data/inbox.py validate` → `merge` → 고친 카드만 `terms_to_plans.py` 결과를 끼워 넣기(전체 재생성 금지, 아래 14장 '배분 계획 자동 변환') → `python3 tools/data/picking_audit.py --card <id>`로 계산 확인, 전수 검사에서 새 A1·A2·A3가 없고 A8·A9·A10·A11·A15·A16이 0인지 봅니다.
+- **출처 표시(2026-12-11 HJ 요청).** 카드 상세 머리에 이 카드를 무엇으로 채웠는지 작은 글씨로 보여 줍니다: **'상품설명서 원본 확인 · 날짜'**(HJ가 드라이브에 모은 상품안내장·상품설명서 원본으로 채운 카드) 또는 **'공식 페이지 기준 · 날짜'**(원본 없이 발급사 공식 상품 페이지·공개 상품설명서 링크만 읽고 채운 카드). 빌드 때 `paymorevent/scripts/card-terms.mjs`의 `dataSource`가 정하고, 날짜는 정리본 `collectedAt`(없으면 카드 DB `verifiedAt`)입니다.
+  - 원본(드라이브 안내장)으로 채웠으면 `sources`에 `fileId`·`file`·`page`를 적습니다 → '상품설명서 원본 확인'.
+  - 공식 페이지만 읽었으면 `sources`에 `fileId`를 넣지 말고 `url`(상품 페이지)·`termsUrl`(공개 상품설명서가 있으면)과 `collectedAt`(확인일)을 **반드시** 채웁니다 → '공식 페이지 기준'. 원본 PDF를 내려받지 않습니다(2026-12-11 HJ 결정 1번).
+  - 드라이브에 원본이 있는 카드 목록은 `paymorevent/data/guide-archive.json`(카드 id만, 파일 이름·id는 넣지 않음)이고 `python3 tools/data/guide_archive.py <coverage.csv>`로 다시 만듭니다. 원본이 새로 생긴 카드는 이 목록에 넣어야 표시가 바뀝니다.
 - 이 정리본에서 **피킹률 요율 모델**을 기계 변환하는 기준·검수 방법은 14장에 있습니다(`tools/data/terms_to_rules.py`·`picking_audit.py`). 정리본을 고치면 다음 배포에서 변환 결과도 `terms-rules.json.gz`로 다시 만들 수 있습니다.
 
 ## 8. 신상품·단종 알림 `card-products` (검토 대기열)

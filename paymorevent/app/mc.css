@@ -297,6 +297,7 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
 .cd-head-art .mc-art.lg { height: 200px; border-radius: 16px; }
 .cd-head-art .mc-art.lg img { max-width: 82%; max-height: 168px; }
 .cd-head-t p { font-size: .84rem; font-weight: 700; color: var(--mc-muted); }
+.cd-head-t .cd-src { margin-top: 4px; font-size: .72rem; font-weight: 500; color: var(--mc-muted); }
 .cd-head h1 { font-size: 1.5rem; line-height: 1.3; letter-spacing: -.02em; margin: 2px 0 0; }
 .cd-networks { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 9px 0 0; padding: 0; }
 .cd-networks li { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 50px; min-height: 29px; padding: 3px 6px; box-sizing: border-box; border: 1px solid #e3e7eb; border-radius: 7px; background: #fff; color: #374151; font-size: .69rem; font-weight: 750; }

@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-11 17:19 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-11 17:24 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-11 17:19 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#890](https://github.com/uio412-source/my-website/pull/890) | 기타 | fix(cards): 1Q 카드 ALL in 빈 손 검수 계획 정리 — 상품설명서 기준 4.03% | 2026-12-11 17:21 | 6파일 · data/ 2 · docs/ 2 · paymorevent/ 2 | 머지 |
 | [#889](https://github.com/uio412-source/my-website/pull/889) | 기타 | feat(cards): 적립 단위 표기(N원당 M하나머니·포인트)를 비율로 계산 | 2026-12-11 17:10 | 9파일 · docs/ 3 · data/ 2 · tools/data 2 외 2곳 | 머지 |
 | [#888](https://github.com/uio412-source/my-website/pull/888) | 기타 | 마일 수만 적힌 마일리지 줄 변환·최소 결제를 한도로 읽던 문제 수정 | 2026-12-11 16:54 | 10파일 · docs/ 3 · tools/data 3 · data/ 2 외 2곳 | 머지 |
 | [#887](https://github.com/uio412-source/my-website/pull/887) | 기타 | 삼성 스페셜마일리지(스카이패스) 2장 상품권 판정 정정·피킹률 4.0% | 2026-12-11 16:43 | 6파일 · data/ 2 · docs/ 2 · paymorevent/ 2 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-11 17:19 KST · `python tools/data/agent_sync.py` · 기�
 | [#871](https://github.com/uio412-source/my-website/pull/871) | Claude | feat(cards): 주유 리터당 할인을 리터당 2,000원 가정으로 피킹률에 반영 | 2026-12-11 13:09 | 5파일 · tools/data 2 · docs/ 1 · paymorevent/ 1 외… | 머지 |
 | [#870](https://github.com/uio412-source/my-website/pull/870) | Claude | fix(cards): 수수료 면제 미확인 카드도 상세 피킹률을 목록과 같게 | 2026-12-11 13:02 | 5파일 · paymorevent/ 2 · docs/ 1 · tools/data 1 외… | 머지 |
 | [#856](https://github.com/uio412-source/my-website/pull/856) | Claude | fix(cards): 한도 있는 혜택 줄을 '한도 없음' 요율로 옮기지 않기 (월 n회·빈 월 한도) | 2026-12-11 12:56 | 5파일 · tools/data 2 · docs/ 1 · paymorevent/ 1 외… | 머지 |
-| [#860](https://github.com/uio412-source/my-website/pull/860) | Claude | fix(cards): ALL 우리카드 Infinite·Premium 아코르 적립 총액 한도 제거 | 2026-12-11 12:53 | 1파일 · paymorevent/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -110,7 +110,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | Claude | `data/agent-notes/claude.json` | #876 fix(cards): 피킹률 정정 묶음 4 — 브라우저 원문… | 2026-12-11 13:59 | 36건 |
 | Pickle | `data/agent-notes/pickle.json` | - | - | 216건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
-| 기타 | **없음 — 만들어 주세요** | #889 feat(cards): 적립 단위 표기(N원당 M하나머니·포… | 2026-12-11 17:10 | 0건 |
+| 기타 | **없음 — 만들어 주세요** | #890 fix(cards): 1Q 카드 ALL in 빈 손 검수 계… | 2026-12-11 17:21 | 0건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 

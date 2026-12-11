@@ -255,6 +255,7 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
       <div className="cd-head-t">
         <p>{card.issuer}</p>
         <h1>{title}</h1>
+        {card.dataSource && <p className="cd-src">{card.dataSource.kind === 'guide' ? '상품설명서 원본 확인' : '공식 페이지 기준'}{card.dataSource.checkedAt ? ` · ${ymd(card.dataSource.checkedAt)}` : ''}</p>}
         {brands.length > 0 && <ul className="cd-networks" aria-label="발급 브랜드">
           {brands.map(brand => <li key={brand.key}>
             {brand.image

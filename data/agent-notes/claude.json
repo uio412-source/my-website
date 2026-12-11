@@ -699,6 +699,23 @@
         "newProblems": 0,
         "B1": "158→157"
       }
+    },
+    {
+      "at": "2026-12-11",
+      "kind": "feature",
+      "what": "카드 상세에 데이터 출처 표시(상품설명서 원본 확인 / 공식 페이지 기준 + 확인일), guide-archive.json(드라이브 원본 보유 401장) 생성기, 규칙서 7장·AGENTS.md 출처 칸 규칙",
+      "checks": {
+        "build": "ok",
+        "nodeTests": "23 pass",
+        "unittest": "ok",
+        "picking": {
+          "A1": 6,
+          "A2": 0,
+          "A3": 44,
+          "new": 0
+        }
+      },
+      "result": "상세 1,579장 중 원본 414장·공식 페이지 1,165장"
     }
   ],
   "skipped": [
