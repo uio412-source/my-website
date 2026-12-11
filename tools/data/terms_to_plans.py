@@ -51,6 +51,11 @@ PCT = re.compile(r"(?:최대\s*)?(\d+(?:\.\d+)?)\s*%")
 RANGE_PCT = re.compile(r"(\d+(?:\.\d+)?)\s*%\s*[~∼-]\s*(\d+(?:\.\d+)?)\s*%|(\d+(?:\.\d+)?)\s*[~∼-]\s*(\d+(?:\.\d+)?)\s*%")
 PER_UNIT = re.compile(r"(?:원|리터|L|ℓ)\s*당")
 MILE = re.compile(r"마일|M\s*IL|air\s*mile", re.I)
+# 주유 '리터당 N원'은 휘발유 리터당 2,000원으로 가정해 비율로 바꿉니다(2026-12-11 HJ 결정, data-update.md 14장).
+# 숫자가 하나인 원·하나머니 표기만 옮깁니다. '최대 N원'·'N~M원'·유종별 다른 금액·포인트(가치 미확인)는 예전처럼 뺍니다.
+FUEL_PRICE_PER_LITER = 2000
+PER_LITER = re.compile(r"^(?:휘발유\s*)?(?:리터|L|ℓ)\s*당\s*(?:휘발유\s*)?([\d,]+)\s*(?:원|하나머니)\s*(?:할인|적립|캐시백|청구할인)?$")
+LITER_LIMIT = re.compile(r"(?:월|1개월)\s*(?:최대\s*)?([\d,]+)\s*(?:리터|L|ℓ)(?![가-힣]*당)")
 MAX_ONLY = re.compile(r"^최대\s*[\d,.]+\s*(?:만)?\s*원$")
 WON = re.compile(r"^([\d,]+(?:\.\d+)?)\s*(만)?\s*원$")
 WON_UPTO = re.compile(r"최대\s*([\d,]+(?:\.\d+)?)\s*(만)?\s*원")
@@ -99,6 +104,48 @@ def to_won(number: str, man: str | None) -> int:
 def proof_text(benefit: dict) -> str:
     """횟수·한도 조건이 적힌 칸. 정리본마다 limits·conditions·place 중 아무 데나 적힙니다."""
     return " ".join(str(benefit.get(k) or "") for k in ("limits", "conditions", "place", "label"))
+
+
+FUEL_VISIT = re.compile(r"(?:1회|회당|건당|매출\s*건당)\s*(?:이용금액|결제금액|승인금액|주유금액|주유매출|이용액|주유)?\s*(?:최대\s*)?([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원")
+
+
+def fuel_limits(benefit: dict, cap: int | None, pct: float) -> tuple[int | None, int | None, str, bool]:
+    """리터당 줄의 한도 정리: (월 혜택 한도, 혜택 결제 상한, note, 한도 근거가 있는지).
+
+    · 리터당 요율에 붙은 5만원 이상 '한도'는 할인액이 아니라 결제금액 한도입니다(data-update.md A15).
+    · '월 100리터'는 `리터 × 리터당 금액`이 월 혜택 한도, `리터 × 2,000원`이 결제 상한입니다.
+    · '1회 주유금액 10만원 · 월 2회'는 `10만원 × 2회`가 결제 상한입니다.
+    · 이 중 아무것도 없고 '한도 없음'도 없으면 근거 없음 — 호출한 쪽이 그 줄을 뺍니다(주유를 예산 전체로 채우지 않도록).
+    """
+    if not PER_LITER.match(str(benefit.get("value") or "").strip()):
+        return cap, None, "", True
+    text = " ".join(str(benefit.get(k) or "") for k in ("limits", "conditions"))
+    spend_limit, note = None, ""
+    if cap is not None and cap >= 50000:
+        spend_limit, cap = cap, int(round(cap * pct / 100))
+        note = f" · 한도 칸 {spend_limit:,}원은 주유 결제금액 한도로 봄"
+    liters = LITER_LIMIT.search(text)
+    if liters:
+        amount = int(liters.group(1).replace(",", ""))
+        if amount > 0:
+            liter_spend = amount * FUEL_PRICE_PER_LITER
+            liter_cap = int(round(liter_spend * pct / 100))
+            cap = liter_cap if cap is None else min(cap, liter_cap)
+            spend_limit = liter_spend if spend_limit is None else min(spend_limit, liter_spend)
+            note += f" · 월 {amount:,}리터까지"
+    visit, count = FUEL_VISIT.search(text), MONTH_LIMIT.search(text)
+    if visit and count:
+        per_visit = to_won(visit.group(1), visit.group(2))
+        times = int(count.group(1))
+        if per_visit >= 30000 and times > 0:
+            visit_spend = per_visit * times
+            visit_cap = int(round(visit_spend * pct / 100))
+            cap = visit_cap if cap is None else min(cap, visit_cap)
+            spend_limit = visit_spend if spend_limit is None else min(spend_limit, visit_spend)
+            note += f" · 1회 {per_visit:,}원 × 월 {times}회"
+    bounded = (cap is not None or spend_limit is not None or bool(NO_AMOUNT_LIMIT.search(text))
+               or bool(usage_limit_amount(text)) or bool(SPEND_LIMIT.search(text)))
+    return cap, spend_limit, note, bounded
 
 
 def annual_limit(benefit: dict) -> str | None:
@@ -222,6 +269,12 @@ def tier_cap(benefit: dict, spend: int) -> tuple[int | None, bool]:
 def benefit_rate(benefit: dict, monthly: bool = False) -> tuple[float | None, str, int | None]:
     """(비율, 환산 근거 note, 정액 금액) — 정액은 비율로 바꾸지 못하면 비율 None."""
     value = str(benefit.get("value") or "").strip()
+    liter = PER_LITER.match(value)
+    if liter:
+        won = int(liter.group(1).replace(",", ""))
+        if won > 0:
+            pct = won / FUEL_PRICE_PER_LITER * 100
+            return pct, f"리터당 {won:,}원 ÷ 휘발유 리터당 {FUEL_PRICE_PER_LITER:,}원 가정 = {pct:.2f}%", None
     if PER_UNIT.search(value) or MILE.search(value):
         return None, "", None
     # '2만원당 200하나머니'·'1,000원당 10포인트' — 1:1 원화 포인트는 비율로 바꿉니다.
@@ -288,6 +341,13 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
             continue
         if cap is None:
             cap = limit_cap(benefit.get("limits") or "")
+        cap, fuel_spend, fuel_note, fuel_bounded = fuel_limits(benefit, cap, pct)
+        if not fuel_bounded:
+            skipped.append(f"{label}(리터당·월 한도 미확인)")
+            continue
+        if fuel_spend:
+            benefit = {**benefit, "_spend_limit": fuel_spend}
+        note += fuel_note
         if cap is None and note.startswith("월 정액"):
             cap = fixed  # 월 정액은 그 금액이 곧 월 한도 — 둘째 달 기준(실적 + 같은 금액)으로 나뉩니다
         if cap is None and benefit.get("shared"):
@@ -341,7 +401,10 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
             # 실제 구독이 아닌 '멤버십 포인트' 같은 라벨이 그 한도에 걸리지 않도록 예산을 적어 둡니다.
             max_spend = spend
         rule = {
-            "id": re.sub(r"[^0-9a-zA-Z가-힣]+", "-", label)[:40] + f"-{len(rules)}",
+            # 주유 리터당 줄(2026-12-11 추가)은 번호를 따로 매겨, 예전 규칙 id(picking-review.json이 가리키는 값)가 밀리지 않게 합니다.
+            "id": re.sub(r"[^0-9a-zA-Z가-힣]+", "-", label)[:40]
+                  + (f"-L{len(rules)}" if fuel_note or "휘발유 리터당" in note
+                     else f"-{sum(1 for r, _ in rules if '휘발유 리터당' not in r['note'])}"),
             "label": f"{label} {pct:.2f}".rstrip("0").rstrip(".") + "%",
             "ratePercent": round(pct, 3),
             "monthlyCap": cap,
@@ -390,6 +453,8 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
         "sourceUrl": card.get("termsUrl") or card.get("url") or db_card.get("termsUrl") or db_card.get("sourceUrl"),
         "notes": ["상품설명서 혜택 표를 기계 변환한 배분 계획입니다. 전월실적 금액을 혜택 영역에 나눠 한도를 채웠을 때의 최대치입니다."],
     }
+    if any("휘발유 리터당" in rule["note"] for rule in final_rules):
+        plan["notes"].append(f"주유 리터당 할인은 휘발유 리터당 {FUEL_PRICE_PER_LITER:,}원으로 가정해 비율로 바꿨어요(리터당 60원 = 3%).")
     if skipped:
         plan["notes"].append("옮기지 않은 줄: " + ", ".join(skipped[:8]))
     return plan
@@ -551,6 +616,11 @@ def build_rates(card: dict, db_card: dict) -> tuple[list[dict], list[str]]:
                 cap = limit_cap(benefit.get("limits") or "")
             entries.append((base_min, cap, label))
         for index, (minimum_spend, cap, rate_label) in enumerate(entries):
+            cap, _fuel_spend, fuel_note, fuel_bounded = fuel_limits(benefit, cap, pct)
+            if not fuel_bounded:
+                if index == 0:
+                    skipped.append(f"{label}(리터당·월 한도 미확인)")
+                continue
             if cap is None and benefit.get("shared"):
                 for other in card.get("benefits") or []:
                     if other.get("shared") == benefit["shared"]:
@@ -615,7 +685,7 @@ def build_rates(card: dict, db_card: dict) -> tuple[list[dict], list[str]]:
                 if index == 0:
                     skipped.append(f"{label}(한도 미확인 {pct:.2f}%)")
                 continue
-            item_note = ("상품설명서 혜택 표에서 변환 · 무실적" + (f" · {note}" if note else "")
+            item_note = ("상품설명서 혜택 표에서 변환 · 무실적" + (f" · {note}" if note else "") + fuel_note
                          + (f" · 월 한도 {cap:,}원" if cap is not None else " · 한도 없음"))
             if usage_limit:
                 item_note += f" · 월 이용금액 {usage_limit:,}원까지"
