@@ -142,8 +142,16 @@ export function pickingOptions(c:Card){
  c=applyRewardValuations(c);
  if(c.sourceReviewPending)return [];
  if(c.rewardCoveragePending)return [];
- // An unresolved purchase fee component can change the maximum. Do not publish an understated total.
- if(c.feeWaivers?.some(f=>!f.verified)||(c.feeWaivers===undefined&&c.rewardComponentsPending)||c.rewardRates?.some(r=>r.feeWaiver&&!r.feeWaiver.verified))return [];
+ // An unresolved purchase fee component can change the maximum. Do not publish an understated total,
+ // unless the reviewed plan says the reward model is complete without it (rewardComponentsPending:false,
+ // e.g. terms-plans). Then the unverified waiver is left out and said so, the same as the list page (2026-12-11).
+ const unverifiedFee=!!(c.feeWaivers?.some(f=>!f.verified)||c.rewardRates?.some(r=>r.feeWaiver&&!r.feeWaiver.verified));
+ if((unverifiedFee&&c.rewardComponentsPending!==false)||(c.feeWaivers===undefined&&c.rewardComponentsPending))return [];
+ const options=pickingOptionsCore(c);
+ return unverifiedFee?options.map(o=>({...o,scenario:{...o.scenario,assumptions:[...(o.scenario.assumptions??[]),FEE_NOTE]}})):options;
+}
+const FEE_NOTE='해외 결제 수수료 면제처럼 아직 확인하지 못한 수수료 혜택은 계산에서 뺐어요.';
+function pickingOptionsCore(c:Card){
  const legacy=(c.pickingScenarios??[]).filter(s=>!scenarioOut(s)).map(withoutFlatParts).map(s=>{
   const value=picking(s);
   // Older reviewed flat discounts model the best case: eligible auto-pay

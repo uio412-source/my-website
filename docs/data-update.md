@@ -650,7 +650,7 @@ cards: kb-09246 부터 · brandPrograms: lotte-visa-platinum 부터
 ### 반드시 지키는 여섯 가지
 
 1. **실적 조건 영역 ≠ 혜택 영역**: "국내 전월실적 100만원 초과 시 해외 4%"처럼 조건이 다른 영역에 걸려 있으면 그 요율에 `minimumSpendArea: '국내'`와 `minimumSpendAreaRewardUnits`(국내 실적에 붙는 기본 적립률, 예 1.2)를 적습니다. 그러면 계산은 **국내 실적 + 같은 금액을 혜택 영역에** 쓴 경우가 되고, 국내 실적에 붙는 기본 적립도 더합니다. 조건 금액을 혜택 영역에 그대로 쓴 것으로 계산하면 없는 피킹률이 나옵니다.
-2. **수수료 면제(`feeWaiver`)는 적립률에 섞지 않기**: `rewardUnits`는 안내문의 적립·할인률만, 면제는 `feeWaiver`(rate·minimumSpend·공식 원문 URL·note·verified)로. 면제는 `verified`이고 `feeWaiver.minimumSpend <= 요율 minimumSpend`일 때만 더해집니다.
+2. **수수료 면제(`feeWaiver`)는 적립률에 섞지 않기**: `rewardUnits`는 안내문의 적립·할인률만, 면제는 `feeWaiver`(rate·minimumSpend·공식 원문 URL·note·verified)로. 면제는 `verified`이고 `feeWaiver.minimumSpend <= 요율 minimumSpend`일 때만 더해집니다. 확인 전(`verified` 아님) 면제는 더하지 않으며, `rewardComponentsPending: false`인 카드는 면제를 뺀 값을 가정 줄과 함께 보여주고(목록·상세 동일), 값이 없거나 `true`면 피킹률을 비웁니다(2026-12-11, 목록과 상세가 다르던 60여 장 정리).
 3. **`rewardRates` 일부 + `rewardModelComplete` 없이 두지 않기**: 한도가 걸린 요율이 있는데 완성 표시가 없으면 피킹률이 비거나 낮은 기본률만 나옵니다. 다 채웠으면 `true`, 아직이면 `rewardCoveragePending: true` + `rewardCoverageNote`.
 4. **통합 한도를 영역별로 더하지 않기**: `shared`가 있는 카드(예: 생활 통합 월 1만원)는 `picking-review.json`의 `plans`로 배분합니다. `terms_to_rules.py`는 통합 한도·건당/횟수 제한 카드를 자동 변환에서 뺍니다.
 5. **5% 초과는 근거와 함께**: 한도 없는 5% 초과, 캡을 다 채우는 비현실적 가정 금지. 5%를 넘으면 한도·구간·실적 조건을 `note`/`calculationValidation.evidence`에 적습니다.
