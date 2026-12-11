@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-11 17:24 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-12 03:00 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,8 @@ _자동 생성 2026-12-11 17:24 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#892](https://github.com/uio412-source/my-website/pull/892) | Pickle | fix(cards): 카드 11일차 야간 검수 — 광주 30·우리 50 정리본 신설, A14 10→2 | 2026-12-12 02:59 | 6파일 · data/inbox/card-terms 2 · docs/ 2 · data/… | 머지 |
+| [#891](https://github.com/uio412-source/my-website/pull/891) | 기타 | feat(cards): 카드 상세에 데이터 출처 표시 — 상품설명서 원본 / 공식 페이지 | 2026-12-11 17:26 | 12파일 · paymorevent/ 6 · data/ 2 · docs/ 2 외 2곳 | 머지 |
 | [#890](https://github.com/uio412-source/my-website/pull/890) | 기타 | fix(cards): 1Q 카드 ALL in 빈 손 검수 계획 정리 — 상품설명서 기준 4.03% | 2026-12-11 17:21 | 6파일 · data/ 2 · docs/ 2 · paymorevent/ 2 | 머지 |
 | [#889](https://github.com/uio412-source/my-website/pull/889) | 기타 | feat(cards): 적립 단위 표기(N원당 M하나머니·포인트)를 비율로 계산 | 2026-12-11 17:10 | 9파일 · docs/ 3 · data/ 2 · tools/data 2 외 2곳 | 머지 |
 | [#888](https://github.com/uio412-source/my-website/pull/888) | 기타 | 마일 수만 적힌 마일리지 줄 변환·최소 결제를 한도로 읽던 문제 수정 | 2026-12-11 16:54 | 10파일 · docs/ 3 · tools/data 3 · data/ 2 외 2곳 | 머지 |
@@ -60,8 +62,6 @@ _자동 생성 2026-12-11 17:24 KST · `python tools/data/agent_sync.py` · 기�
 | [#875](https://github.com/uio412-source/my-website/pull/875) | 기타 | 카드 DB: 신한 공식 페이지 정리·원더라이프 바로잡기·교통 전전월 규칙 | 2026-12-11 13:31 | 10파일 · data/ 2 · data/inbox/card-terms 2 · docs… | 머지 |
 | [#869](https://github.com/uio412-source/my-website/pull/869) | 기타 | docs: card-terms 정밀 칸 작성 예시·지킬 것을 규칙서에 추가 | 2026-12-11 13:30 | 5파일 · data/ 2 · docs/ 2 · 루트 1 | 머지 |
 | [#871](https://github.com/uio412-source/my-website/pull/871) | Claude | feat(cards): 주유 리터당 할인을 리터당 2,000원 가정으로 피킹률에 반영 | 2026-12-11 13:09 | 5파일 · tools/data 2 · docs/ 1 · paymorevent/ 1 외… | 머지 |
-| [#870](https://github.com/uio412-source/my-website/pull/870) | Claude | fix(cards): 수수료 면제 미확인 카드도 상세 피킹률을 목록과 같게 | 2026-12-11 13:02 | 5파일 · paymorevent/ 2 · docs/ 1 · tools/data 1 외… | 머지 |
-| [#856](https://github.com/uio412-source/my-website/pull/856) | Claude | fix(cards): 한도 있는 혜택 줄을 '한도 없음' 요율로 옮기지 않기 (월 n회·빈 월 한도) | 2026-12-11 12:56 | 5파일 · tools/data 2 · docs/ 1 · paymorevent/ 1 외… | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 202시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 212시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -94,13 +94,13 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | [#277](https://github.com/uio412-source/my-website/pull/277) (초안) | Claude | `ai/claude/data-2026-11-28` | 2026-11-28 05:05 | 6파일 · data/ 3 · data/inbox/card-terms 2… | data: 수집 2026-11-28 (Claude · 상품설명서 7종) |
 | [#173](https://github.com/uio412-source/my-website/pull/173) | ChatGPT | `ai/chatgpt/fix-accor-meapac-booki…` | 2026-11-27 08:46 | 1파일 · hotels/ 1 | fix(hotels): 아코르 아태 세일 예약 마감 정정 |
 
-### 수집 대기열 (`data/collect-queue.json`, built 2026-12-11)
+### 수집 대기열 (`data/collect-queue.json`, built 2026-12-12)
 
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
-- **다음 시작점** — cards `kb-09084` · brandPrograms `shinhan-mastercard-titanium`
-- **남은 카드** 22 / 1463종 · **브랜드 프로그램** todo 24 · valet-only 1 / 88개 · **이벤트 출처** 한 번이라도 모은 곳 26 / 30곳
-- **최근 수집일** — card-terms 2026-12-11 · brand-services 2026-12-02 · card-events 2026-12-10 · hotel-events 2026-12-10 · travel-events 2026-12-05 · card-products 2026-12-10
+- **다음 시작점** — cards `internet-1` · brandPrograms `shinhan-mastercard-titanium`
+- **남은 카드** 13 / 1463종 · **브랜드 프로그램** todo 24 · valet-only 1 / 88개 · **이벤트 출처** 한 번이라도 모은 곳 26 / 30곳
+- **최근 수집일** — card-terms 2026-12-12 · brand-services 2026-12-02 · card-events 2026-12-11 · hotel-events 2026-12-11 · travel-events 2026-12-05 · card-products 2026-12-11
 
 ### 에이전트별 마지막 반영
 
@@ -108,9 +108,9 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | - | - | 0건 |
 | Claude | `data/agent-notes/claude.json` | #876 fix(cards): 피킹률 정정 묶음 4 — 브라우저 원문… | 2026-12-11 13:59 | 36건 |
-| Pickle | `data/agent-notes/pickle.json` | - | - | 216건 |
+| Pickle | `data/agent-notes/pickle.json` | #892 fix(cards): 카드 11일차 야간 검수 — 광주 30… | 2026-12-12 02:59 | 216건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
-| 기타 | **없음 — 만들어 주세요** | #890 fix(cards): 1Q 카드 ALL in 빈 손 검수 계… | 2026-12-11 17:21 | 0건 |
+| 기타 | **없음 — 만들어 주세요** | #891 feat(cards): 카드 상세에 데이터 출처 표시 — 상… | 2026-12-11 17:26 | 0건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
