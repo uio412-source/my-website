@@ -1,0 +1,249 @@
+{
+ "type": "card-terms",
+ "issuer": "우리카드",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "woori-500054",
+   "queueKey": "woori-500054",
+   "name": "카드의정석2 오하CHECK",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500054",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/6/12/a5c2c306-31bf-4c06-b924-c816311c1e03.pdf",
+   "docDate": "2026-05-04",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 국내 가맹점 이용실적(1일~말일)",
+   "grace": null,
+   "spendExclusions": [
+    "각종 수수료·이자·연회비",
+    "매출취소금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "해외가맹점 이용금액",
+    "국세·지방세",
+    "공과금·아파트관리비",
+    "상품권·선불카드 구매·충전",
+    "무이자할부 이용금액",
+    "교통카드 충전금액"
+   ],
+   "benefitExclusions": [
+    "국세·지방세·공공요금(공과금: 4대보험·전기·우편·도시가스·상하수도·과태료·여권발급, 국가·공공기관 가맹점)",
+    "대학(대학원) 등록금",
+    "상품권·기프트카드·선불카드 구매 및 충전",
+    "교통카드(모바일 포함) 구매 및 충전",
+    "고속버스(차내 단말기·고속버스 앱 결제)",
+    "정부지원금액",
+    "아파트관리비(임대료)",
+    "매출취소금액",
+    "결제대행(PG)·간편결제 가맹점으로 분류된 매출(우리WON페이·네이버페이 제외)",
+    "다른 쿠폰·할인 프로모션과 중복 불가"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "group": "SHOPPING",
+     "label": "SHOPPING",
+     "place": "쿠팡, 무신사, 지그재그(공식 앱·홈페이지) / 네이버페이, 우리WON페이(온라인) / 안경점(오프라인)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 2000
+      },
+      {
+       "spend": 500000,
+       "cap": 4000
+      },
+      {
+       "spend": 700000,
+       "cap": 6000
+      }
+     ],
+     "shared": "통합 월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      }
+     ],
+     "perPaymentCap": 1000,
+     "conditions": [
+      "쿠팡은 일반결제·쿠페이만(와우 멤버십·기타 간편결제 제외)",
+      "간편결제는 페이에 본 카드 등록 후 온라인 업종 사용분",
+      "간편결제와 다른 서비스가 겹치면 간편결제로 적용",
+      "네이버페이·우리WON페이로 승인된 매출 제외(간편결제 줄 제외)"
+     ]
+    },
+    {
+     "group": "EAT",
+     "label": "EAT",
+     "place": "스타벅스 사이렌오더 / 배달의민족, 쿠팡이츠, B마트, 마켓컬리(컬리패스)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 2000
+      },
+      {
+       "spend": 500000,
+       "cap": 4000
+      },
+      {
+       "spend": 700000,
+       "cap": 6000
+      }
+     ],
+     "shared": "통합 월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      }
+     ],
+     "perPaymentCap": 1000,
+     "conditions": [
+      "스타벅스카드 구매·충전, 임대매장 제외",
+      "컬리패스는 멤버십 자동납부만(월 1회)",
+      "공식 앱·홈페이지 결제만, 가맹점 직접결제·상품권 구매 제외",
+      "네이버페이·우리WON페이로 승인된 매출 제외(간편결제 줄 제외)"
+     ]
+    },
+    {
+     "group": "PLAY",
+     "label": "PLAY",
+     "place": "넷플릭스, 멜론(정기결제) / NOL인터파크티켓, YES24티켓, 티켓링크, 멜론티켓",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 3000
+      },
+      {
+       "spend": 500000,
+       "cap": 6000
+      },
+      {
+       "spend": 700000,
+       "cap": 9000
+      }
+     ],
+     "shared": "통합 월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      }
+     ],
+     "perPaymentCap": 1000,
+     "conditions": [
+      "넷플릭스는 Basic·Standard·Premium 정기결제만(광고형 스탠다드 제외)",
+      "멜론은 직접 신청한 정기결제만",
+      "공연티켓은 공식 앱·홈페이지 예매만",
+      "네이버페이·우리WON페이로 승인된 매출 제외(간편결제 줄 제외)"
+     ]
+    },
+    {
+     "group": "LIFE",
+     "label": "LIFE",
+     "place": "시내버스, 지하철(후불) / SKT, KT, LG U+, 헬로모바일, KTM모바일, U+유모바일 자동납부 / 해외 온·오프라인 / TOEIC, OPIc, HSK, TEPS, TOEFL",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 3000
+      },
+      {
+       "spend": 500000,
+       "cap": 6000
+      },
+      {
+       "spend": 700000,
+       "cap": 9000
+      }
+     ],
+     "shared": "통합 월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      }
+     ],
+     "perPaymentCap": 1000,
+     "conditions": [
+      "고속·시외·공항버스, 공항철도 직통 제외",
+      "통신은 본 카드 자동납부만(인터넷·집전화 결합상품 제외)",
+      "해외는 Mastercard 브랜드만(국내전용 불가)",
+      "해외·어학시험이 겹치면 어학시험으로 적용",
+      "해외 캐시백은 결제일에 일괄 입금"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "file": "우리카드 상품 페이지 cdPrdCd=500054 혜택 탭 (2026-12-11 확인, 준법 심의필 2026-C01345)",
+     "docDate": "2026-05-04"
+    }
+   ],
+   "unverified": [
+    "spendExclusions는 이전 정리본 값(이용안내 탭 미확인)",
+    "영역별 한도 표는 이미지라 70만원 구간 LIFE 9천원은 화면 일부로 읽음"
+   ]
+  }
+ ]
+}
