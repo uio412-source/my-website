@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-11 16:11 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-11 16:20 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-11 16:11 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#884](https://github.com/uio412-source/my-website/pull/884) | 기타 | 크리스플라이어 마일 18원으로 계산 | 2026-12-11 16:13 | 9파일 · data/ 2 · docs/ 2 · tools/data 2 외 3곳 | 머지 |
 | [#883](https://github.com/uio412-source/my-website/pull/883) | 기타 | 마일리지 택1 카드를 스카이패스 기준으로 계산 | 2026-12-11 16:08 | 7파일 · data/ 2 · docs/ 2 · tools/data 2 외 1곳 | 머지 |
 | [#882](https://github.com/uio412-source/my-website/pull/882) | 기타 | 카드 계산기: 스카이패스 1마일 20원·아시아나 15원으로 마일리지 카드 계산 | 2026-12-11 15:59 | 8파일 · data/ 2 · docs/ 2 · tools/data 2 외 2곳 | 머지 |
 | [#881](https://github.com/uio412-source/my-website/pull/881) | 기타 | 카드 DB: 전월실적 정리 45장·정리본 없던 46장 추가·통합 한도 26장 재정리 | 2026-12-11 15:17 | 45파일 · data/inbox/card-terms 36 · paymorevent/ … | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-11 16:11 KST · `python tools/data/agent_sync.py` · 기�
 | [#855](https://github.com/uio412-source/my-website/pull/855) | Claude | fix(calc): 손 검수 건당 한도(transactionCap)를 계산기 단건 결제에 적용 | 2026-12-11 12:52 | 2파일 · paymorevent/ 2 | 머지 |
 | [#857](https://github.com/uio412-source/my-website/pull/857) | 기타 | card-terms: 상품안내장 기반 정밀 DB 123장 + 정밀 칸 스키마 | 2026-12-11 12:50 | 20파일 · data/inbox/card-terms 13 · data/ 2 · doc… | 머지 |
 | [#867](https://github.com/uio412-source/my-website/pull/867) | Claude | fix(cards): BLISS Point·가온 Biz·EVerywhere 영역·통합 한도 반영 | 2026-12-11 12:38 | 1파일 · paymorevent/ 1 | 닫힘 |
-| [#866](https://github.com/uio412-source/my-website/pull/866) | Claude | fix(cards): 우리 국민행복S2·NU Biz, IBK K-패스(체크) 실적·통합 한도 반영 | 2026-12-11 12:34 | 1파일 · paymorevent/ 1 | 닫힘 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -110,7 +110,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | Claude | `data/agent-notes/claude.json` | #876 fix(cards): 피킹률 정정 묶음 4 — 브라우저 원문… | 2026-12-11 13:59 | 37건 |
 | Pickle | `data/agent-notes/pickle.json` | #845 chore(agent): Pickle 호텔 도메인·신년 패키… | 2026-12-11 07:39 | 216건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
-| 기타 | **없음 — 만들어 주세요** | #883 마일리지 택1 카드를 스카이패스 기준으로 계산 | 2026-12-11 16:08 | 0건 |
+| 기타 | **없음 — 만들어 주세요** | #884 크리스플라이어 마일 18원으로 계산 | 2026-12-11 16:13 | 0건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
