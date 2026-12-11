@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-11 16:20 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-11 16:33 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-11 16:20 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#885](https://github.com/uio412-source/my-website/pull/885) | 기타 | 마일리지 적립 결제는 상품설명서대로 전월실적에 포함 | 2026-12-11 16:21 | 9파일 · docs/ 3 · data/ 2 · tools/data 2 외 2곳 | 머지 |
 | [#884](https://github.com/uio412-source/my-website/pull/884) | 기타 | 크리스플라이어 마일 18원으로 계산 | 2026-12-11 16:13 | 9파일 · data/ 2 · docs/ 2 · tools/data 2 외 3곳 | 머지 |
 | [#883](https://github.com/uio412-source/my-website/pull/883) | 기타 | 마일리지 택1 카드를 스카이패스 기준으로 계산 | 2026-12-11 16:08 | 7파일 · data/ 2 · docs/ 2 · tools/data 2 외 1곳 | 머지 |
 | [#882](https://github.com/uio412-source/my-website/pull/882) | 기타 | 카드 계산기: 스카이패스 1마일 20원·아시아나 15원으로 마일리지 카드 계산 | 2026-12-11 15:59 | 8파일 · data/ 2 · docs/ 2 · tools/data 2 외 2곳 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-11 16:20 KST · `python tools/data/agent_sync.py` · 기�
 | [#858](https://github.com/uio412-source/my-website/pull/858) | Claude | fix(cards): K-패스 → 모두의카드 이름 13장 갱신 + 쇼핑앤조이 표기 정정 | 2026-12-11 12:52 | 8파일 · paymorevent/ 5 · tools/data 2 · docs/ 1 | 머지 |
 | [#855](https://github.com/uio412-source/my-website/pull/855) | Claude | fix(calc): 손 검수 건당 한도(transactionCap)를 계산기 단건 결제에 적용 | 2026-12-11 12:52 | 2파일 · paymorevent/ 2 | 머지 |
 | [#857](https://github.com/uio412-source/my-website/pull/857) | 기타 | card-terms: 상품안내장 기반 정밀 DB 123장 + 정밀 칸 스키마 | 2026-12-11 12:50 | 20파일 · data/inbox/card-terms 13 · data/ 2 · doc… | 머지 |
-| [#867](https://github.com/uio412-source/my-website/pull/867) | Claude | fix(cards): BLISS Point·가온 Biz·EVerywhere 영역·통합 한도 반영 | 2026-12-11 12:38 | 1파일 · paymorevent/ 1 | 닫힘 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -107,16 +107,16 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | - | - | 0건 |
-| Claude | `data/agent-notes/claude.json` | #876 fix(cards): 피킹률 정정 묶음 4 — 브라우저 원문… | 2026-12-11 13:59 | 37건 |
-| Pickle | `data/agent-notes/pickle.json` | #845 chore(agent): Pickle 호텔 도메인·신년 패키… | 2026-12-11 07:39 | 216건 |
+| Claude | `data/agent-notes/claude.json` | #876 fix(cards): 피킹률 정정 묶음 4 — 브라우저 원문… | 2026-12-11 13:59 | 36건 |
+| Pickle | `data/agent-notes/pickle.json` | - | - | 216건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
-| 기타 | **없음 — 만들어 주세요** | #884 크리스플라이어 마일 18원으로 계산 | 2026-12-11 16:13 | 0건 |
+| 기타 | **없음 — 만들어 주세요** | #885 마일리지 적립 결제는 상품설명서대로 전월실적에 포함 | 2026-12-11 16:21 | 0건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 278건
+### 다시 볼 것 (open) — 277건
 
 - **2026-12-11 · Claude · **
 - **2026-12-11 · Claude · **
@@ -504,9 +504,6 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
   - 재시도: 카드 DB 이름을 바꾸거나 card-products changed로 올린 뒤 같은 페이지에서 옮기기
 - **- · Claude · hana-17767 JADE First · hana-17307 건설올패스 MULTI Any 체크 · hana-16736 국민연금증 1Q 체크 · hana-16351 등유나눔 1Q 체크 · hana-16145 금쪽이 Young Hana+ 체크 · hana-15005 HoYoverse 체크 · hana-13824 MULTI Any 체크 · hana-12954 부산 동백전 체크 · hana-12796 국민행복 체크 · hana-11459 VIVA+ Allpoint 체크 · hana-11306 L.PAY 체크 · hana-10539 리틀프렌즈 체크 · hana-10223 길한통 체크 · hana-9049 VIVA+ 체크 · hana-2635 해피포인트 체크 · hana-2622 CJ ONE 체크**
   - 사유: 심의필·준법심의 모두 2019~2024년(올해·작년 규칙 밖)
-  - 재시도: 새 판이 올라오면 같은 페이지에서
-- **- · Claude · hana-17768 JADE First Centum · hana-17766 JADE Prime · hana-19217 JADE Prime 골드클럽 · hana-18242 카카오페이 트래블로그 체크 · hana-17668 토스하나 2.0 · hana-10764 CLUB1 200**
-  - 사유: 심의필·준법심의 모두 2022~2024년(올해·작년 규칙 밖)
   - 재시도: 새 판이 올라오면 같은 페이지에서
 - **- · Claude · hana-kiwoom 키움증권 하나카드**
   - 사유: 대기열 주소가 키움증권 이벤트 페이지(evt.kiwoom.com)라 하나카드 공식 상세(CD_PD_SEQ)를 못 찾음
