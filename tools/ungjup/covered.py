@@ -43,6 +43,10 @@ GROUPS = [
         ("JEPI", "JPMorgan Equity Premium Income ETF", "JEPI", False),
         ("SPYI", "NEOS S&P 500 High Income ETF", "SPYI", False),
     ]},
+    {"id": "gold", "name": "골드", "asset": "gld", "unit": "$", "items": [
+        ("GLD", "SPDR Gold Shares", "GLD", True),
+        ("GLDI", "UBS ETRACS Gold Shares Covered Call ETN", "GLDI", False),
+    ]},
 ]
 
 

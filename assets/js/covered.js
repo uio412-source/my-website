@@ -16,10 +16,23 @@
   ];
   const COLORS = ["--chart-price", "--chart-uj", "--cat-3", "--cat-4", "--cat-5"];
   const RATE = 0.03; // '줍줍구간 배당 재매수'에서 분배금을 모아 두는 현금 금리(연)
+  const hasCarousel = !!$("uj-carousel");
+  const hashGroup = () => {
+    const m = /^#cc\/([a-z0-9_-]+)$/i.exec(location.hash);
+    return m ? m[1].toLowerCase() : null;
+  };
+  const syncHash = (g) => {
+    if (hasCarousel || !g) return;
+    try { history.replaceState(null, "", "#cc/" + g.id); } catch (e) {}
+  };
+  const emitAsset = (g) => {
+    if (!g?.asset) return;
+    document.dispatchEvent(new CustomEvent("cc:asset", { detail: { group: g.id, asset: g.asset } }));
+  };
   const KEY = "mrstocks.cc";
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
-  const state = { data: null, group: saved.group || null, period: saved.period || "1y", follow: !saved.group, asset: null, dip: !!saved.dip };
+  const state = { data: null, group: saved.group || null, period: saved.period || "1y", follow: hasCarousel && !saved.group, asset: null, dip: !!saved.dip };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ group: state.follow ? null : state.group, period: state.period, dip: state.dip })); } catch (e) {} };
 
   const pct = (v, d = 1) => (v == null ? "–" : (v > 0.00005 ? "+" : v < -0.00005 ? "−" : "") + Math.abs(v * 100).toFixed(d) + "%");
@@ -132,8 +145,9 @@
 
   // ---------- 그리기 ----------
   function renderGroups() {
+    const cur = group().id;
     $("cc-group").innerHTML = state.data.groups.map((g) =>
-      `<button data-g="${g.id}" class="${g.id === group().id ? "on" : ""}">${g.name}</button>`).join("");
+      `<button data-g="${g.id}" class="${g.id === cur ? "on" : ""}" aria-pressed="${g.id === cur}">${g.name}</button>`).join("");
   }
 
   function renderPeriods(g, cur) {
@@ -296,10 +310,13 @@
     const b = e.target.closest("button");
     if (!b) return;
     state.group = b.dataset.g;
-    state.follow = state.data.groups.find((g) => g.asset === state.asset)?.id === state.group;
+    state.follow = hasCarousel && state.data.groups.find((g) => g.asset === state.asset)?.id === state.group;
     save();
     leave();
     render();
+    const g = group();
+    syncHash(g);
+    emitAsset(g);
   });
   const pickPeriod = (e) => {
     const b = e.target.closest("button[data-p]");
@@ -324,6 +341,19 @@
   chart.addEventListener("pointerdown", (e) => hover(e.clientX));
   chart.addEventListener("pointerleave", leave);
 
+  // URL 해시(#cc/gold 등) 변경 시 그룹과 아래 참고자료 함께 전환
+  window.addEventListener("hashchange", () => {
+    if (!state.data) return;
+    const hg = hashGroup();
+    if (!hg || !state.data.groups.some((g) => g.id === hg) || hg === state.group) return;
+    state.group = hg;
+    state.follow = false;
+    save();
+    leave();
+    render();
+    emitAsset(group());
+  });
+
   // 위 지수 카드를 바꾸면 같은 지수 묶음으로 (직접 다른 묶음을 고른 뒤에는 따라가지 않음)
   window.addEventListener("ujasset", (e) => {
     state.asset = e.detail.id;
@@ -340,13 +370,19 @@
     if (!data?.groups?.length) throw new Error("커버드콜 데이터 없음");
     state.data = data;
     const ids = data.groups.map((g) => g.id);
-    if (state.follow || !ids.includes(state.group)) {
-      const asset = state.asset || location.hash.slice(1);
+    const hg = hashGroup();
+    if (hg && ids.includes(hg)) {
+      state.group = hg;
+      state.follow = false;
+    } else if (state.follow || !ids.includes(state.group)) {
+      const raw = state.asset || location.hash.slice(1);
+      const asset = raw === "ndx" ? "qqq" : raw;
       state.group = data.groups.find((g) => g.asset === asset)?.id || ids[0];
     }
     root.hidden = false;
     if ($("cc-table-card")) $("cc-table-card").hidden = false;
     render();
+    if (!hasCarousel) emitAsset(group());
   }
   load().catch(() => {
     root.hidden = false;

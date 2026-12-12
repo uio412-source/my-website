@@ -6,7 +6,34 @@
 
   // 새로고침 버튼(main.js)을 누른 뒤에는 캐시를 건너뛰고 받음
   const getData = (file) => window.MS.getJSON(DATA + file + "?schema=2");
-  const state = { assets: [], cache: {}, cur: null, range: 1, interval: "d", log: false, view: null, crashBase: "trough" };
+  const isInsights = !!$("cc");
+  const CC_HASH_ASSET = { k200: "ks200", ndx: "qqq", spx: "spy", gold: "gld" };
+  const state = { assets: [], allIds: new Set(), cache: {}, cur: null, loadingId: null, pendingAsset: null, range: 1, interval: "d", log: false, view: null, crashBase: "trough" };
+
+  // covered.js(인사이트)에서 보내는 자산 id를 현재 index.json 기준으로 해석한다.
+  // 배포본엔 qqq가 있고(ndx·qld 제외), 로컬 스냅샷엔 qqq 없이 ndx.json만 있어 둘 다 호환.
+  function resolveAsset(id) {
+    if (!id) return null;
+    if (state.assets.some((a) => a.id === id)) return id;
+    if (id === "ndx" && state.assets.some((a) => a.id === "qqq")) return "qqq";
+    if ((id === "qqq" || id === "ndx") && state.allIds.has("ndx")) return "ndx";
+    return null;
+  }
+
+  function requestedFromPage() {
+    const h = location.hash.slice(1);
+    const ccM = /^cc\/([a-z0-9_-]+)$/i.exec(h);
+    if (ccM) return CC_HASH_ASSET[ccM[1].toLowerCase()] || ccM[1].toLowerCase();
+    if (h) return h;
+    if (isInsights) {
+      try {
+        const saved = JSON.parse(localStorage.getItem("mrstocks.cc") || "{}");
+        if (saved.group && CC_HASH_ASSET[saved.group]) return CC_HASH_ASSET[saved.group];
+      } catch (e) {}
+      return CC_HASH_ASSET.k200;
+    }
+    return null;
+  }
 
   const ZONE_LABEL = ["평상시", "관심 (옅은 음영)", "줍줍 구간 (진한 음영)"];
   const ZONE_SHORT = ["평상시", "관심", "줍줍"];
@@ -100,24 +127,36 @@
     select(state.assets[(i + dir + n) % n].id, true);
   };
 
-  async function select(id, scrollCard) {
+  async function select(id, scrollCard, opts = {}) {
     state.cur = id;
     document.querySelectorAll(".uj-card").forEach((c) => {
       const on = c.dataset.id === id;
       c.setAttribute("aria-selected", on);
       if (on && scrollCard) {
         const box = $("uj-carousel");
-    if (!box) return;
+        if (!box) return;
         // 카드로 자동 이동할 때는 스크롤로 종목을 다시 선택하지 않는다.
         delete box.dataset.userScroll;
         box.scrollTo({ left: c.offsetLeft - box.offsetLeft - 2, behavior: "smooth" });
       }
     });
-    try { history.replaceState(null, "", "#" + id); } catch (e) {}
-    // 아래 '커버드콜 vs 본주'(covered.js)가 같은 지수 묶음을 따라 열도록 알림
-    window.dispatchEvent(new CustomEvent("ujasset", { detail: { id } }));
+    if (!isInsights && !opts.keepHash) {
+      try { history.replaceState(null, "", "#" + id); } catch (e) {}
+    }
+    if (!opts.silent) {
+      // 아래 '커버드콜 vs 본주'(covered.js)가 같은 지수 묶음을 따라 열도록 알림
+      window.dispatchEvent(new CustomEvent("ujasset", { detail: { id } }));
+    }
     if (!state.cache[id]) {
-      state.cache[id] = await getData(id + ".json");
+      state.loadingId = id;
+      try {
+        state.cache[id] = await getData(id + ".json");
+      } catch {
+        if (state.loadingId === id) state.loadingId = null;
+        if (state.cur === id) renderRefEmpty();
+        return;
+      }
+      if (state.loadingId === id) state.loadingId = null;
     }
     if (state.cur !== id) return;
     renderRef();
@@ -137,7 +176,11 @@
   function renderSpectrum() {
     const box = $("ref-spec");
     if (!box) return;
-    const list = state.assets.filter((a) => a.last.lv != null).sort((a, b) => a.last.lv - b.last.lv);
+    const list = state.assets.filter((a) => a.last?.lv != null).sort((a, b) => a.last.lv - b.last.lv);
+    if (!list.length) {
+      box.innerHTML = '<p class="crash-empty">표시할 지수 위치 데이터가 없어요.</p>';
+      return;
+    }
     box.innerHTML = `
       <div class="spec-pins"></div>
       <div class="spec-track"></div>
@@ -176,26 +219,44 @@
     });
   }
 
+  function renderRefEmpty() {
+    if (!$("ref-spec") && !$("ref-bands") && !$("crash")) return;
+    if ($("ref-asset")) $("ref-asset").textContent = "선택 자산";
+    if ($("ref-bands")) $("ref-bands").innerHTML = '<p class="crash-empty">이 자산의 LV 구간별 성과 데이터가 없어요.</p>';
+    if ($("crash-asset")) $("crash-asset").textContent = "선택 자산";
+    if ($("crash")) $("crash").innerHTML = '<p class="crash-empty">이 자산의 하락장 데이터가 없어요.</p>';
+    if ($("crash-note")) $("crash-note").textContent = "";
+    renderSpectrum();
+  }
+
   // 2) 선택한 지수의 구간별 1년 뒤 성과 카드
   function renderRef() {
     if (!$("ref-spec") && !$("ref-bands") && !$("crash")) return;
-    const { meta } = state.cache[state.cur];
-    $("ref-asset").textContent = meta.name;
-    const now = meta.last.lv;
-    const rows = meta.stats.by_level;
-    $("ref-bands").innerHTML = BANDS.map((b, k) => {
-      const r = rows[k] || {};
-      const up = r.fwd1y_up != null ? Math.round(r.fwd1y_up * 100) : null;
-      const here = now != null && now >= b.lo && now < b.hi;
-      return `<div class="band-card ${b.cls}${here ? " here" : ""}">
-        <div class="band-top"><span class="band-name">${b.name}</span>${here ? '<span class="band-here">지금 여기</span>' : ""}</div>
-        <div class="band-range">LV ${b.lo}~${Math.min(b.hi, 1000)}</div>
-        <div class="band-big">${up != null ? up + "<small>%</small>" : "-"}</div>
-        <div class="band-k">1년 뒤 오른 확률</div>
-        <div class="band-bar"><i style="width:${up ?? 0}%"></i></div>
-        <div class="band-foot"><span>중앙 수익률 <b class="${(r.fwd1y_median ?? 0) >= 0 ? "up" : "down"}">${r.fwd1y_median != null ? pct(r.fwd1y_median, 0) : "-"}</b></span><span>${r.days ? r.days.toLocaleString() + "일" : ""}</span></div>
-      </div>`;
-    }).join("");
+    const pack = state.cache[state.cur];
+    if (!pack || !pack.meta) { renderRefEmpty(); return; }
+    const { meta } = pack;
+    if ($("ref-asset")) $("ref-asset").textContent = meta.name || "";
+    const now = meta.last?.lv;
+    const rows = meta.stats?.by_level;
+    if ($("ref-bands")) {
+      if (!Array.isArray(rows) || !rows.length) {
+        $("ref-bands").innerHTML = '<p class="crash-empty">이 자산의 LV 구간별 성과 데이터가 없어요.</p>';
+      } else {
+        $("ref-bands").innerHTML = BANDS.map((b, k) => {
+          const r = rows[k] || {};
+          const up = r.fwd1y_up != null ? Math.round(r.fwd1y_up * 100) : null;
+          const here = now != null && now >= b.lo && now < b.hi;
+          return `<div class="band-card ${b.cls}${here ? " here" : ""}">
+            <div class="band-top"><span class="band-name">${b.name}</span>${here ? '<span class="band-here">지금 여기</span>' : ""}</div>
+            <div class="band-range">LV ${b.lo}~${Math.min(b.hi, 1000)}</div>
+            <div class="band-big">${up != null ? up + "<small>%</small>" : "-"}</div>
+            <div class="band-k">1년 뒤 오른 확률</div>
+            <div class="band-bar"><i style="width:${up ?? 0}%"></i></div>
+            <div class="band-foot"><span>중앙 수익률 <b class="${(r.fwd1y_median ?? 0) >= 0 ? "up" : "down"}">${r.fwd1y_median != null ? pct(r.fwd1y_median, 0) : "-"}</b></span><span>${r.days ? r.days.toLocaleString() + "일" : ""}</span></div>
+          </div>`;
+        }).join("");
+      }
+    }
     renderSpectrum();
     renderCrash();
   }
@@ -292,12 +353,17 @@
     const { meta } = pack;
     const box = $("crash");
     if (!box) return;
+    if ($("crash-asset")) $("crash-asset").textContent = meta?.name || "";
+    if (!pack.rows?.d?.length || !pack.rows?.c?.length) {
+      box.innerHTML = `<p class="crash-empty">이 자산은 데이터 기간 안에 표시할 사건이 없어요.</p>`;
+      if ($("crash-note")) $("crash-note").textContent = "";
+      return;
+    }
     const now = pack.now !== undefined ? pack.now : (pack.now = nowDrop(pack.rows, meta.id === "btc" ? 365 : 252));
     const st = pack.crash || (pack.crash = crashStats(pack.rows, now));
     const fromNow = state.crashBase === "now";
     const key = fromNow ? "now_f" : "trough_f";
     const curD = now ? Math.abs(now.dd) : null;
-    $("crash-asset").textContent = meta.name;
 
     const items = st.list.map((e) => ({ ...e, x: Math.abs(e.dd) }));
     if (curD != null) items.push({ now: true, x: curD });
@@ -710,9 +776,25 @@
   let rt;
   new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(draw, 80); }).observe(wrap);
   }
-  window.addEventListener("themechange", () => { renderCards(); if (state.cur) select(state.cur, false); });
+  window.addEventListener("themechange", () => { renderCards(); if (state.cur) select(state.cur, false, { keepHash: isInsights, silent: isInsights }); });
   let sw;
   window.addEventListener("resize", () => { clearTimeout(sw); sw = setTimeout(() => { if (state.cur && state.cache[state.cur]) { renderSpectrum(); renderCrash(); } }, 120); });
+
+  // 인사이트(covered.js) 상단 지수 탭 변경 시 아래 참고자료도 같은 자산으로 전환
+  document.addEventListener("cc:asset", (e) => {
+    const raw = e.detail?.asset;
+    if (!raw) return;
+    state.pendingAsset = raw;
+    if (!state.assets.length && !state.allIds.size) return;
+    const id = resolveAsset(raw);
+    if (!id) {
+      state.cur = raw;
+      renderRefEmpty();
+      return;
+    }
+    if (id === state.cur && (state.cache[id] || state.loadingId === id)) return;
+    select(id, false, { keepHash: true, silent: true });
+  });
 
   // 키보드: 좌우 화살표로 자산 이동
   if ($("uj-carousel")) $("uj-carousel").addEventListener("keydown", (e) => {
@@ -740,16 +822,21 @@
     const idx = await freshIndex();
     renderUpdated(idx.updated);
     // 이전 배포 데이터가 캐시에 남아 있더라도 교체된 종목은 표시하지 않는다.
+    const allIds = new Set(idx.assets.map((asset) => asset.id));
     const assets = idx.assets.filter((asset) => asset.id !== "ndx" && asset.id !== "qld");
     if (!assets.length) throw new Error("차트 데이터 없음");
-    const requested = state.cur || location.hash.slice(1);
-    const preferred = requested === "ndx" ? "qqq" : requested;
-    const id = assets.find((asset) => asset.id === preferred)?.id ?? assets[0].id;
 
+    state.allIds = allIds;
     state.assets = assets;
     state.cache = {};
+    state.loadingId = null;
+
+    const requested = state.pendingAsset || state.cur || requestedFromPage();
+    state.pendingAsset = null;
+    const id = resolveAsset(requested) ?? assets[0].id;
+
     renderCards();
-    await select(id, scrollCard);
+    await select(id, scrollCard, { keepHash: isInsights, silent: isInsights });
     if ($("uj-error")) $("uj-error").hidden = true;
   }
 
