@@ -18,7 +18,7 @@
   <meta property="og:url" content="https://uio412-source.github.io/my-website/insights.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/css/style.css?v=4">
-  <link rel="stylesheet" href="assets/css/ungjup.css?v=6">
+  <link rel="stylesheet" href="assets/css/ungjup.css?v=7">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="stocks-insights">
@@ -51,7 +51,7 @@
       <section class="oson-card" id="oson-live" aria-labelledby="oson-heading">
         <div class="oson-head">
           <h2 id="oson-heading">오선의 미국 증시 오늘의 요약</h2>
-          <span class="oson-meta" id="oson-meta">월~토 오전 10시 자동 갱신</span>
+          <span class="oson-meta" id="oson-meta"></span>
         </div>
         <div class="oson-frame"><iframe id="oson-iframe" title="오선의 미국 증시 오늘의 요약" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
         <p class="oson-title" id="oson-title"></p>
@@ -128,6 +128,8 @@
     fetch("data/ungjup/oson_live.json?v=" + Date.now()).then((r) => r.json()).then((d) => {
       const items = (d && d.items) || [];
       if (!items.length) return;
+      const m = document.getElementById("oson-meta");
+      if (m && items[0].date) m.textContent = items[0].date.slice(5).replace("-", ".") + " 영상까지";
       l.innerHTML = items.map((v, i) => `<button type="button" class="${i === 0 ? "on" : ""}">${(v.date || "").slice(5)}</button>`).join("");
       l.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => pick(items, i)));
       pick(items, 0);

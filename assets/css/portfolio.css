@@ -246,6 +246,10 @@
   .wl-tabs { flex: 1 1 100%; overflow: visible; gap: 4px; }
   .wl-tabs button { flex: 1 1 0; min-width: 0; padding: 6px 4px; font-size: .78rem; white-space: nowrap; }
   .wl-tabs button span { margin-left: 3px; }
+  /* 호텔 프로그램 칩은 6개라 한 줄에 눌러 담으면 글자가 겹친다: 옆으로 넘기기 */
+  .wl-tabs.hx-programs { overflow-x: auto; scrollbar-width: none; }
+  .wl-tabs.hx-programs::-webkit-scrollbar { display: none; }
+  .wl-tabs.hx-programs button { flex: 0 0 auto; padding: 6px 10px; }
   .wl-sort { margin-left: auto; }
   .wl-sort select { font-size: .78rem; padding: 6px 26px 6px 10px; }
   .wl-sort::after { right: 10px; }
@@ -287,7 +291,7 @@
 @media (hover: hover) { .cm-toggle[aria-checked="false"]:hover { border-color: var(--chart-uj); color: var(--chart-uj); } }
 
 /* 차트모드에서는 목록·등락 분포·뉴스를 접는다 */
-body.cm-on { height: 100svh; overflow: hidden; padding-bottom: 0; } body.cm-on .wl-breadth, body.cm-on .wl-layout, body.cm-on .wl-sub { display: none; }
+body.cm-on .wl-breadth, body.cm-on .wl-layout, body.cm-on .wl-sub { display: none; }
 
 .cm { margin-top: 2px; padding: 0 0 12px; }
 .cm-card { border: 1px solid var(--color-border); border-radius: 18px; background: var(--color-bg); overflow: hidden; }
@@ -379,14 +383,14 @@ body.cm-on { height: 100svh; overflow: hidden; padding-bottom: 0; } body.cm-on .
 .cm-opts .cm-op-none { font-size: .76rem; color: var(--color-muted); padding: 6px 8px; }
 @media (max-width: 720px) {
   body.cm-on .wl { padding-top: 6px; padding-bottom: 0; } body.cm-on .cm { padding-bottom: 0; }
-body.cm-on .wl-head { margin-bottom: 8px; row-gap: 6px; }
-body.cm-on .wl-head h1 { font-size: 1.15rem; }
-body.cm-on .cm-head { padding: 8px 10px 6px; }
-body.cm-on .cm-row2 { margin-top: 3px; }
-body.cm-on .cm-meter { margin-top: 5px; height: 6px; }
-.cm-plot { height: clamp(175px, calc(100svh - 385px), 255px); }
-.cm-foot { padding: 6px 10px 8px; gap: 5px 8px; }
-.cm-seg button { padding: 5px 9px; font-size: .72rem; }
+  body.cm-on .wl-head { margin-bottom: 8px; row-gap: 6px; }
+  body.cm-on .wl-head h1 { font-size: 1.15rem; }
+  body.cm-on .cm-head { padding: 8px 10px 6px; }
+  body.cm-on .cm-row2 { margin-top: 3px; }
+  body.cm-on .cm-meter { margin-top: 5px; height: 6px; }
+  .cm-plot { height: clamp(175px, calc(100svh - 385px), 255px); }
+  .cm-foot { padding: 6px 10px 8px; gap: 5px 8px; }
+  .cm-seg button { padding: 5px 9px; font-size: .72rem; }
 }
 @media (max-width: 560px) {
   .wl-head { flex-wrap: wrap; row-gap: 10px; }
