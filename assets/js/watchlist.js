@@ -27,6 +27,52 @@
   };
   const priceText = (symbol, v) => (isKorean(symbol) ? fmt.KRW.format(v) + "원" : "$" + fmt.USD.format(v));
   const dirOf = (v) => (v > 0 ? "up" : v < 0 ? "down" : "flat");
+  // 등락률: 색과 함께 ▲▼ 기호 (색약·다크 모드에서도 구분), 화면 읽기에는 '상승/하락/보합'
+  const chgText = (v, f = fmt.pct) => {
+    if (!Number.isFinite(v)) return "—";
+    const mark = v > 0 ? "▲" : v < 0 ? "▼" : "";
+    const word = v > 0 ? "상승" : v < 0 ? "하락" : "보합";
+    return `<span class="sr-only">${word} </span><span aria-hidden="true">${mark}</span>${f.format(Math.abs(v)).replace(/^\+/, "")}`;
+  };
+  // 데이터 파일의 updated("2026-12-12 06:41 UTC") → Date
+  const updatedAt = (s) => {
+    const t = new Date(String(s || "").replace(" UTC", "Z").replace(" ", "T"));
+    return Number.isFinite(t.getTime()) ? t : null;
+  };
+  // 한국 시간으로 '오늘 오전 6:41' 또는 '12월 11일 오후 4:41'
+  const whenText = (t) => {
+    const kst = (d) => d.toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul" });
+    const time = t.toLocaleTimeString("ko-KR", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Seoul" });
+    return (kst(t) === kst(new Date()) ? "오늘" : t.toLocaleDateString("ko-KR", { month: "long", day: "numeric", timeZone: "Asia/Seoul" })) + " " + time;
+  };
+  // 같은 기사를 언론사만 바꿔 실은 경우를 묶음: 머리표·괄호·끝의 코너명을 떼고 두 글자씩 겹치는 비율로 판단
+  const newsKey = (t) => String(t || "")
+    .replace(/^\s*(\[[^\]]{1,12}\]|【[^】]{1,12}】)\s*/g, "")
+    .replace(/\s*[｜|]\s*[^｜|]{1,30}$/, "")
+    .replace(/\s*外\s*$/, "")
+    .replace(/[^0-9A-Za-z가-힣]/g, "")
+    .toLowerCase();
+  const bigrams = (k) => { const out = new Set(); for (let i = 0; i < k.length - 1; i++) out.add(k.slice(i, i + 2)); return out; };
+  const sameStory = (a, b) => {
+    if (!a.key || !b.key) return false;
+    if (a.key === b.key) return true;
+    const [short, long] = a.key.length < b.key.length ? [a.key, b.key] : [b.key, a.key];
+    if (short.length >= 12 && long.includes(short)) return true;
+    let hit = 0;
+    for (const g of a.grams) if (b.grams.has(g)) hit++;
+    return hit / (a.grams.size + b.grams.size - hit) >= 0.5;
+  };
+  // 최신순 기사 목록 → 이야기마다 첫 기사 하나 + 다른 언론사 수(more)
+  const dedupeNews = (list) => {
+    const kept = [];
+    for (const n of list) {
+      const twin = kept.find((k) => sameStory(k, n));
+      if (twin) { if (n.source !== twin.source && !twin.others.includes(n.source)) twin.others.push(n.source); continue; }
+      kept.push({ ...n, others: [] });
+    }
+    return kept;
+  };
+  const moreText = (n) => (n.others?.length ? ` · 다른 매체 ${n.others.length}곳` : "");
   const ago = (iso) => {
     const t = new Date(iso);
     if (!Number.isFinite(t.getTime())) return "";
@@ -61,7 +107,7 @@
   const initial = (Array.isArray(previous) ? previous : []).flatMap((item) =>
     item?.symbol && item?.name ? [{ symbol: item.symbol, name: item.name }] : []);
   let list = readList(KEY, { added: initial, hidden: [] });
-  let groups = [], quotes = {}, news = new Map(), allNews = [], sort = "default", filter = "all", pendingSymbols, openSymbol = null;
+  let groups = [], quotes = {}, news = new Map(), allNews = [], updated = null, sort = "default", filter = "all", pendingSymbols, openSymbol = null;
 
   function saveList(next) {
     try { localStorage.setItem(KEY, JSON.stringify(next)); }
@@ -83,6 +129,7 @@
       getJSON("ungjup/news").catch(() => ({ items: [] })),
     ]);
     groups = base.groups;
+    updated = [levels.updated, charts.updated].map(updatedAt).filter(Boolean).sort((a, b) => b - a)[0] || null;
     quotes = { ...levels.items };
     for (const { symbol, last } of charts.assets) {
       const existing = quotes[symbol];
@@ -95,12 +142,16 @@
     for (const item of headlines.items) {
       if (!item.symbol || !/^https:\/\//.test(item.link || "")) continue;
       const src = sourceName(item.source);
-      const n = { ...item, source: src, title: cleanTitle(item.title, src) };
-      if (!news.has(item.symbol)) news.set(item.symbol, []);
-      news.get(item.symbol).push(n);
-      allNews.push(n);
+      const t = cleanTitle(item.title, src);
+      const key = newsKey(t);
+      allNews.push({ ...item, source: src, title: t, key, grams: bigrams(key) });
     }
     allNews.sort((a, b) => (b.time || "").localeCompare(a.time || ""));
+    for (const n of allNews) {
+      if (!news.has(n.symbol)) news.set(n.symbol, []);
+      news.get(n.symbol).push(n);
+    }
+    for (const [symbol, list] of news) news.set(symbol, dedupeNews(list));
     render();
     if (openSymbol && $("detail-dlg").open) renderDetail(openSymbol);
   }
@@ -130,7 +181,7 @@
       ? `<span class="lv-chip ${b.cls}${q.zone === 2 ? " zone" : ""}" title="줍줍LV ${lv} · ${b.name}${q.short ? " (추정)" : ""}">${q.zone === 2 ? "줍줍 " : ""}LV ${lv}</span>`
       : "";
     const price = Number.isFinite(q?.close)
-      ? `<b class="px">${priceText(item.symbol, q.close)}</b><em class="chg ${dirOf(chg)}">${Number.isFinite(chg) ? fmt.pct.format(chg) : "—"}</em>`
+      ? `<b class="px">${priceText(item.symbol, q.close)}</b><em class="chg ${dirOf(chg)}">${chgText(chg)}</em>`
       : `<b class="px muted">—</b><em class="chg flat">시세 대기</em>`;
     return `<button type="button" class="wl-row" data-symbol="${esc(item.symbol)}" aria-label="${esc(item.name)} 상세 보기">
       ${logo(item)}
@@ -178,7 +229,11 @@
     const when = dates.kr && dates.us && dates.kr !== dates.us
       ? `국내 ${dayText(dates.kr)} · 해외 ${dayText(dates.us)} 종가 기준`
       : dates.kr || dates.us ? `${dayText(dates.kr || dates.us)} 종가 기준` : "";
-    $("wl-sub").textContent = `${all.length}종목` + (when ? ` · ${when}` : "");
+    const upd = updated ? whenText(updated) : "";
+    // 데이터는 하루 두 번(06:40·16:40) 갱신되니 하루 반이 넘게 지났으면 알려 줌
+    const stale = updated && Date.now() - updated > 36 * 36e5;
+    $("wl-sub").innerHTML = esc(`${all.length}종목` + (when ? ` · ${when}` : "")) +
+      (upd ? ` · <span class="wl-upd${stale ? " stale" : ""}"><time datetime="${updated.toISOString()}">${esc(upd)}</time> 갱신${stale ? " · 최신 데이터가 아닐 수 있어요" : ""}</span>` : "");
     renderNews(all);
   }
 
@@ -193,7 +248,7 @@
     box.innerHTML = `
       <div class="br-top">
         <span class="br-k">오늘 관심종목</span>
-        <span class="br-avg ${dirOf(avg)}">평균 ${fmt.pct.format(avg)}</span>
+        <span class="br-avg ${dirOf(avg)}">평균 ${chgText(avg)}</span>
       </div>
       <div class="br-bar" role="img" aria-label="상승 ${up}개, 하락 ${down}개, 보합 ${flat}개">
         ${up ? `<i class="up" style="flex:${up}"></i>` : ""}${flat ? `<i class="flat" style="flex:${flat}"></i>` : ""}${down ? `<i class="down" style="flex:${down}"></i>` : ""}
@@ -201,13 +256,13 @@
       <div class="br-legend"><span class="up">상승 ${up}</span>${flat ? `<span class="flat">보합 ${flat}</span>` : ""}<span class="down">하락 ${down}</span></div>`;
   }
 
-  // ---------- 뉴스 피드 (종목당 최대 2건, 최신순 12건) ----------
+  // ---------- 뉴스 피드 (같은 기사는 한 번, 종목당 최대 2건, 최신순 12건) ----------
   function renderNews(all) {
     const watching = new Map(all.map((i) => [i.symbol, i]));
     const per = new Map();
     const picks = [];
-    for (const n of allNews) {
-      if (!watching.has(n.symbol) || picks.length >= 12) continue;
+    for (const n of dedupeNews(allNews.filter((x) => watching.has(x.symbol)))) {
+      if (picks.length >= 12) break;
       const c = per.get(n.symbol) || 0;
       if (c >= 2) continue;
       per.set(n.symbol, c + 1);
@@ -219,7 +274,7 @@
           return `<a class="news-card" href="${esc(n.link)}" target="_blank" rel="noopener">
             <span class="nc-stock">${logo(it, "sm")}<span>${esc(it.name)}</span></span>
             <span class="nc-title">${esc(n.title)}</span>
-            <span class="nc-meta">${esc(n.source)}${n.source ? " · " : ""}${ago(n.time)}</span>
+            <span class="nc-meta">${esc(n.source)}${n.source ? " · " : ""}${ago(n.time)}${esc(moreText(n))}</span>
           </a>`;
         }).join("")
       : '<p class="wl-empty">최근 7일 동안 모아 둔 기사가 없어요.</p>';
@@ -252,7 +307,7 @@
 
       <div class="dt-price">
         ${Number.isFinite(q?.close)
-          ? `<b>${priceText(symbol, q.close)}</b><em class="chg ${dirOf(chg)}">${Number.isFinite(chg) ? fmt.pct.format(chg) : "—"}</em><span>${date} 종가</span>`
+          ? `<b>${priceText(symbol, q.close)}</b><em class="chg ${dirOf(chg)}">${chgText(chg)}</em><span>${date} 종가</span>`
           : `<b class="muted">시세 준비 중</b><span>다음 데이터 갱신 때 계산돼요</span>`}
       </div>
 
@@ -278,7 +333,7 @@
       <div class="dt-news">
         <div class="wl-sec-head"><h3>뉴스</h3><a href="${esc(newsUrl)}" target="_blank" rel="noopener">더 보기 ↗</a></div>
         ${articles.length
-          ? `<ul>${articles.map((n) => `<li><a href="${esc(n.link)}" target="_blank" rel="noopener"><span class="t">${esc(n.title)}</span><span class="m">${esc(n.source)}${n.source ? " · " : ""}${ago(n.time)}</span></a></li>`).join("")}</ul>`
+          ? `<ul>${articles.map((n) => `<li><a href="${esc(n.link)}" target="_blank" rel="noopener"><span class="t">${esc(n.title)}</span><span class="m">${esc(n.source)}${n.source ? " · " : ""}${ago(n.time)}${esc(moreText(n))}</span></a></li>`).join("")}</ul>`
           : `<p class="wl-empty">최근 7일 동안 모아 둔 기사가 없어요.</p>`}
       </div>
 
