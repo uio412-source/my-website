@@ -16,16 +16,38 @@
 
 로컬 검사: `python tools/data/inbox.py validate` · 대기열 다시 만들기: `python tools/data/queue.py` · 현황판 갱신: `python tools/data/agent_sync.py`
 
+### 처음 온 작업자: 한 번 실행 순서 (이것만 따라 하면 됩니다)
+
+1. **고를 것 확인(9장)** — `data/collect-queue.json`의 `todo` · `data/inbox/**`의 key · 열린 PR · `docs/agent-sync.md` 잠금·실패 로그. 넷 중 하나라도 걸리면 그 항목은 건너뜁니다.
+2. **오늘 할 일(10장 표)** — 매일: 카드사 이벤트 → 상품공시실 → 상품설명서 10종. 토요일: 여행 이벤트 → 브랜드 서비스. 예산(페이지 45·레코드 250·파일 20, 토요일 70·350·30)의 80%를 쓰면 새 출처를 열지 않습니다.
+3. **파일 쓰기** — `data/inbox/<종류>/YYYY-MM-DD-<출처>[-<에이전트>].json` **새 파일만**(2장·각 장 표). 모르는 값은 `null`, 추측 금지, 공식 도메인만.
+4. **검사** — `python3 tools/data/inbox.py validate`가 통과할 때까지 고칩니다. 카드 혜택(`card-terms`)을 넣었으면 `python3 tools/data/picking_audit.py`에서 **0건 유지 항목**(14장 '검수 항목' 표 위 줄)이 늘지 않았는지 봅니다.
+5. **수집 PR** — 브랜치는 에이전트 상관없이 **`ai/chatgpt/data-YYYY-MM-DD[-<에이전트>]`**(9장 표). inbox 새 파일만 담고, **커밋을 다 올린 뒤** PR을 엽니다(12장 양식). 직접 머지하지 않습니다 — 워크플로가 10분 뒤 검사·머지·배포합니다.
+6. **기록 PR(따로)** — `data/agent-notes/<내 파일>.json`에 한 일·실패(`skipped`)를 적고 `python tools/data/agent_sync.py`(gh가 안 되면 `--no-gh`)로 현황판을 갱신해 **`ai/<에이전트>/…` 브랜치의 별도 PR**로 올립니다. 수집 PR에 섞으면 자동 머지가 멈춥니다.
+
+### 최근 바뀐 규칙 (2026-12-01 ~ 12-12, 자세한 건 해당 장)
+
+| 날짜 | 바뀐 것 | 장 |
+|---|---|---|
+| 12-12 | 수집 PR 머지 경로는 워크플로 하나(직접 머지 금지, 기록·문서는 별도 PR) · **모든 에이전트 수집 브랜치는 `ai/chatgpt/data-`로 시작** | 9장 |
+| 12-12 | 카드사 이벤트 `listCheck`(공식 목록 대조: 게시 중·내려감) | 3장 |
+| 12-12 | 결제액을 깎거나 적립하지 않는 우대 혜택(호텔 객실 할인·환율 우대·문화센터)은 계산 제외 | 14장 |
+| 12-11 | `card-terms` 정밀 칸(`perPaymentCap`·`countLimit`·`annualCap`·`vouchers`·`sources` …)과 출처 표시 | 7장 |
+| 12-11 | 건당 한도는 여러 번 받는다고 봄 · 주유 리터당 2,000원 가정 · 마일 원 가치(스카이패스 20·아시아나 15·크리스플라이어 18원) · 적립 단위 표기 변환 | 14장 |
+| 12-11 | 선불카드(핀테크 충전식)는 회사 공식 페이지·보도자료로 `card-terms` 수집(`cardType: prepaid`) | 7장 |
+| 12-02 | Mr. Deal(핫딜·온누리·상품권 일정) 폐지 — 수집하지 않음 | 맨 위 |
+| 12-01 | 정액·입장형·연 1~2회 혜택은 피킹률 제외 · 혜택받은 결제는 전월실적에서 뺌(둘째 달 기준) | 14장 |
+
 ---
 
 ## 1. 종류와 쓰임
 
 | 폴더(`type`) | 내용 | 어디에 쓰이나 |
 |---|---|---|
-| `card-events` | 카드사 이벤트, 신규 발급 캐시백 | Mr. Cards 카드사 이벤트·발급이벤트, Travel 혜택·여행준비 |
+| `card-events` | 카드사 이벤트, 신규 발급 캐시백 | Mr. Cards 카드사 이벤트·발급이벤트·내 혜택, Travel 여행준비 (Travel 카드 혜택 메뉴는 2026-12-06 폐지) |
 | `hotel-events` | 호텔 체인 프로모션 | Mr. Hotels 이벤트, 여행준비 ② |
 | `travel-events` | 항공사·면세점·여행 예약 사이트·공항 **자체** 이벤트 | 여행준비 ①③④ |
-| `brand-services` | 국제브랜드(Visa·Mastercard·AMEX·UnionPay) 등급 서비스 + **카드사 선택 서비스**(호텔 발레·공항 라운지·공항 발레·공항 커피·리무진 등) | Mr. Hotels 발레파킹(서울 호텔 자동 연결), 여행준비 ③⑤, 카드 상세(예정) |
+| `brand-services` | 국제브랜드(Visa·Mastercard·AMEX·UnionPay) 등급 서비스 + **카드사 선택 서비스**(호텔 발레·공항 라운지·공항 발레·공항 커피·리무진 등) | Mr. Hotels 발레파킹(서울 호텔 자동 연결), 여행준비 ③⑤, 카드 상세의 호텔 발레파킹 줄(`hotels/valet.json` 경유) |
 | `card-terms` | **상품설명서** 표준 정리(연회비·실적·제외 항목·혜택 표) | Mr. Cards 카드 상세(전월실적·실적/혜택 제외·혜택 표, 7장 '화면에 쓰이는 조건') |
 | `card-products` | 신상품·단종 알림 | 검토 대기열 |
 
@@ -273,7 +295,7 @@
 | `cards` | 안내문에 적힌 **대상 카드 이름 전부**(카드사 표기 그대로) |
 | `services[].category` | `hotel_valet` 호텔 발레 · `airport_valet` 공항 발레 · `airport_lounge` 공항 라운지 · `airport_coffee` 공항 커피 · `airport_limousine` 리무진·철도 · `airport_fasttrack` 패스트트랙·입국 · `airport_parking` 공항·KTX 주차 · `hotel_benefit` 호텔 객실·F&B 할인 · `dining` · `golf` · `concierge` · `insurance` · `travel_booking` · `other` |
 | `minimumSpend` | 실적 조건(원). 실적 무관이면 `0`. '직전 3개월 월평균'처럼 기준이 다르면 금액은 넣고 `conditions`에 기준을 적기 |
-| `monthlyLimit` 등 | 횟수. **'이용횟수 제한 없이'면 `null`** + conditions에 적기 |
+| `dailyLimit`·`monthlyLimit`·`annualLimit`·`guestCount` | 하루·월·연 이용 횟수, 동반 인원(정수 0~999). **'이용횟수 제한 없이'면 `null`** + conditions에 적기 |
 | `quotaScope` | `per_hotel` 호텔별 · `hotel_shared` 호텔 통합 · `hotel_airport` 호텔·공항 통합 · `per_service` 서비스별 · `shared_group` 기타 통합(→ `sharedWith`에 설명) |
 | `hotels` | `hotel_valet`은 **필수**. 대상 호텔 **전체**(서울·지방 모두)를 안내문 표기 그대로 + `city`. 서울 호텔은 배포 때 발레파킹 화면에 자동 연결됩니다 |
 | `hotelRules` | 호텔별 예외만: 영수증 최소 금액 `receiptMin`(원), 호텔별 횟수, 메모 |
@@ -457,9 +479,9 @@
 
 1. **대기열** `data/collect-queue.json` — `status`가 `todo`인 것만 고릅니다. `done`은 수집 완료, `valet-only`는 발레파킹만 넣어 둔 프로그램(라운지·공항 서비스가 남음)입니다. 파일 맨 위 `lastCollected`(종류별 최근 수집일)와 `nextStart`(종류별 다음 시작 key)에서 이어서 시작합니다. `eventSources`마다 붙은 `lastCollected`는 그 출처를 마지막으로 모은 날입니다(수집 파일 `listUrls`의 공식 도메인 기준, 호텔은 이벤트 `url`, `null`이면 아직 한 번도 안 모음) — 오래된 출처부터 챙기세요.
 2. **받은편지함** `data/inbox/**` — 파일 이름과 그 안의 `queueKey`·`cardId`·`id`를 모두 봅니다. 대기열이 낡았을 수 있으므로(자동 갱신이 아직 안 돌았거나 실패) 대기열에 `todo`로 남아 있어도 inbox에 key가 있으면 이미 한 항목입니다.
-3. **열린 PR** — `gh pr list --state open --json number,title,headRefName,files`로 다른 에이전트가 지금 올려 둔 PR이 건드리는 파일 이름과 key를 봅니다. 그 PR이 다루는 항목은 이번에 빼고, 머지된 뒤 다음 실행에서 이어 갑니다.
+3. **열린 PR** — `gh pr list --state open --json number,title,headRefName,files`로 다른 에이전트가 지금 올려 둔 PR이 건드리는 파일 이름과 key를 봅니다. `gh pr`이 안 되는 환경(GraphQL 차단)은 REST로: `gh api "repos/uio412-source/my-website/pulls?state=open&per_page=100" --jq '.[] | "\(.number) \(.head.ref) \(.title)"'`, 파일은 `gh api repos/uio412-source/my-website/pulls/<번호>/files --jq '.[].filename'`. 그 PR이 다루는 항목은 이번에 빼고, 머지된 뒤 다음 실행에서 이어 갑니다.
 4. **공용 현황판** `docs/agent-sync.md` · `data/agent-status.json` — 3장(잠금·열린 PR·다음 시작점)과 4장(실패·보류 로그)을 봅니다. 내가 하려는 항목이 4장에 `open`으로 있으면 같은 방법을 다시 시도하지 말고 거기 적힌 재시도 방법부터 씁니다.
-5. **피킹률 검수** — 카드 혜택·요율을 넣거나 고치는 작업이면 `python3 tools/data/picking_audit.py`로 전수 검사하고 A1~A5·B1·B2를 확인합니다(14장 '피킹률·혜택 데이터 검수').
+5. **피킹률 검수** — 카드 혜택·요율을 넣거나 고치는 작업이면 `python3 tools/data/picking_audit.py`로 전수 검사합니다. **0건 유지** 항목(A2·A4·A8·A9·A10·A11·A15·A16·C1·C2)이 늘었으면 고치고, A1·A3에 새 카드가 생겼으면 이유를 적습니다(14장 '검수 항목').
 
 - 고르지 않고 건너뛴 항목은 PR 본문 '건너뜀'·'다음 시작점'에 대기열 key로 적습니다. 같은 곳에서 같은 실패(로그인 필요·스크립트로만 그려짐 등)를 다음 에이전트가 반복하지 않습니다.
 - 수집한 항목은 `card-terms`의 `cardId`·`queueKey`, `brand-services`의 `queueKey`에 **대기열 key 그대로** 적습니다. 빠뜨리면 수집했는데도 대기열에 `todo`로 남아 다음 실행에서 또 모읍니다(검사 로그에 `안내:` 줄로 나옵니다).
@@ -474,8 +496,9 @@
 | ChatGPT 예약 작업 | `ai/chatgpt/data-YYYY-MM-DD` | `YYYY-MM-DD-<출처>.json` |
 | Pickle | `ai/chatgpt/data-YYYY-MM-DD-pickle`, 같은 날 두 번째부터 `-pickle2`·`-pickle3` | `YYYY-MM-DD-<출처>-pickle.json`, `…-pickle2.json` |
 | Grok | 수집 `ai/chatgpt/data-YYYY-MM-DD-grok`, 같은 날 두 번째부터 `-grok2`·`-grok3` · 코드·문서·검수 `ai/grok/<작업내용>` | `YYYY-MM-DD-<출처>-grok.json`, `…-grok2.json` |
-| Claude·그 밖의 에이전트 | `ai/<에이전트>/data-YYYY-MM-DD` | `YYYY-MM-DD-<출처>-<에이전트>.json` |
+| Claude·그 밖의 에이전트 | 수집 `ai/chatgpt/data-YYYY-MM-DD-<에이전트>`(예: `-claude`), 같은 날 두 번째부터 `-claude2` · 코드·문서·검수 `ai/<에이전트>/<작업내용>` | `YYYY-MM-DD-<출처>-<에이전트>.json` |
 
+- **수집 PR 브랜치는 에이전트가 누구든 `ai/chatgpt/data-`로 시작합니다**(자동 머지 워크플로가 이 접두사만 봅니다, `tools/data/automerge.py` `BRANCH_PREFIXES`). 예전 규칙대로 `ai/claude/data-…`로 올린 수집 PR #277(11-28)·#795(12-05)는 자동 머지 대상이 아니라 몇 주째 열려 있었습니다(2026-12-12 확인).
 - **Pickle은 브랜치·파일 이름에 반드시 `-pickle`을 붙이고, 다른 에이전트는 `-pickle`을 쓰지 않습니다.** 같은 날 같은 출처를 둘이 함께 모아도 파일이 겹치지 않습니다.
 - 접미사는 영문 소문자·숫자·하이픈만 씁니다(파일 이름 `YYYY-MM-DD-<영문 소문자 출처>.json`).
 - Pickle도 브랜치를 `ai/chatgpt/data-`로 시작하게 해 자동 머지 대상이 되게 하되, **커밋을 다 올린 뒤에 PR을 엽니다**(자동 머지는 마지막 커밋 10분 뒤에 봅니다).
@@ -503,7 +526,7 @@
 ### 대기열 갱신
 
 - `data/collect-queue.json`은 **손으로 고치지 않습니다.** `python tools/data/queue.py`가 `data/inbox/`·카드 DB(`paymorevent/data/catalog-snapshot.json`)·`hotels/valet.json`을 읽어 다시 만듭니다. inbox에 key가 있으면 `done`, 발레파킹에만 있으면 `valet-only`가 됩니다.
-- 수집 PR이 `main`에 머지되면 자동 머지(`tools/data/automerge.py`)가 대기열을 다시 만들어 `data/collect-queue.json`만 담은 PR을 곧바로 머지합니다(main은 PR로만 바뀝니다). 이 PR을 만들려면 저장소 설정 Settings → Actions → General → Workflow permissions의 **Allow GitHub Actions to create and approve pull requests**가 켜져 있어야 합니다. 꺼져 있으면 실행 요약과 경고에 '대기열: 갱신 실패 … not permitted to create or approve pull requests'가 남습니다(2026-12-06부터 이 상태). 사람이 직접 돌릴 때는 `python tools/data/queue.py` 뒤에 `data/collect-queue.json`을 함께 올립니다.
+- 수집 PR이 `main`에 머지되면 자동 머지(`tools/data/automerge.py`)가 대기열을 다시 만들어 `data/collect-queue.json`만 담은 PR을 곧바로 머지합니다(main은 PR로만 바뀝니다). 이 PR을 만들려면 저장소 설정 Settings → Actions → General → Workflow permissions의 **Allow GitHub Actions to create and approve pull requests**가 켜져 있어야 합니다. 꺼져 있으면 실행 요약과 경고에 '대기열: 갱신 실패 … not permitted to create or approve pull requests'가 남습니다(2026-12-06부터 이 상태, 2026-12-12 로그에서도 같은 실패 — 저장소 주인이 설정을 켜야 함). 그동안은 대기열이 수집보다 늦으니 **9장 2번(inbox key 확인)을 꼭** 하고, 필요하면 사람이 `python tools/data/queue.py` 결과를 `ai/<에이전트>/queue-MMDD` PR로 올립니다. 사람이 직접 돌릴 때는 `python tools/data/queue.py` 뒤에 `data/collect-queue.json`을 함께 올립니다.
 - 대기열 key보다 자세한 key(예: `hyundai-visa-infinite-the-black`)를 수집하면 대기열의 기본 key(`hyundai-visa-infinite`)도 `done`으로 표시됩니다.
 
 ## 10. 실행 한도와 순서 (매일 한 번, 끝까지 마치기)
@@ -640,7 +663,7 @@
 
 ## 12. PR 양식
 
-- 브랜치·파일 이름은 9장 '에이전트별 파일·브랜치 이름'을 따릅니다(Pickle은 `-pickle` 접미사). PR 하나. 제목: `data: 수집 YYYY-MM-DD (<오늘 한 일>)`
+- 브랜치·파일 이름은 9장 '에이전트별 파일·브랜치 이름'을 따릅니다(수집은 모두 `ai/chatgpt/data-…`, Pickle은 `-pickle` 접미사). 수집 PR 하나(inbox 새 파일만) + 필요하면 기록 PR 하나. 제목: `data: 수집 YYYY-MM-DD (<오늘 한 일>)`
 - 본문:
 
 ```
@@ -651,7 +674,7 @@
 | brand-services | 삼성카드 | 프로그램 3 | samsung-mastercard-world … |
 
 ## 예산
-페이지·PDF 21/25 · 레코드 132/150 · 파일 5/12
+페이지·PDF 21/45 · 레코드 132/250 · 파일 5/20
 
 ## 건너뜀
 - 현대카드 상품설명서: 로그인 필요 (2회 실패)
@@ -664,7 +687,8 @@ cards: kb-09246 부터 · brandPrograms: lotte-visa-platinum 부터
 
 ## 13. 하지 말 것
 
-- `data/inbox/` 밖의 파일 수정, 기존 inbox 파일 수정·삭제
+- **수집 PR에서** `data/inbox/` 밖의 파일 수정, 기존 inbox 파일 수정·삭제 (기록·문서·코드·기존 inbox 정정은 `ai/<에이전트>/…` 별도 PR로)
+- `ai/chatgpt/data-*` 수집 PR을 직접 머지하기(워크플로만 머지)
 - 공식이 아닌 출처(블로그·커뮤니티·뉴스·비교 사이트)
 - 추측·계산으로 채운 값, 작년보다 오래된 안내문
 - 개인 맞춤 혜택(로그인해야 보이는 쿠폰), 개인정보
@@ -955,6 +979,8 @@ node scripts/label-audit.mjs --card samsung-aap1452 --all    # 카드 하나 · 
 
 ### 검수 항목 (A는 오류·오해, B는 누락, C는 화면 표시·결제 판정)
 
+**0건 유지**: A2·A4·A8·A9·A10·A11·A15·A16·C1·C2 — 늘었으면 PR 전에 고칩니다. **새 카드가 생기면 이유 기록**: A1·A3. **참고**: A5·A6·A7·A12~A14·B1·B2.
+
 | 코드 | 무엇을 보나 | 어떻게 처리하나 |
 |---|---|---|
 | A1 | 수수료 면제가 적립률에 더해져 부풀려 보이는 카드 | 면제가 실제 혜택이면 `feeWaiver`로 두고 가정 줄에 근거, 아니면 빼기 |
@@ -962,9 +988,13 @@ node scripts/label-audit.mjs --card samsung-aap1452 --all    # 카드 하나 · 
 | A3 | 피킹률 5% 초과 | 한도·구간 근거 확인, 없으면 계산에서 빼기 |
 | A4 | 요율은 있는데 모델 완성 표시가 없어 피킹률이 비는 카드 | 요율 모델 채우기(`terms_to_rules.py` 또는 손 검수) |
 | A5 | 혜택 표와 요율 모델의 실적 조건이 다른 카드 | 대개 혜택별 조건 차이(정상). 아니면 요율 `minimumSpend` 수정 |
+| A6 | (검토 후보) 적립 한도 누락·M포인트 환산·포인트 사용 오인 | 원문과 대조해 한도·환산을 고치거나, 맞으면 그대로 |
 | A7 | 정액·입장형 혜택(외식 지정 브랜드·영화관·입장형, 무료·동반·연 n회, 쿠폰형 건당 정액)을 피킹률에서 자동으로 뺀 카드 | 참고용. 판정이 틀린 줄만 `pickingExclude`로 고침(14장 '정액·입장형 혜택 제외') |
 | A8 | 정리본 적용처(`place`)가 모두 정액·입장형인데 계산에 남은 혜택 | 0건 유지. 변환기 재실행 또는 `pickingExclude`(picking-review)로 뺌 |
+| A9 | '최대 N원' 시나리오가 실적 구간 한도와 어긋남(최고 구간 한도를 최저 구간에 붙임) | 0건 유지. 구간마다 그 구간의 한도로 계산(11장 "'최대 N원'은 가장 높은 실적 구간의 한도입니다") |
+| A10 | 가맹점·카드사 공통 제휴 안내(BC TOP가맹점 최대 10% 등)가 혜택·피킹률에 남음 | 0건 유지. 카드가 직접 주는 혜택이 아니므로 빼기(`inbox.py merge`가 자동으로 빼고, 남으면 정리본에서 삭제) |
 | A11 | 연 1~2회만 제공하는 부가 혜택(생일·기념일, 연간 바우처·기프트, 연 1~2회 라운지·무료입장)이 월간 피킹률 계산에 남은 카드 | 0건 유지. `pickingExclude`로 빼거나 변환기를 다시 돌림(14장 '연 1~2회 부가 혜택 제외') |
+| A12~A14 | 통합 한도·조건부 혜택 충돌(산정 기간·공유 이름), 혜택의 실적 조건이 계산보다 높음, 확인 필요 | 참고. 14장 '통합 한도·조건부 혜택 검수 (A12–A14)'대로 원문 대조 |
 | A15 | 건(`capScope: "건"`) 한도 칸에 **결제금액 한도**('1회 이용금액 2만원 한도'·'건당 10만원 한도')나 **이용금액의 % 한도**를 혜택 한도처럼 적은 줄 | 0건 유지. `cap`을 요율×결제금액으로 바꾸고 결제금액 조건은 `limits`·`conditions`로 내리기(14장 '건 한도 오매핑') |
 | A16 | 비율(%) 줄(구간 한도가 있는 '5%' 등)의 구간 `cap`으로 만든 '월 N원 (전월 M만원)' 시나리오가 `terms-plans.json.gz`에 남은 카드 | 0건 유지. 비율 줄은 배분 계획이 요율·한도로 계산합니다(구간 `cap`은 적립·할인 한도라, 실적과 같은 금액에 붙이면 요율보다 높은 피킹률이 남 — 예: 세로움 체크 0.5% 캐시백 월 2만원 → 2.0%). 예전 변환 결과가 남은 1,563개를 2026-12-11에 지웠습니다(246장, 25장 최고 피킹률 내려감·올라간 카드 없음) |
 | B1 | 상품설명서 정리본은 있는데 피킹률이 비는 카드 | `terms_to_rules.py`로 변환되면 반영, 안 되면 수동 검수 |

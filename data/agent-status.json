@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T16:31:58+09:00",
+  "generatedAt": "2026-12-12T16:40:43+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": false,
@@ -44,6 +44,17 @@
         "mergedAtKST": "2026-12-12 13:44"
       },
       "runs": [
+        {
+          "at": "2026-12-12",
+          "kind": "docs",
+          "pr": null,
+          "summary": "수집 규칙서(docs/data-update.md) 최신화: 처음 온 작업자용 한 번 실행 순서·최근 바뀐 규칙 표, 모든 에이전트 수집 브랜치 ai/chatgpt/data-(Claude 옛 ai/claude/data- PR #277·#795가 자동 머지 안 돼 몇 주 열림), gh pr 안 될 때 REST 명령, 0건 유지 검수 항목(A2·A4·A8·A9·A10·A11·A15·A16·C1·C2)과 빠진 A6·A9·A10·A12~14 표, dailyLimit 칸, 1장 쓰임 표(Travel 혜택 폐지), PR 예산 예시, 대기열 자동 갱신 권한 꺼짐(12-12 로그) 안내.",
+          "queueKeys": [],
+          "picking": {
+            "checked": 0,
+            "newProblems": 0
+          }
+        },
         {
           "at": "2026-12-12",
           "kind": "code",
@@ -1648,7 +1659,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 225.0,
+      "ageHours": 225.2,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
