@@ -5,6 +5,17 @@
   "lock": null,
   "runs": [
     {
+      "at": "2026-12-12",
+      "kind": "code",
+      "pr": null,
+      "summary": "Cards 카드 상세 개편(HJ '보기 불편'): 휴대폰 머리 축소, 핵심 숫자 칸(.cd-stats), 붙는 구역 바로가기(.cd-jump), 가로줄만 남긴 표, 결제별 인정 묶음 칩, 공유 한 줄. 검사 63건 통과, 카드 42장 360px 넘침 0. 브랜치 ai/claude/card-detail-readability",
+      "queueKeys": [],
+      "picking": {
+        "checked": 0,
+        "newProblems": 0
+      }
+    },
+    {
       "at": "2026-12-11T14:00:00+09:00",
       "kind": "code",
       "pr": null,
