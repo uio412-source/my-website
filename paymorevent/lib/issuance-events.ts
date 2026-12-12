@@ -21,6 +21,11 @@ export type IssuanceEvent = {
   url: string;
   /** 무실적(직전 N개월 결제 이력 없음) 요구 개월 */
   noPaymentMonths: number | null;
+  paymentHistoryFrom?: string;
+  paymentHistoryThrough?: string;
+  rewardHistoryFrom?: string;
+  /** 프로모션 진행 월 기준. 지급일만으로는 해당 프로모션인지 판정하지 않습니다. */
+  rewardHistoryEventMonthFrom?: string;
   /** 이벤트 혜택을 받은 이력이 있으면 안 되는 개월 */
   noRewardMonths: number | null;
   /** 탈회(해지) 이력이 있으면 안 되는 개월 */
@@ -125,6 +130,7 @@ export type Verdict = {
   days?: number;
   /** 무엇을 입력하면 판정되는지 (unknown) */
   missing?: string[];
+  manualReview?: boolean;
 };
 
 const M = (n: number) => `${n}개월`;
@@ -140,6 +146,7 @@ export function judge(ev: IssuanceEvent, profile: IssuerProfile | undefined, now
   const missing: string[] = [];
   const waits: {from: string; why: string}[] = [];
   let hardBlock = false;
+  let manualReview = false;
 
   if (ev.endsAt && ev.endsAt < now) return {status: 'blocked', label: '종료', reasons: ['이벤트 종료']};
 
@@ -147,8 +154,18 @@ export function judge(ev: IssuanceEvent, profile: IssuerProfile | undefined, now
   if (ev.noPaymentMonths) {
     if (!p.lastPayment && !p.noPayment) missing.push('마지막 결제일');
     else if (!p.noPayment && p.lastPayment) {
-      const from = addMonths(p.lastPayment, ev.noPaymentMonths);
-      if (from > now) waits.push({from, why: `최근 ${M(ev.noPaymentMonths)} 결제이력`});
+      if (ev.paymentHistoryFrom && ev.paymentHistoryThrough) {
+        if (p.lastPayment >= ev.paymentHistoryFrom && p.lastPayment <= ev.paymentHistoryThrough) {
+          reasons.push('행사 전 확정 기간 내 카드사 결제 이력');
+          hardBlock = true;
+        } else if (p.lastPayment > ev.paymentHistoryThrough) {
+          missing.push('행사 전 확정 기간 내 결제 여부');
+          manualReview = true;
+        }
+      } else {
+        const from = addMonths(p.lastPayment, ev.noPaymentMonths);
+        if (from > now) waits.push({from, why: `최근 ${M(ev.noPaymentMonths)} 결제이력`});
+      }
     }
   }
 
@@ -173,7 +190,19 @@ export function judge(ev: IssuanceEvent, profile: IssuerProfile | undefined, now
   }
 
   // ④ 이벤트 혜택 수령 제한
-  if (ev.noRewardMonths) {
+  if (ev.rewardHistoryFrom || ev.rewardHistoryEventMonthFrom) {
+    if (!p.lastReward && !p.noReward) missing.push('최근 이벤트 수령일');
+    else if (!p.noReward && p.lastReward) {
+      if (ev.rewardHistoryFrom && p.lastReward >= ev.rewardHistoryFrom) {
+        missing.push(`${ev.rewardHistoryFrom} 이후 수령 혜택이 하나 이용유도 이벤트인지`);
+        manualReview = true;
+      }
+      if (ev.rewardHistoryEventMonthFrom && p.lastReward >= ev.rewardHistoryEventMonthFrom) {
+        missing.push('혜택을 받은 IBK 이용유도 이벤트의 진행 월');
+        manualReview = true;
+      }
+    }
+  } else if (ev.noRewardMonths) {
     if (!p.lastReward && !p.noReward) missing.push('최근 이벤트 수령일');
     else if (!p.noReward && p.lastReward) {
       const from = addMonths(p.lastReward, ev.noRewardMonths);
@@ -195,7 +224,7 @@ export function judge(ev: IssuanceEvent, profile: IssuerProfile | undefined, now
     };
   }
 
-  if (missing.length) return {status: 'unknown', label: '정보 미입력', reasons: [], missing};
+  if (missing.length) return {status: 'unknown', label: manualReview ? '조건 확인 필요' : '정보 미입력', reasons: [], missing, manualReview};
 
   // 조건을 원문에서 읽지 못한 이벤트는 함부로 '가능'이라 하지 않음
   if (!ev.noPaymentMonths && !ev.noRewardMonths && !ev.excludeCanceledMonths && ev.allowExistingHolder === null) {
@@ -217,6 +246,7 @@ export const VERDICT_ORDER: Record<VerdictStatus, number> = {ok: 0, target: 1, w
 
 /** 표에 보여 줄 무실적·제한 조건 한 줄 */
 export function ruleLine(ev: IssuanceEvent): string | null {
+  if ((ev.paymentHistoryFrom || ev.rewardHistoryFrom || ev.rewardHistoryEventMonthFrom) && ev.eligibilitySummary) return ev.eligibilitySummary;
   const parts: string[] = [];
   if (ev.noPaymentMonths) parts.push(`직전 ${ev.noPaymentMonths}개월 무실적`);
   if (ev.noRewardMonths) parts.push(`${ev.noRewardMonths}개월 내 이벤트 수령 불가`);
