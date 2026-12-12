@@ -121,18 +121,31 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v5
 
-  # 공개용 복제본(Cloudflare Pages)은 main에 커밋이 올라올 때 Cloudflare가 직접 빌드합니다.
-  # 정기 재빌드(06:40·16:40)는 커밋이 없어서 Cloudflare가 모르므로, 배포 훅을 불러 공개본도 같이 다시 빌드합니다.
-  # 저장소 비밀값 CF_DEPLOY_HOOK(Cloudflare Pages 배포 훅 주소)이 없으면 건너뜁니다. 실패해도 GitHub Pages 배포와는 무관합니다.
-  cloudflare-rebuild:
-    needs: deploy
-    if: github.event_name == 'schedule'
+  # 공개용 복제본(Cloudflare Pages)은 cf-public 브랜치에 커밋이 올라올 때 Cloudflare가 직접 빌드합니다(Git 연결, 운영 브랜치 cf-public).
+  # 이 job이 매번 main을 cf-public으로 밀어 줘서 두 사이트가 같은 커밋으로 같이 배포됩니다.
+  # 정기 실행(06:40·16:40·10:00)은 main에 커밋이 없으므로, 갱신한 줍줍 지표 데이터를 main 위에 커밋 하나로 얹어 보냅니다.
+  # 데이터가 그대로면 커밋을 만들지 않아 공개본 빌드도 늘지 않습니다(Cloudflare 무료 플랜 월 500번).
+  # main은 PR로만 바뀌는 보호 브랜치라 건드리지 않고, cf-public은 이 job만 씁니다. 실패해도 GitHub Pages 배포와는 무관합니다.
+  cloudflare-sync:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - name: 공개본 다시 빌드 요청 (Cloudflare 배포 훅)
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        if: github.event_name == 'schedule'
+        with:
+          python-version: "3.12"
+      - name: 정기 실행이면 줍줍 지표 데이터 갱신 후 커밋 (cf-public에만)
+        if: github.event_name == 'schedule'
         continue-on-error: true
-        env:
-          CF_DEPLOY_HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
         run: |
-          if [ -z "$CF_DEPLOY_HOOK" ]; then echo "CF_DEPLOY_HOOK 비밀값 없음 — 건너뜀"; exit 0; fi
-          curl -fsS -X POST "$CF_DEPLOY_HOOK" -o /dev/null && echo "공개본 재빌드 요청 완료"
+          pip install --quiet numpy pandas
+          python tools/ungjup/build.py || echo "줍줍 지표 갱신 실패: 저장소 데이터 그대로"
+          timeout 120 python tools/ungjup/oson_live.py || true
+          git add data/ungjup
+          if git diff --cached --quiet; then echo "데이터 변화 없음 — 커밋 안 함"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "data: 정기 갱신 (공개본 재빌드용, $(date -u +%Y-%m-%dT%H:%MZ))"
+      - name: 공개본 브랜치(cf-public)로 보내기
+        run: git push --force origin HEAD:refs/heads/cf-public
