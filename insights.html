@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11151c" media="(prefers-color-scheme: dark)">
+  <title>인사이트 | Mr. Stocks</title>
+  <meta name="description" content="커버드콜 vs 본주 총수익 비교, 지수별 줍줍LV 위치와 주요 하락장 이후 수익률.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mr. Stocks">
+  <meta property="og:title" content="인사이트 | Mr. Stocks">
+  <meta property="og:description" content="커버드콜 vs 본주 총수익 비교, 지수별 줍줍LV 위치와 주요 하락장 이후 수익률.">
+  <meta property="og:image" content="https://uio412-source.github.io/my-website/assets/img/og-stocks.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://uio412-source.github.io/my-website/insights.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/ungjup.css?v=4">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body class="stocks-insights">
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="ungjup.html">Mr. <span>Stocks</span></a>
+      <div class="head-right">
+      <nav class="nav" aria-label="메인 메뉴">
+        <ul>
+          <li><a href="insights.html" aria-current="page">인사이트</a></li>
+          <li><a href="ungjup.html">마켓뷰</a></li>
+          <li><a href="holdings.html">관심종목 &amp; 뉴스</a></li>
+        </ul>
+      </nav>
+        <button class="theme-btn" id="theme-btn" type="button" aria-label="다크 모드 전환" title="다크/라이트 모드">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page insights-main">
+    <div class="container">
+      <div class="insights-head">
+        <h1>인사이트</h1>
+        <p class="insights-sub">커버드콜 vs 본주 총수익 · 줍줍LV 위치 · 주요 하락장 이후 수익률</p>
+        <p class="uj-updated" id="uj-updated" hidden></p>
+      </div>
+      <div class="uj-carousel-wrap">
+        <div class="uj-carousel" id="uj-carousel" role="tablist" aria-label="지수 선택"></div>
+      </div>
+      <p class="uj-err" id="uj-error" role="status" hidden>데이터를 불러오지 못했습니다. 새로고침 버튼으로 다시 시도해 주세요.</p>
+
+      <section class="cc" id="cc" aria-labelledby="cc-title">
+        <div class="cc-head">
+          <h2 id="cc-title" class="ref-h">커버드콜 vs 본주 <small>배당 포함 총수익</small></h2>
+          <div class="uj-seg" id="cc-group" role="group" aria-label="비교 묶음"></div>
+        </div>
+        <div class="ref-card">
+          <div class="cc-ctrl">
+            <div class="uj-seg cc-per" id="cc-period" role="group" aria-label="기간"></div>
+            <button type="button" class="cc-sw" id="cc-dip" role="switch" aria-checked="false"><i aria-hidden="true"></i>줍줍구간 배당 재매수</button>
+          </div>
+          <div class="cc-chart" id="cc-chart">
+            <svg id="cc-svg" aria-hidden="true"></svg>
+            <div class="uj-tip" id="cc-tip" hidden></div>
+          </div>
+          <div class="cc-list" id="cc-list"><p class="uj-err" role="status">커버드콜 데이터를 불러오는 중…</p></div>
+        </div>
+        <div class="ref-card" id="cc-table-card">
+          <div class="ref-title">기간별 총수익 <span class="cc-mode" id="cc-mode" hidden>줍줍구간 재매수</span> <small class="cc-sub">열을 누르면 위 그래프 기간이 바뀌어요</small></div>
+          <div class="cc-table" id="cc-table"></div>
+          <p class="crash-note" id="cc-note"></p>
+        </div>
+      </section>
+
+      <section class="uj-ref" aria-labelledby="ref-title">
+        <h2 id="ref-title" class="ref-h">참고자료</h2>
+        <div class="ref-card">
+          <div class="ref-title">지수별 줍줍LV 현재 위치</div>
+          <div class="ref-spec" id="ref-spec"></div>
+        </div>
+        <div class="ref-card">
+          <div class="ref-title"><span id="ref-asset"></span> · LV 구간별 1년 뒤 성과</div>
+          <div class="ref-bands" id="ref-bands"></div>
+        </div>
+        <div class="ref-card">
+          <div class="crash-headrow">
+            <div class="ref-title"><span id="crash-asset"></span> · 주요 하락장과 이후 수익률</div>
+            <div class="uj-seg" id="crash-base" role="group" aria-label="수익률 기준">
+              <button data-base="trough" class="on">저점에서</button>
+              <button data-base="event">사건 직전부터</button>
+            </div>
+          </div>
+          <div class="crash" id="crash"></div>
+          <p class="crash-note" id="crash-note"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <nav class="tabbar" aria-label="메인 메뉴">
+    <a href="insights.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg><span>인사이트</span></a>
+    <a href="ungjup.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg><span>마켓뷰</span></a>
+    <a href="holdings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>관심종목 &amp; 뉴스</span></a>
+  </nav>
+  <script src="assets/js/main.js?v=4"></script>
+  <script src="assets/js/ungjup.js?v=4"></script>
+  <script src="assets/js/covered.js?v=2"></script>
+</body>
+</html>
