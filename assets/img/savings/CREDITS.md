@@ -1,0 +1,3 @@
+- 은행 및 증권사 아이콘(kbank, kakao, toss, mirae)은 [korea_bank_icons 1.0.0](https://pub.dev/packages/korea_bank_icons/versions/1.0.0)의 089, 090, 092, 238 파일입니다. [MIT 라이선스](LICENSE-banks.txt)
+- USDC, USDT, USDe는 [web3icons](https://github.com/0xa3k5/web3icons) @web3icons/core 4.0.62의 branded SVG에서 여백을 조정했습니다. [MIT 라이선스](LICENSE-tokens.txt)
+- 상표는 각 금융사와 발행사의 소유이며 상품을 식별하기 위해 사용합니다.

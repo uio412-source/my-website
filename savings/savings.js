@@ -29,26 +29,51 @@ function link(url, text, cls) {
   return a;
 }
 
+const icons = {
+  "케이뱅크": "kbank", "카카오뱅크": "kakao", "토스뱅크": "toss", "미래에셋증권": "mirae",
+  USDC: "usdc", USDT: "usdt", USDe: "usde"
+};
+
+function identity(key, caption, name) {
+  const info = el("div", "", "info");
+  const title = el("div");
+  title.append(el("small", caption), el("h2", name));
+  const mark = el("span", key === "USD1" ? "$1" : key.slice(0, 1), "mark");
+  mark.setAttribute("aria-hidden", "true");
+  if (icons[key]) {
+    const image = el("img");
+    image.alt = "";
+    image.src = "../assets/img/savings/" + icons[key] + ".svg";
+    image.onerror = () => image.remove();
+    mark.append(image);
+  }
+  info.append(mark, title);
+  return info;
+}
+
 function productRow(p) {
   const row = el("article");
-  const info = el("div", "", "info");
-  info.append(el("small", p.bank + " · " + p.term), el("h2", p.name), el("p", p.terms));
+  const info = identity(p.bank, p.bank + " · " + p.term, p.name);
   const price = el("div", "", "price");
-  price.append(el("small", p.term === "CMA" ? "수익률" : p.tier ? "해당 구간" : "기본"), el("strong", percent(p.rate)));
-  if (p.max) price.append(el("b", "최고 " + percent(p.max)));
-  if (p.tier) price.append(el("b", "초과분 " + percent(p.tier)));
+  const label = p.term === "CMA" ? "수익률" : p.tier ? "해당 구간" : "기본";
+  const base = el("strong", percent(p.rate));
+  if (p.max && $("sort").value === "최고금리순") {
+    price.append(el("small", "최고"), el("strong", percent(p.max)), el("b", "기본 " + percent(p.rate)));
+  } else {
+    price.append(el("small", label), base);
+    if (p.max) price.append(el("b", "최고 " + percent(p.max)));
+    if (p.tier) price.append(el("b", "초과분 " + percent(p.tier)));
+  }
   const more = el("details");
-  const summary = el("summary", p.max ? "우대 조건" : "상품 조건");
-  more.append(summary, el("p", p.detail));
+  more.append(el("summary", p.terms), el("p", p.detail));
   if (p.source) more.append(link(p.source, "공식 고시"));
-  row.append(info, price, more, link(p.url, "가입 안내", "go"));
+  row.append(info, more, price, link(p.url, "가입 안내", "go"));
   return row;
 }
 
 function coinRow(asset, offers) {
   const row = el("article", "", "coin");
-  const info = el("div", "", "info");
-  info.append(el("small", asset.name), el("h2", asset.symbol));
+  const info = identity(asset.symbol, asset.name, asset.symbol);
   const price = el("div", "", "price");
   price.append(el("small", "기본 APR"));
   if (asset.apr != null) {
@@ -65,7 +90,7 @@ function coinRow(asset, offers) {
       el("p", offer.terms), link(offer.source, "행사 원문"));
     promos.append(detail);
   }
-  row.append(info, price, promos, link(asset.url, "Earn 보기", "go"));
+  row.append(info, promos, price, link(asset.url, "Earn 보기", "go"));
   return row;
 }
 

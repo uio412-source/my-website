@@ -2,12 +2,12 @@
   "agent": "ChatGPT",
   "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
   "updatedAt": "2026-12-12T18:39:28+09:00",
-  "lock": {"areas": ["assets/js/main.js", "404.html", "savings/", "tools/savings", "paymorevent/components/customer-shell.tsx", "paymorevent/app/mc.css"], "branch": "ai/chatgpt/mr-savings-1212", "since": "2026-12-12T18:31:00+09:00", "note": "Mr. Savings 및 사이트맵 개편, 병합 후 해제"},
+  "lock": null,
   "runs": [
     {
       "at": "2026-12-12T18:39:28+09:00",
       "kind": "sites-ui",
-      "summary": "Mr. Savings 신설, Stocks 다음에 연결. 국내 13개·바이낸스 5종, 조건과 출처 및 예정·종료 판정. Cards·Savings 하단의 글씨를 줄이고 파란 배경 적용. Cards 빌드·76개, Savings 4개, 사이트 메뉴 13개 화면과 Savings 320~1190px 검증 통과. 공개되지 않은 실시간 APR은 공식 조회로 연결.",
+      "summary": "Mr. Savings 신설, Stocks 다음에 연결. 금융사 아이콘 4개 및 코인 구분, 국내 13개·바이낸스 5종, 조건과 출처 및 예정·종료 판정. Cards·Savings 하단의 글씨를 줄이고 파란 배경 적용. Cards 빌드·76개, Savings 4개, 사이트 메뉴 13개 화면과 Savings 320~1190px 검증 통과. 공개되지 않은 실시간 APR은 공식 조회로 연결.",
       "queueKeys": []
     },
     {
