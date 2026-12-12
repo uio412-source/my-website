@@ -106,6 +106,7 @@ Total output lines: 201
   - 무엇을 먼저 모을지는 `data/collect-queue.json`(수집 대기열, `tools/data/queue.py`로 생성·커밋). 수집 파일에 대기열 key를 `queueKey`로 적으면 다음 실행 때 건너뜁니다. 카드사·도메인 목록과 서비스 분류는 `inbox.py`의 `ISSUERS`·`CARD_DOMAINS`·`SERVICE_CATS`에서 고칩니다.
   - **여러 에이전트 조율**: ChatGPT·Pickle·Claude가 함께 모읍니다. 시작 전에 대기열(`todo`만)·`data/inbox/`의 key·열린 PR(`gh pr list --state open`) 셋을 확인하는 규칙과 에이전트별 파일·브랜치 접미사(Pickle은 `-pickle`)는 `docs/data-update.md` 9장에 있습니다. **무엇이 됐고 무엇이 안 됐는지(사유·재시도 방법)는 공용 현황판 `docs/agent-sync.md`에 모입니다** — 시작 전에 잠금·실패 로그를 보고, 끝나면 `data/agent-notes/<내 파일>.json`에 적고 `python tools/data/agent_sync.py`로 갱신합니다. 수집 PR을 머지한 뒤 `automerge.py`가 대기열을 따로 만들어 그 파일만 담은 PR을 곧바로 머지합니다(대기열이 낡아 같은 항목을 또 모으는 일 방지).
 - `main` 브랜치에 merge되면 GitHub Actions(`.github/workflows/deploy.yml`)가 GitHub Pages로 자동 배포합니다.
+- **공개용 복제본(Cloudflare Pages, `*.pages.dev`)**: 같은 배포 워크플로가 같은 커밋·같은 데이터로 루트 주소(`/`)용 배포 파일을 하나 더 만들어 올립니다(`tools/site_dist.py --base /`). 저장소 변수 `CF_PAGES_PROJECT`와 비밀값 `CLOUDFLARE_API_TOKEN`·`CLOUDFLARE_ACCOUNT_ID`가 있을 때만 돌고, 실패해도 GitHub Pages 배포는 막지 않습니다. 저장소 변수 `GA4_ID`가 있으면 공개용 HTML에만 GA4 태그를 넣습니다. 그래서 **페이지 안 링크·에셋·fetch 주소에 `/my-website/`를 직접 쓰지 않습니다**: 일반 페이지는 상대경로(`../assets/...`, `main.js`의 `siteRoot`), Mr.Cards & Pay는 `sitePath()`(= `import.meta.env.BASE_URL`)를 씁니다. `og:url`·`canonical`처럼 전체 주소가 필요한 곳의 `https://uio412-source.github.io/my-website/`는 공개용 빌드 때 공개 주소로 자동으로 바뀝니다(HTML·robots.txt·사이트맵만, 데이터 JSON은 그대로).
 - **매일 개선**: Claude가 매일 한 건 이상 개선·확장을 골라 PR → 머지 → 배포 확인까지 진행합니다. 사이트별 목적·고르는 기준·후보·한 일은 `docs/roadmap.md`에 있고, 작업할 때마다 그 파일을 같이 고칩니다.
 
 ## 폴더 구조
@@ -136,6 +137,7 @@ travel/               Mr. Travel 페이지와 데이터 (places.json·world.json
 tools/travel/prep.py     Mr. Cards·Hotels 데이터 → travel/prep.json (여행준비)
 tools/travel/world.mjs   세계지도 → travel/world.json (지도 바꿀 때만)
 tools/data/inbox.py      수집 파일(data/inbox) 검사·배포 때 합치기
+tools/site_dist.py       배포 파일 묶기(GitHub Pages /my-website/ · 공개용 복제본 / 둘 다)
 tools/data/automerge.py  수집 PR(ai/chatgpt/data-*) 검사 후 자동 머지·배포 실행
 tools/data/queue.py      수집 대기열 → data/collect-queue.json
 tools/data/agent_sync.py 에이전트 현황판 → docs/agent-sync.md · data/agent-status.json

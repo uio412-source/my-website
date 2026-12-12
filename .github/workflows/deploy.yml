@@ -76,6 +76,31 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: ${{ runner.temp }}/pages
+      # 공개용 복제본: 위와 같은 데이터로 루트 주소(/)용 배포 파일을 만들어 Cloudflare Pages(pages.dev)에 올립니다.
+      # 저장소 변수 CF_PAGES_PROJECT(프로젝트 이름)와 비밀값 CLOUDFLARE_API_TOKEN·CLOUDFLARE_ACCOUNT_ID가 있을 때만 돕니다.
+      # 실패해도 GitHub Pages 배포는 막지 않습니다. 같은 커밋·같은 데이터라 두 사이트 내용이 항상 같습니다.
+      - name: 공개용 복제본 배포 파일 (Cloudflare Pages, 루트 주소)
+        if: vars.CF_PAGES_PROJECT != ''
+        id: cf_dist
+        continue-on-error: true
+        env:
+          CF_PAGES_PROJECT: ${{ vars.CF_PAGES_PROJECT }}
+          CF_PAGES_URL: ${{ vars.CF_PAGES_URL }}
+          GA4_ID: ${{ vars.GA4_ID }}
+        run: |
+          url="${CF_PAGES_URL:-https://${CF_PAGES_PROJECT}.pages.dev/}"
+          python tools/site_dist.py --out "$RUNNER_TEMP/cloudflare" --base / --url "$url" --ga "$GA4_ID"
+      - name: 공개용 복제본 올리기 (Cloudflare Pages)
+        if: vars.CF_PAGES_PROJECT != '' && steps.cf_dist.outcome == 'success'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_PAGES_PROJECT: ${{ vars.CF_PAGES_PROJECT }}
+        run: |
+          # 처음 한 번은 프로젝트를 만들고(이미 있으면 그냥 넘어감) 올립니다.
+          npx --yes wrangler@4 pages project create "$CF_PAGES_PROJECT" --production-branch=main || true
+          npx --yes wrangler@4 pages deploy "$RUNNER_TEMP/cloudflare" --project-name="$CF_PAGES_PROJECT" --branch=main --commit-hash="$GITHUB_SHA" --commit-dirty=true
 
   deploy:
     needs: build

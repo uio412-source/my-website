@@ -45,7 +45,7 @@ async function createPage(collection, id, html = page) {
 }
 
 // ---------- 검색·공유용 머리말 (카드마다 제목·설명·OG·구조화 데이터) ----------
-const SITE = 'https://uio412-source.github.io/my-website/paymorevent/';
+const SITE = process.env.SITE_URL || 'https://uio412-source.github.io/my-website/paymorevent/';
 const esc = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const wonText = value => `${Number(value).toLocaleString('ko-KR')}원`;
 const imageMap = JSON.parse(await readFile(new URL('../data/card-images.json', import.meta.url), 'utf8'));

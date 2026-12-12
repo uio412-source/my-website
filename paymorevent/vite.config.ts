@@ -9,7 +9,8 @@ import {attachRuleTerms} from './scripts/rule-terms.mjs';
 import {applyVerifiedCardRules, readVerifiedCardRules} from './scripts/verified-card-rules.mjs';
 import {buildIssuanceBadgeFile, ISSUANCE_BADGE_FILE} from './scripts/issuance-badges.mjs';
 
-const base = '/my-website/paymorevent/';
+// GitHub Pages는 /my-website/paymorevent/, 공개용 복제본(Cloudflare Pages)은 SITE_BASE=/paymorevent/로 빌드합니다(tools/site_dist.py).
+const base = process.env.SITE_BASE || '/my-website/paymorevent/';
 
 // Serves (dev) and emits (build) card-list.json and card-search.json, derived
 // from data/catalog-snapshot.json. See scripts/card-list.mjs.
