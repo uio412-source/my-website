@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-13 06:07 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-13 06:18 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -79,7 +79,8 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#956](https://github.com/uio412-source/my-website/pull/956) | Pickle | `ai/chatgpt/data-2026-12-13-pickle2` | 2026-12-13 06:07 | 1파일 · data/inbox/hotel-events 1 | data(hotels): 롯데리조트 럭키 뉴 이어 패키지 (12-13 Pickle) |
+| [#957](https://github.com/uio412-source/my-website/pull/957) | Pickle | `ai/pickle/daily-2026-12-13` | 2026-12-13 06:08 | 3파일 · data/ 2 · docs/ 1 | chore(agent): Pickle 12-13 전 영역 최신화 기록 |
+| [#956](https://github.com/uio412-source/my-website/pull/956) | Pickle | `ai/chatgpt/data-2026-12-13-pickle2` | 2026-12-13 06:07 | 2파일 · data/inbox/hotel-events 2 | data(hotels): 롯데리조트 럭키 뉴 이어 패키지 (12-13 Pickle) |
 | [#924](https://github.com/uio412-source/my-website/pull/924) | ChatGPT | `ai/chatgpt/savings-tabs-limit-1212` | 2026-12-12 20:01 | 11파일 · savings/ 5 · data/ 2 · tools/sav… | Mr. Savings 상단 4탭 및 금리·한도순 추가 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
 | [#684](https://github.com/uio412-source/my-website/pull/684) | ChatGPT | `ai/chatgpt/fix-picking-review-kb-…` | 2026-11-30 12:53 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 피킹률 전수검수 및 KB CHALLENGE BAG·삼성 iD GLO… |
@@ -126,7 +127,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
   - 사유: 12-05 이후 새 수집 없음(항공사 프로모션 페이지 동적 렌더)
   - 재시도: 대한항공·아시아나·마이리얼트립 프로모션 페이지를 브라우저로 확인
 - **2026-12-13 · Pickle · 신한카드 진행중 이벤트 목록(MOBFW11011C02.shc)**
-  - 사유: 브ROWSER에서 '진행중 이벤트' 목록이 0건으로 렌더(총 건 비어 있음), 페이지가 부르는 logic/json/evnEndList03.json은 curl로 404 페이지
+  - 사유: 브라우저에서 '진행중 이벤트' 목록이 0건으로 렌더(총 건 비어 있음), 페이지가 부르는 logic/json/evnEndList03.json은 curl로 404 페이지
   - 재시도: PC 이벤트 목록 경로(pconts)나 앱 API 확인, 또는 목록 ajax 요청 주소를 네트워크 응답에서 확보
 - **2026-12-13 · Pickle · 우리 42·광주 35·현대 20장 (원문 껍데기)**
   - 사유: termsUrl 요청이 셸/약관만 반환(NHN·SPA 렌더). 정리본 숫자 대조에 쓸 혜택 표가 없음

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T06:07:49+09:00",
+  "generatedAt": "2026-12-13T06:18:01+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -916,7 +916,7 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-13T07:05:00+09:00",
+      "updatedAt": "2026-12-13T06:25:00+09:00",
       "lock": null,
       "lastMergedPR": {
         "number": 954,
@@ -1381,7 +1381,7 @@
           "at": "2026-12-13T07:05:00+09:00",
           "kind": "events",
           "pr": 956,
-          "summary": "12-13 06:00 전 영역 최신화 — 카카오페이 목록 rewardGroupId 18건 렌더 후 12-01 수집분과 전수 대조(신규·변경 0, 이월 해소). 호텔 신규 1건(롯데리조트 럭키 뉴 이어, 예약 12-14~2027-01-03·투숙 12-18~2027-03-31, PR #956). 호텔 만료 0·여행 만료 0·주식 변동 0. 신한 이벤트 목록은 브라우저 0건·내부 JSON 404, NH농협은 '서비스 일시 중단' 페이지만 반환해 미수집. 카드 상품공시실 변동 없음(현대 NOL discontinuedAt 2026-12-14 기등록 확인). validate 659파일 통과, 유료 모델 0회."
+          "summary": "12-13 06:00 전 영역 최신화 — 카카오페이 목록 rewardGroupId 18건 렌더 후 12-01 수집분과 전수 대조(신규·변경 0, 이월 해소). 호텔 신규 3건(롯데리조트 럭키 뉴 이어 예약 12-14~2027-01-03·투숙 12-18~2027-03-31 / AC 호텔 서울 금정 윈터 데이트 2027-02-28까지 / 알로프트 서울 명동 페스티브 멜로디 2027-01-31까지, PR #956). 호텔 만료 0·여행 만료 0·주식 변동 0. 신한 이벤트 목록은 브라우저 0건·내부 JSON 404, NH농협은 '서비스 일시 중단' 페이지만 반환해 미수집. 카드 상품공시실 변동 없음(현대 NOL discontinuedAt 2026-12-14 기등록 확인). validate 659파일 통과, 유료 모델 0회."
         }
       ],
       "openIssues": 222
@@ -1732,18 +1732,28 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 238.6,
+      "ageHours": 238.8,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
+    {
+      "number": 957,
+      "title": "chore(agent): Pickle 12-13 전 영역 최신화 기록",
+      "agent": "Pickle",
+      "branch": "ai/pickle/daily-2026-12-13",
+      "createdAtKST": "2026-12-13 06:08",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/957",
+      "draft": false
+    },
     {
       "number": 956,
       "title": "data(hotels): 롯데리조트 럭키 뉴 이어 패키지 (12-13 Pickle)",
       "agent": "Pickle",
       "branch": "ai/chatgpt/data-2026-12-13-pickle2",
       "createdAtKST": "2026-12-13 06:07",
-      "area": "1파일 · data/inbox/hotel-events 1",
+      "area": "2파일 · data/inbox/hotel-events 2",
       "url": "https://github.com/uio412-source/my-website/pull/956",
       "draft": false
     },
@@ -2366,20 +2376,6 @@
       "area": "32파일 · paymorevent/ 28 · data/ 2 · docs/ 1 외 1곳",
       "files": 32,
       "url": "https://github.com/uio412-source/my-website/pull/918"
-    },
-    {
-      "number": 917,
-      "title": "Cards 카드사 이벤트 목록에 기간·요약을 표시하고 카드사로 연결",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/cards-event-preview-1212",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T08:47:42Z",
-      "mergedAtKST": "2026-12-12 17:47",
-      "createdAt": "2026-12-12T08:46:51Z",
-      "createdAtKST": "2026-12-12 17:46",
-      "area": "11파일 · paymorevent/ 7 · data/ 2 · docs/ 1 외 1곳",
-      "files": 11,
-      "url": "https://github.com/uio412-source/my-website/pull/917"
     }
   ],
   "queue": {
@@ -2447,7 +2443,7 @@
       "agent": "Pickle",
       "target": "신한카드 진행중 이벤트 목록(MOBFW11011C02.shc)",
       "status": "open",
-      "reason": "브ROWSER에서 '진행중 이벤트' 목록이 0건으로 렌더(총 건 비어 있음), 페이지가 부르는 logic/json/evnEndList03.json은 curl로 404 페이지",
+      "reason": "브라우저에서 '진행중 이벤트' 목록이 0건으로 렌더(총 건 비어 있음), 페이지가 부르는 logic/json/evnEndList03.json은 curl로 404 페이지",
       "retry": "PC 이벤트 목록 경로(pconts)나 앱 API 확인, 또는 목록 ajax 요청 주소를 네트워크 응답에서 확보",
       "ref": ""
     },
