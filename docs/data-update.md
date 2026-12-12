@@ -568,7 +568,7 @@
 | Marriott | https://www.marriott.com/ko/offers.mi |
 | Hilton | https://www.hilton.com/en/offers/ |
 | IHG | https://www.ihg.com/content/kr/ko/offers |
-| Accor | https://all.accor.com/a/ko/deals-corner.html (2쪽까지) · 초대 회원 대상 오퍼(예: 2026-12 숙박 1회 5,000P `offers/50m-loyalty-reward-points.html`)·파트너 연동 보너스는 이 목록에 안 나오니 ALL 오퍼 주소를 검색해 공식 페이지에서 확인 |
+| Accor | https://all.accor.com/a/ko/deals-corner.html (2쪽까지) · 초대 회원 대상 오퍼(예: 2026-12 숙박 1회 5,000P `offers/50m-loyalty-reward-points.html`)·파트너 연동 보너스·엔니스모어 브랜드 오퍼(예: 2026-12 포인트 2·3배 `offers/ennismore-bonus-points-offer.html`, 앞선 20% 할인 `offers/ennismore-offer-2026.html`)는 이 목록에 안 나오니 ALL 오퍼 주소를 검색해 공식 페이지에서 확인 |
 | Hyatt | https://world.hyatt.com/content/gp/ko/offers.html |
 
 
