@@ -17,8 +17,8 @@
   <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://uio412-source.github.io/my-website/ungjup.html">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/ungjup.css?v=3">
+  <link rel="stylesheet" href="assets/css/style.css?v=4">
+  <link rel="stylesheet" href="assets/css/ungjup.css?v=4">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="stocks-onepage">
@@ -28,8 +28,8 @@
       <div class="head-right">
       <nav class="nav" aria-label="메인 메뉴">
         <ul>
+          <li><a href="insights.html">인사이트</a></li>
           <li><a href="ungjup.html" aria-current="page">마켓뷰</a></li>
-          <li><button type="button" class="nav-insight-btn" id="nav-insight-btn" aria-controls="insight-drawer" aria-expanded="false">인사이트</button></li>
           <li><a href="holdings.html">관심종목 &amp; 뉴스</a></li>
         </ul>
       </nav>
@@ -40,68 +40,6 @@
       </div>
     </div>
   </header>
-
-  <button type="button" class="insight-edge-btn" id="insight-edge-btn" aria-controls="insight-drawer" aria-expanded="false" aria-label="인사이트 패널 열기">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg>
-    <span>인사이트</span>
-  </button>
-  <div class="insight-backdrop" id="insight-backdrop" hidden></div>
-  <aside class="insight-drawer" id="insight-drawer" aria-label="인사이트" aria-hidden="true">
-    <div class="insight-head">
-      <div class="insight-head-title">
-        <h2>인사이트</h2>
-        <span class="insight-sub">커버드콜 비교 · LV 성과 · 하락장 참고자료</span>
-      </div>
-      <button type="button" class="insight-close" id="insight-close" aria-label="인사이트 패널 닫기">✕</button>
-    </div>
-    <div class="insight-body">
-      <section class="cc" id="cc" aria-labelledby="cc-title" hidden>
-        <div class="cc-head">
-          <h2 id="cc-title" class="ref-h">커버드콜 vs 본주 <small>배당 포함 총수익</small></h2>
-          <div class="uj-seg" id="cc-group" role="group" aria-label="비교 묶음"></div>
-        </div>
-        <div class="ref-card">
-          <div class="cc-ctrl">
-            <div class="uj-seg cc-per" id="cc-period" role="group" aria-label="기간"></div>
-            <button type="button" class="cc-sw" id="cc-dip" role="switch" aria-checked="false"><i aria-hidden="true"></i>줍줍구간 배당 재매수</button>
-          </div>
-          <div class="cc-chart" id="cc-chart">
-            <svg id="cc-svg" aria-hidden="true"></svg>
-            <div class="uj-tip" id="cc-tip" hidden></div>
-          </div>
-          <div class="cc-list" id="cc-list"></div>
-        </div>
-        <div class="ref-card">
-          <div class="ref-title">기간별 총수익 <span class="cc-mode" id="cc-mode" hidden>줍줍구간 재매수</span> <small class="cc-sub">열을 누르면 위 그래프 기간이 바뀌어요</small></div>
-          <div class="cc-table" id="cc-table"></div>
-          <p class="crash-note" id="cc-note"></p>
-        </div>
-      </section>
-
-      <section class="uj-ref" aria-labelledby="ref-title">
-        <h2 id="ref-title" class="ref-h">참고자료</h2>
-        <div class="ref-card">
-          <div class="ref-title">지수별 줍줍LV 현재 위치</div>
-          <div class="ref-spec" id="ref-spec"></div>
-        </div>
-        <div class="ref-card">
-          <div class="ref-title"><span id="ref-asset"></span> · LV 구간별 1년 뒤 성과</div>
-          <div class="ref-bands" id="ref-bands"></div>
-        </div>
-        <div class="ref-card">
-          <div class="crash-headrow">
-            <div class="ref-title"><span id="crash-asset"></span> · 주요 하락장과 이후 수익률</div>
-            <div class="uj-seg" id="crash-base" role="group" aria-label="수익률 기준">
-              <button data-base="trough" class="on">저점에서</button>
-              <button data-base="event">사건 직전부터</button>
-            </div>
-          </div>
-          <div class="crash" id="crash"></div>
-          <p class="crash-note" id="crash-note"></p>
-        </div>
-      </section>
-    </div>
-  </aside>
 
   <main class="page stocks-main">
     <div class="container">
@@ -133,74 +71,12 @@
   </main>
 
   <nav class="tabbar" aria-label="메인 메뉴">
+    <a href="insights.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg><span>인사이트</span></a>
     <a href="ungjup.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg><span>마켓뷰</span></a>
-    <button type="button" class="tabbar-btn" id="tab-insight-btn" aria-controls="insight-drawer" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2Z"/></svg><span>인사이트</span></button>
     <a href="holdings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>관심종목 &amp; 뉴스</span></a>
   </nav>
   <script src="assets/js/quotes.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/ungjup.js?v=3"></script>
-  <script src="assets/js/covered.js"></script>
-  <script>
-    (function () {
-      var drawer = document.getElementById("insight-drawer");
-      var backdrop = document.getElementById("insight-backdrop");
-      var closeBtn = document.getElementById("insight-close");
-      var triggers = [
-        document.getElementById("insight-edge-btn"),
-        document.getElementById("nav-insight-btn"),
-        document.getElementById("tab-insight-btn")
-      ].filter(Boolean);
-      if (!drawer || !backdrop) return;
-
-      function setExpanded(open) {
-        triggers.forEach(function (el) {
-          el.setAttribute("aria-expanded", open ? "true" : "false");
-        });
-      }
-
-      function openDrawer() {
-        drawer.classList.add("open");
-        drawer.setAttribute("aria-hidden", "false");
-        backdrop.hidden = false;
-        document.body.classList.add("insight-open");
-        setExpanded(true);
-        requestAnimationFrame(function () {
-          window.dispatchEvent(new Event("resize"));
-        });
-      }
-
-      function closeDrawer() {
-        drawer.classList.remove("open");
-        drawer.setAttribute("aria-hidden", "true");
-        backdrop.hidden = true;
-        document.body.classList.remove("insight-open");
-        setExpanded(false);
-        if (location.hash === "#insights" && history.replaceState) {
-          history.replaceState(null, "", location.pathname + location.search);
-        }
-      }
-
-      function toggleDrawer() {
-        if (drawer.classList.contains("open")) closeDrawer();
-        else openDrawer();
-      }
-
-      triggers.forEach(function (el) {
-        el.addEventListener("click", toggleDrawer);
-      });
-      if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
-      backdrop.addEventListener("click", closeDrawer);
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && drawer.classList.contains("open")) closeDrawer();
-      });
-
-      function checkHash() {
-        if (location.hash === "#insights") openDrawer();
-      }
-      window.addEventListener("hashchange", checkHash);
-      checkHash();
-    })();
-  </script>
+  <script src="assets/js/main.js?v=4"></script>
+  <script src="assets/js/ungjup.js?v=4"></script>
 </body>
 </html>
