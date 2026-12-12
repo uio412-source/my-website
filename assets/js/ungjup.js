@@ -269,8 +269,8 @@
     const pack = state.cache[state.cur];
     if (!pack) return;
     const { meta } = pack;
-    const box = $("crash")
-    if (!box) return;;
+    const box = $("crash");
+    if (!box) return;
     const st = pack.crash || (pack.crash = crashStats(pack.rows));
     const fromEvent = state.crashBase === "event";
     const key = fromEvent ? "event_f" : "trough_f";
@@ -362,10 +362,10 @@
   });
 
   // ---------- 컨트롤 ----------
-  function seg(id, key, parse{)
+  function seg(id, key, parse) {
     const el = $(id);
     if (!el) return;
-    el    .addEventListener("click", (e) => {
+    el.addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
       $(id).querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
