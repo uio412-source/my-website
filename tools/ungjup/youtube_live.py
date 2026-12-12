@@ -41,8 +41,8 @@ CHANNELS = [
      "topic": "시황분석·종목"},
     {"key": "jieun", "name": "이지은의 이지스탁", "handle": "@easyunstock", "channel_id": "UCn7NS6hWwvD9ga1z22emTDA",
      "playlist": "PLUN6uKXPg5wdrbF-keSP49rzC5dKbQqnC", "topic": "핵심 이슈 요약"},
-    {"key": "moneycomics", "name": "머니코믹스", "handle": "@moneycomics", "channel_id": "UCVJxCrTpj-LSHAAh-HeRabg",
-     "topic": "라이브 방송", "link_only": True},
+    {"key": "wepoll", "name": "위폴 WePoll", "handle": "@wepoll_original", "channel_id": "UCMnFS27HnroIc1D4ct37TUA",
+     "topic": "라이브 방송"},
 ]
 
 
