@@ -10,6 +10,8 @@
 .wl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .wl-head h1 { font-size: 1.5rem; margin: 0; letter-spacing: -.02em; }
 .wl-sub { margin: 2px 0 0; font-size: .8rem; color: var(--color-muted); }
+.wl-upd time { font-weight: 700; color: var(--color-text); font-variant-numeric: tabular-nums; }
+.wl-upd.stale, .wl-upd.stale time { color: color-mix(in srgb, var(--cat-4) 65%, var(--color-text)); }
 .wl-add {
   display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
   font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer;

@@ -8,6 +8,7 @@
 - `data/inbox/<종류>/YYYY-MM-DD-<출처>.json` 파일을 **새로 추가**하는 PR만 올립니다.
 - PR이 열리면 GitHub Actions(`수집 데이터 양식 검사`)가 양식을 검사하고(틀리면 빨간 X와 한국어 오류), `main`에 머지되면 배포 때 `tools/data/inbox.py merge`가 화면용 DB에 합칩니다.
 - `ai/chatgpt/data-*` 브랜치 PR은 **자동 머지**됩니다(`수집 PR 자동 머지`): 마지막 커밋 10분 뒤 `data/inbox` 새 파일만 있고 양식 검사를 통과하면 머지·배포. 그래서 **커밋을 다 올린 뒤에 PR을 여세요.** 기존 파일 수정·삭제나 inbox 밖 파일이 섞이면 자동 머지하지 않고 PR에 이유를 댓글로 남깁니다.
+- **머지 경로는 하나입니다(2026-12-12).** `ai/chatgpt/data-*` 수집 PR은 워크플로만 머지합니다. 올린 에이전트(Pickle·Grok 포함)는 직접 머지하지 않습니다 — 직접 머지하면 워크플로의 검사·배포·대기열 갱신을 건너뜁니다. inbox 기존 파일 수정, `docs/`·`data/agent-notes/`·화면 DB·코드처럼 inbox 새 파일이 아닌 것이 하나라도 섞이면 수집 PR이 아니므로 `ai/chatgpt/data-` 브랜치를 쓰지 말고 `ai/<에이전트>/…` 브랜치로 따로 올립니다(9장). 수집 파일과 기록·문서 수정이 같이 나오면 PR을 두 개로 나눕니다.
 - 같은 항목을 다음에 다시 수집하면(같은 `id`·같은 카드사+제목) **나중 파일 값이 이깁니다.** 매번 그 출처의 현재 내용 전체를 다시 담아도 됩니다.
 - 무엇을 먼저 모을지는 `data/collect-queue.json`(수집 대기열)에 있습니다. → **10장 실행 한도와 순서**
 - ChatGPT·Pickle·Claude가 함께 모읍니다. **작업을 시작하기 전에 9장 조율 규칙(대기열 · `data/inbox/` · 열린 PR 확인)을 먼저 보고 겹치지 않는 항목만 고릅니다.**
@@ -456,6 +457,7 @@
 - 접미사는 영문 소문자·숫자·하이픈만 씁니다(파일 이름 `YYYY-MM-DD-<영문 소문자 출처>.json`).
 - Pickle도 브랜치를 `ai/chatgpt/data-`로 시작하게 해 자동 머지 대상이 되게 하되, **커밋을 다 올린 뒤에 PR을 엽니다**(자동 머지는 마지막 커밋 10분 뒤에 봅니다).
 - 코드·문서를 고치는 PR(Pickle의 `ai/pickle/…` 등)은 자동 머지 대상이 아닙니다. 사람이 보고 머지합니다.
+- **`ai/chatgpt/data-*` 수집 PR은 올린 에이전트가 직접 머지하지 않습니다**(2026-12-12). 워크플로가 마지막 커밋 10분 뒤 검사해 머지하고 배포·대기열 갱신까지 합니다. 그 PR에 inbox 새 파일이 아닌 것(기존 inbox 파일 수정, `docs/`, `data/agent-notes/`, `data/agent-status.json`, `hotels/events.json`, `paymorevent/data/*` 등)이 섞이면 워크플로가 머지하지 않으므로, 그런 변경은 처음부터 `ai/<에이전트>/…` 브랜치의 별도 PR로 올립니다. 2026-12-12 Pickle 수집 PR #892·#894·#895는 기록·문서나 기존 inbox 수정이 섞인 채 `ai/chatgpt/data-` 브랜치로 올라가 1~2분 만에 직접 머지돼, 워크플로가 10분 대기 뒤 볼 PR이 없었습니다.
 - 에이전트별 기록 파일: ChatGPT `data/agent-notes/chatgpt.json` · Claude `data/agent-notes/claude.json` · Pickle `data/agent-notes/pickle.json` · Grok `data/agent-notes/grok.json`.
 
 ### 공용 현황판 (무엇이 됐고 무엇이 안 됐는지 서로 보기)
@@ -478,7 +480,7 @@
 ### 대기열 갱신
 
 - `data/collect-queue.json`은 **손으로 고치지 않습니다.** `python tools/data/queue.py`가 `data/inbox/`·카드 DB(`paymorevent/data/catalog-snapshot.json`)·`hotels/valet.json`을 읽어 다시 만듭니다. inbox에 key가 있으면 `done`, 발레파킹에만 있으면 `valet-only`가 됩니다.
-- 수집 PR이 `main`에 머지되면 자동 머지(`tools/data/automerge.py`)가 대기열을 다시 만들어 `data/collect-queue.json`만 담은 PR을 곧바로 머지합니다(main은 PR로만 바뀝니다). 사람이 직접 돌릴 때는 `python tools/data/queue.py` 뒤에 `data/collect-queue.json`을 함께 올립니다.
+- 수집 PR이 `main`에 머지되면 자동 머지(`tools/data/automerge.py`)가 대기열을 다시 만들어 `data/collect-queue.json`만 담은 PR을 곧바로 머지합니다(main은 PR로만 바뀝니다). 이 PR을 만들려면 저장소 설정 Settings → Actions → General → Workflow permissions의 **Allow GitHub Actions to create and approve pull requests**가 켜져 있어야 합니다. 꺼져 있으면 실행 요약과 경고에 '대기열: 갱신 실패 … not permitted to create or approve pull requests'가 남습니다(2026-12-06부터 이 상태). 사람이 직접 돌릴 때는 `python tools/data/queue.py` 뒤에 `data/collect-queue.json`을 함께 올립니다.
 - 대기열 key보다 자세한 key(예: `hyundai-visa-infinite-the-black`)를 수집하면 대기열의 기본 key(`hyundai-visa-infinite`)도 `done`으로 표시됩니다.
 
 ## 10. 실행 한도와 순서 (매일 한 번, 끝까지 마치기)
@@ -568,7 +570,7 @@
 | Marriott | https://www.marriott.com/ko/offers.mi |
 | Hilton | https://www.hilton.com/en/offers/ |
 | IHG | https://www.ihg.com/content/kr/ko/offers |
-| Accor | https://all.accor.com/a/ko/deals-corner.html (2쪽까지) · 초대 회원 대상 오퍼(예: 2026-12 숙박 1회 5,000P `offers/50m-loyalty-reward-points.html`)·파트너 연동 보너스는 이 목록에 안 나오니 ALL 오퍼 주소를 검색해 공식 페이지에서 확인 |
+| Accor | https://all.accor.com/a/ko/deals-corner.html (2쪽까지) · 초대 회원 대상 오퍼(예: 2026-12 숙박 1회 5,000P `offers/50m-loyalty-reward-points.html`)·파트너 연동 보너스·엔니스모어 브랜드 오퍼(예: 2026-12 포인트 2·3배 `offers/ennismore-bonus-points-offer.html`, 앞선 20% 할인 `offers/ennismore-offer-2026.html`)는 이 목록에 안 나오니 ALL 오퍼 주소를 검색해 공식 페이지에서 확인 |
 | Hyatt | https://world.hyatt.com/content/gp/ko/offers.html |
 
 

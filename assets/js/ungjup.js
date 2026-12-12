@@ -17,10 +17,39 @@
   };
   const pct = (v, d = 1) => (v == null ? "-" : (v > 0 ? "+" : "") + (v * 100).toFixed(d) + "%");
   const fmtPrice = (v, unit) => fmtNum(v, unit, unit === "$" ? 2 : 0);
+  // 등락은 색과 함께 ▲▼ 기호로도 보여 줌 (색약·다크 모드에서도 구분되게). 화면 읽기에는 '상승/하락/보합'
   const changeLabel = (change) => {
+    if (change == null || !Number.isFinite(change)) return `<span class="uj-change">-</span>`;
     const trend = change > 0 ? " up" : change < 0 ? " down" : "";
-    return `<span class="uj-change${trend}">${pct(change, 2)}</span>`;
+    const mark = change > 0 ? "▲" : change < 0 ? "▼" : "";
+    const word = change > 0 ? "상승" : change < 0 ? "하락" : "보합";
+    return `<span class="uj-change${trend}"><span class="sr-only">${word} </span><span aria-hidden="true">${mark}</span>${(Math.abs(change) * 100).toFixed(2)}%</span>`;
   };
+  // 데이터 파일의 updated("2026-12-12 06:41 UTC") → 한국 시간 '12월 12일 오후 3:41 갱신'
+  const updatedAt = (s) => {
+    const t = new Date(String(s || "").replace(" UTC", "Z").replace(" ", "T"));
+    return Number.isFinite(t.getTime()) ? t : null;
+  };
+  // 한국 시간으로 '오늘 오전 6:41' 또는 '12월 11일 오후 4:41'
+  const whenText = (t) => {
+    const kst = (d) => d.toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul" });
+    const time = t.toLocaleTimeString("ko-KR", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Seoul" });
+    return (kst(t) === kst(new Date()) ? "오늘" : t.toLocaleDateString("ko-KR", { month: "long", day: "numeric", timeZone: "Asia/Seoul" })) + " " + time;
+  };
+  function renderUpdated(updated) {
+    const box = $("uj-updated");
+    if (!box) return;
+    const t = updatedAt(updated);
+    if (!t) { box.hidden = true; return; }
+    const when = whenText(t);
+    const hours = (Date.now() - t) / 36e5;
+    // 데이터는 하루 두 번(06:40·16:40) 갱신되니 하루 반이 넘게 지났으면 알려 줌
+    const stale = hours > 36;
+    box.hidden = false;
+    box.classList.toggle("stale", stale);
+    box.innerHTML = `<time datetime="${t.toISOString()}">${when}</time> 갱신` +
+      (stale ? ` · 최신 데이터가 아닐 수 있어요` : "") + ` <span class="uj-upd-note">· 등락은 전일 종가 대비</span>`;
+  }
   const LV_MAX = 1000;
   const lvColor = (lv) => (lv >= 900 ? css("--lv-high") : lv >= 400 ? css("--lv-mid") : css("--lv-low"));
 
@@ -614,6 +643,7 @@
 
   async function loadAssets(scrollCard) {
     const idx = await getData("index.json");
+    renderUpdated(idx.updated);
     // 이전 배포 데이터가 캐시에 남아 있더라도 교체된 종목은 표시하지 않는다.
     const assets = idx.assets.filter((asset) => asset.id !== "ndx" && asset.id !== "qld");
     if (!assets.length) throw new Error("차트 데이터 없음");

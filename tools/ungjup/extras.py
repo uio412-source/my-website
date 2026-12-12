@@ -102,10 +102,32 @@ def build_symbols(out):
     print(f"종목 목록: 미국 {us:,} · 한국 {len(rows) - us:,}")
 
 
+def news_key(title):
+    """언론사만 바꿔 실은 같은 기사를 묶기 위한 비교용 제목 (watchlist.js의 newsKey와 같은 규칙)"""
+    t = re.sub(r"^\s*(\[[^\]]{1,12}\]|【[^】]{1,12}】)\s*", "", title or "")
+    t = re.sub(r"\s*[｜|]\s*[^｜|]{1,30}$", "", t)
+    t = re.sub(r"\s*外\s*$", "", t)
+    return re.sub(r"[^0-9A-Za-z가-힣]", "", t).lower()
+
+
+def same_story(a, b):
+    """비교용 제목 둘이 같은 기사인지: 같거나, 12자 넘게 통째로 들어 있거나, 두 글자 조각이 절반 넘게 겹침"""
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    short, long = sorted((a, b), key=len)
+    if len(short) >= 12 and short in long:
+        return True
+    ga = {a[i:i + 2] for i in range(len(a) - 1)}
+    gb = {b[i:i + 2] for i in range(len(b) - 1)}
+    return len(ga & gb) / max(1, len(ga | gb)) >= 0.5
+
+
 def news_for(query, days=7, limit=3):
     q = urllib.parse.quote(f"{query} when:{days}d")
     xml = get(f"https://news.google.com/rss/search?q={q}&hl=ko&gl=KR&ceid=KR:ko", timeout=8)
-    items, titles = [], set()
+    items, titles = [], []
     for it in ET.fromstring(xml).iter("item"):
         title = it.findtext("title") or ""
         src = it.findtext("source") or ""
@@ -117,10 +139,10 @@ def news_for(query, days=7, limit=3):
         except Exception:
             continue
         link = it.findtext("link") or ""
-        key = re.sub(r"\W", "", title).casefold()
-        if not key or key in titles or not link.startswith("https://"):
+        key = news_key(title)
+        if not key or any(same_story(key, seen) for seen in titles) or not link.startswith("https://"):
             continue
-        titles.add(key)
+        titles.append(key)
         items.append({"title": title.strip(), "source": src, "link": link, "time": t.strftime("%Y-%m-%dT%H:%M:%SZ")})
         if len(items) >= limit:
             break

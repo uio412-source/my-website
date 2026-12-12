@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T06:14:10+09:00",
+  "generatedAt": "2026-12-12T12:57:16+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -756,6 +756,17 @@
             }
           },
           "result": "상세 1,579장 중 원본 414장·공식 페이지 1,165장"
+        },
+        {
+          "at": "2026-12-12",
+          "kind": "fix",
+          "what": "수집 PR 머지 경로 하나로 정리: ai/chatgpt/data-* 수집 PR은 워크플로만 머지(에이전트 직접 머지 금지, 섞인 변경은 ai/<에이전트>/ 브랜치), PR이 닫히면 10분 대기 즉시 종료, 직접 머지·대기열 갱신 실패를 경고로 표시. 규칙서 9장·AGENTS.md·agent_sync 규칙 줄 갱신",
+          "checks": {
+            "yaml": "ok",
+            "py_compile": "ok",
+            "automergeDryRun": "#895 직접 머지 알림 확인"
+          },
+          "result": "대기열 갱신 PR은 저장소 설정 'Allow GitHub Actions to create and approve pull requests'가 꺼져 있어 2026-12-06부터 실패 중(설정 변경 필요)"
         }
       ],
       "openIssues": 36
@@ -766,10 +777,10 @@
       "updatedAt": "2026-12-12T07:10:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 896,
-        "title": "data: 12-12 전 영역 최신화 (Pickle) — 롯데 15건 갱신·2건 신규, 현대 8건 신규, 호텔 만료 정리",
-        "mergedAt": "2026-12-11T21:10:36Z",
-        "mergedAtKST": "2026-12-12 06:10"
+        "number": 897,
+        "title": "chore(agent): Pickle 12일차 전 영역 최신화 기록 — PR #896·배포 확인",
+        "mergedAt": "2026-12-11T21:15:26Z",
+        "mergedAtKST": "2026-12-12 06:15"
       },
       "runs": [
         {
@@ -1553,11 +1564,21 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 214.7,
+      "ageHours": 221.5,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
+    {
+      "number": 898,
+      "title": "data(hotels): 아코르 엔니스모어 포인트 2·3배 프로모 추가",
+      "agent": "Claude",
+      "branch": "ai/claude/accor-ennismore-bonus",
+      "createdAtKST": "2026-12-12 12:53",
+      "area": "3파일 · data/inbox/hotel-events 1 · docs/ 1 · hotels/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/898",
+      "draft": true
+    },
     {
       "number": 877,
       "title": "feat(cards): 카드 계산기 첫 탭에 '받을 혜택' 추가",
@@ -1566,7 +1587,7 @@
       "createdAtKST": "2026-12-11 14:00",
       "area": "14파일 · paymorevent/ 9 · data/ 2 · docs/ 2 외 1곳",
       "url": "https://github.com/uio412-source/my-website/pull/877",
-      "draft": true
+      "draft": false
     },
     {
       "number": 795,
@@ -1596,16 +1617,6 @@
       "createdAtKST": "2026-11-30 14:00",
       "area": "9파일 · data/inbox/card-terms 4 · paymorevent/ 3 · tools/data 2",
       "url": "https://github.com/uio412-source/my-website/pull/695",
-      "draft": false
-    },
-    {
-      "number": 688,
-      "title": "fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/fix-generated-picking-guards-1130",
-      "createdAtKST": "2026-11-30 13:08",
-      "area": "4파일 · paymorevent/ 2 · tools/data 2",
-      "url": "https://github.com/uio412-source/my-website/pull/688",
       "draft": false
     },
     {
@@ -1700,6 +1711,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 897,
+      "title": "chore(agent): Pickle 12일차 전 영역 최신화 기록 — PR #896·배포 확인",
+      "agent": "Pickle",
+      "branch": "ai/pickle/events-2026-12-12-record",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T21:15:26Z",
+      "mergedAtKST": "2026-12-12 06:15",
+      "createdAt": "2026-12-11T21:14:39Z",
+      "createdAtKST": "2026-12-12 06:14",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/897"
+    },
     {
       "number": 896,
       "title": "data: 12-12 전 영역 최신화 (Pickle) — 롯데 15건 갱신·2건 신규, 현대 8건 신규, 호텔 만료 정리",
@@ -2147,34 +2172,6 @@
       "area": "1파일 · paymorevent/ 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/859"
-    },
-    {
-      "number": 858,
-      "title": "fix(cards): K-패스 → 모두의카드 이름 13장 갱신 + 쇼핑앤조이 표기 정정",
-      "agent": "Claude",
-      "branch": "ai/claude/fix-card-names-modu",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T03:52:23Z",
-      "mergedAtKST": "2026-12-11 12:52",
-      "createdAt": "2026-12-11T03:04:43Z",
-      "createdAtKST": "2026-12-11 12:04",
-      "area": "8파일 · paymorevent/ 5 · tools/data 2 · docs/ 1",
-      "files": 8,
-      "url": "https://github.com/uio412-source/my-website/pull/858"
-    },
-    {
-      "number": 857,
-      "title": "card-terms: 상품안내장 기반 정밀 DB 123장 + 정밀 칸 스키마",
-      "agent": "기타",
-      "branch": "claude/card-db-guides",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T03:50:41Z",
-      "mergedAtKST": "2026-12-11 12:50",
-      "createdAt": "2026-12-11T02:50:22Z",
-      "createdAtKST": "2026-12-11 11:50",
-      "area": "20파일 · data/inbox/card-terms 13 · data/ 2 · docs/ 2 외 2곳",
-      "files": 20,
-      "url": "https://github.com/uio412-source/my-website/pull/857"
     },
     {
       "number": 867,
