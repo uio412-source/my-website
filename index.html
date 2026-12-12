@@ -3,13 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mr. Stocks</title>
-  <meta http-equiv="refresh" content="0; url=ungjup.html">
-  <link rel="canonical" href="ungjup.html">
-  <script>location.replace("ungjup.html" + location.hash);</script>
+  <title>Mr.Cards &amp; Pay</title>
+  <meta http-equiv="refresh" content="0; url=paymorevent/">
+  <link rel="canonical" href="paymorevent/">
+  <script>
+    // 첫 화면은 Mr.Cards & Pay. 예전 Stocks 주소(index.html#qqq 같은 지수 해시)는 마켓뷰로 보냄.
+    var h = location.hash;
+    location.replace(/^#(qqq|spy|gld|ks200|btc|ndx)$/i.test(h) ? "ungjup.html" + h : "paymorevent/" + h);
+  </script>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 </head>
 <body>
-  <p><a href="ungjup.html">Mr. Stocks 차트로 이동</a></p>
+  <p><a href="paymorevent/">Mr.Cards &amp; Pay로 이동</a></p>
 </body>
 </html>

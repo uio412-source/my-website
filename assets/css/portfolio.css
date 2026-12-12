@@ -388,7 +388,6 @@ body.cm-on .wl-breadth, body.cm-on .wl-layout, body.cm-on .wl-sub { display: non
   body.cm-on .cm-head { padding: 8px 10px 6px; }
   body.cm-on .cm-row2 { margin-top: 3px; }
   body.cm-on .cm-meter { margin-top: 5px; height: 6px; }
-  .cm-plot { height: clamp(220px, calc(100svh - 400px), 480px); }
   .cm-foot { padding: 6px 10px 8px; gap: 5px 8px; }
   .cm-seg button { padding: 5px 9px; font-size: .72rem; }
 }
@@ -424,3 +423,31 @@ body.cm-on .wl-breadth, body.cm-on .wl-layout, body.cm-on .wl-sub { display: non
 .sheet { border-radius: 22px; box-shadow: var(--shadow-md); }
 .btn-soft, .btn-danger { transition: transform .14s ease, background .16s ease, border-color .16s ease; }
 .btn-soft:active, .btn-danger:active { transform: scale(.97); }
+
+/* ----- 관심종목 & 뉴스 · 차트모드: 세로 스크롤 없이 한 화면 (HJ 2026-12-13 "상하 스크롤 생기지 않게") -----
+   화면 높이(100svh)를 머리말·목록·뉴스가 나눠 쓰고, 종목 목록과 뉴스는 각자 칸 안에서만 넘어감.
+   차트모드는 그래프가 남는 높이를 채움(창이 낮으면 그래프가 줄어듦). */
+body.wl-onepage { height: 100svh; overflow: hidden; display: flex; flex-direction: column; }
+body.wl-onepage > .site-header { flex: none; }
+body.wl-onepage .wl { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding-bottom: 14px; }
+body.wl-onepage .wl > .container { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+body.wl-onepage :is(.wl-head, .wl-breadth, .wl-controls, .wl-sec-head) { flex: none; }
+body.wl-onepage .wl-layout { flex: 1 1 auto; min-height: 0; grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+body.wl-onepage .wl-main { min-height: 0; display: flex; flex-direction: column; }
+body.wl-onepage .wl-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; padding: 2px; margin: -2px; }
+body.wl-onepage .wl-news { position: static; max-height: none; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+body.wl-onepage.cm-on .cm { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; padding-bottom: 0; }
+body.wl-onepage.cm-on .cm-card { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+body.wl-onepage.cm-on :is(.cm-head, .cm-foot) { flex: none; }
+body.wl-onepage .cm-plot { flex: 1 1 auto; min-height: 140px; height: auto; }
+@media (max-width: 960px) {
+  body.wl-onepage:not(.cm-on) .wl-layout { display: flex; flex-direction: column; }
+  body.wl-onepage .wl-news { flex: none; overflow: visible; margin-bottom: 12px; }
+  body.wl-onepage .wl-main { flex: 1 1 auto; }
+}
+@media (max-width: 720px) {
+  body.wl-onepage .wl { padding-top: 12px; padding-bottom: 8px; }
+  body.wl-onepage .wl-head { margin-bottom: 10px; }
+  body.wl-onepage .wl-breadth { margin-bottom: 12px; }
+  body.wl-onepage .news-card { min-height: 112px; }
+}

@@ -50,11 +50,29 @@
     state.items = out;
   }
 
+  // 배포 중간 몇 분 동안은 차트 파일(index.json)이 아직 없을 수 있어, 그때는 30초마다(최대 10번) 다시 받아 그립니다.
+  let indexTries = 0;
   async function loadIndex() {
     try {
       const idx = await getJSON(SRC + "index.json");
       state.avail = new Map((idx.items || []).map((it) => [it.symbol, it]));
-    } catch (e) { state.avail = new Map(); }
+    } catch (e) {
+      state.avail = new Map();
+      if (indexTries++ < 10) setTimeout(retryIndex, 30000);
+    }
+  }
+  async function retryIndex() {
+    try {
+      const idx = await fetch(SRC + "index.json?t=" + Date.now(), { cache: "no-store" }).then((r) => {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      });
+      state.avail = new Map((idx.items || []).map((it) => [it.symbol, it]));
+      state.cache.clear();
+      if (state.on && state.cur) { state.pack = null; await select(state.cur); } else renderHead();
+    } catch (e) {
+      if (indexTries++ < 10) setTimeout(retryIndex, 30000);
+    }
   }
 
   async function loadPack(symbol) {

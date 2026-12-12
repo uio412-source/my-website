@@ -221,7 +221,7 @@
     function draw() {
       const info = P[current];
       renderTabs(list, current, null, (id) => { current = id; draw(); }, $('t-programs'));
-      $('t-sub').textContent = `${info.name} · 등급별 달성 방법·제휴카드·혜택 · 2026년 기준. 등급을 누르면 나의 등급으로 지도에 반영돼요.`;
+      $('t-sub').textContent = `${info.name} · 2026년 기준`;
       $('glance').innerHTML = PERKS.slice(0, 4).map(([k, label]) => {
         const i = info.tiers.findIndex((t) => t.perks && t.perks[k]);
         return `<div><span>${label}</span><b>${i < 0 ? '없음' : esc(info.tiers[i].n) + '부터'}</b></div>`;

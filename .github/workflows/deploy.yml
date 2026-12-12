@@ -31,12 +31,36 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # 지난 배포에서 받은 줍줍 데이터를 먼저 깔아 둡니다. 저장소에 커밋된 것(2026-11-18, QQQ 없음)은 너무 오래돼서,
+      # 이번에 시세를 못 받은 종목도 지난번 값으로 남게 합니다(build.py가 못 받은 종목은 기존 파일을 유지).
+      - name: 지난 배포의 줍줍 데이터 불러오기
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/ungjup/*.json
+            data/ungjup/holdings
+            !data/ungjup/lv_model.json
+            !data/ungjup/oson_live.json
+          key: ungjup-data-${{ github.run_id }}
+          restore-keys: ungjup-data-
       - name: 줍줍 지표 데이터 갱신
-        # 실패해도 저장소에 들어 있는 데이터로 배포를 계속합니다.
+        # 실패해도 위에서 불러온 지난 데이터로 계속하고, 바로 아래 점검에서 최종 판단합니다.
         continue-on-error: true
         run: |
           pip install --quiet numpy pandas
           python tools/ungjup/build.py
+      - name: 줍줍 데이터 점검 (QQQ 등 마켓뷰 종목·관심종목 차트가 빠졌거나 7일 넘게 오래되면 배포 중단)
+        # 중단되면 GitHub Pages에는 이전 배포본이 그대로 남습니다. (2026-12-13 "qqq 또 사라졌네")
+        run: python tools/ungjup/check_deploy.py
+      - name: 점검을 통과한 줍줍 데이터 저장 (다음 배포용)
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            data/ungjup/*.json
+            data/ungjup/holdings
+            !data/ungjup/lv_model.json
+            !data/ungjup/oson_live.json
+          key: ungjup-data-${{ github.run_id }}
       - name: 인사이트 '오선의 미국 증시' 영상 4개 (유튜브 RSS, 커밋 안 함)
         # 못 받으면 저장소·공개본 목록을 그대로 둡니다(빈 목록을 쓰지 않음). 실패해도 배포는 계속합니다.
         continue-on-error: true

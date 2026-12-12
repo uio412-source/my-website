@@ -1,0 +1,55 @@
+/* ----- 유리 느낌 칸 (HJ 2026-12-13: "하단 네비바 유리처럼 칸들도"): 하단 탭바와 같은 반투명·흐림·윗선 빛.
+   색과 글자는 그대로 두고 바탕·테두리·그림자만 바꿉니다. 맨 마지막에 불러와 앞 규칙을 덮습니다. ----- */
+.mc {
+  --glass-bg: linear-gradient(180deg, color-mix(in srgb, var(--mc-text) 5%, transparent), color-mix(in srgb, var(--mc-text) 1.5%, transparent)),
+    color-mix(in srgb, var(--mc-bg) 72%, transparent);
+  --glass-line: color-mix(in srgb, var(--mc-text) 12%, transparent);
+  --glass-shadow: 0 8px 24px rgba(0, 0, 0, .08), inset 0 1px 0 color-mix(in srgb, #ffffff 34%, transparent);
+  --glass-blur: blur(16px) saturate(170%);
+}
+:root[data-theme="dark"] .mc { --glass-shadow: 0 10px 28px rgba(0, 0, 0, .28), inset 0 1px 0 color-mix(in srgb, #ffffff 9%, transparent); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .mc { --glass-shadow: 0 10px 28px rgba(0, 0, 0, .28), inset 0 1px 0 color-mix(in srgb, #ffffff 9%, transparent); }
+}
+/* 큰 칸: 필터 묶음, 카드 목록, 상세 숫자 칸, 내 혜택 카드 줄, 사이트 전환 메뉴 */
+.mc :is(.mc-filters, .mc-rows, .cd-stats > div, .cl-row:not(.best)),
+.site-switch-menu {
+  background: var(--glass-bg);
+  border-color: var(--glass-line);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+.site-switch-menu {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--mc-text) 5%, transparent), color-mix(in srgb, var(--mc-text) 1.5%, transparent)),
+    color-mix(in srgb, var(--mc-bg) 84%, transparent);
+}
+.mc .cd-stats > div.hl {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--mc-up) 9%, transparent), color-mix(in srgb, var(--mc-up) 3%, transparent)),
+    color-mix(in srgb, var(--mc-bg) 72%, transparent);
+  border-color: color-mix(in srgb, var(--mc-up) 32%, transparent);
+}
+/* 작은 칸: 칩, 버튼, 정렬 선택, 상세 탭 */
+.mc :is(.mc-chips button:not([aria-pressed="true"]), .mc-btn:not(.primary), .cd-jump a),
+.theme-btn {
+  background: var(--glass-bg);
+  border-color: var(--glass-line);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, #ffffff 22%, transparent);
+}
+.mc .mc-chiprow.issuers .mc-chips button:not([aria-pressed="true"]) { border-color: transparent; }
+.mc .mc-chips button[aria-pressed="true"], .mc .mc-btn.primary {
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--mc-primary) 30%, transparent), inset 0 1px 0 color-mix(in srgb, #ffffff 30%, transparent);
+}
+/* 정렬 선택: 화살표가 배경 그림이라 바탕은 두고 테두리·윗선 빛만 */
+.mc .mc-select { border-color: var(--glass-line); box-shadow: inset 0 1px 0 color-mix(in srgb, #ffffff 22%, transparent); }
+/* 상세 탭줄: 위에 붙을 때 뒤 내용이 비치지 않게 흐림 */
+.mc .cd-jump {
+  background: color-mix(in srgb, var(--mc-bg) 84%, transparent);
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+}
+/* 하단 탭바: 뒤 글자가 겹쳐 읽히지 않게 바탕을 더 채움 (휴대폰 브라우저에 따라 흐림이 약함) */
+@media (max-width: 720px) {
+  .mc-tabbar { background: color-mix(in srgb, var(--mc-bg) 86%, transparent); }
+}
+/* 눌린·펼친 상태는 원래 강조색 그대로 */
+.mc .mc-btn[aria-expanded="true"], .mc .cd-jump a:hover { border-color: var(--mc-primary); }
+.mc .my-toggle[aria-pressed="true"] { border-color: var(--mc-primary); background: color-mix(in srgb, var(--mc-primary) 8%, var(--mc-bg)); }

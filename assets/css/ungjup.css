@@ -336,7 +336,15 @@
 .band-card { border-radius: 14px; box-shadow: var(--shadow-xs); transition: transform .16s var(--ease-spring, ease), box-shadow .16s ease; }
 .band-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
 
-/* 큰 화면은 한 화면에 맞추되, 창이 낮으면 스크롤로 아래 패널까지 보이게 */
+/* 마켓뷰는 세로 스크롤 없이 한 화면 (HJ 2026-12-13 "상하 스크롤 생기지 않게"):
+   화면 높이(100svh)를 머리말·카드·차트 패널이 나눠 쓰고, 차트가 남는 높이를 채움. 창이 낮으면 차트가 줄어듦. */
+body.stocks-onepage { height: 100svh; overflow: hidden; display: flex; flex-direction: column; }
+body.stocks-onepage > .site-header { flex: none; }
+body.stocks-onepage .stocks-main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+body.stocks-onepage .stocks-main > .container { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+body.stocks-onepage :is(.qroll, .uj-carousel-wrap, .uj-updated, .uj-controls, .uj-err) { flex: none; }
+body.stocks-onepage .uj-panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+body.stocks-onepage .uj-chart { flex: 1 1 auto; min-height: 140px; height: auto; }
 body.stocks-onepage .stocks-main { padding: 12px 0 20px; }
 body.stocks-onepage .qroll { margin: 0 0 10px; padding: 8px 46px 8px 14px; }
 body.stocks-onepage .qroll-photo { width: 38px; height: 38px; }
@@ -352,7 +360,6 @@ body.stocks-onepage .uj-updated { margin: -4px 0 8px; font-size: .72rem; }
 body.stocks-onepage .uj-panel { padding: 14px 16px; }
 body.stocks-onepage .uj-controls { justify-content: space-between; margin-bottom: 6px; gap: 6px 12px; }
 body.stocks-onepage .uj-legend { margin: 0; }
-body.stocks-onepage .uj-chart { height: clamp(280px, calc(100svh - 415px), 470px); }
 
 .insights-main { padding: 20px 0 64px; }
 .insights-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2px 14px; margin-bottom: 14px; }
@@ -375,7 +382,6 @@ body.stocks-onepage .uj-chart { height: clamp(280px, calc(100svh - 415px), 470px
   body.stocks-onepage .uj-controls { gap: 5px 6px; margin-bottom: 4px; }
   body.stocks-onepage .uj-seg button { padding: 4px 8px; font-size: .72rem; }
   body.stocks-onepage .uj-legend { font-size: .66rem; gap: 3px 8px; }
-  body.stocks-onepage .uj-chart { height: clamp(185px, calc(100svh - 385px), 420px); }
   .insights-main { padding: 14px 0 40px; }
   .insights-head { grid-template-columns: minmax(0, 1fr); }
   .insights-head h1 { font-size: 1.25rem; }

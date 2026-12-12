@@ -38,7 +38,7 @@ const COMMUNITY_PICKS: Readonly<Record<string, {reason: string}>> = communityCar
 type Tab = 'cards' | 'cashback' | 'events' | 'mine' | 'calc';
 const SECTIONS: Record<Tab, {title: string; sub: string}> = {
   cards: {title: '카드상품 검색', sub: ''},
-  cashback: {title: '발급이벤트', sub: '네이버페이 · 카카오페이 · 아정당 · 뽐뿌 발급 지원금'},
+  cashback: {title: '발급이벤트', sub: ''},
   events: {title: '카드사 이벤트', sub: ''},
   mine: {title: '내 혜택', sub: ''},
   calc: {title: '카드 계산기', sub: ''},

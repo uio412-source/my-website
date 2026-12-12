@@ -317,7 +317,9 @@ def main():
         p["short"] = len(raw) < 200
         df = indicators(raw, p["year"], sma_min=60 if p["short"] else 200)
         vol = (model or {}).get("vol", {}).get(s) if not args.fit else None
-        series[s] = (df, vol or long_vol(df, p["year"]))
+        if vol is None or not math.isfinite(vol):  # 상장 직후(60거래일 미만)엔 변동성이 비어 있어 매번 다시 잼
+            vol = long_vol(df, p["year"])
+        series[s] = (df, vol)
     if not series:
         sys.exit(1)
 
@@ -325,7 +327,8 @@ def main():
     if model is None or args.fit:
         model = fit_model(series)
     for s, (df, v) in series.items():
-        model["vol"].setdefault(s, round(v, 4))
+        if math.isfinite(v):  # 아직 못 잰 변동성(NaN)은 저장하지 않아야 이력이 쌓인 뒤 다시 계산됨
+            model["vol"].setdefault(s, round(v, 4))
     MODEL.write_text(json.dumps(model, separators=(",", ":")))
 
     for s, (df, v) in series.items():

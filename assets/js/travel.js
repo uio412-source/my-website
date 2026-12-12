@@ -216,7 +216,7 @@
       const list = live.filter((e) => payCh === '전체' || chOf(e) === payCh)
         .map((e, i) => [e, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([e]) => e);
       const here = live.filter((e) => e.places.includes(sel)).length;
-      $('pay-sub').textContent = `현지에서 카드·간편결제로 결제할 때 받는 할인·캐시백 · ${byId[sel].name} ${here}건 · 전체 ${live.length}건`;
+      $('pay-sub').textContent = `${byId[sel].name} ${here}건 · 전체 ${live.length}건`;
       $('paychips').innerHTML = chans.length > 1 ? ['전체', ...chans].map((c) => `<button type="button" class="tv-chip" data-ch="${c}" aria-pressed="${c === payCh}">${c}<span>${c === '전체' ? live.length : live.filter((e) => chOf(e) === c).length}</span></button>`).join('') : '';
       const N = 8, shown = payOpen ? list : list.slice(0, N);
       $('paylist').innerHTML = !list.length ? '<div class="wl-rows"><p class="wl-empty">진행 중인 이벤트가 없어요.</p></div>' :

@@ -683,8 +683,23 @@
     step(e.key === "ArrowRight" ? 1 : -1);
   });
 
-  async function loadAssets(scrollCard) {
+  // 배포 중간(새 데이터가 올라가기 전 몇 분)이나 브라우저 캐시에 옛 index.json(QQQ 없이 ndx·qld)이 잡히면
+  // 캐시를 건너 다시 받고, 그래도 옛 것이면 30초마다(최대 10번) 새 데이터를 다시 확인합니다.
+  const hasCore = (idx) => Array.isArray(idx?.assets) && idx.assets.some((asset) => asset.id === "qqq");
+  let staleTries = 0;
+  async function freshIndex() {
     const idx = await getData("index.json");
+    if (hasCore(idx)) return idx;
+    try {
+      const again = await fetch(DATA + "index.json?schema=2&t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : null));
+      if (hasCore(again)) return again;
+    } catch { /* 아래에서 다시 시도 */ }
+    if (staleTries++ < 10) setTimeout(() => loadAssets(false).catch(() => {}), 30000);
+    return idx;
+  }
+
+  async function loadAssets(scrollCard) {
+    const idx = await freshIndex();
     renderUpdated(idx.updated);
     // 이전 배포 데이터가 캐시에 남아 있더라도 교체된 종목은 표시하지 않는다.
     const assets = idx.assets.filter((asset) => asset.id !== "ndx" && asset.id !== "qld");
