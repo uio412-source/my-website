@@ -1,9 +1,15 @@
 {
   "agent": "ChatGPT",
   "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-  "updatedAt": "2026-12-12T18:07:04+09:00",
-  "lock": {"areas": ["paymorevent/components/mine.tsx", "paymorevent/components/claim.tsx", "paymorevent/components/calc.tsx", "paymorevent/components/catalog.tsx", "paymorevent/components/customer-shell.tsx", "paymorevent/pages/main.tsx", "paymorevent/pages/curation.tsx", "paymorevent/curation", "paymorevent/app/curation.css"], "branch": "ai/chatgpt/cards-curation-1212", "since": "2026-12-12T17:52:57+09:00", "note": "내 혜택 통합·큐레이션 탭, 병합 후 해제"},
+  "updatedAt": "2026-12-12T18:23:23+09:00",
+  "lock": {"areas": ["assets/js/main.js", "assets/css/style.css", "paymorevent/components/customer-shell.tsx", "paymorevent/app/mr-cards.css", "paymorevent/app/mc.css", "404.html"], "branch": "ai/chatgpt/mr-sites-menu-1212", "since": "2026-12-12T18:22:13+09:00", "note": "사이트 전환 순서 변경·설명 제거, 병합 후 해제"},
   "runs": [
+    {
+      "at": "2026-12-12T18:23:23+09:00",
+      "kind": "sites-ui",
+      "summary": "Mr. 사이트 메뉴를 Cards & Pay → Stocks → Hotels → Travel로 통일하고 보조 문구 제거. Cards 하단과 404 서비스 목록도 정리. Cards 빌드·테스트 76개·공통 JS 구문 검사 및 12개 화면에서 모바일 360px/PC 1190px 메뉴 순서, 링크, 가로 넘침 검사 통과. 미해결 실패 없음.",
+      "queueKeys": []
+    },
     {
       "at": "2026-12-12T18:07:04+09:00",
       "kind": "cards-ui",
