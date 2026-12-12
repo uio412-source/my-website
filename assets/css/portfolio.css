@@ -351,7 +351,7 @@ body.cm-on .wl-breadth, body.cm-on .wl-layout, body.cm-on .wl-sub { display: non
   position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
   margin: 0; padding: 0 24px; text-align: center; font-size: .86rem; color: var(--color-muted);
 }
-.cm-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px 10px; flex-wrap: wrap; padding: 9px 12px calc(11px + env(safe-area-inset-bottom)); }
+.cm-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px 10px; flex-wrap: wrap; padding: 8px 12px 10px; }
 .cm-seg { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--color-bg-alt); }
 .cm-seg button {
   font: inherit; font-size: .78rem; font-weight: 700; color: var(--color-muted); cursor: pointer;
@@ -377,17 +377,25 @@ body.cm-on .wl-breadth, body.cm-on .wl-layout, body.cm-on .wl-sub { display: non
 .cm-op-lv[data-band="h"] { color: var(--lv-high); }
 .cm-op-lv[data-band="l"] { color: var(--color-muted); }
 .cm-opts .cm-op-none { font-size: .76rem; color: var(--color-muted); padding: 6px 8px; }
-
+@media (max-width: 720px) {
+  body.cm-on .wl { padding-top: 8px; padding-bottom: 84px; }
+body.cm-on .wl-head { margin-bottom: 8px; row-gap: 6px; }
+body.cm-on .wl-head h1 { font-size: 1.15rem; }
+body.cm-on .cm-head { padding: 8px 10px 6px; }
+body.cm-on .cm-row2 { margin-top: 3px; }
+body.cm-on .cm-meter { margin-top: 5px; height: 6px; }
+.cm-plot { height: clamp(180px, calc(100svh - 385px), 265px); }
+.cm-foot { padding: 6px 10px 8px; gap: 5px 8px; }
+.cm-seg button { padding: 5px 9px; font-size: .72rem; }
+}
 @media (max-width: 560px) {
   .wl-head { flex-wrap: wrap; row-gap: 10px; }
   .wl-head-act { width: 100%; justify-content: space-between; }
   .cm-t-full { display: none; }
   .cm-t-short { display: inline; }
-  .cm-seg button { padding: 10px 15px; }
   .cm-nav { width: 40px; height: 40px; }
   .cm-pick { max-width: 56%; }
   .cm-lv b { font-size: 1.35rem; }
-  .cm-plot { height: clamp(260px, 44dvh, 360px); }
   .cm-console, .cm-leg { gap: 8px; font-size: .62rem; }
   .cm-leg i { width: 10px; }
 }
