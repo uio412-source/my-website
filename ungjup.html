@@ -18,7 +18,7 @@
   <meta property="og:url" content="https://uio412-source.github.io/my-website/ungjup.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/css/style.css?v=4">
-  <link rel="stylesheet" href="assets/css/ungjup.css?v=4">
+  <link rel="stylesheet" href="assets/css/ungjup.css?v=5">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="stocks-onepage">
@@ -52,10 +52,15 @@
       <div class="uj-panel" id="uj-panel">
         <p class="uj-err" id="uj-error" role="status" hidden>데이터를 불러오지 못했습니다. 새로고침 버튼으로 다시 시도해 주세요.</p>
         <div class="uj-controls">
+          <div class="uj-seg" id="uj-interval" role="group" aria-label="봉 단위">
+            <button data-interval="d" class="on">일봉</button>
+            <button data-interval="w">주봉</button>
+            <button data-interval="m">월봉</button>
+          </div>
           <div class="uj-seg" id="uj-range" role="group" aria-label="기간">
+            <button data-range="0.25">3개월</button>
             <button data-range="0.5">6개월</button>
-            <button data-range="1">1년</button>
-            <button data-range="3" class="on">3년</button>
+            <button data-range="1" class="on">1년</button>
             <button data-range="5">5년</button>
             <button data-range="0">전체</button>
           </div>
@@ -77,6 +82,6 @@
   </nav>
   <script src="assets/js/quotes.js"></script>
   <script src="assets/js/main.js?v=4"></script>
-  <script src="assets/js/ungjup.js?v=4"></script>
+  <script src="assets/js/ungjup.js?v=5"></script>
 </body>
 </html>
