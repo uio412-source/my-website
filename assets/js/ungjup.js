@@ -3,6 +3,10 @@
   const DATA = "data/ungjup/";
   const $ = (id) => document.getElementById(id);
   const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+// 지수/자산 표시 이름 — 티커 대신 한국어 이름으로 보여 준다.
+const DISPLAY_NAME = { qqq: "나스닥100", ndx: "나스닥100", spy: "S&P500", gld: "국제금", btc: "BTC", ks200: "코스피200", qld: "나스닥100 2배" };
+const disp = (a) => DISPLAY_NAME[(a && (a.id || a.symbol)) || ""] || DISPLAY_NAME[(a && (a.id || "").toLowerCase()) || ""] || (a && a.name) || "";
+
 
   // 새로고침 버튼(main.js)을 누른 뒤에는 캐시를 건너뛰고 받음
   const getData = (file) => window.MS.getJSON(DATA + file + "?schema=2");
@@ -92,7 +96,7 @@
       b.setAttribute("role", "tab");
       b.dataset.id = a.id;
       b.innerHTML = `
-        <div class="nm">${a.name}<span class="uj-chip z${L.zone}">${ZONE_SHORT[L.zone]}</span></div>
+        <div class="nm">${disp(a)}<span class="uj-chip z${L.zone}">${ZONE_SHORT[L.zone]}</span></div>
         <div class="lv"><small>LV</small>${L.lv ?? "-"}</div>
         <div class="bar"><i style="width:${(L.lv ?? 0) / LV_MAX * 100}%;background:${lvColor(L.lv)}"></i></div>
         <div class="uj-quote" title="${a.desc} · 전일 대비"><span>${fmtPrice(L.close, a.unit)}</span>${changeLabel(L.change)}</div>`;
@@ -191,7 +195,7 @@
     const chips = list.map((a) => {
       const el = document.createElement("button");
       el.className = "spec-pin " + bandOf(a.last.lv).cls + (a.id === state.cur ? " on" : "");
-      el.innerHTML = `${a.name}<b>${a.last.lv}</b>`;
+      el.innerHTML = `${disp(a)}<b>${a.last.lv}</b>`;
       el.addEventListener("click", () => select(a.id, true));
       pins.appendChild(el);
       return { a, el, x: ((a.last.lv - 1) / 999) * W, w: el.offsetWidth };
@@ -235,7 +239,7 @@
     const pack = state.cache[state.cur];
     if (!pack || !pack.meta) { renderRefEmpty(); return; }
     const { meta } = pack;
-    if ($("ref-asset")) $("ref-asset").textContent = meta.name || "";
+    if ($("ref-asset")) $("ref-asset").textContent = disp(meta) || meta.name || "";
     const now = meta.last?.lv;
     const rows = meta.stats?.by_level;
     if ($("ref-bands")) {
@@ -823,7 +827,9 @@
     renderUpdated(idx.updated);
     // 이전 배포 데이터가 캐시에 남아 있더라도 교체된 종목은 표시하지 않는다.
     const allIds = new Set(idx.assets.map((asset) => asset.id));
-    const assets = idx.assets.filter((asset) => asset.id !== "ndx" && asset.id !== "qld");
+    // qqq가 있으면 ndx/qld는 중복이라 숨기고, qqq가 없으면(로컬 스냅샷·구 배포본) ndx를 그대로 보여 준다.
+    const hasQQQ = idx.assets.some((asset) => asset.id === "qqq");
+    const assets = idx.assets.filter((asset) => (hasQQQ ? asset.id !== "ndx" && asset.id !== "qld" : asset.id !== "qld"));
     if (!assets.length) throw new Error("차트 데이터 없음");
 
     state.allIds = allIds;
@@ -845,3 +851,4 @@
   // 오른쪽 아래 새로고침 버튼: 지수 목록과 지금 보는 지수 데이터를 최신 파일로 다시 그림
   window.addEventListener("datarefresh", (e) => e.detail.tasks.push(loadAssets(false)));
 })();
+

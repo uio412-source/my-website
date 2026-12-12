@@ -32,11 +32,11 @@ RSI_N, RSI_T = 14, 33
 # min_dd: 하락장으로 볼 최소 하락폭, 바닥 대비 2배(min_dd*2) 반등하면 하락장 종료
 # year: 52주에 해당하는 봉 수 (비트코인은 주말에도 거래)
 ASSETS = [
-    {"id": "qqq",   "symbol": "QQQ",       "name": "QQQ",       "desc": "나스닥100 추종 ETF",          "min_dd": 0.10, "year": 252, "unit": "$"},
-    {"id": "spy",   "symbol": "SPY",       "name": "SPY",       "desc": "S&P500 추종 ETF",            "min_dd": 0.10, "year": 252, "unit": "$"},
-    {"id": "gld",   "symbol": "GLD",       "name": "GLD",       "desc": "금 현물 ETF",                "min_dd": 0.10, "year": 252, "unit": "$"},
+    {"id": "qqq",   "symbol": "QQQ",       "name": "나스닥100",       "desc": "나스닥100 추종 ETF",          "min_dd": 0.10, "year": 252, "unit": "$"},
+    {"id": "spy",   "symbol": "SPY",       "name": "S&P500",       "desc": "S&P500 추종 ETF",            "min_dd": 0.10, "year": 252, "unit": "$"},
+    {"id": "gld",   "symbol": "GLD",       "name": "국제금",       "desc": "금 현물 ETF",                "min_dd": 0.10, "year": 252, "unit": "$"},
     {"id": "ks200", "symbol": "069500.KS", "name": "코스피200",  "desc": "KODEX 200 ETF 기준",         "min_dd": 0.10, "year": 252, "unit": "₩"},
-    {"id": "btc",   "symbol": "BTC-USD",   "name": "비트코인",   "desc": "BTC/USD",                    "min_dd": 0.25, "year": 365, "unit": "$"},
+    {"id": "btc",   "symbol": "BTC-USD",   "name": "BTC",   "desc": "BTC/USD",                    "min_dd": 0.25, "year": 365, "unit": "$"},
 ]
 
 
