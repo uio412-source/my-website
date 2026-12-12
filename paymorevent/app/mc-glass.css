@@ -1,15 +1,15 @@
 /* ----- 유리 느낌 칸 (HJ 2026-12-13: "하단 네비바 유리처럼 칸들도"): 하단 탭바와 같은 반투명·흐림·윗선 빛.
    색과 글자는 그대로 두고 바탕·테두리·그림자만 바꿉니다. 맨 마지막에 불러와 앞 규칙을 덮습니다. ----- */
 .mc {
-  --glass-bg: linear-gradient(180deg, color-mix(in srgb, var(--mc-text) 4%, transparent), color-mix(in srgb, var(--mc-text) 1%, transparent)),
-    color-mix(in srgb, var(--mc-bg) 74%, transparent);
-  --glass-line: color-mix(in srgb, var(--mc-text) 11%, transparent);
-  --glass-shadow: 0 8px 24px rgba(0, 0, 0, .08), inset 0 1px 0 color-mix(in srgb, #ffffff 34%, transparent);
+  --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, .94), rgba(255, 255, 255, .86));
+  --glass-line: rgba(16, 24, 40, .10);
+  --glass-shadow: 0 8px 24px rgba(15, 23, 42, .06), inset 0 1px 0 rgba(255, 255, 255, .85);
   --glass-blur: blur(16px) saturate(170%);
 }
-:root[data-theme="dark"] .mc { --glass-shadow: 0 10px 28px rgba(0, 0, 0, .28), inset 0 1px 0 color-mix(in srgb, #ffffff 9%, transparent); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .mc { --glass-shadow: 0 10px 28px rgba(0, 0, 0, .28), inset 0 1px 0 color-mix(in srgb, #ffffff 9%, transparent); }
+:root[data-theme="dark"] .mc {
+  --glass-bg: linear-gradient(180deg, rgba(28, 35, 48, .92), rgba(22, 28, 38, .88));
+  --glass-line: rgba(255, 255, 255, .12);
+  --glass-shadow: 0 10px 28px rgba(0, 0, 0, .32), inset 0 1px 0 rgba(255, 255, 255, .07);
 }
 /* 큰 칸: 필터 묶음, 카드 목록, 상세 숫자 칸, 내 혜택 카드 줄, 사이트 전환 메뉴 */
 .mc :is(.mc-filters, .mc-rows, .cd-stats > div, .cl-row:not(.best)),
@@ -20,13 +20,11 @@
 }
 .site-switch-menu { -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur); }
 .site-switch-menu {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--mc-text) 5%, transparent), color-mix(in srgb, var(--mc-text) 1.5%, transparent)),
-    color-mix(in srgb, var(--mc-bg) 84%, transparent);
+  background: color-mix(in srgb, var(--mc-bg) 92%, transparent);
 }
 .mc .cd-stats > div.hl {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--mc-up) 9%, transparent), color-mix(in srgb, var(--mc-up) 3%, transparent)),
-    color-mix(in srgb, var(--mc-bg) 72%, transparent);
-  border-color: color-mix(in srgb, var(--mc-up) 32%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--mc-up) 8%, var(--mc-bg)), color-mix(in srgb, var(--mc-up) 3%, var(--mc-bg)));
+  border-color: color-mix(in srgb, var(--mc-up) 32%, var(--glass-line));
 }
 /* 작은 칸: 칩, 버튼, 정렬 선택, 상세 탭 */
 .mc :is(.mc-chips button:not([aria-pressed="true"]), .mc-btn:not(.primary), .cd-jump a),
@@ -43,19 +41,19 @@
 .mc .mc-select { border-color: var(--glass-line); box-shadow: inset 0 1px 0 color-mix(in srgb, #ffffff 22%, transparent); }
 /* 상세 탭줄: 위에 붙을 때 뒤 내용이 비치지 않게 흐림 */
 .mc .cd-jump {
-  background: color-mix(in srgb, var(--mc-bg) 84%, transparent);
+  background: color-mix(in srgb, var(--mc-page-bg) 88%, transparent);
   -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
 }
 /* 하단 탭바: 뒤 글자가 겹쳐 읽히지 않게 바탕을 더 채움 (휴대폰 브라우저에 따라 흐림이 약함) */
 @media (max-width: 720px) {
-  .mc-tabbar { background: color-mix(in srgb, var(--mc-bg) 86%, transparent); }
+  .mc-tabbar { background: color-mix(in srgb, var(--mc-bg) 90%, transparent); }
 }
 /* 눌린·펼친 상태는 원래 강조색 그대로 */
 .mc .mc-btn[aria-expanded="true"], .mc .cd-jump a:hover { border-color: var(--mc-primary); }
-.mc .my-toggle[aria-pressed="true"] { border-color: var(--mc-primary); background: color-mix(in srgb, var(--mc-primary) 8%, var(--mc-bg)); }
+.mc .my-toggle[aria-pressed="true"] { border-color: var(--mc-primary); background: color-mix(in srgb, var(--mc-primary) 10%, var(--mc-bg)); }
 /* 바탕에 아주 옅은 빛 번짐 (assets/css/style.css의 --glass-backdrop과 같은 값) */
 body, .pm-site {
-  background: radial-gradient(1100px 620px at -10% -12%, color-mix(in srgb, var(--mc-primary) 8%, transparent), transparent 62%),
-    radial-gradient(900px 620px at 110% 112%, color-mix(in srgb, #a855f7 6%, transparent), transparent 60%), var(--mc-bg);
+  background: radial-gradient(1100px 620px at -10% -12%, color-mix(in srgb, var(--mc-primary) 7%, transparent), transparent 62%),
+    radial-gradient(900px 620px at 110% 112%, color-mix(in srgb, #a855f7 5%, transparent), transparent 60%), var(--mc-page-bg);
   background-attachment: fixed;
 }
