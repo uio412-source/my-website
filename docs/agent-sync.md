@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-12 13:42 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-12 15:00 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-12 13:42 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#909](https://github.com/uio412-source/my-website/pull/909) | Claude | 카드 계산기 '확인 필요' 100장 → 67장: 바뀐 정리본으로 계획 다시 변환 | 2026-12-12 13:44 | 6파일 · data/ 2 · paymorevent/ 2 · data/inbox/car… | 머지 |
 | [#908](https://github.com/uio412-source/my-website/pull/908) | 기타 | data(cards): BC·IBK 공식 이벤트 목록 대조 — 종료 8, 새 8 | 2026-12-12 13:31 | 2파일 · data/inbox/card-events 2 | 머지 |
 | [#907](https://github.com/uio412-source/my-website/pull/907) | 기타 | 계산기: 정리본 줄 맞추기 보강 (확인 필요 127→100장) | 2026-12-12 13:26 | 3파일 · docs/ 1 · paymorevent/ 1 · 루트 1 | 머지 |
 | [#905](https://github.com/uio412-source/my-website/pull/905) | 기타 | data(cards): 롯데·우리카드 공식 목록 대조 — 종료 24건, 새 15건, 기간 갱신 6건 | 2026-12-12 13:24 | 2파일 · data/inbox/card-events 2 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-12 13:42 KST · `python tools/data/agent_sync.py` · 기�
 | [#887](https://github.com/uio412-source/my-website/pull/887) | 기타 | 삼성 스페셜마일리지(스카이패스) 2장 상품권 판정 정정·피킹률 4.0% | 2026-12-11 16:43 | 6파일 · data/ 2 · docs/ 2 · paymorevent/ 2 | 머지 |
 | [#886](https://github.com/uio412-source/my-website/pull/886) | 기타 | 연간 금액 한도·법인 한도·가족카드 전용 줄 정리, 호텔 식음료·객실 할인 피킹률 제외 | 2026-12-11 16:35 | 11파일 · docs/ 3 · tools/data 3 · data/ 2 외 2곳 | 머지 |
 | [#885](https://github.com/uio412-source/my-website/pull/885) | 기타 | 마일리지 적립 결제는 상품설명서대로 전월실적에 포함 | 2026-12-11 16:21 | 9파일 · docs/ 3 · data/ 2 · tools/data 2 외 2곳 | 머지 |
-| [#884](https://github.com/uio412-source/my-website/pull/884) | 기타 | 크리스플라이어 마일 18원으로 계산 | 2026-12-11 16:13 | 9파일 · data/ 2 · docs/ 2 · tools/data 2 외 3곳 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 222시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 224시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -106,7 +106,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | - | - | 0건 |
-| Claude | `data/agent-notes/claude.json` | #903 data(cards): 카드사 4곳 공식 이벤트 목록 대조 … | 2026-12-12 13:10 | 37건 |
+| Claude | `data/agent-notes/claude.json` | #909 카드 계산기 '확인 필요' 100장 → 67장: 바뀐 정리본… | 2026-12-12 13:44 | 37건 |
 | Pickle | `data/agent-notes/pickle.json` | #897 chore(agent): Pickle 12일차 전 영역 최신… | 2026-12-12 06:15 | 217건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 | 기타 | **없음 — 만들어 주세요** | #908 data(cards): BC·IBK 공식 이벤트 목록 대조 … | 2026-12-12 13:31 | 0건 |
