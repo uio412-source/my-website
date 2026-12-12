@@ -1,0 +1,57 @@
+/* 인사이트 '증시상황' — data/ungjup/youtube_live.json(배포 때 tools/ungjup/youtube_live.py가 갱신)의 채널 카드를 가로로 넘겨 봄.
+   카드마다 최신 영상 썸네일 → 누르면 그 자리에서 재생, 날짜 칩으로 최근 4개 중 고름. 영상이 없는 채널은 숨김. */
+(() => {
+  const row = document.getElementById("yt-row"), tabs = document.getElementById("yt-tabs"), sec = document.getElementById("yt-live");
+  if (!row || !tabs || !sec) return;
+  const SHORT = { oson: "오선", orlando: "올랜도 킴", jieun: "이지은" };
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const md = (d) => (d || "").slice(5).replace("-", ".");
+  const ID = /^[A-Za-z0-9_-]{11}$/;
+
+  function show(card, items, idx, play) {
+    const v = items[idx]; if (!v) return;
+    const frame = card.querySelector(".yt-frame");
+    if (play) {
+      frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1&rel=0" title="${esc(v.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    } else {
+      frame.innerHTML = `<button type="button" class="yt-play" aria-label="재생: ${esc(v.title)}"><img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><i aria-hidden="true"></i></button>`;
+      frame.querySelector(".yt-play").addEventListener("click", () => show(card, items, idx, true));
+    }
+    card.querySelector(".yt-title").textContent = v.title;
+    card.querySelectorAll(".yt-dates button").forEach((b, i) => { b.classList.toggle("on", i === idx); b.setAttribute("aria-pressed", i === idx ? "true" : "false"); });
+  }
+
+  fetch("data/ungjup/youtube_live.json?v=" + Date.now()).then((r) => r.json()).then((d) => {
+    const chans = ((d && d.channels) || []).map((c) => ({ ...c, items: (c.items || []).filter((v) => v && ID.test(v.id || "")) })).filter((c) => c.items.length);
+    if (!chans.length) { sec.hidden = true; return; }
+    row.innerHTML = chans.map((c) => `
+      <article class="yt-card" data-key="${esc(c.key)}" aria-label="${esc(c.name)}">
+        <div class="yt-card-head"><strong>${esc(c.name)}</strong><a href="https://www.youtube.com/${esc(c.handle || "")}" target="_blank" rel="noopener">채널 ↗</a></div>
+        <div class="yt-frame"></div>
+        <p class="yt-title"></p>
+        <div class="yt-dates" role="group" aria-label="${esc(c.name)} 최근 영상">${c.items.map((v) => `<button type="button">${md(v.date)}</button>`).join("")}</div>
+      </article>`).join("");
+    const cards = [...row.querySelectorAll(".yt-card")];
+    cards.forEach((card, n) => {
+      const items = chans[n].items;
+      card.querySelectorAll(".yt-dates button").forEach((b, i) => b.addEventListener("click", () => show(card, items, i, !!card.querySelector("iframe"))));
+      show(card, items, 0, false);
+    });
+    // 채널 칩: 누르면 그 카드로 넘기고, 넘길 때 보이는 카드를 표시
+    tabs.innerHTML = chans.map((c, n) => `<button type="button" class="${n ? "" : "on"}" aria-pressed="${n ? "false" : "true"}">${esc(SHORT[c.key] || c.name)}</button>`).join("");
+    const tb = [...tabs.querySelectorAll("button")];
+    if (tb.length < 2) tabs.hidden = true;
+    const mark = (n) => tb.forEach((b, i) => { b.classList.toggle("on", i === n); b.setAttribute("aria-pressed", i === n ? "true" : "false"); });
+    tb.forEach((b, n) => b.addEventListener("click", () => { row.scrollTo({ left: cards[n].offsetLeft - row.offsetLeft - 2, behavior: "smooth" }); mark(n); }));
+    let t;
+    row.addEventListener("scroll", () => {
+      clearTimeout(t);
+      t = setTimeout(() => {
+        const x = row.scrollLeft, max = row.scrollWidth - row.clientWidth;
+        let n = cards.reduce((best, c, i) => (Math.abs(c.offsetLeft - row.offsetLeft - x) < Math.abs(cards[best].offsetLeft - row.offsetLeft - x) ? i : best), 0);
+        if (max > 0 && x >= max - 4) n = cards.length - 1;
+        mark(n);
+      }, 80);
+    }, { passive: true });
+  }).catch(() => { sec.hidden = true; });
+})();

@@ -1,0 +1,205 @@
+"""인사이트 '증시상황' 유튜브 3채널(오선·올랜도 킴·이지은) 최신 영상 4개씩 자동 갱신 → data/ungjup/youtube_live.json
+
+  python tools/ungjup/youtube_live.py            # 배포 때 실행(deploy.yml·cloudflare_build.sh). 결과는 배포본에만, 커밋 안 함
+  python tools/ungjup/youtube_live.py --offline  # 네트워크 없이 저장소 파일만 정리(테스트용)
+
+- 어디서: 유튜브 RSS(키 필요 없음). 채널 RSS(channel_id=UC…) 또는 재생목록 RSS(playlist_id=PL…).
+  채널 id가 비어 있으면 핸들 페이지(https://www.youtube.com/@핸들)에서 한 번 찾아 파일에 적어 둡니다.
+- 무엇을(채널마다 CHANNELS의 규칙)
+  · 오선의 미국 증시: 제목에 '오늘의 요약'이 든 영상. 날짜는 제목 끝 날짜, 없으면 게시일.
+  · 올랜도 킴 미국주식: 채널 새 영상(쇼츠 제외).
+  · 이지은의 이지스탁: '핵심 이슈 요약' 재생목록(쇼츠 제외).
+  게시일은 한국 날짜로 적습니다.
+- 언제: deploy.yml 일정 '0 1 * * 1-6'(월~토 한국시간 10:00)과 그 밖의 모든 배포 때.
+- 지키는 규칙(채널마다 따로)
+  1) 저장소 파일 + 지금 공개된 사이트의 파일(배포 때만 만들어져 저장소보다 새로울 수 있음) + RSS를 영상 id로 합쳐
+     날짜 최신순 4개만 남깁니다. 그래서 RSS가 하루 실패해도 공개된 최신 목록이 저장소의 옛 목록으로 돌아가지 않습니다.
+  2) RSS를 못 받거나(차단·시간 초과·형식 오류) 맞는 영상이 0개면 그 채널은 1)의 목록을 그대로 둡니다. 빈 목록으로 덮지 않습니다.
+  3) 채널의 `updated`는 RSS를 실제로 읽어 맞는 영상을 찾았을 때만 바꿉니다.
+"""
+import json, re, sys
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "data/ungjup/youtube_live.json"
+LIVE = "https://uio412-source.github.io/my-website/data/ungjup/youtube_live.json"  # 지금 공개된 GitHub Pages 파일
+KEEP = 4
+KST = timezone(timedelta(hours=9))
+NS = {"atom": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015"}
+DATE_IN_TITLE = re.compile(r"(20\d{2})\s*[./-]\s*(\d{1,2})\s*[./-]\s*(\d{1,2})")
+ID_OK = re.compile(r"^[A-Za-z0-9_-]{11}$")
+CH_OK = re.compile(r"^UC[A-Za-z0-9_-]{22}$")
+
+# 화면에 나오는 순서 그대로(첫 장이 오선)
+CHANNELS = [
+    {"key": "oson", "name": "오선의 미국 증시", "handle": "@futuresnow", "channel_id": "UC_JJ_NhRqPKcIOj5Ko3W_3w",
+     "topic": "오늘의 요약", "must": "오늘의 요약", "title_date": True},
+    {"key": "orlando", "name": "올랜도 킴 미국주식", "handle": "@orlandocampus", "channel_id": "",
+     "topic": "시황분석·종목"},
+    {"key": "jieun", "name": "이지은의 이지스탁", "handle": "@easyunstock", "channel_id": "UCn7NS6hWwvD9ga1z22emTDA",
+     "playlist": "PLUN6uKXPg5wdrbF-keSP49rzC5dKbQqnC", "topic": "핵심 이슈 요약"},
+]
+
+
+def get(url, timeout=20):
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (my-website youtube_live)", "Accept-Language": "ko-KR,ko;q=0.9"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def resolve_channel_id(html):
+    """핸들 페이지 HTML에서 그 채널의 UC… id. 대표 주소(canonical)·externalId 순."""
+    for pat in (r'<link rel="canonical" href="https://www\.youtube\.com/channel/(UC[A-Za-z0-9_-]{22})"',
+                r'"externalId":"(UC[A-Za-z0-9_-]{22})"',
+                r'<meta itemprop="identifier" content="(UC[A-Za-z0-9_-]{22})"'):
+        m = re.search(pat, html)
+        if m:
+            return m.group(1)
+    return ""
+
+
+def kst_date(published):
+    try:
+        return datetime.fromisoformat(published.replace("Z", "+00:00")).astimezone(KST).strftime("%Y-%m-%d")
+    except ValueError:
+        return ""
+
+
+def parse_feed(xml_bytes, ch):
+    """RSS(Atom)에서 채널 규칙에 맞는 영상만 [{id,date,title}]로."""
+    root = ET.fromstring(xml_bytes)
+    rows = []
+    for e in root.findall("atom:entry", NS):
+        vid = (e.findtext("yt:videoId", "", NS) or "").strip()
+        title = " ".join((e.findtext("atom:title", "", NS) or "").split())
+        pub = (e.findtext("atom:published", "", NS) or "").strip()
+        link = e.find("atom:link", NS)
+        href = link.get("href", "") if link is not None else ""
+        if not ID_OK.match(vid) or not title or "/shorts/" in href or "#shorts" in title.lower():
+            continue
+        if ch.get("must") and ch["must"] not in title:
+            continue
+        m = DATE_IN_TITLE.search(title) if ch.get("title_date") else None
+        date = f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else kst_date(pub)
+        if not re.match(r"^\d{4}-\d{2}-\d{2}$", date):
+            continue
+        rows.append({"id": vid, "date": date, "title": title})
+    return rows
+
+
+def valid_items(d):
+    items = (d or {}).get("items") if isinstance(d, dict) else None
+    if not isinstance(items, list):
+        return []
+    return [i for i in items if isinstance(i, dict) and ID_OK.match(str(i.get("id", ""))) and i.get("title") and i.get("date")]
+
+
+def merge(*lists, keep=KEEP):
+    """앞 목록이 우선(같은 id면 앞의 제목·날짜). 날짜 최신순, 같은 날이면 먼저 나온 순."""
+    seen, out = set(), []
+    for lst in lists:
+        for i in lst:
+            if i["id"] in seen:
+                continue
+            seen.add(i["id"])
+            out.append({"id": i["id"], "date": i["date"], "title": i["title"]})
+    out.sort(key=lambda i: i["date"], reverse=True)  # 안정 정렬
+    return out[:keep]
+
+
+def channel_of(d, key):
+    if isinstance(d, dict):
+        for c in d.get("channels") or []:
+            if isinstance(c, dict) and c.get("key") == key:
+                return c
+    return None
+
+
+def build_channel(ch, repo_c, live_c, feed_rows, now):
+    """한 채널의 저장 내용. feed_rows가 None/빈 목록이면 RSS 실패로 보고 기존 목록만 합침."""
+    items = merge(feed_rows or [], merge(valid_items(live_c), valid_items(repo_c)))
+    olds = [c for c in (live_c, repo_c) if isinstance(c, dict)]
+    updated = max((c.get("updated", "") for c in olds), default="")
+    if feed_rows:
+        updated = now.strftime("%Y-%m-%d %H:%M UTC")
+    cid = ch.get("channel_id") or next((c.get("channel_id") for c in olds if CH_OK.match(str(c.get("channel_id", "")))), "")
+    out = {"key": ch["key"], "name": ch["name"], "handle": ch["handle"], "channel_id": cid, "topic": ch["topic"],
+           "updated": updated, "items": items}
+    if ch.get("playlist"):
+        out["playlist"] = ch["playlist"]
+    return out
+
+
+def build(repo, live, feeds, now):
+    """feeds: {key: rows 또는 None}. 쓸 영상이 하나도 없으면 None."""
+    chans = [build_channel(ch, channel_of(repo, ch["key"]), channel_of(live, ch["key"]), feeds.get(ch["key"]), now) for ch in CHANNELS]
+    if not any(c["items"] for c in chans):
+        return None
+    return {"updated": max((c["updated"] for c in chans), default=""), "channels": chans}
+
+
+def fetch_rows(ch, known_id):
+    cid = ch.get("channel_id") or known_id
+    if not cid and not ch.get("playlist"):
+        cid = resolve_channel_id(get(f"https://www.youtube.com/{ch['handle']}", timeout=15).decode("utf-8", "replace"))
+        if not cid:
+            raise RuntimeError("핸들 페이지에서 채널 id를 못 찾음")
+        ch["channel_id"] = cid
+        print(f"youtube_live: {ch['name']} 채널 id {cid}")
+    q = f"playlist_id={ch['playlist']}" if ch.get("playlist") else f"channel_id={cid}"
+    return parse_feed(get(f"https://www.youtube.com/feeds/videos.xml?{q}"), ch)
+
+
+def dump(data):
+    out = ["{", f'  "updated": {json.dumps(data["updated"])},', '  "channels": [']
+    for n, c in enumerate(data["channels"]):
+        head = {k: v for k, v in c.items() if k != "items"}
+        items = ",\n".join("        " + json.dumps(i, ensure_ascii=False) for i in c["items"])
+        body = "    {\n" + "".join(f"      {json.dumps(k)}: {json.dumps(v, ensure_ascii=False)},\n" for k, v in head.items())
+        body += f'      "items": [\n{items}\n      ]\n    }}' if c["items"] else '      "items": []\n    }'
+        out.append(body + ("," if n < len(data["channels"]) - 1 else ""))
+    out += ["  ]", "}", ""]
+    text = "\n".join(out)
+    json.loads(text)  # 형식 확인
+    return text
+
+
+def main(argv):
+    offline = "--offline" in argv
+    try:
+        repo = json.loads(OUT.read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"youtube_live: 저장소 파일 읽기 실패({exc})")
+        repo = None
+    live, feeds = None, {}
+    if not offline:
+        try:
+            live = json.loads(get(LIVE, timeout=15).decode("utf-8"))
+        except Exception as exc:
+            print(f"youtube_live: 공개된 파일 못 읽음({exc}) → 저장소 파일 기준")
+        for ch in CHANNELS:
+            known = next((c.get("channel_id") for c in (channel_of(live, ch["key"]), channel_of(repo, ch["key"]))
+                          if c and CH_OK.match(str(c.get("channel_id", "")))), "")
+            try:
+                feeds[ch["key"]] = fetch_rows(ch, known)
+                print(f"youtube_live: {ch['name']} RSS {len(feeds[ch['key']])}개")
+            except Exception as exc:
+                print(f"youtube_live: {ch['name']} RSS 실패({exc}) → 기존 목록 유지")
+    data = build(repo, live, feeds, datetime.now(timezone.utc))
+    if not data:
+        print("youtube_live: 쓸 영상이 없어 파일을 그대로 둠")
+        return 0
+    if data == repo:
+        print("youtube_live: 바뀐 것 없음")
+        return 0
+    OUT.write_text(dump(data), encoding="utf-8")
+    for c in data["channels"]:
+        print(f"youtube_live: {c['name']} {len(c['items'])}개" + (f" (최신 {c['items'][0]['date']})" if c["items"] else ""))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

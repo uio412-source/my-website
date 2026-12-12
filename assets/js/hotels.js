@@ -842,6 +842,7 @@
     let current = list.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'all';
 
     const dfmt = (s) => s.slice(2).replaceAll('-', '.');
+    const norm = (t) => String(t || '').replace(/[\s·,.]/g, '');
     const dday = (s) => Math.round((Date.parse(s) - Date.parse(KST)) / 864e5);
     const brandTile = (e) => P[e.program] ? tile(P[e.program].abbr, P[e.program].tone) :
       tile(e.brand.includes('Hyatt') ? 'WOH' : e.brand.includes('신라') ? '신라' : e.brand.slice(0, 3), 'o');
@@ -853,13 +854,14 @@
       return rows;
     };
 
-    // 조건 줄: 위 예약·투숙 기간을 되풀이만 하는 줄은 빼고 2줄까지, 나머지는 '조건 더 보기'로 접음
+    // 조건 줄: 위 예약·투숙 기간을 되풀이만 하는 줄은 빼고, 모두 '조건 N개'로 접음
     const DATE_ONLY = /\d{4}년\s*\d{1,2}월\s*\d{1,2}일(?:\s*\([^)]*\))?\s*(?:까지|부터)?\s*(?:예약|투숙|체크아웃|체크인)?/g;
     const pointList = (e) => {
       const pts = e.points.filter((x) => x.replace(DATE_ONLY, '').replace(/[\s,·.~\-]/g, '').length > 0);
       if (!pts.length) return '';
       const li = (xs) => xs.map((x) => `<li>${esc(x)}</li>`).join('');
-      return `<ul class="hx-list">${li(pts.slice(0, 2))}</ul>` + (pts.length > 2 ? `<details class="hx-more"><summary>조건 ${pts.length - 2}개 더 보기</summary><ul class="hx-list">${li(pts.slice(2))}</ul></details>` : '');
+      // 카드는 짧게: 조건은 모두 접어 두고 필요할 때 펼침
+      return `<details class="hx-more"><summary>조건 ${pts.length}개</summary><ul class="hx-list">${li(pts)}</ul></details>`;
     };
     function draw() {
       const shown = events.filter((e) => current === 'all' || groupOf(e) === current);
@@ -870,11 +872,10 @@
         return `<article class="hx-card">
           <div class="hx-card-top">${brandTile(e)}<span class="hx-brand">${esc(e.brand)}</span>${d != null ? `<span class="hx-dday${d <= 14 ? ' soon' : ''}">${d === 0 ? '오늘 마감' : 'D-' + d}</span>` : ''}</div>
           <h3>${esc(e.title)}</h3>
-          <p class="hx-benefit">${esc(e.benefit)}</p>
-          <div class="hx-tags"><span>${esc(e.kind)}</span>${e.register ? '<span class="reg">사전 등록 필요</span>' : ''}<span>${esc(e.region)}</span></div>
+          ${e.benefit && norm(e.benefit) !== norm(e.title) ? `<p class="hx-benefit">${esc(e.benefit)}</p>` : ''}
           <dl class="hx-period">${period(e).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-          ${pointList(e)}
-          <a class="hx-src" href="${esc(e.url)}" target="_blank" rel="noopener">공식 페이지 ↗</a>
+          <div class="hx-tags">${e.register ? '<span class="reg">사전 등록</span>' : ''}${e.region ? `<span>${esc(e.region)}</span>` : ''}</div>
+          <div class="hx-card-foot">${pointList(e)}<a class="hx-src" href="${esc(e.url)}" target="_blank" rel="noopener">공식 페이지 ↗</a></div>
         </article>`;
       }).join('')}</div>` : '<div class="wl-rows"><p class="wl-empty">진행 중인 이벤트가 없습니다.</p></div>';
     }

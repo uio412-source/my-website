@@ -154,7 +154,7 @@ tools/ungjup/build.py 데이터 생성기 (Yahoo Finance → data/ungjup/*.json)
 tools/ungjup/extras.py 종목 검색 목록(symbols.json)·종목별 뉴스(news.json) 생성
 tools/ungjup/dividends.py 종목별 최근 12개월 주당 배당금(dividends.json) 생성
 tools/ungjup/covered.py   커버드콜 vs 본주 종가·분배금(covered.json) 생성
-tools/ungjup/oson_live.py 인사이트 오선 영상 4개(유튜브 RSS → oson_live.json, 배포 때)
+tools/ungjup/youtube_live.py 인사이트 '증시상황' 유튜브 3채널 영상 4개씩(유튜브 RSS → youtube_live.json, 배포 때)
 data/watchlist.json   기본 관심종목 목록 (종목명과 티커)
 data/dividend_extra.json (선택) 배당 데이터를 꼭 계산할 추가 티커 목록 ["SCHD", "005930.KS"]
 data/dividend-profiles.json 배당 프로필(User1·2·3) 기본 보유 내역(증권사 화면 평가금액·손익·수량)
@@ -191,7 +191,7 @@ assets/img/           이미지
 - 기본 목록은 `data/watchlist.json`에서 수정합니다. `name`에 종목명, `symbol`에 Yahoo Finance 티커(국내는 `005930.KS` 형식)를 넣으면 다음 배포 때 최근 일봉 기준 가격과 전일 대비 등락률, 줍줍LV가 계산됩니다.
   - **기본 종목**(2026-12-13 HJ): 국내 코스피(KODEX 200)·삼성전자·SK하이닉스, 해외 QQQ·SPY·GLD·비트코인·엔비디아(NVDA)·앤트로픽(ANT, 2026-11 나스닥 상장)·스페이스X(SPCX, 2026-06 나스닥 상장)·구글(GOOGL). QQQ·SPY·GLD·KODEX 200·BTC 다섯은 빼지 마세요(마켓뷰·점검과 연결).
   - 상장한 지 얼마 안 된 종목(ANT 등)은 20거래일 전엔 차트모드 그래프가, 60거래일 전엔 줍줍LV가 비어 있다가 이력이 쌓이면 자동으로 채워집니다. 변동성을 아직 못 잰 종목(NaN)은 `lv_model.json`에 저장하지 않고 배포 때마다 다시 잽니다(`build.py`).
-- **배포 전 줍줍 데이터 점검**(2026-12-13, "qqq 또 사라졌네"): `tools/ungjup/check_deploy.py`가 `data/ungjup/index.json`에 마켓뷰 종목(`build.py`의 `ASSETS` id 전부)이 있는지, 최근 종가가 7일 안인지, 관심종목 차트 목록에 QQQ·SPY·GLD·KODEX 200·BTC가 있는지 봅니다. 하나라도 어긋나면 배포를 멈춰(GitHub Pages: `deploy.yml` 점검 단계, Cloudflare: `cloudflare_build.sh`) 이전 배포본이 그대로 남습니다. 저장소에 커밋된 `data/ungjup/index.json`은 2026-11-18 것(QQQ 대신 ndx·qld)이라 시세를 못 받은 날 그대로 배포되면 QQQ가 빠졌습니다. 그래서 `deploy.yml`은 점검을 통과한 줍줍 데이터를 Actions 캐시(`ungjup-data-*`)에 저장해 두고 다음 배포 때 먼저 깔아 씁니다(`lv_model.json`·`oson_live.json`은 저장소 것을 씀).
+- **배포 전 줍줍 데이터 점검**(2026-12-13, "qqq 또 사라졌네"): `tools/ungjup/check_deploy.py`가 `data/ungjup/index.json`에 마켓뷰 종목(`build.py`의 `ASSETS` id 전부)이 있는지, 최근 종가가 7일 안인지, 관심종목 차트 목록에 QQQ·SPY·GLD·KODEX 200·BTC가 있는지 봅니다. 하나라도 어긋나면 배포를 멈춰(GitHub Pages: `deploy.yml` 점검 단계, Cloudflare: `cloudflare_build.sh`) 이전 배포본이 그대로 남습니다. 저장소에 커밋된 `data/ungjup/index.json`은 2026-11-18 것(QQQ 대신 ndx·qld)이라 시세를 못 받은 날 그대로 배포되면 QQQ가 빠졌습니다. 그래서 `deploy.yml`은 점검을 통과한 줍줍 데이터를 Actions 캐시(`ungjup-data-*`)에 저장해 두고 다음 배포 때 먼저 깔아 씁니다(`lv_model.json`·`youtube_live.json`은 저장소 것을 씀).
   - 화면도 옛 `index.json`(QQQ 없음)을 받으면 캐시를 건너 다시 받고, 그래도 옛 것이면 30초마다 최대 10번 다시 확인합니다(`ungjup.js`의 `freshIndex`). 차트모드도 차트 목록을 못 받으면 같은 방식으로 다시 받습니다(`holdings-chart.js`의 `retryIndex`).
   - GitHub 저장소 설정 Pages의 배포 방식이 '브랜치에서 배포'로 남아 있으면 PR이 머지될 때마다 GitHub가 저장소 원본을 먼저 30초 만에 올리고, 몇 분 뒤 `deploy.yml` 배포가 덮어씁니다. 그 사이 몇 분 동안 옛 데이터가 보이므로 설정은 'GitHub Actions'여야 합니다.
 - 뉴스는 배포 때 Google 뉴스 한국어 최근 7일 기사를 종목별로 최대 3개 가져옵니다. 검색어를 지정하려면 종목에 `news_q`를 추가하세요.
@@ -222,7 +222,7 @@ assets/img/           이미지
 
 ## 줍줍 지표
 - 데이터는 배포 워크플로가 하루 두 번(한국시간 06:40, 16:40) `tools/ungjup/build.py`로 갱신합니다.
-- **인사이트 '오선의 미국 증시' 영상**(`insights.html`, `data/ungjup/oson_live.json`): 배포 때 `tools/ungjup/oson_live.py`가 유튜브 채널 RSS(키 없음)에서 제목에 '오늘의 요약'이 든 영상을 읽어 **최신 4개**를 남깁니다. `deploy.yml`의 `0 1 * * 1-6`(월~토 한국시간 10:00) 일정과 그 밖의 모든 배포 때 돕니다(커밋하지 않음 — main은 PR로만 바뀌어 워크플로가 직접 push하지 않음). 저장소 파일·지금 공개된 파일·RSS를 영상 id로 합쳐 날짜순 4개만 쓰고, **RSS를 못 받거나 맞는 영상이 없으면 기존 목록을 그대로 두며 빈 목록은 절대 쓰지 않습니다**(`updated`도 RSS를 읽었을 때만 바뀜). 규칙 확인: `python3 tools/ungjup/test_oson_live.py`. 손으로 고칠 땐 같은 형식(`id`·`date`·`title`)으로 4개.
+- **인사이트 '증시상황' 유튜브**(`insights.html`, `data/ungjup/youtube_live.json`): 인사이트 제목 바로 아래 '증시상황' 칸에 채널 카드 3장을 가로로 넘겨 봅니다 — ①오선의 미국 증시(제목에 '오늘의 요약'이 든 영상, 날짜는 제목 끝 날짜) ②올랜도 킴 미국주식(@orlandocampus, 새 영상) ③이지은의 이지스탁(@easyunstock, '핵심 이슈 요약' 재생목록). 셋 다 쇼츠는 빼고 **채널마다 최신 4개**, 게시일은 한국 날짜. 배포 때 `tools/ungjup/youtube_live.py`가 유튜브 RSS(키 없음, 채널 id 또는 재생목록 id)를 읽고, 채널 id가 비어 있으면 핸들 페이지에서 찾아 파일에 적어 둡니다. `deploy.yml`의 `0 1 * * 1-6`(월~토 한국시간 10:00) 일정과 그 밖의 모든 배포 때 돕니다(커밋하지 않음 — main은 PR로만 바뀌어 워크플로가 직접 push하지 않음). 채널마다 저장소 파일·지금 공개된 파일·RSS를 영상 id로 합쳐 날짜순 4개만 쓰고, **RSS를 못 받거나 맞는 영상이 없으면 그 채널은 기존 목록을 그대로 두며 빈 목록으로 덮지 않습니다**(채널 `updated`도 RSS를 읽었을 때만 바뀜). 영상이 하나도 없는 채널 카드는 화면에서 숨깁니다. 채널을 더하거나 바꿀 땐 `CHANNELS`(화면 순서와 같음)만 고치면 됩니다. 규칙 확인: `python3 tools/ungjup/test_youtube_live.py`. 손으로 고칠 땐 같은 형식(`id`·`date`·`title`)으로 채널마다 4개. 인사이트 화면 머리에는 설명 문장을 두지 않습니다(제목 '인사이트' → '증시상황' → '커버드콜 vs 본주' → 참고자료 순).
 - 마켓뷰 지수 카드 바로 아래에 `index.json`의 `updated`를 한국 시간으로 '오늘 오전 6:41 갱신'(오늘이 아니면 '12월 11일 오후 4:41 갱신')처럼 보여 줍니다(`ungjup.js`의 `renderUpdated`). 하루 반(36시간) 넘게 지났으면 '최신 데이터가 아닐 수 있어요'를 붙입니다.
 - 자산 추가·변경은 `build.py`의 `ASSETS` 목록만 고치면 페이지에 자동으로 나타납니다.
 - **줍줍LV(v2)** = 지금의 하락 스트레스가 "전체 자산(지수+관심종목) 과거 모든 날 중 몇 번째인가"를 1~1000으로 나타낸 값입니다.

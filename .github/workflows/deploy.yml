@@ -1,5 +1,5 @@
 # main 브랜치에 변경이 들어오면 GitHub Pages로 자동 배포합니다.
-# 매일 정해진 시각에도 실행해서 줍줍 지표 데이터와 인사이트 오선 영상 목록을 최신으로 갱신한 뒤 배포합니다.
+# 매일 정해진 시각에도 실행해서 줍줍 지표 데이터와 인사이트 '증시상황' 유튜브 영상 목록을 최신으로 갱신한 뒤 배포합니다.
 name: Deploy to GitHub Pages
 
 on:
@@ -8,7 +8,7 @@ on:
   schedule:
     - cron: "40 21 * * *"   # 매일 한국시간 06:40 (미국장 마감 후)
     - cron: "40 7 * * *"    # 매일 한국시간 16:40 (한국장 마감 후)
-    - cron: "0 1 * * 1-6"   # 월~토 한국시간 10:00 (인사이트 '오선의 미국 증시' 새 영상 반영)
+    - cron: "0 1 * * 1-6"   # 월~토 한국시간 10:00 (인사이트 '증시상황' 유튜브 새 영상 반영)
   workflow_dispatch:
 
 permissions:
@@ -40,7 +40,7 @@ jobs:
             data/ungjup/*.json
             data/ungjup/holdings
             !data/ungjup/lv_model.json
-            !data/ungjup/oson_live.json
+            !data/ungjup/youtube_live.json
           key: ungjup-data-${{ github.run_id }}
           restore-keys: ungjup-data-
       - name: 줍줍 지표 데이터 갱신
@@ -59,13 +59,13 @@ jobs:
             data/ungjup/*.json
             data/ungjup/holdings
             !data/ungjup/lv_model.json
-            !data/ungjup/oson_live.json
+            !data/ungjup/youtube_live.json
           key: ungjup-data-${{ github.run_id }}
-      - name: 인사이트 '오선의 미국 증시' 영상 4개 (유튜브 RSS, 커밋 안 함)
+      - name: 인사이트 '증시상황' 유튜브 3채널 영상 4개씩 (유튜브 RSS, 커밋 안 함)
         # 못 받으면 저장소·공개본 목록을 그대로 둡니다(빈 목록을 쓰지 않음). 실패해도 배포는 계속합니다.
         continue-on-error: true
         timeout-minutes: 2
-        run: python tools/ungjup/oson_live.py
+        run: python tools/ungjup/youtube_live.py
       - name: 수집 데이터 합치기 (data/inbox → 이벤트 DB, docs/data-update.md)
         # 양식이 틀린 파일은 빼고 합칩니다. 결과는 배포본에만 들어가고 저장소에는 커밋하지 않습니다.
         run: python tools/data/inbox.py merge
@@ -166,7 +166,7 @@ jobs:
         run: |
           pip install --quiet numpy pandas
           python tools/ungjup/build.py || echo "줍줍 지표 갱신 실패: 저장소 데이터 그대로"
-          timeout 120 python tools/ungjup/oson_live.py || true
+          timeout 120 python tools/ungjup/youtube_live.py || true
           git add data/ungjup
           if git diff --cached --quiet; then echo "데이터 변화 없음 — 커밋 안 함"; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \

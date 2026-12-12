@@ -6,7 +6,7 @@ set -u
 python3 -m pip install --quiet numpy pandas && python3 tools/ungjup/build.py || echo "줍줍 지표 갱신 실패: 저장소 데이터로 계속"
 # QQQ 등 마켓뷰 종목이 빠졌거나 오래된 데이터면 빌드 실패 → Cloudflare는 이전 배포본을 그대로 둠 (2026-12-13)
 python3 tools/ungjup/check_deploy.py || exit 1
-timeout 120 python3 tools/ungjup/oson_live.py || true
+timeout 120 python3 tools/ungjup/youtube_live.py || true
 python3 tools/data/inbox.py merge || exit 1
 python3 tools/data/queue.py || true
 python3 tools/travel/benefits.py || true

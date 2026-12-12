@@ -27,6 +27,10 @@
     const d = Math.round((Date.parse(e) - Date.parse(TODAY)) / 864e5);
     return d <= 0 ? '오늘 마감' : 'D-' + d;
   };
+  const soon = (end) => { const e = realEnd(end); return !!e && (Date.parse(e) - Date.parse(TODAY)) / 864e5 <= 3; };
+  // 이벤트 한 줄: 제목 / 회사 · 한 줄 요약 / 오른쪽은 D-day(+사전 등록)만 — 공식 링크는 상세 페이지에
+  const evSide = (e) => `<div class="tv-ev-side"><b class="dd${soon(e.end) ? ' soon' : ''}">${dday(e.end)}</b>${e.start && e.start > TODAY ? `<small>${ymd(e.start)} 시작</small>` : ''}${e.register ? '<small class="reg">사전 등록</small>' : ''}</div>`;
+  const evMeta = (who, text) => `<p class="tv-ev-meta"><span>${esc(who || '')}</span>${text ? ' · ' + esc(text) : ''}</p>`;
   const won = (n) => (n >= 10000 ? (n / 10000).toFixed(n % 10000 ? 1 : 0) + '억' : n + '만');
   const SEASON = ['비수기', '보통', '성수기'];
 
@@ -35,9 +39,13 @@
     'KB국민카드': ['KB', 4], '신한카드': ['신한', 1], '삼성카드': ['삼성', 1], '현대카드': ['현대', 5],
     '롯데카드': ['롯데', 2], '하나카드': ['하나', 3], '우리카드': ['우리', 1], 'NH농협카드': ['NH', 3],
     'BC카드': ['BC', 2], 'IBK기업은행': ['IBK', 1], 'iM뱅크': ['iM', 3], '광주은행': ['광주', 1],
+    // 항공사(IATA 코드)·면세점 — 이름 앞 두 글자를 자르면 '진에'·'아시'처럼 어색해서
+    '대한항공': ['KE', 1], '아시아나항공': ['OZ', 2], '제주항공': ['7C', 2], '진에어': ['LJ', 3], '티웨이항공': ['TW', 2],
+    '에어부산': ['BX', 1], '에어서울': ['RS', 3], '에어프레미아': ['YP', 4], '이스타항공': ['ZE', 2], '에어로케이': ['RF', 5],
+    '롯데면세점': ['롯데', 2], '신라면세점': ['신라', 1], '신세계면세점': ['SSG', 2], '현대면세점': ['현대', 5],
   };
   const issuerTile = (name) => {
-    const [a, tone] = ISSUER[name] || [name.slice(0, 2), 1];
+    const [a, tone] = ISSUER[name] || [name.slice(0, 1), 1];
     return `<span class="tile" data-tone="${tone}" data-len="${Math.min(a.length, 4)}" aria-hidden="true">${esc(a)}</span>`;
   };
   // ======================= 여행지 =======================
@@ -171,14 +179,6 @@
         <div class="tv-season tv-prices">${priceRow(monthly(p, 'hotel'), p)}</div>
         <div class="tv-legend"><span class="s2">성수기</span><span class="s1">보통</span><span class="s0">비수기</span><em>${p.airM ? '월별 참고가' : '가격은 시세 범위로 낸 추정'}</em></div>
         <p class="tv-note">${esc(p.note)}</p>
-        <div class="tv-meters">
-          <div class="tv-meter air"><div class="k">왕복 항공권 <small>비수기 특가 ~ 성수기</small></div>
-            <div class="v">${won(p.air[0])} ~ ${won(p.air[1])}원</div>${bar(p.air[0], p.air[1], 300)}
-            <div class="scale"><span>0</span><span>150만</span><span>300만원</span></div></div>
-          <div class="tv-meter hotel"><div class="k">5성급 호텔 1박 <small>${esc(p.city)} · 저가 ~ 최고급</small></div>
-            <div class="v">${won(p.hotel[0])} ~ ${won(p.hotel[1])}원</div>${bar(p.hotel[0], p.hotel[1], 300)}
-            <div class="scale"><span>0</span><span>150만</span><span>300만원+</span></div></div>
-        </div>
         <dl class="tv-facts"><div><dt>입국</dt><dd>${esc(p.entry)}${untilTag(p)}</dd></div>
           ${p.apply && p.apply.length ? `<div><dt>출발 전</dt><dd class="tv-apply">${p.apply.map((a) => `<a href="${esc(a.u)}" target="_blank" rel="noopener"><b>${esc(a.t)} ↗</b><small>${esc(a.d)}</small></a>`).join('')}</dd></div>` : ''}
         </dl>
@@ -216,19 +216,17 @@
       const list = live.filter((e) => payCh === '전체' || chOf(e) === payCh)
         .map((e, i) => [e, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([e]) => e);
       const here = live.filter((e) => e.places.includes(sel)).length;
-      $('pay-sub').textContent = `${byId[sel].name} ${here}건 · 전체 ${live.length}건`;
+      $('pay-n').textContent = here ? `${byId[sel].name} ${here} · 전체 ${live.length}` : String(live.length);
       $('paychips').innerHTML = chans.length > 1 ? ['전체', ...chans].map((c) => `<button type="button" class="tv-chip" data-ch="${c}" aria-pressed="${c === payCh}">${c}<span>${c === '전체' ? live.length : live.filter((e) => chOf(e) === c).length}</span></button>`).join('') : '';
-      const N = 8, shown = payOpen ? list : list.slice(0, N);
+      const N = 6, shown = payOpen ? list : list.slice(0, N);
       $('paylist').innerHTML = !list.length ? '<div class="wl-rows"><p class="wl-empty">진행 중인 이벤트가 없어요.</p></div>' :
         `<div class="wl-rows">${shown.map((e) => `<article class="wl-row tv-ev">
           ${issuerTile(e.issuer)}
           <div class="tv-ev-body">
             <a class="tv-ev-title" href="../paymorevent/events/${encodeURIComponent(e.id)}/">${e.places.includes(sel) ? byId[sel].flag + ' ' : ''}${esc(e.title)}</a>
-            ${e.benefit ? `<p class="tv-ev-text one">${esc(e.benefit)}</p>` : ''}
-            <div class="tv-tags"><span class="iss">${esc(e.issuer)}</span>${e.channel ? `<span class="k">${esc(e.channel)}</span>` : ''}${e.start && e.start > TODAY ? `<span class="k">${ymd(e.start)} 시작</span>` : ''}${e.register ? '<span class="warn">사전 등록</span>' : ''}</div>
+            ${evMeta(e.issuer, e.benefit)}
           </div>
-          <div class="tv-ev-side"><b class="dd">${dday(e.end)}</b><small>${realEnd(e.end) ? '~' + ymd(e.end) : ''}</small>
-            ${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">공식 ↗</a>` : ''}</div>
+          ${evSide(e)}
         </article>`).join('')}</div>${list.length > N ? `<button type="button" class="tv-more" data-paymore>${payOpen ? '접기' : `${list.length - N}건 더 보기`}</button>` : ''}`;
     };
     MS.getJSON('pay-events.json').then((d) => {
@@ -268,8 +266,7 @@
     let lastW = 0;
     new ResizeObserver(() => { const w = box.clientWidth; if (w !== lastW) { lastW = w; cancelAnimationFrame(anim); setVB(target(region)); } }).observe(box);
 
-    $('foot').innerHTML = `항공권·호텔 요금은 ${ymd(pdata.checked)} 기준 참고 범위로, 시기·예약 시점·항공사(직항/경유·LCC)에 따라 크게 달라집니다. ` +
-      `입국 조건은 출국 전 <a href="https://www.0404.go.kr/" target="_blank" rel="noopener">외교부 해외안전여행 ↗</a>에서 다시 확인하세요. 지도: Natural Earth.`;
+    $('foot').innerHTML = `요금 ${ymd(pdata.checked)} 기준 참고 시세 · 입국 조건 <a href="https://www.0404.go.kr/" target="_blank" rel="noopener">외교부 해외안전여행 ↗</a> · 지도 Natural Earth`;
     regionTabs(); chipsRow(); months();
     zoomTo(region, true);
     detail();
@@ -291,17 +288,15 @@
     // 항공사·면세점 자체 이벤트(vendor)는 Mr. Cards에 상세가 없으니 공식 페이지로 바로
     const evRows = (key, list, intl = true) => {
       if (!list.length) return '<div class="wl-rows"><p class="wl-empty">진행 중인 이벤트가 없어요.</p></div>';
-      const shown = open[key] ? list : list.slice(0, 4);
+      const shown = open[key] ? list : list.slice(0, 3);
       return `<div class="wl-rows">${shown.map((e) => { const internal = intl && !e.vendor; return `<article class="wl-row tv-ev">
           ${e.issuer ? issuerTile(e.issuer) : chainTile(e.brand)}
           <div class="tv-ev-body">
             <a class="tv-ev-title" href="${internal ? `../paymorevent/events/${encodeURIComponent(e.id)}/` : esc(e.url)}"${internal ? '' : ' target="_blank" rel="noopener"'}>${esc(e.title)}</a>
-            ${e.text && !internal ? `<p class="tv-ev-text one">${esc(e.text)}</p>` : ''}
-            <div class="tv-tags"><span class="iss">${esc(e.issuer || e.brand)}</span>${e.register ? '<span class="warn">사전 등록</span>' : ''}</div>
+            ${evMeta(e.issuer || e.brand, !internal && e.text)}
           </div>
-          <div class="tv-ev-side"><b class="dd">${dday(e.end)}</b><small>${realEnd(e.end) ? '~' + ymd(e.end) : ''}</small>
-            ${e.url && internal ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">공식 ↗</a>` : ''}</div>
-        </article>`; }).join('')}</div>${list.length > 4 ? `<button type="button" class="tv-more" data-more="${key}">${open[key] ? '접기' : `${list.length - 4}건 더 보기`}</button>` : ''}`;
+          ${evSide(e)}
+        </article>`; }).join('')}</div>${list.length > 3 ? `<button type="button" class="tv-more" data-more="${key}">${open[key] ? '접기' : `${list.length - 3}건 더 보기`}</button>` : ''}`;
     };
     const CHAIN = [[/hyatt/i, 'H', 5], [/hilton/i, 'H', 1], [/marriott|bonvoy/i, 'M', 2], [/ihg/i, 'IHG', 3], [/accor/i, 'A', 4]];
     const chainTile = (brand) => { const [, a, tone] = CHAIN.find(([rx]) => rx.test(brand || '')) || [0, (brand || '?').slice(0, 2), 1];
@@ -313,10 +308,10 @@
     const cardLink = (c) => c.id ? `<a href="../paymorevent/cards/${encodeURIComponent(c.id)}/">${esc(c.name)}</a>` : `<b>${esc(c.name)}</b>`;
     const cardTable = (key, head, list, cells) => {
       if (!list.length) return '';
-      const shown = open[key] ? list : list.slice(0, 6);
+      const shown = open[key] ? list : list.slice(0, 5);
       return `<table class="tv-t"><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>
         <tbody>${shown.map((c) => `<tr><th scope="row">${issuerTile(c.issuer)}<span>${cardLink(c)}<small>${esc(c.issuer)}${c.type ? ' · ' + c.type : ''}</small></span></th>${cells(c)}</tr>`).join('')}</tbody></table>
-        ${list.length > 6 ? `<button type="button" class="tv-more" data-more="${key}">${open[key] ? '접기' : `${list.length - 6}종 더 보기`}</button>` : ''}`;
+        ${list.length > 5 ? `<button type="button" class="tv-more" data-more="${key}">${open[key] ? '접기' : `${list.length - 5}종 더 보기`}</button>` : ''}`;
     };
     // 공항 발레파킹·주차 할인: 내 카드 이름으로 찾고 공항으로 거르기. 조건(전월실적·횟수)은 prep.py가 선택 서비스·카드 DB에서 읽은 값
     let vq = '', vap = 'all';
@@ -342,12 +337,12 @@
     };
     const valetBody = () => {
       const list = valetList();
-      const shown = vq || open.valet ? list : list.slice(0, 6);
+      const shown = vq || open.valet ? list : list.slice(0, 5);
       if (!list.length) return '<div class="wl-rows"><p class="wl-empty">조건에 맞는 카드를 찾지 못했어요. 카드 이름을 줄여서 검색해 보세요.</p></div>';
       return `<p class="tv-count">${list.length}종${vq ? ` · '${esc(vq)}'` : ''}${vap !== 'all' ? ` · ${vap}공항` : ''}</p>
         <table class="tv-t tv-valet"><thead><tr><th scope="col">카드</th><th scope="col">공항 · 조건</th></tr></thead>
         <tbody>${shown.map((c) => `<tr><th scope="row">${issuerTile(c.issuer)}<span>${cardLink(c)}<small>${esc(c.issuer)}${c.prog ? ' · ' + esc(c.prog) : ''}</small></span></th>${valetCell(c)}</tr>`).join('')}</tbody></table>
-        ${!vq && list.length > 6 ? `<button type="button" class="tv-more" data-more="valet">${open.valet ? '접기' : `${list.length - 6}종 더 보기`}</button>` : ''}`;
+        ${!vq && list.length > 5 ? `<button type="button" class="tv-more" data-more="valet">${open.valet ? '접기' : `${list.length - 5}종 더 보기`}</button>` : ''}`;
     };
     let lq = '', lscope = 'all';
     const loungeList = () => {
@@ -357,15 +352,15 @@
     };
     const loungeBody = () => {
       const list = loungeList();
-      const shown = lq || open.lounge ? list : list.slice(0, 6);
-      return `<p class="tv-count">${list.length}종${lq ? ` · '${esc(lq)}'` : ''} · 국내·해외 모두 되는 카드 먼저, 그다음 연회비 낮은 순</p>` + (list.length ? `<div class="wl-rows">${shown.map((c) => `<article class="wl-row tv-lounge">
+      const shown = lq || open.lounge ? list : list.slice(0, 5);
+      return `<p class="tv-count">${list.length}종${lq ? ` · '${esc(lq)}'` : ''}</p>` + (list.length ? `<div class="wl-rows">${shown.map((c) => `<article class="wl-row tv-lounge">
           ${issuerTile(c.issuer)}
           <div class="tv-ev-body">
             <span class="tv-ev-title">${cardLink(c)}</span>
             <div class="tv-tags"><span class="iss">${esc(c.issuer)}${c.type ? ' · ' + c.type : ''}</span>${c.domestic ? '<span class="k">국내 공항</span>' : ''}${c.overseas ? '<span class="k">해외 공항</span>' : ''}${c.arrival ? '<span class="k">입국</span>' : ''}</div>
-            <ul class="tv-lines">${c.items.slice(0, 2).map((i) => `<li><b>${esc(i.title)}</b> ${esc(i.text)}</li>`).join('')}</ul>
+            <ul class="tv-lines">${c.items.slice(0, 1).map((i) => `<li><b>${esc(i.title)}</b> ${esc(i.text)}</li>`).join('')}</ul>
           </div>
-        </article>`).join('')}</div>${!lq && list.length > 6 ? `<button type="button" class="tv-more" data-more="lounge">${open.lounge ? '접기' : `${list.length - 6}종 더 보기`}</button>` : ''}`
+        </article>`).join('')}</div>${!lq && list.length > 5 ? `<button type="button" class="tv-more" data-more="lounge">${open.lounge ? '접기' : `${list.length - 5}종 더 보기`}</button>` : ''}`
         : '<div class="wl-rows"><p class="wl-empty">라운지 혜택이 있는 카드를 찾지 못했어요. 카드 이름을 줄여서 검색해 보세요.</p></div>');
     };
     const sec = (i, id, title, body) => `<section class="tv-prep" id="prep-${id}"><h2><b>${i}</b>${title}</h2>${body}</section>`;
@@ -374,15 +369,14 @@
       $('prep').innerHTML =
         sec(1, 'air', '항공권 예매',
           `<h3>카드사 항공권 이벤트 <small>${d.air.events.length}</small></h3>${evRows('air', d.air.events)}
-           <h3>항공사 공식 사이트 <small>특가·프로모션</small></h3>${links(d.air.links)}`) +
+           <h3>항공사 공식 사이트</h3>${links(d.air.links)}`) +
         sec(2, 'hotel', '호텔 예약',
           `<h3>호텔 체인 프로모션 <small>${d.hotel.chains.length}</small></h3>${evRows('chains', d.hotel.chains, false)}
            <p class="tv-more-link"><a href="../hotels/events.html">호텔이벤트 전체 →</a></p>
            <h3>카드사 숙박 이벤트 <small>${d.hotel.events.length}</small></h3>${evRows('hotel', d.hotel.events)}`) +
         sec(3, 'move', '공항 이동',
-          `<h3>택시·렌터카·공항 주차 이벤트 <small>${d.move.events.length}</small></h3>${evRows('move', d.move.events)}
-           <h3>공항 발레파킹·주차 할인 카드 <small>${valets.length}</small></h3>
-           <p class="tv-hint">주차요금은 대부분 별도 · 사전 예약 권장</p>
+          `<h3>택시·렌터카·주차 이벤트 <small>${d.move.events.length}</small></h3>${evRows('move', d.move.events)}
+           <h3>발레파킹·주차 할인 카드 <small>${valets.length}</small></h3>
            <label class="tv-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
              <input id="tv-vq" type="search" placeholder="내 카드 이름 (예: 더베스트, 플래티넘)" autocomplete="off" aria-label="카드 이름으로 공항 발레파킹 찾기" value="${esc(vq)}"></label>
            ${vaps.length > 1 ? `<div class="tv-filters"><div class="tv-frow"><span class="tv-flabel" aria-hidden="true">공항</span><div class="tv-chiprow" role="group" aria-label="공항">
@@ -390,9 +384,9 @@
            <div id="tv-vbody">${valetBody()}</div>`) +
         sec(4, 'dutyfree', '면세점',
           `<h3>면세점 결제 이벤트 <small>${d.dutyfree.events.length}</small></h3>${evRows('dutyfree', d.dutyfree.events)}
-           <h3>면세점 할인 카드 <small>할인율 높은 순</small></h3>
+           <h3>면세점 할인 카드 <small>${d.dutyfree.cards.length}</small></h3>
            ${cardTable('dfcards', ['카드', '혜택', '할인'], d.dutyfree.cards, (c) => `<td>${esc(c.title)}</td><td class="num">${esc(c.rate || '–')}</td>`)}
-           <h3>면세점 공식 사이트 <small>자체 이벤트</small></h3>${links(d.dutyfree.links)}`) +
+           <h3>면세점 공식 사이트</h3>${links(d.dutyfree.links)}`) +
         sec(5, 'lounge', '공항 라운지',
           `<label class="tv-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
              <input id="tv-lq" type="search" placeholder="내 카드 이름 (예: 더모아, PP, 플래티넘)" autocomplete="off" aria-label="카드 이름으로 라운지 찾기" value="${esc(lq)}"></label>
@@ -420,7 +414,7 @@
       if (e.target.id !== 'tv-lq') return;
       clearTimeout(t); t = setTimeout(() => { lq = e.target.value.trim(); $('lbody').innerHTML = loungeBody(); }, 120);
     });
-    $('foot').innerHTML = `카드사·호텔 공식 안내 ${ymd(d.built)} 기준 · 라운지 횟수·동반·실적은 카드사 원문 확인`;
+    $('foot').textContent = `카드사·호텔 공식 안내 ${ymd(d.built)} 기준`;
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }
 

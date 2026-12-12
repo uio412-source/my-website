@@ -139,8 +139,13 @@ a.hx-h:focus-visible, button.hx-h:focus-visible { outline: 2px solid var(--color
 }
 .hx-dday.soon { color: var(--chart-zone-strip); background: color-mix(in srgb, var(--chart-zone-strip) 13%, transparent); }
 .hx-card h3 { font-size: 1rem; margin: 2px 0 0; letter-spacing: -.02em; }
-.hx-benefit { margin: 0; font-size: .9rem; font-weight: 800; line-height: 1.45; color: var(--color-primary); }
+.hx-benefit { margin: 0; font-size: .84rem; font-weight: 600; line-height: 1.45; color: var(--color-muted); }
 .hx-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.hx-tags:empty { display: none; }
+.hx-card-foot { margin-top: auto; padding-top: 6px; border-top: 1px solid var(--color-border); display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 4px 12px; }
+.hx-card-foot .hx-more { flex: 1 1 auto; min-width: 0; }
+.hx-card-foot .hx-more[open] { flex-basis: 100%; order: 2; }
+.hx-card-foot .hx-src { margin: 0 0 0 auto; padding-top: 0; }
 .hx-tags span { font-size: .7rem; font-weight: 700; padding: 1px 8px; border-radius: 6px; background: var(--color-bg-alt); color: var(--color-muted); }
 .hx-tags .reg { color: var(--chart-zone-strip); background: color-mix(in srgb, var(--chart-zone-strip) 12%, transparent); }
 .hx-period { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; font-size: .78rem; font-variant-numeric: tabular-nums; }
@@ -157,8 +162,7 @@ a.hx-h:focus-visible, button.hx-h:focus-visible { outline: 2px solid var(--color
 .hm-tierbtn {
   display: inline-flex; align-items: center; gap: 6px; flex: none; font: inherit; font-size: .84rem; font-weight: 800; cursor: pointer;
   padding: 8px 14px 8px 11px; border-radius: 999px; color: var(--color-text);
-  border: 1.5px solid var(--chart-zone-strip); background: color-mix(in srgb, var(--chart-zone-strip) 10%, var(--color-bg));
-  box-shadow: 0 4px 14px color-mix(in srgb, var(--chart-zone-strip) 18%, transparent);
+  border: 1px solid var(--color-border); background: var(--color-bg);
 }
 .hm-tierbtn svg { width: 18px; height: 18px; color: var(--chart-zone-strip); }
 .hm-tierbtn b:empty { display: none; }
@@ -166,7 +170,7 @@ a.hx-h:focus-visible, button.hx-h:focus-visible { outline: 2px solid var(--color
 .hm-valetbtn { text-decoration: none; }
 .hv-back { margin: 0 0 4px; font-size: .8rem; font-weight: 700; }
 .hv-back a { color: var(--color-primary); text-decoration: none; }
-@media (hover: hover) { .hm-tierbtn:hover { background: color-mix(in srgb, var(--chart-zone-strip) 18%, var(--color-bg)); } }
+@media (hover: hover) { .hm-tierbtn:hover { background: var(--color-bg-alt); } }
 
 .hm-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
 .hm-crumbs { display: flex; align-items: center; flex-wrap: wrap; gap: 2px 6px; font-size: .9rem; min-width: 0; }
