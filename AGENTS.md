@@ -156,6 +156,8 @@ assets/img/           이미지
 ```
 
 ## 작업 규칙
+
+**HJ의 공통 표시 원칙 (2026-12-12)** 모든 화면과 결과물은 판단에 필요한 핵심 정보부터 짧고 명료하게 보여 주세요. 목록에 설명, 근거 페이지, 반복 버튼을 늘어놓지 말고 항목 자체를 눌러 상세나 원문으로 이동하게 합니다. 출처와 검증 자료는 데이터에 보존합니다. Mr. Savings 목록은 로고·상품명·금리·한도·기간만 표시합니다.
 **작업 전·후 공통 (모든 AI 도구)**: 시작 전에 `docs/agent-sync.md`·`data/agent-status.json`(잠금·실패 로그·다음 시작점)·`data/collect-queue.json`(`todo`만)·`data/inbox/`의 key·열린 PR(`gh pr list --state open`)을 확인합니다. 끝나면 `data/agent-notes/<내 이름>.json`(chatgpt·claude·pickle)에 한 일·실패·잠금을 적고 `python tools/data/agent_sync.py`로 현황판을 갱신해 같은 PR에 넣습니다. 카드 혜택·피킹률을 건드렸으면 `python3 tools/data/picking_audit.py`로 검수하고(새 A1·A2·A3가 없는지) 결과를 같은 기록의 `runs`에 남깁니다(검수 항목은 위 Mr. Cards '피킹률·혜택 데이터 작성 규칙' 6번·'에이전트 상호 검수'). 브랜치·파일 접미사 규칙과 기록 형식은 `docs/data-update.md` 9장에 있습니다.
 
 1. **`main`에 직접 push하지 마세요.** 브랜치(`ai/<도구>/<작업내용>`, 예: `ai/claude/update-hero`)에서 작업하고 Pull Request를 만드세요.

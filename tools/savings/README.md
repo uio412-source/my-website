@@ -1,6 +1,6 @@
 # Mr. Savings 갱신
 
-정적 페이지는 빌드 없이 `savings/`의 JSON을 읽습니다. 변경 후 저장소 루트에서 `node --test tools/savings/test.mjs` 실행. 360px에서 검색·기간 필터·펼침·가입 안내 링크도 확인합니다.
+정적 페이지는 빌드 없이 `savings/`의 JSON을 읽습니다. 변경 후 저장소 루트에서 `node --test tools/savings/test.mjs` 실행. 360px에서 기간 필터·정렬·상품 행의 가입 링크도 확인합니다.
 
 ## 국내 비교
 
@@ -12,5 +12,13 @@ ChatGPT 예약 작업에서 매일 09:00 UTC에 공식 공개 자료를 확인�
 
 1. [상품](https://www.binance.com/en/earn/simple-earn)과 [공지](https://www.binance.com/en/support/announcement/list/93)에서 각 코인 이름과 Yield Arena를 검색합니다. 새 발표와 기존 공지의 정정, 조기 종료, 주간 지급 결과를 확인합니다.
 2. `savings/earn.json`에서 apr는 기본 연환산율(%)입니다. 공개 숫자가 확인되면 근거 source와 그 시점 asOf를 적습니다. 공개되지 않으면 null을 유지합니다. 예시 수익률이나 총 프로모션 APR을 기본값으로 옮기지 않습니다.
-3. offers에는 현재·예정 공지와 원문 URL을 넣습니다. 추가 우대와 총 APR, 보유 보상을 구별하고 대상, 상한, 기간을 씁니다. start는 포함, end는 제외한 UTC ISO 시각입니다. 23:59:59까지면 다음 날 00:00:00Z를 end에 넣습니다. 이미 만료된 행사는 제거합니다.
-4. 최신 자료 대조를 마친 시각만 checkedAt에 기록합니다. 조회 실패를 무행사나 금리 0으로 해석하지 마세요. 조회 장애는 기존 자료와 확인 시각을 유지하고 보고합니다. 갱신 지연 여부는 화면에서 24시간 경과 시 판정합니다.
+3. offers에는 현재·예정 공지와 원문 URL을 넣습니다. 목록에 표시할 rate(추가율 등), kind(짧은 이름), limit(한도), 필요시 duration(적용 기간)을 채웁니다. 추가 우대와 총 APR, 보유 보상을 구별하고 대상, 상한, 기간을 씁니다. start는 포함, end는 제외한 UTC ISO 시각입니다. 23:59:59까지면 다음 날 00:00:00Z를 end에 넣습니다. 이미 만료된 행사는 제거합니다.
+4. 최신 자료 대조를 마친 시각만 checkedAt에 기록합니다. 조회 실패를 무행사나 금리 0으로 해석하지 마세요. 조회 장애는 기존 자료와 확인 시각을 유지하고 보고합니다. 24시간 경과 시 화면의 기본 APR이 확인 필요로 바뀝니다.
+
+## 목록 원칙
+
+화면에는 로고·상품명·금리·한도·기간만 둡니다. 상품 행 자체가 금융사 가입 경로입니다. 근거와 세부 조건은 데이터에 보존합니다. 공시와 판매 상태를 조사할 때 쓰는 경로는 아래와 같습니다.
+
+- [금융상품 한눈에](https://finlife.fss.or.kr/finlife/main/main.do?menuNo=700000)
+- [재테크포럼 예적금](https://m.ppomppu.co.kr/new/bbs_view.php?id=money&no=549707&page=6), [판매 종료 제보](https://m.ppomppu.co.kr/new/bbs_view.php?id=money&no=549396)
+- [연합뉴스](https://www.yna.co.kr/view/AKR20261205042600002)
