@@ -16023,6 +16023,42 @@
       "rewardCoveragePending": false,
       "rewardComponentsPending": false,
       "rewardCoverageNote": "신협-신한카드 Love Platinum#는 백화점·할인점·홈쇼핑 5%, LG전자 5%·뷰티플렉스 10%(월 2회)를 전월 이용금액별 통합할인한도(50만원 미만 1만, 50만 3만, 100만 5만, 200만 7만, 250만원 이상 10만원) 안에서 할인합니다. 한도 없이 5%로 보던 값을 고쳤습니다(2026-12-12 공식 페이지 대조)."
+    },
+    "kb-09561": {
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "요율 모델에서 뺀 혜택: 해외 수수료(1% 면제), 해외 수수료(0.25% 면제), 환율 우대(100% 우대) 2026-12-12 검수: 요율 모델에서 뺀 혜택(해외 수수료 면제·환율 우대(feeWaiver로 따로 다룸))은 모두 결제 할인·적립이 아니거나 피킹률 제외 기준(docs/data-update.md 14장: 영화·입장형·연 1~2회·쿠폰형 정액, 수수료 면제는 feeWaiver)이라 요율 모델을 완성으로 봅니다."
+    },
+    "im-103995": {
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "요율 모델에서 뺀 혜택: 해외 이용 수수료(면제), 해외 ATM 수수료(면제) 2026-12-12 검수: 요율 모델에서 뺀 혜택(해외 이용·ATM 수수료 면제(feeWaiver로 따로 다룸))은 모두 결제 할인·적립이 아니거나 피킹률 제외 기준(docs/data-update.md 14장: 영화·입장형·연 1~2회·쿠폰형 정액, 수수료 면제는 feeWaiver)이라 요율 모델을 완성으로 봅니다."
+    },
+    "samsung-aap1434": {
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "요율 모델에서 뺀 혜택: 해외 수수료 면제(1%), 배송비 쿠폰(US$20), 어린이 직업체험(5,000~10,000원), CGV(3,000원) 2026-12-12 검수: 요율 모델에서 뺀 혜택(해외 수수료 면제·배송비 쿠폰·어린이 직업체험(입장형)·CGV(영화))은 모두 결제 할인·적립이 아니거나 피킹률 제외 기준(docs/data-update.md 14장: 영화·입장형·연 1~2회·쿠폰형 정액, 수수료 면제는 feeWaiver)이라 요율 모델을 완성으로 봅니다."
+    },
+    "shinhan-202510270001": {
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "요율 모델에서 뺀 혜택: Gift(7만P) 2026-12-12 검수: 요율 모델에서 뺀 혜택(연간 Gift(7만P))은 모두 결제 할인·적립이 아니거나 피킹률 제외 기준(docs/data-update.md 14장: 영화·입장형·연 1~2회·쿠폰형 정액, 수수료 면제는 feeWaiver)이라 요율 모델을 완성으로 봅니다."
+    },
+    "hyundai-smekkobp": {
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "요율 모델에서 뺀 혜택: 연간 바우처(10만원), 개인사업자 신용대출 금리(연 0.2% 우대) 2026-12-12 검수: 요율 모델에서 뺀 혜택(연간 바우처·대출 금리 우대)은 모두 결제 할인·적립이 아니거나 피킹률 제외 기준(docs/data-update.md 14장: 영화·입장형·연 1~2회·쿠폰형 정액, 수수료 면제는 feeWaiver)이라 요율 모델을 완성으로 봅니다."
+    },
+    "nh-90010173": {
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "미모델링 금전 혜택: 전국 주요 놀이공원 할인 2026-12-12 검수: 요율 모델에서 뺀 혜택(놀이공원 할인(입장형))은 모두 결제 할인·적립이 아니거나 피킹률 제외 기준(docs/data-update.md 14장: 영화·입장형·연 1~2회·쿠폰형 정액, 수수료 면제는 feeWaiver)이라 요율 모델을 완성으로 봅니다."
     }
   },
   "reviewedAt": "2026-12-12",
@@ -16766,7 +16802,15 @@
       "card": "hana-19161",
       "plan": "전월 50만원 · 혜택 영역 한도 배분",
       "notes": [
-        "5% 초과 근거: 원문 월 한도(디지털 10,000·커피 10,000·쇼핑·딜리버리·패션 10,000)까지 채운 최대 배분 — 혜택 39,000원 ÷ 총지출 763,333원(전월실적 500,000원 + 혜택 결제 263,333원) = 5.11%. 한도가 원문대로 걸려 있어 이 값이 상한입니다."
+        "5% 초과 근거: 원문 영역별 월 한도(커피·편의점·온라인쇼핑·딜리버리·트렌디패션·디지털 구독 각 10,000 하나머니, 2026-06 상품설명서)까지 채운 최대 배분 — 혜택 59,000원 ÷ 총지출 963,333원(전월실적 500,000원 + 혜택 결제 463,333원) = 6.12%. 디지털 구독은 구독 지출 월 3만원까지만 봅니다. 한도가 원문대로 걸려 있어 이 값이 상한입니다."
+      ]
+    },
+    {
+      "why": "5% 초과 값의 한도 근거를 화면 계산 가정에 남김(계산값은 그대로)",
+      "card": "hana-19162",
+      "plan": "전월 50만원 · 혜택 영역 한도 배분",
+      "notes": [
+        "5% 초과 근거: 원문 영역별 월 한도(온라인 쇼핑·오프라인 쇼핑·디지털 구독·의료·학원 각 10,000, 생활요금(관리비·통신비) 통합 10,000, 주유/EV충전 통합 10,000 하나머니, 2026-06 상품설명서)까지 채운 최대 배분 — 혜택 69,000원 ÷ 총지출 1,063,333원(전월실적 500,000원 + 혜택 결제 563,333원) = 6.49%. 통합 한도는 묶어서 한 번만 셉니다."
       ]
     },
     {
