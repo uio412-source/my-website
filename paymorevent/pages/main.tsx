@@ -1,4 +1,4 @@
-import {lazy, Suspense, useEffect, useState} from 'react';
+import {lazy, Suspense, useEffect, useState, useSyncExternalStore} from 'react';
 import {createRoot} from 'react-dom/client';
 import {SiteHeader, SiteFooter} from '@/components/customer-shell';
 import type {Card, Offer} from '@/lib/catalog-types';
@@ -81,7 +81,7 @@ function Home() {
     const fail = () => { if (mounted) setFailed(true); };
     const first = Promise.all([readHomeCards(), loadCatalog()]);
     first.then(([data]) => { if (mounted) setCards(data); }, fail);
-    (/^#(events|cashback|mine|calc)$/.test(location.hash) ? readEvents() : first.then(readEvents))
+    (/^#(events|cashback|mine)$/.test(location.hash) ? readEvents() : first.then(readEvents))
       .then(data => { if (mounted) setEvents(data); }, fail);
     return () => { mounted = false; };
   }, []);
@@ -92,6 +92,19 @@ function Home() {
 }
 const NO_EVENTS: Offer[] = [];
 
+// 큐레이션 링크는 카드·이벤트 데이터가 없어도 열리도록 목록과 분리한다.
+const Curation = lazy(() => import('./curation'));
+function watchHash(sync: () => void) {
+  window.addEventListener('hashchange', sync);
+  return () => window.removeEventListener('hashchange', sync);
+}
+function Landing() {
+  const hash = useSyncExternalStore(watchHash, () => location.hash);
+  const slug = hash === '#curation' ? '' : hash.startsWith('#curation/') ? hash.slice('#curation/'.length) : null;
+  if (slug === null) return <Home/>;
+  return <Suspense fallback={<Status message="글을 불러오고 있어요."/>}><Curation slug={slug}/></Suspense>;
+}
+
 const pathname = window.location.pathname;
 const relativePath = pathname.startsWith(sitePath()) ? pathname.slice(sitePath().length) : '';
 const detail = catalogRoute.exec(relativePath);
@@ -101,7 +114,7 @@ if (detail) {
   const kind = detail[1] === 'cards' ? 'cards' : 'events';
   root.render(<Detail kind={kind} id={detail[2]} />);
 } else if (relativePath === '' || relativePath === 'index.html') {
-  root.render(<Home />);
+  root.render(<Landing />);
 } else {
   root.render(<Status message="페이지를 찾을 수 없습니다." />);
 }

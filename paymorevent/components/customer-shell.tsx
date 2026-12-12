@@ -1,10 +1,11 @@
 import {useEffect, useRef, useState, type MouseEvent} from 'react';
-import {BadgePercent, CreditCard, Ticket, Wallet} from 'lucide-react';
+import {BadgePercent, BookOpen, CreditCard, Ticket, Wallet} from 'lucide-react';
 import {sitePath} from '@/lib/site-path';
 import {SparkleStar} from '@/components/sparkle-icon';
 
 // Mr. Stocks와 같은 틀: 위는 한 줄 헤더(로고 · 메뉴), 휴대폰은 하단 탭바
 export const SECTIONS = [
+  {id: 'curation', label: '큐레이션', short: '큐레이션', Icon: BookOpen},
   {id: 'cards', label: '카드상품 검색', short: '카드', Icon: CreditCard},
   {id: 'cashback', label: '발급이벤트', short: '발급혜택', Icon: BadgePercent},
   {id: 'events', label: '카드사 이벤트', short: '이벤트', Icon: Ticket},
@@ -28,7 +29,7 @@ function useNav({current, onNav}: NavProps) {
     href: sitePath() + '#' + section.id,
     active: current === section.id,
     // 목록 화면에서는 페이지를 새로 열지 않고 탭만 바꾸고 맨 위로
-    onClick: onNav
+    onClick: onNav && section.id !== 'curation'
       ? (event: MouseEvent<HTMLAnchorElement>) => {
           if (!isPlainClick(event)) return;
           event.preventDefault();
@@ -148,14 +149,14 @@ export function SiteFooter({current, onNav}: {current?: string; onNav?: (id: str
           <ul>
             {SECTIONS.map(({id, label}) => <li key={id}>
               <a href={sitePath() + '#' + id} aria-current={current === id ? 'page' : undefined}
-                onClick={onNav && ((event: MouseEvent<HTMLAnchorElement>) => {
+                onClick={onNav && id !== 'curation' ? ((event: MouseEvent<HTMLAnchorElement>) => {
                   if (!isPlainClick(event)) return;
                   event.preventDefault();
                   onNav(id);
                   window.scrollTo({top: 0});
                   // 바닥글에서 옮겨 간 초점이 화면 맨 아래에 남지 않게 본문으로
                   document.getElementById('main-content')?.focus({preventScroll: true});
-                })}>
+                }) : undefined}>
                 {label}{MENU_HINT[id] && <>{' '}<small>{MENU_HINT[id]}</small></>}
               </a>
             </li>)}

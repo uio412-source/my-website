@@ -124,3 +124,9 @@ body { font-family: var(--mc-font); background: var(--mc-bg); color: var(--mc-te
   :root:not([data-theme="light"]) .theme-btn .sun { display: none; }
   :root:not([data-theme="light"]) .theme-btn .moon { display: inline; }
 }
+
+@media (min-width: 721px) and (max-width: 910px) {
+  .mc-nav ul { gap: 14px; }
+  .mc-nav a { font-size: .86rem; }
+  .mc-head-right { gap: 8px; }
+}

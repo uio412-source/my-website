@@ -1,9 +1,15 @@
 {
   "agent": "ChatGPT",
   "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-  "updatedAt": "2026-12-12T17:46:19+09:00",
-  "lock": {"areas": ["paymorevent/components/catalog.tsx", "paymorevent/components/event-row.tsx", "paymorevent/pages/event-detail.tsx", "paymorevent/lib/event-preview.ts", "paymorevent/app/event-browser.css", "paymorevent/components/event-preview.tsx", "paymorevent/scripts/event-view.test.mjs"], "branch": "ai/chatgpt/cards-event-preview-1212", "since": "2026-12-12T17:38:22+09:00", "note": "카드사 이벤트 기간·요약·카드사 연결 UI, 병합 후 해제"},
+  "updatedAt": "2026-12-12T18:07:04+09:00",
+  "lock": {"areas": ["paymorevent/components/mine.tsx", "paymorevent/components/claim.tsx", "paymorevent/components/calc.tsx", "paymorevent/components/catalog.tsx", "paymorevent/components/customer-shell.tsx", "paymorevent/pages/main.tsx", "paymorevent/pages/curation.tsx", "paymorevent/curation", "paymorevent/app/curation.css"], "branch": "ai/chatgpt/cards-curation-1212", "since": "2026-12-12T17:52:57+09:00", "note": "내 혜택 통합·큐레이션 탭, 병합 후 해제"},
   "runs": [
+    {
+      "at": "2026-12-12T18:07:04+09:00",
+      "kind": "cards-ui",
+      "summary": "내 혜택에서 받을 혜택·카드별 이벤트가 등록 카드와 대상 판정 공유, 계산기는 결제 계산·월 조합만 유지. 큐레이션 탭과 글 6편·직접 제작 표지 6장 추가. 글 추가는 paymorevent/curation/README.md 참고. 기본·통합 빌드와 자동 테스트 76개, 360/390/721/1120px 라이트·다크 브라우저 검증 통과. 미해결 실패 없음.",
+      "queueKeys": []
+    },
     {
       "at": "2026-12-12T17:46:19+09:00",
       "kind": "cards-ui",

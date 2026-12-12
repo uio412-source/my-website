@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+<defs>
+ <pattern id="cloth" width="132" height="132" patternUnits="userSpaceOnUse"><rect width="132" height="132" fill="#ffd0c8"/><path d="M0 0h66v132H0zM0 0h132v66H0z" fill="#ff7954" fill-opacity=".32" fill-rule="evenodd"/><path d="M0 0h66v66H0z" fill="#ff9368" opacity=".65"/></pattern>
+ <radialGradient id="brew"><stop stop-color="#b65a20"/><stop offset=".87" stop-color="#9c401e"/><stop offset="1" stop-color="#65321b"/></radialGradient>
+ <g id="heart"><path d="M0 0C-18-26-65-42-60-71C-53-106-8-88 0-69C10-88 55-106 60-71C65-42 20-26 0 0" fill="#fff1ce"/></g>
+</defs>
+<path d="M-100-100h840v840h-840z" fill="url(#cloth)" transform="rotate(-12 320 320)"/>
+<circle cx="341" cy="365" r="231" fill="#962e25" opacity=".32"/>
+<circle cx="310" cy="313" r="232" fill="#bd3625"/>
+<circle cx="310" cy="306" r="232" fill="#ff501e"/>
+<circle cx="310" cy="306" r="218" fill="none" stroke="#ff9d72" stroke-width="4"/>
+<circle cx="320" cy="329" r="175" fill="#da3112"/>
+<g transform="rotate(33 303 303)">
+ <rect x="434" y="261" width="110" height="102" rx="47" stroke="#c63817" stroke-width="34" fill="none"/>
+ <rect x="430" y="248" width="110" height="102" rx="47" stroke="#fff6d9" stroke-width="34" fill="none"/>
+ <circle cx="303" cy="311" r="164" fill="#dfc39f"/><circle cx="303" cy="299" r="164" fill="#fffbe9"/>
+ <circle cx="303" cy="299" r="144" fill="url(#brew)"/>
+ <g fill="none" stroke-linecap="round" stroke-width="8"><path d="M188 346a124 124 0 0 1 63-158M362 407a123 123 0 0 0 63-91" stroke="#d9854d"/><path d="M212 275Q185 330 303 390Q420 330 394 275M226 246Q186 300 303 359Q420 300 380 246" stroke="#ffebc9"/></g>
+ <use href="#heart" transform="translate(303 323) scale(1.15)"/>
+</g></svg>

@@ -1,16 +1,16 @@
-// 카드 계산기의 첫 탭 '받을 혜택': 내 카드를 고르면 오늘 시작해서 받을 수 있는 카드사 이벤트만 먼저 보여 줌
+// 내 혜택의 첫 탭 '받을 혜택': 내 카드를 고르면 오늘 시작해서 받을 수 있는 카드사 이벤트만 먼저 보여 줌
 // 대상 카드 판정은 lib/my-benefits.ts(내 혜택과 같음), 오늘 시작해도 되는지는 lib/claimable.ts
 import {useMemo, useState} from 'react';
 import {X} from 'lucide-react';
 import type {Card, Offer} from '@/lib/catalog-types';
-import {AddCard, FIELD_ICON, nameOf} from '@/components/mine';
+import {FIELD_ICON, nameOf} from './mine-labels';
 import {CardArt, Empty} from '@/components/mc-ui';
 import {eventPath} from '@/lib/catalog-model';
 import {claimOf, namedTarget, type Claim, type ClaimKind} from '@/lib/claimable';
 import {customerLines} from '@/lib/customer-copy';
 import {conditionLines, viewOf} from '@/lib/event-view';
-import {myEvents} from '@/lib/my-benefits';
-import {MINE_KEY, toggleMine, useStoredIds} from '@/lib/my-cards';
+import type {MineMatch} from '@/lib/my-benefits';
+import {toggleMine} from '@/lib/my-cards';
 import {dday, today} from '@/lib/mc-text';
 
 const PAGE = 5;
@@ -19,37 +19,32 @@ const GROUPS: {kind: ClaimKind; title: string; sub?: string}[] = [
   {kind: 'cond', title: '대상 확인 후 시작', sub: '대상 카드나 이용 이력 조건을 공지에서 확인하세요'},
   {kind: 'soon', title: '곧 시작'},
   {kind: 'late', title: '이미 참여 중이면 가능', sub: '오늘 시작하면 최고 혜택은 못 채워요'},
-  {kind: 'check', title: '재확인 중', sub: '확인한 지 2주 넘었거나 조건을 아직 모르는 이벤트'},
+  {kind: 'check', title: '재확인 중', sub: '참여 조건은 카드사 안내에서 확인해 주세요'},
 ];
 type Row = {o: Offer; cards: Card[]; claim: Claim};
 
-export function ClaimView({cards, events, eventsLoading}: {cards: Card[]; events: Offer[]; eventsLoading: boolean}) {
-  const ids = useStoredIds(MINE_KEY);
-  const mine = useMemo(() => { const byId = new Map(cards.map(c => [c.id, c])); return ids.map(id => byId.get(id)).filter((c): c is Card => !!c); }, [cards, ids]);
+export function ClaimView({mine, matches, eventsLoading}: {mine: Card[]; matches: MineMatch[]; eventsLoading: boolean}) {
   const rows = useMemo(() => {
     const now = today();
-    return myEvents(mine, cards, events)
+    return matches
       .map((m): Row => {
         const ok = [...m.sure, ...m.maybe.filter(c => namedTarget(c, m.o))];
         return {o: m.o, cards: ok.length ? ok : m.maybe, claim: claimOf(m.o, ok.length > 0, now)};
       })
       .sort((a, b) => (a.o.endsAt ?? '9').localeCompare(b.o.endsAt ?? '9'));
-  }, [mine, cards, events]);
+  }, [matches]);
 
   return <div className="cm">
-    {!mine.length && <p className="cm-lead">카드를 고르면 <b>지금 받을 혜택</b>만 모아 드려요.</p>}
-    <AddCard cards={cards} mine={mine} ready onAdd={() => {}}/>
-    {mine.length > 0 && <ul className="cm-cards" aria-label="내 카드">{mine.map(c => <li key={c.id}>
+    <ul className="cm-cards" aria-label="내 카드">{mine.map(c => <li key={c.id}>
       <CardArt card={c}/><span>{nameOf(c)}</span>
       <button type="button" aria-label={`${nameOf(c)} 빼기`} onClick={() => toggleMine(c.id)}><X aria-hidden="true"/></button>
-    </li>)}</ul>}
-    {mine.length > 0 && (eventsLoading ? <Empty title="이벤트를 불러오고 있어요…"/>
+    </li>)}</ul>
+    {eventsLoading ? <Empty title="이벤트를 불러오고 있어요…"/>
       : rows.length ? <>
         {rows.every(r => r.claim.kind === 'check') && <Empty title="지금 확인된 혜택이 없어요. 이 카드사 이벤트는 다시 확인하고 있어요."/>}
         {GROUPS.map(g => <ClaimGroup key={g.kind} {...g} rows={rows.filter(r => r.claim.kind === g.kind)} many={mine.length > 1}/>)}
       </>
-      : <Empty title="지금 확인된 이벤트가 없어요."/>)}
-    {mine.length > 0 && <p className="mc-note">고른 카드는 이 브라우저에만 저장돼요.</p>}
+      : <Empty title="지금 확인된 이벤트가 없어요."/>}
   </div>;
 }
 

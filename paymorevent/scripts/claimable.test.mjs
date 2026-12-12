@@ -1,4 +1,4 @@
-// 카드 계산기 '받을 혜택' 판정(lib/claimable.ts) 검사. 실행: node --test scripts/claimable.test.mjs
+// 내 혜택 '받을 혜택' 판정(lib/claimable.ts) 검사. 실행: node --test scripts/claimable.test.mjs
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {createJiti} from 'jiti';
