@@ -93,3 +93,31 @@ test('추첨 포인트 단위·띄어 쓴 구분점', () => {
   assert.equal(valueIn('최대 60만원 · 70만원 쓰고 40만원 받기')?.won, 600000);
   assert.equal(valueIn('70만원 쓰고 40만원 받기')?.won, 400000);
 });
+
+const {eventPeriod, eventDestination, previewFacts} = await jiti.import('../lib/event-preview.ts');
+
+test('목록 기간은 연도 경계·수신일·상시를 구분한다', () => {
+  const o = {startsAt: '2026-12-10', endsAt: '2027-01-03', status: 'active'};
+  assert.equal(eventPeriod(o), '2026.12.10 ~ 2027.01.03');
+  assert.equal(eventPeriod({...o, startsAt: null, startsAtLabel: '수신일'}), '수신일 ~ 2027.01.03');
+  assert.equal(eventPeriod({...o, endsAt: null}), '2026.12.10부터 상시');
+  assert.equal(eventPeriod({endsAt: o.endsAt}), '2027.01.03까지');
+});
+
+test('카드사 개별 페이지 우선, 목록은 따로 표시하고 JSON·비정상 링크는 열지 않는다', () => {
+  const sourceUrl = 'https://m.hanacard.co.kr/MPAEVT100M.web';
+  const detail = 'https://example.org/event?no=1';
+  assert.equal(eventDestination({sourceUrl, sourceDetailUrl: detail}).href, detail);
+  assert.equal(eventDestination({sourceUrl, sourceDetailUrl: detail + '.html'}).label, '이벤트 보러 가기');
+  assert.equal(eventDestination({sourceUrl, sourceDetailUrl: 'https://example.org/a.json?x=1'}).label, '카드사 이벤트 목록');
+  assert.equal(eventDestination({sourceUrl: detail, sourceDetailUrl: sourceUrl}).href, detail);
+  assert.equal(eventDestination({sourceUrl: 'javascript:void(0)', sourceDetailUrl: 'https://example.org/a.json'}), undefined);
+});
+
+test('요약은 확인한 혜택·대상·조건을 담고 제목만으로 응모 여부를 단정하지 않는다', () => {
+  const o = {...ev('겨울 출석 챌린지', '카드사 이벤트 안내'), verificationLevel: 'official_list', entryRequired: false};
+  assert.deepEqual(previewFacts(o), [['행사명', o.title], ['참여', '참여 조건은 카드사 안내에서 확인해 주세요.']]);
+  const detailed = {...o, benefitText: '매장 할인 쿠폰 증정', verificationLevel: 'official_detail', entryRequired: true,
+    participation: ['2026.12.01 ~ 2026.12.31', '카드사 앱에서 3회 출석'], cardNames: ['겨울 카드']};
+  assert.deepEqual(previewFacts(detailed), [['혜택', detailed.benefitText], ['대상', '겨울 카드'], ['참여', '응모 필요'], ['조건', '카드사 앱에서 3회 출석']]);
+});

@@ -10,14 +10,13 @@ import {currentMonthOffer, dedupeOffers, groupCards, offerApplies, offerStatus, 
 import {cardPath} from '@/lib/card-presentation';
 import {customerLines} from '@/lib/customer-copy';
 import {conditionLines, decode, viewOf} from '@/lib/event-view';
+import {eventDestination, eventPeriod} from '@/lib/event-preview';
 import {dday, eventSummary, won, ymd} from '@/lib/mc-text';
 
 const UNKNOWN = '카드사 안내 확인';
-// 상세 주소가 카드사 내부 데이터(.json, 예: 삼성카드 WCMS)면 사람이 보는 이벤트 페이지로 연결
-const pageUrl = (o: Offer) => o.sourceDetailUrl && !/\.json(?:[?#]|$)/i.test(o.sourceDetailUrl) ? o.sourceDetailUrl : o.sourceUrl || o.sourceDetailUrl;
-
 export default function EventDetail({offer: o, cards, events}: {offer: Offer; cards: Card[]; events: Offer[]}) {
   const v = viewOf(o);
+  const destination = eventDestination(o);
   const related = groupCards(cards.filter(c => offerApplies(c, o)));
   const amount = o.kind === 'cashback' ? rewardValue(o) : null;
   const {value} = nameAndValue(v, amount);
@@ -30,10 +29,7 @@ export default function EventDetail({offer: o, cards, events}: {offer: Offer; ca
   const [allCards, setAllCards] = useState(false);
   const d = dday(o.endsAt);
   const facts: [string, string, boolean?][] = [
-    ['기간', (o.endsAt
-      ? [o.startsAt ? ymd(o.startsAt) : o.startsAtLabel, ymd(o.endsAt)].filter(Boolean).join(' ~ ')
-      : o.status === 'active' ? [o.startsAt ? ymd(o.startsAt) : o.startsAtLabel, '상시'].filter(Boolean).join('부터 ') : o.startsAt ? ymd(o.startsAt) : o.startsAtLabel ?? '')
-      + (status === '진행 중' && d ? ` (${d})` : '')],
+    ['기간', eventPeriod(o) + (status === '진행 중' && d ? ` (${d})` : '')],
     ['참여', v.entry === true ? '응모·신청해야 받아요' : v.entry === false ? '응모 없이 결제하면 받아요' : UNKNOWN, v.entry === null],
     ['대상 카드', v.target ?? (related.length ? `${related.length}종 (아래)` : UNKNOWN), !v.target && !related.length],
     ['결제 경로', o.channel && o.channel !== '카드사 공식' ? o.channel : ''],
@@ -57,7 +53,7 @@ export default function EventDetail({offer: o, cards, events}: {offer: Offer; ca
       {headline && <p className="ed-amount">{headline}</p>}
       {showSum && <p className="mc-hero-desc">{sum}</p>}
       <div className="cd-actions">
-        <a className="mc-btn primary" href={pageUrl(o)} target="_blank" rel="noopener noreferrer">{status === '종료' ? '원문 보기 ↗' : '카드사에서 보기 ↗'}</a>
+        {destination && <a className="mc-btn primary" href={destination.href} target="_blank" rel="noopener noreferrer">{status === '종료' ? '원문 보기 ↗' : destination.label + ' ↗'}</a>}
         {o.activation?.url && <a className="mc-btn" href={o.activation.url} target="_blank" rel="noopener noreferrer">{o.activation.method || '등록 페이지'} ↗</a>}
       </div>
     </header>
