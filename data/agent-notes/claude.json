@@ -17,6 +17,18 @@
       }
     },
     {
+      "at": "2026-12-12T13:30:00+09:00",
+      "kind": "code",
+      "pr": null,
+      "summary": "Mr. Stocks 자동매매 메뉴(autotrade.html) — 매일 모으기·줍줍LV 연계 배수·주식:현금 70:30과 줍줍 음영 30~90일 분할 리밸런싱·과거 분석, PC 실행기 tools/autotrade(Binance 현물·메리츠 Open API, 기본 모의 실행, 실주문 3중 조건). 엔진·브로커는 Codex, API·UX 조사는 Gemini(orch), 메리츠 필드는 공식 catalog.json으로 Claude가 대조. 브랜치 ai/claude/stocks-autotrade",
+      "queueKeys": [],
+      "picking": {
+        "checked": 0,
+        "newIssues": 0,
+        "note": "카드 데이터 무관"
+      }
+    },
+    {
       "at": "2026-12-11T15:00:00+09:00",
       "kind": "build",
       "pr": null,
