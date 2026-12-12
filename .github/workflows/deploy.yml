@@ -111,3 +111,19 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # 공개용 복제본(Cloudflare Pages)은 main에 커밋이 올라올 때 Cloudflare가 직접 빌드합니다.
+  # 정기 재빌드(06:40·16:40)는 커밋이 없어서 Cloudflare가 모르므로, 배포 훅을 불러 공개본도 같이 다시 빌드합니다.
+  # 저장소 비밀값 CF_DEPLOY_HOOK(Cloudflare Pages 배포 훅 주소)이 없으면 건너뜁니다. 실패해도 GitHub Pages 배포와는 무관합니다.
+  cloudflare-rebuild:
+    needs: deploy
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 공개본 다시 빌드 요청 (Cloudflare 배포 훅)
+        continue-on-error: true
+        env:
+          CF_DEPLOY_HOOK: ${{ secrets.CF_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$CF_DEPLOY_HOOK" ]; then echo "CF_DEPLOY_HOOK 비밀값 없음 — 건너뜀"; exit 0; fi
+          curl -fsS -X POST "$CF_DEPLOY_HOOK" -o /dev/null && echo "공개본 재빌드 요청 완료"
