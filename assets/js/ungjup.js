@@ -229,7 +229,18 @@
     return t.toISOString().slice(0, 10);
   };
 
-  function crashStats(R) {
+  // 지금 하락: 최근 1년(비트코인 365봉, 나머지 252봉) 안 고점 → 그 뒤 저점 → 오늘
+  function nowDrop(R, yearBars) {
+    const C = R.c, n = C.length;
+    let p = -1;
+    for (let i = Math.max(0, n - yearBars); i < n; i++) if (C[i] != null && (p < 0 || C[i] >= C[p])) p = i;
+    if (p < 0 || C[n - 1] == null) return null;
+    let t = p;
+    for (let i = p; i < n; i++) if (C[i] != null && C[i] < C[t]) t = i;
+    return { peak: R.d[p], trough: R.d[t], dd: C[n - 1] / C[p] - 1, ddLow: C[t] / C[p] - 1, fromLow: C[n - 1] / C[t] - 1, last: R.d[n - 1] };
+  }
+
+  function crashStats(R, now) {
     const D = R.d, C = R.c, n = D.length;
     const fwd = (i) => HORIZONS.map((m) => {
       const j = lowerBound(D, addMonths(D[i], m));
@@ -241,11 +252,19 @@
       const base = lowerBound(D, d) - 1; // 사건 직전 거래일
       if (D[0] > from || base < 0 || D[n - 1] < d) { skipped++; return; }
       const end = upperBound(D, to);
+      // 최저점은 사건 직전 ~ 찾기 마지막 날, 고점은 그 전(찾기 시작일 ~ 사건 뒤 한 달)에서만 — 사건 뒤 다른 상승장의 고점을 잡지 않게
       let t = -1, p = -1;
       for (let i = base; i < end; i++) if (C[i] != null && (t < 0 || C[i] < C[t])) t = i;
-      for (let i = lowerBound(D, from); i <= t; i++) if (C[i] != null && (p < 0 || C[i] > C[p])) p = i;
-      if (t < 0 || p < 0) { skipped++; return; }
-      list.push({ name, d, peak: D[p], trough: D[t], dd: C[t] / C[p] - 1, trough_f: fwd(t), event_f: fwd(base) });
+      if (t < 0) { skipped++; return; }
+      const peakEnd = Math.min(t, upperBound(D, addMonths(d, 1)) - 1);
+      for (let i = lowerBound(D, from); i <= peakEnd; i++) if (C[i] != null && (p < 0 || C[i] > C[p])) p = i;
+      if (p < 0) { skipped++; return; }
+      if (C[p] < C[t]) { skipped++; return; }
+      // 현재 기준: 그 하락장에서 고점 대비 '지금만큼' 처음 빠진 날
+      let hit = -1;
+      if (now && now.dd < 0) for (let i = p; i <= t; i++) if (C[i] != null && C[i] / C[p] - 1 <= now.dd) { hit = i; break; }
+      list.push({ name, d, peak: D[p], trough: D[t], dd: C[t] / C[p] - 1, trough_f: fwd(t),
+        hit: hit >= 0 ? D[hit] : null, now_f: hit >= 0 ? fwd(hit) : HORIZONS.map(() => null) });
     });
     return { list, skipped };
   }
@@ -273,10 +292,11 @@
     const { meta } = pack;
     const box = $("crash");
     if (!box) return;
-    const st = pack.crash || (pack.crash = crashStats(pack.rows));
-    const fromEvent = state.crashBase === "event";
-    const key = fromEvent ? "event_f" : "trough_f";
-    const curD = meta.last.dd52 != null ? Math.abs(meta.last.dd52) : null;
+    const now = pack.now !== undefined ? pack.now : (pack.now = nowDrop(pack.rows, meta.id === "btc" ? 365 : 252));
+    const st = pack.crash || (pack.crash = crashStats(pack.rows, now));
+    const fromNow = state.crashBase === "now";
+    const key = fromNow ? "now_f" : "trough_f";
+    const curD = now ? Math.abs(now.dd) : null;
     $("crash-asset").textContent = meta.name;
 
     const items = st.list.map((e) => ({ ...e, x: Math.abs(e.dd) }));
@@ -319,38 +339,43 @@
     const rows = items.map((it) => {
       if (it.now) {
         return `<div class="crash-row now">
-          <div class="ev"><div class="ev-n">지금</div><div class="ev-s"><b>−${(it.x * 100).toFixed(1)}%</b><span class="wide"> · 52주 고점 대비 · ${ymd(meta.last.date)}</span></div></div>
+          <div class="ev"><div class="ev-n">지금</div><div class="ev-s"><b>−${(it.x * 100).toFixed(1)}%</b><span class="wide"> · 고점 ${ymd(now.peak)} 대비 · 저점 ${ymd(now.trough)} −${Math.abs(now.ddLow * 100).toFixed(1)}%${now.fromLow > 0.0005 ? ` → 반등 +${(now.fromLow * 100).toFixed(1)}%` : ""}</span></div></div>
           ${HORIZONS.map(() => `<div class="cell q">?</div>`).join("")}</div>`;
       }
       const near = curD != null && Math.abs(it.x - curD) <= 0.05;
       const f = it[key];
-      return `<div class="crash-row ${depthBand(it.x)}${near ? " near" : ""}" title="${it.name} · 사건 ${it.d} · 고점 ${it.peak} → 저점 ${it.trough}">
+      const miss = fromNow && !it.hit;
+      return `<div class="crash-row ${depthBand(it.x)}${near ? " near" : ""}${miss ? " miss" : ""}" title="${it.name} · 사건 ${it.d} · 고점 ${it.peak} → 저점 ${it.trough}${fromNow && it.hit ? ` · 지금만큼 빠진 날 ${it.hit}` : ""}">
         <div class="ev"><div class="ev-n">${it.name}${near ? '<span class="crash-tag">비슷</span>' : ""}</div>
           <div class="ev-s"><b>−${(it.x * 100).toFixed(1)}%</b><span class="slim"> · ’${it.d.slice(2, 4)}</span><span class="wide"> · ${ymd(it.d)} · 저점 ${ymd(it.trough)} (고점부터 ${span(it.peak, it.trough)})</span></div></div>
-        ${f.map((v) => `<div class="cell${v == null ? " na" : ""}" style="background:${retBg(v)}">${fmtRet(v)}</div>`).join("")}</div>`;
+        ${miss ? `<div class="cell na miss-cell">이만큼 안 빠짐</div>` : f.map((v) => `<div class="cell${v == null ? " na" : ""}" style="background:${retBg(v)}">${fmtRet(v)}</div>`).join("")}</div>`;
     }).join("");
 
     // 아래 요약: 중앙값 · 오른 확률
     const cols = HORIZONS.map((_, h) => st.list.map((e) => e[key][h]).filter((v) => v != null).sort((a, b) => a - b));
+    const reached = st.list.filter((e) => e.hit).length;
     const med = (a) => (a.length ? (a.length % 2 ? a[a.length >> 1] : (a[a.length / 2 - 1] + a[a.length / 2]) / 2) : null);
     const upRate = (a) => (a.length ? a.filter((v) => v > 0).length / a.length : null);
 
     box.innerHTML = `
-      <div class="crash-cap"><span>낙폭 %</span><span>${fromEvent ? "사건 직전 종가" : "저점"}에서 샀다면 · 수익률 %</span></div>
+      <div class="crash-cap"><span>낙폭 %</span><span>${fromNow && curD != null ? `지금만큼(−${(curD * 100).toFixed(1)}%) 빠졌을 때` : "최저점에서"} 샀다면 · 수익률 %</span></div>
       <div class="crash-hd"><span>사건 <small>(낙폭 작은 순)</small></span>${HORIZONS.map((m) => `<span>${m}개월</span>`).join("")}</div>
       <div class="crash-body">
         <svg class="crash-axis" width="${RW}" height="${H}" viewBox="0 0 ${RW} ${H}" aria-hidden="true">${svg}</svg>
         <div class="crash-rows">${rows}</div>
       </div>
       <div class="crash-ft">
-        <div><span class="lab">중앙값</span>${cols.map((a) => { const v = med(a); return `<span class="cell" style="background:${retBg(v)}">${fmtRet(v)}</span>`; }).join("")}</div>
+        <div><span class="lab">중앙값${fromNow ? ` <small>${reached}개</small>` : ""}</span>${cols.map((a) => { const v = med(a); return `<span class="cell" style="background:${retBg(v)}">${fmtRet(v)}</span>`; }).join("")}</div>
         <div><span class="lab">오른 확률</span>${cols.map((a) => { const r = upRate(a); return `<span class="rate"><b>${r == null ? "–" : Math.round(r * 100) + "%"}</b><i><em style="width:${(r ?? 0) * 100}%"></em></i></span>`; }).join("")}</div>
       </div>`;
 
     const notes = [
-      "낙폭은 사건 전후 고점 → 저점(종가 기준), 지금은 52주 고점 대비입니다.",
-      fromEvent ? "사건 직전 거래일 종가에 샀을 때의 수익률이에요." : "저점은 지나고 나서야 알 수 있으니 '최선의 경우'로 보세요.",
+      `낙폭은 하락장마다 고점 → 최저점(종가 기준), 지금은 최근 1년 고점(${now ? ymd(now.peak) : "-"}) 대비 ${now ? ymd(now.last) : ""} 종가예요.`,
+      fromNow
+        ? `현재 기준은 과거 하락장에서 고점 대비 지금과 같은 낙폭에 처음 닿은 날 종가에 샀을 때예요. 그만큼 빠지지 않은 하락장(${st.list.length - reached}개)은 계산에서 빼요.`
+        : "최저점은 지나고 나서야 알 수 있으니 '최선의 경우'로 보세요.",
     ];
+    if (fromNow && curD != null && !reached) notes.push(`데이터 기간 안의 하락장 중 지금(−${(curD * 100).toFixed(1)}%)보다 깊게 빠진 적이 없어요.`);
     if (st.skipped) notes.push(`${meta.name} 데이터는 ${ymd(pack.rows.d[0])}부터라 그 전 사건 ${st.skipped}개는 빠졌어요.`);
     $("crash-note").textContent = notes.join(" ");
   }
@@ -358,7 +383,7 @@
   if ($("crash-base"))  $("crash-base").addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
-    $("crash-base").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+    $("crash-base").querySelectorAll("button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); });
     state.crashBase = b.dataset.base;
     renderCrash();
   });

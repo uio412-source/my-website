@@ -18,7 +18,7 @@
   <meta property="og:url" content="https://uio412-source.github.io/my-website/insights.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/css/style.css?v=4">
-  <link rel="stylesheet" href="assets/css/ungjup.css?v=12">
+  <link rel="stylesheet" href="assets/css/ungjup.css?v=13">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="stocks-insights">
@@ -93,8 +93,8 @@
           <div class="crash-headrow">
             <div class="ref-title"><span id="crash-asset"></span> · 주요 하락장과 이후 수익률</div>
             <div class="uj-seg" id="crash-base" role="group" aria-label="수익률 기준">
-              <button data-base="trough" class="on">저점에서</button>
-              <button data-base="event">사건 직전부터</button>
+              <button data-base="trough" class="on" aria-pressed="true">최저점 기준</button>
+              <button data-base="now" aria-pressed="false">현재 기준</button>
             </div>
           </div>
           <div class="crash" id="crash"></div>
@@ -110,8 +110,8 @@
     <a href="holdings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>관심종목 &amp; 뉴스</span></a>
   </nav>
   <script src="assets/js/main.js?v=4"></script>
-  <script src="assets/js/ungjup.js?v=5"></script>
-  <script src="assets/js/covered.js?v=2"></script>
+  <script src="assets/js/ungjup.js?v=6"></script>
+  <script src="assets/js/covered.js?v=3"></script>
   <script src="assets/js/yt-live.js?v=1"></script>
 </body>
 </html>

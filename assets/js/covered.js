@@ -146,7 +146,8 @@
   function renderChart(g, s) {
     const box = $("cc-chart"), svg = $("cc-svg");
     const W = Math.max(280, box.clientWidth), H = box.clientHeight || 200;
-    const pad = { l: 40, r: 8, t: 10, b: 22 };
+    // 눈금 글자는 그래프 안쪽 왼쪽 위에 얹고 양옆 여백 없이 카드 폭을 꽉 채움 (HJ 2026-12-13 "꽉 채워줘라 그래프들")
+    const pad = { l: 0, r: 0, t: 14, b: 22 };
     const e = g.last, n = e - s;
     // 이 기간 시작일에 아직 상장 전인 종목은 그리지 않음(null)
     const series = g.items.map((it) => {
@@ -176,7 +177,7 @@
     for (let v = Math.ceil(lo / stepV) * stepV; v <= hi + 1e-12; v += stepV) {
       const yy = y(v).toFixed(1);
       out += `<line class="cc-grid${Math.abs(v) < 1e-9 ? " zero" : ""}" x1="${pad.l}" x2="${W - pad.r}" y1="${yy}" y2="${yy}"/>
-        <text class="cc-ax" x="${pad.l - 6}" y="${yy}" text-anchor="end" dominant-baseline="middle">${Math.round(v * 1000) / 10}%</text>`;
+        <text class="cc-ax in" x="${pad.l + 2}" y="${(+yy - 4).toFixed(1)}">${Math.round(v * 1000) / 10}%</text>`;
     }
     out += `<text class="cc-ax" x="${pad.l}" y="${H - 6}">${ymd(g.d[s])}</text>
       <text class="cc-ax" x="${W - pad.r}" y="${H - 6}" text-anchor="end">${ymd(g.d[e])}</text>`;
