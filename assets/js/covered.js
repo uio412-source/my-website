@@ -344,8 +344,13 @@
       state.group = data.groups.find((g) => g.asset === asset)?.id || ids[0];
     }
     root.hidden = false;
+    if ($("cc-table-card")) $("cc-table-card").hidden = false;
     render();
   }
-  load().catch(() => { root.hidden = true; });
+  load().catch(() => {
+    root.hidden = false;
+    if ($("cc-list")) $("cc-list").innerHTML = '<p class="uj-err" role="status">커버드콜 비교 데이터를 아직 불러오지 못했어요. 상단 새로고침 버튼으로 다시 시도해 주세요.</p>';
+    if ($("cc-table-card")) $("cc-table-card").hidden = true;
+  });
   window.addEventListener("datarefresh", (e) => e.detail.tasks.push(load().catch(() => {})));
 })();
