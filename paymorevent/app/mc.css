@@ -360,8 +360,15 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
 .cd-pk thead th:nth-child(2), .cd-pk thead th:nth-child(3) { width: 22%; }
 .cd-pk tbody th { text-align: left; padding-left: 4px; }
 .cd-pk tr.best > * { background: color-mix(in srgb, var(--mc-up) 5%, var(--mc-bg)); }
-.cd-pay thead th:nth-child(n+2) { width: 22%; }
-.cd-pay tbody th { text-align: left; padding-left: 12px; }
+.cd-pay thead th:nth-child(n+2) { width: 24%; }
+.cd-t.cd-pay tr > th:first-child { text-align: left; padding-left: 12px; }
+.cd-t.cd-pay tbody th, .cd-t.cd-pay .cd-t-mark { padding-block: 0; height: 38px; }
+.cd-pay tbody th { font-weight: 600; }
+.cd-pay th button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; }
+.cd-pay th button::after { content: ""; display: inline-block; margin: 0 0 3px 7px; width: 5px; height: 5px; border: solid var(--mc-muted); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+.cd-pay th button[aria-expanded="true"]::after { transform: rotate(225deg); margin-bottom: 0; }
+.cd-pay .cd-t-has:is(:hover, :focus-within), .cd-pay .cd-t-open { background: var(--mc-bg-alt); }
+.cd-pay .cd-t-mark { font-size: 1rem; }
 .cd-t-mark { text-align: center; font-weight: 900; }
 .cd-t-mark.ok { color: var(--mc-green); }
 .cd-t-mark.no { color: var(--mc-up); }
@@ -789,7 +796,7 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
   .mc-card-ticker[data-rolling] .mc-ticker-copy[data-repeat] { display: none; }
 }
 
-/* ----- 카드 상세 핵심 숫자 칸 · 구역 바로가기 · 결제별 인정 묶음 (2026-12-12 HJ '보기 불편') ----- */
+/* ----- 카드 상세 핵심 숫자 칸 · 구역 바로가기 · 결제별 인정 표 (2026-12-12 HJ '보기 불편') ----- */
 .cd-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 0 0 6px; }
 .cd-stats > div { min-width: 0; padding: 12px 14px; border: 1px solid var(--mc-border); border-radius: 14px; background: var(--mc-bg); }
 .cd-stats > div.hl { border-color: color-mix(in srgb, var(--mc-up) 35%, var(--mc-border)); background: color-mix(in srgb, var(--mc-up) 4%, var(--mc-bg)); }
@@ -820,22 +827,3 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
   .cd-jump { top: 57px; margin: 14px -16px 0; padding: 8px 16px; }
   .cd .cd-sec { scroll-margin-top: 112px; }
 }
-
-.cd-pay { display: grid; gap: 8px; }
-.cd-pay-g { --g: var(--mc-muted); padding: 10px 12px 12px; border-radius: 14px; border: 1px solid var(--mc-border); background: var(--mc-bg); }
-.cd-pay-g.ok { --g: var(--mc-green); }
-.cd-pay-g.part { --g: var(--mc-yellow); }
-.cd-pay-g.no { --g: var(--mc-up); }
-.cd-pay-h { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: .8rem; font-weight: 800; color: var(--mc-text); }
-.cd-pay-h span { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; font-size: .7rem; font-weight: 900; color: var(--g); background: color-mix(in srgb, var(--g) 14%, var(--mc-bg)); }
-.cd-pay-g > ul:not(.cd-pay-ev) { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
-.cd-pay-g li > span, .cd-pay-g li > button {
-  display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--mc-border);
-  background: var(--mc-bg-alt); color: var(--mc-text); font: inherit; font-size: .8rem; font-weight: 600;
-}
-.cd-pay-g li > button { cursor: pointer; background: var(--mc-bg); }
-.cd-pay-g li > button small { font-size: .66rem; font-weight: 700; color: var(--mc-primary); }
-.cd-pay-g li > button[aria-expanded="true"] { border-color: var(--mc-primary); color: var(--mc-primary); }
-.cd-pay-g li > button:focus-visible { outline: 2px solid var(--mc-primary); outline-offset: 2px; }
-.cd-pay-ev { margin: 8px 0 0; padding: 8px 10px 8px 24px; border-radius: 10px; background: var(--mc-bg-alt); font-size: .74rem; line-height: 1.55; color: var(--mc-muted); }
-.cd-pay-ev b { color: var(--mc-text); }
