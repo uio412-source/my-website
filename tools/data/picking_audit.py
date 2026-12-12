@@ -323,6 +323,10 @@ def apply_verified_rules(cards: list[dict], *, include_plans: bool = True) -> li
     for cid in review.get("benefitSpendIncluded", {}).get("cards", []):
         if cid in by_id:
             out[by_id[cid]] = {**out[by_id[cid]], "benefitSpendExcluded": False}
+    # 해외 결제 수수료 면제 (HJ 2026-12-12): 카드 단위 값 — 계산은 picking_options 끝에서 (화면 catalog-model.ts와 같음)
+    for cid, waiver in review.get("overseasFeeWaivers", {}).get("cards", {}).items():
+        if cid in by_id:
+            out[by_id[cid]] = {**out[by_id[cid]], "overseasFeeWaiver": waiver}
     for fix in review.get("rules", []):
         pattern = re.compile(fix["label"])
         for cid in fix["cards"]:
@@ -671,6 +675,50 @@ def spend_excluded(item: dict, card: dict) -> bool:
     return True
 
 
+# --- 해외 결제 수수료 면제 (HJ 2026-12-12 13:37, catalog-model.ts와 같음) ---
+WAIVER_LABEL = "해외 결제 수수료 면제"
+
+
+def overseas_label(label: str) -> bool:
+    """해외 규칙으로 볼 이름: 해외·외화·국내외 ('국내'만 적힌 줄은 아님)"""
+    return bool(re.search(r"해외|외화|국내외", label or "")) and not re.search(r"국내(?!외)", label or "")
+
+
+def overseas_waiver(card: dict):
+    """카드 단위 해외 결제 수수료 면제. 요율 줄에 확인된 feeWaiver가 있으면 그쪽만 씀(이중 가산 방지)."""
+    w = card.get("overseasFeeWaiver")
+    if not w or not (w.get("rate") or 0) > 0:
+        return None
+    if any((r.get("feeWaiver") or {}).get("verified") and r["feeWaiver"].get("label") != WAIVER_LABEL
+           for r in card.get("rewardRates") or []):
+        return None
+    return w
+
+
+def with_overseas_waiver(r: dict, w: dict) -> dict:
+    if r.get("feeWaiver") or not overseas_label(r.get("label", "")) or w["minimumSpend"] > (r.get("minimumSpend") or 0):
+        return r
+    return {**r, "feeWaiver": {"label": WAIVER_LABEL, "rate": w["rate"], "minimumSpend": w["minimumSpend"],
+                               "channel": "해외", "sourceUrl": w.get("sourceUrl"), "note": "", "verified": True}}
+
+
+def plan_waiver_option(card: dict, plan: dict, result: dict):
+    """배분 계획 + 해외 결제 수수료 면제: 해외 규칙 배분 결제 + (해외가 실적에 들어가면) 남은 실적 결제를 해외에 씀"""
+    w = overseas_waiver(card)
+    if not w or (w["minimumSpend"] > 0 and plan.get("minimumSpend", 0) < w["minimumSpend"]):
+        return None
+    if any("수수료" in (r.get("label") or "") for r in plan.get("rules") or []):
+        return None
+    abroad = sum(a["spend"] for a in result["allocations"] if overseas_label(a.get("label", "")))
+    left = result["remaining"] if w.get("countsTowardMinimumSpend") and not w.get("minimumSpendArea") else 0
+    fee = (abroad + left) * w["rate"] / 100
+    if fee <= 0:
+        return None
+    benefit = result["benefit"] + fee
+    return {"value": benefit / result["totalSpend"] * 100, "label": f"{plan.get('label')} · 해외 결제 수수료 면제 포함",
+            "calculation": "tier-cap", "spend": result["totalSpend"], "benefit": benefit, "kind": "plan", "waiver": fee}
+
+
 def picking_options(card: dict):
     card = apply_valuations(card)
     if card.get("sourceReviewPending") or card.get("rewardCoveragePending"):
@@ -678,7 +726,8 @@ def picking_options(card: dict):
     fee_waivers = card.get("feeWaivers")
     # 확인 안 된 수수료 면제는 보통 계산을 보류하지만, 검수 계획이 rewardComponentsPending:false로
     # 모델 완성을 적었으면 면제분만 빼고 계산합니다(화면 catalog-model.ts와 같음, 2026-12-11).
-    unverified_fee = (
+    # 해외 결제 수수료 면제를 확인한 카드(overseasFeeWaiver)는 미확인 수수료 면제 줄을 그 값으로 대신합니다.
+    unverified_fee = not card.get("overseasFeeWaiver") and (
         (fee_waivers is not None and any(not f.get("verified") for f in fee_waivers))
         or any((r.get("feeWaiver") and not r["feeWaiver"].get("verified")) for r in (card.get("rewardRates") or []))
     )
@@ -687,7 +736,18 @@ def picking_options(card: dict):
         or (fee_waivers is None and card.get("rewardComponentsPending"))
     ):
         return []
+    w = overseas_waiver(card)
+    if w and card.get("rewardRates"):
+        card = {**card, "rewardRates": [with_overseas_waiver(r, w) for r in card["rewardRates"]]}
+    options = _picking_options_core(card)
+    if w and w["minimumSpend"] == 0 and not any((r.get("feeWaiver") or {}).get("label") == WAIVER_LABEL
+                                                for r in card.get("rewardRates") or []):
+        options.append({"value": w["rate"], "label": WAIVER_LABEL, "calculation": "unit-rate", "spend": None,
+                        "kind": "waiver", "waiver": w["rate"]})
+    return options
 
+
+def _picking_options_core(card: dict):
     options: list[dict] = []
     for s in card.get("pickingScenarios") or []:
         if scenario_out(s):
@@ -724,6 +784,9 @@ def picking_options(card: dict):
             continue
         options.append({"value": result["percentage"], "label": plan.get("label"), "calculation": "tier-cap",
                         "spend": result["totalSpend"], "benefit": result["benefit"], "kind": "plan"})
+        variant = plan_waiver_option(card, plan, result)
+        if variant:
+            options.append(variant)
 
     rates = [r for r in (card.get("rewardRates") or [])
              if r.get("verified") and r.get("spendUnit", 0) > 0 and r.get("unitValue", 0) > 0
@@ -809,10 +872,41 @@ def best(options):
 from model_scope_audit import scope_findings
 
 # --- 검수 -------------------------------------------------------------------------
+# A17·A18 (2026-12-12 HJ): 정리본 문구로 찾는 누락 후보
+_PAREN = re.compile(r"\([^()]*\)")
+_BENEFIT_SPEND_IN = re.compile(r"(할인|혜택|캐시백|적립)[^,;]{0,6}(받은|된|적용)[^,;]{0,25}(포함|인정)")
+_FEE = re.compile(r"(해외|외화).{0,12}수수료|수수료.{0,12}(해외|외화)")
+_FEE_GIVE = re.compile(r"면제|무료|우대|할인|캐시백|돌려|0원|없음")
+_FEE_NOT_PAYMENT = re.compile(r"ATM|인출|현금|송금|환전")
+
+
+def benefit_spend_included_text(t: dict) -> str | None:
+    """정리본 spendBasis·spendExclusions에 '혜택받은 결제도 실적에 포함' 문구가 있으면 그 문구(괄호 안 예외는 뺌)."""
+    for raw in [t.get("spendBasis")] + list(t.get("spendExclusions") or []):
+        text = _PAREN.sub("", str(raw or ""))
+        m = _BENEFIT_SPEND_IN.search(text)
+        if m and "제외" not in text:
+            return text.strip()[:80]
+    return None
+
+
+def overseas_fee_line(t: dict) -> str | None:
+    """정리본 혜택 표에서 해외 결제 수수료를 깎아 주는 줄(ATM·송금·환전 제외)."""
+    for b in t.get("benefits") or []:
+        head = " ".join(str(b.get(k) or "") for k in ("label", "place"))
+        body = head + " " + str(b.get("value") or "") + " " + " ".join(b.get("conditions") or [])
+        if _FEE.search(head) and _FEE_GIVE.search(body) and not _FEE_NOT_PAYMENT.search(head):
+            return f"{head[:50]} | {b.get('value')}"
+    return None
+
+
 def audit(cards: list[dict], terms: dict, detail: bool):
     term_by_id = {c.get("cardId"): c for c in terms.get("cards", [])}
     findings = {k: [] for k in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "A10", "A11", "A12", "A13", "A14",
-                                "A15", "A16", "B1", "B2", "C1", "C2")}
+                                "A15", "A16", "A17", "A18", "B1", "B2", "C1", "C2")}
+    review = load("picking-review.json")
+    waiver_known = set(review.get("overseasFeeWaivers", {}).get("cards", {})) | set(
+        review.get("overseasFeeWaivers", {}).get("skip", {}))
     stats = {"cards": len(cards), "withPicking": 0, "withRates": 0, "withTerms": 0, "pending": 0}
 
     for card in cards:
@@ -1062,6 +1156,17 @@ def audit(cards: list[dict], terms: dict, detail: bool):
                 findings["A11"].append({"id": cid, "name": card["name"], "kind": kind,
                                         "label": label[:40], "evidence": why})
 
+        # A17 정리본은 '혜택받은 결제도 실적 포함'인데 둘째 달 기준(혜택분 실적 제외)으로 계산 중
+        t = term_by_id.get(cid)
+        if t and card.get("benefitSpendExcluded", True) and benefit_spend_included_text(t):
+            findings["A17"].append({"id": cid, "name": card["name"], "evidence": benefit_spend_included_text(t)})
+
+        # A18 정리본에 해외 결제 수수료 면제 줄이 있는데 overseasFeeWaivers(넣음·skip)에 없음
+        if t and cid not in waiver_known:
+            line = overseas_fee_line(t)
+            if line:
+                findings["A18"].append({"id": cid, "name": card["name"], "line": line})
+
         # B1 정리본은 있는데 요율 모델 없음
         if cid in term_by_id and not options:
             t = term_by_id[cid]
@@ -1127,6 +1232,8 @@ def summarize(findings, stats, detail: bool) -> str:
         "A14": "A14 동일 한도 혜택 간 모델 그룹 누락 후보",
         "A15": "A15 건(capScope '건') 한도 오매핑 — 결제금액 한도·이용금액의 % 한도를 건당 혜택 한도로 적음(0건 유지)",
         "A16": "A16 비율(%) 줄의 구간 한도로 만든 '월 N원' 시나리오(요율로 못 채우는 한도를 실적에 붙임 — 0건 유지)",
+        "A17": "A17 정리본은 '혜택받은 결제도 실적 포함'인데 혜택분을 실적에서 빼고 계산 중(benefitSpendIncluded 누락 — 0건 유지)",
+        "A18": "A18 정리본에 해외 결제 수수료 면제가 있는데 overseasFeeWaivers(넣음·skip)에 없음(0건 유지)",
         "B1": "B1 상품설명서 정리본은 있는데 피킹률이 비는 카드",
         "B2": "B2 정리본 혜택 표가 카드 DB보다 자세한 카드",
         "C1": "C1 혜택 줄이 추상 문구만 있는 카드(대상 업종·가맹점 없음)",

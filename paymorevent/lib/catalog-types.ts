@@ -3,6 +3,8 @@ export type CardDocument = {url:string;kind:'product'|'terms'|'brand'|'service';
 export type EligibilityRule = import('./card-themes').PaymentEligibility & {item:string;scope:string;basis:'explicit'|'full_exclusion_list'|'manual'|'extracted';checkedAt:string};
 export type DatabaseAudit = {documentsRead:number;pdfRead:number;spendSections:number;benefitSections:number;reviewStatus:'reviewed'|'partial'|'unreviewed';checkedAt:string;processedAt?:string;note:string};
 export type FeeWaiver = {label:string;rate:number|null;minimumSpend:number|null;channel:string;sourceUrl:string;note:string;verified:boolean};
+/** 카드 전체 해외 결제 수수료 면제(picking-review.json overseasFeeWaivers, HJ 2026-12-12). rate = 면제되는 % 수수료 합(국제브랜드+해외서비스, 정액 제외) */
+export type OverseasFeeWaiver = {rate:number;brandFee?:number;serviceFee?:number;minimumSpend:number;minimumSpendArea?:string;countsTowardMinimumSpend:boolean;condition?:string;note?:string;sourceUrl:string;checkUrl?:string;checkedAt:string};
 export type RewardRate = {label:string;spendUnit:number;rewardUnits:number;rewardUnit:string;unitValue:number;minimumSpend:number;monthlyCapValue:number|null;sourceUrl:string;note:string;verified:boolean;feeWaiver?:FeeWaiver;fallbackRewardUnits?:number;additionalMonthlyCapValue?:number;additionalMonthlyCapUnits?:number;monthlyCapUnits?:number;specialRewardCapUnits?:number;minimumSpendScope?:string;minimumSpendInclusive?:boolean;maximumSpendExclusive?:number;eligibilityRequirement?:string;sharedCapGroup?:string;yearlyCapUnits?:number;serviceTitle?:string;channel?:string;
  /** 전월실적을 이 영역이 아닌 다른 곳(예: '국내')에서 채우는 요율. minimumSpend 는 그 다른 영역의 금액입니다. */
  minimumSpendArea?:string;
@@ -34,7 +36,7 @@ export type Card = {
   rewardComponentsPending?:boolean;
   rewardCoveragePending?:boolean;rewardCoverageNote?:string;
   databaseChecks?:{label:string;complete:boolean}[];
-  rewardRates?:RewardRate[];feeWaivers?:FeeWaiver[];rewardModelComplete?:boolean;policyNotes?:string[];
+  rewardRates?:RewardRate[];feeWaivers?:FeeWaiver[];overseasFeeWaiver?:OverseasFeeWaiver;rewardModelComplete?:boolean;policyNotes?:string[];
   networkServices?:NetworkService[];
   documents?:CardDocument[]; eligibilityRules?:EligibilityRule[]; databaseAudit?:DatabaseAudit;
   searchAliases?:string[];

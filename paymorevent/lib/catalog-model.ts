@@ -145,10 +145,39 @@ export function pickingOptions(c:Card){
  // An unresolved purchase fee component can change the maximum. Do not publish an understated total,
  // unless the reviewed plan says the reward model is complete without it (rewardComponentsPending:false,
  // e.g. terms-plans). Then the unverified waiver is left out and said so, the same as the list page (2026-12-11).
- const unverifiedFee=!!(c.feeWaivers?.some(f=>!f.verified)||c.rewardRates?.some(r=>r.feeWaiver&&!r.feeWaiver.verified));
+ // 해외 결제 수수료 면제를 확인한 카드(overseasFeeWaiver)는 카탈로그의 미확인 수수료 면제 줄을 그 값으로 대신합니다.
+ const unverifiedFee=!c.overseasFeeWaiver&&!!(c.feeWaivers?.some(f=>!f.verified)||c.rewardRates?.some(r=>r.feeWaiver&&!r.feeWaiver.verified));
  if((unverifiedFee&&c.rewardComponentsPending!==false)||(c.feeWaivers===undefined&&c.rewardComponentsPending))return [];
+ const waiver=overseasWaiver(c);
+ if(waiver)c={...c,rewardRates:c.rewardRates?.map(r=>withOverseasWaiver(r,waiver))};
  const options=pickingOptionsCore(c);
+ // 실적 조건 없는 면제: 해외 결제만 쓴 경우 면제율 자체가 하나의 경우입니다(해외 영역 요율이 있으면 그 요율에 이미 더함).
+ if(waiver&&waiver.minimumSpend===0&&!c.rewardRates?.some(r=>r.feeWaiver?.label===WAIVER_LABEL))options.push({value:waiver.rate,scenario:{label:WAIVER_LABEL,monthlySpend:null,monthlyBenefit:null,annualFee:0,verified:true,maximumVerified:true,calculation:'unit-rate',basis:'minimum-tier',minimumEligibleSpend:0,grossBenefitRate:waiver.rate,benefitScope:WAIVER_LABEL,sourceUrl:waiver.sourceUrl,assumptions:[waiverText(waiver),'해외에서 결제한 금액에만 붙는 값이에요. 국내 결제 혜택과는 따로 보는 대안입니다.'],components:[]}});
  return unverifiedFee?options.map(o=>({...o,scenario:{...o.scenario,assumptions:[...(o.scenario.assumptions??[]),FEE_NOTE]}})):options;
+}
+// 해외 결제 수수료 면제 (HJ 2026-12-12 13:37). 규칙서: docs/data-update.md '해외 결제 수수료 면제는 해외 결제에 더함'.
+export const WAIVER_LABEL='해외 결제 수수료 면제';
+/** 해외 규칙으로 볼 이름: 해외·외화·국내외. '국내'만 적힌 줄은 아님 */
+export const overseasLabel=(label:string)=>/해외|외화|국내외/.test(label)&&!/국내(?!외)/.test(label);
+/** 요율 줄에 이미 확인된 feeWaiver가 있는 카드는 그쪽만 씁니다(이중 가산 방지). */
+export function overseasWaiver(c:Card){
+ const w=c.overseasFeeWaiver;
+ if(!w||!(w.rate>0)||c.rewardRates?.some(r=>r.feeWaiver?.verified&&r.feeWaiver.label!==WAIVER_LABEL))return null;
+ return w;
+}
+const waiverCache=new WeakMap<object,import('./catalog-types').FeeWaiver>();
+function waiverRate(w:import('./catalog-types').OverseasFeeWaiver){
+ let f=waiverCache.get(w);
+ if(!f){f={label:WAIVER_LABEL,rate:w.rate,minimumSpend:w.minimumSpend,channel:'해외',sourceUrl:w.sourceUrl,note:waiverText(w),verified:true};waiverCache.set(w,f);}
+ return f;
+}
+export function waiverText(w:import('./catalog-types').OverseasFeeWaiver){
+ const parts=[w.brandFee!=null?`국제브랜드 ${formatPicking(w.brandFee)}%`:null,w.serviceFee!=null?`해외서비스 ${formatPicking(w.serviceFee)}%`:null].filter(Boolean).join(' + ');
+ return `해외 결제 수수료 면제 ${formatPicking(w.rate)}%${parts?`(${parts})`:''}${w.condition?` · ${w.condition}`:''}.${w.note?' '+w.note:''}`;
+}
+function withOverseasWaiver(r:RewardRate,w:import('./catalog-types').OverseasFeeWaiver):RewardRate{
+ if(r.feeWaiver||!overseasLabel(r.label)||w.minimumSpend>r.minimumSpend)return r;
+ return {...r,feeWaiver:waiverRate(w)};
 }
 const FEE_NOTE='해외 결제 수수료 면제처럼 아직 확인하지 못한 수수료 혜택은 계산에서 뺐어요.';
 function pickingOptionsCore(c:Card){
@@ -177,6 +206,21 @@ function pickingOptionsCore(c:Card){
    ...result.allocations.map(a=>`${a.label}: ${wonText(a.spend)} 결제 → ${wonText(a.benefit)}${a.outside?' (실적 미포함)':''}`),
    ...(dropped.length?[`이용률이 낮거나 정액·입장형인 ${dropped.join(', ')}은 계산에서 뺐어요.`]:[]),...plan.notes],
    components:result.allocations.map(a=>({label:a.label,amount:a.benefit,cap:a.cap===null?'한도 없음':wonText(a.cap)}))}});
+  // 해외 결제 수수료 면제: 해외 규칙에 배분된 결제 + (해외 이용이 실적에 들어가면) 실적을 채우고 남은 결제를 해외에 쓴 경우.
+  const w=overseasWaiver(c);
+  if(w&&(w.minimumSpend===0||plan.minimumSpend>=w.minimumSpend)&&!plan.rules.some(r=>/수수료/.test(r.label))){
+   const abroad=result.allocations.filter(a=>overseasLabel(a.label)).reduce((n,a)=>n+a.spend,0);
+   const left=w.countsTowardMinimumSpend&&!w.minimumSpendArea?result.remaining:0;
+   const fee=(abroad+left)*w.rate/100;
+   if(fee>0){
+    const benefit=result.benefit+fee;
+    legacy.push({value:benefit/result.totalSpend*100,scenario:{label:`${plan.label} · 해외 결제 수수료 면제 포함`,monthlySpend:result.totalSpend,monthlyBenefit:benefit,annualFee:0,verified:true,maximumVerified:true,calculation:'tier-cap',basis:'minimum-tier',minimumEligibleSpend:plan.minimumSpend,totalSpend:result.totalSpend,excluded:dropped,sourceUrl:plan.sourceUrl,assumptions:[
+     left>0?`실적 ${wonText(plan.budget)} 중 혜택 영역에 쓰고 남은 ${wonText(left)}을 해외에서 결제한 경우예요(해외 이용도 실적에 들어가요).`:`해외 혜택 영역에 쓴 결제에 수수료 면제를 더했어요.`,
+     ...(abroad>0&&left>0?[`해외 혜택 영역 결제 ${wonText(abroad)}에도 면제를 더했어요.`]:[]),
+     waiverText(w),`수수료 면제 ${wonText(fee)}를 더해 총 ${wonText(benefit)}입니다.`,...result.allocations.map(a=>`${a.label}: ${wonText(a.spend)} 결제 → ${wonText(a.benefit)}${a.outside?' (실적 미포함)':''}`),...plan.notes],
+     components:[...result.allocations.map(a=>({label:a.label,amount:a.benefit,cap:a.cap===null?'한도 없음':wonText(a.cap)})),{label:WAIVER_LABEL,amount:fee,cap:'한도 없음'}]}});
+   }
+  }
  }
  const rates=(c.rewardRates??[]).filter(r=>r.verified&&r.spendUnit>0&&r.unitValue>0&&r.rewardUnits>=0&&!rateOut(r));
  // If a tiered service reaches its cap, a complete budget allocation is needed

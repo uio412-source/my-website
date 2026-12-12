@@ -16521,15 +16521,607 @@
     ]
   },
   "benefitSpendIncluded": {
-    "why": "둘째 달 기준(Ahn 결정 2026-12-01 08:17)에서는 혜택받은 결제를 전월실적에서 빼는 것이 기본입니다. 원문에 할인·캐시백 적용 금액도 실적에 포함한다고 적힌 카드, 또는 Ahn이 카드 단위 예외로 정한 카드만 예외로 둡니다. 롯데 LIKIT 5종은 상품 페이지 전월실적 기준이 '지난달 1일~말일(캐시백 적용 금액 포함)'입니다(정리본 spendBasis). 아모레퍼시픽 신한카드(shinhan-202102250002)는 Ahn 결정(2026-12-02): 뷰티포인트 12%(월 2.4만P)를 인정하고, 그 결제를 포함해 이 카드의 적립 결제를 실적에 넣습니다. 모바일 Tmoney 앱 결제는 카드 전체가 아니라 해당 규칙에 spendExcluded: false(원문 '할인적용과 무관하게 전월 이용금액에 포함', Ahn 2026-12-02).",
+    "why": "둘째 달 기준(Ahn 결정 2026-12-01 08:17)에서는 혜택받은 결제를 전월실적에서 빼는 것이 기본입니다. 원문에 할인·캐시백 적용 금액도 실적에 포함한다고 적힌 카드, 또는 Ahn이 카드 단위 예외로 정한 카드만 예외로 둡니다. 롯데 LIKIT 5종은 상품 페이지 전월실적 기준이 '지난달 1일~말일(캐시백 적용 금액 포함)'입니다(정리본 spendBasis). 아모레퍼시픽 신한카드(shinhan-202102250002)는 Ahn 결정(2026-12-02): 뷰티포인트 12%(월 2.4만P)를 인정하고, 그 결제를 포함해 이 카드의 적립 결제를 실적에 넣습니다. 모바일 Tmoney 앱 결제는 카드 전체가 아니라 해당 규칙에 spendExcluded: false(원문 '할인적용과 무관하게 전월 이용금액에 포함', Ahn 2026-12-02). 2026-12-12 HJ 지적(더나은 체크 6%)으로 정리본·기사를 다시 봤습니다: 더나은 체크(mg-deonaun)는 '혜택이 적용된 결제도 전월 실적에 포함'(뉴스토마토 2026-03-06, https://www.newstomato.com/ReadNews.aspx?no=1293425), 라이프핏 체크(mg-104064)는 '자동납부 결제 건은 카드실적에서 제외되며, 그 외 할인 받은 결제는 실적으로 인정'(카드고릴라 2025-08-04, https://card-gorilla.com/contents/detail/3946) — 자동납부 두 줄만 규칙 단위로 spendExcluded: true, 갤러리아 KB국민(kb-04491)은 정리본 '갤러리아 혜택으로 할인받은 이용건은 포함해 실적 산정'. K-TEEN 체크(kj-CDR20171202016)는 정리본 spendBasis가 '포함', spendExclusions가 '제외'로 서로 달라 넣지 않았습니다(공식 설명서 확인 전까지 기본값 유지).",
     "cards": [
       "lotte-C15817-A15817",
       "lotte-C12667-A12667",
       "lotte-C12807-A12807",
       "lotte-C12794-A12794",
       "lotte-C12758-A12758",
-      "shinhan-202102250002"
+      "shinhan-202102250002",
+      "mg-deonaun",
+      "mg-104064",
+      "kb-04491"
     ]
+  },
+  "overseasFeeWaivers": {
+    "why": "해외 결제 수수료 면제(HJ 2026-12-12 13:37 '해외수수료 면제인 카드는 해외결제시 가산해서 피킹률 계산해'). rate는 해외 가맹점 결제 금액에 붙는 % 수수료(국제브랜드 수수료 + 카드사 해외서비스 수수료) 중 그 카드가 면제하는 부분의 합입니다. 건당 US$0.5·ATM $3 같은 정액 수수료와 환율 우대, 해외 ATM 수수료 면제는 넣지 않습니다. countsTowardMinimumSpend는 정리본 spendExclusions에 해외 이용금액이 빠지는지로 정했습니다(빠지면 false). 계산: ① 해외 영역 요율에는 같은 결제의 면제율을 더하고, ② 배분 계획에서는 해외 규칙에 배분된 결제 + (해외 이용이 실적에 들어가면) 실적을 채우고 남은 결제를 해외에 쓴 경우를 따로 보여 주고, ③ 실적 조건이 없으면 '해외 결제만 쓴 경우' 면제율 자체를 하나의 경우로 둡니다. 요율 줄에 이미 feeWaiver가 있는 카드는 그쪽만 쓰고 여기 값은 표시용입니다(이중 가산 방지). skip은 검토했지만 넣지 않은 카드와 이유입니다(전수검사 A18이 다시 잡지 않음).",
+    "cards": {
+      "kb-09771": {
+        "rate": 1.25,
+        "brandFee": 1.0,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "sourceUrl": "https://img2.kbcard.com/obj/card/download/09771__prdctOpmn_20260330.pdf",
+        "checkedAt": "2026-12-12"
+      },
+      "hana-17811": {
+        "rate": 1.2,
+        "brandFee": 1.0,
+        "serviceFee": 0.2,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "condition": "외화 하나머니 결제 설정 시",
+        "sourceUrl": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17811",
+        "checkUrl": "https://m.card-gorilla.com/contents/detail/3471",
+        "checkedAt": "2026-12-12"
+      },
+      "hana-16640": {
+        "rate": 1.2,
+        "brandFee": 1.0,
+        "serviceFee": 0.2,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "condition": "외화 하나머니 결제 설정 시",
+        "sourceUrl": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16640",
+        "checkUrl": "https://m.card-gorilla.com/contents/detail/3471",
+        "checkedAt": "2026-12-12"
+      },
+      "hana-18908": {
+        "rate": 1.2,
+        "brandFee": 1.0,
+        "serviceFee": 0.2,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "condition": "외화 하나머니 결제 설정 시",
+        "sourceUrl": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=18908",
+        "checkUrl": "https://m.card-gorilla.com/contents/detail/3471",
+        "checkedAt": "2026-12-12"
+      },
+      "hana-17807": {
+        "rate": 1.2,
+        "brandFee": 1.0,
+        "serviceFee": 0.2,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "condition": "외화 하나머니 결제 설정 시",
+        "sourceUrl": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17807",
+        "checkUrl": "https://m.card-gorilla.com/contents/detail/3471",
+        "checkedAt": "2026-12-12"
+      },
+      "mg-15822": {
+        "rate": 1.2,
+        "brandFee": 1.0,
+        "serviceFee": 0.2,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "condition": "외화 하나머니 결제 설정 시",
+        "note": "하나카드 트래블로그 계열과 같은 면제 구조로 봤어요.",
+        "sourceUrl": "https://m.hanacard.co.kr/leaflet/15/15822_20260701.pdf",
+        "checkUrl": "https://m.card-gorilla.com/contents/detail/3471",
+        "checkedAt": "2026-12-12"
+      },
+      "hana-19163": {
+        "rate": 1.2,
+        "brandFee": 1.0,
+        "serviceFee": 0.2,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "condition": "GLOBAL 모드 해외 신용결제",
+        "note": "정리본은 국제브랜드 1.1%로 적었지만 Mastercard 전용 카드라 Mastercard 1.0%로 낮게 잡았어요.",
+        "sourceUrl": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=19159",
+        "checkedAt": "2026-12-12"
+      },
+      "hana-19264": {
+        "rate": 1.0,
+        "brandFee": 1.0,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "note": "건당 US$0.5 해외서비스 수수료 면제는 정액이라 요율에서 뺐어요.",
+        "sourceUrl": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=19264",
+        "checkedAt": "2026-12-12"
+      },
+      "hana-18062": {
+        "rate": 1.1,
+        "brandFee": 1.1,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "note": "건당 US$0.5 해외서비스 수수료 면제는 정액이라 요율에서 뺐어요.",
+        "sourceUrl": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=18062",
+        "checkedAt": "2026-12-12"
+      },
+      "hana-4228": {
+        "rate": 1.0,
+        "brandFee": 1.0,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "condition": "외화 하나머니 결제 시",
+        "note": "Visa·Mastercard 중 낮은 국제브랜드 수수료(1.0%)로 잡았어요. 건당 US$0.5 면제는 뺐어요.",
+        "sourceUrl": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=4228",
+        "checkedAt": "2026-12-12"
+      },
+      "hana-15406": {
+        "rate": 1.0,
+        "brandFee": 1.0,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "note": "건당 US$0.5 면제는 정액이라 뺐어요.",
+        "sourceUrl": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=15406",
+        "checkedAt": "2026-12-12"
+      },
+      "hana-12523": {
+        "rate": 1.0,
+        "brandFee": 1.0,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "note": "건당 US$0.5 면제는 정액이라 뺐어요.",
+        "sourceUrl": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=12523",
+        "checkedAt": "2026-12-12"
+      },
+      "hana-13824": {
+        "rate": 1.1,
+        "brandFee": 1.1,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "condition": "외화 하나머니 가입·국내외겸용(VISA) 카드",
+        "note": "정리본에 요율이 없어 Visa 국제브랜드 수수료 1.1%로 잡았어요(추정).",
+        "sourceUrl": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=13824",
+        "checkedAt": "2026-12-12"
+      },
+      "hana-11459": {
+        "rate": 1.0,
+        "brandFee": 1.0,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "note": "건당 US$0.5 면제는 정액이라 뺐어요.",
+        "sourceUrl": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=11459",
+        "checkedAt": "2026-12-12"
+      },
+      "hana-9049": {
+        "rate": 1.0,
+        "brandFee": 1.0,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "note": "건당 US$0.5 면제는 정액이라 뺐어요.",
+        "sourceUrl": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=9049",
+        "checkedAt": "2026-12-12"
+      },
+      "hana-10223": {
+        "rate": 0.6,
+        "brandFee": 0.6,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "note": "건당 US$0.5 면제는 정액이라 뺐어요.",
+        "sourceUrl": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=10223",
+        "checkedAt": "2026-12-12"
+      },
+      "hyundai-alt": {
+        "rate": 0.2,
+        "serviceFee": 0.2,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "note": "해외서비스 수수료 0.2%만 청구 할인, 국제브랜드 수수료는 별도.",
+        "sourceUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03468",
+        "checkedAt": "2026-12-12"
+      },
+      "kb-09561": {
+        "rate": 1.25,
+        "brandFee": 1.0,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "sourceUrl": "https://img2.kbcard.com/obj/card/download/09561__prdctOpmn_20260330.pdf",
+        "checkedAt": "2026-12-12"
+      },
+      "lotte-P15732-A15732": {
+        "rate": 1.3,
+        "brandFee": 1.1,
+        "serviceFee": 0.2,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "condition": "해외 신용결제·트래블페이 결제",
+        "sourceUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P15732-A15732.pdf",
+        "checkedAt": "2026-12-12"
+      },
+      "lotte-P13870-A13870": {
+        "rate": 1.3,
+        "brandFee": 1.1,
+        "serviceFee": 0.2,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "note": "ATM 건당 $3 면제는 결제가 아니라 뺐어요.",
+        "sourceUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P13870-A13870.pdf",
+        "checkedAt": "2026-12-12"
+      },
+      "nh-90010544": {
+        "rate": 1.25,
+        "brandFee": 1.0,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "condition": "국내외겸용(Mastercard) 카드",
+        "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010544&WRS_TUP_C=F10794",
+        "checkedAt": "2026-12-12"
+      },
+      "shinhan-202504290002": {
+        "rate": 1.2,
+        "brandFee": 1.0,
+        "serviceFee": 0.2,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "condition": "현지통화 결제 서비스(외화결제계좌 인출)",
+        "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1232877_2206.html",
+        "checkedAt": "2026-12-12"
+      },
+      "shinhan-202512150001": {
+        "rate": 1.2,
+        "brandFee": 1.0,
+        "serviceFee": 0.2,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1237542_2206.html",
+        "checkedAt": "2026-12-12"
+      },
+      "shinhan-202511070001": {
+        "rate": 1.3,
+        "brandFee": 1.1,
+        "serviceFee": 0.2,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "condition": "외화결제계좌 현지 통화 인출",
+        "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1236362_2206.html",
+        "checkedAt": "2026-12-12"
+      },
+      "shinhan-202303160001": {
+        "rate": 1.18,
+        "brandFee": 1.0,
+        "serviceFee": 0.18,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1221213_2207.html",
+        "checkedAt": "2026-12-12"
+      },
+      "shinhan-202406130001": {
+        "rate": 1.18,
+        "brandFee": 1.0,
+        "serviceFee": 0.18,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227751_2207.html",
+        "checkedAt": "2026-12-12"
+      },
+      "shinhan-202401190001": {
+        "rate": 1.2,
+        "brandFee": 1.0,
+        "serviceFee": 0.2,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "condition": "외화결제계좌 현지 통화 인출",
+        "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1225714_2206.html",
+        "checkedAt": "2026-12-12"
+      },
+      "shinhan-202001160006": {
+        "rate": 1.2,
+        "brandFee": 1.0,
+        "serviceFee": 0.2,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "condition": "외화결제계좌 USD 인출",
+        "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1192502_2206.html",
+        "checkedAt": "2026-12-12"
+      },
+      "kj-CDR20230323001": {
+        "rate": 1.2,
+        "brandFee": 1.0,
+        "serviceFee": 0.2,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "note": "캐시백 방식.",
+        "sourceUrl": "https://www.kjbank.com/ib20/mnu/FPMCARD020103?INBN_GDS_NO=CDR20230323001",
+        "checkedAt": "2026-12-12"
+      },
+      "cu-1120": {
+        "rate": 0.25,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "note": "국제브랜드 수수료는 별도.",
+        "sourceUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82602",
+        "checkedAt": "2026-12-12"
+      },
+      "cu-1040": {
+        "rate": 0.25,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "note": "국제브랜드 수수료는 별도.",
+        "sourceUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82890",
+        "checkedAt": "2026-12-12"
+      },
+      "cu-1060": {
+        "rate": 0.25,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "note": "국제브랜드 수수료는 별도.",
+        "sourceUrl": "https://www.cu.co.kr/common/fileDownload.do?fileKey=82902",
+        "checkedAt": "2026-12-12"
+      },
+      "im-103995": {
+        "rate": 1.35,
+        "brandFee": 1.1,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "condition": "페이북 '내 외화 머니'로 결제",
+        "sourceUrl": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=103995&mbkNo=031",
+        "checkedAt": "2026-12-12"
+      },
+      "kb-09563": {
+        "rate": 1.25,
+        "brandFee": 1.0,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "sourceUrl": "https://img2.kbcard.com/obj/card/download/09562__prdctOpmn_20261001.pdf",
+        "checkedAt": "2026-12-12"
+      },
+      "kb-09562": {
+        "rate": 1.25,
+        "brandFee": 1.0,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09562&mainCC=a",
+        "checkedAt": "2026-12-12"
+      },
+      "kb-09565": {
+        "rate": 1.25,
+        "brandFee": 1.0,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "sourceUrl": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09565&mainCC=a",
+        "checkedAt": "2026-12-12"
+      },
+      "kn-0000200586": {
+        "rate": 0.25,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "note": "경남은행 해외사용수수료만 면제, 국제브랜드 수수료는 별도.",
+        "sourceUrl": "https://www.knbank.co.kr/ib20/mnu/FPMCRD060101000?FNC_PRD_DIS_CD=05&FNC_PRD_NO=0000200586&ib20_wc=FPMCRD210LSTV00M%3AFPMCRD220DETV00M",
+        "checkedAt": "2026-12-12"
+      },
+      "kn-0000205945": {
+        "rate": 0.25,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "note": "경남은행 해외사용수수료만 면제, 국제브랜드 수수료는 별도.",
+        "sourceUrl": "https://www.knbank.co.kr/ib20/mnu/FPMCRD060101000?FNC_PRD_DIS_CD=05&FNC_PRD_NO=0000205945&ib20_wc=FPMCRD210LSTV00M%3AFPMCRD220DETV00M",
+        "checkedAt": "2026-12-12"
+      },
+      "samsung-aap1434": {
+        "rate": 1.0,
+        "brandFee": 1.0,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "note": "국제브랜드 수수료 1%만 면제.",
+        "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1434",
+        "checkedAt": "2026-12-12"
+      },
+      "samsung-aap1824": {
+        "rate": 1.2,
+        "brandFee": 1.0,
+        "serviceFee": 0.2,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "note": "정리본은 \"무료\"로만 적어 카드고릴라 기사(해외결제수수료 1.2% 할인 무제한)로 요율을 잡았어요.",
+        "sourceUrl": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1824",
+        "checkUrl": "https://m.card-gorilla.com/contents/detail/2854",
+        "checkedAt": "2026-12-12"
+      },
+      "woori-835453": {
+        "rate": 1.0,
+        "brandFee": 1.0,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "note": "건당 $0.5 면제는 정액이라 뺐어요.",
+        "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=835453",
+        "checkedAt": "2026-12-12"
+      },
+      "woori-500096": {
+        "rate": 1.1,
+        "brandFee": 1.1,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "note": "건당 $0.5 면제는 정액이라 뺐어요.",
+        "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500096",
+        "checkedAt": "2026-12-12"
+      },
+      "woori-103490": {
+        "rate": 1.0,
+        "brandFee": 1.0,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "note": "건당 US$0.5 면제는 정액이라 뺐어요.",
+        "sourceUrl": "https://pc.wooricard.com/upload/cardClause/2025/10/13/57d376d8-fa7c-4ea7-8a77-afa630536414.pdf",
+        "checkedAt": "2026-12-12"
+      },
+      "woori-103489": {
+        "rate": 1.0,
+        "brandFee": 1.0,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "note": "정리본에 요율이 없어 같은 상품 J형(위비트래블 J)의 1%로 잡았어요(추정).",
+        "sourceUrl": "https://pc.wooricard.com/upload/cardClause/2024/12/12/3acfde70-fa11-45e7-8e61-04b472c70fec.pdf",
+        "checkedAt": "2026-12-12"
+      },
+      "woori-104171": {
+        "rate": 1.4,
+        "brandFee": 1.1,
+        "serviceFee": 0.3,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "condition": "해외 신용 결제·트래블페이 선불 결제",
+        "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104171",
+        "checkedAt": "2026-12-12"
+      },
+      "woori-102488": {
+        "rate": 1.3,
+        "brandFee": 1.0,
+        "serviceFee": 0.3,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102488",
+        "checkedAt": "2026-12-12"
+      },
+      "woori-102722": {
+        "rate": 1.4,
+        "brandFee": 1.1,
+        "serviceFee": 0.3,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "condition": "해외 신용 결제·트래블페이",
+        "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=102722",
+        "checkedAt": "2026-12-12"
+      },
+      "payco-pointcard": {
+        "rate": 1.35,
+        "brandFee": 1.1,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": true,
+        "condition": "해외겸용 Visa, 별도 안내 전까지 PAYCO 부담",
+        "sourceUrl": "https://www.payco.com/point/pointcard.nhn",
+        "checkedAt": "2026-12-12"
+      },
+      "shinhan-202407100001": {
+        "rate": 1.18,
+        "brandFee": 1.0,
+        "serviceFee": 0.18,
+        "minimumSpend": 400000,
+        "minimumSpendArea": "국내",
+        "countsTowardMinimumSpend": false,
+        "condition": "Mastercard 해외겸용",
+        "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227751_2207.html",
+        "checkedAt": "2026-12-12"
+      },
+      "mg-104566": {
+        "rate": 0.25,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "note": "새마을금고 해외서비스 수수료 0.25%만 면제, 국제브랜드 수수료(1.0~1.1%)는 별도로 붙어요.",
+        "sourceUrl": "https://mbank.kfcc.co.kr/CARD/06/PMWCARD060201?PRDT_CD=104566",
+        "checkUrl": "https://card-gorilla.com/contents/detail/3946",
+        "checkedAt": "2026-12-12"
+      },
+      "mg-100754": {
+        "rate": 0.25,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "note": "새마을금고 해외서비스 수수료 0.25%만 면제, 국제브랜드 수수료(1.0~1.1%)는 별도로 붙어요.",
+        "sourceUrl": "https://mbank.kfcc.co.kr/CARD/06/PMWCARD060201?PRDT_CD=100754",
+        "checkUrl": "https://card-gorilla.com/contents/detail/3946",
+        "checkedAt": "2026-12-12"
+      },
+      "mg-100133": {
+        "rate": 0.25,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "note": "새마을금고 해외서비스 수수료 0.25%만 면제, 국제브랜드 수수료(1.0~1.1%)는 별도로 붙어요.",
+        "sourceUrl": "https://mbank.kfcc.co.kr/CARD/06/PMWCARD060201?PRDT_CD=100133",
+        "checkUrl": "https://card-gorilla.com/contents/detail/3946",
+        "checkedAt": "2026-12-12"
+      },
+      "mg-103827": {
+        "rate": 0.25,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "note": "새마을금고 해외서비스 수수료 0.25%만 면제, 국제브랜드 수수료(1.0~1.1%)는 별도로 붙어요.",
+        "sourceUrl": "https://mbank.kfcc.co.kr/CARD/06/PMWCARD060201?PRDT_CD=103827",
+        "checkUrl": "https://card-gorilla.com/contents/detail/3946",
+        "checkedAt": "2026-12-12"
+      },
+      "mg-104064": {
+        "rate": 0.25,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "note": "새마을금고 해외서비스 수수료 0.25%만 면제, 국제브랜드 수수료(1.0~1.1%)는 별도로 붙어요.",
+        "sourceUrl": "https://mbank.kfcc.co.kr/CARD/06/PMWCARD060201?PRDT_CD=104064",
+        "checkUrl": "https://card-gorilla.com/contents/detail/3946",
+        "checkedAt": "2026-12-12"
+      },
+      "mg-101353": {
+        "rate": 0.25,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "note": "새마을금고 해외서비스 수수료 0.25%만 면제, 국제브랜드 수수료(1.0~1.1%)는 별도로 붙어요.",
+        "sourceUrl": "https://mbank.kfcc.co.kr/CARD/06/PMWCARD060201?PRDT_CD=101353",
+        "checkUrl": "https://card-gorilla.com/contents/detail/3946",
+        "checkedAt": "2026-12-12"
+      },
+      "mg-105023": {
+        "rate": 0.25,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "note": "새마을금고 해외서비스 수수료 0.25%만 면제, 국제브랜드 수수료(1.0~1.1%)는 별도로 붙어요.",
+        "sourceUrl": "https://mbank.kfcc.co.kr/CARD/06/PMWCARD060201?PRDT_CD=105023",
+        "checkUrl": "https://card-gorilla.com/contents/detail/3946",
+        "checkedAt": "2026-12-12"
+      },
+      "mg-101488": {
+        "rate": 0.25,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "note": "새마을금고 해외서비스 수수료 0.25%만 면제, 국제브랜드 수수료(1.0~1.1%)는 별도로 붙어요.",
+        "sourceUrl": "https://mbank.kfcc.co.kr/CARD/06/PMWCARD060201?PRDT_CD=101488",
+        "checkUrl": "https://card-gorilla.com/contents/detail/3946",
+        "checkedAt": "2026-12-12"
+      },
+      "mg-102341": {
+        "rate": 0.25,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "note": "새마을금고 해외서비스 수수료 0.25%만 면제, 국제브랜드 수수료(1.0~1.1%)는 별도로 붙어요.",
+        "sourceUrl": "https://mbank.kfcc.co.kr/CARD/06/PMWCARD060201?PRDT_CD=102341",
+        "checkUrl": "https://card-gorilla.com/contents/detail/3946",
+        "checkedAt": "2026-12-12"
+      },
+      "mg-deonaun": {
+        "rate": 0.25,
+        "serviceFee": 0.25,
+        "minimumSpend": 0,
+        "countsTowardMinimumSpend": false,
+        "note": "새마을금고 해외서비스 수수료 0.25%만 면제, 국제브랜드 수수료(1.0~1.1%)는 별도로 붙어요.",
+        "sourceUrl": "https://mbank.kfcc.co.kr/CARD/06/PMWCARD060201",
+        "checkUrl": "https://card-gorilla.com/contents/detail/3946",
+        "checkedAt": "2026-12-12"
+      }
+    },
+    "skip": {
+      "hana-10358": "면제는 USD 거래일 때만이고 다른 통화는 1.4%가 붙음(정리본 조건), 해외 결제 전체에 더할 수 없음.",
+      "hana-2620": "수수료 1.0%를 받는다는 안내라 면제가 아님.",
+      "im-311689": "0.25% 면제가 일 1회·월 2회로 건수 제한이라 월간 비율로 더하지 않음.",
+      "samsung-aap1913": "혜택 선택형(해외수수료 면제를 고르면 다른 혜택을 못 받음)이라 고정 가산하지 않음.",
+      "samsung-aap1914": "혜택 선택형(해외수수료 면제를 고르면 다른 혜택을 못 받음)이라 고정 가산하지 않음.",
+      "internet-3": "토스뱅크 체크카드 해외결제 수수료 면제는 2026-03-31 종료, 지금은 2% 캐시백(MTN 2026-02-24 기사). 정리본이 낡음.",
+      "internet-10": "정리본이 \"면제\"만 적고 요율·대상 브랜드가 없어 공식 확인 전까지 보류.",
+      "kona-travelzero": "선불 충전식, 환전 수수료 면제라 결제 수수료 면제가 아님.",
+      "kona-travelzero-jejuair": "선불 충전식, 환전 수수료 면제라 결제 수수료 면제가 아님.",
+      "travelwallet-travelpay": "선불 충전식, 환전 수수료 면제라 결제 수수료 면제가 아님."
+    }
   },
   "rules": [
     {
@@ -18121,6 +18713,51 @@
           "note": "정리본에 바우처만 있어 카드고릴라 카드 소개(제3자 출처, 2026-12-12 확인)로 대조 · 월 한도 50,000원"
         }
       }
+    },
+    {
+      "card": "mg-104064",
+      "plan": "전월 20만원 · 국내 캐시백 배분 예시",
+      "rules": {
+        "3-phone": {
+          "spendExcluded": true
+        },
+        "4-auto": {
+          "spendExcluded": true
+        }
+      },
+      "notes": [
+        "자동납부 결제는 실적에서 빠지고, 그 외 할인받은 결제는 실적으로 인정돼요(카드고릴라 2025-08-04)."
+      ]
+    },
+    {
+      "card": "mg-104064",
+      "plan": "전월 40만원 · 국내 캐시백 배분 예시",
+      "rules": {
+        "3-phone": {
+          "spendExcluded": true
+        },
+        "4-auto": {
+          "spendExcluded": true
+        }
+      },
+      "notes": [
+        "자동납부 결제는 실적에서 빠지고, 그 외 할인받은 결제는 실적으로 인정돼요(카드고릴라 2025-08-04)."
+      ]
+    },
+    {
+      "card": "mg-104064",
+      "plan": "전월 60만원 · 국내 캐시백 배분 예시",
+      "rules": {
+        "3-phone": {
+          "spendExcluded": true
+        },
+        "4-auto": {
+          "spendExcluded": true
+        }
+      },
+      "notes": [
+        "자동납부 결제는 실적에서 빠지고, 그 외 할인받은 결제는 실적으로 인정돼요(카드고릴라 2025-08-04)."
+      ]
     }
   ],
   "termsExclusions": [

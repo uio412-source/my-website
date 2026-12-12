@@ -156,7 +156,11 @@ export type CardProfile = {
   hardCap: number | null;
   /** 배분 계획 그룹 키 → 그 그룹의 월 통합 한도(원) */
   groupCaps: Record<string, number>;
+  /** 해외 결제 수수료 면제(picking-review.json overseasFeeWaivers, HJ 2026-12-12): 해외결제 업종 혜택에 더합니다(한도 없음). */
+  overseasFee: {rate: number; minSpend: number} | null;
 };
+
+export const OVERSEAS_FEE_LABEL = '해외 결제 수수료 면제';
 
 export function ruleApplies(rule: SpendRule, category: SpendCategory) {
   if (rule.scope.kind === 'all') return true;
@@ -356,6 +360,7 @@ export function cardProfile(card: Card): CardProfile {
     planCaps: planCaps(card),
     hardCap: sharedHardCap(card),
     groupCaps: groupCapsOf(card),
+    overseasFee: card.overseasFeeWaiver && card.overseasFeeWaiver.rate > 0 ? {rate: card.overseasFeeWaiver.rate, minSpend: card.overseasFeeWaiver.minimumSpend} : null,
   };
   profileCache.set(card, profile);
   return profile;
@@ -416,7 +421,9 @@ function picksFor(cards: Card[], amount: number, category: SpendCategory, genera
   for (const card of cards) {
     if (card.discontinuedAt) continue;
     const profile = cardProfile(card);
-    if (!profile.rules.length) continue;
+    // 해외결제는 수수료 면제를 같은 결제의 혜택에 더합니다(규칙이 없어도 면제만으로 순위에 듭니다).
+    const fee = general && category === 'overseas' ? profile.overseasFee : null;
+    if (!profile.rules.length && !fee) continue;
     // 발급 대상이 정해진 카드(국제학생증·지역 주민·사업자 등)는 일반 순위에서 빼고 조건부 목록에 둡니다.
     const target = card.issueTarget ?? null;
     if (general && target) continue;
@@ -431,27 +438,32 @@ function picksFor(cards: Card[], amount: number, category: SpendCategory, genera
       if (benefit <= 0) continue;
       if (!best || benefit > best.benefit || (benefit === best.benefit && rule.rate > best.rule.rate)) best = {rule, benefit};
     }
-    if (!best) continue;
-    let benefit = best.benefit;
+    const feeOk = fee !== null && (fee.minSpend <= 0 || (tier !== null && tier >= fee.minSpend));
+    if (!best && !feeOk) continue;
+    let benefit = best?.benefit ?? 0;
     const cardCap = profile.planCaps.length ? Math.min(...profile.planCaps.map(p => p.cap)) : null;
     if (cardCap !== null) benefit = Math.min(benefit, cardCap);
     if (profile.hardCap !== null) benefit = Math.min(benefit, profile.hardCap);
+    // 수수료 면제는 카드 혜택 한도와 따로입니다.
+    const feeBenefit = feeOk ? amount * fee!.rate / 100 : 0;
+    benefit += feeBenefit;
     // 같은 상품의 브랜드·디자인 변형은 한 번만
     const key = `${card.issuer}|${card.familyId ?? card.familyName ?? card.name}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    const need = best.rule.minSpend > 0 ? best.rule.minSpend : profile.minimumSpend;
+    const rule = best?.rule ?? null;
+    const need = rule && rule.minSpend > 0 ? rule.minSpend : feeOk && !rule ? fee!.minSpend : profile.minimumSpend;
     out.push({
       profile,
       benefit: Math.round(benefit),
       rate: benefit / amount * 100,
-      ruleLabel: best.rule.label,
-      cap: best.rule.cap,
+      ruleLabel: [rule?.label, feeBenefit > 0 ? `${OVERSEAS_FEE_LABEL} ${fee!.rate}%` : null].filter(Boolean).join(' + '),
+      cap: rule?.cap ?? null,
       minimumSpend: need,
-      condition: [target ? `발급 대상: ${target}` : null, best.rule.condition].filter(Boolean).join(' · ') || null,
-      txCap: best.rule.txCap,
-      txSpendCap: best.rule.txSpendCap,
-      unchecked: best.rule.unchecked,
+      condition: [target ? `발급 대상: ${target}` : null, rule?.condition ?? null].filter(Boolean).join(' · ') || null,
+      txCap: rule?.txCap ?? null,
+      txSpendCap: rule?.txSpendCap ?? null,
+      unchecked: rule?.unchecked ?? false,
     });
   }
   return out.sort((a, b) => b.benefit - a.benefit || b.rate - a.rate).slice(0, limit);
@@ -503,7 +515,8 @@ export function cardMonthlyBenefit(profile: CardProfile, spend: number, mix: Cat
     if (profile.minimumSpend > 0 && spend < profile.minimumSpend) return {benefit: 0, rows: []};
   }
   const rules = rulesAtTier(profile, tier).filter(r => !r.specific && !r.conditional && r.rate > 0);
-  if (!rules.length) return {benefit: 0, rows: []};
+  const fee = profile.overseasFee && (amounts.overseas ?? 0) > 0 && (profile.overseasFee.minSpend <= 0 || spend >= profile.overseasFee.minSpend) ? profile.overseasFee : null;
+  if (!rules.length && !fee) return {benefit: 0, rows: []};
   const left = new Map<SpendRule, number | null>();
   for (const rule of rules) left.set(rule, rule.cap);
   // 통합 한도 그룹: 같은 그룹 규칙끼리 남은 그룹 한도를 나눠 씁니다.
@@ -548,6 +561,14 @@ export function cardMonthlyBenefit(profile: CardProfile, spend: number, mix: Cat
     const scale = cap / total;
     for (const row of rows) row.benefit = row.benefit * scale;
     total = cap;
+  }
+  // 해외 결제 수수료 면제: 해외결제 금액 전체에 붙고 카드 혜택 한도와 따로입니다(HJ 2026-12-12).
+  if (fee) {
+    const benefit = amounts.overseas * fee.rate / 100;
+    const row = rows.find(r => r.category === 'overseas');
+    if (row) {row.benefit += benefit; row.label = `${row.label} + ${OVERSEAS_FEE_LABEL}`;}
+    else rows.push({category: 'overseas', amount: amounts.overseas, benefit, label: OVERSEAS_FEE_LABEL});
+    total += benefit;
   }
   return {benefit: total, rows};
 }
