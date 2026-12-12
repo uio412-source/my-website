@@ -1,10 +1,11 @@
 {
-  "revision": "user-2026-10-10",
+  "revision": "user-2026-12-12",
   "basis": "사용자 지정 평가 가치 · 실제 환전율과 구분",
   "programs": [
     {"id":"accor","label":"아코르 ALL","unit":"포인트","value":30},
+    {"id":"amex-mr","label":"아멕스 MR (멤버십 리워즈)","unit":"MR","value":10},
     {"id":"hilton","label":"힐튼 Honors","unit":"포인트","value":6},
-    {"id":"marriott","label":"매리어트 Bonvoy","unit":"포인트","value":8},
+    {"id":"marriott","label":"메리어트 Bonvoy","unit":"포인트","value":10},
     {"id":"unimile","label":"유니마일","unit":"마일","value":1},
     {"id":"skypass","label":"대한항공 스카이패스","unit":"마일","value":20},
     {"id":"other-airline","label":"크리스플라이어·기타 항공 마일리지","unit":"마일","value":12},
