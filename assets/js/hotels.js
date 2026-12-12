@@ -1,4 +1,4 @@
-// Mr. Hotels — 호텔 지도(index.html, 오른쪽 위 '등급표' 팝업) · 이벤트(events.html)
+// Mr. Hotel & Travel — 호텔검색 지도(index.html, 오른쪽 위 '등급표' 팝업) · 이벤트(events.html)
 // 프로그램(Accor·IHG…)과 등급 선택은 이 브라우저에 저장해 화면들이 같이 씁니다. list.html은 index.html로 넘어갑니다.
 (() => {
   const page = document.body.dataset.page;

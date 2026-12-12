@@ -256,3 +256,10 @@
 .tv-lines { margin: 6px 0 0; padding: 0; list-style: none; font-size: .76rem; line-height: 1.55; color: var(--color-muted); }
 .tv-lines li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tv-lines b { color: var(--color-text); font-weight: 700; }
+
+/* ----- 여행지: 해외결제 카드·페이 이벤트 ----- */
+.tv-pay { margin-top: 28px; }
+.tv-pay-head { margin-bottom: 10px; }
+.tv-pay-head h2 { font-size: 1.1rem; font-weight: 800; margin: 0 0 2px; }
+.tv-pay .tv-chiprow { margin-bottom: 10px; }
+.tv-pay .tv-chiprow:empty { display: none; }

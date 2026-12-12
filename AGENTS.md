@@ -82,7 +82,8 @@ Total output lines: 201
   - **사이트 전환 메뉴**(로고 옆 ▾): Mr. Stocks·Savings·Hotels·Travel은 `assets/js/main.js`, Mr. Cards는 `components/customer-shell.tsx`에 있습니다. Cards & Pay → Stocks → Savings → Hotels → Travel 순서로 이름만 표시합니다. 사이트를 추가하거나 이름을 바꾸면 두 곳과 404.html의 서비스 목록을 함께 고치세요.
   - **수집 진행률**은 내부 작업 현황판에서 확인합니다. 고객용 화면과 배포 빌드에는 넣지 않습니다.
 - **Mr. Savings**: `savings/`의 예금·적금·파킹(CMA)·스테이블코인 Earn 비교. 금융사 자료는 `products.json`, 바이낸스 공지·예정 정보는 `earn.json`에 보관합니다. 갱신 기준과 검사는 `tools/savings/README.md`를 참고하세요.
-- **Mr. Hotels**: `hotels/` 폴더, `/my-website/hotels/`에 배포. 메뉴는 **호텔 · 이벤트 · 발레파킹** 세 가지(`index.html` · `events.html` · `valet.html`, 예전 `list.html`은 `index.html`로 넘어감)이며 헤더·하단 탭바는 Mr. Stocks와 같은 마크업을 각 HTML에 복사해 씁니다. 화면은 `assets/js/hotels.js`(body의 `data-page`로 분기), 스타일은 `portfolio.css`의 `wl-*`(탭·목록·타일)에 `assets/css/hotels.css`를 더합니다.
+- **Mr. Hotel & Travel**(2026-12-12 HJ 지시로 Mr. Hotels·Mr. Travel을 한 사이트로 합침): 메뉴는 **여행준비 · 여행지 · 호텔검색 · 호텔이벤트** 네 칸(`travel/prep.html` · `travel/index.html` · `hotels/index.html` · `hotels/events.html`)이고, 네 페이지의 헤더 `nav.nav`와 하단 `nav.tabbar`는 같은 순서·같은 마크업을 복사해 씁니다(링크는 상대 주소만, `/my-website/`를 박지 않음 — 루트 주소 복제본에서도 그대로 동작). 로고는 `Mr. Hotel & Travel`로 여행준비에 연결, 사이트 전환 메뉴(`main.js`, Mr. Cards & Pay는 `customer-shell.tsx`의 `SITES`)에도 한 칸으로 나옵니다. 발레파킹(`hotels/valet.html`)은 탭이 아니라 호텔검색 머리의 '발레파킹' 버튼으로 들어가고(탭바에서는 호텔검색이 켜짐, `aria-current="true"`), 예전 `hotels/list.html`·`travel/places.html`은 옮긴 주소로 넘어가기만 합니다. 폴더는 `hotels/`·`travel/` 그대로입니다.
+- **호텔검색·호텔이벤트·발레파킹**(`hotels/` 폴더, 예전 Mr. Hotels): 화면은 `assets/js/hotels.js`(body의 `data-page`로 분기), 스타일은 `portfolio.css`의 `wl-*`(탭·목록·타일)에 `assets/css/hotels.css`를 더합니다.
   - 등급 기준·혜택·제휴카드는 `hotels.js`의 `P`(등급별 `card`, 프로그램별 `cards`·`cardNote`), 호텔별 조식·라운지·룸업글 여부와 메모는 `flags`, 호텔 목록은 `hotels/directory.json`, 이벤트는 `hotels/events.json`(공식 프로모션을 요약해 화면에서 바로 읽게 함. `endsAt`이 지난 행사는 자동으로 숨김. 등록·예약 마감 `bookBy`가 남아 있으면 D-day·정렬은 그 날 기준)에서 고칩니다. 이벤트 카드의 조건 줄(`points`)은 위 예약·투숙 기간을 되풀이만 하는 줄은 빼고 2줄까지 보이고 나머지는 '조건 N개 더 보기'로 접힙니다(`hotels.js`의 `pointList`).
   - **호텔 지도**(`index.html`, `data-page="map"`, `hotels.js`의 `mapPage`): Mr. Travel 세계지도처럼 **전세계 → 나라 → 도시 → 동네** 순서로 들어가는 지도 중심 검색기. 거품 숫자는 호텔 수이고, 겹치는 거품은 합치며(누르면 확대), 이름표는 빈 자리(아래·위·오른쪽·왼쪽)에만 붙이고 자리가 없으면 숨깁니다(이름은 지도 아래 칩에). 동네 단계에서는 호텔 핀(숫자는 성급, 나의 등급에서 조식이나 라운지가 되면 진한 핑크, 룸업글만이면 테두리, 없으면 회색)을 동네 중심 둘레에 놓고, 핀이나 목록 줄을 누르면 카드(사진·성급·1박 평균가·등급별 조식·라운지·룸업글 표·다른 예약 경로·공식 페이지)가 열립니다. 주소는 `?at=나라/도시/동네#프로그램`.
     - 위치: 호텔 `area`(동네)를 `hotels/areas.json`의 `cities.<도시>.areas` 좌표에 맞춥니다(이름이 다르면 `alias`). 정확한 좌표가 있으면 `areas.json`의 `hotels`에 `"프로그램:호텔id": [위도, 경도]`로 넣으면 그 자리에 찍힙니다. 새 도시는 `cities`에 `country`·`place`(`travel/places.json` id)·`box`(서·남·동·북)·`areas`를 넣고 `tools/hotels/map.py`로 `hotels/map.json`(도시·나라 땅·강·서울 구 경계)을 다시 만들어 커밋하세요(준비물은 파일 맨 위 설명).
@@ -94,9 +95,10 @@ Total output lines: 201
   - **발레파킹**(`hotels/valet.html`, `assets/js/hotel-valet.js`·`hotel-valet.css`): …480 tokens truncated…s`와 맞춰 연결하니, 안내문 표기가 다르면 그 호텔에 별칭을 넣으세요. 같은 카드사·브랜드·등급이라도 **안내문마다 대상 호텔이 다르면 각각 따로** 남기고(카드마다 자기 안내의 호텔만 표시), 같은 안내문을 다시 수집했을 때는 **대상 호텔이 더 많은 쪽**을 남깁니다. 카드 이름은 안내문마다 표기가 달라도('신한카드 The BEST+'='The BEST+', 'BeV III'='BeV Ⅲ 카드') 카드사명·'카드'·™®·기호·대소문자를 뺀 이름(`inbox.py`의 `card_key` = `hotel-valet.js`의 `cardNorm`, '+'는 남김)으로 **한 장으로 묶고**, 카드 DB id(`catalogId`)는 정확한 이름 → 느슨한 이름(카드 DB에서 한 장으로만 맞을 때) 순서로 찾아 Mr. Cards 카드 상세·'호텔 발레' 필터와 연결합니다. 예전 저장값(표기가 다른 카드키)은 묶인 카드로 옮깁니다.
     - **지도**: `hotels/map.json`의 서울 구 경계·강과 `proj`(위도·경도 → 지도 좌표, world.json과 같은 값. `tools/hotels/map.py`가 같이 씀) 위에 호텔 핀. 핀 위치는 `valet.json` 호텔의 `ll`([위도, 경도], 주소 기준 대략 위치)이고 없으면 구 가운데 둘레에 놓으니 새 호텔은 `ll`을 넣어 주세요(넣은 점이 그 구 경계 안에 드는지 확인). 핀 색은 조건 없이 무료(초록)·이용 시 무료와 금액 조건(초록 테두리)·실적 채우면(노랑 테두리)·안 됨(회색), 카드를 안 고르면 파랑. 겹치는 핀은 숫자 거품(누르면 확대), 끝까지 확대해도 겹치는 같은 건물·단지는 둘레에 펼칩니다. 구를 누르거나 구 칩을 고르면 그 구로 확대, 핀을 누르면 아래 말풍선(→ 목록에서 조건 보기).
     - 호텔 지도와 연결: `valet.json` 호텔의 `directory`(`프로그램:호텔id`, `hotels/directory.json` 키)가 있으면 호텔 지도 카드에 '무료 발레파킹 · 카드 N종' 줄이 생겨 `valet.html?hotel=호텔ID`로 넘어가고, 발레 목록 펼침의 '호텔 지도에서 등급 혜택 보기'는 `./?at=한국/서울/구&h=프로그램:호텔id`로 그 호텔 카드를 엽니다(`hotels.js`가 `h`를 읽고 주소에서 지움).
-- **Mr. Travel**: `travel/` 폴더, `/my-website/travel/`에 배포. 메뉴는 **여행지 · 여행준비** 두 칸뿐이고(`index.html` · `prep.html`), 헤더·하단 탭바는 Mr. Stocks와 같은 마크업을 각 HTML에 복사해 씁니다. 화면은 `assets/js/travel.js`(body의 `data-page`로 분기), 스타일은 `portfolio.css`의 `wl-*`에 `assets/css/travel.css`를 더합니다.
-  - **카드 혜택은 두지 않습니다(2026-12-06 HJ 지시)**: Mr. Travel 화면에는 카드 혜택 메뉴·안내·상세 줄을 두지 않습니다. 카드 혜택 화면은 Mr. Cards(`paymorevent/`)가 맡고, Mr. Travel에서 카드 혜택으로 나가는 링크(헤더·탭바 `카드 혜택 ↗`, 모바일 전환 안내 `.tv-notice`, 여행지 상세 `.tv-bn`, 여행준비 머리 카드 비교 링크)와 `travel/benefits.json`·`tools/travel/benefits.py`는 제거했습니다. 사이트 전환 메뉴(`main.js`, 다른 Mr 서비스로 가는 공통 메뉴)와 404의 서비스 목록은 그대로 둡니다.
+- **여행지·여행준비**(`travel/` 폴더, 예전 Mr. Travel, 메뉴는 위 Mr. Hotel & Travel 네 칸): 화면은 `assets/js/travel.js`(body의 `data-page`로 분기), 스타일은 `portfolio.css`의 `wl-*`에 `assets/css/travel.css`를 더합니다.
+  - **카드 혜택은 두지 않습니다(2026-12-06 HJ 지시)** — 예외: 2026-12-12 HJ 지시로 여행지 탭 아래 **해외결제 카드·페이 이벤트** 칸만 둡니다(아래 '해외결제 이벤트'). 그 밖의 Mr. Travel 화면에는 카드 혜택 메뉴·안내·상세 줄을 두지 않습니다. 카드 혜택 화면은 Mr. Cards(`paymorevent/`)가 맡고, Mr. Travel에서 카드 혜택으로 나가는 링크(헤더·탭바 `카드 혜택 ↗`, 모바일 전환 안내 `.tv-notice`, 여행지 상세 `.tv-bn`, 여행준비 머리 카드 비교 링크)와 `travel/benefits.json`·`tools/travel/benefits.py`는 제거했습니다. 사이트 전환 메뉴(`main.js`, 다른 Mr 서비스로 가는 공통 메뉴)와 404의 서비스 목록은 그대로 둡니다.
   - **여행지**: `travel/places.json`(나라별 월별 시즌 `season` 0=비수기·1=보통·2=성수기, 왕복 항공권 `air`·5성급 1박 `hotel` 참고 시세(만원), 비행시간·시차·통화·입국 조건)을 직접 고칩니다. 바꾸면 `checked` 날짜도 고치세요. 입국 조건은 한국 여권 관광 기준 `entry`(짧게) · 한시 조건이 끝나는 날 `entryUntil`(60일 안이면 노란 D-day, 지나면 빨간 '한시 기한 지남 · 연장됐는지 확인'으로 바뀜, 몽골 2026-12-31 · 중국은 2026-12-01 중국 외교부 발표로 2028-12-31) · 출발 전 할 일 `apply`(입국신고·전자여행허가의 **정부 공식 사이트만**, `t` 이름·`u` 주소·`d` 무료/유료·언제부터 같은 짧은 설명)이고, 다시 확인하면 `entryChecked` 날짜를 고치세요(한 나라만 다시 확인했으면 그 나라에 `entryChecked`를 넣으면 그 나라만 그 날짜로 보임). 상세의 월별 칸 아래 항공권·5성급 1박 월별 참고가(만원)는 나라에 `airM`·`hotelM`(12칸 배열)이 있으면 그 값을, 없으면 `air`·`hotel` 범위를 시즌에 맞춰 나눈 추정값(비수기 15%·보통 35%·성수기 60% 지점)을 보여 줍니다. 지도는 `travel/world.json`(태평양 중심 Natural Earth 선 지도)이며 `tools/travel/world.mjs`로 다시 만듭니다. 핀 위치는 `travel.js`의 `project()`가 같은 투영식으로 계산합니다.
+  - **해외결제 이벤트**(여행지 탭 아래, `#tv-pay`): 이미 가진 카드·간편결제(네이버페이·카카오페이·토스페이)로 **현지에서 결제할 때** 받는 할인·캐시백. `travel/pay-events.json`은 배포 때 `tools/travel/pay_events.py`가 카드사 이벤트 DB(`events.json`, inbox 합친 뒤)에서 `kind: card`·진행 중(2주 안 시작 포함)·광고 아님만 골라 만듭니다(저장소 파일은 미리보기용 스냅샷). 새 발급 지원금, 직구·구독·배송대행, 항공권·호텔 예약·면세점·라운지·공항(여행준비 탭 몫), 여행사·예약 사이트·패키지·국내 행사는 뺍니다(`OVERSEAS`·`SKIP` 정규식). 제목·혜택에 나라 이름이 있으면 `places`(places.json id)를 붙여 고른 나라 행사를 맨 앞에 국기와 함께 보여 줍니다. 채널은 `channel` 값(없으면 제목의 'OO페이로 결제')으로 나누고, 실제로 행사가 있는 채널만 칩으로 나옵니다(2026-12-12 기준 간편결제사 행사는 모두 새 발급 지원금이라 카드사만 보임). 파일을 못 불러오면 칸을 숨깁니다.
   - 마지막으로 고른 나라는 브라우저 `mrtravel.place`에 저장합니다. 여행지 화면 `index.html#JP`처럼 주소로 바로 열 수 있습니다.
   - **여행준비**(`prep.html`): 1 항공권 예매 → 2 호텔 예약 → 3 공항 이동 → 4 면세점 → 5 공항 라운지 순서. `travel/prep.json`은 배포 때 `tools/travel/prep.py`가 카드사 이벤트(`events.json`, inbox 합친 뒤)·카드 DB·`hotels/events.json`에서 만듭니다. 분류 키워드는 `prep.py`의 `RX`, 항공사·면세점 공식 사이트 목록은 `AIRLINES`·`DUTY_FREE`. 라운지는 카드 이름(한·영 동의어)으로 찾고 '해외 공항(귀국편)'·'국내 공항'으로 거릅니다(PP·라운지키·전 세계 문구면 해외). **공항 발레파킹·주차 할인 카드**(3 공항 이동)는 카드마다 공항(인천·김포·김해·청주)과 조건(전월실적·월/연 횟수·호텔 발레와 통합 여부)을 줄로 보여 주고 카드 이름 검색·공항 칩으로 거릅니다. 값은 `prep.py`의 `service_term`(선택 서비스 `brand-services`·카드 DB `networkServices`의 `minimumSpend`·`monthlyLimit`·`annualLimit`·`sharedWith`·`coverage`)과 `benefit_term`(혜택 원문, 발레가 든 조각만)이 읽고, 원문에 없는 값은 비워 '카드사 안내 확인'으로 둡니다(`minimumSpend` 0 = 실적 무관). 같은 카드가 브랜드만 다르고 조건이 같으면 한 줄(브랜드 이름 묶음), 다르면 브랜드별로 따로. 주차요금 할인(우리카드 '공항 주차 1만원 할인' 등)은 발레가 아니라 `kind: parking`으로 따로 적습니다. 카드사 이벤트 줄에는 원문 요약을 안 쓰고(호텔 체인·항공사·면세점 자체 행사만 한 줄), 라운지 카드는 서비스 2줄까지 한 줄씩 말줄임.
 - **Mr. Deal(핫딜·온누리·브랜드·상품권 일정 포함)은 2026-12-02 Ahn 결정으로 전체 폐지. 관련 수집·게시를 하지 않는다.** `pay/`·`tools/pay/`·`assets/js/pay.js` 등 관련 코드와 데이터는 저장소에서 제거했습니다. 안내는 [docs/hot-deals.md](docs/hot-deals.md).
@@ -132,9 +134,10 @@ assets/js/ungjup.js   차트 (캔버스, 외부 라이브러리 없음)
 assets/js/covered.js  차트 하단 '커버드콜 vs 본주' 기간별 총수익 비교
 assets/js/watchlist.js 관심종목 페이지
 assets/js/dividend.js  배당 페이지
-assets/js/travel.js    Mr. Travel (여행지 지도 · 여행준비)
-travel/               Mr. Travel 페이지와 데이터 (places.json·world.json은 직접 관리, prep.json은 배포 때 생성)
+assets/js/travel.js    Mr. Hotel & Travel 여행지 지도·해외결제 이벤트 · 여행준비
+travel/               Mr. Hotel & Travel 여행지·여행준비 페이지와 데이터 (places.json·world.json은 직접 관리, prep.json·pay-events.json은 배포 때 생성)
 tools/travel/prep.py     Mr. Cards·Hotels 데이터 → travel/prep.json (여행준비)
+tools/travel/pay_events.py 카드사 이벤트 DB → travel/pay-events.json (여행지 탭 해외결제 이벤트)
 tools/travel/world.mjs   세계지도 → travel/world.json (지도 바꿀 때만)
 tools/data/inbox.py      수집 파일(data/inbox) 검사·배포 때 합치기
 tools/site_dist.py       배포 파일 묶기(GitHub Pages /my-website/ · 공개용 복제본 / 둘 다)
@@ -151,6 +154,7 @@ tools/ungjup/build.py 데이터 생성기 (Yahoo Finance → data/ungjup/*.json)
 tools/ungjup/extras.py 종목 검색 목록(symbols.json)·종목별 뉴스(news.json) 생성
 tools/ungjup/dividends.py 종목별 최근 12개월 주당 배당금(dividends.json) 생성
 tools/ungjup/covered.py   커버드콜 vs 본주 종가·분배금(covered.json) 생성
+tools/ungjup/oson_live.py 인사이트 오선 영상 4개(유튜브 RSS → oson_live.json, 배포 때)
 data/watchlist.json   기본 관심종목 목록 (종목명과 티커)
 data/dividend_extra.json (선택) 배당 데이터를 꼭 계산할 추가 티커 목록 ["SCHD", "005930.KS"]
 data/dividend-profiles.json 배당 프로필(User1·2·3) 기본 보유 내역(증권사 화면 평가금액·손익·수량)
@@ -212,6 +216,7 @@ assets/img/           이미지
 
 ## 줍줍 지표
 - 데이터는 배포 워크플로가 하루 두 번(한국시간 06:40, 16:40) `tools/ungjup/build.py`로 갱신합니다.
+- **인사이트 '오선의 미국 증시' 영상**(`insights.html`, `data/ungjup/oson_live.json`): 배포 때 `tools/ungjup/oson_live.py`가 유튜브 채널 RSS(키 없음)에서 제목에 '오늘의 요약'이 든 영상을 읽어 **최신 4개**를 남깁니다. `deploy.yml`의 `0 1 * * 1-6`(월~토 한국시간 10:00) 일정과 그 밖의 모든 배포 때 돕니다(커밋하지 않음 — main은 PR로만 바뀌어 워크플로가 직접 push하지 않음). 저장소 파일·지금 공개된 파일·RSS를 영상 id로 합쳐 날짜순 4개만 쓰고, **RSS를 못 받거나 맞는 영상이 없으면 기존 목록을 그대로 두며 빈 목록은 절대 쓰지 않습니다**(`updated`도 RSS를 읽었을 때만 바뀜). 규칙 확인: `python3 tools/ungjup/test_oson_live.py`. 손으로 고칠 땐 같은 형식(`id`·`date`·`title`)으로 4개.
 - 마켓뷰 지수 카드 바로 아래에 `index.json`의 `updated`를 한국 시간으로 '오늘 오전 6:41 갱신'(오늘이 아니면 '12월 11일 오후 4:41 갱신')처럼 보여 줍니다(`ungjup.js`의 `renderUpdated`). 하루 반(36시간) 넘게 지났으면 '최신 데이터가 아닐 수 있어요'를 붙입니다.
 - 자산 추가·변경은 `build.py`의 `ASSETS` 목록만 고치면 페이지에 자동으로 나타납니다.
 - **줍줍LV(v2)** = 지금의 하락 스트레스가 "전체 자산(지수+관심종목) 과거 모든 날 중 몇 번째인가"를 1~1000으로 나타낸 값입니다.

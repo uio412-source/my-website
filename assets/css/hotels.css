@@ -163,6 +163,9 @@ a.hx-h:focus-visible, button.hx-h:focus-visible { outline: 2px solid var(--color
 .hm-tierbtn svg { width: 18px; height: 18px; color: var(--chart-zone-strip); }
 .hm-tierbtn b:empty { display: none; }
 .hm-tierbtn b { font-size: .7rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; color: var(--color-action-text); background: var(--chart-zone-strip); }
+.hm-valetbtn { text-decoration: none; }
+.hv-back { margin: 0 0 4px; font-size: .8rem; font-weight: 700; }
+.hv-back a { color: var(--color-primary); text-decoration: none; }
 @media (hover: hover) { .hm-tierbtn:hover { background: color-mix(in srgb, var(--chart-zone-strip) 18%, var(--color-bg)); } }
 
 .hm-bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
@@ -371,4 +374,6 @@ button.hx-tier { width: 100%; font: inherit; text-align: left; color: inherit; b
   .hx-tier .hx-perks { grid-column: 1 / -1; }
   .hx-h { grid-template-columns: 64px minmax(0, 1fr) repeat(3, 40px); gap: 4px 6px; }
   .hx-img { width: 64px; }
+  .hm-valetbtn span { display: none; }
+  .hm .wl-head-act { gap: 6px; }
 }

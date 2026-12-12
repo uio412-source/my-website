@@ -29,6 +29,7 @@
 
 | 날짜 | 바뀐 것 | 장 |
 |---|---|---|
+| 12-12 | **인사이트 오선 영상 자동 갱신**(`oson_live.json`, 배포 때 RSS, 월~토 10:00 KST, 실패 시 기존 유지) · **Mr. Hotel & Travel 여행지 탭 해외결제 이벤트**(`travel/pay-events.json`, 배포 때 생성) | 0장 |
 | 12-12 | **0장 데이터 지도**: 영역(Cards & Pay·Stocks·Savings·Hotels·Travel)별 화면 파일·고치는 길·근거·검사·주기와 전 영역 공통 규칙 | 0장 |
 | 12-12 | **해외 결제 수수료 면제는 해외 결제에 더함**(`picking-review.json` `overseasFeeWaivers`, 국제브랜드·해외서비스 수수료 % 합) · 환율 우대·ATM·호텔 할인은 계속 제외 | 14장 |
 | 12-12 | 정리본 `spendBasis`에 **혜택받은 결제가 실적에 들어가는지**, 해외 수수료 줄에 **국제브랜드·해외서비스 수수료 구성** 적기 · 검사 A17·A18 | 7장·14장 |
@@ -56,6 +57,7 @@
 | Cards · 발급 지원금 비교 | `paymorevent/data/issuance-events.json` | `python3 tools/data/fetch_issuance_events.py`만(손으로 고치지 않음) | 네이버페이·카카오페이·아정당·뽐뿌 | `--dry-run`으로 미리보기 | 매월 1일 09:00 예약 작업 | `AGENTS.md` 발급 지원금 비교 |
 | Cards · 브랜드·선택 서비스(라운지·발레 등) | `paymorevent/data/brand-services.json`, `hotels/valet.json` | `data/inbox/brand-services/` | 국제브랜드·카드사 공식 안내 | `inbox.py validate` | 토요일(10장) | 6장 |
 | Stocks · 관심종목·줍줍 지표 | `data/watchlist.json`(직접 고침), `data/ungjup/*.json`(배포 때 생성) | 종목은 `watchlist.json`, 자산은 `tools/ungjup/build.py`의 `ASSETS` | Yahoo Finance 일봉, Google 뉴스, Nasdaq Trader·네이버 증권 목록 | `python tools/ungjup/build.py` 로컬 실행 | 배포 때 하루 2번(06:40·16:40 KST) | `AGENTS.md` 관심종목 데이터·줍줍 지표 |
+| Stocks · 인사이트 오선 영상 | `data/ungjup/oson_live.json`(배포 때 갱신, 커밋 안 함) | `tools/ungjup/oson_live.py`(유튜브 RSS '오늘의 요약' 최신 4개). 손으로 고칠 땐 `id`·`date`·`title` 4개 | 오선의 미국 증시 유튜브 채널 RSS | `python3 tools/ungjup/test_oson_live.py` | 월~토 10:00 KST(`0 1 * * 1-6`)와 모든 배포 때, RSS 실패·0개면 기존 목록 유지(빈 목록 금지) | `AGENTS.md` 줍줍 지표 |
 | Stocks · 줍줍LV 기준표 | `data/ungjup/lv_model.json` | `build.py --fit`만, PR에 이유 | 위와 같음 | 다시 만든 전후 LV 비교 | 바꿀 때만 | `AGENTS.md` 줍줍 지표 |
 | Stocks · 배당·커버드콜 | `dividends.py` 결과, `data/dividend-profiles.json`, `data/dividend_extra.json`, `covered.json`(생성) | 종목 추가는 `dividend_extra.json`·`US_DIV`, 묶음은 `covered.py`의 `GROUPS` | Yahoo 배당 이력, 세법 상수는 국세청 고시 | `build.py --dividends` | 배당은 하루 1번 | `AGENTS.md` 배당·커버드콜 |
 | Savings · 예적금·파킹 | `savings/products.json`(직접 고침) | 직접 고침, 확인하지 않은 기간은 넣지 않음 | 금융상품 한눈에, 금융사 공식 금리표(기사·뽐뿌는 후보 찾기용) | `node --test tools/savings/test.mjs`, 360px 확인 | 수시 | `tools/savings/README.md` |
@@ -63,6 +65,7 @@
 | Hotels · 호텔 목록·지도 | `hotels/directory.json`, `hotels/areas.json`, `hotels/images.json`(배포 때 생성) | 목록·좌표는 직접 고침, 사진은 `tools/hotels/images.py` | 호텔 체인 공식 페이지 | 지도·목록 화면 확인 | 수시, 사진은 배포 때 | `AGENTS.md` Mr. Hotels |
 | Hotels · 이벤트 | `hotels/events.json` | `data/inbox/hotel-events/` | 호텔 체인 공식 프로모션 | `inbox.py validate` | 매일 아침 모니터링(아코르는 빠짐없이) | 4장 |
 | Hotels · 발레파킹 | `hotels/valet.json` | `brand-services`의 `hotel_valet`(합칠 때 연결) | 카드사 선택 서비스 안내 | `inbox.py merge`가 못 찾은 호텔 보고 | 토요일 | 6장 |
+| Travel · 해외결제 카드·페이 이벤트(여행지 탭) | `travel/pay-events.json`(배포 때 생성) | 이벤트는 `data/inbox/card-events/`(간편결제사 해외 결제 행사는 `kind: card`·`category: 해외/여행`, 3장), 고르는 기준은 `tools/travel/pay_events.py`의 `OVERSEAS`·`SKIP`·`PLACES` | 카드사·간편결제사 공식 이벤트 페이지 | `python3 tools/travel/pay_events.py` 실행 결과 건수 | 배포 때 생성 | `AGENTS.md` Mr. Hotel & Travel |
 | Travel · 여행지 | `travel/places.json`, `travel/world.json`(직접 고침) | 직접 고침, 바꾸면 `checked` 날짜도 | 정부·대사관 공지(입국), 항공·호텔 공식 시세 | 화면 확인 | 수시 | `AGENTS.md` Mr. Travel |
 | Travel · 여행준비 | `travel/prep.json`, `travel/vendor-events.json`(둘 다 배포 때 생성) | 이벤트는 `data/inbox/travel-events/`, 생성은 `tools/travel/prep.py` | 항공사·면세점·공항 공식 페이지 | `inbox.py validate` | 토요일(10장), 배포 때 생성 | 5장 |
 
@@ -81,7 +84,7 @@
 
 | 폴더(`type`) | 내용 | 어디에 쓰이나 |
 |---|---|---|
-| `card-events` | 카드사 이벤트, 신규 발급 캐시백 | Mr. Cards 카드사 이벤트·발급이벤트·내 혜택, Travel 여행준비 (Travel 카드 혜택 메뉴는 2026-12-06 폐지) |
+| `card-events` | 카드사 이벤트, 신규 발급 캐시백 | Mr. Cards 카드사 이벤트·발급이벤트·내 혜택, Travel 여행준비·여행지 해외결제 이벤트(2026-12-12~) (Travel 카드 혜택 메뉴는 2026-12-06 폐지) |
 | `hotel-events` | 호텔 체인 프로모션 | Mr. Hotels 이벤트, 여행준비 ② |
 | `travel-events` | 항공사·면세점·여행 예약 사이트·공항 **자체** 이벤트 | 여행준비 ①③④ |
 | `brand-services` | 국제브랜드(Visa·Mastercard·AMEX·UnionPay) 등급 서비스 + **카드사 선택 서비스**(호텔 발레·공항 라운지·공항 발레·공항 커피·리무진 등) | Mr. Hotels 발레파킹(서울 호텔 자동 연결), 여행준비 ③⑤, 카드 상세의 호텔 발레파킹 줄(`hotels/valet.json` 경유) |

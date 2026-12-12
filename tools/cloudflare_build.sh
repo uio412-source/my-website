@@ -4,10 +4,12 @@
 # 환경 변수: SITE_URL(공개 주소, 예 https://프로젝트.pages.dev/ — 대표 주소·공유 미리보기에 씀), GA4_ID(선택)
 set -u
 python3 -m pip install --quiet numpy pandas && python3 tools/ungjup/build.py || echo "줍줍 지표 갱신 실패: 저장소 데이터로 계속"
+timeout 120 python3 tools/ungjup/oson_live.py || true
 python3 tools/data/inbox.py merge || exit 1
 python3 tools/data/queue.py || true
 python3 tools/travel/benefits.py || true
 python3 tools/travel/prep.py || true
+python3 tools/travel/pay_events.py || true
 timeout 300 python3 tools/hotels/images.py || true
 sha="${CF_PAGES_COMMIT_SHA:-dev}"
 python3 tools/stamp_version.py "${sha:0:7}" >/dev/null || exit 1

@@ -1,6 +1,7 @@
-// Mr. Travel — 여행지(index.html) · 여행준비(prep.html)
+// Mr. Hotel & Travel — 여행지(index.html) · 여행준비(prep.html)
 // 데이터: travel/places.json(여행지 정보, 직접 수정), travel/world.json(지도, tools/travel/world.mjs),
-//         travel/prep.json(여행준비, 배포 때 tools/travel/prep.py가 생성)
+//         travel/prep.json(여행준비, 배포 때 tools/travel/prep.py가 생성),
+//         travel/pay-events.json(여행지 탭 해외결제 카드·페이 이벤트, 배포 때 tools/travel/pay_events.py가 생성)
 (() => {
   const page = document.body.dataset.page;
   const $ = (id) => document.getElementById('tv-' + id);
@@ -201,6 +202,47 @@
         <div class="tv-legend"><span class="s2">성수기</span><span class="s1">보통</span><span class="s0">비수기</span></div>`;
     }
 
+    // ----- 해외결제 카드·페이 이벤트 (pay-events.json, 못 불러오면 칸을 숨김) -----
+    // 고른 나라 행사를 맨 앞에(국기 표시), 그다음 나라 구분 없는 해외 공통 행사, 다른 나라 행사 순
+    const PAY_CH = ['카드사', '네이버페이', '카카오페이', '토스페이'];
+    let pay = null, payCh = '전체', payOpen = false;
+    const payRender = () => {
+      if (!pay) return;
+      const live = pay.filter((e) => !realEnd(e.end) || e.end >= TODAY);
+      const chOf = (e) => e.channel || '카드사';
+      const chans = PAY_CH.filter((c) => live.some((e) => chOf(e) === c));
+      if (!chans.includes(payCh)) payCh = '전체';
+      const rank = (e) => (e.places.includes(sel) ? 0 : e.places.length ? 2 : 1);
+      const list = live.filter((e) => payCh === '전체' || chOf(e) === payCh)
+        .map((e, i) => [e, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([e]) => e);
+      const here = live.filter((e) => e.places.includes(sel)).length;
+      $('pay-sub').textContent = `현지에서 카드·간편결제로 결제할 때 받는 할인·캐시백 · ${byId[sel].name} ${here}건 · 전체 ${live.length}건`;
+      $('paychips').innerHTML = chans.length > 1 ? ['전체', ...chans].map((c) => `<button type="button" class="tv-chip" data-ch="${c}" aria-pressed="${c === payCh}">${c}<span>${c === '전체' ? live.length : live.filter((e) => chOf(e) === c).length}</span></button>`).join('') : '';
+      const N = 8, shown = payOpen ? list : list.slice(0, N);
+      $('paylist').innerHTML = !list.length ? '<div class="wl-rows"><p class="wl-empty">진행 중인 이벤트가 없어요.</p></div>' :
+        `<div class="wl-rows">${shown.map((e) => `<article class="wl-row tv-ev">
+          ${issuerTile(e.issuer)}
+          <div class="tv-ev-body">
+            <a class="tv-ev-title" href="../paymorevent/events/${encodeURIComponent(e.id)}/">${e.places.includes(sel) ? byId[sel].flag + ' ' : ''}${esc(e.title)}</a>
+            ${e.benefit ? `<p class="tv-ev-text one">${esc(e.benefit)}</p>` : ''}
+            <div class="tv-tags"><span class="iss">${esc(e.issuer)}</span>${e.channel ? `<span class="k">${esc(e.channel)}</span>` : ''}${e.start && e.start > TODAY ? `<span class="k">${ymd(e.start)} 시작</span>` : ''}${e.register ? '<span class="warn">사전 등록</span>' : ''}</div>
+          </div>
+          <div class="tv-ev-side"><b class="dd">${dday(e.end)}</b><small>${realEnd(e.end) ? '~' + ymd(e.end) : ''}</small>
+            ${e.url ? `<a href="${esc(e.url)}" target="_blank" rel="noopener">공식 ↗</a>` : ''}</div>
+        </article>`).join('')}</div>${list.length > N ? `<button type="button" class="tv-more" data-paymore>${payOpen ? '접기' : `${list.length - N}건 더 보기`}</button>` : ''}`;
+    };
+    MS.getJSON('pay-events.json').then((d) => {
+      if (!d || !Array.isArray(d.events) || !d.events.length) return;
+      pay = d.events.map((e) => ({ ...e, places: e.places || [] }));
+      $('pay').hidden = false;
+      payRender();
+    }).catch(() => {});
+    $('pay').addEventListener('click', (e) => {
+      const c = e.target.closest('[data-ch]');
+      if (c) { payCh = c.dataset.ch; payOpen = false; payRender(); return; }
+      if (e.target.closest('[data-paymore]')) { payOpen = !payOpen; payRender(); }
+    });
+
     const select = (id, keepRegion) => {
       if (!byId[id]) return;
       sel = id;
@@ -208,6 +250,7 @@
       history.replaceState(null, '', '#' + id);
       if (!keepRegion && region !== 'all' && byId[id].region !== region) { region = byId[id].region; regionTabs(); chipsRow(); months(); zoomTo(region); }
       detail();
+      payRender();
     };
     const setRegion = (rid) => { region = rid; regionTabs(); chipsRow(); months(); zoomTo(rid); detail(); };
 
@@ -334,7 +377,7 @@
            <h3>항공사 공식 사이트 <small>특가·프로모션</small></h3>${links(d.air.links)}`) +
         sec(2, 'hotel', '호텔 예약',
           `<h3>호텔 체인 프로모션 <small>${d.hotel.chains.length}</small></h3>${evRows('chains', d.hotel.chains, false)}
-           <p class="tv-more-link"><a href="../hotels/events.html">Mr. Hotels 이벤트 전체 →</a></p>
+           <p class="tv-more-link"><a href="../hotels/events.html">호텔이벤트 전체 →</a></p>
            <h3>카드사 숙박 이벤트 <small>${d.hotel.events.length}</small></h3>${evRows('hotel', d.hotel.events)}`) +
         sec(3, 'move', '공항 이동',
           `<h3>택시·렌터카·공항 주차 이벤트 <small>${d.move.events.length}</small></h3>${evRows('move', d.move.events)}

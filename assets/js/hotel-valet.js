@@ -1,4 +1,4 @@
-// Mr. Hotels 발레파킹 — ① 가진 카드 고르기 → ② 카드마다 지난달 실적 채웠는지 체크 → 무료 발레 되는 호텔(지도 + 목록)
+// Mr. Hotel & Travel 발레파킹 — ① 가진 카드 고르기 → ② 카드마다 지난달 실적 채웠는지 체크 → 무료 발레 되는 호텔(지도 + 목록)
 // 데이터: hotels/valet.json(카드사 공식 안내 정리), 지도 바탕: hotels/map.json(서울 구 경계·강, 호텔 지도와 같은 투영)
 // 판정: valet-rules.js (Mr. Cards와 공유)
 import {valetStatus, valetDate, valetQuota, valetExtra, valetNoUse} from './valet-rules.js';

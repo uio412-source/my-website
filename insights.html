@@ -129,7 +129,7 @@
       const items = (d && d.items) || [];
       if (!items.length) return;
       const m = document.getElementById("oson-meta");
-      if (m && items[0].date) m.textContent = items[0].date.slice(5).replace("-", ".") + " 영상까지";
+      if (m && items[0].date) m.textContent = items[0].date.slice(5).replace("-", ".") + " 영상까지 · 월~토 오전 10시 갱신";
       l.innerHTML = items.map((v, i) => `<button type="button" class="${i === 0 ? "on" : ""}">${(v.date || "").slice(5)}</button>`).join("");
       l.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => pick(items, i)));
       pick(items, 0);

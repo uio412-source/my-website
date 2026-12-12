@@ -11,7 +11,7 @@ MS.getJSON = (url) => {
 };
 
 (() => {
-// Mr. Hotels·Mr. Travel 같은 하위 사이트는 <html data-site="savings|hotels|travel">이고 폴더 한 단계 아래에 있음
+// Mr. Hotel & Travel·Mr. Savings 같은 하위 사이트는 <html data-site="savings|hotels|travel">이고 폴더 한 단계 아래에 있음
 const subSite = document.documentElement.dataset.site || "";
 const isHotels = subSite !== ""; // 종목 데이터 배지·새로고침 버튼은 Mr. Stocks에서만
 const siteRoot = subSite ? "../" : "";
@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
   sysDark.addEventListener("change", () => { label(); window.dispatchEvent(new Event("themechange")); });
 });
 
-// ---------- 공통: 사이트 전환 (Stocks·Savings·Hotels·Travel). Mr.Cards & Pay 메뉴는 paymorevent/components/customer-shell.tsx ----------
+// ---------- 공통: 사이트 전환 (Stocks·Savings·Hotel & Travel). hotels/·travel/ 폴더가 한 사이트 Mr. Hotel & Travel(2026-12-12). Mr.Cards & Pay 메뉴는 paymorevent/components/customer-shell.tsx ----------
 document.addEventListener("DOMContentLoaded", () => {
   const logo = document.querySelector(".site-header .logo");
   if (!logo) return;
@@ -49,8 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
     `<a href="${siteRoot}paymorevent/"><b>Mr.<span>Cards &amp; Pay</span></b><small>카드상품 · 이벤트 · 내 혜택</small></a>` +
     `<a href="${siteRoot}ungjup.html"${subSite ? "" : ' aria-current="true"'}><b>Mr. <span>Stocks</span></b><small>인사이트 · 마켓뷰 · 관심종목 &amp; 뉴스</small></a>` +
     `<a href="${siteRoot}savings/"${subSite === "savings" ? ' aria-current="true"' : ""}><b>Mr. <span>Savings</span></b><small>예금 · 적금 · 파킹 · Earn</small></a>` +
-    `<a href="${siteRoot}hotels/"${subSite === "hotels" ? ' aria-current="true"' : ""}><b>Mr. <span>Hotels</span></b><small>호텔 지도 · 등급표 · 이벤트 · 발레파킹</small></a>` +
-    `<a href="${siteRoot}travel/"${subSite === "travel" ? ' aria-current="true"' : ""}><b>Mr. <span>Travel</span></b><small>여행지 · 여행준비 · 카드 혜택</small></a>` +
+    `<a href="${siteRoot}travel/prep.html"${subSite === "hotels" || subSite === "travel" ? ' aria-current="true"' : ""}><b>Mr. <span>Hotel &amp; Travel</span></b><small>여행준비 · 여행지 · 호텔검색 · 호텔이벤트</small></a>` +
     "</div>";
   box.prepend(logo);
   const btn = box.querySelector(".site-switch-btn");

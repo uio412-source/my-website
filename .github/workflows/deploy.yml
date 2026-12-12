@@ -1,5 +1,5 @@
 # main 브랜치에 변경이 들어오면 GitHub Pages로 자동 배포합니다.
-# 매일 정해진 시각에도 실행해서 줍줍 지표 데이터를 최신으로 갱신한 뒤 배포합니다.
+# 매일 정해진 시각에도 실행해서 줍줍 지표 데이터와 인사이트 오선 영상 목록을 최신으로 갱신한 뒤 배포합니다.
 name: Deploy to GitHub Pages
 
 on:
@@ -8,6 +8,7 @@ on:
   schedule:
     - cron: "40 21 * * *"   # 매일 한국시간 06:40 (미국장 마감 후)
     - cron: "40 7 * * *"    # 매일 한국시간 16:40 (한국장 마감 후)
+    - cron: "0 1 * * 1-6"   # 월~토 한국시간 10:00 (인사이트 '오선의 미국 증시' 새 영상 반영)
   workflow_dispatch:
 
 permissions:
@@ -36,6 +37,11 @@ jobs:
         run: |
           pip install --quiet numpy pandas
           python tools/ungjup/build.py
+      - name: 인사이트 '오선의 미국 증시' 영상 4개 (유튜브 RSS, 커밋 안 함)
+        # 못 받으면 저장소·공개본 목록을 그대로 둡니다(빈 목록을 쓰지 않음). 실패해도 배포는 계속합니다.
+        continue-on-error: true
+        timeout-minutes: 2
+        run: python tools/ungjup/oson_live.py
       - name: 수집 데이터 합치기 (data/inbox → 이벤트 DB, docs/data-update.md)
         # 양식이 틀린 파일은 빼고 합칩니다. 결과는 배포본에만 들어가고 저장소에는 커밋하지 않습니다.
         run: python tools/data/inbox.py merge
@@ -49,6 +55,9 @@ jobs:
       - name: Mr. Travel 여행준비 (항공권·호텔·공항 이동·면세점·라운지)
         continue-on-error: true
         run: python tools/travel/prep.py
+      - name: Mr. Hotel & Travel 여행지 탭 해외결제 카드·페이 이벤트
+        continue-on-error: true
+        run: python tools/travel/pay_events.py
       - name: 호텔 대표 이미지 찾기
         # Marriott 등 이미지 주소가 정해지지 않은 호텔의 og:image를 찾습니다. 실패해도 배포는 계속합니다.
         continue-on-error: true
