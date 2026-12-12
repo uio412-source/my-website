@@ -299,7 +299,7 @@
         </article>`; }).join('')}</div>${list.length > 3 ? `<button type="button" class="tv-more" data-more="${key}">${open[key] ? '접기' : `${list.length - 3}건 더 보기`}</button>` : ''}`;
     };
     const CHAIN = [[/hyatt/i, 'H', 5], [/hilton/i, 'H', 1], [/marriott|bonvoy/i, 'M', 2], [/ihg/i, 'IHG', 3], [/accor/i, 'A', 4]];
-    const chainTile = (brand) => { const [, a, tone] = CHAIN.find(([rx]) => rx.test(brand || '')) || [0, (brand || '?').slice(0, 2), 1];
+    const chainTile = (brand) => { const [, a, tone] = CHAIN.find(([rx]) => rx.test(brand || '')) || (ISSUER[brand] ? [0, ...ISSUER[brand]] : [0, (brand || '?').slice(0, 1), 1]);
       return `<span class="tile" data-tone="${tone}" data-len="${a.length}" aria-hidden="true">${esc(a)}</span>`; };
     // 영문 카드명도 한글로 찾게
     const SYN = [['플래티넘', 'platinum'], ['프리미엄', 'premium'], ['마일리지', 'mileage'], ['스카이패스', 'skypass'], ['아시아나', 'asiana'], ['더모아', 'themore'], ['트래블', 'travel'], ['시그니처', 'signature'], ['인피니트', 'infinite'], ['더베스트', 'thebest'], ['티타늄', 'titanium'], ['다이아몬드', 'diamond'], ['아멕스', 'amex'], ['americanexpress', 'amex']];

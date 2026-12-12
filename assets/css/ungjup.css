@@ -388,7 +388,7 @@ body.stocks-onepage .uj-legend { margin: 0; }
 }
 
 /* 인사이트 '증시상황': 채널 카드(오선·올랜도 킴·이지은)를 가로로 넘겨 봄. 휴대폰은 다음 카드 끝이 보이게, 넓은 화면은 두 장 반 */
-.yt { margin: 0 0 22px; }
+.yt { margin: 0 0 22px; padding: 0; }
 .yt-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 10px; }
 .yt-head .ref-h { margin: 0; }
 .yt-tabs { display: flex; gap: 6px; }
