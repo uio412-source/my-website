@@ -16,11 +16,11 @@ export function familyOf(card: Card, all: Card[]) {
   return out.length ? out : [card];
 }
 
-const BRAND_RX: [string, RegExp][] = [
+export const BRAND_RX: [string, RegExp][] = [
   ['visa', /비자|visa/i], ['mastercard', /마스터\s*카드|mastercard|master\s*card/i], ['amex', /아멕스|amex|american\s*express|아메리칸\s*익스프레스/i],
   ['unionpay', /유니온\s*페이|unionpay|은련/i], ['jcb', /\bjcb\b/i],
 ];
-const brandKey = (b: string) => { const k = b.toLowerCase().replace(/[\s._-]/g, ''); return /master|마스터/.test(k) ? 'mastercard' : /amex|americanexpress|아멕스/.test(k) ? 'amex' : /unionpay|유니온|은련/.test(k) ? 'unionpay' : k; };
+export const brandKey = (b: string) => { const k = b.toLowerCase().replace(/[\s._-]/g, ''); return /master|마스터/.test(k) ? 'mastercard' : /amex|americanexpress|아멕스/.test(k) ? 'amex' : /unionpay|유니온|은련/.test(k) ? 'unionpay' : k; };
 
 /** '체크·법인·기프트카드 제외'처럼 제외 목록에 그 종류가 들어 있는지. '신용카드(체크·법인 제외)'는 신용카드가 대상이라 신용은 안 빠짐 */
 const excluded = (kind: '체크' | '신용', text: string) =>

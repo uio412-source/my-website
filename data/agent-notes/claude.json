@@ -5,6 +5,12 @@
   "lock": null,
   "runs": [
     {
+      "at": "2026-12-11T14:00:00+09:00",
+      "kind": "code",
+      "pr": null,
+      "summary": "Mr. Cards 카드 계산기(#calc) 첫 탭 '받을 혜택' — 내 카드로 오늘 시작 가능한 이벤트를 판정해 나눔(lib/claimable.ts). 08:37 패치를 오늘 main(#873까지)에 다시 맞춤. 브랜치 ai/claude/calc-my-benefits"
+    },
+    {
       "at": "2026-12-12T16:10:00+09:00",
       "kind": "code",
       "pr": null,
@@ -1119,6 +1125,13 @@
         "woori-221287"
       ],
       "reason": "변환기가 새 정리본을 옮기지 못함(무실적 기본과 조건부 혜택 구분·혼합 실적 기간·구간별 통합 한도 근거 부족·옮길 줄 없음) — 예전 계획 유지, 정리본 원문 재검수 필요"
+    },
+    {
+      "date": "2026-11-27",
+      "target": "hana-17768 JADE First Centum · hana-17766 JADE Prime · hana-19217 JADE Prime 골드클럽 · hana-18242 카카오페이 트래블로그 체크 · hana-17668 토스하나 2.0 · hana-10764 CLUB1 200",
+      "status": "open",
+      "reason": "심의필·준법심의 모두 2022~2024년(올해·작년 규칙 밖)",
+      "retry": "새 판이 올라오면 같은 페이지에서"
     }
   ]
 }

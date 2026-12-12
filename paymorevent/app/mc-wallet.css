@@ -305,3 +305,30 @@ a.mc-ad-copy:hover { color: var(--mc-primary); }
 @media (hover: none) and (pointer: coarse) {
   .su input, .su select { font-size: 16px; }
 }
+
+/* ---------- 계산기 '받을 혜택' 탭 (components/claim.tsx) ---------- */
+.cm { grid-column: 1 / -1; min-width: 0; }
+.cm-lead { margin: 0 0 10px; font-size: .92rem; color: var(--mc-muted); }
+.cm-lead b { color: var(--mc-text); }
+.cm-cards { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+.cm-cards li { display: inline-flex; align-items: center; gap: 8px; max-width: 100%; padding: 4px 4px 4px 10px; border: 1px solid var(--mc-border); border-radius: 12px; background: var(--mc-bg); font-size: .8rem; font-weight: 700; }
+.cm-cards .mc-art { width: 44px; min-width: 0; flex: none; overflow: hidden; }
+.cm-cards li > span:not(.mc-art) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.cm-cards button { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border: 0; border-radius: 10px; background: none; color: var(--mc-muted); cursor: pointer; }
+.cm-cards button svg { width: 15px; height: 15px; }
+.cm-cards button:focus-visible, .cm-h:focus-visible { outline: 2px solid var(--mc-primary); outline-offset: -2px; }
+.cm-group { --g: var(--mc-muted); overflow: hidden; margin-top: 10px; border: 1px solid var(--mc-border); border-radius: 16px; background: var(--mc-bg); }
+.cm-group[data-kind="now"] { --g: var(--mc-green); border-color: color-mix(in srgb, var(--mc-green) 40%, var(--mc-border)); }
+.cm-group[data-kind="cond"] { --g: var(--mc-primary); }
+.cm-group[data-kind="soon"] { --g: var(--mc-blue); }
+.cm-group[data-kind="late"] { --g: var(--mc-orange); }
+.cm-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0; padding: 11px 14px; background: color-mix(in srgb, var(--g) 9%, var(--mc-bg)); font-size: .92rem; line-height: 1.35; }
+details.cm-group > .cm-h { cursor: pointer; }
+.cm-h::before { content: ''; align-self: center; width: 8px; height: 8px; border-radius: 50%; background: var(--g); }
+.cm-h b { font-weight: 800; color: var(--mc-text); }
+.cm-h span { font-size: .78rem; font-weight: 700; color: var(--mc-muted); }
+.cm-h small { flex-basis: 100%; font-size: .74rem; font-weight: 500; color: var(--mc-muted); }
+.cm .my-evs { border-top: 1px solid var(--mc-border); }
+.cm .my-ev-t small { overflow: hidden; font-size: .76rem; line-height: 1.4; color: var(--mc-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.cm .my-ev-t i { font-style: normal; font-size: .72rem; font-weight: 700; color: var(--mc-primary); }
+@media (max-width: 400px) { .cl-tabs button { padding: 8px 4px; gap: 4px; font-size: .8rem; } }

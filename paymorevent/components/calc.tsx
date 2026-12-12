@@ -1,9 +1,10 @@
 "use client";
-// 카드 계산기 — ① 실전 결제 계산기(이 결제, 어느 카드가 가장 유리한가) ② 월 소비 카드 조합 추천(1~3장 배분)
+// 카드 계산기 — ⓪ 받을 혜택(components/claim.tsx, 첫 탭) ① 실전 결제 계산기(이 결제, 어느 카드가 가장 유리한가) ② 월 소비 카드 조합 추천(1~3장 배분)
 // 계산은 lib/spend-engine.ts. 카드사 원문 혜택을 자동 분류한 '예상' 값이라 결과마다 근거(혜택 이름·한도·전월실적)를 함께 보여 줍니다.
 import {lazy, Suspense, useCallback, useDeferredValue, useMemo, useRef, useState} from 'react';
-import {ChartColumn, ChevronRight, Copy, CreditCard, FileSpreadsheet, Share2, Sparkles} from 'lucide-react';
-import type {Card} from '@/lib/catalog-types';
+import {ChartColumn, ChevronRight, Copy, CreditCard, FileSpreadsheet, Gift, Share2, Sparkles} from 'lucide-react';
+import type {Card, Offer} from '@/lib/catalog-types';
+import {ClaimView} from '@/components/claim';
 import {CardArt, Chips, Empty} from '@/components/mc-ui';
 import {WalletButton} from '@/components/wallet-toggle';
 import {cardPath} from '@/lib/card-presentation';
@@ -38,20 +39,20 @@ function walletPool(cards: Card[], wallet: string[]) {
   return cards.filter(c => wallet.includes(c.id) || (!!c.familyId && families.has(c.familyId)));
 }
 
-export function CalcView({cards, ready = true}: {cards: Card[]; ready?: boolean}) {
-  const [view, setView] = useState<'pay' | 'plan'>('pay');
+export function CalcView({cards, events, eventsLoading, ready = true}: {cards: Card[]; events: Offer[]; eventsLoading: boolean; ready?: boolean}) {
+  const [view, setView] = useState<'claim' | 'pay' | 'plan'>('claim');
   // 첫 화면용 카드 일부만 받은 상태에서 계산하면 1위가 잠깐 바뀌므로, 전체 목록이 오면 계산합니다.
   if (!ready) return <div className="cl">
-    <p className="cl-intro">카드사 혜택을 <b>예상 금액</b>으로 계산해 가장 유리한 카드와 조합을 찾아 드려요.</p>
     <Empty title="카드 목록을 불러오고 있어요. 잠시만 기다려 주세요."/>
   </div>;
   return <div className="cl">
-    <p className="cl-intro">카드사 혜택을 <b>예상 금액</b>으로 계산해 가장 유리한 카드와 조합을 찾아 드려요.</p>
     <div className="cl-tabs" role="group" aria-label="계산기 종류">
+      <button type="button" aria-pressed={view === 'claim'} onClick={() => setView('claim')}><Gift aria-hidden="true"/>받을 혜택</button>
       <button type="button" aria-pressed={view === 'pay'} onClick={() => setView('pay')}><CreditCard aria-hidden="true"/>결제 계산</button>
       <button type="button" aria-pressed={view === 'plan'} onClick={() => setView('plan')}><ChartColumn aria-hidden="true"/>월 조합</button>
     </div>
-    {view === 'pay' ? <PayCalc cards={cards}/> : <PlanCalc cards={cards}/>}
+    {view !== 'claim' && <p className="cl-intro">카드사 혜택을 <b>예상 금액</b>으로 계산해 가장 유리한 카드와 조합을 찾아 드려요.</p>}
+    {view === 'claim' ? <ClaimView cards={cards} events={events} eventsLoading={eventsLoading}/> : view === 'pay' ? <PayCalc cards={cards}/> : <PlanCalc cards={cards}/>}
   </div>;
 }
 

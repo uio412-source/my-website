@@ -15,8 +15,8 @@ import {dday, koReading, searchScore, today, typeLabel} from '@/lib/mc-text';
 const PAGE = 6;          // 카드마다 처음 보여 줄 이벤트 수
 const RESULTS = 12;      // 카드 찾기 결과 수
 const OPEN_KEY = 'mrcards.mine.open';
-const nameOf = (c: Card) => c.familyName ?? c.name;
-const FIELD_ICON: Record<Field, ComponentType<{'aria-hidden'?: boolean}>> = {
+export const nameOf = (c: Card) => c.familyName ?? c.name;
+export const FIELD_ICON: Record<Field, ComponentType<{'aria-hidden'?: boolean}>> = {
   '쇼핑': ShoppingBag, '해외·여행': Plane, '외식·카페': Coffee, '생활·납부': Receipt, '교통·차': Bus,
   '문화·레저': Ticket, '페이·포인트': Coins, '무이자 할부': Percent, '기타': Gift,
 };
@@ -114,7 +114,7 @@ function CardGroup({card, list, open, onToggle}: {card: Card; list: {o: Offer; s
 }
 
 /** 카드 찾아 등록: 이름(영어 카드명은 한글 읽기·초성도)으로 찾기. 전체 카드 목록을 다 받은 뒤에 찾음 */
-function AddCard({cards, mine, ready, onAdd}: {cards: Card[]; mine: Card[]; ready: boolean; onAdd: (id: string) => void}) {
+export function AddCard({cards, mine, ready, onAdd}: {cards: Card[]; mine: Card[]; ready: boolean; onAdd: (id: string) => void}) {
   const [q, setQ] = useState('');
   const query = useDeferredValue(q);
   const [full, setFull] = useState(false);
