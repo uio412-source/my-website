@@ -2,23 +2,22 @@
 //   → 혜택 표 → 피킹률 표 → 내 지출 계산 → 결제별 인정(인정·실적만·안 됨 묶음) → 이벤트 → 원문
 // 혜택·피킹률은 같은 모양의 표(.cd-t·.cd-g)로 보여 주고, 설명 문단은 두지 않는다(2026-12-12 HJ '보기 불편' → 숫자 칸·묶음으로 정리).
 import {Fragment, useEffect, useState, type ReactNode} from 'react';
-import {CreditCard} from 'lucide-react';
-import {assetPath, sitePath} from '@/lib/site-path';
+import {sitePath} from '@/lib/site-path';
 import {SiteHeader, SiteFooter} from '@/components/customer-shell';
 import {CardArt} from '@/components/mc-ui';
 import {CompareDock, CompareToggle} from '@/components/compare';
 import {MineToggle} from '@/components/mine';
 import {AdSlot} from '@/components/ad-slot';
 import {badgeFor, readIssuanceBadges, type IssuanceBadge} from '@/lib/issuance-badges';
-import {benefitAt, firstSpend, monthlyMax} from '@/lib/card-value';
+import {benefitAt, firstSpend, monthlyMax, spendSummary} from '@/lib/card-value';
 import {activeOffer, benefitRowExcluded, cardFamilyKey, dedupeOffers, eventPath, formatPicking, linkedOffers, pickingExcluded, pickingOptions, rewardValue} from '@/lib/catalog-model';
 import {PAYMENT_CHECKS, paymentCheck, spendFreeCard, type PaymentCheck} from '@/lib/card-themes';
-import {annualFeeRows, cardPath, networkBrands} from '@/lib/card-presentation';
+import {annualFeeRows, cardPath} from '@/lib/card-presentation';
 import {customerLines, uniqueLines} from '@/lib/customer-copy';
 import {pendingValet, valetHotelResults, valetMapPath, valetQuota, valetRules} from '@/lib/hotel-valet';
 import {termRows} from '@/lib/card-terms';
 import {discontinuedBadge} from '@/lib/issuance-status';
-import {benefitRow, cardMinimumSpend, cleanBenefits, dday, headlineAmount, pickLabel, typeLabel, won, ymd, type BenefitRow} from '@/lib/mc-text';
+import {benefitRow, cleanBenefits, dday, headlineAmount, pickLabel, typeLabel, won, ymd, type BenefitRow} from '@/lib/mc-text';
 import type {Card, Offer} from '@/lib/catalog-types';
 import {viewOf} from '@/lib/event-view';
 import {nameAndValue} from '@/components/event-row';
@@ -205,7 +204,6 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
   const services = (card.networkServices ?? []).filter(s => s.category !== 'hotel_valet');
   const checks = PAYMENT_CHECKS.map(item => ({...item, check: paymentCheck(card, item.key)}))
     .filter(({check}) => check.spend !== 'unknown' || (check.benefit !== 'unknown' && check.benefit !== 'na'));
-  const spend = cardMinimumSpend(card);
   // 위에 카드사를 따로 쓰니 이름 앞의 카드사명은 뺌 ("삼성카드 taptap O" → "taptap O")
   const title = card.name.replace(new RegExp('^' + card.issuer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s+'), '') || card.name;
   const fee = feeText(card);
@@ -220,15 +218,7 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
   const termTable = terms?.table ? termRows(terms) : null;
   const specialPicking = card.pickingSpendBasis;
   const weeklyPicking = specialPicking === 'weekly';
-  const termSpend = terms?.minimumSpend ?? null;
-  // 카드 값보다 혜택별 조건이 실제에 가까움: 혜택에 전월실적이 걸려 있으면 그 최소값을 보여 줌
-  const benefitSpends = (termSpend !== null ? terms!.benefits : card.benefits).map(b => b.minimumSpend).filter((v): v is number => typeof v === 'number');
-  const positive = [...new Set([...(termSpend ? [termSpend] : []), ...benefitSpends.filter(v => v > 0)])].sort((a, b) => a - b);
-  const spendInfo = positive.length
-    ? {main: won(positive[0]) + ' 이상', sub: benefitSpends.includes(0) || termSpend === 0 ? '일부 혜택은 실적 무관' : positive.length > 1 ? '혜택별로 다름' : ''}
-    : termSpend === 0 ? {main: '없음', sub: ''}
-    : {main: spend.value === null ? '–' : spend.value === 0 ? '없음' : won(spend.value) + (spend.varies ? '~' : ' 이상'), sub: ''};
-  const brands = networkBrands(card.brands ?? []);
+  const {spend, positive, termSpend, spendInfo} = spendSummary(card);
   const [allBenefits, setAllBenefits] = useState(false);
   const [allPicks, setAllPicks] = useState(false);
   const [badge, setBadge] = useState<IssuanceBadge | null>(null);
@@ -280,13 +270,7 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
         {card.dataSource && <p className="cd-src">{card.dataSource.kind === 'guide' ? '상품설명서 원본 확인' : '공식 페이지 기준'}{card.dataSource.checkedAt ? ` · ${ymd(card.dataSource.checkedAt)}` : ''}</p>}
       </div>
       <div className="cd-head-more">
-        {brands.length > 0 && <ul className="cd-networks" aria-label="발급 브랜드">
-          {brands.map(brand => <li key={brand.key}>
-            {brand.image
-              ? <img src={assetPath(brand.image)} alt={brand.label} title={brand.label} width="44" height="20" />
-              : <><CreditCard size={15} aria-hidden="true" />{brand.label}</>}
-          </li>)}
-        </ul>}
+        {card.brands.length > 0 && <p className="cd-brand-text"><span>발급 브랜드</span>{card.brands.join(' · ')}</p>}
         {(issuance || badge || cashback) && <div className="cd-badges">
           {issuance && <span className={'cd-badge ' + (issuance.ended ? 'discontinued' : 'scheduled')}>{issuance.label}</span>}
           {badge && <a className="cd-badge is-iss" href={badge.url ?? sitePath('#cashback')} target={badge.url ? '_blank' : undefined} rel={badge.url ? 'noopener noreferrer' : undefined}>

@@ -1,6 +1,6 @@
 // 카드 상세의 '월 최대 혜택'·'내 지출로 계산'에 쓰는 계산
 import {pickingOptions} from './catalog-model';
-import {won} from './mc-text';
+import {cardMinimumSpend, won} from './mc-text';
 import type {Card} from './catalog-types';
 
 type Opt = ReturnType<typeof pickingOptions>[number];
@@ -46,4 +46,19 @@ export function spendShort(card: Pick<Card, 'minimumSpend' | 'benefits'>) {
   const positive = spends.filter(v => v > 0);
   if (positive.length) return `전월 ${won(Math.min(...positive))}${spends.includes(0) ? ' (일부 무실적)' : ''}`;
   return card.minimumSpend == null ? null : card.minimumSpend === 0 ? '무실적' : `전월 ${won(card.minimumSpend)}`;
+}
+
+/** 상세와 비교에서 같은 상품설명서의 첫 실적 구간을 사용한다. */
+export function spendSummary(card: Card) {
+  const terms = card.terms;
+  const spend = cardMinimumSpend(card);
+  const termSpend = terms?.minimumSpend ?? null;
+  // 카드 값보다 혜택별 조건이 실제에 가까움: 혜택에 전월실적이 걸려 있으면 그 최소값을 보여 줌
+  const benefitSpends = (termSpend !== null ? terms!.benefits : card.benefits).map(b => b.minimumSpend).filter((v): v is number => typeof v === 'number');
+  const positive = [...new Set([...(termSpend ? [termSpend] : []), ...benefitSpends.filter(v => v > 0)])].sort((a, b) => a - b);
+  const spendInfo = positive.length
+    ? {main: won(positive[0]) + ' 이상', sub: benefitSpends.includes(0) || termSpend === 0 ? '일부 혜택은 실적 무관' : positive.length > 1 ? '혜택별로 다름' : ''}
+    : termSpend === 0 ? {main: '없음', sub: ''}
+    : {main: spend.value === null ? '–' : spend.value === 0 ? '없음' : won(spend.value) + (spend.varies ? '~' : ' 이상'), sub: ''};
+  return {spend, positive, termSpend, spendInfo};
 }
