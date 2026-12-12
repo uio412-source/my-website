@@ -100,16 +100,15 @@ body { font-family: var(--mc-font); background: var(--mc-bg); color: var(--mc-te
 .site-switch-btn svg { width: 16px; height: 16px; transition: transform .15s; }
 .site-switch-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
 .site-switch-menu {
-  position: absolute; top: calc(100% + 10px); left: -8px; z-index: 40; width: 264px; padding: 6px;
+  position: absolute; top: calc(100% + 10px); left: -8px; z-index: 40; width: min(204px, 94vw); padding: 6px;
   background: var(--mc-bg); border: 1px solid var(--mc-border); border-radius: 14px;
   box-shadow: 0 10px 28px color-mix(in srgb, var(--mc-text) 14%, transparent);
 }
-.site-switch-menu a { display: block; padding: 10px 12px; border-radius: 10px; color: var(--mc-text); text-decoration: none; }
+.site-switch-menu a { display: flex; align-items: center; min-height: 44px; padding: 10px 12px; border-radius: 10px; color: var(--mc-text); text-decoration: none; }
 .site-switch-menu a:hover { background: var(--mc-bg-alt); }
 .site-switch-menu a[aria-current="true"] { background: color-mix(in srgb, var(--mc-primary) 10%, transparent); }
 .site-switch-menu b { display: block; font-weight: 800; font-size: 1rem; }
 .site-switch-menu b span { color: var(--mc-primary); }
-.site-switch-menu small { display: block; margin-top: 2px; color: var(--mc-muted); font-size: .78rem; }
 .theme-btn {
   width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--mc-border); flex: none;
   background: var(--mc-bg); color: var(--mc-text); cursor: pointer;

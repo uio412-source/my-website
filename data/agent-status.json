@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T18:07:08+09:00",
+  "generatedAt": "2026-12-12T18:23:26+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -7,30 +7,33 @@
     "ChatGPT": {
       "noteFile": "data/agent-notes/chatgpt.json",
       "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-      "updatedAt": "2026-12-12T18:07:04+09:00",
+      "updatedAt": "2026-12-12T18:23:23+09:00",
       "lock": {
         "areas": [
-          "paymorevent/components/mine.tsx",
-          "paymorevent/components/claim.tsx",
-          "paymorevent/components/calc.tsx",
-          "paymorevent/components/catalog.tsx",
+          "assets/js/main.js",
+          "assets/css/style.css",
           "paymorevent/components/customer-shell.tsx",
-          "paymorevent/pages/main.tsx",
-          "paymorevent/pages/curation.tsx",
-          "paymorevent/curation",
-          "paymorevent/app/curation.css"
+          "paymorevent/app/mr-cards.css",
+          "paymorevent/app/mc.css",
+          "404.html"
         ],
-        "branch": "ai/chatgpt/cards-curation-1212",
-        "since": "2026-12-12T17:52:57+09:00",
-        "note": "내 혜택 통합·큐레이션 탭, 병합 후 해제"
+        "branch": "ai/chatgpt/mr-sites-menu-1212",
+        "since": "2026-12-12T18:22:13+09:00",
+        "note": "사이트 전환 순서 변경·설명 제거, 병합 후 해제"
       },
       "lastMergedPR": {
-        "number": 917,
-        "title": "Cards 카드사 이벤트 목록에 기간·요약을 표시하고 카드사로 연결",
-        "mergedAt": "2026-12-12T08:47:42Z",
-        "mergedAtKST": "2026-12-12 17:47"
+        "number": 918,
+        "title": "Cards 내 혜택에 받을 혜택을 통합하고 큐레이션 탭 추가",
+        "mergedAt": "2026-12-12T09:07:46Z",
+        "mergedAtKST": "2026-12-12 18:07"
       },
       "runs": [
+        {
+          "at": "2026-12-12T18:23:23+09:00",
+          "kind": "sites-ui",
+          "summary": "Mr. 사이트 메뉴를 Cards & Pay → Stocks → Hotels → Travel로 통일하고 보조 문구 제거. Cards 하단과 404 서비스 목록도 정리. Cards 빌드·테스트 76개·공통 JS 구문 검사 및 12개 화면에서 모바일 360px/PC 1190px 메뉴 순서, 링크, 가로 넘침 검사 통과. 미해결 실패 없음.",
+          "queueKeys": []
+        },
         {
           "at": "2026-12-12T18:07:04+09:00",
           "kind": "cards-ui",
@@ -1688,22 +1691,19 @@
     {
       "agent": "ChatGPT",
       "areas": [
-        "paymorevent/components/mine.tsx",
-        "paymorevent/components/claim.tsx",
-        "paymorevent/components/calc.tsx",
-        "paymorevent/components/catalog.tsx",
+        "assets/js/main.js",
+        "assets/css/style.css",
         "paymorevent/components/customer-shell.tsx",
-        "paymorevent/pages/main.tsx",
-        "paymorevent/pages/curation.tsx",
-        "paymorevent/curation",
-        "paymorevent/app/curation.css"
+        "paymorevent/app/mr-cards.css",
+        "paymorevent/app/mc.css",
+        "404.html"
       ],
-      "branch": "ai/chatgpt/cards-curation-1212",
+      "branch": "ai/chatgpt/mr-sites-menu-1212",
       "pr": null,
-      "since": "2026-12-12 17:52",
-      "sinceRaw": "2026-12-12T17:52:57+09:00",
-      "ageHours": 0.2,
-      "note": "내 혜택 통합·큐레이션 탭, 병합 후 해제"
+      "since": "2026-12-12 18:22",
+      "sinceRaw": "2026-12-12T18:22:13+09:00",
+      "ageHours": 0.0,
+      "note": "사이트 전환 순서 변경·설명 제거, 병합 후 해제"
     },
     {
       "agent": "Grok",
@@ -1717,7 +1717,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 226.6,
+      "ageHours": 226.9,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -1824,6 +1824,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 918,
+      "title": "Cards 내 혜택에 받을 혜택을 통합하고 큐레이션 탭 추가",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/cards-curation-1212",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T09:07:46Z",
+      "mergedAtKST": "2026-12-12 18:07",
+      "createdAt": "2026-12-12T09:07:29Z",
+      "createdAtKST": "2026-12-12 18:07",
+      "area": "32파일 · paymorevent/ 28 · data/ 2 · docs/ 1 외 1곳",
+      "files": 32,
+      "url": "https://github.com/uio412-source/my-website/pull/918"
+    },
     {
       "number": 917,
       "title": "Cards 카드사 이벤트 목록에 기간·요약을 표시하고 카드사로 연결",
@@ -2369,20 +2383,6 @@
       "area": "4파일 · docs/ 1 · paymorevent/ 1 · tools/data 1 외 1곳",
       "files": 4,
       "url": "https://github.com/uio412-source/my-website/pull/879"
-    },
-    {
-      "number": 878,
-      "title": "fix(cards): 피킹률 정정 묶음 5 — 자동납부 정액 요율 계산 + 원문 대조 4장",
-      "agent": "기타",
-      "branch": "claude/picking-batch5",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T05:16:59Z",
-      "mergedAtKST": "2026-12-11 14:16",
-      "createdAt": "2026-12-11T05:11:13Z",
-      "createdAtKST": "2026-12-11 14:11",
-      "area": "6파일 · paymorevent/ 2 · tools/data 2 · docs/ 1 외 1곳",
-      "files": 6,
-      "url": "https://github.com/uio412-source/my-website/pull/878"
     }
   ],
   "queue": {

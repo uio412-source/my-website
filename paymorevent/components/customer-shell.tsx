@@ -42,10 +42,10 @@ function useNav({current, onNav}: NavProps) {
 
 // Mr. 사이트 전환 (Stocks·Hotels·Travel은 assets/js/main.js에서 같은 메뉴를 만듦)
 const SITES = [
-  {id: 'stocks', name: 'Stocks', desc: '마켓뷰 · 관심종목 & 뉴스 · 분배금 · 자동매매', href: () => sitePath('../ungjup.html')},
-  {id: 'cards', name: 'Cards & Pay', desc: '카드상품 · 이벤트 · 내 혜택', href: () => sitePath()},
-  {id: 'hotels', name: 'Hotels', desc: '호텔 지도 · 등급표 · 이벤트 · 발레파킹', href: () => sitePath('../hotels/')},
-  {id: 'travel', name: 'Travel', desc: '여행지 · 여행준비 · 카드 혜택', href: () => sitePath('../travel/')},
+  {id: 'cards', name: 'Cards & Pay', href: () => sitePath()},
+  {id: 'stocks', name: 'Stocks', href: () => sitePath('../ungjup.html')},
+  {id: 'hotels', name: 'Hotels', href: () => sitePath('../hotels/')},
+  {id: 'travel', name: 'Travel', href: () => sitePath('../travel/')},
 ] as const;
 
 function SiteSwitch() {
@@ -67,7 +67,7 @@ function SiteSwitch() {
     </button>
     {open && <div className="site-switch-menu">
       {SITES.map(site => <a key={site.id} href={site.href()} aria-current={site.id === 'cards' ? 'true' : undefined}>
-        <b>{site.id === 'cards' ? 'Mr.' : 'Mr. '}<span>{site.name}</span></b><small>{site.desc}</small>
+        <b>{site.id === 'cards' ? 'Mr.' : 'Mr. '}<span>{site.name}</span></b>
       </a>)}
     </div>}
   </div>;
@@ -125,22 +125,13 @@ export function SiteHeader(props: NavProps = {}) {
   </>;
 }
 
-// 바닥글 '전체 메뉴'에 붙는 한 줄 설명 (상단에서 뺀 메뉴는 여기서 찾을 수 있게)
-const MENU_HINT: Record<string, string> = {cashback: '발급 지원금 비교'};
-
-// 같은 사이트 안의 다른 서비스 — 머리글 사이트 전환 메뉴와 같은 순서·이름
-const FAMILY_SITES = [
-  {id: 'stocks', name: 'Mr. Stocks', desc: '마켓뷰 · 분배금', href: () => sitePath('../ungjup.html')},
-  {id: 'hotels', name: 'Mr. Hotels', desc: '호텔 지도 · 등급표', href: () => sitePath('../hotels/')},
-  {id: 'travel', name: 'Mr. Travel', desc: '여행지 · 여행준비', href: () => sitePath('../travel/')},
-] as const;
+const FAMILY_SITES = SITES.filter(site => site.id !== 'cards');
 
 export function SiteFooter({current, onNav}: {current?: string; onNav?: (id: string) => void} = {}) {
   return <footer className="pm-footer">
     <div className="pm-footer-top">
       <div className="pm-footer-about">
         <a href={sitePath()} className="pm-footer-brand">Mr.<span>Cards &amp; Pay</span></a>
-        <p>카드 상품과 이벤트를 한곳에서.</p>
       </div>
       <nav className="pm-footer-nav" aria-labelledby="pm-footer-menu">
         <h2 id="pm-footer-menu" className="mc-sr">전체 메뉴</h2>
@@ -157,7 +148,7 @@ export function SiteFooter({current, onNav}: {current?: string; onNav?: (id: str
                   // 바닥글에서 옮겨 간 초점이 화면 맨 아래에 남지 않게 본문으로
                   document.getElementById('main-content')?.focus({preventScroll: true});
                 }) : undefined}>
-                {label}{MENU_HINT[id] && <>{' '}<small>{MENU_HINT[id]}</small></>}
+                {label}
               </a>
             </li>)}
           </ul>
@@ -166,7 +157,7 @@ export function SiteFooter({current, onNav}: {current?: string; onNav?: (id: str
           <h3>다른 Mr. 서비스</h3>
           <ul>
             {FAMILY_SITES.map(site => <li key={site.id}>
-              <a href={site.href()}>{site.name}{' '}<small>{site.desc}</small></a>
+              <a href={site.href()}>Mr. {site.name}</a>
             </li>)}
           </ul>
         </div>
