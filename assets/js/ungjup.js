@@ -6,7 +6,7 @@
 
   // 새로고침 버튼(main.js)을 누른 뒤에는 캐시를 건너뛰고 받음
   const getData = (file) => window.MS.getJSON(DATA + file + "?schema=2");
-  const state = { assets: [], cache: {}, cur: null, range: 3, log: false, view: null, crashBase: "trough" };
+  const state = { assets: [], cache: {}, cur: null, range: 1, interval: "d", log: false, view: null, crashBase: "trough" };
 
   const ZONE_LABEL = ["평상시", "관심 (옅은 음영)", "줍줍 구간 (진한 음영)"];
   const ZONE_SHORT = ["평상시", "관심", "줍줍"];
@@ -56,6 +56,7 @@
   // ---------- 자산 카드 ----------
   function renderCards() {
     const box = $("uj-carousel");
+    if (!box) return;
     box.innerHTML = "";
     state.assets.forEach((a) => {
       const L = a.last;
@@ -106,6 +107,7 @@
       c.setAttribute("aria-selected", on);
       if (on && scrollCard) {
         const box = $("uj-carousel");
+    if (!box) return;
         // 카드로 자동 이동할 때는 스크롤로 종목을 다시 선택하지 않는다.
         delete box.dataset.userScroll;
         box.scrollTo({ left: c.offsetLeft - box.offsetLeft - 2, behavior: "smooth" });
@@ -374,6 +376,7 @@
     });
   }
   seg("uj-range", "range", Number);
+  seg("uj-interval", "interval", String);
 
   function renderLegend() {
     $("uj-legend").innerHTML = `
@@ -405,12 +408,43 @@
     return out;
   }
 
+  function resampleRows(R, interval) {
+    if (!R || !R.d || !R.d.length || interval === "d") return R;
+    const keys = Object.keys(R).filter((k) => Array.isArray(R[k]));
+    const out = {};
+    keys.forEach((k) => { out[k] = []; });
+    let curKey = "";
+    for (let i = 0; i < R.d.length; i++) {
+      const ds = R.d[i];
+      let bKey;
+      if (interval === "m") {
+        bKey = ds.slice(0, 7);
+      } else {
+        const dt = new Date(ds + "T00:00:00Z");
+        const diff = (dt.getUTCDay() + 6) % 7;
+        dt.setUTCDate(dt.getUTCDate() - diff);
+        bKey = dt.toISOString().slice(0, 10);
+      }
+      if (bKey !== curKey) {
+        curKey = bKey;
+        keys.forEach((k) => { out[k].push(R[k][i]); });
+      } else {
+        const last = out.d.length - 1;
+        keys.forEach((k) => {
+          if (k === "z") out[k][last] = Math.max(out[k][last] || 0, R[k][i] || 0);
+          else out[k][last] = R[k][i];
+        });
+      }
+    }
+    return out;
+  }
+
   function draw() {
     if (!wrap || !canvas || !overlay) return;
     const pack = state.cache[state.cur];
     if (!pack) return;
     renderLegend();
-    const R = pack.rows, n = R.d.length;
+    const R = resampleRows(pack.rows, state.interval), n = R.d.length;
     let start = 0;
     if (state.range > 0) {
       const last = new Date(R.d[n - 1]);
@@ -590,7 +624,7 @@
     ctx.textAlign = "left"; ctx.textBaseline = "bottom";
     ctx.fillText("줍줍LV", x0 + 2, ly0 - 4);
 
-    state.view = { start, n, xAt, x0, x1, yP, yL, padT, ly0, lowerH, topH, W, H, dpr };
+    state.view = { R, start, n, xAt, x0, x1, yP, yL, padT, ly0, lowerH, topH, W, H, dpr };
     overlay.getContext("2d").clearRect(0, 0, overlay.width, overlay.height);
     tip.hidden = true;
   }
@@ -599,7 +633,7 @@
   function hover(clientX) {
     const v = state.view, pack = state.cache[state.cur];
     if (!v || !pack) return;
-    const R = pack.rows, u = pack.meta.unit;
+    const R = v.R || pack.rows, u = pack.meta.unit;
     const rect = wrap.getBoundingClientRect();
     const x = clientX - rect.left;
     if (x < v.x0 || x > v.x1) { leave(); return; }
@@ -643,7 +677,7 @@
   window.addEventListener("resize", () => { clearTimeout(sw); sw = setTimeout(() => { if (state.cur && state.cache[state.cur]) { renderSpectrum(); renderCrash(); } }, 120); });
 
   // 키보드: 좌우 화살표로 자산 이동
-  $("uj-carousel").addEventListener("keydown", (e) => {
+  if ($("uj-carousel")) $("uj-carousel").addEventListener("keydown", (e) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
     e.preventDefault();
     step(e.key === "ArrowRight" ? 1 : -1);
@@ -663,10 +697,10 @@
     state.cache = {};
     renderCards();
     await select(id, scrollCard);
-    $("uj-error").hidden = true;
+    if ($("uj-error")) $("uj-error").hidden = true;
   }
 
-  loadAssets(true).catch(() => { $("uj-error").hidden = false; });
+  loadAssets(true).catch(() => { if ($("uj-error")) $("uj-error").hidden = false; });
 
   // 오른쪽 아래 새로고침 버튼: 지수 목록과 지금 보는 지수 데이터를 최신 파일로 다시 그림
   window.addEventListener("datarefresh", (e) => e.detail.tasks.push(loadAssets(false)));
