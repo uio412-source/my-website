@@ -352,7 +352,7 @@ body.stocks-onepage .uj-updated { margin: -4px 0 8px; font-size: .72rem; }
 body.stocks-onepage .uj-panel { padding: 14px 16px; }
 body.stocks-onepage .uj-controls { justify-content: space-between; margin-bottom: 6px; gap: 6px 12px; }
 body.stocks-onepage .uj-legend { margin: 0; }
-body.stocks-onepage .uj-chart { height: clamp(280px, calc(100svh - 320px), 470px); }
+body.stocks-onepage .uj-chart { height: clamp(280px, calc(100svh - 415px), 470px); }
 
 .insights-main { padding: 20px 0 64px; }
 .insights-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2px 14px; margin-bottom: 14px; }
