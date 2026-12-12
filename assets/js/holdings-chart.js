@@ -19,13 +19,13 @@
   };
 
   const state = {
-    on: false, items: [], avail: new Map(), cur: null, range: 1,
+    on: false, items: [], avail: new Map(), cur: null, range: 1, interval: "d",
     pack: null, cache: new Map(), view: null, loading: 0,
   };
 
   const store = () => { try { return JSON.parse(localStorage.getItem(SET_KEY)) || {}; } catch (e) { return {}; } };
   const saveStore = () => {
-    try { localStorage.setItem(SET_KEY, JSON.stringify({ on: state.on, symbol: state.cur, range: state.range })); } catch (e) {}
+    try { localStorage.setItem(SET_KEY, JSON.stringify({ on: state.on, symbol: state.cur, range: state.range, interval: state.interval })); } catch (e) {}
   };
 
   // ---------- 종목 목록 (관심종목 화면과 같은 저장값을 읽어 같은 순서로) ----------
@@ -142,6 +142,36 @@
     return i;
   }
 
+  function resampleRows(R, interval) {
+    if (interval === "d" || !R || !R.d || !R.d.length) return R;
+    const keys = Object.keys(R), out = {};
+    for (const k of keys) out[k] = [];
+    let cur = null;
+    for (let i = 0; i < R.d.length; i++) {
+      const ds = R.d[i];
+      let b;
+      if (interval === "m") b = ds.slice(0, 7);
+      else {
+        const dt = new Date(ds + "T00:00:00Z");
+        dt.setUTCDate(dt.getUTCDate() - ((dt.getUTCDay() + 6) % 7));
+        b = dt.toISOString().slice(0, 10);
+      }
+      if (b === cur) {
+        const j = out.d.length - 1;
+        for (const k of keys) {
+          if (k === "z") {
+            const a = out.z[j], v = R.z[i];
+            out.z[j] = v == null ? a : a == null ? v : Math.max(a, v);
+          } else out[k][j] = R[k][i];
+        }
+      } else {
+        cur = b;
+        for (const k of keys) out[k].push(R[k][i]);
+      }
+    }
+    return out;
+  }
+
   function draw() {
     const pack = state.pack;
     const empty = $("cm-empty");
@@ -154,7 +184,7 @@
       empty.textContent = "이 종목은 차트 데이터를 준비 중이에요.";
       return;
     }
-    const R = pack.rows, n = R.d.length;
+    const R = resampleRows(pack.rows, state.interval), n = R.d.length;
     const W = plot.clientWidth, H = plot.clientHeight;
     if (!W || !H) return;
     const dpr = window.devicePixelRatio || 1;
@@ -345,7 +375,7 @@
       ctx.beginPath(); ctx.arc(xAt(n - 1), yL(lastLv), 2.8, 0, Math.PI * 2); ctx.fill();
     }
 
-    state.view = { start, n, xAt, x0, x1, yP, yL, padT, pH, ly0, lvH, W, H, dpr };
+    state.view = { R, start, n, xAt, x0, x1, yP, yL, padT, pH, ly0, lvH, W, H, dpr };
     overlay.getContext("2d").clearRect(0, 0, overlay.width, overlay.height);
     renderScaleButtons();
   }
@@ -357,9 +387,9 @@
     $("cm-range").querySelectorAll("button").forEach((b) => {
       const r = Number(b.dataset.range);
       b.classList.toggle("on", r === state.range);
-      b.disabled = days > 0 && days < r * 365 * 0.8;
+      b.disabled = r > 0 && days > 0 && days < r * 365 * 0.8;
     });
-  }
+  }$("cm-interval")?.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.interval === state.interval));
 
   // 십자선: 손가락·마우스 위치의 값을 머리 두째 줄에 보여 준다
   function scrub(clientX) {
@@ -369,7 +399,7 @@
     const x = clientX - rect.left;
     if (x < v.x0 - 6 || x > v.x1 + 6) return clearScrub();
     const i = Math.max(v.start, Math.min(v.n - 1, Math.round(v.start + ((x - v.x0) / (v.x1 - v.x0)) * (v.n - 1 - v.start))));
-    const cx = v.xAt(i), R = pack.rows;
+    const cx = v.xAt(i), R = v.R || pack.rows;
     const o = overlay.getContext("2d");
     o.setTransform(v.dpr, 0, 0, v.dpr, 0, 0);
     o.clearRect(0, 0, v.W, v.H);
@@ -476,7 +506,8 @@
   function init() {
     if (!$("cm")) return;
     const saved = store();
-    state.range = [0.5, 1, 3].includes(saved.range) ? saved.range : 1;
+    state.range = [0.25, 0.5, 1, 5, 0].includes(saved.range) ? saved.range : 1;
+    state.interval = ["d", "w", "m"].includes(saved.interval) ? saved.interval : "d";
 
     $("cm-toggle").addEventListener("click", () => {
       setOn(!state.on);
@@ -497,6 +528,13 @@
       const b = e.target.closest("button");
       if (!b || b.disabled) return;
       state.range = Number(b.dataset.range);
+      saveStore();
+      draw();
+    });
+    $("cm-interval")?.addEventListener("click", (e) => {
+      const b = e.target.closest("button");
+      if (!b || b.disabled) return;
+      state.interval = b.dataset.interval;
       saveStore();
       draw();
     });
