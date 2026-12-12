@@ -43,7 +43,7 @@ function useNav({current, onNav}: NavProps) {
 // Mr. 사이트 전환 (Stocks·Savings·Hotels·Travel은 assets/js/main.js에서 같은 메뉴를 만듦)
 const SITES = [
   {id: 'cards', name: 'Cards & Pay', href: () => sitePath(), desc: '카드상품 · 이벤트 · 내 혜택'},
-  {id: 'stocks', name: 'Stocks', href: () => sitePath('../ungjup.html', desc: '마켓뷰 · 인사이트 · 관심종목 & 뉴스')},
+  {id: 'stocks', name: 'Stocks', href: () => sitePath('../ungjup.html)', desc: '인사이트 · 마켓뷰 · 관심종목 & 뉴스'},
   {id: 'savings', name: 'Savings', href: () => sitePath('../savings/'), desc: '예금 · 적금 · 파킹 · Earn'},
   {id: 'hotels', name: 'Hotels', href: () => sitePath('../hotels/'), desc: '호텔 지도 · 등급표 · 이벤트 · 발레파킹'},
   {id: 'travel', name: 'Travel', href: () => sitePath('../travel/'), desc: '여행지 · 여행준비 · 카드 혜택'},
