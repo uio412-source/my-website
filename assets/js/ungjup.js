@@ -134,6 +134,7 @@
   // 1) 그라데이션 막대 위에 지수 핀을 꽂아 현재 위치를 한눈에
   function renderSpectrum() {
     const box = $("ref-spec");
+    if (!box) return;
     const list = state.assets.filter((a) => a.last.lv != null).sort((a, b) => a.last.lv - b.last.lv);
     box.innerHTML = `
       <div class="spec-pins"></div>
@@ -175,6 +176,7 @@
 
   // 2) 선택한 지수의 구간별 1년 뒤 성과 카드
   function renderRef() {
+    if (!$("ref-spec") && !$("ref-bands") && !$("crash")) return;
     const { meta } = state.cache[state.cur];
     $("ref-asset").textContent = meta.name;
     const now = meta.last.lv;
@@ -267,7 +269,8 @@
     const pack = state.cache[state.cur];
     if (!pack) return;
     const { meta } = pack;
-    const box = $("crash");
+    const box = $("crash")
+    if (!box) return;;
     const st = pack.crash || (pack.crash = crashStats(pack.rows));
     const fromEvent = state.crashBase === "event";
     const key = fromEvent ? "event_f" : "trough_f";
@@ -350,7 +353,7 @@
     $("crash-note").textContent = notes.join(" ");
   }
 
-  $("crash-base").addEventListener("click", (e) => {
+  if ($("crash-base"))  $("crash-base").addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (!b) return;
     $("crash-base").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
@@ -359,8 +362,10 @@
   });
 
   // ---------- 컨트롤 ----------
-  function seg(id, key, parse) {
-    $(id).addEventListener("click", (e) => {
+  function seg(id, key, parse{)
+    const el = $(id);
+    if (!el) return;
+    el    .addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
       $(id).querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
@@ -401,6 +406,7 @@
   }
 
   function draw() {
+    if (!wrap || !canvas || !overlay) return;
     const pack = state.cache[state.cur];
     if (!pack) return;
     renderLegend();
@@ -624,12 +630,14 @@
     const v = state.view;
     if (v) overlay.getContext("2d").clearRect(0, 0, overlay.width, overlay.height);
   }
+  if (wrap) {
   wrap.addEventListener("pointermove", (e) => hover(e.clientX));
   wrap.addEventListener("pointerdown", (e) => hover(e.clientX));
   wrap.addEventListener("pointerleave", leave);
 
   let rt;
   new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(draw, 80); }).observe(wrap);
+  }
   window.addEventListener("themechange", () => { renderCards(); if (state.cur) select(state.cur, false); });
   let sw;
   window.addEventListener("resize", () => { clearTimeout(sw); sw = setTimeout(() => { if (state.cur && state.cache[state.cur]) { renderSpectrum(); renderCrash(); } }, 120); });
