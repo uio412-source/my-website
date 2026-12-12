@@ -1,11 +1,13 @@
 // 내 카드 이벤트 모아보기(#mine): 가진 카드를 등록하면(브라우저에만 저장) 카드별로 지금 받을 수 있는 카드사 이벤트를 묶어 보여 줌
 // 카드마다 +/− 로 접고 펼침. 대상 판정은 lib/my-benefits.ts (대상 카드로 적힌 것 먼저, 나머지는 같은 카드사 이벤트 중 내 카드가 빠지지 않는 것)
-import {useDeferredValue, useEffect, useMemo, useState, type ComponentType} from 'react';
-import {Bus, CircleCheck, Coffee, Coins, Gift, Minus, Percent, Plane, Plus, Receipt, ShoppingBag, Ticket, Trash2} from 'lucide-react';
+import {useDeferredValue, useEffect, useMemo, useState} from 'react';
+import {CircleCheck, Gift, Minus, Plus, Ticket, Trash2} from 'lucide-react';
 import type {Card, Offer} from '@/lib/catalog-types';
 import {CardArt, Empty, SearchBox, cardImage} from '@/components/mc-ui';
 import {cardFamilyKey, eventPath, groupCards, issuerGroup} from '@/lib/catalog-model';
-import {viewOf, type Field} from '@/lib/event-view';
+import {ClaimView} from './claim';
+import {FIELD_ICON, nameOf} from './mine-labels';
+import {viewOf} from '@/lib/event-view';
 import {myEvents} from '@/lib/my-benefits';
 import {MINE_KEY, MINE_MAX, toggleMine, useStoredIds} from '@/lib/my-cards';
 import {cardPath} from '@/lib/card-presentation';
@@ -15,12 +17,6 @@ import {dday, koReading, searchScore, today, typeLabel} from '@/lib/mc-text';
 const PAGE = 6;          // 카드마다 처음 보여 줄 이벤트 수
 const RESULTS = 12;      // 카드 찾기 결과 수
 const OPEN_KEY = 'mrcards.mine.open';
-export const nameOf = (c: Card) => c.familyName ?? c.name;
-export const FIELD_ICON: Record<Field, ComponentType<{'aria-hidden'?: boolean}>> = {
-  '쇼핑': ShoppingBag, '해외·여행': Plane, '외식·카페': Coffee, '생활·납부': Receipt, '교통·차': Bus,
-  '문화·레저': Ticket, '페이·포인트': Coins, '무이자 할부': Percent, '기타': Gift,
-};
-
 /** 카드 상세 머리의 '+ 내 카드' 버튼. 같은 상품의 다른 변형이 이미 등록돼 있으면 등록된 것으로 봄 */
 export function MineToggle({id, family}: {id: string; family: string[]}) {
   const ids = useStoredIds(MINE_KEY);
@@ -40,7 +36,8 @@ export function MineToggle({id, family}: {id: string; family: string[]}) {
 const readOpen = (): string[] | null => { try { const v = JSON.parse(localStorage.getItem(OPEN_KEY) ?? 'null'); return Array.isArray(v) ? v : null; } catch { return null; } };
 const writeOpen = (ids: string[]) => { try { localStorage.setItem(OPEN_KEY, JSON.stringify(ids)); } catch { /* 이번 화면에서만 */ } };
 
-export function MineView({cards, events, ready}: {cards: Card[]; events: Offer[]; ready: boolean}) {
+export function MineView({cards, events, eventsLoading, ready}: {cards: Card[]; events: Offer[]; eventsLoading: boolean; ready: boolean}) {
+  const [view, setView] = useState<'claim' | 'cards'>('claim');
   const ids = useStoredIds(MINE_KEY);
   const byId = useMemo(() => new Map(cards.map(c => [c.id, c])), [cards]);
   const key = ids.join('|');
@@ -49,26 +46,34 @@ export function MineView({cards, events, ready}: {cards: Card[]; events: Offer[]
   const toggle = (id: string) => setOpen(o => { const n = o.includes(id) ? o.filter(x => x !== id) : [...o, id]; writeOpen(n); return n; });
 
   // 카드별 이벤트: 대상 카드로 적힌 것 먼저, 그다음 마감 임박순
+  const matches = useMemo(() => myEvents(mine, cards, events), [mine, cards, events]);
   const groups = useMemo(() => {
-    const matches = myEvents(mine, cards, events);
+    if (view !== 'cards') return [];
     return mine.map(c => {
       const list = matches.filter(m => m.sure.includes(c) || m.maybe.includes(c))
         .map(m => ({o: m.o, sure: m.sure.includes(c)}))
         .sort((a, b) => Number(b.sure) - Number(a.sure) || (a.o.endsAt ?? '9').localeCompare(b.o.endsAt ?? '9'));
       return {c, list};
     });
-  }, [mine, cards, events]);
+  }, [mine, matches, view]);
 
   const added = (id: string) => setOpen(o => { const n = [...new Set([...o, id])]; writeOpen(n); return n; });
 
   if (!ready && ids.length && !mine.length) return <Empty title="내 카드를 불러오고 있어요…"/>;
   return <>
+    <div className="cl-tabs" role="group" aria-label="내 혜택 보기">
+      <button type="button" aria-pressed={view === 'claim'} onClick={() => setView('claim')}><Gift aria-hidden/>받을 혜택</button>
+      <button type="button" aria-pressed={view === 'cards'} onClick={() => setView('cards')}><Ticket aria-hidden/>카드별 이벤트</button>
+    </div>
     {!mine.length && <div className="my-intro">
       <div className="my-intro-art" aria-hidden="true"><span/><span/><span/></div>
-      <p>가진 카드를 등록하면<br/><b>받을 수 있는 이벤트를 카드별로</b> 모아 드려요</p>
+      <p>내 카드를 등록하고<br/><b>{view === 'claim' ? '지금 받을 혜택을' : '카드별 이벤트를'}</b> 확인하세요</p>
     </div>}
     <AddCard cards={cards} mine={mine} ready={ready} onAdd={added}/>
-    {groups.map(({c, list}) => <CardGroup key={c.id} card={c} list={list} open={open.includes(c.id)} onToggle={() => toggle(c.id)}/>)}
+    {mine.length > 0 && (view === 'claim'
+      ? <ClaimView mine={mine} matches={matches} eventsLoading={eventsLoading}/>
+      : eventsLoading ? <Empty title="이벤트를 불러오고 있어요…"/>
+      : groups.map(({c, list}) => <CardGroup key={c.id} card={c} list={list} open={open.includes(c.id)} onToggle={() => toggle(c.id)}/>))}
     {mine.length > 0 && <p className="mc-note my-foot">등록한 카드는 이 브라우저에만 저장돼요.</p>}
   </>;
 }

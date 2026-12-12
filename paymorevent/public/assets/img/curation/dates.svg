@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+<defs>
+ <pattern id="dots" width="69" height="61" x="152" y="251" patternUnits="userSpaceOnUse"><circle cx="34" cy="30" r="13" fill="#124b42"/></pattern>
+ <g id="ring"><circle cx="0" cy="0" r="22" fill="#143831"/><rect x="-12" y="-80" width="24" height="88" rx="12" fill="#134840"/><rect x="-8" y="-86" width="24" height="88" rx="12" fill="#ffdf66"/></g>
+</defs>
+<rect width="640" height="640" fill="#9ce3c0"/>
+<g transform="rotate(-10 320 320)">
+ <rect x="122" y="169" width="436" height="390" rx="32" fill="#54b396"/>
+ <rect x="102" y="140" width="436" height="390" rx="32" fill="#10483d"/>
+ <rect x="102" y="130" width="436" height="385" rx="32" fill="#9fc6ac"/>
+ <rect x="102" y="120" width="436" height="381" rx="32" fill="#ffffe9"/>
+ <path d="M102 236V152q0-32 32-32h372q32 0 32 32v84" fill="#008762"/>
+ <use href="#ring" x="186" y="165"/><use href="#ring" x="320" y="165"/><use href="#ring" x="454" y="165"/>
+ <rect x="152" y="251" width="345" height="242" fill="url(#dots)"/>
+ <circle cx="393" cy="342" r="49" fill="#ff5e38"/>
+ <path d="m371 340 16 18 31-32" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="13"/>
+ <path d="M168 409q160-20 215 0" fill="none" stroke="#ff6234" stroke-width="14" stroke-linecap="round"/>
+</g></svg>

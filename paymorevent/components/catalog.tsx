@@ -40,8 +40,8 @@ const SECTIONS: Record<Tab, {title: string; sub: string}> = {
   cards: {title: '카드상품 검색', sub: ''},
   cashback: {title: '발급이벤트', sub: '네이버페이 · 카카오페이 · 아정당 · 뽐뿌 발급 지원금'},
   events: {title: '카드사 이벤트', sub: ''},
-  mine: {title: '내 카드 이벤트 모아보기', sub: ''},
-  calc: {title: '카드 계산기', sub: '받을 혜택 · 결제할 카드 · 월 조합'},
+  mine: {title: '내 혜택', sub: ''},
+  calc: {title: '카드 계산기', sub: ''},
 };
 const THEMES = ['무실적', 'K패스', '통신', '해외', '마일리지', '라운지', '마티나골드', '호텔 등급', '호텔 발레', '상품권 가능', '관리비', '국세', '지방세'] as const;
 /** 이 필터들은 '왜 해당되는지'를 카드 줄에 한 줄로 보여 줌 (예: "혜택 O · 기본 1% 적립") */
@@ -103,7 +103,7 @@ export default function Catalog({initialCards, initialEvents, eventsLoading = fa
       {tab === 'cards' && <CardsView cards={cards} events={events} onOpenCashback={() => go('cashback')}/>}
       {tab !== 'cards' && (eventsLoading && (tab === 'cashback' || tab === 'events')
         ? <Empty title="이벤트를 불러오고 있어요…"/>
-        : tab === 'cashback' ? <CashbackView events={events}/> : tab === 'mine' ? <MineView cards={cards} events={events} ready={fullCards}/> : tab === 'calc' ? <CalcView cards={cards} events={events} eventsLoading={eventsLoading} ready={fullCards}/> : <EventsView events={events} cards={cards}/>)}
+        : tab === 'cashback' ? <CashbackView events={events}/> : tab === 'mine' ? <MineView cards={cards} events={events} eventsLoading={eventsLoading} ready={fullCards}/> : tab === 'calc' ? <CalcView cards={cards} ready={fullCards}/> : <EventsView events={events} cards={cards}/>)}
     </main>
     <SiteFooter current={tab} onNav={id => go(id as Tab)}/>
   </div>;

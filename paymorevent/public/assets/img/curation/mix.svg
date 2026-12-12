@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+<defs><g id="coin"><circle r="57" fill="#b88228"/><circle cy="-6" r="57" fill="#ffdc5b"/><circle cy="-6" r="45" fill="none" stroke="#efaa35" stroke-width="4"/><path d="M0-42Q3-8 33-7Q3-4 0 30Q-3-4-33-7Q-3-8 0-42" fill="#fff5bf"/></g></defs>
+<rect width="640" height="640" fill="#cab5ff"/>
+<g transform="rotate(-9 320 320)">
+ <path d="M96 243q0-28 30-33l341-41q34-5 34 31v254H96Z" fill="#321670"/>
+ <g transform="rotate(22 330 300)"><rect x="218" y="146" width="320" height="211" rx="19" fill="#fc6332"/><path d="M218 187h320v44H218z" fill="#242041"/></g>
+ <g transform="rotate(-11 282 326)"><rect x="151" y="213" width="335" height="209" rx="18" fill="#a5f5d3"/><rect x="184" y="254" width="51" height="36" rx="8" fill="#fff9d6"/></g>
+ <rect x="96" y="297" width="432" height="235" rx="32" fill="#251454"/>
+ <rect x="96" y="284" width="432" height="235" rx="32" fill="#6137c8"/>
+ <rect x="110" y="298" width="404" height="206" rx="23" fill="none" stroke="#ae91ff" stroke-dasharray="10 8" stroke-width="3"/>
+ <path d="M549 361H440a47 47 0 0 0 0 94h109Z" fill="#392088"/><circle cx="444" cy="408" r="22" fill="#ffdd53"/>
+</g>
+<use href="#coin" transform="translate(160 135) rotate(-26) scale(.95)"/><use href="#coin" transform="translate(287 75) rotate(25) scale(.56)"/><use href="#coin" transform="translate(502 525) rotate(30) scale(1.17)"/>
+</svg>

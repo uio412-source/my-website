@@ -306,7 +306,7 @@ a.mc-ad-copy:hover { color: var(--mc-primary); }
   .su input, .su select { font-size: 16px; }
 }
 
-/* ---------- 계산기 '받을 혜택' 탭 (components/claim.tsx) ---------- */
+/* ---------- 내 혜택 '받을 혜택' 탭 (components/claim.tsx) ---------- */
 .cm { grid-column: 1 / -1; min-width: 0; }
 .cm-lead { margin: 0 0 10px; font-size: .92rem; color: var(--mc-muted); }
 .cm-lead b { color: var(--mc-text); }

@@ -1,4 +1,5 @@
 // Limit the RSC build graph to icons used by this application.
+export {default as BookOpen} from "lucide-react/dist/esm/icons/book-open.mjs";
 export {default as ArrowDownIcon} from "lucide-react/dist/esm/icons/arrow-down.mjs";
 export {default as ArrowLeft} from "lucide-react/dist/esm/icons/arrow-left.mjs";
 export {default as ArrowRight} from "lucide-react/dist/esm/icons/arrow-right.mjs";

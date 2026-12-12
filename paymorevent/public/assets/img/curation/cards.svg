@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+<defs>
+ <linearGradient id="bg" x2=".9" y2="1"><stop stop-color="#326aff"/><stop offset="1" stop-color="#2338ce"/></linearGradient>
+ <linearGradient id="face" x2=".8" y2="1"><stop stop-color="#f9ffaf"/><stop offset="1" stop-color="#c3fa49"/></linearGradient>
+ <g id="chip"><rect width="64" height="48" rx="10" fill="#fff2ce"/><path d="M0 13h18l9-13M0 35h18l9 13M18 13v22M64 13H42l-8-13M64 35H42l-8 13M42 13v22M0 24h18" stroke="#a29157" fill="none" stroke-width="2"/></g>
+ <path id="star" d="M0-100Q5-7 90 0Q5 7 0 100Q-5 7-90 0Q-5-7 0-100" />
+</defs>
+<path fill="url(#bg)" d="M0 0h640v640H0z"/>
+<g transform="rotate(-32 310 370)">
+ <rect x="120" y="115" width="402" height="254" rx="26" fill="#151859"/>
+ <rect x="120" y="108" width="402" height="254" rx="26" fill="#83baff"/>
+ <path d="M120 149h402v53H120z" fill="#11133b"/>
+</g>
+<g transform="rotate(-15 311 340)">
+ <rect x="116" y="198" width="402" height="254" rx="26" fill="#161c55"/>
+ <rect x="116" y="190" width="402" height="254" rx="26" fill="#ff8066"/>
+ <use href="#chip" x="147" y="264"/>
+ <g fill="#fff3e3"><circle cx="438" cy="232" r="19"/><circle cx="462" cy="232" r="19" opacity=".6"/></g>
+</g>
+<g transform="rotate(9 350 415)">
+ <rect x="123" y="293" width="418" height="264" rx="28" fill="#11184c"/>
+ <rect x="123" y="284" width="418" height="264" rx="28" fill="url(#face)"/>
+ <use href="#chip" x="161" y="367"/>
+ <g fill="#0b3075"><use href="#star" transform="translate(422 414) scale(1.02)"/><use href="#star" transform="translate(482 352) scale(.32)"/></g>
+ <path d="M162 501h95m-95 14h54" stroke="#143470" stroke-width="7" stroke-linecap="round"/>
+</g>
+<g fill="#fffdf1"><use href="#star" transform="translate(103 119) scale(.42)"/><use href="#star" transform="translate(142 79) scale(.16)"/><use href="#star" transform="translate(553 125) scale(.27)"/></g>
+</svg>
