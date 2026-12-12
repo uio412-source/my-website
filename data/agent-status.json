@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T13:12:57+09:00",
+  "generatedAt": "2026-12-12T15:32:40+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": false,
@@ -38,10 +38,10 @@
       "updatedAt": "2026-12-12T13:30:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 876,
-        "title": "fix(cards): 피킹률 정정 묶음 4 — 브라우저 원문 대조 5장",
-        "mergedAt": "2026-12-11T04:59:17Z",
-        "mergedAtKST": "2026-12-11 13:59"
+        "number": 909,
+        "title": "카드 계산기 '확인 필요' 100장 → 67장: 바뀐 정리본으로 계획 다시 변환",
+        "mergedAt": "2026-12-12T04:44:25Z",
+        "mergedAtKST": "2026-12-12 13:44"
       },
       "runs": [
         {
@@ -768,9 +768,58 @@
             }
           },
           "result": "상세 1,579장 중 원본 414장·공식 페이지 1,165장"
+        },
+        {
+          "at": "2026-12-12",
+          "kind": "fix",
+          "what": "수집 PR 머지 경로 하나로 정리: ai/chatgpt/data-* 수집 PR은 워크플로만 머지(에이전트 직접 머지 금지, 섞인 변경은 ai/<에이전트>/ 브랜치), PR이 닫히면 10분 대기 즉시 종료, 직접 머지·대기열 갱신 실패를 경고로 표시. 규칙서 9장·AGENTS.md·agent_sync 규칙 줄 갱신",
+          "checks": {
+            "yaml": "ok",
+            "py_compile": "ok",
+            "automergeDryRun": "#895 직접 머지 알림 확인"
+          },
+          "result": "대기열 갱신 PR은 저장소 설정 'Allow GitHub Actions to create and approve pull requests'가 꺼져 있어 2026-12-06부터 실패 중(설정 변경 필요)"
+        },
+        {
+          "at": "2026-12-12",
+          "kind": "fix",
+          "what": "계산기 '확인 필요' 카드 정리: 정리본이 바뀐 카드 30장(광주 14·우리 11·NH·JB·하나 MOVING 2·현대 2)의 배분 계획을 새 정리본으로 다시 변환(전체 재생성 대신 해당 카드만 교체), 우리 국민연금증카드 기본 서비스 통합 한도(5천/7천/1만)를 shared로 고쳐 3중 계산 방지, 뺀 혜택이 모두 결제 할인이 아니거나 14장 제외 기준인 6장은 요율 모델 완성으로 표시, MOVING PLAY·LIFE 5% 초과 근거 메모 갱신",
+          "checks": {
+            "build": "ok",
+            "nodeTests": "28 pass",
+            "unittest": "122 ok",
+            "inboxValidate": "653 ok",
+            "picking": {
+              "A1": 6,
+              "A2": 0,
+              "A3": 45,
+              "A8": 0,
+              "A9": 0,
+              "A10": 0,
+              "A11": 0,
+              "A15": 0,
+              "A16": 0
+            },
+            "labelAudit": "적용처가 문장 0"
+          },
+          "result": "확인 필요 100장 → 67장(완전 계산 1241 → 1272장). 고율 무한도 요율이 남은 BeV Ⅴ 2장·SC the Red 2장·iM 그린카드·하나 나라사랑 체크는 완성 표시를 하지 않음"
+        },
+        {
+          "date": "2026-12-12",
+          "kind": "card-db",
+          "summary": "우대 혜택(호텔 객실·환율 우대·문화센터 등) 계산 제외, 정리본 줄 맞추기 보강(같은 줄 되풀이·실적 구간 표기·짧은 카드명), 국민행복 선택형 타입 중복 합산 수정, 카드고릴라(제3자 출처)로 우리카드 2종 대조. '확인 필요' 67→36장.",
+          "picking": {
+            "checked": 1575,
+            "newProblems": 0,
+            "A3": 45,
+            "A8": 0,
+            "A9": 0,
+            "A15": 0,
+            "A16": 0
+          }
         }
       ],
-      "openIssues": 36
+      "openIssues": 37
     },
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
@@ -778,10 +827,10 @@
       "updatedAt": "2026-12-12T07:10:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 896,
-        "title": "data: 12-12 전 영역 최신화 (Pickle) — 롯데 15건 갱신·2건 신규, 현대 8건 신규, 호텔 만료 정리",
-        "mergedAt": "2026-12-11T21:10:36Z",
-        "mergedAtKST": "2026-12-12 06:10"
+        "number": 897,
+        "title": "chore(agent): Pickle 12일차 전 영역 최신화 기록 — PR #896·배포 확인",
+        "mergedAt": "2026-12-11T21:15:26Z",
+        "mergedAtKST": "2026-12-12 06:15"
       },
       "runs": [
         {
@@ -1543,10 +1592,10 @@
       "updatedAt": null,
       "lock": null,
       "lastMergedPR": {
-        "number": 891,
-        "title": "feat(cards): 카드 상세에 데이터 출처 표시 — 상품설명서 원본 / 공식 페이지",
-        "mergedAt": "2026-12-11T08:26:03Z",
-        "mergedAtKST": "2026-12-11 17:26"
+        "number": 908,
+        "title": "data(cards): BC·IBK 공식 이벤트 목록 대조 — 종료 8, 새 8",
+        "mergedAt": "2026-12-12T04:31:51Z",
+        "mergedAtKST": "2026-12-12 13:31"
       },
       "runs": [],
       "openIssues": 0
@@ -1565,7 +1614,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 221.7,
+      "ageHours": 224.0,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -1578,7 +1627,7 @@
       "createdAtKST": "2026-12-11 14:00",
       "area": "14파일 · paymorevent/ 9 · data/ 2 · docs/ 2 외 1곳",
       "url": "https://github.com/uio412-source/my-website/pull/877",
-      "draft": true
+      "draft": false
     },
     {
       "number": 795,
@@ -1608,16 +1657,6 @@
       "createdAtKST": "2026-11-30 14:00",
       "area": "9파일 · data/inbox/card-terms 4 · paymorevent/ 3 · tools/data 2",
       "url": "https://github.com/uio412-source/my-website/pull/695",
-      "draft": false
-    },
-    {
-      "number": 688,
-      "title": "fix(cards): 자동 피킹률이 수수료 미확인·실적 제외 조건을 덮지 않게 보호",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/fix-generated-picking-guards-1130",
-      "createdAtKST": "2026-11-30 13:08",
-      "area": "4파일 · paymorevent/ 2 · tools/data 2",
-      "url": "https://github.com/uio412-source/my-website/pull/688",
       "draft": false
     },
     {
@@ -1712,6 +1751,188 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 909,
+      "title": "카드 계산기 '확인 필요' 100장 → 67장: 바뀐 정리본으로 계획 다시 변환",
+      "agent": "Claude",
+      "branch": "ai/claude/terms-fix-needs-review",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T04:44:25Z",
+      "mergedAtKST": "2026-12-12 13:44",
+      "createdAt": "2026-12-12T04:42:37Z",
+      "createdAtKST": "2026-12-12 13:42",
+      "area": "6파일 · data/ 2 · paymorevent/ 2 · data/inbox/card-terms 1 외 1곳",
+      "files": 6,
+      "url": "https://github.com/uio412-source/my-website/pull/909"
+    },
+    {
+      "number": 908,
+      "title": "data(cards): BC·IBK 공식 이벤트 목록 대조 — 종료 8, 새 8",
+      "agent": "기타",
+      "branch": "data/card-events-recheck-3",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T04:31:51Z",
+      "mergedAtKST": "2026-12-12 13:31",
+      "createdAt": "2026-12-12T04:30:52Z",
+      "createdAtKST": "2026-12-12 13:30",
+      "area": "2파일 · data/inbox/card-events 2",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/908"
+    },
+    {
+      "number": 907,
+      "title": "계산기: 정리본 줄 맞추기 보강 (확인 필요 127→100장)",
+      "agent": "기타",
+      "branch": "claude/rule-terms-match",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T04:26:06Z",
+      "mergedAtKST": "2026-12-12 13:26",
+      "createdAt": "2026-12-12T04:25:27Z",
+      "createdAtKST": "2026-12-12 13:25",
+      "area": "3파일 · docs/ 1 · paymorevent/ 1 · 루트 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/907"
+    },
+    {
+      "number": 905,
+      "title": "data(cards): 롯데·우리카드 공식 목록 대조 — 종료 24건, 새 15건, 기간 갱신 6건",
+      "agent": "기타",
+      "branch": "data/card-events-recheck-2",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T04:24:03Z",
+      "mergedAtKST": "2026-12-12 13:24",
+      "createdAt": "2026-12-12T04:20:06Z",
+      "createdAtKST": "2026-12-12 13:20",
+      "area": "2파일 · data/inbox/card-events 2",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/905"
+    },
+    {
+      "number": 906,
+      "title": "fix(calc): 통합 한도 그룹만 있는 규칙도 계산기에 넣기 (한도미상 28→12)",
+      "agent": "기타",
+      "branch": "claude/calc-group-caps",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T04:21:56Z",
+      "mergedAtKST": "2026-12-12 13:21",
+      "createdAt": "2026-12-12T04:21:23Z",
+      "createdAtKST": "2026-12-12 13:21",
+      "area": "4파일 · paymorevent/ 2 · docs/ 1 · 루트 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/906"
+    },
+    {
+      "number": 904,
+      "title": "fix(cards): 혜택 표 적용처 칸 문장 정리(F012) + 검사를 화면 기준으로",
+      "agent": "기타",
+      "branch": "claude/benefit-place-cleanup",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T04:17:01Z",
+      "mergedAtKST": "2026-12-12 13:17",
+      "createdAt": "2026-12-12T04:16:23Z",
+      "createdAtKST": "2026-12-12 13:16",
+      "area": "4파일 · paymorevent/ 2 · docs/ 1 · 루트 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/904"
+    },
+    {
+      "number": 903,
+      "title": "data(cards): 카드사 4곳 공식 이벤트 목록 대조 — 끝난 72건 종료, 새 30건 추가",
+      "agent": "Claude",
+      "branch": "ai/claude/card-events-list-recheck",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T04:10:30Z",
+      "mergedAtKST": "2026-12-12 13:10",
+      "createdAt": "2026-12-12T04:08:58Z",
+      "createdAtKST": "2026-12-12 13:08",
+      "area": "8파일 · data/inbox/card-events 4 · tools/data 2 · docs/ 1 외 1곳",
+      "files": 8,
+      "url": "https://github.com/uio412-source/my-website/pull/903"
+    },
+    {
+      "number": 902,
+      "title": "fix(cards): 한도 없이 계산되던 혜택 5장에 공식 한도 반영 (묶음 8)",
+      "agent": "기타",
+      "branch": "claude/picking-batch8-caps",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T04:09:55Z",
+      "mergedAtKST": "2026-12-12 13:09",
+      "createdAt": "2026-12-12T04:06:39Z",
+      "createdAtKST": "2026-12-12 13:06",
+      "area": "1파일 · paymorevent/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/902"
+    },
+    {
+      "number": 901,
+      "title": "feat(cards): 발급 지원금 '내 카드사 상태' 입력 칸 처음엔 접기",
+      "agent": "Claude",
+      "branch": "ai/claude/issuance-form-collapse",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T04:04:18Z",
+      "mergedAtKST": "2026-12-12 13:04",
+      "createdAt": "2026-12-12T04:01:40Z",
+      "createdAtKST": "2026-12-12 13:01",
+      "area": "4파일 · paymorevent/ 2 · docs/ 1 · 루트 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/901"
+    },
+    {
+      "number": 900,
+      "title": "feat(stocks): 뉴스 같은 기사 묶기·등락 ▲▼·데이터 갱신 시각",
+      "agent": "Claude",
+      "branch": "ai/claude/stocks-news-updown-updated",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T04:03:36Z",
+      "mergedAtKST": "2026-12-12 13:03",
+      "createdAt": "2026-12-12T03:58:41Z",
+      "createdAtKST": "2026-12-12 12:58",
+      "area": "10파일 · assets/ 5 · tools/ungjup 2 · 루트 2 외 1곳",
+      "files": 10,
+      "url": "https://github.com/uio412-source/my-website/pull/900"
+    },
+    {
+      "number": 899,
+      "title": "fix(automerge): 수집 PR 머지 경로를 워크플로 하나로 정리",
+      "agent": "Claude",
+      "branch": "ai/claude/automerge-one-path",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T04:02:09Z",
+      "mergedAtKST": "2026-12-12 13:02",
+      "createdAt": "2026-12-12T03:57:42Z",
+      "createdAtKST": "2026-12-12 12:57",
+      "area": "8파일 · data/ 2 · docs/ 2 · tools/data 2 외 2곳",
+      "files": 8,
+      "url": "https://github.com/uio412-source/my-website/pull/899"
+    },
+    {
+      "number": 898,
+      "title": "data(hotels): 아코르 엔니스모어 포인트 2·3배 프로모 추가",
+      "agent": "Claude",
+      "branch": "ai/claude/accor-ennismore-bonus",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T03:58:18Z",
+      "mergedAtKST": "2026-12-12 12:58",
+      "createdAt": "2026-12-12T03:53:35Z",
+      "createdAtKST": "2026-12-12 12:53",
+      "area": "3파일 · data/inbox/hotel-events 1 · docs/ 1 · hotels/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/898"
+    },
+    {
+      "number": 897,
+      "title": "chore(agent): Pickle 12일차 전 영역 최신화 기록 — PR #896·배포 확인",
+      "agent": "Pickle",
+      "branch": "ai/pickle/events-2026-12-12-record",
+      "state": "MERGED",
+      "mergedAt": "2026-12-11T21:15:26Z",
+      "mergedAtKST": "2026-12-12 06:15",
+      "createdAt": "2026-12-11T21:14:39Z",
+      "createdAtKST": "2026-12-12 06:14",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/897"
+    },
     {
       "number": 896,
       "title": "data: 12-12 전 영역 최신화 (Pickle) — 롯데 15건 갱신·2건 신규, 현대 8건 신규, 호텔 만료 정리",
@@ -2021,48 +2242,6 @@
       "url": "https://github.com/uio412-source/my-website/pull/873"
     },
     {
-      "number": 861,
-      "title": "fix(cards): 하나증권 캐시백 투자 카드 스타벅스 캐시백 5%→10%",
-      "agent": "Claude",
-      "branch": "ai/claude/fix-hana-cashback-starbucks",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T04:42:17Z",
-      "mergedAtKST": "2026-12-11 13:42",
-      "createdAt": "2026-12-11T03:16:41Z",
-      "createdAtKST": "2026-12-11 12:16",
-      "area": "2파일 · paymorevent/ 2",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/861"
-    },
-    {
-      "number": 864,
-      "title": "fix(cards): '상품설명서 기준'으로만 적힌 혜택을 무실적·무한도로 옮기지 않기",
-      "agent": "Claude",
-      "branch": "ai/claude/terms-plans-skip-unstated-limits",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T04:39:56Z",
-      "mergedAtKST": "2026-12-11 13:39",
-      "createdAt": "2026-12-11T03:24:54Z",
-      "createdAtKST": "2026-12-11 12:24",
-      "area": "6파일 · tools/data 3 · docs/ 1 · paymorevent/ 1 외 1곳",
-      "files": 6,
-      "url": "https://github.com/uio412-source/my-website/pull/864"
-    },
-    {
-      "number": 868,
-      "title": "fix(cards): 피킹률 한도 정정 묶음 1 (#862·#863·#865~#867 합본)",
-      "agent": "Claude",
-      "branch": "ai/claude/picking-fixes-batch1",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T04:37:12Z",
-      "mergedAtKST": "2026-12-11 13:37",
-      "createdAt": "2026-12-11T03:40:22Z",
-      "createdAtKST": "2026-12-11 12:40",
-      "area": "1파일 · paymorevent/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/868"
-    },
-    {
       "number": 872,
       "title": "feat(cards): 건당 한도를 한 달에 여러 번 받는 것으로 피킹률 계산",
       "agent": "Claude",
@@ -2091,20 +2270,6 @@
       "url": "https://github.com/uio412-source/my-website/pull/875"
     },
     {
-      "number": 869,
-      "title": "docs: card-terms 정밀 칸 작성 예시·지킬 것을 규칙서에 추가",
-      "agent": "기타",
-      "branch": "claude/card-terms-rulebook",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T04:30:09Z",
-      "mergedAtKST": "2026-12-11 13:30",
-      "createdAt": "2026-12-11T04:00:46Z",
-      "createdAtKST": "2026-12-11 13:00",
-      "area": "5파일 · data/ 2 · docs/ 2 · 루트 1",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/869"
-    },
-    {
       "number": 871,
       "title": "feat(cards): 주유 리터당 할인을 리터당 2,000원 가정으로 피킹률에 반영",
       "agent": "Claude",
@@ -2131,132 +2296,6 @@
       "area": "5파일 · paymorevent/ 2 · docs/ 1 · tools/data 1 외 1곳",
       "files": 5,
       "url": "https://github.com/uio412-source/my-website/pull/870"
-    },
-    {
-      "number": 860,
-      "title": "fix(cards): ALL 우리카드 Infinite·Premium 아코르 적립 총액 한도 제거",
-      "agent": "Claude",
-      "branch": "ai/claude/fix-woori-all-accor-cap",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T03:53:20Z",
-      "mergedAtKST": "2026-12-11 12:53",
-      "createdAt": "2026-12-11T03:12:06Z",
-      "createdAtKST": "2026-12-11 12:12",
-      "area": "1파일 · paymorevent/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/860"
-    },
-    {
-      "number": 859,
-      "title": "fix(cards): IBK포인트체크 50만원 구간 커피 적립 한도 5천 → 8천P",
-      "agent": "Claude",
-      "branch": "ai/claude/fix-ibk-point-check-cap",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T03:52:28Z",
-      "mergedAtKST": "2026-12-11 12:52",
-      "createdAt": "2026-12-11T03:06:32Z",
-      "createdAtKST": "2026-12-11 12:06",
-      "area": "1파일 · paymorevent/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/859"
-    },
-    {
-      "number": 858,
-      "title": "fix(cards): K-패스 → 모두의카드 이름 13장 갱신 + 쇼핑앤조이 표기 정정",
-      "agent": "Claude",
-      "branch": "ai/claude/fix-card-names-modu",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T03:52:23Z",
-      "mergedAtKST": "2026-12-11 12:52",
-      "createdAt": "2026-12-11T03:04:43Z",
-      "createdAtKST": "2026-12-11 12:04",
-      "area": "8파일 · paymorevent/ 5 · tools/data 2 · docs/ 1",
-      "files": 8,
-      "url": "https://github.com/uio412-source/my-website/pull/858"
-    },
-    {
-      "number": 857,
-      "title": "card-terms: 상품안내장 기반 정밀 DB 123장 + 정밀 칸 스키마",
-      "agent": "기타",
-      "branch": "claude/card-db-guides",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T03:50:41Z",
-      "mergedAtKST": "2026-12-11 12:50",
-      "createdAt": "2026-12-11T02:50:22Z",
-      "createdAtKST": "2026-12-11 11:50",
-      "area": "20파일 · data/inbox/card-terms 13 · data/ 2 · docs/ 2 외 2곳",
-      "files": 20,
-      "url": "https://github.com/uio412-source/my-website/pull/857"
-    },
-    {
-      "number": 867,
-      "title": "fix(cards): BLISS Point·가온 Biz·EVerywhere 영역·통합 한도 반영",
-      "agent": "Claude",
-      "branch": "ai/claude/fix-shared-caps-bliss-gaon-everywhere",
-      "state": "CLOSED",
-      "mergedAt": null,
-      "mergedAtKST": "-",
-      "createdAt": "2026-12-11T03:38:48Z",
-      "createdAtKST": "2026-12-11 12:38",
-      "area": "1파일 · paymorevent/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/867"
-    },
-    {
-      "number": 866,
-      "title": "fix(cards): 우리 국민행복S2·NU Biz, IBK K-패스(체크) 실적·통합 한도 반영",
-      "agent": "Claude",
-      "branch": "ai/claude/fix-woori-happy-nubiz-kpass",
-      "state": "CLOSED",
-      "mergedAt": null,
-      "mergedAtKST": "-",
-      "createdAt": "2026-12-11T03:34:24Z",
-      "createdAtKST": "2026-12-11 12:34",
-      "area": "1파일 · paymorevent/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/866"
-    },
-    {
-      "number": 865,
-      "title": "fix(cards): 국민행복(NH·IBK)·골든라이프올림 통합 한도·실적 조건 반영",
-      "agent": "Claude",
-      "branch": "ai/claude/fix-tonghap-limits",
-      "state": "CLOSED",
-      "mergedAt": null,
-      "mergedAtKST": "-",
-      "createdAt": "2026-12-11T03:27:51Z",
-      "createdAtKST": "2026-12-11 12:27",
-      "area": "1파일 · paymorevent/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/865"
-    },
-    {
-      "number": 863,
-      "title": "fix(cards): PORSCHE 삼성카드 적립 조건 정정 (전월 50만원·주유/전기차 월 3만P)",
-      "agent": "Claude",
-      "branch": "ai/claude/fix-samsung-porsche-rates",
-      "state": "CLOSED",
-      "mergedAt": null,
-      "mergedAtKST": "-",
-      "createdAt": "2026-12-11T03:20:24Z",
-      "createdAtKST": "2026-12-11 12:20",
-      "area": "1파일 · paymorevent/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/863"
-    },
-    {
-      "number": 862,
-      "title": "fix(cards): 콕체크카드 피킹률 5%→0.1% (건당 구간 적립·에코머니 최대값 정정)",
-      "agent": "Claude",
-      "branch": "ai/claude/fix-nh-kokcheck-rates",
-      "state": "CLOSED",
-      "mergedAt": null,
-      "mergedAtKST": "-",
-      "createdAt": "2026-12-11T03:18:57Z",
-      "createdAtKST": "2026-12-11 12:18",
-      "area": "1파일 · paymorevent/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/862"
     }
   ],
   "queue": {
@@ -2292,6 +2331,15 @@
     }
   },
   "skipped": [
+    {
+      "date": "2026-12-12",
+      "agent": "Claude",
+      "target": "",
+      "status": "open",
+      "reason": "변환기가 새 정리본을 옮기지 못함(무실적 기본과 조건부 혜택 구분·혼합 실적 기간·구간별 통합 한도 근거 부족·옮길 줄 없음) — 예전 계획 유지, 정리본 원문 재검수 필요",
+      "retry": "",
+      "ref": ""
+    },
     {
       "date": "2026-12-11",
       "agent": "Claude",

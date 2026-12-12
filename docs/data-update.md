@@ -8,6 +8,7 @@
 - `data/inbox/<종류>/YYYY-MM-DD-<출처>.json` 파일을 **새로 추가**하는 PR만 올립니다.
 - PR이 열리면 GitHub Actions(`수집 데이터 양식 검사`)가 양식을 검사하고(틀리면 빨간 X와 한국어 오류), `main`에 머지되면 배포 때 `tools/data/inbox.py merge`가 화면용 DB에 합칩니다.
 - `ai/chatgpt/data-*` 브랜치 PR은 **자동 머지**됩니다(`수집 PR 자동 머지`): 마지막 커밋 10분 뒤 `data/inbox` 새 파일만 있고 양식 검사를 통과하면 머지·배포. 그래서 **커밋을 다 올린 뒤에 PR을 여세요.** 기존 파일 수정·삭제나 inbox 밖 파일이 섞이면 자동 머지하지 않고 PR에 이유를 댓글로 남깁니다.
+- **머지 경로는 하나입니다(2026-12-12).** `ai/chatgpt/data-*` 수집 PR은 워크플로만 머지합니다. 올린 에이전트(Pickle·Grok 포함)는 직접 머지하지 않습니다 — 직접 머지하면 워크플로의 검사·배포·대기열 갱신을 건너뜁니다. inbox 기존 파일 수정, `docs/`·`data/agent-notes/`·화면 DB·코드처럼 inbox 새 파일이 아닌 것이 하나라도 섞이면 수집 PR이 아니므로 `ai/chatgpt/data-` 브랜치를 쓰지 말고 `ai/<에이전트>/…` 브랜치로 따로 올립니다(9장). 수집 파일과 기록·문서 수정이 같이 나오면 PR을 두 개로 나눕니다.
 - 같은 항목을 다음에 다시 수집하면(같은 `id`·같은 카드사+제목) **나중 파일 값이 이깁니다.** 매번 그 출처의 현재 내용 전체를 다시 담아도 됩니다.
 - 무엇을 먼저 모을지는 `data/collect-queue.json`(수집 대기열)에 있습니다. → **10장 실행 한도와 순서**
 - ChatGPT·Pickle·Claude가 함께 모읍니다. **작업을 시작하기 전에 9장 조율 규칙(대기열 · `data/inbox/` · 열린 PR 확인)을 먼저 보고 겹치지 않는 항목만 고릅니다.**
@@ -88,6 +89,29 @@
 | `channel` | (선택) 발급 경로. 기본 `카드사 공식`. 플랫폼 이벤트면 `네이버페이` `카카오페이` `페이북` `토스` 등 |
 
 **광고성 이벤트는 모으지 않음**: 카드를 써서 받는 혜택이 아니라 제휴사 상품 가입·조회·상담을 권하는 이벤트(보험 가입·보험료 조회·보장분석 상담, 대출·리볼빙·분할납부·투자·연금·노란우산 같은 금융상품, 통신·인터넷·멤버십·구독 가입, 여행사 패키지(하나투어·모두투어·노랑풍선·참좋은여행·롯데관광), 해외직구 쿠폰(알리익스프레스·테무), 가전 구독·구매, 토익·YBM 등 교육)는 Mr. Cards·Mr. Travel 화면에 아예 보이지 않습니다(`paymorevent/lib/ad-events.ts` · `tools/travel/ads.py`). 기부·운세·마케팅 수신 동의·MD 추천·라이브커머스 같은 홍보·정보성 글도 같습니다. 수집할 때는 카드 사용 혜택(캐시백·할인·적립·무이자·응모·자동납부)부터 담고, 광고성 이벤트는 **모으지 않아도 됩니다**(모아도 화면에 안 나옴). 이미 내는 보험료·요금을 카드로 **자동납부·자동이체**하는 이벤트는 광고가 아니라 생활 혜택이니 그대로 담습니다.
+
+### 목록 대조 `listCheck` (선택, 2026-12-12 HJ "싹다 고쳐")
+
+카드사 공식 진행 이벤트 목록을 **끝까지(모든 페이지·탭)** 열어 DB(`paymorevent/data/events.json`)와 견줬으면, 파일 맨 위에 `listCheck`를 적어 **아직 게시 중인 이벤트**와 **목록에서 내려간 이벤트**를 함께 알립니다. 새 이벤트와 기간·금액이 바뀐 이벤트는 지금처럼 `events`에 담습니다.
+
+```json
+"listCheck": {
+  "complete": true,
+  "stillListed": ["hana-202611-aliexpress-15usd"],
+  "delisted": ["event-5b531eaa"]
+}
+```
+
+| 항목 | 규칙 |
+|---|---|
+| `complete` | 목록 전부를 봤으면 `true`. 일부 페이지만 봤으면 `false` |
+| `stillListed` | 공식 목록에 아직 있는 DB 이벤트 id. 머지 때 `verifiedAt`이 수집일로 바뀌고 '공식 목록 대조 · 계속 게시 중'이 붙음 |
+| `delisted` | DB에는 진행 중인데 공식 목록에서 사라진 이벤트 id. **`complete: true`일 때만** 적음. 머지 때 `status: expired`·`delistedAt`으로 종료 처리(목록에 다시 올라오면 다음 `stillListed`로 되살아남) |
+
+- id는 DB(`events.json`)나 inbox에 이미 있는 것만, 같은 카드사 것만 적습니다(`inbox.py validate`가 확인). 한 id를 두 칸에 함께 적지 않습니다.
+- 끝나는 날이 이미 지난 이벤트는 적지 않습니다(날짜로 저절로 종료).
+- 상세 주소를 열었을 때 '종료된 이벤트' 안내나 빈 화면이 뜨면 내려간 것으로 봅니다. 제목이 비슷해 헷갈리면 상세 번호(EVN_SEQ·cms_id·eventNum·bnftWebEvntCd)로 맞춥니다.
+- 목록 일부만 봤거나 페이지가 안 열렸으면 `complete: false`로 `stillListed`만 적고 `delisted`는 비워 둡니다.
 
 인정 도메인: shinhancard.com kbcard.com samsungcard.com hyundaicard.com wooricard.com hanacard.co.kr lottecard.co.kr nonghyup.com bccard.com paybooc.co.kr ibk.co.kr pay.naver.com kakaopay.com card-gorilla.com toss.im tossbank.com banksalad.com
 
@@ -343,7 +367,7 @@
 - **정액·입장형 혜택도 표에는 원문 그대로 옮깁니다(2026-12-01 Ahn 결정).** 아웃백·VIPS 등 패밀리레스토랑, 영화관, 놀이공원·아쿠아리움·전시 입장, 무료·동반 1인, 연 n회 바우처 같은 줄도 빼지 말고 `value`(예: `"7,000원"`·`"무료"`)·`limits`(건당·월/연 횟수)를 원문대로 적습니다. 피킹률에서 빼는 일은 계산 단계가 하고(14장 '정액·입장형 혜택 제외'), 카드 상세 혜택 표에는 '피킹률 제외' 표시가 붙습니다. 수집 단계에서 이런 혜택을 `%` 요율이나 배분 계획으로 바꾸지 마세요.
 - **`cap`·`capScope`에는 혜택(할인·적립) 한도만 적습니다(2026-12-01 Pickle, Ahn 지적).** '1회 이용금액 2만원 한도'·'건당 10만원까지'·'1회 주유매출 10만원까지'처럼 **결제금액(이용금액) 한도**는 `limits`·`conditions`에 원문대로 적고 `cap`에는 **그 금액에 요율을 곱한 혜택 한도**를 적습니다(10%×2만원 → `cap` 2,000원). '지난달 쇼핑업종 이용금액의 5%'처럼 **금액이 정해지지 않은 월 한도**는 `cap: null`·`capScope: "월"`로 두고 `limits`에 식을 적습니다. `capScope: "건"`은 **건당 혜택 한도가 실제로 있을 때만** 씁니다 — 아니면 화면 한도 칸이 '건당 2만원'처럼 약관에 없는 한도를 보여 줍니다(올마이쇼핑 카드 (해외) 사례). 고친 뒤 전수 검사 **A15**가 0건인지 확인하세요.
 - **한도 칸을 비우거나 자리표시로 두지 않습니다(2026-12-11 전수검사).** 월 한도가 없고 '월 2회'처럼 횟수만 있는 줄은 원문의 1회 이용금액 상한('1회 1만원 한도')이나 건당 최소 결제('건당 1만원 이상')를 `limits`·`conditions`에 그대로 적습니다 — 변환기는 이 값×요율×횟수로 월 한도를 만들고, 둘 다 없으면 계산에서 뺍니다. '상세 실적·한도는 상품설명서 기준'·'카드사 홈페이지 참조' 같은 **자리표시 문구는 한도가 아닙니다.** 원문에서 실제 금액(통합 월 1만~3만원 등)을 찾아 `cap`·`tiers`·`sharedTiers`에 적고, 못 찾으면 `cap: null`·`capScope: "월"`로 두어 계산 보류되게 하세요. 한도가 정말 없을 때만 `limits`에 '한도 없음'을 씁니다. 변환기(`terms_to_plans.py`)는 조건·한도에 '상품설명서 기준(참조·확인)'만 적힌 줄을 `capScope`와 상관없이 계산에서 빼고 계획 `notes`에 이유를 남깁니다(#864).
-- **계산기 정확도 칸(2026-12-11 HJ 요청).** 카드 계산기는 상품설명서 값으로 '어느 카드가 가장 유리한지'를 계산합니다. 빌드 때 `paymorevent/scripts/rule-terms.mjs`가 혜택 줄을 계산 규칙에 맞춰 `perPaymentCap`·`perPaymentSpendCap`·`merchants`·`issueTarget`을 붙입니다. 칸이 비어 있으면 `limits`·`conditions`·`place` 원문에서 읽고(건당 N원, 1회 이용금액 N원, 가맹점 이름 나열), 못 읽으면 비워 둡니다 — **값을 짐작해 적지 마세요.** 정리본 줄과 맞추지 못한 기계 변환 규칙은 계산기에 '건당 조건 확인 필요'로 표시됩니다. 현황은 `node --experimental-strip-types paymorevent/scripts/calc-coverage.mjs`로 봅니다.
+- **계산기 정확도 칸(2026-12-11 HJ 요청).** 카드 계산기는 상품설명서 값으로 '어느 카드가 가장 유리한지'를 계산합니다. 빌드 때 `paymorevent/scripts/rule-terms.mjs`가 혜택 줄을 계산 규칙에 맞춰 `perPaymentCap`·`perPaymentSpendCap`·`merchants`·`issueTarget`을 붙입니다. 칸이 비어 있으면 `limits`·`conditions`·`place` 원문에서 읽고(건당 N원, 1회 이용금액 N원, 가맹점 이름 나열), 못 읽으면 비워 둡니다 — **값을 짐작해 적지 마세요.** 정리본 줄과 맞추지 못한 기계 변환 규칙은 계산기에 '건당 조건 확인 필요'로 표시됩니다. 맞출 때는 이름·그룹이 그대로 같은 줄을 먼저 찾고, 못 찾으면 이름 끝의 '5%' 같은 비율 표기를 떼고 정리본의 이름 → 그룹 → 적용처 순으로 다시 찾습니다. 후보가 여럿이면 비율이 같은 줄 하나일 때만 맞춥니다(2026-12-12). 현황은 `node --experimental-strip-types paymorevent/scripts/calc-coverage.mjs`로 봅니다. 배분 계획을 손으로 적을 때 규칙별 한도가 따로 없고 **통합 한도만** 있으면 `monthlyCap: null` + `groupIds`로 그룹에 묶으면 됩니다 — 계산기가 그룹 한도를 상한으로 쓰고 같은 그룹끼리 나눠 씁니다(2026-12-12). 그룹에도 안 묶이고 한도도 '한도 없음'도 없는 규칙은 계산에서 빠집니다('한도미상').
 - **정밀 칸(2026-12-11 HJ 요청, 상품안내장·브랜드서비스 안내장 기반).** 모두 선택 칸이고 `tools/data/inbox.py`가 형식을 검사합니다. 원문(안내장·발급사 공식 페이지)에 적힌 것만 적고, 못 찾은 값은 비우고 `unverified`에 이유를 적습니다.
   - 카드 단위: `spendInclusions`(전월실적에 **포함**되는 이용, 문자열 배열) · `benefitInclusions`(혜택 대상에 **포함**되는 이용) · `vouchers`(바우처 지급 카드만: `[{name, value, minimumSpend?, spendPeriod?, spendInclusions?, spendExclusions?, conditions?, source?}]`) · `sources`(근거 파일·쪽: `[{fileId?, file?, page?, docDate?}]`) · `variantGroup`(이름·브랜드·디자인만 다른 같은 상품 묶음 이름) · `unverified`(확인 못 한 값과 이유, 문자열 배열).
   - 혜택 줄: `annualCap`(연 한도, 원 — 월 한도 없이 이것만 있으면 계산기는 월 혜택으로 보지 않음, 14장) · `minPayment`(건당 최소 결제금액, 원) · `countLimit`·`countScope`(횟수 한도, 예: 월 2회 → `2`·`"월"`; 범위 `일·주·월·분기·반기·연·건`) · `spendCounted`(이 혜택 받은 결제가 전월실적에 들어가는지 true/false, 원문에 있을 때만) · `source`(그 줄의 근거 쪽).
@@ -456,6 +480,7 @@
 - 접미사는 영문 소문자·숫자·하이픈만 씁니다(파일 이름 `YYYY-MM-DD-<영문 소문자 출처>.json`).
 - Pickle도 브랜치를 `ai/chatgpt/data-`로 시작하게 해 자동 머지 대상이 되게 하되, **커밋을 다 올린 뒤에 PR을 엽니다**(자동 머지는 마지막 커밋 10분 뒤에 봅니다).
 - 코드·문서를 고치는 PR(Pickle의 `ai/pickle/…` 등)은 자동 머지 대상이 아닙니다. 사람이 보고 머지합니다.
+- **`ai/chatgpt/data-*` 수집 PR은 올린 에이전트가 직접 머지하지 않습니다**(2026-12-12). 워크플로가 마지막 커밋 10분 뒤 검사해 머지하고 배포·대기열 갱신까지 합니다. 그 PR에 inbox 새 파일이 아닌 것(기존 inbox 파일 수정, `docs/`, `data/agent-notes/`, `data/agent-status.json`, `hotels/events.json`, `paymorevent/data/*` 등)이 섞이면 워크플로가 머지하지 않으므로, 그런 변경은 처음부터 `ai/<에이전트>/…` 브랜치의 별도 PR로 올립니다. 2026-12-12 Pickle 수집 PR #892·#894·#895는 기록·문서나 기존 inbox 수정이 섞인 채 `ai/chatgpt/data-` 브랜치로 올라가 1~2분 만에 직접 머지돼, 워크플로가 10분 대기 뒤 볼 PR이 없었습니다.
 - 에이전트별 기록 파일: ChatGPT `data/agent-notes/chatgpt.json` · Claude `data/agent-notes/claude.json` · Pickle `data/agent-notes/pickle.json` · Grok `data/agent-notes/grok.json`.
 
 ### 공용 현황판 (무엇이 됐고 무엇이 안 됐는지 서로 보기)
@@ -478,7 +503,7 @@
 ### 대기열 갱신
 
 - `data/collect-queue.json`은 **손으로 고치지 않습니다.** `python tools/data/queue.py`가 `data/inbox/`·카드 DB(`paymorevent/data/catalog-snapshot.json`)·`hotels/valet.json`을 읽어 다시 만듭니다. inbox에 key가 있으면 `done`, 발레파킹에만 있으면 `valet-only`가 됩니다.
-- 수집 PR이 `main`에 머지되면 자동 머지(`tools/data/automerge.py`)가 대기열을 다시 만들어 `data/collect-queue.json`만 담은 PR을 곧바로 머지합니다(main은 PR로만 바뀝니다). 사람이 직접 돌릴 때는 `python tools/data/queue.py` 뒤에 `data/collect-queue.json`을 함께 올립니다.
+- 수집 PR이 `main`에 머지되면 자동 머지(`tools/data/automerge.py`)가 대기열을 다시 만들어 `data/collect-queue.json`만 담은 PR을 곧바로 머지합니다(main은 PR로만 바뀝니다). 이 PR을 만들려면 저장소 설정 Settings → Actions → General → Workflow permissions의 **Allow GitHub Actions to create and approve pull requests**가 켜져 있어야 합니다. 꺼져 있으면 실행 요약과 경고에 '대기열: 갱신 실패 … not permitted to create or approve pull requests'가 남습니다(2026-12-06부터 이 상태). 사람이 직접 돌릴 때는 `python tools/data/queue.py` 뒤에 `data/collect-queue.json`을 함께 올립니다.
 - 대기열 key보다 자세한 key(예: `hyundai-visa-infinite-the-black`)를 수집하면 대기열의 기본 key(`hyundai-visa-infinite`)도 `done`으로 표시됩니다.
 
 ## 10. 실행 한도와 순서 (매일 한 번, 끝까지 마치기)
@@ -487,7 +512,7 @@
 
 | 순서 | 언제 | 할 일 | 대기열 |
 |---|---|---|---|
-| 1 | 매일 | `card-events`: 카드사 9곳 + 간편결제사 3곳(네이버페이·카카오페이·토스페이, 3장 '간편결제사 카드 이벤트') + 페이북 **전부**. 새로 올라온 이벤트와 기간·조건·금액이 바뀐 것만 담음(이미 inbox에 같은 내용이 있으면 뺌) | `eventSources` (card-events) |
+| 1 | 매일 | `card-events`: 카드사 9곳 + 간편결제사 3곳(네이버페이·카카오페이·토스페이, 3장 '간편결제사 카드 이벤트') + 페이북 **전부**. 새로 올라온 이벤트와 기간·조건·금액이 바뀐 것만 담음(이미 inbox에 같은 내용이 있으면 뺌). 목록을 끝까지 봤으면 3장 `listCheck`로 아직 게시 중인 것·내려간 것도 적음 | `eventSources` (card-events) |
 | 2 | 매일 | `card-products`: 카드사 9곳 **상품공시실**에서 신상품·판매 중단·혜택/연회비 변경만(8장). 바뀐 게 없으면 파일을 만들지 않음 | 아래 '상품공시실' |
 | 3 | 매일 | `card-terms`: status가 `todo`인 카드를 위에서부터 **10종**(같은 카드사끼리 한 파일) | `cards` |
 | 4 | 토요일만 | `travel-events`: 항공사 8곳·면세점 4곳·인천공항 | `eventSources` (travel-events) |
@@ -568,7 +593,7 @@
 | Marriott | https://www.marriott.com/ko/offers.mi |
 | Hilton | https://www.hilton.com/en/offers/ |
 | IHG | https://www.ihg.com/content/kr/ko/offers |
-| Accor | https://all.accor.com/a/ko/deals-corner.html (2쪽까지) · 초대 회원 대상 오퍼(예: 2026-12 숙박 1회 5,000P `offers/50m-loyalty-reward-points.html`)·파트너 연동 보너스는 이 목록에 안 나오니 ALL 오퍼 주소를 검색해 공식 페이지에서 확인 |
+| Accor | https://all.accor.com/a/ko/deals-corner.html (2쪽까지) · 초대 회원 대상 오퍼(예: 2026-12 숙박 1회 5,000P `offers/50m-loyalty-reward-points.html`)·파트너 연동 보너스·엔니스모어 브랜드 오퍼(예: 2026-12 포인트 2·3배 `offers/ennismore-bonus-points-offer.html`, 앞선 20% 할인 `offers/ennismore-offer-2026.html`)는 이 목록에 안 나오니 ALL 오퍼 주소를 검색해 공식 페이지에서 확인 |
 | Hyatt | https://world.hyatt.com/content/gp/ko/offers.html |
 
 
@@ -655,6 +680,12 @@ cards: kb-09246 부터 · brandPrograms: lotte-visa-platinum 부터
 | 2 | `paymorevent/data/verified-card-rules.json.gz` | 손으로 검수한 카드 수정(혜택·요율·계획) | 사람·에이전트(근거 필수) |
 | 3 | `paymorevent/data/terms-rules.json.gz` | 상품설명서 정리본에서 **기계 변환**한 요율 모델(요율이 없는 카드에만) | `python3 tools/data/terms_to_rules.py` |
 | 4 | `paymorevent/data/picking-review.json` | 손 검수한 피킹률 보정(한도·통합 한도·실적 제외·요율 값) | 사람·에이전트 |
+
+### 우대 혜택은 계산에서 뺌 (2026-12-12 HJ 결정)
+
+- HJ: "호텔객실30%나 환율90% 우대는 그냥 우대혜택이잖아 이렁건 다 빼고". 호텔 객실·식음료 할인, 환율 우대, 해외 ATM·결제 수수료 면제, 문화센터·공공시설 우대처럼 **결제 적립·청구할인이 아닌 우대 혜택**은 정리본·혜택 표에는 원문대로 두고 계산(배분 계획·요율·피킹률)에는 넣지 않습니다. 이런 줄만 빠져 있는 카드는 계획을 다 채운 것으로 보고 `rewardModelComplete: true`로 둡니다(이유는 `rewardCoverageNote`).
+- **선택형 카드는 한 타입만**: 국민행복처럼 A·B·C 서비스 타입 중 하나를 고르는 카드는 계획에 모든 타입 줄을 더하지 않습니다. 대표 타입(A) 줄만 계산하고 나머지 타입 줄은 `ratePercent: 0`과 이유를 적습니다(수협·전북 국민행복 3.94% 사례).
+- **제3자 출처**: 정리본에 바우처만 있어 적립률을 대조할 수 없는 카드는 카드고릴라·뱅크샐러드·뉴스 기사로 대조할 수 있습니다. 이때 규칙 `note`에 '카드고릴라 카드 소개(제3자 출처, 확인일)'처럼 출처를 적고, 출처마다 값이 다르거나 한도가 안 적혀 있으면 채우지 않고 '확인 필요'로 둡니다. 정리본·제3자 출처 어디에도 없는 줄(예: 정리본에 없는 항공 마일리지 줄)은 0%로 둡니다.
 
 ### 건당 한도는 여러 번 받는다고 봄 (2026-12-11 HJ 결정)
 
@@ -858,7 +889,7 @@ cards: kb-09246 부터 · brandPrograms: lotte-visa-platinum 부터
 검수 50배치에서 되풀이된 실수를 막기 위한 규칙입니다. 새 카드·이벤트를 넣을 때 함께 확인하세요.
 
 1. **혜택 `detail`은 `적용처; 혜택; 조건` 순서로 `;`로 끊습니다.** 첫 조각(적용처)은 **44자 이내**의 업종·가맹점 목록이어야 합니다(`label-audit.mjs`의 '적용처가 문장' 기준). 가맹점이 많으면 적용처는 `"스타벅스·투썸플레이스 등"`으로 줄이고 전체 목록은 `대상: …` 조건 줄로 보냅니다. 표를 통째로 옮긴 문장("구분 … 전월 국내가맹점 이용실적 … 표")은 적용처가 될 수 없습니다.
-2. **혜택이 아니라 광고 문구는 혜택이 아닙니다.** "빛나는 젊음을 위해 다양한 혜택을 누리세요", "특별한 1%의 당신을 위해…" 같은 문구만 있으면 그 줄을 빼고, 혜택을 다시 수집하세요(못 채우면 `sourceReviewPending: true`).
+2. **혜택이 아니라 광고 문구는 혜택이 아닙니다.** "빛나는 젊음을 위해 다양한 혜택을 누리세요", "특별한 1%의 당신을 위해…" 같은 문구만 있으면 그 줄을 빼고, 혜택을 다시 수집하세요(못 채우면 `sourceReviewPending: true`). 롯데 L.POINT 고객정보 동의 안내, 국제브랜드(Platinum·MasterCard WORLD) 안내, 유효기간이 지난 서비스 안내, 매출 취소 시 실적 기준, 해외 이용 수수료 산식처럼 **혜택이 아닌 안내 줄도 혜택 표에서 뺍니다**(2026-12-12 F012 정리).
 3. **정액·구간 혜택은 `%`로 억지 변환하지 말고 `spendingPlans`로.** (2026-12-01부터 영화·놀이공원·패밀리레스토랑 같은 정액·입장형은 계획에 있어도 피킹률에서 자동으로 빠집니다 — 14장 '정액·입장형 혜택 제외') 영화 4,000원(건당 1만원 이상·월 2회)처럼 정액이면 ① 안내된 최소 결제금액으로 환산한 비율(4,000/10,000=40%)과 ② 정액×횟수(8,000원)를 월 한도로 적고 `note`에 "실제 결제금액이 크면 할인율은 낮아집니다"를 남깁니다. 렌탈·구독료 정액 할인이 실적 구간별 통합 한도와 겹치면 **% 요율로 만들지 말고** 배분 계획을 만들거나 `rewardCoveragePending`+사유로 둡니다.
 4. **A4는 "완성" 또는 "확인 대기" 둘 중 하나로 끝냅니다.** 혜택의 금전 부분을 요율이 모두 덮으면 `rewardModelComplete: true`, 아니면 `rewardCoveragePending: true` + `rewardCoverageNote`(무엇이 왜 빠졌는지). 아무 표시 없이 `rewardRates`만 두면 피킹률이 비거나 낮은 기본률만 나옵니다. 비금전 혜택(라운지·멤버십 등급)은 완성 판정을 막지 않습니다.
 5. **요율 `note`에만 적힌 한도는 계산되지 않습니다.** "특별분 월 15,000포인트", "추가 월 1,000마일"처럼 한도가 있으면 `monthlyCapUnits`(또는 `additionalMonthlyCapUnits`)에 넣어야 A6이 사라지고 표시가 한도를 반영합니다(예: IBK포인트3.8 해외 6.5% → 50만원 4.5%).
@@ -917,6 +948,8 @@ python3 tools/data/terms_to_plans.py --dry-run # 혜택 표 → 배분 계획 �
 python3 tools/data/terms_to_plans.py           # terms-plans.json.gz 갱신
 python3 tools/data/terms_plans_diff.py --md docs/terms-plans-drift.md   # 전체 재생성하면 무엇이 달라지는지(저장 안 함)
 cd paymorevent && node scripts/label-audit.mjs # 화면 라벨·적용처·추상 문구·`?` 남은 카드 (실제 benefitRow)
+# (2026-12-12) 화면과 같은 카드로 검사: verified-card-rules 패치와 상품설명서 정리본을 붙인 뒤 보고,
+# 정리본 표(terms.table)가 나오는 카드는 적용처·추상 문구를 보지 않음(라벨 깨짐은 목록 칩 때문에 계속 봄)
 node scripts/label-audit.mjs --card samsung-aap1452 --all    # 카드 하나 · 문제 줄 전부
 ```
 

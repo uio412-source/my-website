@@ -72,7 +72,6 @@
       ? v.toLocaleString("ko-KR", { maximumFractionDigits: v >= 1000 ? 0 : 2 }) + "원"
       : "$" + v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   };
-  const pct = (v) => (!Number.isFinite(v) ? "" : (v > 0 ? "+" : "") + (v * 100).toFixed(2) + "%");
   const dirOf = (v) => (v > 0 ? "up" : v < 0 ? "down" : "flat");
 
   function renderHead() {
@@ -88,7 +87,11 @@
     $("cm-lvbox").setAttribute("aria-label", level == null ? "줍줍LV 정보 없음" : `줍줍LV ${level}단계 / 10`);
     $("cm-price").textContent = fmtPrice(meta.close, meta.unit);
     const chg = $("cm-chg");
-    chg.textContent = pct(meta.change);
+    // 색과 함께 ▲▼ 기호, 화면 읽기에는 '상승/하락/보합'
+    const c = meta.change;
+    chg.innerHTML = Number.isFinite(c)
+      ? `<span class="sr-only">${c > 0 ? "상승" : c < 0 ? "하락" : "보합"} </span><span aria-hidden="true">${c > 0 ? "▲" : c < 0 ? "▼" : ""}</span>${(Math.abs(c) * 100).toFixed(2)}%`
+      : "";
     chg.className = "cm-chg " + dirOf(meta.change);
     $("cm-date").textContent = meta.date ? meta.date.slice(5).replace("-", ".") + " 종가" : "";
     $("cm-zone").hidden = !(meta.lv != null && meta.lv >= 900);
