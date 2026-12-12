@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Gift card spend and benefit eligibility matrix">
+  <rect width="960" height="540" fill="#f7f4ec"/>
+
+  <!-- Header -->
+  <line x1="72" y1="74" x2="888" y2="74" stroke="#14213d" stroke-opacity="0.18" stroke-width="1.5"/>
+  <text x="72" y="56" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2.2" fill="#14213d">ELIGIBILITY MATRIX</text>
+  <text x="888" y="56" text-anchor="end" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="#2456e8">CATALOG SNAPSHOT · 1,579 CARDS</text>
+
+  <!-- Matrix Frame -->
+  <!-- Column labels -->
+  <text x="348" y="114" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="800" letter-spacing="1.4" fill="#14213d">BENEFIT EXCLUDED / UNKNOWN</text>
+  <text x="716" y="114" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="800" letter-spacing="1.4" fill="#2456e8">BENEFIT ALLOWED</text>
+
+  <!-- Row labels -->
+  <g transform="translate(110 218) rotate(-90)">
+    <text text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="800" letter-spacing="1.4" fill="#2456e8">SPEND ALLOWED</text>
+  </g>
+  <g transform="translate(110 398) rotate(-90)">
+    <text text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="800" letter-spacing="1.4" fill="#14213d" fill-opacity="0.65">SPEND EXCLUDED</text>
+  </g>
+
+  <!-- Top-Left Cell: Spend Allowed / Benefit Excluded or Unknown -->
+  <g transform="translate(152 132)">
+    <rect width="388" height="170" rx="16" fill="#2456e8" fill-opacity="0.08" stroke="#2456e8" stroke-width="1.75"/>
+    <rect x="20" y="18" width="114" height="24" rx="12" fill="#2456e8"/>
+    <text x="77" y="34" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10" font-weight="800" letter-spacing="1" fill="#f7f4ec">SPEND FILL</text>
+    <!-- Card chips -->
+    <g transform="translate(20 56)">
+      <rect width="348" height="44" rx="10" fill="#f7f4ec" stroke="#14213d" stroke-width="1.5"/>
+      <text x="16" y="27" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="800" fill="#14213d">MG DEONAUN CHECK</text>
+      <text x="332" y="27" text-anchor="end" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#2456e8">SPEND ✓ · BNF ✕</text>
+    </g>
+    <g transform="translate(20 110)">
+      <rect width="348" height="44" rx="10" fill="#f7f4ec" stroke="#14213d" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <text x="16" y="27" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="800" fill="#14213d">ROYAL BLUE 1000</text>
+      <text x="332" y="27" text-anchor="end" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#14213d">SPEND ✓ · BNF ?</text>
+    </g>
+  </g>
+
+  <!-- Top-Right Cell: Spend Allowed & Benefit Allowed -->
+  <g transform="translate(556 132)">
+    <rect width="332" height="170" rx="16" fill="#14213d" stroke="#14213d" stroke-width="2"/>
+    <rect x="20" y="18" width="128" height="24" rx="12" fill="#f2b544"/>
+    <text x="84" y="34" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10" font-weight="800" letter-spacing="1" fill="#14213d">DIRECT EARN</text>
+    <text x="312" y="35" text-anchor="end" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="800" fill="#f2b544">2 CARDS</text>
+    <g transform="translate(20 60)">
+      <rect width="292" height="88" rx="12" fill="#2456e8"/>
+      <text x="18" y="32" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#f7f4ec">&amp; MILEAGE PLATINUM</text>
+      <text x="18" y="54" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#f2b544">NO MIN SPEND · 1 MILE / 1,000</text>
+      <text x="18" y="74" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#f7f4ec" fill-opacity="0.85">SPEND ✓ · BENEFIT ✓</text>
+    </g>
+  </g>
+
+  <!-- Bottom-Left Cell: Both Excluded (Majority) -->
+  <g transform="translate(152 318)">
+    <rect width="388" height="162" rx="16" fill="#14213d" fill-opacity="0.06" stroke="#14213d" stroke-opacity="0.35" stroke-width="1.5"/>
+    <text x="24" y="42" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="800" letter-spacing="1.4" fill="#14213d">MOST CARDS EXCLUDED</text>
+    <text x="24" y="96" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="44" font-weight="800" fill="#14213d">720</text>
+    <text x="118" y="88" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#14213d">CONFIRMED BOTH</text>
+    <text x="118" y="106" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#14213d" fill-opacity="0.68">SPEND ✕ · BENEFIT ✕</text>
+    <line x1="24" y1="126" x2="364" y2="126" stroke="#14213d" stroke-opacity="0.16" stroke-width="1.5"/>
+    <text x="24" y="146" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#14213d" fill-opacity="0.7">CHECK EXCLUSION CLAUSE BEFORE PURCHASE</text>
+  </g>
+
+  <!-- Bottom-Right Cell: Rare / Edge -->
+  <g transform="translate(556 318)">
+    <rect width="332" height="162" rx="16" fill="#f7f4ec" stroke="#14213d" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <text x="24" y="42" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="800" letter-spacing="1.4" fill="#14213d" fill-opacity="0.7">EDGE CASES</text>
+    <text x="24" y="96" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="44" font-weight="800" fill="#14213d" fill-opacity="0.45">6</text>
+    <text x="70" y="88" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#14213d" fill-opacity="0.75">SPEND ✕ · BNF ✓</text>
+    <text x="70" y="106" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" fill="#14213d" fill-opacity="0.6">VERIFY TERMS BY ISSUER</text>
+    <line x1="24" y1="126" x2="308" y2="126" stroke="#14213d" stroke-opacity="0.14" stroke-width="1.5"/>
+    <text x="24" y="146" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#14213d" fill-opacity="0.6">REST: UNKNOWN OR PARTIAL</text>
+  </g>
+</svg>

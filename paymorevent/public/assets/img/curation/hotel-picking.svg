@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Effective hotel card value balance">
+  <rect width="960" height="540" fill="#f7f4ec"/>
+
+  <!-- Header -->
+  <line x1="72" y1="74" x2="888" y2="74" stroke="#14213d" stroke-opacity="0.18" stroke-width="1.5"/>
+  <text x="72" y="56" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2.2" fill="#14213d">EFFECTIVE VALUE MODEL</text>
+  <text x="888" y="56" text-anchor="end" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="#2456e8">ASSUMPTION BASED</text>
+
+  <!-- Left panel: Balance Scale -->
+  <g transform="translate(72 108)">
+    <rect width="420" height="368" rx="18" fill="#f7f4ec" stroke="#14213d" stroke-width="1.75"/>
+    <!-- Scale stand -->
+    <line x1="210" y1="92" x2="210" y2="302" stroke="#14213d" stroke-width="2"/>
+    <path d="M150 302 H270 L256 322 H164 Z" fill="#14213d"/>
+    <circle cx="210" cy="96" r="8" fill="#f2b544" stroke="#14213d" stroke-width="1.75"/>
+
+    <!-- Tilted beam (heavier value on right) -->
+    <line x1="92" y1="126" x2="328" y2="164" stroke="#14213d" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Left pan: Annual Fee -->
+    <line x1="106" y1="128" x2="82" y2="206" stroke="#14213d" stroke-width="1.5"/>
+    <line x1="106" y1="128" x2="130" y2="206" stroke="#14213d" stroke-width="1.5"/>
+    <path d="M68 206 H144 L134 220 H78 Z" fill="#14213d"/>
+    <rect x="78" y="168" width="56" height="38" rx="6" fill="#14213d" fill-opacity="0.14" stroke="#14213d" stroke-width="1.75"/>
+    <text x="106" y="191" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="800" fill="#14213d">FEE</text>
+
+    <!-- Right pan: Stacked Value Blocks -->
+    <line x1="314" y1="162" x2="282" y2="246" stroke="#14213d" stroke-width="1.5"/>
+    <line x1="314" y1="162" x2="346" y2="246" stroke="#14213d" stroke-width="1.5"/>
+    <path d="M268 246 H360 L350 260 H278 Z" fill="#2456e8"/>
+    <!-- 3 stacked blocks -->
+    <rect x="278" y="218" width="72" height="28" rx="5" fill="#f2b544" stroke="#14213d" stroke-width="1.5"/>
+    <text x="314" y="236" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10" font-weight="800" fill="#14213d">NIGHT</text>
+    <rect x="282" y="188" width="64" height="26" rx="5" fill="#2456e8" stroke="#14213d" stroke-width="1.5"/>
+    <text x="314" y="205" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#f7f4ec">PERK</text>
+    <rect x="288" y="160" width="52" height="24" rx="5" fill="#f7f4ec" stroke="#14213d" stroke-width="1.5"/>
+    <text x="314" y="176" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="9" font-weight="800" fill="#14213d">PTS</text>
+
+    <text x="210" y="348" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4" fill="#14213d">NET = NIGHT + PERK + PTS - FEE</text>
+  </g>
+
+  <!-- Right panel: 1-Night Assumption Bars -->
+  <g transform="translate(520 108)">
+    <rect width="368" height="368" rx="18" fill="#14213d"/>
+    <text x="28" y="42" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="#f2b544">1-NIGHT VALUATION SCENARIO</text>
+    <text x="28" y="62" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" fill="#f7f4ec" fill-opacity="0.7">FREE NIGHT VALUE vs ANNUAL FEE (KRW)</text>
+
+    <!-- Baseline zero line -->
+    <line x1="126" y1="92" x2="126" y2="304" stroke="#f7f4ec" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <text x="126" y="324" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#f7f4ec" fill-opacity="0.65">0</text>
+
+    <!-- Row 1: 250K / night -->
+    <text x="28" y="126" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#f7f4ec">250K / NT</text>
+    <!-- 1 night vs 267K: -17K -->
+    <rect x="114" y="108" width="12" height="14" rx="3" fill="#f7f4ec" fill-opacity="0.55"/>
+    <!-- 2 nights vs 500K: 0 -->
+    <circle cx="126" cy="134" r="5" fill="#f2b544"/>
+    <text x="142" y="138" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#f2b544">EVEN (2N)</text>
+
+    <!-- Row 2: 350K / night -->
+    <text x="28" y="200" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#f7f4ec">350K / NT</text>
+    <!-- 1 night vs 267K: +83K -->
+    <rect x="126" y="180" width="46" height="16" rx="4" fill="#2456e8"/>
+    <text x="180" y="192" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#f7f4ec">+83K (1N)</text>
+    <!-- 2 nights vs 500K: +200K -->
+    <rect x="126" y="202" width="108" height="16" rx="4" fill="#f2b544"/>
+    <text x="242" y="214" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#f2b544">+200K (2N)</text>
+
+    <!-- Row 3: 450K / night -->
+    <text x="28" y="274" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#f7f4ec">450K / NT</text>
+    <!-- 1 night vs 267K: +183K -->
+    <rect x="126" y="254" width="98" height="16" rx="4" fill="#2456e8"/>
+    <text x="232" y="266" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#f7f4ec">+183K (1N)</text>
+    <!-- 2 nights vs 500K: +400K -->
+    <rect x="126" y="276" width="154" height="16" rx="4" fill="#f2b544"/>
+    <text x="288" y="288" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#f2b544">+400K (2N)</text>
+
+    <!-- Legend -->
+    <rect x="28" y="336" width="10" height="10" rx="2" fill="#2456e8"/>
+    <text x="44" y="345" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10" fill="#f7f4ec" fill-opacity="0.8">1N (267K FEE)</text>
+    <rect x="156" y="336" width="10" height="10" rx="2" fill="#f2b544"/>
+    <text x="172" y="345" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10" fill="#f7f4ec" fill-opacity="0.8">2N (500K FEE)</text>
+  </g>
+</svg>
