@@ -1,0 +1,486 @@
+{
+ "type": "card-terms",
+ "issuer": "MG새마을금고",
+ "collectedAt": "2026-12-13",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "mg-105023",
+   "queueKey": "mg-105023",
+   "name": "시장愛 온 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://mbank.kfcc.co.kr/CARD/06/PMWCARD060201?PRDT_CD=105023",
+   "termsUrl": null,
+   "docDate": "2026-11-25",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 300000,
+   "spendExclusions": [
+    "해외 가맹점 이용금액(CD/ATM 인출 포함)",
+    "소액신용결제(+후불교통) 이용금액",
+    "국세·지방세·관세·공과금(수도·전기·도시가스 등)",
+    "우편요금",
+    "상품권·포인트·선불카드 구매·충전·이용액",
+    "공공기관운영시설·대학(대학원) 등록금",
+    "아파트관리비",
+    "4대보험료",
+    "범칙금"
+   ],
+   "benefitExclusions": [
+    "상품권·선불카드·기프트카드 구입 및 충전금액",
+    "백화점·할인점·아울렛·쇼핑몰·공항·호텔 등 입점·임대 매장",
+    "간편결제(카카오페이·네이버페이·PAYCO 등) 결제",
+    "자동차판매 업종"
+   ],
+   "benefits": [
+    {
+     "label": "전통시장·온누리",
+     "place": "전국 전통시장, 온누리상품권 가맹점",
+     "value": "15%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "건당 1만원 이상 · 일 1회 · 통합할인한도",
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 6000
+      },
+      {
+       "spend": 600000,
+       "cap": 12000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      },
+      {
+       "spend": 2000000,
+       "cap": 20000
+      }
+     ]
+    },
+    {
+     "label": "나들가게·친환경",
+     "place": "전국 나들가게, 한살림, 자연드림, 초록마을",
+     "value": "15%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "limits": "건당 1만원 이상 · 일 1회 · 통합할인한도",
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 6000
+      },
+      {
+       "spend": 600000,
+       "cap": 12000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      },
+      {
+       "spend": 2000000,
+       "cap": 20000
+      }
+     ]
+    },
+    {
+     "label": "대형마트·슈퍼",
+     "place": "이마트·롯데마트, 이마트 에브리데이·롯데슈퍼·GS THE FRESH",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "limits": "건당 3만원 이상 · 일 1회·월 4회"
+    },
+    {
+     "label": "디저트",
+     "place": "파리바게트, 파리크라상, 뚜레쥬르, 빚은, 베스킨라빈스, 설빙",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "limits": "건당 1만원 이상"
+    },
+    {
+     "label": "커피전문점",
+     "place": "스타벅스, 투썸플레이스, 폴바셋, 이디야, 커피빈, 메가커피, 컴포즈커피, 빽다방",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "limits": "건당 1만원 이상"
+    },
+    {
+     "label": "해외 수수료",
+     "place": "해외 이용",
+     "value": "면제",
+     "valueType": "면제",
+     "limits": "해외 이용 수수료 면제",
+     "conditions": [
+      "국제브랜드 수수료 1.1%는 별도"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "mg-104064",
+   "queueKey": "mg-104064",
+   "name": "라이프핏 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://mbank.kfcc.co.kr/CARD/06/PMWCARD060201?PRDT_CD=104064",
+   "termsUrl": null,
+   "docDate": "2026-11-25",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Mastercard"
+   ],
+   "minimumSpend": 200000,
+   "spendExclusions": [
+    "해외 가맹점 이용금액(CD/ATM 인출 포함)",
+    "소액신용결제(+후불교통) 이용금액",
+    "국세·지방세·관세·공과금(수도·전기·도시가스 등)",
+    "우편요금",
+    "상품권·포인트·선불카드 구매·충전·이용액",
+    "공공기관운영시설·대학(대학원) 등록금",
+    "아파트관리비",
+    "4대보험료",
+    "범칙금"
+   ],
+   "benefitExclusions": [
+    "상품권·선불카드·기프트카드 구입 및 충전금액",
+    "백화점·할인점·아울렛·쇼핑몰·공항·호텔 등 입점·임대 매장",
+    "간편결제(카카오페이·네이버페이·PAYCO 등) 결제",
+    "자동차판매 업종"
+   ],
+   "benefits": [
+    {
+     "label": "자동납부",
+     "place": "도시가스·전기요금·아파트관리비·사립유치원 교육경비·초중고 학부모부담금 자동납부",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "limits": "월 1회 · 통합 월 5천/1만/1.5만원",
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 15000
+      }
+     ]
+    },
+    {
+     "label": "통신비",
+     "place": "SKT·KT·LG U+·KT엠모바일 자동납부",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "limits": "월 1회 · 통합 월 5천/1만/1.5만원",
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 15000
+      }
+     ]
+    },
+    {
+     "label": "커피전문점",
+     "place": "스타벅스, 커피빈, 투썸플레이스, 메가커피, 컴포즈커피, 빽다방, 매머드커피(앱결제 포함)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "limits": "일 1회·월 5회 · 통합 월 5천/1만/1.5만원",
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 15000
+      }
+     ],
+     "conditions": [
+      "직영 매장 및 브랜드 자체 앱 결제. 입점 매장, 상품권·카드·포인트 구매와 충전 제외"
+     ]
+    },
+    {
+     "label": "편의점·생활",
+     "place": "GS25, CU, 세븐일레븐, 이마트24, 다이소, 올리브영",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "limits": "일 1회·월 5회 · 통합 월 5천/1만/1.5만원",
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 15000
+      }
+     ],
+     "conditions": [
+      "오프라인 직접 결제에 한함. 매장에서 즉시 할인하는 혜택이 아니라 사후 캐시백"
+     ]
+    },
+    {
+     "label": "포토",
+     "place": "인생네컷, 포토이즘, 포토시그니처, 하루필름",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "limits": "일 1회·월 5회 · 통합 월 5천/1만/1.5만원",
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 400000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 15000
+      }
+     ],
+     "conditions": [
+      "오프라인 직접 결제에 한함. 매장에서 즉시 할인하는 혜택이 아니라 사후 캐시백"
+     ]
+    },
+    {
+     "label": "해외 수수료",
+     "place": "해외 이용",
+     "value": "면제",
+     "valueType": "면제",
+     "limits": "해외 이용 수수료 면제",
+     "conditions": [
+      "해외 가맹점 결제 해외서비스 수수료 0.25% 면제, Mastercard 1% 별도"
+     ]
+    }
+   ],
+   "grace": "발급월 포함 2개월은 전월실적과 관계없이 월 통합 5,000원",
+   "spendBasis": "전월 라이프핏 정상 이용금액. 캐시백은 매입 후 결제계좌 입금. 자동납부 등 실적 제외 항목과 캐시백 대상은 별개"
+  },
+  {
+   "cardId": "mg-103827",
+   "queueKey": "mg-103827",
+   "name": "더담은 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://mbank.kfcc.co.kr/CARD/06/PMWCARD060201?PRDT_CD=103827",
+   "termsUrl": null,
+   "docDate": "2026-11-25",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 500000,
+   "spendExclusions": [
+    "해외 가맹점 이용금액(CD/ATM 인출 포함)",
+    "소액신용결제(+후불교통) 이용금액",
+    "국세·지방세·관세·공과금(수도·전기·도시가스 등)",
+    "우편요금",
+    "상품권·포인트·선불카드 구매·충전·이용액",
+    "공공기관운영시설·대학(대학원) 등록금",
+    "아파트관리비",
+    "4대보험료",
+    "범칙금"
+   ],
+   "benefitExclusions": [
+    "상품권·선불카드·기프트카드 구입 및 충전금액",
+    "백화점·할인점·아울렛·쇼핑몰·공항·호텔 등 입점·임대 매장",
+    "간편결제(카카오페이·네이버페이·PAYCO 등) 결제",
+    "자동차판매 업종"
+   ],
+   "benefits": [
+    {
+     "label": "학원·온라인강의",
+     "place": "학원 업종, 온라인강의(메가스터디·대성마이맥·이투스·해커스어학원·아발론교육·에듀윌)",
+     "value": "2,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "건당 5만원 이상 · 일 1회·월 5회",
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 900000,
+       "cap": 20000
+      }
+     ]
+    },
+    {
+     "label": "주유·충전",
+     "place": "전국 주유소·LPG충전소·전기차충전소",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 500000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "건당 5만원 이상 · 일 1회·월 5회",
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 900000,
+       "cap": 20000
+      }
+     ]
+    },
+    {
+     "label": "음식점",
+     "place": "일반음식점 업종",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 500000,
+     "cap": 3000,
+     "capScope": "월",
+     "limits": "건당 2만원 이상 · 일 1회·월 3회",
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 900000,
+       "cap": 20000
+      }
+     ]
+    },
+    {
+     "label": "마트·이커머스",
+     "place": "이마트·롯데마트·홈플러스, 롯데슈퍼·홈플러스 익스프레스·GS THE FRESH, 쿠팡·마켓컬리·SSG.COM",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 500000,
+     "cap": 3000,
+     "capScope": "월",
+     "limits": "건당 3만원 이상 · 월 3회",
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 900000,
+       "cap": 20000
+      }
+     ]
+    },
+    {
+     "label": "편의점",
+     "place": "GS25, CU, 세븐일레븐, 이마트24",
+     "value": "500원",
+     "valueType": "캐시백",
+     "minimumSpend": 500000,
+     "cap": 1500,
+     "capScope": "월",
+     "limits": "건당 5천원 이상 · 월 3회",
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 900000,
+       "cap": 20000
+      }
+     ]
+    },
+    {
+     "label": "해외 수수료",
+     "place": "해외 이용",
+     "value": "면제",
+     "valueType": "면제",
+     "limits": "해외 이용 수수료 면제",
+     "conditions": [
+      "국제브랜드 수수료 1.1%는 별도"
+     ]
+    }
+   ]
+  }
+ ]
+}

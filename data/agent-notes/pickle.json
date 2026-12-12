@@ -1,7 +1,7 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-12T07:10:00+09:00",
+ "updatedAt": "2026-12-13T05:30:00+09:00",
  "lock": null,
  "runs": [
   {
@@ -449,6 +449,12 @@
    "kind": "events",
    "pr": 842,
    "summary": "Mr사이트 전 영역 최신화 — BC카드(페이북) 신규 17건(연회비 100% 5건·롯데월드 50%·마이태그·와그·다이닝 40%·업종별 무이자 등, 광고성 여행사·보험 15건 제외), 마이리얼트립 기간 12-01~12-24 정정, 현대 NOL 카드 발급 종료 공지(12-14) card-products 등록, travel-events 만료 26건 inbox 원본에서 삭제. 하나 페이워치 공지 확보(카드 DB에 ID 없음)·이응패스 여민전은 NH 카드라 미적용. 호텔 신년 패키지 2건은 인정 도메인 밖(shinhancard·glad-hotels)으로 미등록."
+  },
+  {
+   "at": "2026-12-13T05:10:00+09:00",
+   "kind": "audit",
+   "pr": null,
+   "summary": "12일차 야간 검수 — 원문 대조 312장(신규 192·재확인 120). MG새마을금고 카드 상세를 정적 청크(assets/js/PMW<PRDT_CD>Prdt-<hash>.js)로 받는 새 경로를 뚫어 9장을 판독하고 통합할인한도 구간을 sharedTiers로 보완(105023·104064·103827, 103827은 모델 그룹 g0). A13 20→3(남은 3건 신한) — 부산 2·우체국 1·전북 2·NH 1·하나 1의 혜택별 전월실적을 요율에 반영. A14 2→0(samsung-aap1602는 혜택 안 업종 통합 한도라 shared 이름 분리). NH 국민행복 2장에 B-Type·C-Type 표 추가. A3 44→47(우체국 개이득 실적 하한 반영), A6 49·A12 23 유지, A8~A11·A15·A16 0 유지, B1 157·B2 726, validate 649파일·unittest 34건 통과, 유료 모델 0회."
   }
  ],
  "skipped": [
@@ -2032,6 +2038,27 @@
    "reason": "공식 페이지가 shinhancard.com·glad-hotels.com이라 hotel-events 인정 도메인 밖이었음",
    "retry": "인정 도메인을 넓힌 뒤 등록 — HOTEL_EVENT_DOMAINS(독립 호텔+카드사 공식)로 해결",
    "ref": "PR #844"
+  },
+  {
+   "at": "2026-12-13",
+   "target": "mg-deonaun 더나은 체크카드",
+   "status": "open",
+   "reason": "상세 주소에 PRDT_CD가 없어 MG 카드 상세 정적 청크(PMW<코드>Prdt)로 열리지 않음",
+   "retry": "MG 상품몰 목록에서 PRDT_CD 확인 후 정적 청크로 판독"
+  },
+  {
+   "at": "2026-12-13",
+   "target": "우리 42·광주 35·현대 20장 (원문 껍데기)",
+   "status": "open",
+   "reason": "termsUrl 요청이 셸/약관만 반환(NHN·SPA 렌더). 정리본 숫자 대조에 쓸 혜택 표가 없음",
+   "retry": "브라우저 탭 textContent(우리)·같은 출처 iframe(광주)·가이드북 PDF(현대)로 10~15장씩"
+  },
+  {
+   "at": "2026-12-13",
+   "target": "travel-events",
+   "status": "open",
+   "reason": "12-05 이후 새 수집 없음(항공사 프로모션 페이지 동적 렌더)",
+   "retry": "대한항공·아시아나·마이리얼트립 프로모션 페이지를 브라우저로 확인"
   }
  ]
 }
