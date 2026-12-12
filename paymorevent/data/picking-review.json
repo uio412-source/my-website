@@ -15171,9 +15171,861 @@
       "rewardCoveragePending": false,
       "rewardComponentsPending": false,
       "rewardCoverageNote": "신한 EVerywhere 생활 캐시백(구독 20%, 통신·편의점·커피 5%)은 네 영역 통합 월 5천원이고, 전기차 충전은 전월 40만원 30%(월 1.5만원)·80만원 50%(월 2만원)입니다. 생활 캐시백을 무한도로 보던 값을 고쳤습니다(2026-12-11 원문 대조)."
+    },
+    "nh-90010031": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 40만원 · Smart PASS 팩",
+          "minimumSpend": 400000,
+          "budget": 400000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "traffic",
+              "cap": 10000
+            },
+            {
+              "id": "life",
+              "cap": 5000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-traffic",
+              "label": "버스·지하철·택시·철도 7%",
+              "ratePercent": 7,
+              "monthlyCap": null,
+              "groupIds": [
+                "traffic"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "교통 통합 월 한도 안에서."
+            },
+            {
+              "id": "2-mobility",
+              "label": "공유모빌리티·전기차 충전 7%",
+              "ratePercent": 7,
+              "monthlyCap": null,
+              "groupIds": [
+                "traffic"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "렌터카·쏘카·그린카·카카오T바이크·전기차 충전, 교통 통합 월 한도 안에서."
+            },
+            {
+              "id": "3-life",
+              "label": "오픈마켓·배달앱·H&B 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "쿠팡·11번가·G마켓·옥션·농협몰·배달의민족·요기요, 올리브영 등(온라인 제외). 생활 통합 월 한도 안에서."
+            },
+            {
+              "id": "4-tel",
+              "label": "이동통신 자동납부 5%(월 1건)",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "SKT·KT·LGU+ 자동납부 월 1건, 생활 통합 월 한도 안에서."
+            },
+            {
+              "id": "9-coffee",
+              "label": "커피 2,000원(월 2회)",
+              "ratePercent": 20,
+              "monthlyCap": 4000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "스타벅스·이디야·커피빈·투썸플레이스, 건당 1만원 이상, 월 2회. 정액이라 건당 최소 결제금액 1만원으로 환산.",
+              "maxSpend": 20000
+            },
+            {
+              "id": "9-cvs",
+              "label": "편의점 1,000원(월 2회)",
+              "ratePercent": 10,
+              "monthlyCap": 2000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "GS25·CU, 건당 1만원 이상, 월 2회. 정액이라 건당 최소 결제금액 1만원으로 환산.",
+              "maxSpend": 20000
+            }
+          ],
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+          "notes": [
+            "팩 2종 중 1종 선택이라 Best OIL 팩과 Smart PASS 팩을 따로 계산."
+          ]
+        },
+        {
+          "label": "전월 50만원 · Best OIL 팩",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-oil",
+              "label": "주유 5%",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "전국 주유소·LPG충전소, 일 이용금액 10만원까지. 유류판매점 제외."
+            },
+            {
+              "id": "2-repair",
+              "label": "자동차정비·주차 5%",
+              "ratePercent": 5,
+              "monthlyCap": 3000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "온라인결제 제외, 월 3천원."
+            },
+            {
+              "id": "3-kakaot",
+              "label": "카카오T대리·택시 5%",
+              "ratePercent": 5,
+              "monthlyCap": 3000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "카카오T대리는 자동결제 등록분만, 월 3천원."
+            },
+            {
+              "id": "9-coffee",
+              "label": "커피 2,000원(월 2회)",
+              "ratePercent": 20,
+              "monthlyCap": 4000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "스타벅스·이디야·커피빈·투썸플레이스, 건당 1만원 이상, 월 2회. 정액이라 건당 최소 결제금액 1만원으로 환산.",
+              "maxSpend": 20000
+            },
+            {
+              "id": "9-cvs",
+              "label": "편의점 1,000원(월 2회)",
+              "ratePercent": 10,
+              "monthlyCap": 2000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "GS25·CU, 건당 1만원 이상, 월 2회. 정액이라 건당 최소 결제금액 1만원으로 환산.",
+              "maxSpend": 20000
+            }
+          ],
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+          "notes": [
+            "팩 2종 중 1종 선택이라 Best OIL 팩과 Smart PASS 팩을 따로 계산.",
+            "차량 구매 1%(연 1회)는 연간 혜택이라 뺌."
+          ]
+        },
+        {
+          "label": "전월 80만원 · Smart PASS 팩",
+          "minimumSpend": 800000,
+          "budget": 800000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "traffic",
+              "cap": 20000
+            },
+            {
+              "id": "life",
+              "cap": 10000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-traffic",
+              "label": "버스·지하철·택시·철도 7%",
+              "ratePercent": 7,
+              "monthlyCap": null,
+              "groupIds": [
+                "traffic"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "교통 통합 월 한도 안에서."
+            },
+            {
+              "id": "2-mobility",
+              "label": "공유모빌리티·전기차 충전 7%",
+              "ratePercent": 7,
+              "monthlyCap": null,
+              "groupIds": [
+                "traffic"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "렌터카·쏘카·그린카·카카오T바이크·전기차 충전, 교통 통합 월 한도 안에서."
+            },
+            {
+              "id": "3-life",
+              "label": "오픈마켓·배달앱·H&B 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "쿠팡·11번가·G마켓·옥션·농협몰·배달의민족·요기요, 올리브영 등(온라인 제외). 생활 통합 월 한도 안에서."
+            },
+            {
+              "id": "4-tel",
+              "label": "이동통신 자동납부 5%(월 1건)",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "life"
+              ],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "SKT·KT·LGU+ 자동납부 월 1건, 생활 통합 월 한도 안에서."
+            },
+            {
+              "id": "9-coffee",
+              "label": "커피 2,000원(월 2회)",
+              "ratePercent": 20,
+              "monthlyCap": 4000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "스타벅스·이디야·커피빈·투썸플레이스, 건당 1만원 이상, 월 2회. 정액이라 건당 최소 결제금액 1만원으로 환산.",
+              "maxSpend": 20000
+            },
+            {
+              "id": "9-cvs",
+              "label": "편의점 1,000원(월 2회)",
+              "ratePercent": 10,
+              "monthlyCap": 2000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "GS25·CU, 건당 1만원 이상, 월 2회. 정액이라 건당 최소 결제금액 1만원으로 환산.",
+              "maxSpend": 20000
+            }
+          ],
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+          "notes": [
+            "팩 2종 중 1종 선택이라 Best OIL 팩과 Smart PASS 팩을 따로 계산."
+          ]
+        },
+        {
+          "label": "전월 100만원 · Best OIL 팩",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-oil",
+              "label": "주유 5%",
+              "ratePercent": 5,
+              "monthlyCap": 20000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "전국 주유소·LPG충전소, 일 이용금액 10만원까지. 유류판매점 제외."
+            },
+            {
+              "id": "2-repair",
+              "label": "자동차정비·주차 5%",
+              "ratePercent": 5,
+              "monthlyCap": 3000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "온라인결제 제외, 월 3천원."
+            },
+            {
+              "id": "3-kakaot",
+              "label": "카카오T대리·택시 5%",
+              "ratePercent": 5,
+              "monthlyCap": 3000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "카카오T대리는 자동결제 등록분만, 월 3천원."
+            },
+            {
+              "id": "9-coffee",
+              "label": "커피 2,000원(월 2회)",
+              "ratePercent": 20,
+              "monthlyCap": 4000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "스타벅스·이디야·커피빈·투썸플레이스, 건당 1만원 이상, 월 2회. 정액이라 건당 최소 결제금액 1만원으로 환산.",
+              "maxSpend": 20000
+            },
+            {
+              "id": "9-cvs",
+              "label": "편의점 1,000원(월 2회)",
+              "ratePercent": 10,
+              "monthlyCap": 2000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "GS25·CU, 건당 1만원 이상, 월 2회. 정액이라 건당 최소 결제금액 1만원으로 환산.",
+              "maxSpend": 20000
+            }
+          ],
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+          "notes": [
+            "팩 2종 중 1종 선택이라 Best OIL 팩과 Smart PASS 팩을 따로 계산.",
+            "차량 구매 1%(연 1회)는 연간 혜택이라 뺌."
+          ]
+        },
+        {
+          "label": "전월 150만원 · Best OIL 팩",
+          "minimumSpend": 1500000,
+          "budget": 1500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-oil",
+              "label": "주유 5%",
+              "ratePercent": 5,
+              "monthlyCap": 30000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "전국 주유소·LPG충전소, 일 이용금액 10만원까지. 유류판매점 제외."
+            },
+            {
+              "id": "2-repair",
+              "label": "자동차정비·주차 5%",
+              "ratePercent": 5,
+              "monthlyCap": 3000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "온라인결제 제외, 월 3천원."
+            },
+            {
+              "id": "3-kakaot",
+              "label": "카카오T대리·택시 5%",
+              "ratePercent": 5,
+              "monthlyCap": 3000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "카카오T대리는 자동결제 등록분만, 월 3천원."
+            },
+            {
+              "id": "9-coffee",
+              "label": "커피 2,000원(월 2회)",
+              "ratePercent": 20,
+              "monthlyCap": 4000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "스타벅스·이디야·커피빈·투썸플레이스, 건당 1만원 이상, 월 2회. 정액이라 건당 최소 결제금액 1만원으로 환산.",
+              "maxSpend": 20000
+            },
+            {
+              "id": "9-cvs",
+              "label": "편의점 1,000원(월 2회)",
+              "ratePercent": 10,
+              "monthlyCap": 2000,
+              "groupIds": [],
+              "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+              "note": "GS25·CU, 건당 1만원 이상, 월 2회. 정액이라 건당 최소 결제금액 1만원으로 환산.",
+              "maxSpend": 20000
+            }
+          ],
+          "sourceUrl": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010031&WRS_TUP_C=F10040",
+          "notes": [
+            "팩 2종 중 1종 선택이라 Best OIL 팩과 Smart PASS 팩을 따로 계산.",
+            "차량 구매 1%(연 1회)는 연간 혜택이라 뺌."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "올바른OIL&PASS카드는 팩 2종 중 하나를 고릅니다. Best OIL 팩은 주유 5%(전월 50·100·150만원 월 1·2·3만원)와 정비·주차·카카오T 5%(각 월 3천원), Smart PASS 팩은 교통 7%(전월 40·80만원 통합 월 1·2만원)와 생활 5%(월 5천·1만원)를 주고, 커피 2천원·편의점 1천원(각 월 2회)은 공통입니다(2026-12-12 공식 페이지 대조)."
+    },
+    "woori-500101": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 20만원 · 영역별 한도",
+          "minimumSpend": 200000,
+          "budget": 200000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-shop",
+              "label": "SHOPPING 5%",
+              "ratePercent": 5,
+              "monthlyCap": 2000,
+              "groupIds": [],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500101",
+              "note": "쿠팡(쿠페이)·무신사·지그재그, 건당 최대 1천원."
+            },
+            {
+              "id": "2-eat",
+              "label": "EAT 5%",
+              "ratePercent": 5,
+              "monthlyCap": 2000,
+              "groupIds": [],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500101",
+              "note": "스타벅스 사이렌오더·배달의민족·쿠팡이츠·B마트·컬리, 건당 최대 1천원."
+            },
+            {
+              "id": "3-play",
+              "label": "PLAY 5%",
+              "ratePercent": 5,
+              "monthlyCap": 3000,
+              "groupIds": [],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500101",
+              "note": "넷플릭스·멜론 정기결제, NOL인터파크·YES24·티켓링크·멜론티켓, 건당 최대 1천원."
+            },
+            {
+              "id": "4-life",
+              "label": "LIFE 5%",
+              "ratePercent": 5,
+              "monthlyCap": 3000,
+              "groupIds": [],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500101",
+              "note": "후불교통(고속·시외·공항버스 제외)·이동통신 자동납부, 건당 최대 1천원."
+            }
+          ],
+          "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500101",
+          "notes": [
+            "건당 최대 1천원이라 2만원 이하 결제를 여러 번 한 것으로 계산(건당 한도 계산 규칙).",
+            "안경·해외·어학시험 5%는 건당 1천원 한도만 있고 월 한도가 정리본에 없어 계산에서 뺌."
+          ]
+        },
+        {
+          "label": "전월 50만원 · 영역별 한도",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-shop",
+              "label": "SHOPPING 5%",
+              "ratePercent": 5,
+              "monthlyCap": 4000,
+              "groupIds": [],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500101",
+              "note": "쿠팡(쿠페이)·무신사·지그재그, 건당 최대 1천원."
+            },
+            {
+              "id": "2-eat",
+              "label": "EAT 5%",
+              "ratePercent": 5,
+              "monthlyCap": 4000,
+              "groupIds": [],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500101",
+              "note": "스타벅스 사이렌오더·배달의민족·쿠팡이츠·B마트·컬리, 건당 최대 1천원."
+            },
+            {
+              "id": "3-play",
+              "label": "PLAY 5%",
+              "ratePercent": 5,
+              "monthlyCap": 6000,
+              "groupIds": [],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500101",
+              "note": "넷플릭스·멜론 정기결제, NOL인터파크·YES24·티켓링크·멜론티켓, 건당 최대 1천원."
+            },
+            {
+              "id": "4-life",
+              "label": "LIFE 5%",
+              "ratePercent": 5,
+              "monthlyCap": 6000,
+              "groupIds": [],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500101",
+              "note": "후불교통(고속·시외·공항버스 제외)·이동통신 자동납부, 건당 최대 1천원."
+            }
+          ],
+          "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500101",
+          "notes": [
+            "건당 최대 1천원이라 2만원 이하 결제를 여러 번 한 것으로 계산(건당 한도 계산 규칙).",
+            "안경·해외·어학시험 5%는 건당 1천원 한도만 있고 월 한도가 정리본에 없어 계산에서 뺌."
+          ]
+        },
+        {
+          "label": "전월 70만원 · 영역별 한도",
+          "minimumSpend": 700000,
+          "budget": 700000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-shop",
+              "label": "SHOPPING 5%",
+              "ratePercent": 5,
+              "monthlyCap": 6000,
+              "groupIds": [],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500101",
+              "note": "쿠팡(쿠페이)·무신사·지그재그, 건당 최대 1천원."
+            },
+            {
+              "id": "2-eat",
+              "label": "EAT 5%",
+              "ratePercent": 5,
+              "monthlyCap": 6000,
+              "groupIds": [],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500101",
+              "note": "스타벅스 사이렌오더·배달의민족·쿠팡이츠·B마트·컬리, 건당 최대 1천원."
+            },
+            {
+              "id": "3-play",
+              "label": "PLAY 5%",
+              "ratePercent": 5,
+              "monthlyCap": 9000,
+              "groupIds": [],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500101",
+              "note": "넷플릭스·멜론 정기결제, NOL인터파크·YES24·티켓링크·멜론티켓, 건당 최대 1천원."
+            },
+            {
+              "id": "4-life",
+              "label": "LIFE 5%",
+              "ratePercent": 5,
+              "monthlyCap": 9000,
+              "groupIds": [],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500101",
+              "note": "후불교통(고속·시외·공항버스 제외)·이동통신 자동납부, 건당 최대 1천원."
+            }
+          ],
+          "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=500101",
+          "notes": [
+            "건당 최대 1천원이라 2만원 이하 결제를 여러 번 한 것으로 계산(건당 한도 계산 규칙).",
+            "안경·해외·어학시험 5%는 건당 1천원 한도만 있고 월 한도가 정리본에 없어 계산에서 뺌."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "QWERTY 우리카드 체크는 SHOPPING·EAT를 전월 20·50·70만원 구간별 월 2천·4천·6천원, PLAY·LIFE를 월 3천·6천·9천원까지 5%(건당 1천원) 할인합니다. 한도 없이 5%로 보던 값을 고쳤습니다(2026-12-12 상품설명서 정리본 대조)."
+    },
+    "woori-103483": {
+      "rewardRates": [],
+      "spendingPlans": [
+        {
+          "label": "전월 50만원 · 갤러리아 월 1만원",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-galleria",
+              "label": "갤러리아 백화점·몰 5%",
+              "ratePercent": 5,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103483",
+              "note": "청구할인 5~7% 중 구간별 비율이 원문에서 확인되지 않아 낮은 쪽 5%로 계산. 무이자할부 결제 제외."
+            },
+            {
+              "id": "2-life",
+              "label": "교통·배달·OTT 3%",
+              "ratePercent": 3,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103483",
+              "note": "KTX·SRT·카카오T, 배달의민족·쿠팡이츠(건당 2만원 이상), 넷플릭스·티빙·유튜브 프리미엄, 월 통합 1만원."
+            }
+          ],
+          "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103483",
+          "notes": [
+            "갤러리아 현장할인 5%(직전 3개월 구매 시 월 3회)·문화센터 5%는 현장할인이라 뺌.",
+            "100만원 구간 청구할인율이 7%일 수 있지만 확인 전이라 5%로 둠."
+          ]
+        },
+        {
+          "label": "전월 100만원 · 갤러리아 월 2만원",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "1-galleria",
+              "label": "갤러리아 백화점·몰 5%",
+              "ratePercent": 5,
+              "monthlyCap": 20000,
+              "groupIds": [],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103483",
+              "note": "청구할인 5~7% 중 구간별 비율이 원문에서 확인되지 않아 낮은 쪽 5%로 계산. 무이자할부 결제 제외."
+            },
+            {
+              "id": "2-life",
+              "label": "교통·배달·OTT 3%",
+              "ratePercent": 3,
+              "monthlyCap": 10000,
+              "groupIds": [],
+              "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103483",
+              "note": "KTX·SRT·카카오T, 배달의민족·쿠팡이츠(건당 2만원 이상), 넷플릭스·티빙·유튜브 프리미엄, 월 통합 1만원."
+            }
+          ],
+          "sourceUrl": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=103483",
+          "notes": [
+            "갤러리아 현장할인 5%(직전 3개월 구매 시 월 3회)·문화센터 5%는 현장할인이라 뺌.",
+            "100만원 구간 청구할인율이 7%일 수 있지만 확인 전이라 5%로 둠."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "갤러리아 Platinum 우리카드는 갤러리아 백화점·몰을 전월 50·100만원 구간별 월 1·2만원까지 5~7% 청구할인하고, 교통·배달·OTT를 3%(월 통합 1만원) 할인합니다. 한도 없이 5%로 보던 값을 고쳤습니다(2026-12-12 상품설명서 정리본 대조)."
+    },
+    "cu-credit-5": {
+      "rewardRates": [
+        {
+          "label": "쇼핑 5% · 전월 50만원 미만",
+          "spendUnit": 100,
+          "rewardUnits": 5,
+          "rewardUnit": "원",
+          "unitValue": 1,
+          "minimumSpend": 0,
+          "monthlyCapValue": 10000,
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188301_2207.html",
+          "note": "전월 50만원 미만 통합할인한도 월 1만원.",
+          "verified": true
+        }
+      ],
+      "spendingPlans": [
+        {
+          "label": "전월 50만원 · 통합할인한도 3만원",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "all",
+              "cap": 30000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-beauty",
+              "label": "뷰티플렉스 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "all"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188301_2207.html",
+              "note": "오프라인, 일 1회·월 2회, 건당 10만원 → 월 20만원까지. 할인점 내 매장 제외.",
+              "maxSpend": 200000
+            },
+            {
+              "id": "2-shop",
+              "label": "백화점·할인점·홈쇼핑 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "all"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188301_2207.html",
+              "note": "현대·롯데·신세계·갤러리아, 이마트·롯데마트·홈플러스, 홈쇼핑. 건당 10만원(월 횟수 제한 없음)."
+            },
+            {
+              "id": "3-lg",
+              "label": "LG전자 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "all"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188301_2207.html",
+              "note": "하이프라자·전문점 오프라인, 일 1회·월 2회, 건당 10만원.",
+              "maxSpend": 200000
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188301_2207.html",
+          "notes": [
+            "패밀리레스토랑·스타벅스·영화·주유가 통합할인한도를 함께 쓰는지 원문에서 확인되지 않아 계산에서 뺌.",
+            "Love포인트 0.5% 적립은 할인 결제에도 붙는지 확인되지 않아 뺌."
+          ]
+        },
+        {
+          "label": "전월 100만원 · 통합할인한도 5만원",
+          "minimumSpend": 1000000,
+          "budget": 1000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "all",
+              "cap": 50000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-beauty",
+              "label": "뷰티플렉스 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "all"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188301_2207.html",
+              "note": "오프라인, 일 1회·월 2회, 건당 10만원 → 월 20만원까지. 할인점 내 매장 제외.",
+              "maxSpend": 200000
+            },
+            {
+              "id": "2-shop",
+              "label": "백화점·할인점·홈쇼핑 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "all"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188301_2207.html",
+              "note": "현대·롯데·신세계·갤러리아, 이마트·롯데마트·홈플러스, 홈쇼핑. 건당 10만원(월 횟수 제한 없음)."
+            },
+            {
+              "id": "3-lg",
+              "label": "LG전자 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "all"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188301_2207.html",
+              "note": "하이프라자·전문점 오프라인, 일 1회·월 2회, 건당 10만원.",
+              "maxSpend": 200000
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188301_2207.html",
+          "notes": [
+            "패밀리레스토랑·스타벅스·영화·주유가 통합할인한도를 함께 쓰는지 원문에서 확인되지 않아 계산에서 뺌.",
+            "Love포인트 0.5% 적립은 할인 결제에도 붙는지 확인되지 않아 뺌."
+          ]
+        },
+        {
+          "label": "전월 200만원 · 통합할인한도 7만원",
+          "minimumSpend": 2000000,
+          "budget": 2000000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "all",
+              "cap": 70000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-beauty",
+              "label": "뷰티플렉스 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "all"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188301_2207.html",
+              "note": "오프라인, 일 1회·월 2회, 건당 10만원 → 월 20만원까지. 할인점 내 매장 제외.",
+              "maxSpend": 200000
+            },
+            {
+              "id": "2-shop",
+              "label": "백화점·할인점·홈쇼핑 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "all"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188301_2207.html",
+              "note": "현대·롯데·신세계·갤러리아, 이마트·롯데마트·홈플러스, 홈쇼핑. 건당 10만원(월 횟수 제한 없음)."
+            },
+            {
+              "id": "3-lg",
+              "label": "LG전자 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "all"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188301_2207.html",
+              "note": "하이프라자·전문점 오프라인, 일 1회·월 2회, 건당 10만원.",
+              "maxSpend": 200000
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188301_2207.html",
+          "notes": [
+            "패밀리레스토랑·스타벅스·영화·주유가 통합할인한도를 함께 쓰는지 원문에서 확인되지 않아 계산에서 뺌.",
+            "Love포인트 0.5% 적립은 할인 결제에도 붙는지 확인되지 않아 뺌."
+          ]
+        },
+        {
+          "label": "전월 250만원 · 통합할인한도 10만원",
+          "minimumSpend": 2500000,
+          "budget": 2500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [
+            {
+              "id": "all",
+              "cap": 100000
+            }
+          ],
+          "rules": [
+            {
+              "id": "1-beauty",
+              "label": "뷰티플렉스 10%",
+              "ratePercent": 10,
+              "monthlyCap": null,
+              "groupIds": [
+                "all"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188301_2207.html",
+              "note": "오프라인, 일 1회·월 2회, 건당 10만원 → 월 20만원까지. 할인점 내 매장 제외.",
+              "maxSpend": 200000
+            },
+            {
+              "id": "2-shop",
+              "label": "백화점·할인점·홈쇼핑 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "all"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188301_2207.html",
+              "note": "현대·롯데·신세계·갤러리아, 이마트·롯데마트·홈플러스, 홈쇼핑. 건당 10만원(월 횟수 제한 없음)."
+            },
+            {
+              "id": "3-lg",
+              "label": "LG전자 5%",
+              "ratePercent": 5,
+              "monthlyCap": null,
+              "groupIds": [
+                "all"
+              ],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188301_2207.html",
+              "note": "하이프라자·전문점 오프라인, 일 1회·월 2회, 건당 10만원.",
+              "maxSpend": 200000
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188301_2207.html",
+          "notes": [
+            "패밀리레스토랑·스타벅스·영화·주유가 통합할인한도를 함께 쓰는지 원문에서 확인되지 않아 계산에서 뺌.",
+            "Love포인트 0.5% 적립은 할인 결제에도 붙는지 확인되지 않아 뺌."
+          ]
+        }
+      ],
+      "pickingScenarios": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "신협-신한카드 Love Platinum#는 백화점·할인점·홈쇼핑 5%, LG전자 5%·뷰티플렉스 10%(월 2회)를 전월 이용금액별 통합할인한도(50만원 미만 1만, 50만 3만, 100만 5만, 200만 7만, 250만원 이상 10만원) 안에서 할인합니다. 한도 없이 5%로 보던 값을 고쳤습니다(2026-12-12 공식 페이지 대조)."
     }
   },
-  "reviewedAt": "2026-12-10",
+  "reviewedAt": "2026-12-12",
   "about": "피킹률 검수 결과. verified-card-rules.json.gz 위에 덮어씁니다. 피킹률은 둘째 달 기준이라 혜택받은 결제는 값이 없으면 전월실적에서 뺍니다(benefitSpendIncluded가 원문 예외). 놀이공원·스포츠 경기 같은 이용률 낮은 혜택 제외와 구독료 상한은 lib/catalog-model.ts의 NICHE_PICKING·SUBSCRIPTION에서 정합니다.",
   "benefitSpendExcluded": {
     "why": "카드사 원문에 '할인(혜택) 받은 이용금액 전체는 전월실적에서 제외'라고 적힌 카드. 혜택받은 결제는 실적 밖에서 따로 쓴다고 보고 분모에 더합니다.",
@@ -15498,6 +16350,16 @@
       "label": "^(쇼핑 멤버십|OTT|이동통신요금)$",
       "set": {
         "minimumSpend": 400000
+      }
+    },
+    {
+      "why": "이동통신요금은 건당 5만원 이상 2,500원 정액·월 1회 → 월 2,500원(상품설명서)",
+      "cards": [
+        "kb-01664"
+      ],
+      "label": "^이동통신요금 5%$",
+      "set": {
+        "monthlyCapValue": 2500
       }
     }
   ],
