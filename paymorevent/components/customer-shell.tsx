@@ -73,22 +73,30 @@ function SiteSwitch() {
   </div>;
 }
 
-// 다크/라이트 전환: Mr. Stocks와 같은 저장값(localStorage "theme")을 같이 씀
+// 다크/라이트 전환: 기본 라이트, 사용자가 토글로 고를 때만 다크 (localStorage "theme" 공유)
 function ThemeButton() {
-  const isDark = () => {
-    const theme = document.documentElement.dataset.theme;
-    return theme ? theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-  };
+  const isDark = () => document.documentElement.dataset.theme === 'dark';
   const [dark, setDark] = useState(isDark);
   useEffect(() => {
-    const media = matchMedia('(prefers-color-scheme: dark)');
-    const sync = () => setDark(isDark());
-    media.addEventListener('change', sync);
-    return () => media.removeEventListener('change', sync);
+    const syncMeta = (mode: 'dark' | 'light') => {
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode === 'dark' ? '#11151c' : '#eef2f8');
+    };
+    if (!document.documentElement.dataset.theme) document.documentElement.dataset.theme = 'light';
+    syncMeta(isDark() ? 'dark' : 'light');
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== 'theme') return;
+      const next = event.newValue === 'dark' ? 'dark' : 'light';
+      document.documentElement.dataset.theme = next;
+      syncMeta(next);
+      setDark(next === 'dark');
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
   }, []);
   const toggle = () => {
     const next = isDark() ? 'light' : 'dark';
     document.documentElement.dataset.theme = next;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#11151c' : '#eef2f8');
     try { localStorage.setItem('theme', next); } catch { /* 저장 못 해도 이번 화면에는 적용 */ }
     setDark(next === 'dark');
   };

@@ -1,8 +1,5 @@
 :root { --wash: color-mix(in srgb, var(--color-primary) 7%, var(--color-bg)); }
 :root[data-theme=dark] { --wash: color-mix(in srgb, var(--color-primary) 14%, var(--color-bg)); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme=light]) { --wash: color-mix(in srgb, var(--color-primary) 14%, var(--color-bg)); }
-}
 main.container { padding-block: 24px 48px; min-height: 66vh; font-size: .86rem; }
 
 .cat-tabs {

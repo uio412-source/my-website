@@ -34,7 +34,7 @@ function BenefitGrid({rows, common, extra, narrow, markExcluded = true}: {rows: 
   };
   // 휴대폰 폭에서는 적용처를 구분 칸 아래 작은 글씨로 넣어 3칸으로 (4칸이면 글자가 한두 자씩 끊김)
   const n = narrow ? 3 : 4;
-  return <table className={'cd-g cd-ben' + (narrow ? ' narrow' : '')}>
+  return <div className="cd-table-wrap"><table className={'cd-g cd-ben' + (narrow ? ' narrow' : '')}>
     {narrow ? <colgroup><col className="c-label"/><col className="c-val"/><col className="c-lim"/></colgroup>
       : <colgroup><col className="c-label"/><col/><col className="c-val"/><col className="c-lim"/></colgroup>}
     <thead><tr><th scope="col">구분</th>{!narrow && <th scope="col">적용처</th>}<th scope="col">혜택</th><th scope="col">한도·조건</th></tr></thead>
@@ -49,7 +49,7 @@ function BenefitGrid({rows, common, extra, narrow, markExcluded = true}: {rows: 
         return <tr key={i}>{cells(r, true, span, span > 1)}</tr>;
       })}
     </Fragment>)}{extra}</tbody>
-  </table>;
+  </table></div>;
   function cells(r: BenefitRow, withLimit: boolean, span = 1, inSpan = false) {
     const own = <>{inSpan && r.extras.length ? <small className="cd-g-place">{r.extras.join(' · ')}</small> : null}{markExcluded && benefitRowExcluded(r) ? <small className="cd-g-ex" title="현장할인·쿠폰·건당 정액·입장형 등은 혜택 안내에 남기고 최대 피킹률에서는 뺍니다">최대 피킹률 제외</small> : null}</>;
     return <>
@@ -165,14 +165,14 @@ function Calculator({picks, card}: {picks: ReturnType<typeof pickingOptions>; ca
       <label className={'cd-calc-in' + (custom ? ' on' : '')}><input inputMode="numeric" placeholder="직접" value={custom} aria-label="한 달 지출 직접 입력(만원)"
         onChange={e => { const v = e.target.value.replace(/[^\d]/g, '').slice(0, 4); setCustom(v); if (v) setSpend(Number(v) * 10000); }}/>만원</label>
     </div>
-    <table className="cd-t cd-calc">
+    <div className="cd-table-wrap"><table className="cd-t cd-calc">
       <tbody>
         <tr><th scope="row">한 달 혜택</th><td className="cd-t-num">{got ? <><b>{won(monthly)}</b><small>{pickLabel(got.basis)}</small></> : <span className="mute">{start ? `${won(start)}부터 혜택` : '–'}</span>}</td></tr>
         <tr><th scope="row">1년 혜택</th><td className="cd-t-num">{got ? won(yearly) : '–'}</td></tr>
         <tr><th scope="row">연회비</th><td className="cd-t-num">{fee ? '−' + won(fee) : '없음'}</td></tr>
         <tr className="cd-calc-net"><th scope="row">1년 남는 돈</th><td className="cd-t-num"><b className={net >= 0 ? 'plus' : 'minus'}>{signedWon(net)}</b></td></tr>
       </tbody>
-    </table>
+    </table></div>
     <p className="cd-foot">한 달 {won(spend)}을 혜택 한도에 맞춰 나눠 쓸 때 받을 수 있는 최대치예요. 현장할인·쿠폰과 바우처·라운지 같은 서비스는 뺐어요.</p>
   </section>;
 }
@@ -261,128 +261,134 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
   return <div className="pm-site mc"><SiteHeader current="cards"/><main className="mc-main mc-detail cd">
     <a href={sitePath('#cards')} className="mc-back">← 카드 목록</a>
 
-    <header className="cd-head">
-      <div className="cd-head-art"><CardArt card={card} large/></div>
-      <div className="cd-head-t">
-        <p>{card.issuer} · {typeLabel(card.type)}</p>
-        <h1>{title}</h1>
-        {card.dataSource && <p className="cd-src">{card.dataSource.kind === 'guide' ? '상품설명서 원본 확인' : '공식 페이지 기준'}{card.dataSource.checkedAt ? ` · ${ymd(card.dataSource.checkedAt)}` : ''}</p>}
+    <div className="cd-layout">
+      <aside className="cd-rail">
+        <div className="cd-head-art"><CardArt card={card} large/></div>
+      </aside>
+      <div className="cd-body">
+        <header className="cd-head">
+          <div className="cd-head-t">
+            <p>{card.issuer} · {typeLabel(card.type)}</p>
+            <h1>{title}</h1>
+            {card.dataSource && <p className="cd-src">{card.dataSource.kind === 'guide' ? '상품설명서 원본 확인' : '공식 페이지 기준'}{card.dataSource.checkedAt ? ` · ${ymd(card.dataSource.checkedAt)}` : ''}</p>}
+          </div>
+          <div className="cd-head-more">
+            {card.brands.length > 0 && <p className="cd-brand-text"><span>발급 브랜드</span>{card.brands.join(' · ')}</p>}
+            {(issuance || badge || cashback) && <div className="cd-badges">
+              {issuance && <span className={'cd-badge ' + (issuance.ended ? 'discontinued' : 'scheduled')}>{issuance.label}</span>}
+              {badge && <a className="cd-badge is-iss" href={badge.url ?? sitePath('#cashback')} target={badge.url ? '_blank' : undefined} rel={badge.url ? 'noopener noreferrer' : undefined}>
+                발급 지원금 최대 {won(badge.amount)}{badge.url ? ' ↗' : ''}{badge.source && <small>{badge.source} 발급 이벤트</small>}
+              </a>}
+              {cashback && <a className="cd-badge gift" href={eventPath(cashback.o.id)}>발급 캐시백{cashback.amount ? ` 최대 ${won(cashback.amount)}` : ''}{dday(cashback.o.endsAt) && <small>{dday(cashback.o.endsAt)}</small>}</a>}
+            </div>}
+            <div className="cd-actions">
+              <a className="mc-btn primary" href={card.sourceUrl} target="_blank" rel="noopener noreferrer">{issuance?.ended ? '카드사 상품 안내 ↗' : '카드사에서 신청 ↗'}</a>
+              {termsUrl && <a className="mc-btn" href={termsUrl} target="_blank" rel="noopener noreferrer">상품설명서</a>}
+              <CompareToggle id={card.id}/>
+              <MineToggle id={card.id} family={variants.map(v => v.id)}/>
+            </div>
+          </div>
+        </header>
+
+        <dl className="cd-stats">
+          <div><dt>연회비</dt><dd><b>{fee.main}</b>{fee.sub && <small>{fee.sub}</small>}</dd></div>
+          <div><dt>{specialPicking ? '캐시백 실적' : '전월실적'}</dt><dd>{specialPicking
+            ? <><b>{weeklyPicking ? '주 단위' : '전전월'}</b>{terms?.spendBasis && <small>{terms.spendBasis}</small>}</>
+            : <><b>{spendInfo.main}</b>{spendInfo.sub && <small>{spendInfo.sub}</small>}</>}</dd></div>
+          {best && <div className="hl"><dt>{card.pickingExampleOnly ? '배분 예시 피킹률' : card.conditionalPickingCap ? '대표 피킹률' : '최대 피킹률'}</dt><dd><b className="up">{formatPicking(best.value)}%</b>{card.conditionalPickingCap && <small>아래 조건부 혜택은 제외한 예시</small>}</dd></div>}
+          {!best && card.pickingAuditNote && <div><dt>최대 피킹률</dt><dd><b>검수 중</b><small>{card.pickingAuditNote}</small></dd></div>}
+          {card.conditionalPickingCap ? <div className="wide"><dt>조건부 월 최대</dt><dd><b>{won(card.conditionalPickingCap.monthlyCap)}</b><small>전월 실적 {won(card.conditionalPickingCap.minimumSpend)} 이상 · 같은 달 적격 지출도 {won(card.conditionalPickingCap.minimumSpend)}이고 세 한도를 채우면 {formatPicking(card.conditionalPickingCap.monthlyCap / card.conditionalPickingCap.minimumSpend * 100)}%</small><small>{card.conditionalPickingCap.conditions}</small></dd></div>
+            : top && <div><dt>{card.pickingExampleOnly ? '예시 월 혜택' : '월 최대 혜택'}</dt><dd><b>{won(Math.round(top.benefit))}</b><small>월 {won(top.spend)} 쓰고 한도를 다 채울 때</small></dd></div>}
+        </dl>
+
+        <nav className="cd-jump" aria-label="이 카드 구역 바로가기">
+          {allRows.length > 0 && <a href="#cd-ben">혜택</a>}
+          {best && <a href="#cd-pk">피킹률</a>}
+          {best && !specialPicking && !card.pickingExampleOnly && <a href="#cd-calc">내 지출 계산</a>}
+          {checks.length > 0 && <a href="#cd-pay">결제별 인정</a>}
+          {offers.length > 0 && <a href="#cd-ev">이벤트 {offers.length}</a>}
+          {hasOrig && <a href="#cd-orig">원문·제외</a>}
+        </nav>
+
+        <AdSlot placement="detail"/>
+
+        <section className="cd-sec" id="cd-ben">
+          <h2>혜택<small>{allRows.length}</small></h2>
+          {allRows.length ? <BenefitGrid rows={rows} common={common} narrow={narrow} extra={<>
+              {services.map(s => <tr key={s.id}>
+                <th scope="row" colSpan={narrow ? 1 : 2} className="wide">{s.title}</th>
+                <td className="cd-g-val"><b>{s.benefitMode === 'discount' ? '할인' : s.benefitMode === 'paid' ? '유료' : '무료'}</b></td>
+                <td className="cd-g-lim">{[s.minimumSpend ? `전월 ${won(s.minimumSpend)}` : '', s.annualLimit ? `연 ${s.annualLimit}회` : s.monthlyLimit ? `월 ${s.monthlyLimit}회` : '', s.guestCount ? `동반 ${s.guestCount}인` : ''].filter(Boolean).map(c => <span key={c}>{c}</span>)}</td>
+              </tr>)}
+              {valet.map(p => {
+                const v = p.cards.find(x => x.catalogId === card.id);
+                return <tr key={p.id}>
+                  <th scope="row" colSpan={narrow ? 1 : 2} className="wide">호텔 발레파킹 <a href={valetMapPath(v ? `${p.id}:${v.key}` : card.id)}>서울 {valetHotelResults(p).length}곳 →</a>
+                    {valet.length > 1 && <small>{p.brand} {p.tier.replace(/\s*\d+$/, '')} 발급 시</small>}</th>
+                  <td className="cd-g-val"><b>무료</b></td>
+                  <td className="cd-g-lim"><span>전월 {won(p.minimumSpend)}</span><span>{valetQuota(p)}</span></td>
+                </tr>;
+              })}
+              {valetPending && <tr><th scope="row" colSpan={narrow ? 1 : 2} className="wide">호텔 발레파킹</th><td className="cd-g-val"><span className="mute">확인 중</span></td><td className="cd-g-lim"><span className="mute">–</span></td></tr>}
+            </>}/> : <p className="cd-empty">정리된 혜택 없음 · 카드사 페이지 참고</p>}
+          {allRows.length > SHOW && <button type="button" className="mc-more" onClick={() => setAllBenefits(v => !v)}>{allBenefits ? '접기' : `${allRows.length - SHOW}개 더 보기`}</button>}
+        </section>
+
+        {best && <section className="cd-sec" id="cd-pk">
+          <h2>최대 피킹률</h2>
+          <div className="cd-table-wrap"><table className="cd-t cd-pk">
+            <thead><tr><th scope="col">사용처</th><th scope="col">월 혜택</th><th scope="col">최대 피킹률</th></tr></thead>
+            <tbody>{(allPicks ? picks : picks.slice(0, 4)).map((p, i) => {
+              const spent = p.scenario.totalSpend ?? p.scenario.minimumEligibleSpend ?? p.scenario.monthlySpend;
+              return <tr key={i} className={i === 0 ? 'best' : undefined}>
+                <th scope="row"><b>{p.scenario.benefitScope ?? pickLabel(p.scenario.label)}</b>{spent ? <small>월 {won(spent)} 사용</small> : null}</th>
+                <td className="cd-t-num"><span>{p.scenario.monthlyBenefit ? won(Math.round(p.scenario.monthlyBenefit)) : '–'}</span></td>
+                <td className="cd-t-num"><b>{formatPicking(p.value)}%</b></td>
+              </tr>;
+            })}</tbody>
+          </table></div>
+          {picks.length > 4 && <button type="button" className="mc-more" onClick={() => setAllPicks(v => !v)}>{allPicks ? '접기' : `${picks.length - 4}개 더 보기`}</button>}
+          <p className="cd-foot">한 달 혜택 ÷ 쓴 금액{dropped.length > 0 && ` · 제외: ${dropped.join(', ')}`}</p>
+        </section>}
+
+        {best && !specialPicking && !card.pickingExampleOnly && <Calculator picks={picks} card={card}/>}
+        {best && card.pickingExampleOnly && <p className="cd-foot">{best.scenario.assumptions.join(' ')}</p>}
+        {best && specialPicking && <p className="cd-foot">{best.scenario.assumptions.join(' ')}</p>}
+
+        {checks.length > 0 && <section className="cd-sec" id="cd-pay">
+          <h2 id="cd-pay-title">결제별 인정{spendFreeCard(card) && <small>실적 조건 없음</small>}</h2>
+          <div className="cd-table-wrap"><table className="cd-t cd-pay" aria-labelledby="cd-pay-title">
+            <thead><tr><th scope="col">결제 항목</th><th scope="col">실적 인정</th><th scope="col">혜택 적용</th></tr></thead>
+            <tbody>{checks.map(({key, label, check}) => <PaymentRow key={key} label={label} check={check}/>)}</tbody>
+          </table></div>
+        </section>}
+
+        {offers.length > 0 && <section className="cd-sec" id="cd-ev">
+          <h2>이벤트<small>{offers.length}</small></h2>
+          <div className="cd-table-wrap"><table className="cd-t cd-ev">
+            <tbody>{offers.slice(0, 5).map(o => <tr key={o.id} className="cd-t-has" onClick={() => { location.href = eventPath(o.id); }}>
+              <th scope="row"><a href={eventPath(o.id)}><b>{nameAndValue(viewOf(o)).name}</b></a>{nameAndValue(viewOf(o)).value && <small className="cd-ev-val">{nameAndValue(viewOf(o)).value}</small>}</th>
+              <td className="cd-t-num">{dday(o.endsAt) && <b>{dday(o.endsAt)}</b>}<small>{o.endsAt ? '~' + ymd(o.endsAt) : o.status === 'active' ? '상시' : ''}</small></td>
+            </tr>)}</tbody>
+          </table></div>
+          {offers.length > 5 && <a className="mc-more" href={sitePath('?card=' + encodeURIComponent(card.id) + '#events')}>{offers.length - 5}건 더 보기</a>}
+        </section>}
+
+        {hasOrig && <section className="cd-sec" id="cd-orig">
+          <h2>원문·제외</h2>
+          {variants.length > 1 && <details className="mc-acc"><summary>다른 브랜드·디자인<small>{variants.length}</small></summary><div className="mc-variants">{variants.map(v => <a key={v.id} href={cardPath(v.id)} aria-current={v.id === card.id ? 'page' : undefined}>{v.name}<small>{v.brands.join('·')}</small></a>)}</div></details>}
+          {termConds.length > 0 && <details className="mc-acc"><summary>혜택 조건</summary><dl className="cd-orig">{termConds.map((r, i) => <div key={i}><dt>{r.group ? `[${r.group}] ` : ''}{r.label}</dt>{r.lines.map((l, j) => <dd key={j}>{l}</dd>)}</div>)}</dl></details>}
+          {!termTable && benefits.some(b => b.lines.length || b.cap) && <details className="mc-acc"><summary>혜택 원문</summary><dl className="cd-orig">{benefits.map((b, i) => <div key={i}><dt>{b.title}</dt>{[b.cap && b.cap !== '한도 없음' ? '한도: ' + b.cap : '', ...b.lines].filter(Boolean).map((l, j) => <dd key={j}>{l}</dd>)}</div>)}</dl></details>}
+          {spendRule.length > 0 && <details className="mc-acc"><summary>전월실적 기준</summary><ul className="mc-b-lines">{spendRule.map((t, i) => <li key={i}>{t}</li>)}</ul></details>}
+          {eligibility.length > 0 && <details className="mc-acc"><summary>발급 대상</summary><ul className="mc-b-lines">{eligibility.map((t, i) => <li key={i}>{t}</li>)}</ul></details>}
+          {spendOut.length > 0 && <details className="mc-acc"><summary>전월실적 제외<small>{Math.min(spendOut.length, 30)}</small></summary><ul className="mc-b-lines">{spendOut.slice(0, 30).map((t, i) => <li key={i}>{t}</li>)}</ul></details>}
+          {benefitOut.length > 0 && <details className="mc-acc"><summary>혜택 제외<small>{Math.min(benefitOut.length, 30)}</small></summary><ul className="mc-b-lines">{benefitOut.slice(0, 30).map((t, i) => <li key={i}>{t}</li>)}</ul></details>}
+        </section>}
+
+        <p className="cd-foot">{termTable ? <>출처 카드사 상품설명서 · {ymd(terms!.docDate)} 기준</> : <>출처 카드사 공식 · {ymd(card.verifiedAt) || '확인일 미상'}</>}</p>
+        <CardShare title={title} id={card.id}/>
       </div>
-      <div className="cd-head-more">
-        {card.brands.length > 0 && <p className="cd-brand-text"><span>발급 브랜드</span>{card.brands.join(' · ')}</p>}
-        {(issuance || badge || cashback) && <div className="cd-badges">
-          {issuance && <span className={'cd-badge ' + (issuance.ended ? 'discontinued' : 'scheduled')}>{issuance.label}</span>}
-          {badge && <a className="cd-badge is-iss" href={badge.url ?? sitePath('#cashback')} target={badge.url ? '_blank' : undefined} rel={badge.url ? 'noopener noreferrer' : undefined}>
-            발급 지원금 최대 {won(badge.amount)}{badge.url ? ' ↗' : ''}{badge.source && <small>{badge.source} 발급 이벤트</small>}
-          </a>}
-          {cashback && <a className="cd-badge gift" href={eventPath(cashback.o.id)}>발급 캐시백{cashback.amount ? ` 최대 ${won(cashback.amount)}` : ''}{dday(cashback.o.endsAt) && <small>{dday(cashback.o.endsAt)}</small>}</a>}
-        </div>}
-        <div className="cd-actions">
-          <a className="mc-btn primary" href={card.sourceUrl} target="_blank" rel="noopener noreferrer">{issuance?.ended ? '카드사 상품 안내 ↗' : '카드사에서 신청 ↗'}</a>
-          {termsUrl && <a className="mc-btn" href={termsUrl} target="_blank" rel="noopener noreferrer">상품설명서</a>}
-          <CompareToggle id={card.id}/>
-          <MineToggle id={card.id} family={variants.map(v => v.id)}/>
-        </div>
-      </div>
-    </header>
-
-    <dl className="cd-stats">
-      <div><dt>연회비</dt><dd><b>{fee.main}</b>{fee.sub && <small>{fee.sub}</small>}</dd></div>
-      <div><dt>{specialPicking ? '캐시백 실적' : '전월실적'}</dt><dd>{specialPicking
-        ? <><b>{weeklyPicking ? '주 단위' : '전전월'}</b>{terms?.spendBasis && <small>{terms.spendBasis}</small>}</>
-        : <><b>{spendInfo.main}</b>{spendInfo.sub && <small>{spendInfo.sub}</small>}</>}</dd></div>
-      {best && <div className="hl"><dt>{card.pickingExampleOnly ? '배분 예시 피킹률' : card.conditionalPickingCap ? '대표 피킹률' : '최대 피킹률'}</dt><dd><b className="up">{formatPicking(best.value)}%</b>{card.conditionalPickingCap && <small>아래 조건부 혜택은 제외한 예시</small>}</dd></div>}
-      {!best && card.pickingAuditNote && <div><dt>최대 피킹률</dt><dd><b>검수 중</b><small>{card.pickingAuditNote}</small></dd></div>}
-      {card.conditionalPickingCap ? <div className="wide"><dt>조건부 월 최대</dt><dd><b>{won(card.conditionalPickingCap.monthlyCap)}</b><small>전월 실적 {won(card.conditionalPickingCap.minimumSpend)} 이상 · 같은 달 적격 지출도 {won(card.conditionalPickingCap.minimumSpend)}이고 세 한도를 채우면 {formatPicking(card.conditionalPickingCap.monthlyCap / card.conditionalPickingCap.minimumSpend * 100)}%</small><small>{card.conditionalPickingCap.conditions}</small></dd></div>
-        : top && <div><dt>{card.pickingExampleOnly ? '예시 월 혜택' : '월 최대 혜택'}</dt><dd><b>{won(Math.round(top.benefit))}</b><small>월 {won(top.spend)} 쓰고 한도를 다 채울 때</small></dd></div>}
-    </dl>
-
-    <nav className="cd-jump" aria-label="이 카드 구역 바로가기">
-      {allRows.length > 0 && <a href="#cd-ben">혜택</a>}
-      {best && <a href="#cd-pk">피킹률</a>}
-      {best && !specialPicking && !card.pickingExampleOnly && <a href="#cd-calc">내 지출 계산</a>}
-      {checks.length > 0 && <a href="#cd-pay">결제별 인정</a>}
-      {offers.length > 0 && <a href="#cd-ev">이벤트 {offers.length}</a>}
-      {hasOrig && <a href="#cd-orig">원문·제외</a>}
-    </nav>
-
-    <AdSlot placement="detail"/>
-
-    <section className="cd-sec" id="cd-ben">
-      <h2>혜택<small>{allRows.length}</small></h2>
-      {allRows.length ? <BenefitGrid rows={rows} common={common} narrow={narrow} extra={<>
-          {services.map(s => <tr key={s.id}>
-            <th scope="row" colSpan={narrow ? 1 : 2} className="wide">{s.title}</th>
-            <td className="cd-g-val"><b>{s.benefitMode === 'discount' ? '할인' : s.benefitMode === 'paid' ? '유료' : '무료'}</b></td>
-            <td className="cd-g-lim">{[s.minimumSpend ? `전월 ${won(s.minimumSpend)}` : '', s.annualLimit ? `연 ${s.annualLimit}회` : s.monthlyLimit ? `월 ${s.monthlyLimit}회` : '', s.guestCount ? `동반 ${s.guestCount}인` : ''].filter(Boolean).map(c => <span key={c}>{c}</span>)}</td>
-          </tr>)}
-          {valet.map(p => {
-            const v = p.cards.find(x => x.catalogId === card.id);
-            return <tr key={p.id}>
-              <th scope="row" colSpan={narrow ? 1 : 2} className="wide">호텔 발레파킹 <a href={valetMapPath(v ? `${p.id}:${v.key}` : card.id)}>서울 {valetHotelResults(p).length}곳 →</a>
-                {valet.length > 1 && <small>{p.brand} {p.tier.replace(/\s*\d+$/, '')} 발급 시</small>}</th>
-              <td className="cd-g-val"><b>무료</b></td>
-              <td className="cd-g-lim"><span>전월 {won(p.minimumSpend)}</span><span>{valetQuota(p)}</span></td>
-            </tr>;
-          })}
-          {valetPending && <tr><th scope="row" colSpan={narrow ? 1 : 2} className="wide">호텔 발레파킹</th><td className="cd-g-val"><span className="mute">확인 중</span></td><td className="cd-g-lim"><span className="mute">–</span></td></tr>}
-        </>}/> : <p className="cd-empty">정리된 혜택 없음 · 카드사 페이지 참고</p>}
-      {allRows.length > SHOW && <button type="button" className="mc-more" onClick={() => setAllBenefits(v => !v)}>{allBenefits ? '접기' : `${allRows.length - SHOW}개 더 보기`}</button>}
-    </section>
-
-    {best && <section className="cd-sec" id="cd-pk">
-      <h2>최대 피킹률</h2>
-      <table className="cd-t cd-pk">
-        <thead><tr><th scope="col">사용처</th><th scope="col">월 혜택</th><th scope="col">최대 피킹률</th></tr></thead>
-        <tbody>{(allPicks ? picks : picks.slice(0, 4)).map((p, i) => {
-          const spent = p.scenario.totalSpend ?? p.scenario.minimumEligibleSpend ?? p.scenario.monthlySpend;
-          return <tr key={i} className={i === 0 ? 'best' : undefined}>
-            <th scope="row"><b>{p.scenario.benefitScope ?? pickLabel(p.scenario.label)}</b>{spent ? <small>월 {won(spent)} 사용</small> : null}</th>
-            <td className="cd-t-num"><span>{p.scenario.monthlyBenefit ? won(Math.round(p.scenario.monthlyBenefit)) : '–'}</span></td>
-            <td className="cd-t-num"><b>{formatPicking(p.value)}%</b></td>
-          </tr>;
-        })}</tbody>
-      </table>
-      {picks.length > 4 && <button type="button" className="mc-more" onClick={() => setAllPicks(v => !v)}>{allPicks ? '접기' : `${picks.length - 4}개 더 보기`}</button>}
-      <p className="cd-foot">한 달 혜택 ÷ 쓴 금액{dropped.length > 0 && ` · 제외: ${dropped.join(', ')}`}</p>
-    </section>}
-
-    {best && !specialPicking && !card.pickingExampleOnly && <Calculator picks={picks} card={card}/>}
-    {best && card.pickingExampleOnly && <p className="cd-foot">{best.scenario.assumptions.join(' ')}</p>}
-    {best && specialPicking && <p className="cd-foot">{best.scenario.assumptions.join(' ')}</p>}
-
-    {checks.length > 0 && <section className="cd-sec" id="cd-pay">
-      <h2 id="cd-pay-title">결제별 인정{spendFreeCard(card) && <small>실적 조건 없음</small>}</h2>
-      <table className="cd-t cd-pay" aria-labelledby="cd-pay-title">
-        <thead><tr><th scope="col">결제 항목</th><th scope="col">실적 인정</th><th scope="col">혜택 적용</th></tr></thead>
-        <tbody>{checks.map(({key, label, check}) => <PaymentRow key={key} label={label} check={check}/>)}</tbody>
-      </table>
-    </section>}
-
-    {offers.length > 0 && <section className="cd-sec" id="cd-ev">
-      <h2>이벤트<small>{offers.length}</small></h2>
-      <table className="cd-t cd-ev">
-        <tbody>{offers.slice(0, 5).map(o => <tr key={o.id} className="cd-t-has" onClick={() => { location.href = eventPath(o.id); }}>
-          <th scope="row"><a href={eventPath(o.id)}><b>{nameAndValue(viewOf(o)).name}</b></a>{nameAndValue(viewOf(o)).value && <small className="cd-ev-val">{nameAndValue(viewOf(o)).value}</small>}</th>
-          <td className="cd-t-num">{dday(o.endsAt) && <b>{dday(o.endsAt)}</b>}<small>{o.endsAt ? '~' + ymd(o.endsAt) : o.status === 'active' ? '상시' : ''}</small></td>
-        </tr>)}</tbody>
-      </table>
-      {offers.length > 5 && <a className="mc-more" href={sitePath('?card=' + encodeURIComponent(card.id) + '#events')}>{offers.length - 5}건 더 보기</a>}
-    </section>}
-
-    {hasOrig && <section className="cd-sec" id="cd-orig">
-      <h2>원문·제외</h2>
-      {variants.length > 1 && <details className="mc-acc"><summary>다른 브랜드·디자인<small>{variants.length}</small></summary><div className="mc-variants">{variants.map(v => <a key={v.id} href={cardPath(v.id)} aria-current={v.id === card.id ? 'page' : undefined}>{v.name}<small>{v.brands.join('·')}</small></a>)}</div></details>}
-      {termConds.length > 0 && <details className="mc-acc"><summary>혜택 조건</summary><dl className="cd-orig">{termConds.map((r, i) => <div key={i}><dt>{r.group ? `[${r.group}] ` : ''}{r.label}</dt>{r.lines.map((l, j) => <dd key={j}>{l}</dd>)}</div>)}</dl></details>}
-      {!termTable && benefits.some(b => b.lines.length || b.cap) && <details className="mc-acc"><summary>혜택 원문</summary><dl className="cd-orig">{benefits.map((b, i) => <div key={i}><dt>{b.title}</dt>{[b.cap && b.cap !== '한도 없음' ? '한도: ' + b.cap : '', ...b.lines].filter(Boolean).map((l, j) => <dd key={j}>{l}</dd>)}</div>)}</dl></details>}
-      {spendRule.length > 0 && <details className="mc-acc"><summary>전월실적 기준</summary><ul className="mc-b-lines">{spendRule.map((t, i) => <li key={i}>{t}</li>)}</ul></details>}
-      {eligibility.length > 0 && <details className="mc-acc"><summary>발급 대상</summary><ul className="mc-b-lines">{eligibility.map((t, i) => <li key={i}>{t}</li>)}</ul></details>}
-      {spendOut.length > 0 && <details className="mc-acc"><summary>전월실적 제외<small>{Math.min(spendOut.length, 30)}</small></summary><ul className="mc-b-lines">{spendOut.slice(0, 30).map((t, i) => <li key={i}>{t}</li>)}</ul></details>}
-      {benefitOut.length > 0 && <details className="mc-acc"><summary>혜택 제외<small>{Math.min(benefitOut.length, 30)}</small></summary><ul className="mc-b-lines">{benefitOut.slice(0, 30).map((t, i) => <li key={i}>{t}</li>)}</ul></details>}
-    </section>}
-
-    <p className="cd-foot">{termTable ? <>출처 카드사 상품설명서 · {ymd(terms!.docDate)} 기준</> : <>출처 카드사 공식 · {ymd(card.verifiedAt) || '확인일 미상'}</>}</p>
-    <CardShare title={title} id={card.id}/>
+    </div>
     <CompareDock cards={catalog.cards} events={catalog.events}/>
   </main><SiteFooter/></div>;
 }

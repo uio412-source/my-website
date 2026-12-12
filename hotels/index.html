@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#11151c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#eef2f8">
   <title>호텔검색 · 지도로 찾는 호텔 등급 혜택 | Mr. Hotel &amp; Travel</title>
   <meta name="description" content="세계 지도에서 나라·도시·동네로 들어가 호텔을 고르고, 사진·성급·평균가와 등급별 조식·라운지·객실 업그레이드 혜택을 한 번에 보세요.">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -20,7 +19,7 @@
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/portfolio.css">
   <link rel="stylesheet" href="../assets/css/hotels.css?v=14">
-  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script>try{var d=localStorage.getItem("theme")==="dark";document.documentElement.dataset.theme=d?"dark":"light";if(d){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#11151c";}}catch(e){document.documentElement.dataset.theme="light";}</script>
 </head>
 <body data-page="map">
   <header class="site-header">

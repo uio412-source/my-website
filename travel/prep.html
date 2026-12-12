@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#11151c" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#eef2f8">
   <title>여행준비 | Mr. Hotel &amp; Travel</title>
   <meta name="description" content="항공권·호텔 예약, 공항 이동, 면세점, 공항 라운지까지 해외여행 준비를 순서대로 모았어요.">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
@@ -20,7 +19,7 @@
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/portfolio.css">
   <link rel="stylesheet" href="../assets/css/travel.css?v=14">
-  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script>try{var d=localStorage.getItem("theme")==="dark";document.documentElement.dataset.theme=d?"dark":"light";if(d){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#11151c";}}catch(e){document.documentElement.dataset.theme="light";}</script>
 </head>
 <body data-page="prep">
   <header class="site-header">

@@ -1,25 +1,28 @@
 /* Mr. Cards — Mr. Stocks와 같은 톤앤매너 (assets/css/style.css의 헤더·탭바·로고·제목 규칙과 같은 값)
    마지막에 불러와서 기존 스타일 위에 덮어씁니다. */
 :root {
+  color-scheme: light;
+  --mc-page-bg: #eef2f8;
   --mc-bg: #ffffff;
-  --mc-bg-alt: #f5f7fa;
-  --mc-text: #1c2330;
-  --mc-muted: #5b6575;
+  --mc-bg-alt: #f3f6fb;
+  --mc-text: #141b26;
+  --mc-muted: #4b5565;
   --mc-primary: #2456e8;
   --mc-primary-dark: #1a3fb0;
-  --mc-border: #e3e7ee;
-  /* 강조색 (Mr. Stocks style.css의 --cat-*, --lv-* 와 같은 값) */
+  --mc-border: #dce2ec;
+  --mc-row-line: rgba(16, 24, 40, .10);
+  /* 강조색 (라이트 배경 대비 4.5:1 이상 확보) */
   --mc-blue: #2a78d6;
-  --mc-orange: #eb6834;
-  --mc-green: #1baf7a;
-  --mc-yellow: #eda100;
-  --mc-pink: #c2185b;
-  --mc-purple: #6250d6;
-  --mc-up: #e0322f;
+  --mc-orange: #c94e1c;
+  --mc-green: #0e7a52;
+  --mc-yellow: #996500;
+  --mc-pink: #b81555;
+  --mc-purple: #5944cc;
+  --mc-up: #c81e1e;
   --mc-on-primary: #ffffff;
   --mc-font: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif;
   /* shadcn 토큰도 같은 값으로 */
-  --background: var(--mc-bg);
+  --background: var(--mc-page-bg);
   --foreground: var(--mc-text);
   --card-foreground: var(--mc-text);
   --popover-foreground: var(--mc-text);
@@ -31,14 +34,15 @@
   --radius: .75rem;
   --font-sans: var(--mc-font);
 }
-body { font-family: var(--mc-font); background: var(--mc-bg); color: var(--mc-text); }
+html { background-color: var(--mc-page-bg); }
+body { font-family: var(--mc-font); background: var(--mc-page-bg); color: var(--mc-text); }
 .pm-site {
   --pm-blue: var(--mc-primary);
   --pm-text: var(--mc-text);
   --pm-muted: var(--mc-muted);
   --pm-line: var(--mc-border);
   font-family: var(--mc-font);
-  background: var(--mc-bg);
+  background: var(--mc-page-bg);
 }
 
 /* ----- 헤더: 한 줄 · 로고 왼쪽 · 메뉴 오른쪽 ----- */
@@ -50,7 +54,7 @@ body { font-family: var(--mc-font); background: var(--mc-bg); color: var(--mc-te
   border-bottom: 1px solid var(--mc-border);
 }
 .mc-header .mc-container { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
-.mc-logo { font-weight: 800; font-size: 1.2rem; color: var(--mc-text); text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
+.mc-logo { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; font-size: 1.2rem; color: var(--mc-text); text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
 .mc-logo span, .pm-footer-brand span { color: var(--mc-primary); }
 .mc-nav ul { list-style: none; display: flex; gap: 28px; margin: 0; padding: 0; }
 .mc-nav a { color: var(--mc-text); text-decoration: none; font-weight: 500; font-size: 1rem; white-space: nowrap; }
@@ -82,9 +86,9 @@ body { font-family: var(--mc-font); background: var(--mc-bg); color: var(--mc-te
     box-shadow: 0 12px 32px rgba(0, 0, 0, .14), inset 0 1px 0 color-mix(in srgb, #ffffff 38%, transparent);
   }
   .mc-tabbar a {
-    flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    flex: 1; min-width: 0; min-height: 44px; display: flex; flex-direction: column; align-items: center; justify-content: center;
     gap: 2px; padding: 7px 6px; border-radius: 999px;
-    color: var(--mc-muted); text-decoration: none; font-size: .7rem; font-weight: 600; white-space: nowrap;
+    color: var(--mc-muted); text-decoration: none; font-size: .72rem; font-weight: 600; white-space: nowrap;
     transition: background .18s ease, color .18s ease;
   }
   .mc-tabbar a svg { width: 20px; height: 20px; }
@@ -102,7 +106,7 @@ body { font-family: var(--mc-font); background: var(--mc-bg); color: var(--mc-te
 .mc-head-right { display: flex; align-items: center; gap: 20px; }
 .site-switch { position: relative; display: flex; align-items: center; gap: 2px; }
 .site-switch-btn {
-  width: 28px; height: 28px; border: 0; border-radius: 8px; padding: 0; cursor: pointer;
+  width: 44px; height: 44px; border: 0; border-radius: 10px; padding: 0; cursor: pointer;
   background: transparent; color: var(--mc-muted); display: inline-flex; align-items: center; justify-content: center;
 }
 .site-switch-btn:hover, .site-switch-btn[aria-expanded="true"] { background: var(--mc-bg-alt); color: var(--mc-text); }
@@ -113,14 +117,14 @@ body { font-family: var(--mc-font); background: var(--mc-bg); color: var(--mc-te
   background: var(--mc-bg); border: 1px solid var(--mc-border); border-radius: 14px;
   box-shadow: 0 10px 28px color-mix(in srgb, var(--mc-text) 14%, transparent);
 }
-.site-switch-menu a { display: block; padding: 10px 12px; border-radius: 10px; color: var(--mc-text); text-decoration: none; }
+.site-switch-menu a { display: block; min-height: 44px; padding: 10px 12px; border-radius: 10px; color: var(--mc-text); text-decoration: none; }
 .site-switch-menu a:hover { background: var(--mc-bg-alt); }
 .site-switch-menu a[aria-current="true"] { background: color-mix(in srgb, var(--mc-primary) 10%, transparent); }
 .site-switch-menu b { display: block; font-weight: 800; font-size: 1rem; }
 .site-switch-menu b span { color: var(--mc-primary); }
 .site-switch-menu small { display: block; margin-top: 2px; color: var(--mc-muted); font-size: .76rem; line-height: 1.35; }
 .theme-btn {
-  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--mc-border); flex: none;
+  width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--mc-border); flex: none;
   background: var(--mc-bg); color: var(--mc-text); cursor: pointer;
   display: inline-flex; align-items: center; justify-content: center; padding: 0;
 }
@@ -129,10 +133,6 @@ body { font-family: var(--mc-font); background: var(--mc-bg); color: var(--mc-te
 .theme-btn .moon { display: none; }
 :root[data-theme="dark"] .theme-btn .sun { display: none; }
 :root[data-theme="dark"] .theme-btn .moon { display: inline; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .theme-btn .sun { display: none; }
-  :root:not([data-theme="light"]) .theme-btn .moon { display: inline; }
-}
 
 @media (min-width: 721px) and (max-width: 910px) {
   .mc-nav ul { gap: 14px; }
@@ -147,7 +147,7 @@ body { font-family: var(--mc-font); background: var(--mc-bg); color: var(--mc-te
 }
 .mc-nav ul { gap: 6px; }
 .mc-nav a {
-  display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 999px;
+  display: inline-flex; align-items: center; min-height: 44px; padding: 8px 14px; border-radius: 999px;
   font-size: .92rem; font-weight: 600; color: var(--mc-muted);
   transition: background .18s ease, color .18s ease;
 }
@@ -155,6 +155,20 @@ body { font-family: var(--mc-font); background: var(--mc-bg); color: var(--mc-te
 .mc-nav a[aria-current="page"] {
   background: color-mix(in srgb, var(--mc-primary) 11%, transparent);
   color: var(--mc-primary); font-weight: 700;
+}
+.mc-logo:focus-visible,
+.mc-nav a:focus-visible,
+.mc-tabbar a:focus-visible,
+.site-switch-btn:focus-visible,
+.site-switch-menu a:focus-visible,
+.theme-btn:focus-visible,
+.pm-site button:focus-visible,
+.pm-site a:focus-visible,
+.pm-site summary:focus-visible,
+.pm-site input:focus-visible,
+.pm-site select:focus-visible {
+  outline: 2px solid var(--mc-primary);
+  outline-offset: 2px;
 }
 .theme-btn {
   box-shadow: 0 1px 3px rgba(15, 23, 42, .06);
@@ -169,3 +183,11 @@ body { font-family: var(--mc-font); background: var(--mc-bg); color: var(--mc-te
   transition: transform .14s ease, background .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease;
 }
 .pm-site button:active:not(:disabled) { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pm-site *, .pm-site *::before, .pm-site *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

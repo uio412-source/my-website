@@ -5,7 +5,7 @@
 // 2) 쓰인 색마다 다크 모드 짝을 계산해 app/mr-cards-dark.css 를 만듭니다.
 //    OKLab 밝기를 뒤집고(흰 배경 → 어두운 배경, 진한 글자 → 밝은 글자) 색상(hue)은 유지합니다.
 //    반투명 검정(그림자)은 그대로 둡니다.
-// 3) 다크 모드는 Mr. Stocks와 같은 규칙으로 켜집니다: <html data-theme="dark"> 또는 시스템 설정.
+// 3) 다크 모드는 기본 라이트이며 사용자가 토글로 고른 <html data-theme="dark">일 때만 켜집니다.
 import {readFileSync, writeFileSync, readdirSync} from 'node:fs';
 import {join, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -95,12 +95,10 @@ function dark(hex) {
 
 // ---------- 3) 다크 스타일 파일 ----------
 const vars = [...used].sort().map(h => `--d-${h}:${dark(h)};`).join('');
-const tokens = `--mc-bg:#11151c;--mc-bg-alt:#181e27;--mc-text:#e8ecf2;--mc-muted:#9aa4b4;--mc-primary:#5b85ff;--mc-primary-dark:#87a6ff;--mc-border:#2a3240;--mc-blue:#3987e5;--mc-orange:#d95926;--mc-green:#199e70;--mc-yellow:#c98500;--mc-pink:#f06292;--mc-purple:#9085e9;--mc-up:#ff6b6b;--mc-on-primary:#11151c;color-scheme:dark;`;
+const tokens = `--mc-page-bg:#11151c;--mc-bg:#161c26;--mc-bg-alt:#1e2634;--mc-text:#edf1f7;--mc-muted:#a8b3c4;--mc-primary:#7ba0ff;--mc-primary-dark:#9db8ff;--mc-border:#2d3646;--mc-row-line:rgba(255,255,255,.12);--mc-blue:#5ca4ff;--mc-orange:#f0894a;--mc-green:#34d399;--mc-yellow:#f2b84b;--mc-pink:#ff7aa8;--mc-purple:#a99ef5;--mc-up:#ff7b7b;--mc-on-primary:#11151c;color-scheme:dark;`;
 const css = `/* 자동 생성 파일 — 직접 고치지 말고 \`npm run theme\`을 실행하세요. (scripts/dark-theme.mjs) */
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){${tokens}${vars}}}
 :root[data-theme="dark"]{${tokens}${vars}}
 /* 카드사·결제 브랜드 로고는 검은 글자가 많아 다크 모드에서 흰 바탕을 깔아 줌 */
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(img[src*="/issuers/"],img[src*="/brands/"]){background:#fff;border-radius:4px;box-shadow:0 0 0 3px #fff}}
 :root[data-theme="dark"] :is(img[src*="/issuers/"],img[src*="/brands/"]){background:#fff;border-radius:4px;box-shadow:0 0 0 3px #fff}
 `;
 writeFileSync(join(APP, 'mr-cards-dark.css'), css);

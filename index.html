@@ -1,15 +1,17 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef2f8">
   <title>Mr.Cards &amp; Pay</title>
   <meta http-equiv="refresh" content="0; url=paymorevent/">
   <link rel="canonical" href="paymorevent/">
+  <style>html,body{margin:0;background:#ffffff;color:#1c2330;color-scheme:light;font-family:system-ui,sans-serif}p{padding:24px}</style>
   <script>
     // 첫 화면은 Mr.Cards & Pay. 예전 Stocks 주소(index.html#qqq 같은 지수 해시)는 마켓뷰로 보냄.
     var h = location.hash;
-    location.replace(/^#(qqq|spy|gld|ks200|btc|ndx)$/i.test(h) ? "ungjup.html" + h : "paymorevent/" + h);
+    location.replace(/^#(qqq|spy|gld|ks200|btc|ndx)$/i.test(h) ? "ungjup.html" + h : "paymorevent/" + location.search + h);
   </script>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 </head>
