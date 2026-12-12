@@ -264,3 +264,582 @@
 .tv-tbox .tv-t { border-top: 0; }
 .tv-tbox .tv-t thead th { background: color-mix(in srgb, var(--color-text) 4%, transparent); }
 .tv-tbox .tv-t tbody tr:last-child th, .tv-tbox .tv-t tbody tr:last-child td, .tv-tbox .tv-valet tbody tr:last-child { border-bottom: 0; }
+
+/* =========================================================
+   6단계 여행 준비 절차형 플로우 (유리 UI/UX, 라이트·다크 대응)
+   색상은 style.css 변수에서만 파생(color-mix)해 대비 4.5:1 이상 유지
+   ========================================================= */
+:root {
+  --tv-glass-bg: linear-gradient(155deg, color-mix(in srgb, var(--color-bg) 84%, transparent), color-mix(in srgb, var(--color-bg) 68%, transparent));
+  --tv-glass-sub: linear-gradient(160deg, color-mix(in srgb, var(--color-bg) 88%, transparent), color-mix(in srgb, var(--color-bg-alt) 72%, transparent));
+  --tv-glass-border: color-mix(in srgb, var(--color-text) 11%, transparent);
+  --tv-glass-highlight: color-mix(in srgb, var(--color-bg) 88%, transparent);
+  --tv-glass-shadow:
+    0 18px 42px color-mix(in srgb, var(--color-text) 7%, transparent),
+    0 4px 12px color-mix(in srgb, var(--color-text) 4%, transparent),
+    inset 0 1px 0 var(--tv-glass-highlight);
+  --tv-glass-card-shadow:
+    0 10px 26px color-mix(in srgb, var(--color-text) 6%, transparent),
+    0 2px 6px color-mix(in srgb, var(--color-text) 3%, transparent),
+    inset 0 1px 0 var(--tv-glass-highlight);
+  --tv-glass-blur: blur(20px) saturate(180%);
+  --tv-ok-text: color-mix(in srgb, var(--cat-3) 86%, var(--color-text));
+  --tv-ok-bg: color-mix(in srgb, var(--cat-3) 14%, transparent);
+  --tv-warn-text: color-mix(in srgb, var(--cat-4) 36%, var(--color-text));
+  --tv-warn-bg: color-mix(in srgb, var(--cat-4) 20%, transparent);
+}
+:root[data-theme="dark"] {
+  --tv-glass-bg: linear-gradient(155deg, color-mix(in srgb, var(--surface-card) 82%, transparent), color-mix(in srgb, var(--color-bg) 72%, transparent));
+  --tv-glass-sub: linear-gradient(160deg, color-mix(in srgb, var(--surface-subtle) 82%, transparent), color-mix(in srgb, var(--surface-card) 74%, transparent));
+  --tv-glass-border: color-mix(in srgb, var(--color-text) 14%, transparent);
+  --tv-glass-highlight: color-mix(in srgb, var(--color-text) 9%, transparent);
+  --tv-glass-shadow:
+    0 20px 48px color-mix(in srgb, var(--color-bg) 70%, transparent),
+    0 4px 14px color-mix(in srgb, var(--color-bg) 50%, transparent),
+    inset 0 1px 0 var(--tv-glass-highlight);
+  --tv-glass-card-shadow:
+    0 12px 28px color-mix(in srgb, var(--color-bg) 56%, transparent),
+    0 2px 8px color-mix(in srgb, var(--color-bg) 42%, transparent),
+    inset 0 1px 0 var(--tv-glass-highlight);
+  --tv-ok-text: var(--cat-3);
+  --tv-ok-bg: color-mix(in srgb, var(--cat-3) 16%, transparent);
+  --tv-warn-text: color-mix(in srgb, var(--cat-4) 64%, var(--color-text));
+  --tv-warn-bg: color-mix(in srgb, var(--cat-4) 20%, transparent);
+}
+
+/* 배경에 부드러운 색 번짐을 깔아 반투명 유리 블러가 살아나게 */
+body.tv-flow-body {
+  background:
+    radial-gradient(900px 540px at 8% -8%, color-mix(in srgb, var(--color-primary) 13%, transparent), transparent 62%),
+    radial-gradient(760px 520px at 96% 18%, color-mix(in srgb, var(--cat-5) 11%, transparent), transparent 60%),
+    radial-gradient(840px 560px at 50% 105%, color-mix(in srgb, var(--cat-3) 9%, transparent), transparent 60%),
+    var(--color-page-bg);
+  background-attachment: fixed;
+}
+
+.tv-flow .container { max-width: var(--max-width); }
+
+/* ----- 페이지 머리 + 선택 여행지 배지 ----- */
+.tv-flow-head {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 14px;
+  flex-wrap: wrap; margin-bottom: 16px;
+}
+.tv-flow-head h1 { font-size: clamp(1.38rem, 3vw, 1.72rem); margin: 0; letter-spacing: -.025em; }
+.tv-flow-sub { margin: 4px 0 0; font-size: .86rem; color: var(--color-muted); line-height: 1.5; }
+
+.tv-sel-pill {
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  min-height: 44px; padding: 6px 14px; border-radius: 999px;
+  background: var(--tv-glass-bg);
+  backdrop-filter: var(--tv-glass-blur);
+  -webkit-backdrop-filter: var(--tv-glass-blur);
+  border: 1px solid var(--tv-glass-border);
+  box-shadow: var(--tv-glass-card-shadow);
+  font-size: .82rem; font-weight: 700; color: var(--color-text);
+  max-width: 100%;
+}
+.tv-sel-pill .flag { font-size: 1.15rem; line-height: 1; }
+.tv-sel-pill .meta { font-weight: 600; color: var(--color-muted); font-size: .76rem; }
+.tv-sel-pill .chg-btn {
+  margin-left: 2px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--tv-glass-border);
+  background: color-mix(in srgb, var(--color-primary) 10%, transparent);
+  color: var(--color-primary); font: inherit; font-size: .74rem; font-weight: 700; cursor: pointer;
+}
+.tv-sel-pill .chg-btn:hover { background: color-mix(in srgb, var(--color-primary) 18%, transparent); }
+
+/* ----- 상단 6단계 스텝 내비게이션 (44px 터치 타깃, 가로 스크롤, sticky 유지) ----- */
+.tv-stepnav {
+  position: sticky; top: 72px; z-index: 8;
+  display: flex; align-items: center; gap: 8px;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  max-width: 100%;
+  margin-bottom: 18px;
+  padding: 8px;
+  border-radius: 20px;
+  background: var(--tv-glass-bg);
+  backdrop-filter: var(--tv-glass-blur);
+  -webkit-backdrop-filter: var(--tv-glass-blur);
+  border: 1px solid var(--tv-glass-border);
+  box-shadow: var(--tv-glass-card-shadow);
+}
+.tv-stepnav::-webkit-scrollbar { display: none; }
+
+.tv-step-btn {
+  flex: 1 0 auto;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 8px 14px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--color-muted);
+  font: inherit; font-size: .84rem; font-weight: 700;
+  white-space: nowrap; cursor: pointer;
+  transition: background .18s var(--ease-spring), color .18s ease, border-color .18s ease, transform .16s var(--ease-spring), box-shadow .18s ease;
+}
+.tv-step-btn:hover {
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--color-text) 6%, transparent);
+}
+.tv-step-num {
+  display: inline-grid; place-items: center; flex-shrink: 0;
+  width: 24px; height: 24px; border-radius: 50%;
+  font-size: .74rem; font-weight: 800; font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--color-text) 9%, transparent);
+  color: var(--color-text);
+}
+.tv-step-btn.is-done:not([aria-current="step"]) {
+  color: var(--color-text);
+  background: color-mix(in srgb, var(--cat-3) 8%, transparent);
+  border-color: color-mix(in srgb, var(--cat-3) 26%, transparent);
+}
+.tv-step-btn.is-done:not([aria-current="step"]) .tv-step-num {
+  background: var(--tv-ok-bg);
+  color: var(--tv-ok-text);
+}
+.tv-step-btn[aria-current="step"] {
+  background: var(--color-primary);
+  color: var(--color-action-text);
+  border-color: var(--color-primary);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--color-primary) 30%, transparent);
+}
+.tv-step-btn[aria-current="step"] .tv-step-num {
+  background: color-mix(in srgb, var(--color-action-text) 20%, transparent);
+  color: var(--color-action-text);
+}
+
+/* 포커스 링 (접근성) */
+.tv-flow :is(button, a, input, summary, .tv-pin):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ----- 단계별 메인 유리 카드 (라운드 20px, blur 20px saturate 180%, 다층 그림자) ----- */
+.tv-flow .tv-step-card {
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--tv-glass-bg);
+  backdrop-filter: var(--tv-glass-blur);
+  -webkit-backdrop-filter: var(--tv-glass-blur);
+  border: 1px solid var(--tv-glass-border);
+  box-shadow: var(--tv-glass-shadow);
+  animation: tv-panel-in .26s var(--ease-spring);
+}
+.tv-flow .tv-step-card[hidden] { display: none; }
+@keyframes tv-panel-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.tv-step-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.tv-step-kicker {
+  display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .06em;
+  color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 11%, transparent);
+  padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;
+}
+.tv-step-head h2 { font-size: clamp(1.2rem, 2.5vw, 1.42rem); margin: 0; letter-spacing: -.02em; }
+.tv-step-desc { margin: 4px 0 0; font-size: .86rem; color: var(--color-muted); line-height: 1.55; }
+
+/* 선택 여행지 컨텍스트 배너 (2~6단계 상단) */
+.tv-ctx-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  padding: 12px 16px; margin-bottom: 20px;
+  border-radius: 16px;
+  background: var(--tv-glass-sub);
+  border: 1px solid var(--tv-glass-border);
+  box-shadow: var(--tv-glass-card-shadow);
+}
+.tv-ctx-bar.is-empty {
+  border-style: dashed;
+}
+.tv-ctx-main { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+.tv-ctx-flag { font-size: 1.6rem; line-height: 1; flex-shrink: 0; }
+.tv-ctx-text { min-width: 0; }
+.tv-ctx-text strong { display: block; font-size: .94rem; color: var(--color-text); }
+.tv-ctx-text span { display: block; font-size: .78rem; color: var(--color-muted); line-height: 1.45; }
+
+/* ----- 1단계: 지도 + 선택 요약 유리 패널 ----- */
+.tv-flow .tv-map {
+  border-radius: 16px;
+  border: 1px solid var(--tv-glass-border);
+  background: color-mix(in srgb, var(--color-bg-alt) 82%, transparent);
+  box-shadow: inset 0 1px 0 var(--tv-glass-highlight);
+}
+.tv-flow .tv-detail-wrap {
+  margin-top: 14px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--tv-glass-sub);
+  border: 1px solid var(--tv-glass-border);
+  box-shadow: var(--tv-glass-card-shadow);
+}
+.tv-summary-empty {
+  text-align: center; padding: 14px 10px;
+}
+.tv-summary-empty strong { display: block; font-size: .96rem; margin-bottom: 4px; color: var(--color-text); }
+.tv-summary-empty p { margin: 0; font-size: .84rem; color: var(--color-muted); }
+
+/* 선택 요약 4칸 핵심 지표 (성수기·비행·항공 참고·호텔 참고) */
+.tv-kpi-row {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+  margin: 14px 0 16px;
+}
+.tv-kpi {
+  padding: 12px 13px; border-radius: 14px;
+  background: color-mix(in srgb, var(--color-bg) 72%, transparent);
+  border: 1px solid var(--tv-glass-border);
+  min-width: 0;
+}
+.tv-kpi-k { display: block; font-size: .72rem; font-weight: 700; color: var(--color-muted); margin-bottom: 3px; }
+.tv-kpi-v { display: block; font-size: .9rem; font-weight: 800; color: var(--color-text); line-height: 1.35; overflow-wrap: anywhere; }
+.tv-kpi-sub { display: block; font-size: .7rem; color: var(--color-muted); margin-top: 2px; }
+
+/* 월별 성수기 접기 아코디언 */
+.tv-accordion {
+  margin-top: 14px; border-radius: 16px;
+  background: var(--tv-glass-sub);
+  border: 1px solid var(--tv-glass-border);
+  overflow: hidden;
+}
+.tv-accordion > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 44px; padding: 10px 16px;
+  font-size: .86rem; font-weight: 700; color: var(--color-text);
+}
+.tv-accordion > summary::-webkit-details-marker { display: none; }
+.tv-accordion > summary::after {
+  content: "▾"; font-size: .9rem; color: var(--color-muted);
+  transition: transform .18s ease;
+}
+.tv-accordion[open] > summary::after { transform: rotate(180deg); }
+.tv-months-inner, .tv-accordion-body {
+  padding: 0 16px 16px;
+  border-top: 1px solid var(--tv-glass-border);
+  padding-top: 14px;
+}
+
+/* ----- 서브 섹션 제목 ----- */
+.tv-subhead {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  margin: 22px 0 12px;
+}
+.tv-subhead:first-child { margin-top: 0; }
+.tv-subhead h3 { font-size: 1rem; margin: 0; display: flex; align-items: center; gap: 6px; }
+.tv-subhead h3 small { font-size: .76rem; font-weight: 700; color: var(--color-muted); }
+.tv-subhead-link { font-size: .8rem; font-weight: 700; color: var(--color-primary); text-decoration: none; }
+.tv-subhead-link:hover { text-decoration: underline; }
+
+/* ----- 유리 카드 그리드 (데스크톱 3열, 태블릿 2열, 모바일 1열) ----- */
+.tv-card-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+}
+.tv-card-grid-2 {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+}
+.tv-card-grid-4 {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+}
+
+.tv-gcard {
+  display: flex; flex-direction: column; gap: 10px; min-width: 0;
+  padding: 16px; border-radius: 16px;
+  background: var(--tv-glass-sub);
+  backdrop-filter: var(--tv-glass-blur);
+  -webkit-backdrop-filter: var(--tv-glass-blur);
+  border: 1px solid var(--tv-glass-border);
+  box-shadow: var(--tv-glass-card-shadow);
+  transition: transform .18s var(--ease-spring), border-color .18s ease, box-shadow .18s ease;
+}
+@media (hover: hover) {
+  .tv-gcard:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--color-primary) 40%, var(--tv-glass-border));
+  }
+}
+.tv-gcard-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.tv-gcard-who {
+  display: flex; align-items: center; gap: 8px; min-width: 0;
+}
+.tv-gcard-who .tile { width: 32px; height: 32px; border-radius: 10px; font-size: .68rem; }
+.tv-gcard-who .tile[data-len="3"] { font-size: .6rem; }
+.tv-gcard-issuer {
+  font-size: .78rem; font-weight: 700; color: var(--color-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tv-gcard-title {
+  margin: 0; font-size: .92rem; font-weight: 800; line-height: 1.45; color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+.tv-gcard-benefit {
+  margin: 0; font-size: .8rem; line-height: 1.5; color: var(--color-muted);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.tv-gcard-foot {
+  margin-top: auto; padding-top: 10px;
+  border-top: 1px solid var(--tv-glass-border);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+}
+.tv-gcard-date { font-size: .74rem; font-weight: 700; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.tv-gcard-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: .78rem; font-weight: 800; color: var(--color-primary); text-decoration: none;
+  padding: 4px 0;
+}
+.tv-gcard-link:hover { text-decoration: underline; }
+
+/* 배지 (대비 4.5:1 이상) */
+.tv-badge {
+  display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
+  padding: 2px 8px; border-radius: 999px;
+  font-size: .7rem; font-weight: 800; line-height: 1.5; white-space: nowrap;
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+  color: var(--color-text);
+}
+.tv-badge.primary {
+  background: color-mix(in srgb, var(--color-primary) 13%, transparent);
+  color: var(--color-primary);
+}
+.tv-badge.ok { background: var(--tv-ok-bg); color: var(--tv-ok-text); }
+.tv-badge.warn { background: var(--tv-warn-bg); color: var(--tv-warn-text); }
+.tv-badge.soon {
+  background: color-mix(in srgb, var(--lv-high) 14%, transparent);
+  color: var(--lv-high);
+}
+.tv-badge-row { display: flex; flex-wrap: wrap; gap: 5px; }
+
+/* ----- 버튼 공통 ----- */
+.tv-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 10px 18px; border-radius: 14px;
+  font: inherit; font-size: .86rem; font-weight: 700; text-decoration: none; cursor: pointer;
+  border: 1px solid var(--tv-glass-border);
+  background: var(--tv-glass-sub); color: var(--color-text);
+  box-shadow: var(--tv-glass-card-shadow);
+  transition: transform .16s var(--ease-spring), background .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.tv-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--color-primary) 42%, var(--tv-glass-border));
+  color: var(--color-primary);
+}
+.tv-btn.primary {
+  background: var(--color-primary); color: var(--color-action-text); border-color: var(--color-primary);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--color-primary) 28%, transparent);
+}
+.tv-btn.primary:hover:not(:disabled) {
+  background: var(--color-primary-dark); border-color: var(--color-primary-dark); color: var(--color-action-text);
+}
+.tv-btn:disabled {
+  opacity: .52; cursor: not-allowed; box-shadow: none;
+}
+
+/* ----- 2단계: 항공권 검색 도구 ----- */
+.tv-flight-box {
+  padding: 18px; border-radius: 18px;
+  background: var(--tv-glass-sub);
+  border: 1px solid var(--tv-glass-border);
+  box-shadow: var(--tv-glass-card-shadow);
+  display: flex; flex-direction: column; gap: 14px;
+}
+.tv-flight-route {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  font-size: .96rem; font-weight: 800; color: var(--color-text);
+}
+.tv-flight-route .iata {
+  font-size: .74rem; font-weight: 800; padding: 2px 8px; border-radius: 8px;
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  color: var(--color-primary);
+}
+.tv-date-row {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+}
+.tv-date-field {
+  display: flex; flex-direction: column; gap: 4px; min-width: 0;
+}
+.tv-date-field label { font-size: .74rem; font-weight: 700; color: var(--color-muted); }
+.tv-date-input {
+  width: 100%; max-width: 100%; min-height: 44px; padding: 8px 12px;
+  border-radius: 12px; border: 1px solid var(--tv-glass-border);
+  background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+  color: var(--color-text); font: inherit; font-size: .86rem; font-weight: 600;
+}
+.tv-flight-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tv-flight-note { margin: 0; font-size: .76rem; color: var(--color-muted); }
+
+/* ----- 3단계: 호텔 지도 CTA + 글로벌 체인 ----- */
+.tv-cta-card {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  padding: 18px; border-radius: 18px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 12%, transparent), var(--tv-glass-sub));
+  backdrop-filter: var(--tv-glass-blur);
+  -webkit-backdrop-filter: var(--tv-glass-blur);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 30%, var(--tv-glass-border));
+  box-shadow: var(--tv-glass-card-shadow);
+}
+.tv-cta-text { min-width: 0; flex: 1; }
+.tv-cta-text strong { display: block; font-size: 1rem; color: var(--color-text); margin-bottom: 3px; }
+.tv-cta-text p { margin: 0; font-size: .82rem; color: var(--color-muted); line-height: 1.5; }
+
+/* ----- 4단계: 공항 라운지 3택 구조 ----- */
+.tv-lounge-3way {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start;
+}
+.tv-option-card {
+  display: flex; flex-direction: column; gap: 12px; min-width: 0;
+  padding: 18px; border-radius: 18px;
+  background: var(--tv-glass-sub);
+  backdrop-filter: var(--tv-glass-blur);
+  -webkit-backdrop-filter: var(--tv-glass-blur);
+  border: 1px solid var(--tv-glass-border);
+  box-shadow: var(--tv-glass-card-shadow);
+}
+.tv-option-head { display: flex; align-items: center; gap: 10px; }
+.tv-option-num {
+  display: inline-grid; place-items: center; flex-shrink: 0;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--color-primary); color: var(--color-action-text);
+  font-size: .8rem; font-weight: 800;
+}
+.tv-option-head h3 { margin: 0; font-size: .98rem; color: var(--color-text); }
+.tv-option-desc { margin: 0; font-size: .8rem; color: var(--color-muted); line-height: 1.5; }
+
+.tv-mycard-list { display: flex; flex-direction: column; gap: 8px; }
+.tv-mycard-item {
+  padding: 11px 12px; border-radius: 12px;
+  background: color-mix(in srgb, var(--color-bg) 76%, transparent);
+  border: 1px solid var(--tv-glass-border);
+  display: flex; flex-direction: column; gap: 5px;
+}
+.tv-mycard-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tv-mycard-name { font-size: .84rem; font-weight: 800; color: var(--color-text); overflow-wrap: anywhere; }
+.tv-mycard-name a { color: inherit; text-decoration: none; }
+.tv-mycard-name a:hover { color: var(--color-primary); text-decoration: underline; }
+.tv-mycard-note { margin: 0; font-size: .75rem; color: var(--color-muted); line-height: 1.45; }
+
+.tv-link-stack { display: flex; flex-direction: column; gap: 8px; }
+.tv-link-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  min-height: 44px; padding: 10px 13px; border-radius: 12px;
+  background: color-mix(in srgb, var(--color-bg) 76%, transparent);
+  border: 1px solid var(--tv-glass-border);
+  color: var(--color-text); text-decoration: none; font-size: .83rem; font-weight: 700;
+  transition: border-color .16s ease, color .16s ease, transform .16s var(--ease-spring);
+}
+.tv-link-row small { display: block; font-size: .72rem; font-weight: 500; color: var(--color-muted); }
+.tv-link-row .arr { flex-shrink: 0; color: var(--color-primary); font-weight: 800; }
+@media (hover: hover) {
+  .tv-link-row:hover { border-color: var(--color-primary); color: var(--color-primary); transform: translateY(-1px); }
+}
+
+.tv-lounge-search-list { display: flex; flex-direction: column; gap: 8px; }
+.tv-lounge-mini {
+  padding: 10px 12px; border-radius: 12px;
+  background: color-mix(in srgb, var(--color-bg) 76%, transparent);
+  border: 1px solid var(--tv-glass-border);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.tv-lounge-mini-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+.tv-lounge-mini-head a, .tv-lounge-mini-head b { font-size: .83rem; font-weight: 800; color: var(--color-text); text-decoration: none; }
+.tv-lounge-mini-head a:hover { color: var(--color-primary); text-decoration: underline; }
+.tv-lounge-mini-iss { font-size: .72rem; font-weight: 600; color: var(--color-muted); }
+.tv-lounge-mini p { margin: 0; font-size: .74rem; color: var(--color-muted); line-height: 1.45; }
+
+/* ----- 5단계: 면세점 바로가기 카드 ----- */
+.tv-df-link {
+  display: flex; align-items: center; gap: 10px; min-height: 56px;
+  padding: 12px 14px; border-radius: 16px;
+  background: var(--tv-glass-sub);
+  backdrop-filter: var(--tv-glass-blur);
+  -webkit-backdrop-filter: var(--tv-glass-blur);
+  border: 1px solid var(--tv-glass-border);
+  box-shadow: var(--tv-glass-card-shadow);
+  color: var(--color-text); text-decoration: none; font-weight: 800; font-size: .86rem;
+  transition: transform .16s var(--ease-spring), border-color .16s ease, color .16s ease;
+}
+.tv-df-link .tile { width: 32px; height: 32px; border-radius: 10px; font-size: .68rem; }
+.tv-df-link .arr { margin-left: auto; color: var(--color-primary); }
+@media (hover: hover) {
+  .tv-df-link:hover { transform: translateY(-2px); border-color: var(--color-primary); color: var(--color-primary); }
+}
+
+/* ----- 필터 바 (6단계 등) ----- */
+.tv-filter-stack { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.tv-filter-line {
+  display: flex; align-items: center; gap: 8px; min-width: 0;
+}
+.tv-filter-lbl {
+  flex-shrink: 0; font-size: .74rem; font-weight: 800; color: var(--color-muted); min-width: 44px;
+}
+.tv-flow .tv-chip {
+  min-height: 36px; display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 12px; border-radius: 999px;
+}
+.tv-flow .tv-chip span { margin-left: 0; }
+.tv-flow .wl-tabs.tv-tabs {
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; gap: 6px;
+}
+.tv-flow .wl-tabs.tv-tabs::-webkit-scrollbar { display: none; }
+.tv-flow .wl-tabs.tv-tabs button {
+  flex: 0 0 auto; padding: 6px 12px; font-size: .82rem;
+  display: inline-flex; align-items: center; gap: 5px;
+  white-space: nowrap; min-height: 36px;
+}
+.tv-flow .wl-tabs.tv-tabs button span { margin-left: 0; }
+
+/* ----- 빈 상태 ----- */
+.tv-empty-box {
+  padding: 26px 18px; border-radius: 16px; text-align: center;
+  background: var(--tv-glass-sub);
+  border: 1px dashed var(--tv-glass-border);
+}
+.tv-empty-box strong { display: block; font-size: .92rem; color: var(--color-text); margin-bottom: 4px; }
+.tv-empty-box p { margin: 0; font-size: .82rem; color: var(--color-muted); line-height: 1.5; }
+
+/* ----- 단계 바닥 이전/다음 바 ----- */
+.tv-step-foot {
+  margin-top: 22px; padding-top: 16px;
+  border-top: 1px solid var(--tv-glass-border);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+}
+.tv-step-foot-hint { font-size: .78rem; color: var(--color-muted); }
+
+/* ----- 반응형 ----- */
+@media (max-width: 960px) {
+  .tv-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tv-card-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tv-lounge-3way { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tv-lounge-3way .tv-option-card:first-child { grid-column: 1 / -1; }
+  .tv-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .tv-stepnav { top: 62px; }
+}
+@media (max-width: 640px) {
+  .tv-flow .tv-step-card { padding: 16px 14px; border-radius: 18px; }
+  .tv-card-grid, .tv-card-grid-2, .tv-lounge-3way, .tv-flight-actions { grid-template-columns: 1fr; }
+  .tv-card-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tv-date-row { grid-template-columns: 1fr; }
+  .tv-stepnav { padding: 6px; gap: 6px; border-radius: 16px; }
+  .tv-step-btn { padding: 8px 12px; font-size: .8rem; }
+  .tv-flow .tv-detail-wrap { padding: 14px 12px; }
+  .tv-step-foot { flex-direction: column-reverse; align-items: stretch; }
+  .tv-step-foot .tv-btn { width: 100%; }
+  .tv-cta-card { flex-direction: column; align-items: stretch; }
+  .tv-cta-card .tv-btn { width: 100%; }
+  .tv-ctx-bar { flex-direction: column; align-items: stretch; }
+  .tv-ctx-bar .tv-btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tv-flow .tv-step-card { animation: none; }
+  .tv-step-btn, .tv-gcard, .tv-btn, .tv-link-row, .tv-df-link, .tv-accordion > summary::after {
+    transition: none; transform: none;
+  }
+}
