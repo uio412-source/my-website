@@ -13,7 +13,7 @@ test("상품별 공개 금리, 공식 링크와 구간", () => {
   for (const kind of ["deposit", "saving", "parking"]) {
     assert.ok(products[kind].length);
     for (const p of products[kind]) {
-      assert.ok(p.name && p.terms && p.bank && p.detail);
+      assert.ok(p.name && p.limit && p.terms && p.bank && p.detail);
       for (const url of [p.url, p.source ?? p.url]) assert.equal(new URL(url).protocol, "https:");
       const values = Object.values(p.rates);
       assert.ok(values.length && values.every(Number.isFinite));
@@ -44,7 +44,7 @@ test("필수 자산, 출처, APR 공지일과 UTC 기간", () => {
     }
     for (const offer of a.offers) {
       binance(offer.source);
-      assert.ok(offer.rate && offer.kind && offer.terms);
+      assert.ok(offer.limit && offer.rate && offer.kind && offer.terms);
       assert.ok(isUTC(offer.start) && isUTC(offer.end) && Date.parse(offer.start) < Date.parse(offer.end));
     }
   }

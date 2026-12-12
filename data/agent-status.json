@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T18:43:02+09:00",
+  "generatedAt": "2026-12-12T18:46:25+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -7,15 +7,21 @@
     "ChatGPT": {
       "noteFile": "data/agent-notes/chatgpt.json",
       "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-      "updatedAt": "2026-12-12T18:39:28+09:00",
+      "updatedAt": "2026-12-12T18:46:23+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 919,
-        "title": "Mr. 사이트 메뉴를 Cards → Stocks → Hotels → Travel 순으로 통일하고 설명 제거",
-        "mergedAt": "2026-12-12T09:24:10Z",
-        "mergedAtKST": "2026-12-12 18:24"
+        "number": 920,
+        "title": "Mr. Savings 금리 비교 추가 및 하단 사이트맵 간소화",
+        "mergedAt": "2026-12-12T09:43:30Z",
+        "mergedAtKST": "2026-12-12 18:43"
       },
       "runs": [
+        {
+          "at": "2026-12-12T18:46:23+09:00",
+          "kind": "sites-ui",
+          "summary": "Savings 목록을 로고·상품명·금리·한도·기간으로 제한하고 상품 행에서 공식 페이지로 직접 이동. 검증 자료는 내부 데이터로 유지. 5개 화면 너비에서 4개 탭 검증.",
+          "queueKeys": []
+        },
         {
           "at": "2026-12-12T18:39:28+09:00",
           "kind": "sites-ui",
@@ -1694,21 +1700,11 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 227.2,
+      "ageHours": 227.3,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
-    {
-      "number": 920,
-      "title": "Mr. Savings 금리 비교 추가 및 하단 사이트맵 간소화",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/mr-savings-1212",
-      "createdAtKST": "2026-12-12 18:39",
-      "area": "16파일 · savings/ 6 · data/ 2 · paymorevent/ 2 외 4곳",
-      "url": "https://github.com/uio412-source/my-website/pull/920",
-      "draft": false
-    },
     {
       "number": 734,
       "title": "fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정",
@@ -1811,6 +1807,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 920,
+      "title": "Mr. Savings 금리 비교 추가 및 하단 사이트맵 간소화",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/mr-savings-1212",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T09:43:30Z",
+      "mergedAtKST": "2026-12-12 18:43",
+      "createdAt": "2026-12-12T09:39:58Z",
+      "createdAtKST": "2026-12-12 18:39",
+      "area": "26파일 · assets/ 11 · savings/ 6 · data/ 2 외 4곳",
+      "files": 26,
+      "url": "https://github.com/uio412-source/my-website/pull/920"
+    },
     {
       "number": 919,
       "title": "Mr. 사이트 메뉴를 Cards → Stocks → Hotels → Travel 순으로 통일하고 설명 제거",
