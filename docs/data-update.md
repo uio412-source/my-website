@@ -90,6 +90,29 @@
 
 **광고성 이벤트는 모으지 않음**: 카드를 써서 받는 혜택이 아니라 제휴사 상품 가입·조회·상담을 권하는 이벤트(보험 가입·보험료 조회·보장분석 상담, 대출·리볼빙·분할납부·투자·연금·노란우산 같은 금융상품, 통신·인터넷·멤버십·구독 가입, 여행사 패키지(하나투어·모두투어·노랑풍선·참좋은여행·롯데관광), 해외직구 쿠폰(알리익스프레스·테무), 가전 구독·구매, 토익·YBM 등 교육)는 Mr. Cards·Mr. Travel 화면에 아예 보이지 않습니다(`paymorevent/lib/ad-events.ts` · `tools/travel/ads.py`). 기부·운세·마케팅 수신 동의·MD 추천·라이브커머스 같은 홍보·정보성 글도 같습니다. 수집할 때는 카드 사용 혜택(캐시백·할인·적립·무이자·응모·자동납부)부터 담고, 광고성 이벤트는 **모으지 않아도 됩니다**(모아도 화면에 안 나옴). 이미 내는 보험료·요금을 카드로 **자동납부·자동이체**하는 이벤트는 광고가 아니라 생활 혜택이니 그대로 담습니다.
 
+### 목록 대조 `listCheck` (선택, 2026-12-12 HJ "싹다 고쳐")
+
+카드사 공식 진행 이벤트 목록을 **끝까지(모든 페이지·탭)** 열어 DB(`paymorevent/data/events.json`)와 견줬으면, 파일 맨 위에 `listCheck`를 적어 **아직 게시 중인 이벤트**와 **목록에서 내려간 이벤트**를 함께 알립니다. 새 이벤트와 기간·금액이 바뀐 이벤트는 지금처럼 `events`에 담습니다.
+
+```json
+"listCheck": {
+  "complete": true,
+  "stillListed": ["hana-202611-aliexpress-15usd"],
+  "delisted": ["event-5b531eaa"]
+}
+```
+
+| 항목 | 규칙 |
+|---|---|
+| `complete` | 목록 전부를 봤으면 `true`. 일부 페이지만 봤으면 `false` |
+| `stillListed` | 공식 목록에 아직 있는 DB 이벤트 id. 머지 때 `verifiedAt`이 수집일로 바뀌고 '공식 목록 대조 · 계속 게시 중'이 붙음 |
+| `delisted` | DB에는 진행 중인데 공식 목록에서 사라진 이벤트 id. **`complete: true`일 때만** 적음. 머지 때 `status: expired`·`delistedAt`으로 종료 처리(목록에 다시 올라오면 다음 `stillListed`로 되살아남) |
+
+- id는 DB(`events.json`)나 inbox에 이미 있는 것만, 같은 카드사 것만 적습니다(`inbox.py validate`가 확인). 한 id를 두 칸에 함께 적지 않습니다.
+- 끝나는 날이 이미 지난 이벤트는 적지 않습니다(날짜로 저절로 종료).
+- 상세 주소를 열었을 때 '종료된 이벤트' 안내나 빈 화면이 뜨면 내려간 것으로 봅니다. 제목이 비슷해 헷갈리면 상세 번호(EVN_SEQ·cms_id·eventNum·bnftWebEvntCd)로 맞춥니다.
+- 목록 일부만 봤거나 페이지가 안 열렸으면 `complete: false`로 `stillListed`만 적고 `delisted`는 비워 둡니다.
+
 인정 도메인: shinhancard.com kbcard.com samsungcard.com hyundaicard.com wooricard.com hanacard.co.kr lottecard.co.kr nonghyup.com bccard.com paybooc.co.kr ibk.co.kr pay.naver.com kakaopay.com card-gorilla.com toss.im tossbank.com banksalad.com
 
 ### 간편결제사 카드 이벤트 (네이버페이·카카오페이·토스페이) — 매일 수집
@@ -489,7 +512,7 @@
 
 | 순서 | 언제 | 할 일 | 대기열 |
 |---|---|---|---|
-| 1 | 매일 | `card-events`: 카드사 9곳 + 간편결제사 3곳(네이버페이·카카오페이·토스페이, 3장 '간편결제사 카드 이벤트') + 페이북 **전부**. 새로 올라온 이벤트와 기간·조건·금액이 바뀐 것만 담음(이미 inbox에 같은 내용이 있으면 뺌) | `eventSources` (card-events) |
+| 1 | 매일 | `card-events`: 카드사 9곳 + 간편결제사 3곳(네이버페이·카카오페이·토스페이, 3장 '간편결제사 카드 이벤트') + 페이북 **전부**. 새로 올라온 이벤트와 기간·조건·금액이 바뀐 것만 담음(이미 inbox에 같은 내용이 있으면 뺌). 목록을 끝까지 봤으면 3장 `listCheck`로 아직 게시 중인 것·내려간 것도 적음 | `eventSources` (card-events) |
 | 2 | 매일 | `card-products`: 카드사 9곳 **상품공시실**에서 신상품·판매 중단·혜택/연회비 변경만(8장). 바뀐 게 없으면 파일을 만들지 않음 | 아래 '상품공시실' |
 | 3 | 매일 | `card-terms`: status가 `todo`인 카드를 위에서부터 **10종**(같은 카드사끼리 한 파일) | `cards` |
 | 4 | 토요일만 | `travel-events`: 항공사 8곳·면세점 4곳·인천공항 | `eventSources` (travel-events) |
