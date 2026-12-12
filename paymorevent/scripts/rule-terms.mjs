@@ -87,10 +87,15 @@ const norm = s => String(s ?? '').replace(/\s+/g, '').toLowerCase();
 const pctOf = s => { const m = /(\d+(?:\.\d+)?)\s*%/.exec(String(s ?? '')); return m ? Number(m[1]) : null; };
 
 /** 계산 규칙 이름('커피 55%')에 맞는 정리본 줄 — 이름이 같고 요율이 같은 줄이 하나일 때만 */
-const bare = s => norm(String(s ?? '').replace(/\s*\d+(?:\.\d+)?\s*%.*$/, ''));
+// '딜리버리 · 전월 40만원'처럼 실적 구간을 붙인 이름은 구간 표기를 떼고 봅니다(2026-12-12).
+const bare = s => norm(String(s ?? '').replace(/\s*·\s*전월\s*[\d,]+\s*만?\s*원.*$/, '').replace(/\s*\d+(?:\.\d+)?\s*%.*$/, ''));
+// 2026-12-12: 같은 이름·요율 줄이 여럿이어도 값·한도·조건·적용처가 모두 같으면(변형별로 되풀이한 줄) 같은 줄로 봅니다.
+const sameRow = b => JSON.stringify([norm(b.value), b.cap ?? null, b.capScope ?? null, norm(b.place), norm(limitText(b)), b.perPaymentCap ?? null, b.perPaymentSpendCap ?? null, b.merchants ?? null]);
 function pick(same, rate) {
   const byRate = same.filter(b => rate === null || pctOf(b.value) === null || Math.abs(pctOf(b.value) - rate) < 0.01);
-  return byRate.length === 1 ? byRate[0] : same.length === 1 ? same[0] : null;
+  if (byRate.length === 1) return byRate[0];
+  if (byRate.length > 1 && new Set(byRate.map(sameRow)).size === 1) return byRate[0];
+  return same.length === 1 ? same[0] : null;
 }
 function findBenefit(benefits, label, rate) {
   const name = bare(label);

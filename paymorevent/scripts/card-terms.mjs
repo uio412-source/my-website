@@ -32,6 +32,8 @@ export function looseName(name) {
 }
 function sameName(termsName, cardName) {
   const a = looseName(termsName), b = looseName(cardName);
+  // '롯데체크카드'·'롯데카드'처럼 카드사명·'카드'를 빼면 남는 글자가 없는 이름은 원래 이름이 똑같을 때만(2026-12-12)
+  if (!a && !b) { const tight = n => nameText(n).replace(/[^0-9a-z가-힣]/g, ''); return !!tight(termsName) && tight(termsName) === tight(cardName); }
   // '신한카드 봄'·'신한카드 집'처럼 이름이 한 글자면 똑같을 때만
   return a === b ? a.length > 0 : a.length >= 2 && b.length >= 2 && (a.includes(b) || b.includes(a));
 }
