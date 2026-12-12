@@ -10,7 +10,7 @@
   <link rel="canonical" href="https://uio412-source.github.io/my-website/savings/">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="./savings.css">
+  <link rel="stylesheet" href="./savings.css?v=2">
   <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
@@ -22,8 +22,8 @@
         <ul>
           <li><a href="#deposit">예금</a></li>
           <li><a href="#saving">적금</a></li>
-          <li><a href="#parking">파킹(CMA)</a></li>
-          <li><a href="#earn">스테이블코인 Earn</a></li>
+          <li><a href="#parking">파킹</a></li>
+          <li><a href="#earn">Earn</a></li>
         </ul>
       </nav>
         <button class="theme-btn" id="theme-btn" type="button" aria-label="다크 모드 전환" title="다크/라이트 모드">
@@ -35,9 +35,16 @@
   </header>
 
   <main class="container">
+    <nav class="cat-tabs" id="cat-tabs" aria-label="상품 구분"><a href="#deposit">예금</a><a href="#saving">적금</a><a href="#parking">파킹</a><a href="#earn">Earn</a></nav>
     <div class="heading">
-      <h1 id="title">금리 비교</h1>
-      <select id="sort" aria-label="정렬"></select>
+      <div class="heading-title">
+        <h1 id="title">예금</h1>
+        <span class="sub-meta" id="sub-meta"></span>
+      </div>
+      <div class="heading-controls">
+        <input id="search" type="search" placeholder="금융사·상품 검색" aria-label="상품 검색" autocomplete="off">
+        <select id="sort" aria-label="정렬"></select>
+      </div>
     </div>
     <div id="filters" role="group" aria-label="상품 필터"></div>
     <div class="columns" aria-hidden="true">
@@ -46,10 +53,21 @@
     <section id="results" aria-label="상품 목록" aria-live="polite"></section>
   </main>
 
+  <dialog class="detail-dlg" id="detail-dlg" aria-labelledby="detail-title">
+    <div class="detail-head">
+      <div class="detail-title-wrap">
+        <span class="detail-bank" id="detail-bank"></span>
+        <h2 id="detail-title"></h2>
+      </div>
+      <button type="button" class="detail-close" id="detail-close" aria-label="닫기">✕</button>
+    </div>
+    <div class="detail-body" id="detail-body"></div>
+  </dialog>
+
   <footer>
     <div class="container">
       <a class="brand" href="./">Mr. Savings</a>
-      <nav aria-label="전체 메뉴"><a href="#deposit">예금</a><a href="#saving">적금</a><a href="#parking">파킹(CMA)</a><a href="#earn">스테이블코인 Earn</a></nav>
+      <nav aria-label="전체 메뉴"><a href="#deposit">예금</a><a href="#saving">적금</a><a href="#parking">파킹</a><a href="#earn">Earn</a></nav>
       <nav aria-label="다른 사이트">
         <a href="../paymorevent/">Mr. Cards &amp; Pay</a>
         <a href="../ungjup.html">Mr. Stocks</a>
@@ -61,10 +79,10 @@
   <nav class="tabbar" aria-label="메인 메뉴">
     <a href="#deposit" aria-label="예금"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18L12 4 3 10ZM6 13v5m6-5v5m6-5v5M3 21h18"/></svg><span>예금</span></a>
     <a href="#saving" aria-label="적금"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20v-4h4v4zm6 0v-9h4v9zm6 0V5h4v15z"/></svg><span>적금</span></a>
-    <a href="#parking" aria-label="파킹(CMA)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8H5a2 2 0 0 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h16V8m0 4h-6v4h6"/></svg><span>파킹(CMA)</span></a>
-    <a href="#earn" aria-label="스테이블코인 Earn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v10m3-8h-4a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3H9"/></svg><span>Earn</span></a>
+    <a href="#parking" aria-label="파킹"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8H5a2 2 0 0 1 0-4h13v4M3 6v12a2 2 0 0 0 2 2h16V8m0 4h-6v4h6"/></svg><span>파킹</span></a>
+    <a href="#earn" aria-label="Earn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v10m3-8h-4a1.5 1.5 0 0 0 0 3h2a1.5 1.5 0 0 1 0 3H9"/></svg><span>Earn</span></a>
   </nav>
   <script src="../assets/js/main.js"></script>
-  <script type="module" src="./savings.js"></script>
+  <script type="module" src="./savings.js?v=2"></script>
 </body>
 </html>
