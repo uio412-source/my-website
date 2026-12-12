@@ -1,6 +1,6 @@
 // 카드 상세 — 머리(이미지·카드사·이름) → 핵심 숫자 칸(연회비·전월실적·피킹률·월 최대) → 구역 바로가기
-//   → 혜택 표 → 피킹률 표 → 내 지출 계산 → 결제별 인정(인정·실적만·안 됨 묶음) → 이벤트 → 원문
-// 혜택·피킹률은 같은 모양의 표(.cd-t·.cd-g)로 보여 주고, 설명 문단은 두지 않는다(2026-12-12 HJ '보기 불편' → 숫자 칸·묶음으로 정리).
+//   → 혜택 표 → 피킹률 표 → 내 지출 계산 → 결제별 실적·혜택 인정 표 → 이벤트 → 원문
+// 혜택·피킹률은 같은 모양의 표(.cd-t·.cd-g)로 보여 주고, 설명 문단은 두지 않는다.
 import {Fragment, useEffect, useState, type ReactNode} from 'react';
 import {sitePath} from '@/lib/site-path';
 import {SiteHeader, SiteFooter} from '@/components/customer-shell';
@@ -61,39 +61,38 @@ function BenefitGrid({rows, common, extra, narrow, markExcluded = true}: {rows: 
   }
 }
 
-type Check = {key: string; label: string; check: PaymentCheck};
-/** 결제별 인정 — 표 11줄 대신 '실적·혜택 모두 인정 / 실적만 / 안 됨' 묶음. 근거가 있으면 칩을 눌러 펼침 */
-const PAY_GROUPS: {id: string; tone: 'ok' | 'part' | 'no'; label: string; match: (s: string, b: string) => boolean}[] = [
-  {id: 'both', tone: 'ok', label: '실적·혜택 모두 인정', match: (s, b) => s === 'allowed' && b === 'allowed'},
-  {id: 'spend', tone: 'part', label: '실적만 인정 · 혜택 없음', match: (s, b) => s === 'allowed' && (b === 'excluded' || b === 'na')},
-  {id: 'spend-q', tone: 'part', label: '실적 인정 · 혜택은 확인 안 됨', match: (s, b) => s === 'allowed' && b === 'unknown'},
-  {id: 'benefit', tone: 'part', label: '혜택만 · 실적에서 빠짐', match: (s, b) => s === 'excluded' && b === 'allowed'},
-  {id: 'benefit-q', tone: 'part', label: '혜택 인정 · 실적은 확인 안 됨', match: (s, b) => s === 'unknown' && b === 'allowed'},
-  {id: 'none', tone: 'no', label: '실적·혜택 모두 안 됨', match: (s, b) => s === 'excluded' && (b === 'excluded' || b === 'na')},
-  {id: 'none-q', tone: 'no', label: '실적에서 빠짐 · 혜택은 확인 안 됨', match: (s, b) => s === 'excluded' && b === 'unknown'},
-  {id: 'nob-q', tone: 'no', label: '혜택 없음 · 실적은 확인 안 됨', match: (s, b) => s === 'unknown' && (b === 'excluded' || b === 'na')},
-];
-function PayGroups({checks}: {checks: Check[]}) {
-  const [open, setOpen] = useState<string | null>(null);
-  const evidence = (c: PaymentCheck) => c.spendEvidence && c.spendEvidence === c.benefitEvidence ? [['실적·혜택', c.spendEvidence]]
-    : [['실적', c.spendEvidence], ['혜택', c.benefitEvidence]].filter(([, t]) => t) as string[][];
-  return <div className="cd-pay">
-    {PAY_GROUPS.map(g => {
-      const items = checks.filter(c => g.match(c.check.spend, c.check.benefit));
-      if (!items.length) return null;
-      const shown = items.find(c => c.key === open);
-      return <div key={g.id} className={'cd-pay-g ' + g.tone}>
-        <p className="cd-pay-h"><span aria-hidden="true">{g.tone === 'ok' ? '✓' : g.tone === 'no' ? '✕' : '△'}</span>{g.label}</p>
-        <ul>{items.map(c => {
-          const ev = evidence(c.check);
-          return <li key={c.key}>{ev.length
-            ? <button type="button" aria-expanded={open === c.key} onClick={() => setOpen(v => v === c.key ? null : c.key)}>{c.label}<small aria-hidden="true">근거</small></button>
-            : <span>{c.label}</span>}</li>;
-        })}</ul>
-        {shown && <ul className="cd-pay-ev">{evidence(shown.check).map(([k, t]) => <li key={k}><b>{shown.label} · {k}</b> {t}</li>)}</ul>}
-      </div>;
-    })}
-  </div>;
+const MARK = {
+  allowed: ['✓', 'ok', '인정'],
+  excluded: ['✕', 'no', '제외'],
+  unknown: ['?', 'na', '미확인'],
+  na: ['–', 'na', '해당 없음'],
+} as const;
+
+function PaymentMark({value}: {value: PaymentCheck['benefit']}) {
+  const [symbol, tone, label] = MARK[value];
+  return <td className={'cd-t-mark ' + tone} title={label}>
+    <span aria-hidden="true">{symbol}</span><span className="mc-sr">{label}</span>
+  </td>;
+}
+
+function PaymentRow({label, check}: {label: string; check: PaymentCheck}) {
+  const [open, setOpen] = useState(false);
+  const evidence = check.spendEvidence && check.spendEvidence === check.benefitEvidence
+    ? [['실적·혜택', check.spendEvidence]]
+    : [['실적', check.spendEvidence], ['혜택', check.benefitEvidence]].filter(([, text]) => text);
+  const toggle = evidence.length ? () => setOpen(v => !v) : undefined;
+  return <>
+    <tr className={toggle ? 'cd-t-has' : undefined} onClick={toggle}>
+      <th scope="row">{toggle
+        ? <button type="button" aria-expanded={open}>{label}</button>
+        : label}</th>
+      <PaymentMark value={check.spend}/>
+      <PaymentMark value={check.benefit}/>
+    </tr>
+    {open && <tr className="cd-t-open"><td colSpan={3}>
+      <ul>{evidence.map(([kind, text]) => <li key={kind}><b>{kind}</b> {text}</li>)}</ul>
+    </td></tr>}
+  </>;
 }
 
 /** 폭이 좁은 화면인지 (혜택 표를 3칸으로) */
@@ -353,9 +352,11 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
     {best && specialPicking && <p className="cd-foot">{best.scenario.assumptions.join(' ')}</p>}
 
     {checks.length > 0 && <section className="cd-sec" id="cd-pay">
-      <h2>결제별 인정<small>{specialPicking ? '실적 인정 · 혜택' : '전월실적 · 혜택'}</small></h2>
-      <PayGroups checks={checks}/>
-      {spendFreeCard(card) && <p className="cd-foot">실적 조건이 없는 카드는 전월실적을 인정으로 표시해요</p>}
+      <h2 id="cd-pay-title">결제별 인정{spendFreeCard(card) && <small>실적 조건 없음</small>}</h2>
+      <table className="cd-t cd-pay" aria-labelledby="cd-pay-title">
+        <thead><tr><th scope="col">결제 항목</th><th scope="col">실적 인정</th><th scope="col">혜택 적용</th></tr></thead>
+        <tbody>{checks.map(({key, label, check}) => <PaymentRow key={key} label={label} check={check}/>)}</tbody>
+      </table>
     </section>}
 
     {offers.length > 0 && <section className="cd-sec" id="cd-ev">
