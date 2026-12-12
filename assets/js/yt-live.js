@@ -3,7 +3,7 @@
 (() => {
   const row = document.getElementById("yt-row"), tabs = document.getElementById("yt-tabs"), sec = document.getElementById("yt-live");
   if (!row || !tabs || !sec) return;
-  const SHORT = { oson: "오선", orlando: "올랜도 킴", jieun: "이지은", moneycomics: "머니코믹스" };
+  const SHORT = { oson: "오선", orlando: "올랜도 킴", jieun: "이지은", wepoll: "위폴" };
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const md = (d) => (d || "").slice(5).replace("-", ".");
   const ID = /^[A-Za-z0-9_-]{11}$/;
