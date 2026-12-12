@@ -47,7 +47,8 @@ export function paymentCheck(c:Card,key:string):PaymentCheck{
  if(!re){const saved=paymentEligibility(c,key),e=paymentVerdict(c,key),lines=(saved.evidence??'').split('\n'),pr=patterns[key]??/$^/;return {spend:e.spend,benefit:e.benefit,spendEvidence:e.spend==='excluded'?snippet(lines.slice(0,1),pr)??snippet(c.spendExclusions,pr):e.spend==='allowed'?freeNote:undefined,benefitEvidence:e.benefit==='excluded'?snippet(lines.slice(-1),pr)??snippet(c.benefitExclusions,pr):undefined};}
  const complete=Object.values(c.paymentEligibility??{}).some(e=>e.basis==='full_exclusion_list');
  const spendEvidence=snippet(c.spendExclusions,re),benefitEvidence=spendOnly?undefined:snippet(c.benefitExclusions,re);
- const spend=spendEvidence||(spendOnly&&c.benefitSpendExcluded)?'excluded':complete?'allowed':free?'allowed':'unknown';
+ const spend=spendOnly && c.benefitSpendExcluded !== undefined ? (c.benefitSpendExcluded ? 'excluded' : 'allowed')
+  : spendEvidence ? 'excluded' : complete || free ? 'allowed' : 'unknown';
  return {spend,benefit:spendOnly?'na':benefitEvidence?'excluded':complete?'allowed':'unknown',spendEvidence:spendEvidence??(spend==='allowed'?freeNote:undefined),benefitEvidence};
 }
 export function scopedPaymentEligibility(c:Card,theme:string):PaymentEligibility[]{

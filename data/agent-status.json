@@ -1,16 +1,32 @@
 {
-  "generatedAt": "2026-12-12T16:40:43+09:00",
+  "generatedAt": "2026-12-12T17:35:07+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
-  "prFresh": false,
+  "prFresh": true,
   "agents": {
     "ChatGPT": {
       "noteFile": "data/agent-notes/chatgpt.json",
       "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-      "updatedAt": "2026-11-25T19:40:00+09:00",
-      "lock": null,
+      "updatedAt": "2026-12-12T17:35:03+09:00",
+      "lock": {
+        "areas": [
+          "paymorevent/components/compare.tsx",
+          "paymorevent/pages/card-detail.tsx",
+          "paymorevent/components/customer-shell.tsx",
+          "paymorevent/vite.config.ts",
+          "paymorevent/app/card-comparison.css"
+        ],
+        "branch": "ai/chatgpt/cards-comparison-1212",
+        "since": "2026-12-12T17:26:25+09:00"
+      },
       "lastMergedPR": null,
       "runs": [
+        {
+          "at": "2026-12-12T17:35:03+09:00",
+          "kind": "cards-ui",
+          "summary": "카드 비교표 3개 구역·결제 7종 실적/혜택 분리, 발급 브랜드 텍스트 전환, 수집 현황 제거. 빌드·테스트 66개·360/390/1240px 검증 통과. 피킹률 검사 1,579장 A1 6·A2 0·A3 45, 변경 전과 동일. 해외·교통비 포함/제외 근거가 없는 상품은 추가 확인 필요.",
+          "queueKeys": []
+        },
         {
           "at": "2026-11-25T15:09:00+09:00",
           "kind": "card-terms",
@@ -38,10 +54,10 @@
       "updatedAt": "2026-12-12T16:10:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 909,
-        "title": "카드 계산기 '확인 필요' 100장 → 67장: 바뀐 정리본으로 계획 다시 변환",
-        "mergedAt": "2026-12-12T04:44:25Z",
-        "mergedAtKST": "2026-12-12 13:44"
+        "number": 915,
+        "title": "docs(data): 수집 규칙서 최신화 — 실행 순서·최근 바뀐 규칙·수집 브랜치 통일",
+        "mergedAt": "2026-12-12T07:41:29Z",
+        "mergedAtKST": "2026-12-12 16:41"
       },
       "runs": [
         {
@@ -1648,6 +1664,22 @@
   },
   "locks": [
     {
+      "agent": "ChatGPT",
+      "areas": [
+        "paymorevent/components/compare.tsx",
+        "paymorevent/pages/card-detail.tsx",
+        "paymorevent/components/customer-shell.tsx",
+        "paymorevent/vite.config.ts",
+        "paymorevent/app/card-comparison.css"
+      ],
+      "branch": "ai/chatgpt/cards-comparison-1212",
+      "pr": null,
+      "since": "2026-12-12 17:26",
+      "sinceRaw": "2026-12-12T17:26:25+09:00",
+      "ageHours": 0.1,
+      "note": ""
+    },
+    {
       "agent": "Grok",
       "areas": [
         "paymorevent/data/picking-review.json(삼성 카드만)",
@@ -1659,31 +1691,11 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 225.2,
+      "ageHours": 226.1,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
-    {
-      "number": 877,
-      "title": "feat(cards): 카드 계산기 첫 탭에 '받을 혜택' 추가",
-      "agent": "Claude",
-      "branch": "ai/claude/calc-my-benefits",
-      "createdAtKST": "2026-12-11 14:00",
-      "area": "14파일 · paymorevent/ 9 · data/ 2 · docs/ 2 외 1곳",
-      "url": "https://github.com/uio412-source/my-website/pull/877",
-      "draft": false
-    },
-    {
-      "number": 795,
-      "title": "data: 수집 2026-12-05 (Claude · 상품설명서 1종)",
-      "agent": "Claude",
-      "branch": "ai/claude/data-2026-12-05",
-      "createdAtKST": "2026-12-05 04:56",
-      "area": "5파일 · data/ 3 · data/inbox/card-terms 1 · docs/ 1",
-      "url": "https://github.com/uio412-source/my-website/pull/795",
-      "draft": true
-    },
     {
       "number": 734,
       "title": "fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정",
@@ -1775,16 +1787,6 @@
       "draft": false
     },
     {
-      "number": 277,
-      "title": "data: 수집 2026-11-28 (Claude · 상품설명서 7종)",
-      "agent": "Claude",
-      "branch": "ai/claude/data-2026-11-28",
-      "createdAtKST": "2026-11-28 05:05",
-      "area": "6파일 · data/ 3 · data/inbox/card-terms 2 · docs/ 1",
-      "url": "https://github.com/uio412-source/my-website/pull/277",
-      "draft": true
-    },
-    {
       "number": 173,
       "title": "fix(hotels): 아코르 아태 세일 예약 마감 정정",
       "agent": "ChatGPT",
@@ -1796,6 +1798,104 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 915,
+      "title": "docs(data): 수집 규칙서 최신화 — 실행 순서·최근 바뀐 규칙·수집 브랜치 통일",
+      "agent": "Claude",
+      "branch": "ai/claude/collect-guide-refresh",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T07:41:29Z",
+      "mergedAtKST": "2026-12-12 16:41",
+      "createdAt": "2026-12-12T07:41:04Z",
+      "createdAtKST": "2026-12-12 16:41",
+      "area": "6파일 · docs/ 3 · data/ 2 · 루트 1",
+      "files": 6,
+      "url": "https://github.com/uio412-source/my-website/pull/915"
+    },
+    {
+      "number": 914,
+      "title": "Cards 카드 상세: 핵심 숫자 칸·구역 바로가기·결제별 인정 묶음으로 보기 쉽게",
+      "agent": "Claude",
+      "branch": "ai/claude/card-detail-readability",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T07:32:45Z",
+      "mergedAtKST": "2026-12-12 16:32",
+      "createdAt": "2026-12-12T07:32:24Z",
+      "createdAtKST": "2026-12-12 16:32",
+      "area": "7파일 · data/ 2 · docs/ 2 · paymorevent/ 2 외 1곳",
+      "files": 7,
+      "url": "https://github.com/uio412-source/my-website/pull/914"
+    },
+    {
+      "number": 877,
+      "title": "feat(cards): 카드 계산기 첫 탭에 '받을 혜택' 추가",
+      "agent": "Claude",
+      "branch": "ai/claude/calc-my-benefits",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T07:20:33Z",
+      "mergedAtKST": "2026-12-12 16:20",
+      "createdAt": "2026-12-11T05:00:12Z",
+      "createdAtKST": "2026-12-11 14:00",
+      "area": "14파일 · paymorevent/ 9 · data/ 2 · docs/ 2 외 1곳",
+      "files": 14,
+      "url": "https://github.com/uio412-source/my-website/pull/877"
+    },
+    {
+      "number": 911,
+      "title": "Stocks 자동매매 메뉴와 PC 실행기(Binance·메리츠) 추가",
+      "agent": "Claude",
+      "branch": "ai/claude/stocks-autotrade",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T07:19:04Z",
+      "mergedAtKST": "2026-12-12 16:19",
+      "createdAt": "2026-12-12T06:32:13Z",
+      "createdAtKST": "2026-12-12 15:32",
+      "area": "24파일 · tools/autotrade 9 · 루트 7 · assets/ 3 외 3곳",
+      "files": 24,
+      "url": "https://github.com/uio412-source/my-website/pull/911"
+    },
+    {
+      "number": 913,
+      "title": "Cards 계산기: 이용내역 엑셀·CSV 올려 월 조합 채우기",
+      "agent": "Claude",
+      "branch": "ai/claude/calc-statement-upload",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T07:18:22Z",
+      "mergedAtKST": "2026-12-12 16:18",
+      "createdAt": "2026-12-12T07:10:05Z",
+      "createdAtKST": "2026-12-12 16:10",
+      "area": "19파일 · paymorevent/ 14 · data/ 2 · docs/ 2 외 1곳",
+      "files": 19,
+      "url": "https://github.com/uio412-source/my-website/pull/913"
+    },
+    {
+      "number": 912,
+      "title": "Stocks 휴대폰 좌우 밀림 수정 (입력칸 확대·탭 줄)",
+      "agent": "Claude",
+      "branch": "ai/claude/stocks-mobile-scroll",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T07:15:54Z",
+      "mergedAtKST": "2026-12-12 16:15",
+      "createdAt": "2026-12-12T06:53:02Z",
+      "createdAtKST": "2026-12-12 15:53",
+      "area": "6파일 · assets/ 2 · data/ 2 · docs/ 2",
+      "files": 6,
+      "url": "https://github.com/uio412-source/my-website/pull/912"
+    },
+    {
+      "number": 910,
+      "title": "카드 DB: 우대 혜택 계산 제외·확인 필요 카드 채우기 (67→36장)",
+      "agent": "Claude",
+      "branch": "ai/claude/needs-review-fill",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T06:03:22Z",
+      "mergedAtKST": "2026-12-12 15:03",
+      "createdAt": "2026-12-12T06:00:28Z",
+      "createdAtKST": "2026-12-12 15:00",
+      "area": "8파일 · paymorevent/ 3 · data/ 2 · docs/ 2 외 1곳",
+      "files": 8,
+      "url": "https://github.com/uio412-source/my-website/pull/910"
+    },
     {
       "number": 909,
       "title": "카드 계산기 '확인 필요' 100장 → 67장: 바뀐 정리본으로 계획 다시 변환",
@@ -2257,90 +2357,6 @@
       "area": "1파일 · paymorevent/ 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/876"
-    },
-    {
-      "number": 874,
-      "title": "fix(cards): 피킹률 원문 대조 3차 — 신한 6장 한도 반영",
-      "agent": "Claude",
-      "branch": "ai/claude/picking-fixes-batch3",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T04:58:30Z",
-      "mergedAtKST": "2026-12-11 13:58",
-      "createdAt": "2026-12-11T04:21:12Z",
-      "createdAtKST": "2026-12-11 13:21",
-      "area": "1파일 · paymorevent/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/874"
-    },
-    {
-      "number": 873,
-      "title": "fix(cards): 피킹률 원문 대조 2차 — 15장 한도·주유 반영",
-      "agent": "Claude",
-      "branch": "ai/claude/picking-fixes-batch2",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T04:57:25Z",
-      "mergedAtKST": "2026-12-11 13:57",
-      "createdAt": "2026-12-11T04:17:45Z",
-      "createdAtKST": "2026-12-11 13:17",
-      "area": "1파일 · paymorevent/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/873"
-    },
-    {
-      "number": 872,
-      "title": "feat(cards): 건당 한도를 한 달에 여러 번 받는 것으로 피킹률 계산",
-      "agent": "Claude",
-      "branch": "ai/claude/per-tx-cap-repeat",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T04:35:26Z",
-      "mergedAtKST": "2026-12-11 13:35",
-      "createdAt": "2026-12-11T04:13:53Z",
-      "createdAtKST": "2026-12-11 13:13",
-      "area": "5파일 · tools/data 2 · docs/ 1 · paymorevent/ 1 외 1곳",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/872"
-    },
-    {
-      "number": 875,
-      "title": "카드 DB: 신한 공식 페이지 정리·원더라이프 바로잡기·교통 전전월 규칙",
-      "agent": "기타",
-      "branch": "claude/card-db-guides-2",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T04:31:46Z",
-      "mergedAtKST": "2026-12-11 13:31",
-      "createdAt": "2026-12-11T04:27:16Z",
-      "createdAtKST": "2026-12-11 13:27",
-      "area": "10파일 · data/ 2 · data/inbox/card-terms 2 · docs/ 2 외 3곳",
-      "files": 10,
-      "url": "https://github.com/uio412-source/my-website/pull/875"
-    },
-    {
-      "number": 871,
-      "title": "feat(cards): 주유 리터당 할인을 리터당 2,000원 가정으로 피킹률에 반영",
-      "agent": "Claude",
-      "branch": "ai/claude/fuel-per-liter-2000",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T04:09:42Z",
-      "mergedAtKST": "2026-12-11 13:09",
-      "createdAt": "2026-12-11T04:08:04Z",
-      "createdAtKST": "2026-12-11 13:08",
-      "area": "5파일 · tools/data 2 · docs/ 1 · paymorevent/ 1 외 1곳",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/871"
-    },
-    {
-      "number": 870,
-      "title": "fix(cards): 수수료 면제 미확인 카드도 상세 피킹률을 목록과 같게",
-      "agent": "Claude",
-      "branch": "ai/claude/fix-detail-picking-fee-waiver",
-      "state": "MERGED",
-      "mergedAt": "2026-12-11T04:02:33Z",
-      "mergedAtKST": "2026-12-11 13:02",
-      "createdAt": "2026-12-11T04:01:15Z",
-      "createdAtKST": "2026-12-11 13:01",
-      "area": "5파일 · paymorevent/ 2 · docs/ 1 · tools/data 1 외 1곳",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/870"
     }
   ],
   "queue": {

@@ -2,10 +2,10 @@ import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import react from '@vitejs/plugin-react';
 import {defineConfig, type Plugin} from 'vite';
+import {readCardDetails} from './scripts/card-details.mjs';
 import {buildCardFiles} from './scripts/card-list.mjs';
 import {attachTerms, readCardTerms} from './scripts/card-terms.mjs';
 import {attachRuleTerms} from './scripts/rule-terms.mjs';
-import {dbProgress, kstToday} from './scripts/db-progress.mjs';
 import {applyVerifiedCardRules, readVerifiedCardRules} from './scripts/verified-card-rules.mjs';
 import {buildIssuanceBadgeFile, ISSUANCE_BADGE_FILE} from './scripts/issuance-badges.mjs';
 
@@ -27,9 +27,20 @@ function cardListFiles(): Plugin {
     name: 'mr-cards-card-list',
     config: () => ({define: {__CARD_DATA_VERSION__: JSON.stringify(initial.version)}}),
     configureServer(server) {
+      // 비교창과 상세 페이지가 개발 서버에서도 배포와 같은 상품설명서를 읽도록 한다.
+      let details: Map<string, unknown> | undefined;
       server.middlewares.use((request, response, next) => {
         const path = (request.url ?? '').split('?')[0];
         const file = path.startsWith(base) ? path.slice(base.length) : path.replace(/^\//, '');
+        const detail = /^card-data\/([a-zA-Z0-9._-]+)\.json$/.exec(file);
+        if (detail) {
+          details ??= new Map(readCardDetails().cards.map(card => [card.id, card]));
+          const card = details.get(detail[1]);
+          response.setHeader('Content-Type', 'application/json; charset=utf-8');
+          response.statusCode = card ? 200 : 404;
+          response.end(JSON.stringify(card ?? null));
+          return;
+        }
         if (!Object.hasOwn(initial.files, file)) return next();
         // Rebuilt per request so snapshot edits show up without restarting the dev server.
         response.setHeader('Content-Type', 'application/json; charset=utf-8');
@@ -64,18 +75,9 @@ function issuanceBadgeFile(): Plugin {
   };
 }
 
-// 푸터 'DB 작업' 진행률: 저장소의 data/collect-queue.json을 빌드 때 몇 숫자로 줄여 넣습니다(못 읽으면 숨김).
-function dbProgressDefine(): Plugin {
-  let progress = null;
-  try {
-    progress = dbProgress(JSON.parse(readFileSync(new URL('../data/collect-queue.json', import.meta.url), 'utf8')), kstToday());
-  } catch { /* 대기열이 없거나 깨져도 빌드는 계속 */ }
-  return {name: 'mr-cards-db-progress', config: () => ({define: {__DB_PROGRESS__: JSON.stringify(progress)}})};
-}
-
 export default defineConfig({
   base,
-  plugins: [react(), cardListFiles(), issuanceBadgeFile(), dbProgressDefine()],
+  plugins: [react(), cardListFiles(), issuanceBadgeFile()],
   resolve: {
     alias: [
       {find: '@', replacement: fileURLToPath(new URL('.', import.meta.url))},

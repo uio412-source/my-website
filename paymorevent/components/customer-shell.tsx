@@ -124,45 +124,6 @@ export function SiteHeader(props: NavProps = {}) {
   </>;
 }
 
-// 'DB 작업' 진행률 — 빌드 때 data/collect-queue.json에서 줄여 넣은 값(vite.config.ts · scripts/db-progress.mjs)
-type DbRow = {label: string; done: number; total: number; unit: string};
-declare const __DB_PROGRESS__: {asOf: string; rows: DbRow[]} | null;
-
-const share = (done: number, total: number) => total ? done / total * 100 : 0;
-const shareText = (p: number) => `${p < 10 ? p.toFixed(1) : Math.round(p)}%`;
-
-function Meter({value, label}: {value: number; label: string}) {
-  return <span className="mc-dbp-bar" role="meter" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(value * 10) / 10}>
-    {value > 0 && <i style={{width: `${Math.min(value, 100)}%`}} />}
-  </span>;
-}
-
-function DbProgress() {
-  const data = __DB_PROGRESS__;
-  if (!data?.rows.length) return null;
-  const all = share(data.rows.reduce((n, r) => n + r.done, 0), data.rows.reduce((n, r) => n + r.total, 0));
-  const [, month, day] = data.asOf.split('-').map(Number);
-  // 손님에게는 한 줄 요약만 보이고, 항목별 진행률은 펼쳐서 봅니다(2026-12-11 Cards 화면 정리).
-  return <details className="mc-dbp">
-    <summary>
-      <span className="mc-dbp-head"><span>데이터 수집 현황</span><b>{shareText(all)}</b><small>{month}/{day} 기준</small></span>
-      <Meter value={all} label="데이터 수집 전체" />
-    </summary>
-    <ul>
-      {data.rows.map(row => {
-        const p = share(row.done, row.total);
-        return <li key={row.label}>
-          <span>{row.label}</span>
-          <Meter value={p} label={row.label} />
-          <span className="mc-dbp-n">{row.done.toLocaleString('ko-KR')}/{row.total.toLocaleString('ko-KR')}{row.unit}</span>
-          <b>{shareText(p)}</b>
-        </li>;
-      })}
-    </ul>
-    <small>이벤트 출처는 최근 7일 안에 모은 곳</small>
-  </details>;
-}
-
 // 바닥글 '전체 메뉴'에 붙는 한 줄 설명 (상단에서 뺀 메뉴는 여기서 찾을 수 있게)
 const MENU_HINT: Record<string, string> = {cashback: '발급 지원금 비교'};
 
@@ -213,6 +174,5 @@ export function SiteFooter({current, onNav}: {current?: string; onNav?: (id: str
     <div className="pm-footer-meta">
       <span>최종 이용 조건은 카드사 안내를 확인하세요.</span>
     </div>
-    <DbProgress />
   </footer>;
 }
