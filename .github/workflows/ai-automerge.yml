@@ -1,0 +1,68 @@
+# AI 작업 브랜치(ai/gemini/*, ai/claude/*, ai/codex/*, ai/updates/*) PR 자동 검증·머지·배포.
+name: AI 작업 PR 자동 머지
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, ready_for_review]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: ai-automerge-${{ github.event.pull_request.number || 'manual' }}
+  cancel-in-progress: true
+
+jobs:
+  verify-and-merge:
+    if: >-
+      github.event_name == 'pull_request' &&
+      !github.event.pull_request.draft &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      !startsWith(github.head_ref, 'ai/chatgpt/data-') &&
+      (startsWith(github.head_ref, 'ai/gemini/') ||
+       startsWith(github.head_ref, 'ai/claude/') ||
+       startsWith(github.head_ref, 'ai/codex/') ||
+       startsWith(github.head_ref, 'ai/updates/'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Savings 모델·데이터 테스트
+        run: node --test tools/savings/test.mjs
+      - name: Python 스크립트 문법 검사
+        run: python -m py_compile tools/savings/*.py
+      - name: paymorevent 변경 시 빌드 검증
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if git diff --name-only "$BASE_SHA" "$HEAD_SHA" | grep -q '^paymorevent/'; then
+            cd paymorevent && npm ci && npm run build
+          else
+            echo "paymorevent 변경 없음 — 빌드 건너뜀"
+          fi
+      - name: PR 자동 스쿼시 머지 및 Pages 배포 트리거
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/merge" -f merge_method=squash -f sha="$HEAD_SHA"
+          gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/dispatches" -f ref=main
+name: AI 작업 PR 자동 머지
+
+on:
+  pull_request:
