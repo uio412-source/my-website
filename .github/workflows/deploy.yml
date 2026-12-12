@@ -82,6 +82,9 @@ jobs:
       - name: Mr. Hotel & Travel 여행지 탭 해외결제 카드·페이 이벤트
         continue-on-error: true
         run: python tools/travel/pay_events.py
+      - name: Mr. Savings Earn (바이낸스 Simple Earn 최대 APR·1인 한도)
+        continue-on-error: true
+        run: python tools/savings/binance_earn.py --offline
       - name: 호텔 대표 이미지 찾기
         # Marriott 등 이미지 주소가 정해지지 않은 호텔의 og:image를 찾습니다. 실패해도 배포는 계속합니다.
         continue-on-error: true
