@@ -480,7 +480,6 @@
     const yL = (v) => ly0 + (1 - v / LV_MAX) * lowerH;
 
 
-    // 눈금 글자 폭을 재서 오른쪽 눈금 칸을 정하고, 왼쪽도 같은 폭을 비워 그래프가 패널 가운데 오게 (HJ 2026-12-13 "양옆 균형")
     ctx.font = `${narrow ? 10 : 11}px system-ui, sans-serif`;
     let yt;
     if (useLog) {
@@ -494,9 +493,10 @@
       yt = niceTicks(tlo, thi, narrow ? 5 : 6);
     }
     const yLabel = (v) => (v >= 1000 ? Math.round(v).toLocaleString("ko-KR") : String(+v.toFixed(2)));
-    const labelW = Math.max(ctx.measureText("1000").width, ...yt.map((v) => ctx.measureText(yLabel(v)).width));
-    const padR = Math.ceil(labelW) + (narrow ? 10 : 14), padL = padR;
-    const x0 = padL, x1 = W - padR;
+    // 그래프가 칸을 꽉 채우게: 좌우 여백 없이 그리고 가격 눈금은 그래프 안쪽 오른쪽 끝에 얹음 (HJ 2026-12-13 "앵간하면 꽉 채워줘라 그래프들")
+    const x0 = 0, x1 = W - 4;
+    const tags = [];
+    const tag = (txt, y, color, dx = 0) => tags.push([String(txt), y, color, dx]);
     const cnt = n - start;
     const xAt = (i) => x0 + ((i - start) / Math.max(1, cnt - 1)) * (x1 - x0);
 
@@ -529,12 +529,12 @@
     yt.forEach((v) => {
       const y = yP(v);
       ctx.beginPath(); ctx.moveTo(x0, y + 0.5); ctx.lineTo(x1, y + 0.5); ctx.stroke();
-      ctx.fillText(yLabel(v), x1 + 6, y);
+      if (y > padT + 12) tag(yLabel(v), y, css("--chart-axis"));
     });
     [1, 500, 1000].forEach((v) => {
       const y = yL(v);
       ctx.beginPath(); ctx.moveTo(x0, y + 0.5); ctx.lineTo(x1, y + 0.5); ctx.stroke();
-      ctx.fillText(v, x1 + 6, y);
+      if (v !== 1000 || yL(900) - yL(1000) > 14) tag(v, y, css("--chart-axis"));
     });
 
     // x축 날짜
@@ -551,6 +551,7 @@
       const ok = byMonth ? (m - 1) % every === 0 : (y % (every / 12)) === 0;
       if (!ok || i === start) continue;
       const x = xAt(i);
+      if (x < 18 || x > W - 18) continue;
       if (x - lastX < (narrow ? 44 : 56)) continue;
       lastX = x;
       ctx.strokeStyle = css("--chart-grid");
@@ -620,10 +621,17 @@
     // 900 기준선 (과거 바닥권)
     ctx.strokeStyle = css("--lv-high"); ctx.lineWidth = 1; ctx.setLineDash([4, 3]);
     ctx.beginPath(); ctx.moveTo(x0, yL(900) + 0.5); ctx.lineTo(x1, yL(900) + 0.5); ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = css("--lv-high"); ctx.textAlign = "left"; ctx.textBaseline = "middle";
-    ctx.fillText("900", x1 + 6, yL(900));
-    ctx.fillStyle = css("--chart-axis"); ctx.textAlign = "right";
-    ctx.fillText("상위 10%", x1 - 4, yL(900) - 7);
+    tag("900", yL(900), css("--lv-high"));
+    tag("상위 10%", yL(900), css("--chart-axis"), ctx.measureText("900").width + 6);
+    // 눈금 글자: 선 위에 겹쳐도 읽히게 바탕색 테두리를 두르고 맨 위에 그림
+    ctx.save();
+    ctx.textAlign = "right"; ctx.textBaseline = "bottom";
+    ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.strokeStyle = css("--color-bg");
+    tags.forEach(([t, y, color, dx]) => {
+      const tx = x1 - 2 - dx, ty = y - 2;
+      ctx.strokeText(t, tx, ty); ctx.fillStyle = color; ctx.fillText(t, tx, ty);
+    });
+    ctx.restore();
 
     ctx.fillStyle = css("--chart-axis");
     ctx.textAlign = "left"; ctx.textBaseline = "bottom";

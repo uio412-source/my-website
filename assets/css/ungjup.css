@@ -358,6 +358,8 @@ body.stocks-onepage .uj-card .bar { margin-top: 6px; }
 body.stocks-onepage .uj-quote { margin-top: 6px; font-size: .78rem; }
 body.stocks-onepage .uj-updated { margin: -4px 0 8px; font-size: .72rem; }
 body.stocks-onepage .uj-panel { padding: 14px 16px; }
+/* 그래프는 패널 안쪽 여백을 넘어 좌우 테두리까지 꽉 채움 (HJ 2026-12-13 "꽉 채워줘라 그래프들") */
+body.stocks-onepage .uj-chart { margin: 0 -16px -6px; width: auto; }
 body.stocks-onepage .uj-controls { justify-content: space-between; margin-bottom: 6px; gap: 6px 12px; }
 body.stocks-onepage .uj-legend { margin: 0; }
 
@@ -378,6 +380,7 @@ body.stocks-onepage .uj-legend { margin: 0; }
   body.stocks-onepage .uj-quote { margin-top: 4px; font-size: .74rem; }
   body.stocks-onepage .uj-updated { margin: -2px 0 5px; font-size: .7rem; }
   body.stocks-onepage .uj-panel { padding: 10px 10px 8px; }
+  body.stocks-onepage .uj-chart { margin: 0 -10px -4px; }
   body.stocks-onepage .uj-controls { gap: 5px 6px; margin-bottom: 4px; }
   body.stocks-onepage .uj-seg button { padding: 4px 8px; font-size: .72rem; }
   body.stocks-onepage .uj-legend { font-size: .66rem; gap: 3px 8px; }

@@ -215,8 +215,11 @@
     const dark = isDark();
     const start = visibleStart(R, state.range);
     const cnt = n - start;
-    const padL = 4, padR = narrow ? 46 : 54, padT = 8, padB = 18, gap = 20;
-    const x0 = padL, x1 = W - padR;
+    // 그래프가 칸을 꽉 채우게: 좌우 여백 없이, 눈금 글자는 그래프 안쪽 오른쪽 끝에 (HJ 2026-12-13 "꽉 채워줘라 그래프들")
+    const padT = 8, padB = 18, gap = 20;
+    const x0 = 0, x1 = W - 4;
+    const tags = [];
+    const tag = (txt, y, color) => tags.push([String(txt), y, color]);
     const lvH = Math.max(58, Math.round((H - padT - padB - gap) * 0.24));
     const pH = H - padT - padB - gap - lvH;
     const ly0 = padT + pH + gap;
@@ -289,7 +292,7 @@
       ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(x0, y + 0.5); ctx.lineTo(x1, y + 0.5); ctx.stroke();
       ctx.fillStyle = css("--chart-axis");
-      if (Math.abs(y - yP(R.c[n - 1])) > 11) ctx.fillText(numLabel(v), x1 + 5, y);
+      if (y > padT + 12) tag(numLabel(v), y, css("--chart-axis"));
     });
 
     // LV 눈금: 100 단위 10칸(옅은 선) + 1·5·10은 칸 가운데
@@ -300,8 +303,7 @@
       ctx.globalAlpha = 1;
     }
     [[50, "1"], [450, "5"], [950, "10"]].forEach(([v, label]) => {
-      ctx.fillStyle = v === 950 ? css("--lv-high") : css("--chart-axis");
-      ctx.fillText(label, x1 + 5, yL(v));
+      tag(label, yL(v) + 6, v === 950 ? css("--lv-high") : css("--chart-axis"));
     });
 
     // 3) 가로축 날짜
@@ -392,6 +394,14 @@
       ctx.fillStyle = css("--lv-high");
       ctx.beginPath(); ctx.arc(xAt(n - 1), yL(lastLv), 2.8, 0, Math.PI * 2); ctx.fill();
     }
+
+    // 눈금 글자: 선 위에 겹쳐도 읽히게 바탕색 테두리를 두르고 맨 위에 그림
+    ctx.save();
+    ctx.font = `${narrow ? 10 : 11}px system-ui, sans-serif`;
+    ctx.textAlign = "right"; ctx.textBaseline = "bottom";
+    ctx.lineWidth = 3; ctx.lineJoin = "round"; ctx.strokeStyle = css("--color-bg");
+    tags.forEach(([t, y, color]) => { ctx.strokeText(t, x1 - 2, y - 2); ctx.fillStyle = color; ctx.fillText(t, x1 - 2, y - 2); });
+    ctx.restore();
 
     state.view = { R, start, n, xAt, x0, x1, yP, yL, padT, pH, ly0, lvH, W, H, dpr };
     overlay.getContext("2d").clearRect(0, 0, overlay.width, overlay.height);
