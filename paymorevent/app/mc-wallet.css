@@ -226,3 +226,82 @@ a.mc-ad-copy:hover { color: var(--mc-primary); }
 
 /* ---------- 계산기 메뉴 아이콘: 별빛(sparkle) ---------- */
 .mc-tabbar a[aria-current="page"] .sparkle-star { fill: currentColor; }
+
+/* ---------- 이용내역 파일로 채우기 (components/statement-upload.tsx) ---------- */
+.cl-upload { margin-bottom: 4px; }
+.cl-upload-btn {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 9px 12px;
+  border: 1px dashed var(--mc-primary); border-radius: 12px; cursor: pointer; text-align: left; color: var(--mc-text);
+  background: var(--mc-bg-alt); background: color-mix(in srgb, var(--mc-primary) 5%, var(--mc-bg));
+}
+.cl-upload-btn > svg { width: 20px; height: 20px; flex: none; color: var(--mc-primary); }
+.cl-upload-btn span { display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1; }
+.cl-upload-btn b { font-size: .86rem; font-weight: 800; }
+.cl-upload-btn small { font-size: .72rem; color: var(--mc-muted); }
+.cl-upload-btn .cl-upload-chev { width: 16px; height: 16px; color: var(--mc-muted); transition: transform .15s ease; }
+.cl-upload-btn[aria-expanded="true"] .cl-upload-chev { transform: rotate(90deg); }
+.cl-upload-btn:focus-visible { outline: 2px solid var(--mc-primary); outline-offset: 2px; }
+
+.su { margin-top: 10px; display: grid; gap: 8px; }
+.su-drop {
+  position: relative; display: flex; align-items: center; gap: 10px; padding: 14px 12px; cursor: pointer;
+  border: 1.5px dashed var(--mc-border); border-radius: 12px; background: var(--mc-bg);
+}
+.su-drop.on, .su-drop:hover { border-color: var(--mc-primary); }
+.su-drop:focus-within { outline: 2px solid var(--mc-primary); outline-offset: 2px; }
+.su-drop > svg { width: 22px; height: 22px; flex: none; color: var(--mc-primary); }
+.su-drop span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.su-drop b { font-size: .86rem; font-weight: 800; color: var(--mc-primary); }
+.su-drop small { font-size: .72rem; color: var(--mc-muted); }
+.su-drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.su-privacy { display: flex; align-items: center; gap: 4px; margin: 0; font-size: .72rem; color: var(--mc-muted); }
+.su-privacy svg { width: 12px; height: 12px; flex: none; }
+
+.su-files { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.su-file { border: 1px solid var(--mc-border); border-radius: 12px; padding: 8px 10px; background: var(--mc-bg); min-width: 0; }
+.su-file.is-error { border-color: var(--mc-up); }
+.su-file-head { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.su-file-head > svg { width: 16px; height: 16px; flex: none; color: var(--mc-green); }
+.su-file-name { flex: 1; min-width: 0; font-size: .8rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.su-source { flex: none; min-height: 30px; padding: 2px 6px; border: 1px solid var(--mc-border); border-radius: 8px; background: var(--mc-bg); color: var(--mc-text); font-size: .76rem; font-weight: 700; }
+.su-x { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--mc-muted); cursor: pointer; }
+.su-x svg { width: 16px; height: 16px; }
+.su-x:hover { background: var(--mc-bg-alt); color: var(--mc-text); }
+.su-file-msg { margin: 4px 0 0; font-size: .74rem; color: var(--mc-muted); }
+.su-file-msg.err { color: var(--mc-up); }
+
+.su-pw { margin-top: 6px; display: grid; gap: 6px; }
+.su-pw label { font-size: .74rem; color: var(--mc-text); }
+.su-pw span { display: flex; gap: 6px; }
+.su-pw input, .su-manual select, .su-merchants select {
+  min-width: 0; min-height: 36px; padding: 4px 8px; border: 1px solid var(--mc-border); border-radius: 8px;
+  background: var(--mc-bg); color: var(--mc-text); font-size: .82rem;
+}
+.su-pw input { flex: 1; }
+.su-pw input:focus, .su-manual select:focus, .su-merchants select:focus { outline: 2px solid var(--mc-primary); outline-offset: 0; border-color: var(--mc-primary); }
+
+.su-manual { margin-top: 4px; display: grid; gap: 6px; }
+.su-manual label { display: grid; grid-template-columns: 5.2em minmax(0, 1fr); align-items: center; gap: 6px; font-size: .76rem; font-weight: 700; }
+.su-manual select { width: 100%; }
+.su-manual .mc-btn { justify-self: start; }
+.su-manual .mc-btn:disabled { opacity: .5; cursor: default; }
+
+.su-sum { border-radius: 12px; padding: 10px 12px; background: var(--mc-bg-alt); display: grid; gap: 4px; }
+.su-sum-main { margin: 0; font-size: .86rem; color: var(--mc-text); }
+.su-sum-main b { color: var(--mc-primary); font-weight: 800; }
+.su-sum-sub { margin: 0; font-size: .74rem; line-height: 1.5; color: var(--mc-muted); }
+.su-sum-sub.warn { color: var(--mc-orange); color: color-mix(in srgb, var(--mc-orange) 80%, var(--mc-text)); }
+.su-sum .mc-link { justify-self: start; margin-top: 4px; font-size: .76rem; }
+.su-merchants summary { cursor: pointer; padding: 6px 0; font-size: .78rem; font-weight: 800; color: var(--mc-text); }
+.su-merchants summary small { font-weight: 600; color: var(--mc-muted); margin-left: 2px; }
+.su-merchants summary:focus-visible { outline: 2px solid var(--mc-primary); outline-offset: 2px; border-radius: 6px; }
+.su-merchants ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 360px; overflow-y: auto; }
+.su-merchants li { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.su-m-name { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: .78rem; font-weight: 700; overflow: hidden; }
+.su-m-name, .su-m-name small { text-overflow: ellipsis; white-space: nowrap; }
+.su-m-name small { font-size: .7rem; font-weight: 600; color: var(--mc-muted); overflow: hidden; }
+.su-merchants select { flex: none; width: 8.8em; }
+/* iOS Safari는 16px보다 작은 입력칸을 누르면 확대하고 되돌리지 않아 가로로 밀립니다. */
+@media (hover: none) and (pointer: coarse) {
+  .su input, .su select { font-size: 16px; }
+}
