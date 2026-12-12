@@ -3,7 +3,7 @@
 (() => {
   const row = document.getElementById("yt-row"), tabs = document.getElementById("yt-tabs"), sec = document.getElementById("yt-live");
   if (!row || !tabs || !sec) return;
-  const SHORT = { oson: "오선", orlando: "올랜도 킴", jieun: "이지은" };
+  const SHORT = { oson: "오선", orlando: "올랜도 킴", jieun: "이지은", moneycomics: "머니코믹스" };
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const md = (d) => (d || "").slice(5).replace("-", ".");
   const ID = /^[A-Za-z0-9_-]{11}$/;
@@ -22,14 +22,16 @@
   }
 
   fetch("data/ungjup/youtube_live.json?v=" + Date.now()).then((r) => r.json()).then((d) => {
-    const chans = ((d && d.channels) || []).map((c) => ({ ...c, items: (c.items || []).filter((v) => v && ID.test(v.id || "")) })).filter((c) => c.items.length);
+    const chans = ((d && d.channels) || []).map((c) => ({ ...c, items: (c.items || []).filter((v) => v && ID.test(v.id || "")) })).filter((c) => c.items.length || c.link_only);
     if (!chans.length) { sec.hidden = true; return; }
     row.innerHTML = chans.map((c) => `
-      <article class="yt-card" data-key="${esc(c.key)}" aria-label="${esc(c.name)}">
+      <article class="yt-card${c.items.length ? "" : " yt-card-link"}" data-key="${esc(c.key)}" aria-label="${esc(c.name)}">
         <div class="yt-card-head"><strong>${esc(c.name)}</strong><a href="https://www.youtube.com/${esc(c.handle || "")}" target="_blank" rel="noopener">채널 ↗</a></div>
-        <div class="yt-frame"></div>
+        ${c.items.length
+          ? `<div class="yt-frame"></div>
         <p class="yt-title"></p>
-        <div class="yt-dates" role="group" aria-label="${esc(c.name)} 최근 영상">${c.items.map((v) => `<button type="button">${md(v.date)}</button>`).join("")}</div>
+        <div class="yt-dates" role="group" aria-label="${esc(c.name)} 최근 영상">${c.items.map((v) => `<button type="button">${md(v.date)}</button>`).join("")}</div>`
+          : `<a class="yt-linkcard" href="https://www.youtube.com/${esc(c.handle || "")}" target="_blank" rel="noopener"><span>${esc(c.topic || "라이브 방송")}</span><strong>채널에서 보기 ↗</strong></a>`}
       </article>`).join("");
     const cards = [...row.querySelectorAll(".yt-card")];
     cards.forEach((card, n) => {
