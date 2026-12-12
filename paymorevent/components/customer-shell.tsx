@@ -14,7 +14,7 @@ export const SECTIONS = [
 ] as const;
 
 // 상단 메뉴·하단 탭바에서 뺀 섹션. 화면과 #cashback 주소는 그대로 두고, 바닥글 '전체 메뉴'에서만 보여 줌
-export const NAV_HIDDEN = new Set<string>(['cashback']);
+export const NAV_HIDDEN = new Set<string>(['cashback', 'calc']);
 export const NAV_SECTIONS = SECTIONS.filter(section => !NAV_HIDDEN.has(section.id));
 
 type NavProps = {current?: string; onNav?: (id: string) => void};
@@ -42,11 +42,11 @@ function useNav({current, onNav}: NavProps) {
 
 // Mr. 사이트 전환 (Stocks·Savings·Hotels·Travel은 assets/js/main.js에서 같은 메뉴를 만듦)
 const SITES = [
-  {id: 'cards', name: 'Cards & Pay', href: () => sitePath()},
-  {id: 'stocks', name: 'Stocks', href: () => sitePath('../ungjup.html')},
-  {id: 'savings', name: 'Savings', href: () => sitePath('../savings/')},
-  {id: 'hotels', name: 'Hotels', href: () => sitePath('../hotels/')},
-  {id: 'travel', name: 'Travel', href: () => sitePath('../travel/')},
+  {id: 'cards', name: 'Cards & Pay', href: () => sitePath(), desc: '카드상품 · 이벤트 · 내 혜택'},
+  {id: 'stocks', name: 'Stocks', href: () => sitePath('../ungjup.html', desc: '마켓뷰 · 인사이트 · 관심종목 & 뉴스')},
+  {id: 'savings', name: 'Savings', href: () => sitePath('../savings/'), desc: '예금 · 적금 · 파킹 · Earn'},
+  {id: 'hotels', name: 'Hotels', href: () => sitePath('../hotels/'), desc: '호텔 지도 · 등급표 · 이벤트 · 발레파킹'},
+  {id: 'travel', name: 'Travel', href: () => sitePath('../travel/'), desc: '여행지 · 여행준비 · 카드 혜택'},
 ] as const;
 
 function SiteSwitch() {
@@ -68,7 +68,7 @@ function SiteSwitch() {
     </button>
     {open && <div className="site-switch-menu">
       {SITES.map(site => <a key={site.id} href={site.href()} aria-current={site.id === 'cards' ? 'true' : undefined}>
-        <b>{site.id === 'cards' ? 'Mr.' : 'Mr. '}<span>{site.name}</span></b>
+        <b>{site.id === 'cards' ? 'Mr.' : 'Mr. '}<span>{site.name}</span></b><small>{site.desc}</small>
       </a>)}
     </div>}
   </div>;
@@ -158,7 +158,7 @@ export function SiteFooter({current, onNav}: {current?: string; onNav?: (id: str
           <h3>다른 Mr. 서비스</h3>
           <ul>
             {FAMILY_SITES.map(site => <li key={site.id}>
-              <a href={site.href()}>Mr. {site.name}</a>
+              <a href={site.href()}>Mr. {site.name}<small>{site.desc}</small></a>
             </li>)}
           </ul>
         </div>
