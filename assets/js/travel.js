@@ -309,8 +309,8 @@
     const cardTable = (key, head, list, cells) => {
       if (!list.length) return '';
       const shown = open[key] ? list : list.slice(0, 5);
-      return `<table class="tv-t"><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>
-        <tbody>${shown.map((c) => `<tr><th scope="row">${issuerTile(c.issuer)}<span>${cardLink(c)}<small>${esc(c.issuer)}${c.type ? ' · ' + c.type : ''}</small></span></th>${cells(c)}</tr>`).join('')}</tbody></table>
+      return `<div class="tv-tbox"><table class="tv-t"><thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>
+        <tbody>${shown.map((c) => `<tr><th scope="row">${issuerTile(c.issuer)}<span>${cardLink(c)}<small>${esc(c.issuer)}${c.type ? ' · ' + c.type : ''}</small></span></th>${cells(c)}</tr>`).join('')}</tbody></table></div>
         ${list.length > 5 ? `<button type="button" class="tv-more" data-more="${key}">${open[key] ? '접기' : `${list.length - 5}종 더 보기`}</button>` : ''}`;
     };
     // 공항 발레파킹·주차 할인: 내 카드 이름으로 찾고 공항으로 거르기. 조건(전월실적·횟수)은 prep.py가 선택 서비스·카드 DB에서 읽은 값
@@ -340,8 +340,8 @@
       const shown = vq || open.valet ? list : list.slice(0, 5);
       if (!list.length) return '<div class="wl-rows"><p class="wl-empty">조건에 맞는 카드를 찾지 못했어요. 카드 이름을 줄여서 검색해 보세요.</p></div>';
       return `<p class="tv-count">${list.length}종${vq ? ` · '${esc(vq)}'` : ''}${vap !== 'all' ? ` · ${vap}공항` : ''}</p>
-        <table class="tv-t tv-valet"><thead><tr><th scope="col">카드</th><th scope="col">공항 · 조건</th></tr></thead>
-        <tbody>${shown.map((c) => `<tr><th scope="row">${issuerTile(c.issuer)}<span>${cardLink(c)}<small>${esc(c.issuer)}${c.prog ? ' · ' + esc(c.prog) : ''}</small></span></th>${valetCell(c)}</tr>`).join('')}</tbody></table>
+        <div class="tv-tbox"><table class="tv-t tv-valet"><thead><tr><th scope="col">카드</th><th scope="col">공항 · 조건</th></tr></thead>
+        <tbody>${shown.map((c) => `<tr><th scope="row">${issuerTile(c.issuer)}<span>${cardLink(c)}<small>${esc(c.issuer)}${c.prog ? ' · ' + esc(c.prog) : ''}</small></span></th>${valetCell(c)}</tr>`).join('')}</tbody></table></div>
         ${!vq && list.length > 5 ? `<button type="button" class="tv-more" data-more="valet">${open.valet ? '접기' : `${list.length - 5}종 더 보기`}</button>` : ''}`;
     };
     let lq = '', lscope = 'all';

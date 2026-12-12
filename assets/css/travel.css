@@ -250,3 +250,17 @@
 .tv-ev .tile[data-len="3"], .tv-lounge .tile[data-len="3"] { font-size: .6rem; }
 .tv-lounge { grid-template-columns: 32px minmax(0, 1fr); }
 .tv-prep h3:first-of-type { margin-top: 4px; }
+
+/* 유리 느낌(12-13): 사이트 공통 --glass-* 토큰으로 칩·버튼·표를 맞춤 */
+.tv-steps a, .tv-links a, .tv-more, .tv-chip:not([aria-pressed="true"]) {
+  background: var(--glass-bg); border: 1px solid var(--glass-line); box-shadow: var(--glass-chip-shadow);
+}
+.tv-chip:not([aria-pressed="true"]) { color: var(--color-muted); }
+.tv-more { border-style: solid; border-radius: 12px; }
+.tv-tbox {
+  border: 1px solid var(--glass-line); border-radius: 18px; overflow: hidden;
+  background: var(--glass-bg); box-shadow: var(--glass-shadow);
+}
+.tv-tbox .tv-t { border-top: 0; }
+.tv-tbox .tv-t thead th { background: color-mix(in srgb, var(--color-text) 4%, transparent); }
+.tv-tbox .tv-t tbody tr:last-child th, .tv-tbox .tv-t tbody tr:last-child td, .tv-tbox .tv-valet tbody tr:last-child { border-bottom: 0; }

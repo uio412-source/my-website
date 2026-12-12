@@ -385,3 +385,9 @@ button.hx-tier { width: 100%; font: inherit; text-align: left; color: inherit; b
   .hm-valetbtn span { display: none; }
   .hm .wl-head-act { gap: 6px; }
 }
+
+/* 유리 느낌(12-13): 사이트 공통 --glass-* 토큰 */
+.hx-card { border-color: var(--glass-line); background: var(--glass-bg); box-shadow: var(--glass-shadow); border-radius: 18px; }
+.hx-card-foot { border-top-color: var(--glass-line); }
+.hm-tierbtn { border-color: var(--glass-line); background: var(--glass-bg); box-shadow: var(--glass-chip-shadow); }
+@media (hover: hover) { .hm-tierbtn:hover { background: var(--color-bg-alt); } }

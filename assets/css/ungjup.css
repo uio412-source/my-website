@@ -415,3 +415,7 @@ body.stocks-onepage .uj-legend { margin: 0; }
 @media (min-width: 700px) { .yt-row { grid-auto-columns: 62%; gap: 14px; } }
 @media (min-width: 1000px) { .yt-row { grid-auto-columns: calc((100% - 28px) / 2.35); } }
 @media (max-width: 420px) { .yt-tabs button { padding: 4px 9px; font-size: .72rem; } .yt-card { padding: 10px; } }
+
+/* 유리 느낌(12-13): 사이트 공통 --glass-* 토큰 */
+.yt-card { border-color: var(--glass-line); background: var(--glass-bg); box-shadow: var(--glass-shadow); }
+.yt-tabs button:not(.on) { border-color: var(--glass-line); background: var(--glass-bg); box-shadow: var(--glass-chip-shadow); }
