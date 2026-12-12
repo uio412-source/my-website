@@ -46,8 +46,9 @@ export function EventRow({o, amount, hideField, note}: {o: Offer; amount?: numbe
 }
 
 /** 마감순 목록을 '3일 안에 끝나요 · 일주일 안 · 한 달 안 · 그 뒤'로 나눠 보여 줌 */
-export function EventGroups({list, grouped, hideField, amountOf, counts, noteOf}: {list: Offer[]; grouped: boolean; hideField?: boolean; amountOf?: (o: Offer) => number | null; counts?: Record<string, number>; noteOf?: (o: Offer) => ReactNode}) {
-  if (!grouped) return <div className="mc-rows">{list.map(o => <EventRow key={o.id} o={o} hideField={hideField} amount={amountOf?.(o)} note={noteOf?.(o)}/>)}</div>;
+export function EventGroups({list, grouped, hideField, amountOf, counts, noteOf, renderRow}: {list: Offer[]; grouped: boolean; hideField?: boolean; amountOf?: (o: Offer) => number | null; counts?: Record<string, number>; noteOf?: (o: Offer) => ReactNode; renderRow?: (o: Offer) => ReactNode}) {
+  const row = renderRow ?? ((o: Offer) => <EventRow key={o.id} o={o} hideField={hideField} amount={amountOf?.(o)} note={noteOf?.(o)}/>);
+  if (!grouped) return <div className="mc-rows">{list.map(row)}</div>;
   const now = today();
   const groups: [string, Offer[]][] = [];
   for (const o of list) {
@@ -57,6 +58,6 @@ export function EventGroups({list, grouped, hideField, amountOf, counts, noteOf}
   }
   return <>{groups.map(([label, items]) => <section key={label} className="ev-group">
     <h3 className={label.startsWith('3일') ? 'soon' : undefined}>{label}<span>{counts?.[label] ?? items.length}</span></h3>
-    <div className="mc-rows">{items.map(o => <EventRow key={o.id} o={o} hideField={hideField} amount={amountOf?.(o)} note={noteOf?.(o)}/>)}</div>
+    <div className="mc-rows">{items.map(row)}</div>
   </section>)}</>;
 }
