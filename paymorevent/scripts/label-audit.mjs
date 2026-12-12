@@ -10,6 +10,8 @@ import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {build} from 'vite';
+import {applyVerifiedCardRules, readVerifiedCardRules} from './verified-card-rules.mjs';
+import {attachTerms, readCardTerms} from './card-terms.mjs';
 
 const args = process.argv.slice(2);
 const cardArg = args.includes('--card') ? args[args.indexOf('--card') + 1] : null;
@@ -33,7 +35,9 @@ await rm(out, {recursive: true, force: true});
 
 const {benefitRow, cleanBenefits} = lib;
 const snapshot = JSON.parse(await readFile(new URL('../data/catalog-snapshot.json', import.meta.url), 'utf8'));
-const cards = cardArg ? snapshot.cards.filter(c => c.id === cardArg) : snapshot.cards;
+// 화면과 같은 카드: vite.config.ts처럼 손 검수 패치(verified-card-rules)와 상품설명서 정리본(terms)을 붙인 뒤 검사합니다.
+const shown = attachTerms(applyVerifiedCardRules(snapshot.cards, readVerifiedCardRules()), readCardTerms()).cards;
+const cards = cardArg ? shown.filter(c => c.id === cardArg) : shown;
 if (cardArg && !cards.length) throw new Error(`카드 없음: ${cardArg}`);
 
 // 혜택 칸에만 있어야 할 추상 문구(대상 업종·가맹점을 적지 않은 줄)
@@ -48,8 +52,13 @@ const abstractOnly = (text) => {
   return SEE_MORE.test(raw) && t.length <= 25 && !/[,·/]/.test(t);
 };
 const broken = [], longPlace = [], abstract = [];
+let termTableCards = 0;
 
 for (const card of cards) {
+  // 정리본 표(terms.table)를 쓰는 카드는 상세 혜택 표에 DB 혜택 줄 대신 정리본 줄이 나오므로
+  // 적용처·추상 문구는 보지 않습니다(목록 칩 라벨은 DB 혜택에서 나오니 라벨 깨짐은 계속 봅니다).
+  const tableShown = Boolean(card.terms?.table);
+  if (tableShown) termTableCards++;
   const rows = cleanBenefits(card).filter(b => !b.voucher || b.rate || b.lines.length);
   for (const b of rows) {
     const r = benefitRow(b);
@@ -58,6 +67,7 @@ for (const card of cards) {
     if (!r.label || !r.label.trim() || /^당(?:\s|$)/.test(r.label) || /^[.\s·,]+$/.test(r.label))
       broken.push(`${where} · 라벨 "${r.label}" ← "${b.title}"`);
     // 적용처: 원문 문장이 통째로 들어가 혜택·라벨과 같은 말을 되풀이하는 경우
+    if (tableShown) continue;
     if (r.place && (r.place.length > 44 || (/(?:적립|할인|캐시백|제공)\s*$/.test(r.place) && r.place.length > 30)))
       longPlace.push(`${where} · 적용처 "${r.place}"`);
     if (abstractOnly(b.title) || abstractOnly(r.place ?? '') || abstractOnly((b.lines[0] ?? '').split(' / ')[0]))
@@ -72,7 +82,7 @@ for (const card of cards) {
 }
 
 const show = (list) => (all ? list : list.slice(0, 20)).map(t => `  - ${t}`).join('\n');
-console.log(`카드 ${cards.length}장 · 라벨 깨짐 ${broken.length} · 적용처가 문장 ${longPlace.length} · 추상 문구 ${abstract.length} · 혜택 가능+실적 ? ${spendUnknown.length}`);
+console.log(`카드 ${cards.length}장(정리본 표 ${termTableCards}장은 적용처·추상 문구 제외) · 라벨 깨짐 ${broken.length} · 적용처가 문장 ${longPlace.length} · 추상 문구 ${abstract.length} · 혜택 가능+실적 ? ${spendUnknown.length}`);
 for (const [title, list] of [['라벨 깨짐', broken], ['적용처가 문장', longPlace], ['추상 문구', abstract], ['혜택 가능+실적 ?', spendUnknown]]) {
   if (list.length) console.log(`\n${title} (${list.length})\n${show(list)}`);
 }
