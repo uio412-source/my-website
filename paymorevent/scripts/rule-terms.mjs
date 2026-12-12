@@ -87,12 +87,29 @@ const norm = s => String(s ?? '').replace(/\s+/g, '').toLowerCase();
 const pctOf = s => { const m = /(\d+(?:\.\d+)?)\s*%/.exec(String(s ?? '')); return m ? Number(m[1]) : null; };
 
 /** 계산 규칙 이름('커피 55%')에 맞는 정리본 줄 — 이름이 같고 요율이 같은 줄이 하나일 때만 */
-function findBenefit(benefits, label, rate) {
-  const name = norm(String(label).replace(/\s*\d+(?:\.\d+)?\s*%.*$/, ''));
-  if (!name) return null;
-  const same = benefits.filter(b => norm(b.label) === name || norm(b.group) === name);
+const bare = s => norm(String(s ?? '').replace(/\s*\d+(?:\.\d+)?\s*%.*$/, ''));
+function pick(same, rate) {
   const byRate = same.filter(b => rate === null || pctOf(b.value) === null || Math.abs(pctOf(b.value) - rate) < 0.01);
   return byRate.length === 1 ? byRate[0] : same.length === 1 ? same[0] : null;
+}
+function findBenefit(benefits, label, rate) {
+  const name = bare(label);
+  if (!name) return null;
+  const found = pick(benefits.filter(b => norm(b.label) === name || norm(b.group) === name), rate);
+  if (found) return found;
+  // 2026-12-12: 위에서 못 맞춘 줄만 차례로 더 찾습니다(이미 맞춘 줄은 그대로).
+  // ① 정리본 이름에도 요율이 붙은 줄('온라인쇼핑몰 1%') ② 이름과 묶음 이름이 겹치면 이름이 같은 줄 우선
+  // ③ 이름이 '기본Ⅰ'처럼 구분 이름이고 규칙 이름이 적용처('국내/외 가맹점')인 줄
+  for (const same of [
+    benefits.filter(b => bare(b.label) === name),
+    benefits.filter(b => bare(b.group) === name),
+    benefits.filter(b => bare(b.place) === name),
+  ]) {
+    if (!same.length) continue;
+    const hit = pick(same, rate);
+    if (hit) return hit;
+  }
+  return null;
 }
 
 /** 발급 대상이 정해진 카드 — 정리본 issueTarget이 먼저, 없으면 카드 이름으로 */
