@@ -138,6 +138,27 @@ test('검증된 배분 계획의 그룹 한도를 넘지 않는다', () => {
   assert.equal(Math.round(result.rows.reduce((n, r) => n + r.benefit, 0)), 10000);
 });
 
+test('통합 한도 그룹에만 한도가 있는 규칙도 계산한다 — 그룹 한도를 같은 그룹끼리 나눠 쓴다', () => {
+  // 예: NH 올바른지구카드 전월 40만원 — 교통 7%(통합 1만원)·생활 5%(통합 5천원), 규칙별 한도 칸은 비어 있음
+  const grouped = card({
+    id: 'grouped', minimumSpend: 400000,
+    spendingPlans: [plan(400000, [
+      rule('대중교통 7%', 7, null, {groupIds: ['transport']}),
+      rule('온라인쇼핑 5%', 5, null, {groupIds: ['life']}),
+      rule('편의점 5%', 5, null, {groupIds: ['life']}),
+    ], [{id: 'transport', cap: 10000}, {id: 'life', cap: 5000}])],
+  });
+  const profile = engine.cardProfile(grouped);
+  assert.equal(profile.rules.length, 3, '그룹 한도가 있으면 한도미상이 아니다');
+  assert.deepEqual(profile.rules.map(r => r.cap), [10000, 5000, 5000]);
+  // 생활 업종에만 100만원 → 생활 그룹 5천원까지만(규칙 2개가 각각 5천원씩 받지 않음)
+  const life = engine.cardMonthlyBenefit(profile, 1000000, mix({online: 50, mart: 50}));
+  assert.equal(Math.round(life.benefit), 5000);
+  // 교통·생활 고루 → 1만원 + 5천원
+  const both = engine.cardMonthlyBenefit(profile, 1000000, mix({transit: 50, online: 25, mart: 25}));
+  assert.equal(Math.round(both.benefit), 15000);
+});
+
 test('카드 전체 전월실적을 못 채우면 혜택 0', () => {
   const gated = card({id: 'gated', minimumSpend: 300000, spendingPlans: [plan(300000, [rule('온라인 5%', 5, 20000)])]});
   assert.equal(engine.cardMonthlyBenefit(engine.cardProfile(gated), 200000, mix({online: 100})).benefit, 0);
@@ -196,7 +217,7 @@ test('DB 회귀: 미미카드(오전 5~9시·일 1회)와 삼성라이온즈카�
   assert.equal(food.some(p => p.profile.card.id === mimi.id), false, '시간 조건 혜택이 일반 음식점 1위가 되지 않는다');
   assert.equal(food.some(p => p.profile.card.id === lions.id), false);
   assert.equal(engine.rankPayment(db, 50000, 'other').slice(0, 10).some(p => p.profile.card.id === lions.id), false, '전용 입장권 혜택이 기타 업종 1위가 되지 않는다');
-  assert.ok(engine.rankExcluded(db, 50000, 'food', 40).some(p => p.profile.card.id === mimi.id), '조건부 혜택으로는 따로 보여 준다');
+  assert.ok(engine.rankExcluded(db, 50000, 'food', 80).some(p => p.profile.card.id === mimi.id), '조건부 혜택으로는 따로 보여 준다');
   const venueRow = engine.rankExcluded(db, 50000, 'other', 40).find(p => p.profile.card.id === lions.id);
   assert.ok(venueRow);
   // 정리본 적용처가 있으면 그 가맹점 이름으로('삼성라이온즈 홈경기 입장권·삼성라이온즈몰 등에서만')

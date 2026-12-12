@@ -24,14 +24,14 @@ export function picking(s:PickingScenario){
  return value<=20?value:null;
 }
 /** 놀이공원·스포츠 경기·골프처럼 흔하지 않고 이용률이 낮은 혜택. 피킹률 계산에서 뺍니다. */
-export const NICHE_PICKING=/놀이공원|테마파크|에버랜드|롯데월드|서울랜드|워터파크|캐리비안|아쿠아리움|동물원|입장권|경기\s*관람|야구|축구|농구|배구|구단|(?<![A-Z])FC(?![A-Z])|메가스토어|골프|스키장|리프트|공연|뮤지컬|박물관|미술관|아카데미|문화센터|호텔스닷컴|익스피디아|아고다|심야|동시\s*충족/i;
+export const NICHE_PICKING=/놀이공원|테마파크|에버랜드|롯데월드|서울랜드|워터파크|캐리비안|아쿠아리움|동물원|입장권|경기\s*관람|야구|축구|농구|배구|구단|(?<![A-Z])FC(?![A-Z])|메가스토어|골프|스키장|리프트|공연|뮤지컬|박물관|미술관|아카데미|문화센터|호텔스닷컴|익스피디아|아고다|호텔\s*객실|심야|동시\s*충족/i;
 /** 정액·입장형 혜택 (Ahn 결정 2026-12-01, docs/data-update.md 14장 '정액·입장형 혜택 제외').
  * 일상 사용액에 비례하지 않아, 최소 결제금액을 가정해 %로 바꾸면 피킹률이 부풀려지는 혜택입니다.
  * ① 업종: 패밀리레스토랑·지정 외식 브랜드(아웃백·VIPS 등), 영화관, 아쿠아리움·전시·키즈파크·사우나 같은 입장형.
  *    혜택 이름의 업종이 모두 이 목록일 때만 뺍니다('통신·영화 5%'처럼 일상 업종과 묶인 요율은 남김).
  * ② 형태: 무료·동반·1+1·바우처·웰컴, 연 n회, 건당 정액(쿠폰형)은 비율과 관계없이 모두(Ahn 결정 2026-12-01 08:17).
  *    단 통신·보험·렌탈·구독·교통·공과금처럼 매달 같은 금액이 청구되는 자동납부 정액은 남깁니다. */
-export const FLAT_PLACE=/패밀리\s*레스토랑|아웃백|빕스|VIPS|애슐리|CJ\s*(?:외식|푸드빌)|더\s*플레이스|매드포갈릭|온더보더|계절밥상|생어거스틴|TGI|베니건스|토니로마스|(?:특급\s*호텔|공항)\s*(?:레스토랑|뷔페|다이닝)|영화|극장|CGV|메가\s*박스|롯데\s*시네마|씨네|시네마|전시|키즈\s*(?:파크|카페)|아쿠아|수족관|키자니아|찜질|사우나/i;
+export const FLAT_PLACE=/패밀리\s*레스토랑|아웃백|빕스|VIPS|애슐리|CJ\s*(?:외식|푸드빌)|더\s*플레이스|매드포갈릭|온더보더|계절밥상|생어거스틴|TGI|베니건스|토니로마스|(?:특급\s*호텔|공항)\s*(?:레스토랑|뷔페|다이닝)|호텔\s*(?:식음료?|식음\s*업장|F\s*&\s*B)|영화|극장|CGV|메가\s*박스|롯데\s*시네마|씨네|시네마|전시|키즈\s*(?:파크|카페)|아쿠아|수족관|키자니아|찜질|사우나/i;
 const GENERIC_AREA=/외식|문화|여가|놀이|엔터/;
 /** 연 1~2회만 제공하는 부가 혜택 (Ahn 결정 2026-12-01, docs/data-update.md 14장).
  * 생일·기념일 이벤트, 연간 바우처·기프트, 연 1~2회 무료입장처럼 1년에 한두 번 나오는 혜택은
@@ -213,6 +213,8 @@ function pickingOptionsCore(c:Card){
    if(sub)spend=Math.min(spend,SUBSCRIPTION_SPEND);
    const outside=excluded&&Number.isFinite(fill);
    if(outside)spend=Math.min(fill,sub?SUBSCRIPTION_SPEND:Infinity);
+   // 자동납부 정액(월 N원을 요율 1로 적은 줄)은 청구액을 실적과 같은 금액으로 봅니다(14장, 시나리오와 같은 값 — 2026-12-11 전수검사).
+   if(outside&&fixed&&!sub)spend=r.minimumSpend;
    const result=rewardAtSpend(r,spend);if(!result)continue;
    const total=outside?r.minimumSpend+spend:r.minimumSpend;
    legacy.push({value:result.benefit/total*100,scenario:{label:r.label,monthlySpend:total,monthlyBenefit:result.benefit,annualFee:0,verified:true,maximumVerified:true,calculation:'tier-cap',basis:'minimum-tier',minimumEligibleSpend:r.minimumSpend,totalSpend:total,benefitScope:r.label,sourceUrl:r.sourceUrl,assumptions:[

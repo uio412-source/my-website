@@ -37,9 +37,21 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: 수집기가 커밋을 다 올릴 때까지 10분 대기
+      - name: 수집기가 커밋을 다 올릴 때까지 10분 대기(PR이 닫히면 바로 끝냄)
         if: github.event_name == 'pull_request'
-        run: sleep 600
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          for i in $(seq 1 20); do
+            sleep 30
+            state=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR" --jq '.state + " " + (.merged|tostring)' || echo "unknown")
+            case "$state" in
+              open*|unknown) ;;
+              *) echo "::notice::PR #$PR이 대기 중에 닫혔습니다($state). 수집 PR은 이 워크플로만 머지합니다(docs/data-update.md 9장)."
+                 exit 0 ;;
+            esac
+          done
       - name: 검사 후 머지
         env:
           GH_TOKEN: ${{ github.token }}

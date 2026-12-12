@@ -1,0 +1,1619 @@
+{
+ "type": "card-terms",
+ "issuer": "전북은행",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "jb-debit-5",
+   "queueKey": "jb-debit-5",
+   "name": "1ST TRIPLE 체크(기본)",
+   "cardType": "debit",
+   "url": "https://www.jbbank.co.kr/GDS_GDNC_CHCR_14.act",
+   "termsUrl": null,
+   "brands": [
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "1ST TRIPLE 체크",
+   "docDate": "2020-01-20",
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인된 거래 중 정상 매입금액(가족카드 포함), 매출취소는 취소 승인월 실적에서 차감",
+   "grace": "카드사용등록일로부터 2개월간 전월실적 20만원 구간 서비스 기본 제공",
+   "spendInclusions": [
+    "가족카드 이용금액"
+   ],
+   "spendExclusions": [
+    "제세공과금(각종 세금 및 공과금)",
+    "아파트관리비",
+    "대학교(대학원) 등록금",
+    "취소금액",
+    "제수수료(SMS 수수료 등)",
+    "이자",
+    "상품권 및 선불카드 구매금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "제세공과금(각종 세금 및 공과금)",
+    "아파트관리비",
+    "대학교(대학원) 등록금",
+    "취소금액",
+    "제수수료(SMS 수수료 등)",
+    "이자",
+    "상품권 및 선불카드 구매금액"
+   ],
+   "sources": [
+    {
+     "file": "전북은행 상품 페이지 GDS_GDNC_CHCR_14·15 (2026-12-11 확인, 심의필 제2020-다-50호)",
+     "docDate": "2020-01-20"
+    }
+   ],
+   "unverified": [
+    "브랜드: 페이지에 Mastercard·국내전용으로 함께 표기(국내전용 Mastercard로 봄)",
+    "영역별 월 한도 없음, 전월실적별 통합 월 캐시백 한도만 표기(건당 한도 미기재)",
+    "심의필 2020-01-20 페이지라 현재 판매 조건과 다를 수 있음"
+   ],
+   "benefits": [
+    {
+     "group": "BASIC",
+     "label": "간편결제",
+     "place": "네이버페이, 카카오페이, PAYCO, SSG페이 간편결제",
+     "value": "2%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "TRIPLE 캐시백 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      }
+     ],
+     "limits": "BASIC, 통합 월 5천~2만원",
+     "conditions": [
+      "BASIC·TOP·SPECIAL 영역 간 중복 적용 안 됨, SPECIAL부터 순차 적용"
+     ],
+     "merchants": [
+      "네이버페이",
+      "카카오페이",
+      "PAYCO",
+      "SSG페이"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "TOP",
+     "label": "해외 이용",
+     "place": "해외 가맹점 결제",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "TRIPLE 캐시백 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      }
+     ],
+     "limits": "TOP, 통합 월 5천~2만원",
+     "conditions": [
+      "BASIC·TOP·SPECIAL 영역 간 중복 적용 안 됨, SPECIAL부터 순차 적용"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "TOP",
+     "label": "후불교통",
+     "place": "후불교통(버스, 지하철)",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "TRIPLE 캐시백 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      }
+     ],
+     "limits": "TOP, 통합 월 5천~2만원",
+     "conditions": [
+      "BASIC·TOP·SPECIAL 영역 간 중복 적용 안 됨, SPECIAL부터 순차 적용"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "TOP",
+     "label": "주유",
+     "place": "전국 주유소(LPG 충전소 포함)",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "TRIPLE 캐시백 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      }
+     ],
+     "limits": "TOP, 통합 월 5천~2만원",
+     "conditions": [
+      "BASIC·TOP·SPECIAL 영역 간 중복 적용 안 됨, SPECIAL부터 순차 적용"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "SPECIAL",
+     "label": "편의점",
+     "place": "GS25, CU, 이마트24",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "TRIPLE 캐시백 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      }
+     ],
+     "limits": "SPECIAL, 통합 월 5천~2만원",
+     "conditions": [
+      "BASIC·TOP·SPECIAL 영역 간 중복 적용 안 됨, SPECIAL부터 순차 적용"
+     ],
+     "merchants": [
+      "GS25",
+      "CU",
+      "이마트24"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "SPECIAL",
+     "label": "온라인",
+     "place": "쿠팡, 위메프, 티몬, 배달의민족, 요기요, 배달통",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "TRIPLE 캐시백 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      }
+     ],
+     "limits": "SPECIAL, 통합 월 5천~2만원",
+     "conditions": [
+      "BASIC·TOP·SPECIAL 영역 간 중복 적용 안 됨, SPECIAL부터 순차 적용"
+     ],
+     "merchants": [
+      "쿠팡",
+      "위메프",
+      "티몬",
+      "배달의민족",
+      "요기요",
+      "배달통"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "SPECIAL",
+     "label": "카페",
+     "place": "스타벅스(사이렌오더 포함), 할리스, 투썸플레이스",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "TRIPLE 캐시백 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      }
+     ],
+     "limits": "SPECIAL, 통합 월 5천~2만원",
+     "conditions": [
+      "BASIC·TOP·SPECIAL 영역 간 중복 적용 안 됨, SPECIAL부터 순차 적용"
+     ],
+     "merchants": [
+      "스타벅스",
+      "할리스",
+      "투썸플레이스"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "금융",
+     "label": "ATM 출금수수료",
+     "place": "전북은행 ATM 출금수수료",
+     "value": "무료",
+     "valueType": "면제",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "countLimit": 5,
+     "countScope": "월",
+     "limits": "월 5회",
+     "conditions": [
+      "전월실적 20만원 이상"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "jb-debit-6",
+   "queueKey": "jb-debit-6",
+   "name": "1ST TRIPLE 체크(먹방이)",
+   "cardType": "debit",
+   "url": "https://www.jbbank.co.kr/GDS_GDNC_CHCR_15.act",
+   "termsUrl": null,
+   "brands": [
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "1ST TRIPLE 체크",
+   "docDate": "2020-01-20",
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인된 거래 중 정상 매입금액(가족카드 포함), 매출취소는 취소 승인월 실적에서 차감",
+   "grace": "카드사용등록일로부터 2개월간 전월실적 20만원 구간 서비스 기본 제공",
+   "spendInclusions": [
+    "가족카드 이용금액"
+   ],
+   "spendExclusions": [
+    "제세공과금(각종 세금 및 공과금)",
+    "아파트관리비",
+    "대학교(대학원) 등록금",
+    "취소금액",
+    "제수수료(SMS 수수료 등)",
+    "이자",
+    "상품권 및 선불카드 구매금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "제세공과금(각종 세금 및 공과금)",
+    "아파트관리비",
+    "대학교(대학원) 등록금",
+    "취소금액",
+    "제수수료(SMS 수수료 등)",
+    "이자",
+    "상품권 및 선불카드 구매금액"
+   ],
+   "sources": [
+    {
+     "file": "전북은행 상품 페이지 GDS_GDNC_CHCR_14·15 (2026-12-11 확인, 심의필 제2020-다-50호)",
+     "docDate": "2020-01-20"
+    }
+   ],
+   "unverified": [
+    "브랜드: 페이지에 Mastercard·국내전용으로 함께 표기(국내전용 Mastercard로 봄)",
+    "영역별 월 한도 없음, 전월실적별 통합 월 캐시백 한도만 표기(건당 한도 미기재)",
+    "심의필 2020-01-20 페이지라 현재 판매 조건과 다를 수 있음"
+   ],
+   "benefits": [
+    {
+     "group": "BASIC",
+     "label": "간편결제",
+     "place": "네이버페이, 카카오페이, PAYCO, SSG페이 간편결제",
+     "value": "2%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "TRIPLE 캐시백 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      }
+     ],
+     "limits": "BASIC, 통합 월 5천~2만원",
+     "conditions": [
+      "BASIC·TOP·SPECIAL 영역 간 중복 적용 안 됨, SPECIAL부터 순차 적용"
+     ],
+     "merchants": [
+      "네이버페이",
+      "카카오페이",
+      "PAYCO",
+      "SSG페이"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "TOP",
+     "label": "해외 이용",
+     "place": "해외 가맹점 결제",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "TRIPLE 캐시백 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      }
+     ],
+     "limits": "TOP, 통합 월 5천~2만원",
+     "conditions": [
+      "BASIC·TOP·SPECIAL 영역 간 중복 적용 안 됨, SPECIAL부터 순차 적용"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "TOP",
+     "label": "후불교통",
+     "place": "후불교통(버스, 지하철)",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "TRIPLE 캐시백 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      }
+     ],
+     "limits": "TOP, 통합 월 5천~2만원",
+     "conditions": [
+      "BASIC·TOP·SPECIAL 영역 간 중복 적용 안 됨, SPECIAL부터 순차 적용"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "TOP",
+     "label": "주유",
+     "place": "전국 주유소(LPG 충전소 포함)",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "TRIPLE 캐시백 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      }
+     ],
+     "limits": "TOP, 통합 월 5천~2만원",
+     "conditions": [
+      "BASIC·TOP·SPECIAL 영역 간 중복 적용 안 됨, SPECIAL부터 순차 적용"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "SPECIAL",
+     "label": "편의점",
+     "place": "GS25, CU, 이마트24",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "TRIPLE 캐시백 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      }
+     ],
+     "limits": "SPECIAL, 통합 월 5천~2만원",
+     "conditions": [
+      "BASIC·TOP·SPECIAL 영역 간 중복 적용 안 됨, SPECIAL부터 순차 적용"
+     ],
+     "merchants": [
+      "GS25",
+      "CU",
+      "이마트24"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "SPECIAL",
+     "label": "온라인",
+     "place": "쿠팡, 위메프, 티몬, 배달의민족, 요기요, 배달통",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "TRIPLE 캐시백 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      }
+     ],
+     "limits": "SPECIAL, 통합 월 5천~2만원",
+     "conditions": [
+      "BASIC·TOP·SPECIAL 영역 간 중복 적용 안 됨, SPECIAL부터 순차 적용"
+     ],
+     "merchants": [
+      "쿠팡",
+      "위메프",
+      "티몬",
+      "배달의민족",
+      "요기요",
+      "배달통"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "SPECIAL",
+     "label": "카페",
+     "place": "스타벅스(사이렌오더 포함), 할리스, 투썸플레이스",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "TRIPLE 캐시백 통합",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      }
+     ],
+     "limits": "SPECIAL, 통합 월 5천~2만원",
+     "conditions": [
+      "BASIC·TOP·SPECIAL 영역 간 중복 적용 안 됨, SPECIAL부터 순차 적용"
+     ],
+     "merchants": [
+      "스타벅스",
+      "할리스",
+      "투썸플레이스"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "금융",
+     "label": "ATM 출금수수료",
+     "place": "전북은행 ATM 출금수수료",
+     "value": "무료",
+     "valueType": "면제",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "countLimit": 5,
+     "countScope": "월",
+     "limits": "월 5회",
+     "conditions": [
+      "전월실적 20만원 이상"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "jb-debit-7",
+   "queueKey": "jb-debit-7",
+   "name": "스마트캐시백체크",
+   "cardType": "debit",
+   "url": "https://www.jbbank.co.kr/GDS_GDNC_CHCR_09.act",
+   "termsUrl": null,
+   "brands": [],
+   "annualFee": [
+    {
+     "brand": "브랜드 미기재",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "Smart Cashback 체크카드",
+   "docDate": "2018-05-31",
+   "minimumSpend": 0,
+   "spendBasis": "전월실적 조건 없음",
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "취소 거래",
+    "제세공과금",
+    "등록금"
+   ],
+   "issueTarget": "만 14세 이상 전북은행 입출금 계좌 보유 개인",
+   "sources": [
+    {
+     "file": "전북은행 상품 페이지 GDS_GDNC_CHCR_09 (2026-12-11 확인, 심의필 제2018-다-299호)",
+     "docDate": "2018-05-31"
+    }
+   ],
+   "unverified": [
+    "브랜드 미기재(연회비 부담 없음만 표기)",
+    "심의필 제2018-다-299호가 여러 상품 페이지에 같은 번호로 나와 공통 표기일 수 있음",
+    "건당 이용금액 구간별 율을 줄로 나누고 월 10만원 통합 한도를 같은 shared로 걸었음"
+   ],
+   "benefits": [
+    {
+     "group": "캐시백",
+     "label": "건당 5천원 이상~5만원 미만",
+     "place": "국내외 가맹점 건당 이용금액 5천원 이상~5만원 미만",
+     "value": "0.2%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "minPayment": 5000,
+     "shared": "스마트캐시백 월 한도",
+     "sharedCap": 100000,
+     "limits": "월 10만원(캐시백 금액 기준)",
+     "conditions": [
+      "건당 이용금액 5천원 이상~5만원 미만 결제에 0.2%",
+      "익월 27일 결제계좌 입금"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "캐시백",
+     "label": "건당 5만원 이상~10만원 미만",
+     "place": "국내외 가맹점 건당 이용금액 5만원 이상~10만원 미만",
+     "value": "0.5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "minPayment": 50000,
+     "shared": "스마트캐시백 월 한도",
+     "sharedCap": 100000,
+     "limits": "월 10만원(캐시백 금액 기준)",
+     "conditions": [
+      "건당 이용금액 5만원 이상~10만원 미만 결제에 0.5%",
+      "익월 27일 결제계좌 입금"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "캐시백",
+     "label": "건당 10만원 이상~50만원 미만",
+     "place": "국내외 가맹점 건당 이용금액 10만원 이상~50만원 미만",
+     "value": "0.7%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "minPayment": 100000,
+     "shared": "스마트캐시백 월 한도",
+     "sharedCap": 100000,
+     "limits": "월 10만원(캐시백 금액 기준)",
+     "conditions": [
+      "건당 이용금액 10만원 이상~50만원 미만 결제에 0.7%",
+      "익월 27일 결제계좌 입금"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "캐시백",
+     "label": "건당 50만원 이상~100만원 미만",
+     "place": "국내외 가맹점 건당 이용금액 50만원 이상~100만원 미만",
+     "value": "1.0%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "minPayment": 500000,
+     "shared": "스마트캐시백 월 한도",
+     "sharedCap": 100000,
+     "limits": "월 10만원(캐시백 금액 기준)",
+     "conditions": [
+      "건당 이용금액 50만원 이상~100만원 미만 결제에 1.0%",
+      "익월 27일 결제계좌 입금"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "캐시백",
+     "label": "건당 100만원 이상",
+     "place": "국내외 가맹점 건당 이용금액 100만원 이상",
+     "value": "1.2%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "minPayment": 1000000,
+     "shared": "스마트캐시백 월 한도",
+     "sharedCap": 100000,
+     "limits": "월 10만원(캐시백 금액 기준)",
+     "conditions": [
+      "건당 이용금액 100만원 이상 결제에 1.2%",
+      "익월 27일 결제계좌 입금"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "jb-debit-8",
+   "queueKey": "jb-debit-8",
+   "name": "국민행복",
+   "cardType": "debit",
+   "url": "https://www.jbbank.co.kr/GDS_GDNC_CHCR_11.act",
+   "termsUrl": null,
+   "brands": [
+    "BC"
+   ],
+   "annualFee": [
+    {
+     "brand": "BC",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "국민행복 체크카드",
+   "docDate": "2018-05-31",
+   "minimumSpend": 300000,
+   "spendBasis": "카드 이용 시점 기준 전월 1일~말일 국내 가맹점 이용액",
+   "grace": "최초 발급월 통합 한도 5천원, 다음 달은 5천원 또는 해당 실적 구간 한도(다음 달 말까지 실적 미달 무관)",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "병원",
+    "의원",
+    "조산원",
+    "산후조리원",
+    "어린이집",
+    "유치원",
+    "유아원",
+    "제세공과금",
+    "상품권",
+    "대학등록금",
+    "정부지원금"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "의료·육아/교육: 정부지원금",
+    "외식/커피: 상품권(기프트카드 구입·충전 포함)",
+    "외식/커피: 백화점·대형마트 입점점포",
+    "대중교통: 택시"
+   ],
+   "sources": [
+    {
+     "file": "전북은행 상품 페이지 GDS_GDNC_CHCR_11 (2026-12-11 확인, 심의필 제2018-다-299호)",
+     "docDate": "2018-05-31"
+    }
+   ],
+   "unverified": [
+    "최고 구간이 한 표는 100만원, 다른 표는 200만원 이상 1만5천원: 100만원으로 적음",
+    "B타입 육아/교육 한도가 2만원·1만5천원 두 값으로 나와 cap 비움",
+    "두 통합 한도 표의 A·B 라벨이 바뀌어 있음",
+    "심의필 제2018-다-299호가 여러 상품 페이지에 같은 번호로 나와 공통 표기일 수 있음",
+    "정부 바우처 지원 기능은 금액 정보 없음"
+   ],
+   "benefits": [
+    {
+     "group": "A타입",
+     "label": "의료",
+     "place": "병·의원, 조산원, 산후조리원",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 15000,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "통합 월 캐시백",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "countLimit": 2,
+     "countScope": "월",
+     "limits": "월 2회, 최대 1만5천원",
+     "conditions": [
+      "A타입 선택 시",
+      "정부지원금 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "A타입",
+     "label": "온라인쇼핑",
+     "place": "G마켓, 옥션, 11번가, 쿠팡, 위메프, 티몬, 제로투세븐",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "통합 월 캐시백",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "countLimit": 2,
+     "countScope": "월",
+     "minPayment": 30000,
+     "merchants": [
+      "G마켓",
+      "옥션",
+      "11번가",
+      "쿠팡",
+      "위메프",
+      "티몬",
+      "제로투세븐"
+     ],
+     "limits": "월 2회, 3만원 이상 승인 건",
+     "conditions": [
+      "A타입 선택 시"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "A타입",
+     "label": "대중교통",
+     "place": "대중교통(택시 제외)",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 1500,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "통합 월 캐시백",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "limits": "월 1,500원",
+     "conditions": [
+      "A타입 선택 시"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "A타입",
+     "label": "커피전문점",
+     "place": "스타벅스, 커피빈, 카페베네",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "통합 월 캐시백",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "countLimit": 4,
+     "countScope": "월",
+     "minPayment": 10000,
+     "merchants": [
+      "스타벅스",
+      "커피빈",
+      "카페베네"
+     ],
+     "limits": "월 4회, 1만원 이상 승인 건",
+     "conditions": [
+      "A타입 선택 시"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "A타입",
+     "label": "패밀리레스토랑",
+     "place": "아웃백, TGIF, VIPS",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "통합 월 캐시백",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "countLimit": 1,
+     "countScope": "월",
+     "merchants": [
+      "아웃백",
+      "TGIF",
+      "VIPS"
+     ],
+     "limits": "월 1회",
+     "conditions": [
+      "A타입 선택 시",
+      "백화점·대형마트 입점점포 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "A타입",
+     "label": "이동통신",
+     "place": "이동통신요금 자동이체",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "통합 월 캐시백",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "countLimit": 1,
+     "countScope": "월",
+     "minPayment": 1000,
+     "perPaymentCap": 1000,
+     "limits": "월 1회, 최초 청구분",
+     "conditions": [
+      "A타입 선택 시"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "A타입",
+     "label": "키즈",
+     "place": "딸기가 좋아 키즈파크",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "통합 월 캐시백",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "countLimit": 1,
+     "countScope": "일",
+     "minPayment": 10000,
+     "merchants": [
+      "딸기가 좋아"
+     ],
+     "limits": "일 1회, 1만원 이상 승인 건",
+     "conditions": [
+      "A타입 선택 시"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "B타입",
+     "label": "육아/교육",
+     "place": "어린이집, 유치원, 학원",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "통합 월 캐시백",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "countLimit": 2,
+     "countScope": "월",
+     "limits": "월 2회, 최대 2만원/1만5천원 표기 상이",
+     "conditions": [
+      "B타입 선택 시",
+      "정부지원금 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "B타입",
+     "label": "대중교통",
+     "place": "대중교통(택시 제외)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 1500,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "통합 월 캐시백",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "limits": "월 1,500원",
+     "conditions": [
+      "B타입 선택 시"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "B타입",
+     "label": "커피전문점",
+     "place": "스타벅스, 커피빈, 카페베네",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "통합 월 캐시백",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "countLimit": 4,
+     "countScope": "월",
+     "minPayment": 10000,
+     "merchants": [
+      "스타벅스",
+      "커피빈",
+      "카페베네"
+     ],
+     "limits": "월 4회, 1만원 이상 승인 건",
+     "conditions": [
+      "B타입 선택 시"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "B타입",
+     "label": "패밀리레스토랑",
+     "place": "아웃백, TGIF, VIPS",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "통합 월 캐시백",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "countLimit": 1,
+     "countScope": "월",
+     "merchants": [
+      "아웃백",
+      "TGIF",
+      "VIPS"
+     ],
+     "limits": "월 1회",
+     "conditions": [
+      "B타입 선택 시",
+      "백화점·대형마트 입점점포 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "B타입",
+     "label": "이동통신",
+     "place": "이동통신요금 자동이체",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "통합 월 캐시백",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "countLimit": 1,
+     "countScope": "월",
+     "minPayment": 1000,
+     "perPaymentCap": 1000,
+     "limits": "월 1회, 최초 청구분",
+     "conditions": [
+      "B타입 선택 시"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "B타입",
+     "label": "키즈",
+     "place": "딸기가 좋아 키즈파크",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "shared": "통합 월 캐시백",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "countLimit": 1,
+     "countScope": "일",
+     "minPayment": 10000,
+     "merchants": [
+      "딸기가 좋아"
+     ],
+     "limits": "일 1회, 1만원 이상 승인 건",
+     "conditions": [
+      "B타입 선택 시"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "jb-debit-9",
+   "queueKey": "jb-debit-9",
+   "name": "해피포인트",
+   "cardType": "debit",
+   "url": "https://www.jbbank.co.kr/GDS_GDNC_CHCR_13.act?_MENU_PRJ_TYPE_=CARD",
+   "termsUrl": null,
+   "brands": [
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": null
+    }
+   ],
+   "variantGroup": "해피포인트 체크카드",
+   "docDate": "2018-05-31",
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 승인일 기준 일시불·할부 이용금액(가족카드 포함), 할부는 승인월 기준",
+   "grace": null,
+   "spendInclusions": [
+    "가족카드 이용금액"
+   ],
+   "spendExclusions": [
+    "서비스(할인) 받은 이용금액",
+    "아파트관리비",
+    "제세공과금",
+    "대학등록금",
+    "후불교통",
+    "취소금액",
+    "각종 수수료",
+    "이자",
+    "상품권 및 선불카드 구매",
+    "연회비"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "취소 거래",
+    "상품권 구매",
+    "백화점·대형마트·할인점 입점 매장",
+    "백화점·대형마트·역사·휴게소 내 미등록 가맹점",
+    "해당 업종으로 등록되지 않은 가맹점"
+   ],
+   "sources": [
+    {
+     "file": "전북은행 상품 페이지 GDS_GDNC_CHCR_13 (2026-12-11 확인, 심의필 제2018-다-299호)",
+     "docDate": "2018-05-31"
+    }
+   ],
+   "unverified": [
+    "연회비 금액 미기재(발급수수료 1,000원만 표기)",
+    "Mastercard 국내전용으로 표기",
+    "20% 구간 건당 한도 미기재",
+    "심의필 제2018-다-299호가 여러 상품 페이지에 같은 번호로 나와 공통 표기일 수 있음",
+    "신규 발급 유예 미기재"
+   ],
+   "benefits": [
+    {
+     "group": "해피포인트",
+     "label": "해피포인트 가맹점",
+     "place": "해피포인트 가맹점(별도 제휴 가맹점 제외)",
+     "value": "10~20%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 4000
+      },
+      {
+       "spend": 600000,
+       "cap": 8000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "perPaymentCap": 2000,
+     "minPayment": 5000,
+     "limits": "30만 10%·월 4천(건 2천), 60만 20%·월 8천",
+     "conditions": [
+      "전월 30만원 이상 10%, 60만원 이상 20%",
+      "건당 승인금액 5천원 이상"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "생활",
+     "label": "영화",
+     "place": "CGV, 메가박스, 롯데시네마",
+     "value": "2,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 2000,
+     "capScope": "월",
+     "spendCounted": null,
+     "perPaymentCap": 2000,
+     "minPayment": 10000,
+     "merchants": [
+      "CGV",
+      "메가박스",
+      "롯데시네마"
+     ],
+     "limits": "월 최대 2천원",
+     "conditions": [
+      "1만원 이상 승인 건"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "생활",
+     "label": "대중교통",
+     "place": "버스, 지하철",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 2000,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 최대 2천원",
+     "conditions": [],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "생활",
+     "label": "편의점",
+     "place": "편의점",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 2000,
+     "capScope": "월",
+     "spendCounted": null,
+     "perPaymentCap": 1000,
+     "limits": "건당 1천원, 월 최대 2천원",
+     "conditions": [],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  }
+ ]
+}

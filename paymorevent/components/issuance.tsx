@@ -17,6 +17,7 @@ export function IssuanceView({onCount}: {onCount?: (n: number) => void}) {
   const [failed, setFailed] = useState(false);
   const [profiles, setProfiles] = useState<Record<string, IssuerProfile>>(() => typeof localStorage === 'undefined' ? {} : loadProfiles());
   const [open, setOpen] = useState<string | null>(null);
+  const [panelOpen, setPanelOpen] = useState(false);
   const [q, setQ] = useState('');
   const [source, setSource] = useState('all');
   const [issuer, setIssuer] = useState('all');
@@ -72,13 +73,16 @@ export function IssuanceView({onCount}: {onCount?: (n: number) => void}) {
 
   return <>
     <section className="is-panel" aria-label="카드사별 내 상태 입력">
-      <div className="is-panel-head">
+      <button type="button" className="is-panel-head" aria-expanded={panelOpen} aria-controls="is-panel-body"
+              onClick={() => setPanelOpen(o => !o)}>
         <div>
           <b>내 카드사 상태</b>
           <small>{filled ? `${filled}곳 입력됨` : '입력하면 참여 가능한 이벤트만 골라 드려요'}</small>
         </div>
-        <span className="is-panel-note">저장은 이 브라우저에만</span>
-      </div>
+        <span className="is-panel-note">{panelOpen ? '접기' : (filled ? '고치기' : '입력하기')}</span>
+        <i className="is-panel-caret" aria-hidden="true"/>
+      </button>
+      {panelOpen && <div id="is-panel-body">
       <div className="is-p-list">
         {PROFILE_ISSUERS.map(name => {
           const p = profiles[name] ?? EMPTY_PROFILE;
@@ -128,7 +132,8 @@ export function IssuanceView({onCount}: {onCount?: (n: number) => void}) {
           </div>;
         })}
       </div>
-      <p className="is-p-help">결제일·탈회일·수령일로 <b>N일 뒤 가능</b>을 계산해요. 조건이 끝나기 전에 이벤트가 끝나면 <b>조건 미충족</b>으로 표시합니다.</p>
+      <p className="is-p-help">결제일·탈회일·수령일로 <b>N일 뒤 가능</b>을 계산해요. 조건이 끝나기 전에 이벤트가 끝나면 <b>조건 미충족</b>으로 표시합니다. 입력값은 이 브라우저에만 저장해요.</p>
+      </div>}
     </section>
 
     <div className="is-filters">

@@ -7,6 +7,8 @@
 // 2) 한도(cap)가 비었거나 미상인 규칙은 무제한으로 합산하지 않습니다.
 //    - 원문에 '한도 없음'이 확인된 규칙만 무제한으로 계산하고,
 //    - 실적 구간 상한(maxSpend)이 있으면 그 금액 × 요율을 한도로 씁니다.
+//    - 손 검수 배분 계획에서 통합 한도 그룹(groupIds)에 묶인 규칙은 그 그룹 한도가 상한이고,
+//      같은 그룹 규칙끼리 그룹 한도를 나눠 씁니다(2026-12-12, 묶음 한도만 있는 카드가 '한도미상'으로 빠지던 문제).
 //    - 둘 다 없으면 계산에서 뺍니다.
 // 3) 실적 구간 한도는 그 구간에서만 씁니다(A9). 단건 결제는 카드의 가장 낮은 실적 구간을 가정하고,
 //    월 조합은 그 카드에 배분한 금액이 속한 구간을 씁니다.
@@ -134,6 +136,8 @@ export type SpendRule = {
   conditional: boolean;
   /** 화면에 보여 줄 조건 ('전용 가맹점', '오전 5~9시' 등) */
   condition: string | null;
+  /** 같은 통합 한도를 나눠 쓰는 그룹 키(배분 계획 순번|그룹 id). 비어 있으면 그룹 없음 */
+  groups: string[];
   source: '영역 요율' | '배분 계획';
 };
 
@@ -150,6 +154,8 @@ export type CardProfile = {
   planCaps: {minimumSpend: number; cap: number}[];
   /** '통합 월 5천~5만원'처럼 한도가 한 줄에 적힌 카드 전체 상한 */
   hardCap: number | null;
+  /** 배분 계획 그룹 키 → 그 그룹의 월 통합 한도(원) */
+  groupCaps: Record<string, number>;
 };
 
 export function ruleApplies(rule: SpendRule, category: SpendCategory) {
@@ -226,6 +232,7 @@ function fromRewardRate(rate: RewardRate, cardMin: number): SpendRule | null {
     specific: cond.specific,
     conditional: cond.conditional,
     condition: cond.condition,
+    groups: [],
     source: '영역 요율',
   };
 }
@@ -233,8 +240,9 @@ function fromRewardRate(rate: RewardRate, cardMin: number): SpendRule | null {
 /** 배분 계획(spendingPlans) → 규칙 (실적 구간별로). */
 function fromPlans(card: Card): SpendRule[] {
   const out: SpendRule[] = [];
-  for (const plan of card.spendingPlans ?? []) {
-    if (!plan.verified) continue;
+  (card.spendingPlans ?? []).forEach((plan, planIndex) => {
+    if (!plan.verified) return;
+    const groupCap = new Map((plan.groups ?? []).filter(g => Number.isFinite(g.cap) && g.cap >= 0).map(g => [g.id, g.cap]));
     for (const rule of plan.rules) {
       if (!(rule.ratePercent > 0) || rule.ratePercent > 100) continue;
       if (NON_PAYMENT.test(rule.label)) continue;
@@ -248,6 +256,9 @@ function fromPlans(card: Card): SpendRule[] {
       const cond = conditionsOf(rule.label, note, source, terms);
       let cap = rule.monthlyCap ?? null;
       if (cap === null && rule.maxSpend) cap = Math.round(rule.maxSpend * rule.ratePercent / 100);
+      const groupIds = (rule.groupIds ?? []).filter(id => groupCap.has(id));
+      // 통합 한도 그룹에 묶인 규칙: 그 그룹 한도가 이 규칙의 월 상한(같은 그룹끼리는 cardMonthlyBenefit에서 나눠 씀)
+      if (cap === null && groupIds.length) cap = Math.min(...groupIds.map(id => groupCap.get(id)!));
       const uncapped = cap === null && NO_CAP_STATED.test(note);
       // 한도 미상 규칙은 무제한으로 더하지 않습니다(계산에서 제외).
       if (cap === null && !uncapped) continue;
@@ -265,10 +276,21 @@ function fromPlans(card: Card): SpendRule[] {
         specific: cond.specific,
         conditional: cond.conditional,
         condition: cond.condition,
+        groups: groupIds.map(id => `${planIndex}|${id}`),
         source: '배분 계획',
       });
     }
-  }
+  });
+  return out;
+}
+
+/** 배분 계획 그룹 키 → 그룹 월 통합 한도 */
+function groupCapsOf(card: Card): Record<string, number> {
+  const out: Record<string, number> = {};
+  (card.spendingPlans ?? []).forEach((plan, planIndex) => {
+    if (!plan.verified) return;
+    for (const g of plan.groups ?? []) if (Number.isFinite(g.cap) && g.cap >= 0) out[`${planIndex}|${g.id}`] = g.cap;
+  });
   return out;
 }
 
@@ -333,6 +355,7 @@ export function cardProfile(card: Card): CardProfile {
     annualFee: card.annualFeeMin,
     planCaps: planCaps(card),
     hardCap: sharedHardCap(card),
+    groupCaps: groupCapsOf(card),
   };
   profileCache.set(card, profile);
   return profile;
@@ -483,6 +506,17 @@ export function cardMonthlyBenefit(profile: CardProfile, spend: number, mix: Cat
   if (!rules.length) return {benefit: 0, rows: []};
   const left = new Map<SpendRule, number | null>();
   for (const rule of rules) left.set(rule, rule.cap);
+  // 통합 한도 그룹: 같은 그룹 규칙끼리 남은 그룹 한도를 나눠 씁니다.
+  const groupLeft = new Map<string, number>();
+  for (const rule of rules) for (const key of rule.groups) if (key in profile.groupCaps) groupLeft.set(key, profile.groupCaps[key]);
+  const roomOf = (rule: SpendRule) => {
+    let room = left.get(rule) ?? null;
+    for (const key of rule.groups) {
+      const g = groupLeft.get(key);
+      if (g !== undefined) room = room === null ? g : Math.min(room, g);
+    }
+    return room;
+  };
   const rows: BenefitRow[] = [];
   // 업종마다 실제 혜택이 가장 큰 규칙을 고릅니다(높은 요율이 한도에 걸려 손해인 경우 방지).
   const order = [...CATEGORIES].sort((a, b) => (amounts[b.id] ?? 0) - (amounts[a.id] ?? 0));
@@ -493,7 +527,7 @@ export function cardMonthlyBenefit(profile: CardProfile, spend: number, mix: Cat
     for (const rule of rules) {
       if (!ruleApplies(rule, c.id)) continue;
       if (rule.minSpend > 0 && spend < rule.minSpend) continue;
-      const room = left.get(rule) ?? null;
+      const room = roomOf(rule);
       const benefit = benefitOf(rule, amount, room, false);
       if (benefit <= 0) continue;
       if (!best || benefit > best.benefit) best = {rule, benefit};
@@ -501,6 +535,10 @@ export function cardMonthlyBenefit(profile: CardProfile, spend: number, mix: Cat
     if (!best) continue;
     const room = left.get(best.rule);
     if (room !== null && room !== undefined) left.set(best.rule, room - best.benefit);
+    for (const key of best.rule.groups) {
+      const g = groupLeft.get(key);
+      if (g !== undefined) groupLeft.set(key, g - best.benefit);
+    }
     rows.push({category: c.id, amount, benefit: best.benefit, label: best.rule.label});
   }
   let total = rows.reduce((n, r) => n + r.benefit, 0);

@@ -10,6 +10,8 @@
 .wl-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .wl-head h1 { font-size: 1.5rem; margin: 0; letter-spacing: -.02em; }
 .wl-sub { margin: 2px 0 0; font-size: .8rem; color: var(--color-muted); }
+.wl-upd time { font-weight: 700; color: var(--color-text); font-variant-numeric: tabular-nums; }
+.wl-upd.stale, .wl-upd.stale time { color: color-mix(in srgb, var(--cat-4) 65%, var(--color-text)); }
 .wl-add {
   display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0;
   font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer;
@@ -239,13 +241,12 @@
   .news-card { flex: 0 0 min(78%, 300px); scroll-snap-align: start; min-height: 132px; }
 }
 @media (max-width: 720px) {
-  .wl-controls { gap: 6px; }
-  .wl-tabs {
-    flex: 1 1 auto; padding-right: 20px;
-    -webkit-mask-image: linear-gradient(90deg, var(--color-text) calc(100% - 22px), transparent);
-            mask-image: linear-gradient(90deg, var(--color-text) calc(100% - 22px), transparent);
-  }
-  .wl-tabs button { padding: 6px 10px; font-size: .78rem; }
+  /* 탭 네 개는 한 줄을 다 써서 옆으로 밀지 않고 보이게, 정렬은 다음 줄 오른쪽 */
+  .wl-controls { flex-wrap: wrap; gap: 8px 6px; }
+  .wl-tabs { flex: 1 1 100%; overflow: visible; gap: 4px; }
+  .wl-tabs button { flex: 1 1 0; min-width: 0; padding: 6px 4px; font-size: .78rem; white-space: nowrap; }
+  .wl-tabs button span { margin-left: 3px; }
+  .wl-sort { margin-left: auto; }
   .wl-sort select { font-size: .78rem; padding: 6px 26px 6px 10px; }
   .wl-sort::after { right: 10px; }
   .wl-row { padding: 11px 12px; gap: 10px; grid-template-columns: 38px minmax(0, 1fr) auto; }

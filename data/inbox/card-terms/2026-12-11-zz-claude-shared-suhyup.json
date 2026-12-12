@@ -1,0 +1,759 @@
+{
+ "type": "card-terms",
+ "issuer": "수협은행",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "suhyup-239",
+   "queueKey": "suhyup-239",
+   "name": "국민행복카드 (신용)",
+   "cardType": "credit",
+   "url": "https://www.suhyup-bank.com/ib20/mnu/PBM01569?ib20_redirect_org_mnu=PBM01568",
+   "termsUrl": null,
+   "brands": [
+    "국내전용"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "국민행복카드 (신용)",
+   "docDate": "2015-06-22",
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 이용실적, 가족카드는 본인과 별도 산정",
+   "grace": "카드 수령일~다음 달 말 A·B 통합할인한도 5천원, C 기본 0.2%·추가 1%·대중교통 10%·KTX 5%",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "병원·의원·조산원·산후조리원 이용금액",
+    "어린이집·유치원·유아원 이용금액",
+    "제세공과금",
+    "상품권 구매금액",
+    "대학등록금",
+    "정부지원금 이용금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "정부지원금 결제분",
+    "상품권 구매(커피)",
+    "백화점·대형마트 입점 매장(커피·패밀리레스토랑)"
+   ],
+   "sources": [
+    {
+     "file": "수협은행 상품 페이지 PBM01569 국민행복카드 신용카드 (2026-12-11 확인, 심의필 상제 2015-147호)",
+     "docDate": "2015-06-22"
+    }
+   ],
+   "unverified": [
+    "원문 페이지가 2015-06-22 준법감시인 심의필 판 — 기존 정리본(2026-05-19)의 가맹점 목록(롯데홈쇼핑·보리보리·온더보더)과 다름, 최신 안내장을 읽지 못함",
+    "의료·육아 '월 2회, 최대 2만원 한도'가 월 한도인지 원문에 기간 명시 없음 → 월 한도로 적음",
+    "에코머니 포인트 1점=1원 여부 원문 없음, 한도는 점수를 원으로 적음",
+    "C-Type 기본·추가·대중교통 적립률은 전월실적 구간별 — value는 가장 낮은 구간",
+    "기존 정리본의 대중교통 100만원 구간 한도 2만점은 원문(1만점)과 달라 고침"
+   ],
+   "benefits": [
+    {
+     "group": "A-Type",
+     "label": "의료",
+     "place": "병·의원, 조산원, 산후조리원 업종(정부지원금 제외)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": "A-Type 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ],
+     "countLimit": 2,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "월 2회, 최대 2만원 한도",
+     "conditions": [
+      "A-Type(for Baby) 선택 시(월 1회 변경, 다음 달 1일 적용)",
+      "청구할인"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "A-Type",
+     "label": "온라인쇼핑",
+     "place": "G마켓·옥션·11번가·쿠팡·위메프·티몬·제로투세븐",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "A-Type 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ],
+     "countLimit": 2,
+     "countScope": "월",
+     "minPayment": 30000,
+     "merchants": [
+      "G마켓",
+      "옥션",
+      "11번가",
+      "쿠팡",
+      "위메프",
+      "티몬",
+      "제로투세븐"
+     ],
+     "spendCounted": null,
+     "limits": "월 2회, 3만원 이상 승인건",
+     "conditions": [
+      "A-Type(for Baby) 선택 시(월 1회 변경, 다음 달 1일 적용)",
+      "청구할인"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "A-Type",
+     "label": "커피",
+     "place": "스타벅스·커피빈·카페베네",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "A-Type 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ],
+     "countLimit": 4,
+     "countScope": "월",
+     "minPayment": 10000,
+     "merchants": [
+      "스타벅스",
+      "커피빈",
+      "카페베네"
+     ],
+     "spendCounted": null,
+     "limits": "월 4회, 1만원 이상 승인건",
+     "conditions": [
+      "A-Type(for Baby) 선택 시(월 1회 변경, 다음 달 1일 적용)",
+      "청구할인",
+      "상품권 구매, 백화점·대형마트 입점 매장 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "A-Type",
+     "label": "패밀리레스토랑",
+     "place": "아웃백·TGIF·VIPS",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "A-Type 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ],
+     "countLimit": 1,
+     "countScope": "월",
+     "merchants": [
+      "아웃백스테이크하우스",
+      "TGIF",
+      "VIPS"
+     ],
+     "spendCounted": null,
+     "limits": "월 1회",
+     "conditions": [
+      "A-Type(for Baby) 선택 시(월 1회 변경, 다음 달 1일 적용)",
+      "청구할인",
+      "백화점·대형마트 입점 매장 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "A-Type",
+     "label": "이동통신",
+     "place": "이동통신요금 자동이체",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "A-Type 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ],
+     "countLimit": 1,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "월 1회, 최초 접수분",
+     "conditions": [
+      "A-Type(for Baby) 선택 시(월 1회 변경, 다음 달 1일 적용)",
+      "청구할인"
+     ],
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 1000
+    },
+    {
+     "group": "A-Type",
+     "label": "키즈할인",
+     "place": "딸기가 좋아 키즈파크 매장",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "A-Type 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ],
+     "countLimit": 1,
+     "countScope": "월",
+     "minPayment": 10000,
+     "merchants": [
+      "딸기가 좋아"
+     ],
+     "spendCounted": null,
+     "limits": "월 1회, 1만원 이상 승인건",
+     "conditions": [
+      "A-Type(for Baby) 선택 시(월 1회 변경, 다음 달 1일 적용)",
+      "청구할인"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "B-Type",
+     "label": "육아·교육",
+     "place": "어린이집·유치원(정부지원금 제외)·학원 업종",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": 20000,
+     "capScope": "월",
+     "shared": "B-Type 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ],
+     "countLimit": 2,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "월 2회, 최대 2만원 한도",
+     "conditions": [
+      "B-Type(for Children) 선택 시(월 1회 변경, 다음 달 1일 적용)",
+      "청구할인"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "B-Type",
+     "label": "커피",
+     "place": "스타벅스·커피빈·카페베네",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "B-Type 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ],
+     "countLimit": 4,
+     "countScope": "월",
+     "minPayment": 10000,
+     "merchants": [
+      "스타벅스",
+      "커피빈",
+      "카페베네"
+     ],
+     "spendCounted": null,
+     "limits": "월 4회, 1만원 이상 승인건",
+     "conditions": [
+      "B-Type(for Children) 선택 시(월 1회 변경, 다음 달 1일 적용)",
+      "청구할인",
+      "상품권 구매, 백화점·대형마트 입점 매장 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "B-Type",
+     "label": "패밀리레스토랑",
+     "place": "아웃백·TGIF·VIPS",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "B-Type 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ],
+     "countLimit": 1,
+     "countScope": "월",
+     "merchants": [
+      "아웃백스테이크하우스",
+      "TGIF",
+      "VIPS"
+     ],
+     "spendCounted": null,
+     "limits": "월 1회",
+     "conditions": [
+      "B-Type(for Children) 선택 시(월 1회 변경, 다음 달 1일 적용)",
+      "청구할인",
+      "백화점·대형마트 입점 매장 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "B-Type",
+     "label": "이동통신",
+     "place": "이동통신요금 자동이체",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "B-Type 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ],
+     "countLimit": 1,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "월 1회, 최초 접수분",
+     "conditions": [
+      "B-Type(for Children) 선택 시(월 1회 변경, 다음 달 1일 적용)",
+      "청구할인"
+     ],
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 1000
+    },
+    {
+     "group": "B-Type",
+     "label": "놀이공원",
+     "place": "롯데월드·에버랜드·서울랜드·이월드·경주월드·통도환타지아 자유이용권",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 1,
+     "countScope": "월",
+     "merchants": [
+      "롯데월드",
+      "에버랜드",
+      "서울랜드",
+      "이월드",
+      "경주월드",
+      "통도환타지아"
+     ],
+     "spendCounted": null,
+     "limits": "통합 월 1회·연 10회, 본인",
+     "conditions": [
+      "B-Type(for Children) 선택 시",
+      "현장할인, 월간 통합할인한도와 관계없이 제공",
+      "지난달 이용실적 30만원 이상"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "B-Type",
+     "label": "키즈할인",
+     "place": "딸기가 좋아 키즈파크 매장",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "B-Type 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 30000
+      }
+     ],
+     "countLimit": 1,
+     "countScope": "월",
+     "minPayment": 10000,
+     "merchants": [
+      "딸기가 좋아"
+     ],
+     "spendCounted": null,
+     "limits": "월 1회, 1만원 이상 승인건",
+     "conditions": [
+      "B-Type(for Children) 선택 시(월 1회 변경, 다음 달 1일 적용)",
+      "청구할인"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "C-Type",
+     "label": "기본적립",
+     "place": "국내 가맹점",
+     "value": "0.2%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "20만 0.2%·50만 0.4%·100만 0.6%·150만 0.8%",
+     "conditions": [
+      "C-Type(for Green Life) 선택 시(월 1회 변경)",
+      "에코머니 포인트 적립",
+      "전월 50만원 이상 0.4%, 100만원 이상 0.6%, 150만원 이상 0.8%"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "C-Type",
+     "label": "추가적립(의료)",
+     "place": "병·의원 등 의료 업종",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "C-Type 추가적립 통합",
+     "sharedCap": 10000,
+     "spendCounted": null,
+     "limits": "업종별 월 5천점, 월통합 1만점",
+     "conditions": [
+      "C-Type(for Green Life) 선택 시(월 1회 변경)",
+      "에코머니 포인트, 기본적립에 추가",
+      "전월 20만 1%·50만 2%·100만 3%·150만 4%"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "C-Type",
+     "label": "추가적립(육아)",
+     "place": "어린이집·유치원 업종",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": "C-Type 추가적립 통합",
+     "sharedCap": 10000,
+     "spendCounted": null,
+     "limits": "업종별 월 5천점, 월통합 1만점",
+     "conditions": [
+      "C-Type(for Green Life) 선택 시(월 1회 변경)",
+      "에코머니 포인트, 기본적립에 추가",
+      "전월 20만 1%·50만 2%·100만 3%·150만 4%"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "C-Type",
+     "label": "대중교통",
+     "place": "버스·지하철",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 1000000,
+       "cap": 10000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "20만 10%·월 5천점, 100만 20%·1만점",
+     "conditions": [
+      "C-Type(for Green Life) 선택 시(월 1회 변경)",
+      "에코머니 포인트",
+      "버스+지하철 월 이용금액 1만원 이상",
+      "전월 100만원 이상이면 20%"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "C-Type",
+     "label": "KTX·고속버스",
+     "place": "KTX·고속버스",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 2,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "1일 1회, 월 2회",
+     "conditions": [
+      "C-Type(for Green Life) 선택 시(월 1회 변경)",
+      "에코머니 포인트"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "label": "그린카드 멤버십",
+     "place": "친환경제품·에코머니 제휴 가맹점·지자체 공공시설",
+     "value": "적립·할인",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": null,
+     "conditions": [
+      "친환경제품 구매·제휴 가맹점 에코머니 적립, 공공시설 할인(요율 페이지에 없음)"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "label": "키즈파크 무료입장",
+     "place": "딸기가 좋아(일부 지점)",
+     "value": "성인 1인 무료",
+     "valueType": "무료",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 10,
+     "countScope": "연",
+     "merchants": [
+      "딸기가 좋아"
+     ],
+     "spendCounted": null,
+     "limits": "연 10회, 음료 교환권",
+     "conditions": [
+      "어린이 1인 이상 1만2천원 이상 카드 결제 시"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,991 @@
+{
+ "type": "card-terms",
+ "issuer": "신한카드",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "shinhan-201405080004",
+   "queueKey": "shinhan-201405080004",
+   "name": "신한카드 S-Line 체크(마이펫)",
+   "cardType": "debit",
+   "url": "https://www.shinhancard.com/pconts/html/card/apply/check/1187961_2206.html",
+   "termsUrl": null,
+   "brands": [
+    "Visa"
+   ],
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "신한카드 S-Line 체크 (디자인)",
+   "docDate": "2026-06-23",
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 거래시점 S-Line 체크 이용금액(교통은 전전월, 해외는 매입일 기준)",
+   "grace": "카드 사용등록월의 익월 말까지 통합할인한도 1만원",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "각종 수수료",
+    "이자",
+    "기프트카드 구매금액",
+    "선불카드 충전금액",
+    "거래 취소 금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "할인 적용된 이용금액",
+    "연회비",
+    "지방세·수도요금·공과금 납부",
+    "각종 수수료 및 이자",
+    "포인트 사용금액",
+    "선불카드 충전금액",
+    "Gift카드 구매금액"
+   ],
+   "sources": [
+    {
+     "file": "신한카드 상품 페이지 S-Line 체크 1188362 (2026-12-11 확인, 심의필 제20260623-Dpp-002호)",
+     "docDate": "2026-06-23"
+    }
+   ],
+   "unverified": [
+    "마이펫·미니언즈 디자인 페이지는 404(삭제), 같은 날 출시된 기본 S-Line 체크 페이지(1188362) 혜택표로 작성",
+    "디자인 카드와 혜택표가 같은지 원문으로 확인 못함",
+    "심의필 번호는 카드사 준법 심의필(Dpp), 여신금융협회 번호 미확인",
+    "연회비·브랜드: 페이지 템플릿이 비어 카드 DB 값(Visa 0원) 사용",
+    "금융우대 서비스(신한은행·투자증권·라이프) 항목별 내용 미추출"
+   ],
+   "benefits": [
+    {
+     "group": "리워드",
+     "label": "기본적립",
+     "place": "전 가맹점",
+     "value": "0.2%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "전월 30만원 이상",
+     "conditions": [
+      "마이신한포인트 적립"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "리워드",
+     "label": "특별적립",
+     "place": "전 가맹점",
+     "value": "0.3%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "limits": "3개월 연속 50만원 이상",
+     "conditions": [
+      "기본적립 0.2%에 추가 적립",
+      "3개월 연속 월 50만원 이상 이용 시"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "할인",
+     "label": "요식업종",
+     "place": "요식업종(오전 11시~오후 2시 이용분)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 1000,
+     "minPayment": 10000,
+     "countLimit": 5,
+     "countScope": "월",
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "일 1회·월 5회, 건당 최대 1,000원",
+     "conditions": [
+      "오전 11시~오후 2시 이용분",
+      "1만원 이상(할인 전 승인금액) 결제 시",
+      "일 1회"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "할인",
+     "label": "버스·지하철",
+     "place": "후불교통 버스·지하철",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "후불교통 선택 시 월 최대 5,000원",
+     "conditions": [
+      "후불교통 카드 선택 시",
+      "공항버스·공항리무진·공항철도·터널·인천대교·신공항 하이웨이 제외"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "할인",
+     "label": "SK주유소",
+     "place": "SK주유소(휘발유·경유·등유, LPG 제외)",
+     "value": "리터당 40원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "perPaymentSpendCap": 50000,
+     "countLimit": 1,
+     "countScope": "일",
+     "merchants": [
+      "SK주유소"
+     ],
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "후불교통 미선택 시, 일 1회",
+     "conditions": [
+      "후불교통 카드 미선택 시",
+      "일 1회(주유금액 5만원 이하)",
+      "매월 주유금액 30만원까지",
+      "정유사 통보 휘발유 표준 고시유가 기준"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "할인",
+     "label": "홈쇼핑",
+     "place": "CJ·현대·GS·롯데 홈쇼핑",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 2500,
+     "countLimit": 2,
+     "countScope": "월",
+     "merchants": [
+      "CJ홈쇼핑",
+      "현대홈쇼핑",
+      "GS홈쇼핑",
+      "롯데홈쇼핑"
+     ],
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "월 2회, 건당 최대 2,500원",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "할인",
+     "label": "해외 이용",
+     "place": "해외 이용",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 2500,
+     "countLimit": 2,
+     "countScope": "월",
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "월 2회, 건당 최대 2,500원",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "shinhan-201405080002",
+   "queueKey": "shinhan-201405080002",
+   "name": "신한카드 S-Line 체크(미니언즈)",
+   "cardType": "debit",
+   "url": "https://www.shinhancard.com/pconts/html/card/apply/check/1188357_2206.html",
+   "termsUrl": null,
+   "brands": [
+    "Visa"
+   ],
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "신한카드 S-Line 체크 (디자인)",
+   "docDate": "2026-06-23",
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 거래시점 S-Line 체크 이용금액(교통은 전전월, 해외는 매입일 기준)",
+   "grace": "카드 사용등록월의 익월 말까지 통합할인한도 1만원",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "각종 수수료",
+    "이자",
+    "기프트카드 구매금액",
+    "선불카드 충전금액",
+    "거래 취소 금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "할인 적용된 이용금액",
+    "연회비",
+    "지방세·수도요금·공과금 납부",
+    "각종 수수료 및 이자",
+    "포인트 사용금액",
+    "선불카드 충전금액",
+    "Gift카드 구매금액"
+   ],
+   "sources": [
+    {
+     "file": "신한카드 상품 페이지 S-Line 체크 1188362 (2026-12-11 확인, 심의필 제20260623-Dpp-002호)",
+     "docDate": "2026-06-23"
+    }
+   ],
+   "unverified": [
+    "마이펫·미니언즈 디자인 페이지는 404(삭제), 같은 날 출시된 기본 S-Line 체크 페이지(1188362) 혜택표로 작성",
+    "디자인 카드와 혜택표가 같은지 원문으로 확인 못함",
+    "심의필 번호는 카드사 준법 심의필(Dpp), 여신금융협회 번호 미확인",
+    "연회비·브랜드: 페이지 템플릿이 비어 카드 DB 값(Visa 0원) 사용",
+    "금융우대 서비스(신한은행·투자증권·라이프) 항목별 내용 미추출"
+   ],
+   "benefits": [
+    {
+     "group": "리워드",
+     "label": "기본적립",
+     "place": "전 가맹점",
+     "value": "0.2%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "전월 30만원 이상",
+     "conditions": [
+      "마이신한포인트 적립"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "리워드",
+     "label": "특별적립",
+     "place": "전 가맹점",
+     "value": "0.3%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "limits": "3개월 연속 50만원 이상",
+     "conditions": [
+      "기본적립 0.2%에 추가 적립",
+      "3개월 연속 월 50만원 이상 이용 시"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "할인",
+     "label": "요식업종",
+     "place": "요식업종(오전 11시~오후 2시 이용분)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 1000,
+     "minPayment": 10000,
+     "countLimit": 5,
+     "countScope": "월",
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "일 1회·월 5회, 건당 최대 1,000원",
+     "conditions": [
+      "오전 11시~오후 2시 이용분",
+      "1만원 이상(할인 전 승인금액) 결제 시",
+      "일 1회"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "할인",
+     "label": "버스·지하철",
+     "place": "후불교통 버스·지하철",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "후불교통 선택 시 월 최대 5,000원",
+     "conditions": [
+      "후불교통 카드 선택 시",
+      "공항버스·공항리무진·공항철도·터널·인천대교·신공항 하이웨이 제외"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "할인",
+     "label": "SK주유소",
+     "place": "SK주유소(휘발유·경유·등유, LPG 제외)",
+     "value": "리터당 40원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "perPaymentSpendCap": 50000,
+     "countLimit": 1,
+     "countScope": "일",
+     "merchants": [
+      "SK주유소"
+     ],
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "후불교통 미선택 시, 일 1회",
+     "conditions": [
+      "후불교통 카드 미선택 시",
+      "일 1회(주유금액 5만원 이하)",
+      "매월 주유금액 30만원까지",
+      "정유사 통보 휘발유 표준 고시유가 기준"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "할인",
+     "label": "홈쇼핑",
+     "place": "CJ·현대·GS·롯데 홈쇼핑",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 2500,
+     "countLimit": 2,
+     "countScope": "월",
+     "merchants": [
+      "CJ홈쇼핑",
+      "현대홈쇼핑",
+      "GS홈쇼핑",
+      "롯데홈쇼핑"
+     ],
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "월 2회, 건당 최대 2,500원",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "할인",
+     "label": "해외 이용",
+     "place": "해외 이용",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 2500,
+     "countLimit": 2,
+     "countScope": "월",
+     "shared": "통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "월 2회, 건당 최대 2,500원",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "shinhan-202407100001",
+   "queueKey": "shinhan-202407100001",
+   "name": "신한카드 SOL트래블",
+   "cardType": "credit",
+   "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1227751_2207.html",
+   "termsUrl": null,
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 27000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 30000
+    }
+   ],
+   "variantGroup": "신한카드 SOL트래블",
+   "docDate": "2026-10-12",
+   "minimumSpend": 400000,
+   "spendBasis": "전월 1일~말일 거래시점 일시불+할부(해외는 매입일, 교통은 전전월); 조건은 국내 이용금액 기준",
+   "grace": "최초 신규 발급: 사용등록월 다음 달 말일까지 실적 조건 없이 제공(라운지는 누적 40만원 기준)",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "현금서비스",
+    "카드론",
+    "연회비",
+    "각종 수수료·이자(할부수수료·연체이자 등)",
+    "기프트카드·선불카드 구매·충전",
+    "상품권·선불전자지급수단 구매·충전",
+    "지방세·국세·지방세외수입·환경개선부담금",
+    "4대보험",
+    "유치원·초중고 납입금",
+    "대학(원) 등록금",
+    "아파트관리비",
+    "도시가스",
+    "전기요금",
+    "TV수신료",
+    "수도요금",
+    "거래 취소금액",
+    "국내 PG·간편결제로 결제된 해외 온라인 거래(해외 이용금액 미포함)"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "현금서비스·카드론",
+    "연회비·각종 수수료·이자",
+    "기프트카드·선불카드·상품권·선불전자지급수단 구매·충전",
+    "포인트로 결제한 금액",
+    "무이자할부(슬림할부 등 부분 무이자 포함)",
+    "지방세·국세·지방세외수입·환경개선부담금·4대보험·학교 납입금·공과금",
+    "SKT·KT·LG U+ 통신요금",
+    "신한카드 할인 서비스(이벤트 포함) 적용 거래 전체",
+    "거래 취소금액",
+    "의약품 전용몰(도매몰)·제약회사·약국 업종",
+    "간편결제명(네이버페이·카카오페이 등)으로 표시된 결제"
+   ],
+   "sources": [
+    {
+     "file": "신한카드 상품 페이지 SOL트래블 1227751 (2026-12-11 확인, 심의필 제2026-C1a-15417호)",
+     "docDate": "2026-10-12"
+    },
+    {
+     "file": "신한카드 SOL트래블 신용 소개 페이지 travel_credit (2026-12-11 확인, 심의필 제2025-C1h-16773호)",
+     "docDate": "2025-11-19"
+    }
+   ],
+   "unverified": [
+    "카드 DB sourceUrl(1228373)은 404, 신한카드 SOL트래블 신용 상세 페이지 1227751로 작성",
+    "카드 DB id(2024.07.10)와 페이지 출시일(2024.06.26)이 다름, 같은 상품으로 판단",
+    "연회비는 travel_credit 소개 페이지 값(국내전용 2.7만·Mastercard 3만)",
+    "국내 추가 1.5% 영역별 개별 한도 없음, 기본과 통합 월 5만P만 확인"
+   ],
+   "benefits": [
+    {
+     "group": "해외",
+     "label": "해외 이용 수수료 면제",
+     "place": "해외 이용(Mastercard 해외겸용)",
+     "value": "1.18%",
+     "valueType": "면제",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": null,
+     "limits": "면제 금액 한도 없음",
+     "conditions": [
+      "국제브랜드 수수료 1% + 해외서비스 수수료 0.18% 면제",
+      "전월 국내 이용금액 40만원 이상",
+      "할부 전환(분할납부) 거래 제외"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "환율 우대",
+     "place": "해외 이용(USD 기준, 매매기준율 적용)",
+     "value": "100%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": null,
+     "limits": "환율 우대 금액 한도 없음",
+     "conditions": [
+      "전월 국내 40만원 미달 시 전신환매도율 적용",
+      "USD 외 통화는 국제브랜드 환율로 USD 환산 후 매매기준율"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "해외 ATM 수수료 면제",
+     "place": "해외 ATM 인출(Mastercard·Cirrus, 외화인출계좌)",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": null,
+     "limits": "횟수 제한 없음",
+     "conditions": [
+      "건당 $3 + 국제브랜드 수수료 1% 면제",
+      "SOL트래블 외화예금 해당 통화 잔액 필요, 해외 현금서비스 불가",
+      "ATM 운용사 수수료 별도"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "해외 이용 더하기",
+     "place": "해외 일시불 이용",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": 50000,
+     "capScope": "월",
+     "limits": "월 5만 포인트(단독 한도)",
+     "conditions": [
+      "마이신한포인트 적립, 전월실적 조건 없음",
+      "전신환매도율 적용 원화 금액 기준",
+      "수수료·ATM 수수료·할부 전환 거래 제외"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내",
+     "label": "국내 기본 적립",
+     "place": "국내 일시불·할부 이용",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "shared": "국내 이용 더하기 통합",
+     "sharedCap": 50000,
+     "limits": "추가 적립과 통합 월 5만P",
+     "conditions": [
+      "마이신한포인트 적립, 전월실적 조건 없음"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내 추가",
+     "label": "여행(항공)",
+     "place": "대한항공·아시아나항공·제주항공·진에어·트리니티항공 공식 홈페이지/앱",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "국내 이용 더하기 통합",
+     "sharedCap": 50000,
+     "limits": "기본 0.5%에 추가, 통합 월 5만P",
+     "conditions": [
+      "전월 국내 이용금액 40만원 이상",
+      "공식 홈페이지(PC/App) 직접 예약·결제",
+      "국제선은 국내 출발편 원화 구매만",
+      "간편결제·여행사·예매대행·패키지·항공사 포인트/마일리지 구매 제외"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "대한항공",
+      "아시아나항공",
+      "제주항공",
+      "진에어",
+      "트리니티항공"
+     ]
+    },
+    {
+     "group": "국내 추가",
+     "label": "여행(호텔)",
+     "place": "호텔스닷컴·트립닷컴·아고다 공식 홈페이지/앱 원화결제",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "국내 이용 더하기 통합",
+     "sharedCap": 50000,
+     "limits": "기본 0.5%에 추가, 통합 월 5만P",
+     "conditions": [
+      "전월 국내 이용금액 40만원 이상",
+      "공식 홈페이지(PC/App) 원화결제만",
+      "외화결제·현장결제·타 사이트 경유 제외"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "호텔스닷컴",
+      "트립닷컴",
+      "아고다"
+     ]
+    },
+    {
+     "group": "국내 추가",
+     "label": "교통(철도)",
+     "place": "KTX",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "국내 이용 더하기 통합",
+     "sharedCap": 50000,
+     "limits": "기본 0.5%에 추가, 통합 월 5만P",
+     "conditions": [
+      "전월 국내 이용금액 40만원 이상"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "KTX"
+     ]
+    },
+    {
+     "group": "국내 추가",
+     "label": "교통(택시)",
+     "place": "카카오T 앱 내 카드 결제",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "국내 이용 더하기 통합",
+     "sharedCap": 50000,
+     "limits": "기본 0.5%에 추가, 통합 월 5만P",
+     "conditions": [
+      "전월 국내 이용금액 40만원 이상",
+      "기사 직접결제·간편결제 제외"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "카카오T"
+     ]
+    },
+    {
+     "group": "국내 추가",
+     "label": "쇼핑(면세점)",
+     "place": "롯데·신라·신세계 면세점(온·오프라인)",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "국내 이용 더하기 통합",
+     "sharedCap": 50000,
+     "limits": "기본 0.5%에 추가, 통합 월 5만P",
+     "conditions": [
+      "전월 국내 이용금액 40만원 이상",
+      "상품권 구매·문화센터·주유소·충전소·정비소 제외"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "롯데면세점",
+      "신라면세점",
+      "신세계면세점"
+     ]
+    },
+    {
+     "group": "국내 추가",
+     "label": "쇼핑(아울렛)",
+     "place": "롯데·현대·신세계사이먼 프리미엄 아울렛(오프라인)",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "국내 이용 더하기 통합",
+     "sharedCap": 50000,
+     "limits": "기본 0.5%에 추가, 통합 월 5만P",
+     "conditions": [
+      "전월 국내 이용금액 40만원 이상",
+      "상품권 구매·문화센터·주유소·충전소·정비소 제외"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "롯데 프리미엄 아울렛",
+      "현대 프리미엄 아울렛",
+      "신세계사이먼"
+     ]
+    },
+    {
+     "group": "국내 추가",
+     "label": "맛집(평일 배달)",
+     "place": "배달의민족·쿠팡이츠·땡겨요 공식 앱 카드결제(월~금)",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "국내 이용 더하기 통합",
+     "sharedCap": 50000,
+     "limits": "기본 0.5%에 추가, 통합 월 5만P",
+     "conditions": [
+      "전월 국내 이용금액 40만원 이상",
+      "주중(월~금)만",
+      "만나서 결제·간편결제 제외"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "배달의민족",
+      "쿠팡이츠",
+      "땡겨요"
+     ]
+    },
+    {
+     "group": "국내 추가",
+     "label": "맛집(주말)",
+     "place": "한식·일식·양식·중식·일반대중음식·뷔페·패스트푸드 업종 오프라인(토·일)",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "국내 이용 더하기 통합",
+     "sharedCap": 50000,
+     "limits": "기본 0.5%에 추가, 통합 월 5만P",
+     "conditions": [
+      "전월 국내 이용금액 40만원 이상",
+      "주말(토·일)만",
+      "백화점·할인점·공항 입점 매장 중 음식점 업종 아닌 곳 제외"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내 추가",
+     "label": "운동",
+     "place": "스포츠센터, 실내·외 골프장 업종",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "국내 이용 더하기 통합",
+     "sharedCap": 50000,
+     "limits": "기본 0.5%에 추가, 통합 월 5만P",
+     "conditions": [
+      "전월 국내 이용금액 40만원 이상"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "공항라운지",
+     "place": "전 세계 공항라운지(THE LOUNGE)",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 3,
+     "countScope": "연",
+     "limits": "연 3회(1~12월), 본인만",
+     "conditions": [
+      "전월 국내 이용금액 40만원 이상",
+      "THE LOUNGE 앱 카드 등록 후 이용권 발급(24시간 유효)",
+      "신규: 국내 누적 40만원 달성일~사용등록월+2개월 말일"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  }
+ ]
+}

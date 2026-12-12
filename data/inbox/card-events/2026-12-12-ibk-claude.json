@@ -1,0 +1,102 @@
+{
+ "type": "card-events",
+ "issuer": "IBK기업은행",
+ "collectedAt": "2026-12-12",
+ "collector": "Claude",
+ "listUrls": [
+  "https://www.ibk.co.kr/event/ingListEvent.ibk?pageId=CM01060100&evnt_dscd=H"
+ ],
+ "events": [
+  {
+   "id": "ibk-202612-103656",
+   "kind": "card",
+   "title": "12월 온라인 신규회원 연회비 포인트로 돌려받자",
+   "summary": "온라인 신규 발급 후 10만원 이용 시 연회비를 포인트로 환급",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "2025-06-01~2026-11-30 IBK 신용카드 미보유, IBK 카드앱·i-ONE뱅크·홈페이지로 발급",
+    "2027-01-31까지 10만원 이상 이용, IBK 카드앱 설치·로그인, 마케팅 동의 유지",
+    "2027년 2월 말 IBK 포인트로 연회비 환급(최대 5만P)"
+   ],
+   "url": "https://www.ibk.co.kr/event/ingDetailEvent.ibk?evnt_srno=103656&evnt_dscd=H&pageId=CM01060100",
+   "cashbackAmount": 50000,
+   "channel": "카드사 공식",
+   "cashbackIsMaximum": true
+  },
+  {
+   "id": "ibk-202611-103653",
+   "kind": "card",
+   "title": "IBK나라사랑카드 먼저ON 이벤트",
+   "summary": "나라사랑카드 발급 약속만 해도 빅맥세트 2개 또는 Npay 1만원",
+   "category": "응모형",
+   "startsAt": "2026-11-10",
+   "endsAt": "2026-12-25",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "IBK나라사랑카드 발급 약속(사전신청) 후 응모",
+    "리워드 빅맥세트 2개 또는 네이버페이 1만원 중 선택"
+   ],
+   "url": "https://www.ibk.co.kr/event/ingDetailEvent.ibk?evnt_srno=103653&evnt_dscd=H&pageId=CM01060100",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "ibk-202611-103647",
+   "kind": "card",
+   "title": "IBK나라사랑카드 LAST CALL '07년생 이벤트",
+   "summary": "07년생 사전신청·발급 시 Npay 3만원과 멤버십 6개월 지원",
+   "category": "응모형",
+   "startsAt": "2026-11-02",
+   "endsAt": "2026-12-22",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "2026년 병역판정검사 전 07년생 남성, 신검일 전날까지 i-ONE Bank 앱 이벤트 페이지에서 사전신청",
+    "병무청에서 실제 발급 시 네이버페이 3만원(12-28 지급)",
+    "나라사랑카드로 네이버플러스 멤버십 결제 시 6개월 구독료(월 4,900원) 지원",
+    "앱푸시·마케팅(LMS) 동의 필요, 1인 1회"
+   ],
+   "url": "https://www.ibk.co.kr/event/ingDetailEvent.ibk?evnt_srno=103647&evnt_dscd=H&pageId=CM01060100",
+   "cashbackAmount": 59400,
+   "channel": "카드사 공식",
+   "cashbackIsMaximum": true
+  },
+  {
+   "id": "ibk-202602-103578",
+   "kind": "card",
+   "title": "IBK유니온페이 일본 쇼핑 할인 '일단 사고 본다'",
+   "summary": "돈키호테·츠루하 쿠폰 다운로드 후 결제 시 면세 포함 최대 17%",
+   "category": "해외/여행",
+   "startsAt": "2026-02-20",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "IBK 유니온페이 개인 신용·체크카드(법인·선불·기프트 제외), 쿠폰 다운로드 후 결제",
+    "돈키호테: 1만~3만엔 미만 면세 10%+5%, 3만~5만엔 미만 면세 10%+7%",
+    "츠루하: 1만엔 이상 3%, 3만엔 이상 5%, 5만엔 이상 7%",
+    "예산 소진 시 조기 종료"
+   ],
+   "url": "https://www.ibk.co.kr/event/ingDetailEvent.ibk?evnt_srno=103578&evnt_dscd=H&pageId=CM01060100",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  }
+ ],
+ "listCheck": {
+  "complete": true,
+  "stillListed": [
+   "ibk-202611-macau-hotel-third-night",
+   "ibk-202608-unionpay-overseas-offline",
+   "ibk-202609-narasarang-coffee-convenience",
+   "ibk-202610-sector-installment",
+   "ibk-202607-direct-auto-cashback",
+   "ibk-202601-narasarang-socar-50"
+  ],
+  "delisted": []
+ }
+}

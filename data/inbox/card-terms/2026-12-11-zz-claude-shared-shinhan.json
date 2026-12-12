@@ -1,0 +1,1123 @@
+{
+ "type": "card-terms",
+ "issuer": "신한카드",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "shinhan-201605020001",
+   "queueKey": "shinhan-201605020001",
+   "name": "신한카드 YOLO ⓘ",
+   "cardType": "credit",
+   "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187924_2207.html",
+   "termsUrl": null,
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 15000
+    },
+    {
+     "brand": "Visa",
+     "amount": 18000
+    }
+   ],
+   "variantGroup": "신한카드 YOLO ⓘ",
+   "docDate": "2026-10-15",
+   "minimumSpend": 300000,
+   "spendBasis": "전월(1일~말일) 거래시점 일시불·할부, 본인+가족 합산. 해외는 매입일, 교통카드는 전전월(모바일 후불교통은 전월)",
+   "grace": "사용등록월~다음 달 말일 30만~70만원 구간(7천원) 적용, 그 기간 70만원 이상 시 다음 달 해당 구간",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "현금서비스·카드론",
+    "연회비·각종 수수료·이자",
+    "거래 취소 금액",
+    "할인 서비스 적용 거래",
+    "선불카드 충전(타사·당사)"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "무이자할부·슬림할부 거래",
+    "다른 할인행사 적용 거래"
+   ],
+   "sources": [
+    {
+     "file": "신한카드 상품 페이지 1187924_2207 (2026-12-11 확인, 심의필 제2026-C1a-15666호)",
+     "docDate": "2026-10-15"
+    }
+   ],
+   "unverified": [
+    "연회비: 페이지 금액 칸이 비어 카드 DB 값(국내전용 15,000원·Visa 18,000원)을 씀",
+    "선택처별 할인율은 회원이 고름(20% 1곳·15% 2곳·10% 3곳) — value는 미선택 시 기본 지정률"
+   ],
+   "benefits": [
+    {
+     "group": "YOLO 선택 할인",
+     "label": "택시",
+     "place": "택시",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "YOLO 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 25000
+      },
+      {
+       "spend": 1500000,
+       "cap": 40000
+      }
+     ],
+     "spendCounted": false,
+     "limits": "미선택 기본 10%, 선택 시 10·15·20%",
+     "conditions": [
+      "20% 1곳·15% 2곳·10% 3곳 중 회원이 선택(연 3회 변경, 본인회원만)",
+      "선택처별 월 이용금액 5만원까지 할인",
+      "결제일 할인, 본인+가족 통합할인한도",
+      "미선택 시 기본 10%"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "YOLO 선택 할인",
+     "label": "영화",
+     "place": "CGV·롯데시네마(웹·앱 직접 또는 현장결제, 매점 포함)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "YOLO 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 25000
+      },
+      {
+       "spend": 1500000,
+       "cap": 40000
+      }
+     ],
+     "merchants": [
+      "CGV",
+      "롯데시네마"
+     ],
+     "spendCounted": false,
+     "limits": "미선택 기본 10%, 선택 시 10·15·20%",
+     "conditions": [
+      "20% 1곳·15% 2곳·10% 3곳 중 회원이 선택(연 3회 변경, 본인회원만)",
+      "선택처별 월 이용금액 5만원까지 할인",
+      "결제일 할인, 본인+가족 통합할인한도",
+      "미선택 시 기본 10%",
+      "웹사이트·앱 직접 이용 또는 현장결제만"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "YOLO 선택 할인",
+     "label": "커피",
+     "place": "스타벅스·커피빈",
+     "value": "15%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "YOLO 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 25000
+      },
+      {
+       "spend": 1500000,
+       "cap": 40000
+      }
+     ],
+     "merchants": [
+      "스타벅스",
+      "커피빈"
+     ],
+     "spendCounted": false,
+     "limits": "미선택 기본 15%, 선택 시 10·15·20%",
+     "conditions": [
+      "20% 1곳·15% 2곳·10% 3곳 중 회원이 선택(연 3회 변경, 본인회원만)",
+      "선택처별 월 이용금액 5만원까지 할인",
+      "결제일 할인, 본인+가족 통합할인한도",
+      "미선택 시 기본 15%",
+      "상품권·선불카드 구매 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "YOLO 선택 할인",
+     "label": "베이커리",
+     "place": "파리바게뜨·뚜레쥬르",
+     "value": "15%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "YOLO 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 25000
+      },
+      {
+       "spend": 1500000,
+       "cap": 40000
+      }
+     ],
+     "merchants": [
+      "파리바게뜨",
+      "뚜레쥬르"
+     ],
+     "spendCounted": false,
+     "limits": "미선택 기본 15%, 선택 시 10·15·20%",
+     "conditions": [
+      "20% 1곳·15% 2곳·10% 3곳 중 회원이 선택(연 3회 변경, 본인회원만)",
+      "선택처별 월 이용금액 5만원까지 할인",
+      "결제일 할인, 본인+가족 통합할인한도",
+      "미선택 시 기본 15%"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "YOLO 선택 할인",
+     "label": "소셜커머스",
+     "place": "쿠팡·티몬(웹·앱 직접 접속)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "YOLO 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 25000
+      },
+      {
+       "spend": 1500000,
+       "cap": 40000
+      }
+     ],
+     "merchants": [
+      "쿠팡",
+      "티몬"
+     ],
+     "spendCounted": false,
+     "limits": "미선택 기본 10%, 선택 시 10·15·20%",
+     "conditions": [
+      "20% 1곳·15% 2곳·10% 3곳 중 회원이 선택(연 3회 변경, 본인회원만)",
+      "선택처별 월 이용금액 5만원까지 할인",
+      "결제일 할인, 본인+가족 통합할인한도",
+      "미선택 시 기본 10%",
+      "웹사이트·앱 직접 접속 이용만"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "YOLO 선택 할인",
+     "label": "편의점",
+     "place": "GS25·CU·세븐일레븐",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "YOLO 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 25000
+      },
+      {
+       "spend": 1500000,
+       "cap": 40000
+      }
+     ],
+     "merchants": [
+      "GS25",
+      "CU",
+      "세븐일레븐"
+     ],
+     "spendCounted": false,
+     "limits": "미선택 기본 20%, 선택 시 10·15·20%",
+     "conditions": [
+      "20% 1곳·15% 2곳·10% 3곳 중 회원이 선택(연 3회 변경, 본인회원만)",
+      "선택처별 월 이용금액 5만원까지 할인",
+      "결제일 할인, 본인+가족 통합할인한도",
+      "미선택 시 기본 20%"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "쿠폰",
+     "label": "분기 커피 쿠폰",
+     "place": "스타벅스 아메리카노 모바일 쿠폰",
+     "value": "1매",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 4,
+     "countScope": "연",
+     "limits": "분기 250만원 이상, 연 4매",
+     "conditions": [
+      "분기(1~3·4~6·7~9·10~12월) 일시불·할부 누적 250만원 이상(할인 전 금액), 본인+가족 합산",
+      "분기 다음 달 말 발송"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "shinhan-202105030001",
+   "queueKey": "shinhan-202105030001",
+   "name": "Z:IN 인테리어 신한카드",
+   "cardType": "credit",
+   "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1202573_2207.html",
+   "termsUrl": null,
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 22000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 25000
+    }
+   ],
+   "variantGroup": "Z:IN 인테리어 신한카드",
+   "docDate": "2021-04-22",
+   "minimumSpend": 500000,
+   "spendBasis": "전월(1일~말일) 거래시점 일시불+할부. 해외는 매입일, 교통카드는 전전월(모바일 후불교통은 전월)",
+   "grace": "카드 사용 등록월 할부 이용 시 실적 무관 12·24개월 7천원, 36·48·60개월 1만3천원 캐시백",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "연회비",
+    "할부수수료·연체이자 등 각종 수수료 및 이자",
+    "기프트카드·선불카드 구매·충전금액",
+    "거래 취소금액",
+    "지방세",
+    "수도요금",
+    "국세",
+    "4대보험(국민연금·고용보험·건강보험·산재보험)",
+    "초·중·고 학교납입금(스쿨뱅킹)",
+    "아파트관리비",
+    "도시가스",
+    "전기요금",
+    "상품권·선불전자지급수단 구매·충전금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [],
+   "sources": [
+    {
+     "file": "신한카드 상품 페이지 1202573_2207 (2026-12-11 확인, 심의필 제2021-C1a-03280호)",
+     "docDate": "2021-04-22"
+    }
+   ],
+   "unverified": [
+    "할인 제외 항목: 페이지에 별도 목록 없음",
+    "연회비: 페이지에 금액 미표시 → 카드 DB 값",
+    "두 할부 캐시백은 중복 없이 큰 금액 하나 → 통합 한도(sharedTiers)는 구간별 최대 캐시백(50만 7천·70만 1만3천·100만 1만5천)으로 표현"
+   ],
+   "benefits": [
+    {
+     "group": "할부",
+     "label": "장기할부 금리",
+     "place": "Z:IN 가맹 대리점(오프라인) 할부",
+     "value": "연 4.9%",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "merchants": [
+      "Z:IN 가맹 대리점"
+     ],
+     "spendCounted": null,
+     "limits": "12·24개월 4.9%, 36~60개월 6.5%",
+     "conditions": [
+      "12·24개월 할부 연 4.9%, 36·48·60개월 할부 연 6.5% 할부수수료",
+      "오프라인 Z:IN 가맹 대리점만, 온라인 거래 적용 안 됨"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "할부",
+     "label": "할부 캐시백(12·24개월)",
+     "place": "Z:IN 가맹 대리점 12·24개월 할부 이용(잔액 보유) 회원",
+     "value": "7,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 500000,
+     "tiers": [
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 10000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 7000,
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "할부 캐시백",
+     "sharedTiers": [
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 13000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "merchants": [
+      "Z:IN 가맹 대리점"
+     ],
+     "spendCounted": null,
+     "limits": "전월 50만 7천원·70만 1만원",
+     "conditions": [
+      "전월 70만원 이상이면 1만원",
+      "12·24개월 할부 이용 또는 잔액 보유 중 전월 실적 충족 시 결제일 후 2영업일 내 결제계좌 입금",
+      "36·48·60개월 할부와 함께 이용 시 큰 금액 하나만(중복 안 됨)",
+      "장기할부 취소·완납 시 미제공"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "할부",
+     "label": "할부 캐시백(36~60개월)",
+     "place": "Z:IN 가맹 대리점 36·48·60개월 할부 이용(잔액 보유) 회원",
+     "value": "13,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 700000,
+     "tiers": [
+      {
+       "spend": 700000,
+       "cap": 13000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 13000,
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "할부 캐시백",
+     "sharedTiers": [
+      {
+       "spend": 500000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 13000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      }
+     ],
+     "merchants": [
+      "Z:IN 가맹 대리점"
+     ],
+     "spendCounted": null,
+     "limits": "전월 70만 1만3천원·100만 1만5천원",
+     "conditions": [
+      "전월 100만원 이상이면 1만5천원",
+      "36·48·60개월 할부 이용 또는 잔액 보유 중 전월 실적 충족 시 결제일 후 2영업일 내 결제계좌 입금",
+      "12·24개월 할부와 함께 이용 시 큰 금액 하나만(중복 안 됨)",
+      "장기할부 취소·완납 시 미제공"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "shinhan-202402160001",
+   "queueKey": "shinhan-202402160001",
+   "name": "쥬비스 신한카드",
+   "cardType": "credit",
+   "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1226191_2207.html",
+   "termsUrl": null,
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 22000
+    },
+    {
+     "brand": "Visa",
+     "amount": 25000
+    }
+   ],
+   "variantGroup": "쥬비스 신한카드",
+   "docDate": "2024-02-22",
+   "minimumSpend": 300000,
+   "spendBasis": "전월(1일~말일) 거래시점 일시불+할부. 해외는 매입일, 교통카드는 전전월(모바일 후불교통은 전월)",
+   "grace": "사용등록월 캐시백 없음, 익월 1회 실적 무관(1만·1만5천·미이용 3천원), 익익월부터 실적 조건",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "연회비",
+    "각종 수수료·이자(할부수수료·연체이자 등)",
+    "기프트카드·선불카드 구매·충전금액",
+    "상품권·선불전자지급수단 구매·충전금액",
+    "무이자할부(슬림할부 등 부분 무이자 포함)",
+    "거래 취소금액",
+    "지방세",
+    "국세",
+    "4대보험(국민연금·고용보험·건강보험·산재보험)",
+    "유치원·초중고 납입금(스쿨뱅킹)",
+    "대학(원) 등록금",
+    "아파트관리비",
+    "도시가스",
+    "전기요금",
+    "수도요금"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [],
+   "sources": [
+    {
+     "file": "신한카드 상품 페이지 1226191_2207 (2026-12-11 확인, 심의필 제2024-C1a-01871호)",
+     "docDate": "2024-02-22"
+    }
+   ],
+   "unverified": [
+    "연회비: 페이지에 금액 미표시 → 카드 DB 값(국내전용 22,000원·Visa 25,000원)",
+    "캐시백 3종은 함께 받지 않고 큰 금액 하나 → 통합 한도(sharedTiers)는 구간별 최대 캐시백으로 표현",
+    "혜택 제외 항목 목록 페이지에 없음"
+   ],
+   "benefits": [
+    {
+     "group": "쥬비스 할부",
+     "label": "할부 캐시백(소액)",
+     "place": "쥬비스 할부 건당 100만~300만원 미만",
+     "value": "10,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 15000
+      },
+      {
+       "spend": 1200000,
+       "cap": 20000
+      },
+      {
+       "spend": 2000000,
+       "cap": 25000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 10000,
+     "minPayment": 1000000,
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "쥬비스 캐시백",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 15000
+      },
+      {
+       "spend": 600000,
+       "cap": 25000
+      },
+      {
+       "spend": 1200000,
+       "cap": 35000
+      },
+      {
+       "spend": 2000000,
+       "cap": 40000
+      }
+     ],
+     "merchants": [
+      "쥬비스"
+     ],
+     "spendCounted": null,
+     "limits": "30만 1만·60만 1.5만·120만 2만·200만 2.5만",
+     "conditions": [
+      "전월 60만원 이상 1만5천원, 120만원 이상 2만원, 200만원 이상 2만5천원",
+      "거래 건별 결제금액 기준(합산 불인정)",
+      "300만원 이상 할부와 함께 이용 시 큰 금액 1회(중복 불가)",
+      "매월 말 결제계좌로 지급",
+      "할부 완납·부분 선납 시 할부 캐시백 대신 미이용 캐시백"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "쥬비스 할부",
+     "label": "할부 캐시백(고액)",
+     "place": "쥬비스 할부 건당 300만~1,500만원",
+     "value": "15,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 15000
+      },
+      {
+       "spend": 600000,
+       "cap": 25000
+      },
+      {
+       "spend": 1200000,
+       "cap": 35000
+      },
+      {
+       "spend": 2000000,
+       "cap": 40000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 15000,
+     "minPayment": 3000000,
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "쥬비스 캐시백",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 15000
+      },
+      {
+       "spend": 600000,
+       "cap": 25000
+      },
+      {
+       "spend": 1200000,
+       "cap": 35000
+      },
+      {
+       "spend": 2000000,
+       "cap": 40000
+      }
+     ],
+     "merchants": [
+      "쥬비스"
+     ],
+     "spendCounted": null,
+     "limits": "30만 1.5만·60만 2.5만·120만 3.5만·200만 4만",
+     "conditions": [
+      "전월 60만원 이상 2만5천원, 120만원 이상 3만5천원, 200만원 이상 4만원",
+      "거래 건별 결제금액 기준(합산 불인정)",
+      "100만원 이상 할부와 함께 이용 시 큰 금액 1회(중복 불가)",
+      "매월 말 결제계좌로 지급",
+      "할부 완납·부분 선납 시 할부 캐시백 대신 미이용 캐시백"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "쥬비스 할부",
+     "label": "미이용 캐시백",
+     "place": "쥬비스 할부 미이용·100만원 미만·1,500만원 초과·완납·부분 선납 시",
+     "value": "3,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 3000
+      },
+      {
+       "spend": 1200000,
+       "cap": 6000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 3000,
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "쥬비스 캐시백",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 15000
+      },
+      {
+       "spend": 600000,
+       "cap": 25000
+      },
+      {
+       "spend": 1200000,
+       "cap": 35000
+      },
+      {
+       "spend": 2000000,
+       "cap": 40000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "전월 30만 3천원·120만 6천원",
+     "conditions": [
+      "전월 120만원 이상이면 6천원",
+      "매월 말 결제계좌로 지급"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "쥬비스 할부",
+     "label": "쥬비스 할부",
+     "place": "쥬비스 100만~1,500만원 24·36·48개월 할부",
+     "value": "연 7.7%",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "merchants": [
+      "쥬비스"
+     ],
+     "spendCounted": null,
+     "limits": "건당 100만~1,500만원",
+     "conditions": [
+      "원리금균등 할부수수료",
+      "결제 건별 금액 기준, 여러 건 합산 불인정"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "shinhan-202308030001",
+   "queueKey": "shinhan-202308030001",
+   "name": "싱가포르항공 크리스플라이어 더 베스트 신한카드",
+   "cardType": "credit",
+   "url": "https://www.shinhancard.com/pconts/html/card/apply/premium/1221024_2205.html",
+   "termsUrl": "https://www.shinhancard.com/pconts/download/card/PC_26_01201_master_world_basic.pdf",
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 247000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 250000
+    }
+   ],
+   "variantGroup": "싱가포르항공 크리스플라이어 더 베스트 신한카드",
+   "docDate": "2026-11-17",
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 일시불+할부, 본인·가족 합산(교통카드는 전전월, 해외 무승인 매입은 매입월의 전월)",
+   "grace": "카드 사용 등록월의 다음 달 말까지 실적 무관 기본·추가 적립, 라운지, 결제일 할인 제공",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "연회비",
+    "각종 수수료·이자(할부수수료, 연체이자 등)",
+    "기프트카드·선불카드 구매·충전금액",
+    "상품권·선불전자지급수단 구매·충전금액",
+    "거래 취소금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "연회비",
+    "각종 수수료·이자",
+    "기프트카드·선불카드 구매·충전금액",
+    "상품권·선불전자지급수단 구매·충전금액",
+    "거래 취소금액",
+    "다른 프로모션·할인·쿠폰과 중복 혜택 거래",
+    "무이자할부(부분 무이자 포함)",
+    "지방세",
+    "국세",
+    "4대보험",
+    "아파트관리비",
+    "도시가스",
+    "전기·수도요금",
+    "초·중·고 학교 납입금(스쿨뱅킹)",
+    "대학 등록금"
+   ],
+   "sources": [
+    {
+     "file": "신한카드 상품 페이지 1221024_2205 (2026-12-11 확인, 심의필 제2026-C1a-17375호)",
+     "docDate": "2026-11-17"
+    }
+   ],
+   "unverified": [
+    "추가적립1·2 통합 한도는 실적 구간 없이 월 2,000마일 하나 — 원 단위가 아니라 sharedCap(원)에 넣지 않음, 계산 때 마일 한도로 봐야 함",
+    "Mastercard 기본 연회비 칸이 비어 있어 총액 250,000원은 카드 DB 값",
+    "혜택 제외 목록에 페이지의 해외 할부 전환·가상화폐 항목은 이번 조회에서 다시 확인 못 함"
+   ],
+   "benefits": [
+    {
+     "group": "크리스플라이어 마일",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "월 한도 없음",
+     "conditions": [
+      "전월 50만원 이상"
+     ],
+     "source": {
+      "page": null
+     },
+     "label": "기본적립",
+     "place": "국내·해외 이용금액",
+     "value": "1,500원당 2마일",
+     "valueType": "적립"
+    },
+    {
+     "group": "크리스플라이어 마일",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 2천 마일(추가적립2와 합산)",
+     "conditions": [
+      "기본적립에 더해 적립",
+      "추가적립1·2 중복 적립 안 됨",
+      "간편결제명으로 표시되면 추가 적립 제외"
+     ],
+     "source": {
+      "page": null
+     },
+     "label": "추가적립1",
+     "place": "해외 이용, 롯데·신라·신세계 면세점(온·오프라인), 국내 실내외 골프장, 택시, 국내 스타벅스(사이렌오더 포함)",
+     "value": "1,500원당 0.5마일",
+     "valueType": "적립",
+     "shared": "추가적립1·2 합산 월 2천 마일",
+     "sharedCap": 2000
+    },
+    {
+     "group": "크리스플라이어 마일",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 2천 마일(추가적립1과 합산)",
+     "conditions": [
+      "기본적립에 더해 적립",
+      "추가적립1·2 중복 적립 안 됨"
+     ],
+     "source": {
+      "page": null
+     },
+     "label": "추가적립2",
+     "place": "싱가포르항공(해외), 싱가포르항공·스쿠트항공 직판 항공권·기내면세점, 크리스샵, 크리스+, 펠라고",
+     "value": "1,500원당 1.5마일",
+     "valueType": "적립",
+     "shared": "추가적립1·2 합산 월 2천 마일",
+     "sharedCap": 2000
+    },
+    {
+     "group": "크리스플라이어 마일",
+     "minimumSpend": null,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 최대 1만 마일",
+     "conditions": [
+      "별도 신청, 대상 이용금액의 1% 서비스 이용료(2개월 뒤 청구)",
+      "본인회원만 가입"
+     ],
+     "source": {
+      "page": null
+     },
+     "label": "부스터마일즈",
+     "place": "국내외 가맹점 이용금액",
+     "value": "1,500원당 1마일",
+     "valueType": "적립"
+    },
+    {
+     "group": "연간",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "최초 1회",
+     "conditions": [
+      "연회비 완납 및 청구주기 내 누적 100만원 이상",
+      "본인회원만, 연간 기프트와 중복 가능"
+     ],
+     "source": {
+      "page": null
+     },
+     "label": "웰컴 기프트",
+     "place": "최초 발급",
+     "value": "15,000마일",
+     "valueType": "제공",
+     "countLimit": 1,
+     "countScope": "연"
+    },
+    {
+     "group": "연간",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "연 1회",
+     "conditions": [
+      "청구주기 내 누적 100만원 이상"
+     ],
+     "source": {
+      "page": null
+     },
+     "label": "연간 기프트",
+     "place": "연회비 청구주기",
+     "value": "15,000마일",
+     "valueType": "제공",
+     "countLimit": 1,
+     "countScope": "연"
+    },
+    {
+     "group": "연간",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "연 1회",
+     "conditions": [
+      "청구주기 내 누적 2천만원 이상"
+     ],
+     "source": {
+      "page": null
+     },
+     "label": "보너스 마일리지",
+     "place": "연회비 청구주기",
+     "value": "2,000마일",
+     "valueType": "제공",
+     "countLimit": 1,
+     "countScope": "연"
+    },
+    {
+     "group": "연간",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "청구주기 500만 실버·2천만 골드",
+     "conditions": [
+      "가족카드 이용금액 본인 합산"
+     ],
+     "source": {
+      "page": null
+     },
+     "label": "엘리트 멤버십",
+     "place": "크리스플라이어 실버·골드 등급",
+     "value": "실버/골드",
+     "valueType": "제공"
+    },
+    {
+     "group": "연간",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "1매, 유효 1년",
+     "conditions": [
+      "청구주기 내 누적 1천만원 이상",
+      "본인회원만"
+     ],
+     "source": {
+      "page": null
+     },
+     "label": "마일리지 할인 쿠폰",
+     "place": "마일리지 항공권·업그레이드 공제 마일",
+     "value": "최대 5천 마일",
+     "valueType": "할인",
+     "countLimit": 1,
+     "countScope": "연"
+    },
+    {
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "연 1회",
+     "conditions": [
+      "본인카드 전월 30만원 이상",
+      "10만원 이하 거래 1건"
+     ],
+     "source": {
+      "page": null
+     },
+     "label": "결제일 할인",
+     "place": "싱가포르항공 그룹 가맹점 10만원 이하 거래",
+     "value": "10,000원",
+     "valueType": "할인",
+     "perPaymentCap": 10000,
+     "countLimit": 1,
+     "countScope": "연"
+    },
+    {
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "연 2회(1~12월), 본인",
+     "conditions": [
+      "본인카드 전월 30만원 이상"
+     ],
+     "source": {
+      "page": null
+     },
+     "label": "공항라운지",
+     "place": "The Lounge 앱 공항 라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "countLimit": 2,
+     "countScope": "연"
+    },
+    {
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "본인회원",
+     "conditions": [],
+     "source": {
+      "page": null
+     },
+     "label": "공항 우대",
+     "place": "인천·김해공항 싱가포르항공 전용 체크인·우선 수하물·우선 탑승",
+     "value": "제공",
+     "valueType": "제공"
+    }
+   ]
+  }
+ ]
+}

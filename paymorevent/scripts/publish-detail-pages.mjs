@@ -2,13 +2,14 @@ import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {gunzipSync} from 'node:zlib';
 import {CARD_LIST_FILE, CARD_SEARCH_FILE} from './card-list.mjs';
 import {applyVerifiedCardRules, readVerifiedCardRules} from './verified-card-rules.mjs';
-import {attachTerms, readCardTerms} from './card-terms.mjs';
+import {attachTerms, dataSource, readCardTerms, readGuideArchive} from './card-terms.mjs';
 
 const dist = new URL('../dist/', import.meta.url);
 const rules = readVerifiedCardRules();
 // 상품설명서 정리본(data/card-terms.json, 배포 때 tools/data/inbox.py merge가 만듦)을 카드 상세에만 붙입니다(scripts/card-terms.mjs).
 const termed = attachTerms(applyVerifiedCardRules(JSON.parse(gunzipSync(await readFile(new URL('../data/cards.json.gz', import.meta.url)))), rules), readCardTerms());
-const cards = termed.cards;
+const archive = readGuideArchive();
+const cards = termed.cards.map(card => ({...card, dataSource: dataSource(card, archive)}));
 const events = JSON.parse(await readFile(new URL('../data/events.json', import.meta.url), 'utf8'));
 const page = await readFile(new URL('index.html', dist), 'utf8');
 // 카드 목록의 원본은 저장소의 data/catalog-snapshot.json. dist에 12.5MB를 내보내지 않고 여기서 직접 읽습니다.

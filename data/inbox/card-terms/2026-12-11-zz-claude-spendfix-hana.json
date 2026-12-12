@@ -1,0 +1,3161 @@
+{
+ "type": "card-terms",
+ "issuer": "하나카드",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "hana-9894",
+   "queueKey": "hana-9894",
+   "name": "CLUB Signature SKYPASS 카드",
+   "cardType": "credit",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=9894",
+   "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
+   "brands": [
+    "Visa",
+    "UPI"
+   ],
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 150000
+    },
+    {
+     "brand": "UPI",
+     "amount": 145000
+    }
+   ],
+   "variantGroup": "CLUB Signature SKYPASS 카드",
+   "docDate": "2022-08-02",
+   "minimumSpend": 500000,
+   "spendBasis": "지난달 1일~말일(승인시점) 국내외 일시불/할부 이용금액, 본인·가족 합산",
+   "grace": null,
+   "spendInclusions": [
+    "무이자 할부(Daily Service 지난달 실적에 포함)"
+   ],
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "공과금(인터넷/모바일앱 납부 포함)",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단(하나머니 등) 충전금액",
+    "수도/전기요금",
+    "아파트관리비",
+    "도시가스",
+    "대학등록금",
+    "초·중·고 학교납입금"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "무이자 할부",
+    "국세",
+    "지방세",
+    "공과금",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단 충전금액",
+    "수도/전기요금",
+    "아파트관리비",
+    "도시가스",
+    "대학등록금",
+    "초·중·고 학교납입금"
+   ],
+   "vouchers": [
+    {
+     "name": "Special Service 1",
+     "value": "택1: 플래티넘 호텔 외식 이용권 12만원 또는 신라면세점 10만원",
+     "minimumSpend": 6000000,
+     "spendPeriod": "1차년도 연회비 청구 시 제공, 2차년도 이후 지난해(이전 회차 유효기간) 국내외 일시불·할부",
+     "spendInclusions": [],
+     "spendExclusions": [],
+     "conditions": [
+      "연 1회, 본인회원, 연회비 납부 조건",
+      "외식 이용권: 5만원 2매+1만원 2매, 발행일부터 12개월",
+      "신라면세점: 출국 시 오프라인 점포, 1회 일시불 10만원/할부 15만원 이상 결제 시 차감",
+      "신라면세점 이용권은 카드 실물 결제만"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ],
+   "sources": [
+    {
+     "fileId": "1FXfo6SXOnj76qUtx2KfCRWp9bUrA1AAQ",
+     "file": "CLUB_Signature_SKYPASS_카드신용카드_11925_20251224__ba5150b3dd4a.pdf",
+     "page": null,
+     "docDate": "2022-08-02"
+    }
+   ],
+   "unverified": [
+    "후보 UD001·VS002는 국제브랜드(UPI Diamond·VISA Signature) 안내장으로 보여 11925 상품안내장 사용",
+    "라운지 조건 '지난달 유실적'은 금액 기준이 없어 minimumSpend null",
+    "docDate: 심의필 2022.08.02(준법심의 2025.12.24)",
+    "쪽 번호: PDF 텍스트에 쪽 구분 없음"
+   ],
+   "benefits": [
+    {
+     "group": "Daily Service",
+     "label": "기본 마일리지",
+     "place": "국내 일시불·할부",
+     "value": "1,500원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "적립 한도 무제한",
+     "conditions": [
+      "대한항공형 1,500원당 1마일(아시아나형은 1,000원당)"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "Daily Service",
+     "label": "의료",
+     "place": "국내 의료업종(병원·의원·치과·한의원·건강검진·동물병원 등, 안과 제외)",
+     "value": "1,500원당 1.5마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 결제금액 60만원 한도",
+     "conditions": [
+      "한도 초과분은 1마일 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "Daily Service",
+     "label": "골프",
+     "place": "국내 골프업종 일시불·할부",
+     "value": "1,500원당 1.5마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 결제금액 60만원 한도",
+     "conditions": [
+      "한도 초과분은 1마일 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "Daily Service",
+     "label": "해외",
+     "place": "해외 일시불",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 결제금액 60만원 한도",
+     "conditions": [
+      "한도 초과분은 1마일 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "Special Service",
+     "label": "공항 라운지",
+     "place": "LoungeKey 전 세계 제휴 라운지 (VISA)",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 2,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "월 2회 / 연 6회",
+     "conditions": [
+      "지난달 실적이 있는 본인회원",
+      "VISA 브랜드만, 가족회원 불가",
+      "동반인 입장료 청구"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "hana-16910",
+   "queueKey": "hana-16910",
+   "name": "Club Leaders 10 카드",
+   "cardType": "credit",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16910",
+   "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 1000000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 995000
+    }
+   ],
+   "variantGroup": "Club Leaders 10 카드",
+   "docDate": "2023-06-12",
+   "minimumSpend": 500000,
+   "spendBasis": "지난달 1일~말일(승인시점) 국내 및 해외 일시불/할부 이용금액",
+   "grace": "최초카드 사용등록일부터 다음달 말일까지 실적과 관계없이 서비스 제공",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "공과금(인터넷/모바일 앱 납부 포함)",
+    "수도/전기요금",
+    "도시가스 요금",
+    "아파트 관리비",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교 납입금",
+    "대학등록금",
+    "대학원등록금",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단(하나머니 등) 충전 금액",
+    "부동산 임대료"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "국세",
+    "지방세",
+    "공과금",
+    "수도/전기요금",
+    "도시가스요금",
+    "아파트관리비",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교 납입금",
+    "대학등록금",
+    "대학원등록금",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단 충전 금액",
+    "부동산 임대료",
+    "무이자 할부 이용금액"
+   ],
+   "vouchers": [
+    {
+     "name": "Travel & Family 바우처",
+     "value": "연 1회 택1 (각 30만원)",
+     "minimumSpend": 500000,
+     "spendPeriod": "바우처 제공 기간(1차년도 발급월 포함 12개월, 이후 12개월) 국내외 일시불·할부, 가족카드 포함",
+     "spendInclusions": [
+      "가족카드 이용금액"
+     ],
+     "spendExclusions": [],
+     "conditions": [
+      "신세계면세점 선불카드 교환권 30만원(오프라인)",
+      "플래티넘 호텔 외식 통합 이용권 30만원",
+      "신세계 상품권 교환권 30만원(이마트에서 교환)",
+      "메가박스 부티크 스위트 프리미엄 영화 관람권 30만원",
+      "본인회원, 발송일부터 12개월 이용"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ],
+   "sources": [
+    {
+     "fileId": "1-Khj0ClRHAr5APSwNke3vkmP2PzqGxda",
+     "file": "Club_Leaders_10_카드신용카드_14484_20251224__cb497a148783.pdf",
+     "page": null,
+     "docDate": "2023-06-12"
+    }
+   ],
+   "unverified": [
+    "Golf & Culture 바우처의 실적 조건: 안내장에 언급 없음",
+    "docDate: 심의필 2023.06.12(준법심의 2025.12.24)",
+    "쪽 번호: PDF 텍스트에 쪽 구분 없음"
+   ],
+   "benefits": [
+    {
+     "group": "마일리지",
+     "label": "기본 적립",
+     "place": "국내외 모든 가맹점",
+     "value": "1,500원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "제한없음",
+     "conditions": [
+      "대한항공 마일리지",
+      "특별 적립과 중복 불가"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "마일리지",
+     "label": "의료",
+     "place": "국내 의료업종(병원·치과·한의원·약국·요양시설 등)",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 결제금액 500만원 한도",
+     "conditions": [
+      "특별 적립 한도 초과분은 기본 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "마일리지",
+     "label": "해외",
+     "place": "해외 모든 가맹점",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 결제금액 500만원 한도",
+     "conditions": [
+      "특별 적립 한도 초과분은 기본 적립",
+      "해외 매출은 최종 원화 청구금액 기준"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "마일리지",
+     "label": "면세/항공",
+     "place": "신세계·현대·롯데·신라면세점 국내 매장·공식몰, 대한항공·진에어 공식 홈페이지/앱·국내 오프라인",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "merchants": [
+      "신세계면세점",
+      "현대면세점",
+      "롯데면세점",
+      "신라면세점",
+      "대한항공",
+      "진에어"
+     ],
+     "spendCounted": null,
+     "limits": "월 결제금액 500만원 한도",
+     "conditions": [
+      "여행사·구매대행·온라인 쇼핑몰 경유 결제 제외",
+      "특별 적립 한도 초과분은 기본 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "Golf & Culture",
+     "label": "골프/공연",
+     "place": "골프장·골프연습장(오프라인), 인터파크 티켓(공식 홈페이지/앱)",
+     "value": "50,000원",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "cap": 50000,
+     "capScope": "월",
+     "minPayment": 100000,
+     "countLimit": 4,
+     "countScope": "연",
+     "spendCounted": null,
+     "limits": "건별 10만원 이상, 월 1회·연 4회",
+     "conditions": [
+      "청구할인, 본인·가족 합산"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "Travel",
+     "label": "공항 라운지",
+     "place": "The Lounge 제휴 전 세계 공항라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 10,
+     "countScope": "연",
+     "spendCounted": null,
+     "limits": "통합 월 2회, 연 10회",
+     "conditions": [
+      "본인·가족 합산",
+      "국내외겸용카드만(국내전용 제외)",
+      "The Lounge 앱 이용권 발급"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "기타",
+     "label": "컨시어지",
+     "place": "국내/글로벌 컨시어지, 해외 의료 지원",
+     "value": "제공",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "24시간",
+     "conditions": [
+      "특수 소재 카드(Special Plate) 본인·가족 각 1회 기본 제공"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "hana-16912",
+   "queueKey": "hana-16912",
+   "name": "Club Leaders 15 카드",
+   "cardType": "credit",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16912",
+   "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 1500000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 1495000
+    }
+   ],
+   "variantGroup": "Club Leaders 15 카드",
+   "docDate": "2023-06-12",
+   "minimumSpend": 500000,
+   "spendBasis": "지난달 1일~말일(승인시점) 국내 및 해외 일시불/할부 이용금액",
+   "grace": "최초카드 사용등록일부터 다음달 말일까지 실적과 관계없이 서비스 제공",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "공과금(인터넷/모바일 앱 납부 포함)",
+    "수도/전기요금",
+    "도시가스 요금",
+    "아파트 관리비",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교 납입금",
+    "대학등록금",
+    "대학원등록금",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단(하나머니 등) 충전 금액",
+    "부동산 임대료"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "국세",
+    "지방세",
+    "공과금",
+    "수도/전기요금",
+    "도시가스요금",
+    "아파트관리비",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교 납입금",
+    "대학등록금",
+    "대학원등록금",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단 충전 금액",
+    "부동산 임대료",
+    "무이자 할부 이용금액"
+   ],
+   "vouchers": [
+    {
+     "name": "Travel & Family 바우처",
+     "value": "연 1회 택1 (각 30만원)",
+     "minimumSpend": 500000,
+     "spendPeriod": "바우처 제공 기간(1차년도 발급월 포함 12개월, 이후 12개월) 국내외 일시불·할부, 가족카드 포함",
+     "spendInclusions": [
+      "가족카드 이용금액"
+     ],
+     "spendExclusions": [],
+     "conditions": [
+      "신세계면세점 선불카드 교환권 30만원(오프라인)",
+      "플래티넘 호텔 외식 통합 이용권 30만원",
+      "신세계 상품권 교환권 30만원(이마트에서 교환)",
+      "메가박스 부티크 스위트 프리미엄 영화 관람권 30만원",
+      "본인회원, 발송일부터 12개월 이용"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ],
+   "sources": [
+    {
+     "fileId": "1ddOwZhHxoj3oQBPrUvFhT4rUlZm6-FgL",
+     "file": "Club_Leaders_15_카드신용카드_14485_20251224__a7814cbc8fb9.pdf",
+     "page": null,
+     "docDate": "2023-06-12"
+    }
+   ],
+   "unverified": [
+    "후보 MW002는 Mastercard World 브랜드 안내장, 14485(최신 수정) 상품안내장 사용",
+    "Golf & Culture·Premium Shopping 바우처의 실적 조건: 안내장에 언급 없음",
+    "docDate: 심의필 2023.06.12(준법심의 2025.12.24)",
+    "쪽 번호: PDF 텍스트에 쪽 구분 없음"
+   ],
+   "benefits": [
+    {
+     "group": "마일리지",
+     "label": "기본 적립",
+     "place": "국내외 모든 가맹점",
+     "value": "1,500원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "제한없음",
+     "conditions": [
+      "대한항공 마일리지",
+      "특별 적립과 중복 불가"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "마일리지",
+     "label": "의료",
+     "place": "국내 의료업종(병원·치과·한의원·약국·요양시설 등)",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 결제금액 500만원 한도",
+     "conditions": [
+      "특별 적립 한도 초과분은 기본 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "마일리지",
+     "label": "해외",
+     "place": "해외 모든 가맹점",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 결제금액 500만원 한도",
+     "conditions": [
+      "특별 적립 한도 초과분은 기본 적립",
+      "해외 매출은 최종 원화 청구금액 기준"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "마일리지",
+     "label": "면세/항공",
+     "place": "신세계·현대·롯데·신라면세점 국내 매장·공식몰, 대한항공·진에어 공식 홈페이지/앱·국내 오프라인",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "merchants": [
+      "신세계면세점",
+      "현대면세점",
+      "롯데면세점",
+      "신라면세점",
+      "대한항공",
+      "진에어"
+     ],
+     "spendCounted": null,
+     "limits": "월 결제금액 500만원 한도",
+     "conditions": [
+      "여행사·구매대행·온라인 쇼핑몰 경유 결제 제외",
+      "특별 적립 한도 초과분은 기본 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "Golf & Culture",
+     "label": "골프/공연",
+     "place": "골프장·골프연습장(오프라인), 인터파크 티켓(공식 홈페이지/앱)",
+     "value": "50,000원",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "cap": 50000,
+     "capScope": "월",
+     "minPayment": 100000,
+     "countLimit": 4,
+     "countScope": "연",
+     "spendCounted": null,
+     "limits": "건별 10만원 이상, 월 1회·연 4회",
+     "conditions": [
+      "청구할인, 본인·가족 합산"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "Premium Shopping",
+     "label": "명품관/프리미엄 아울렛",
+     "place": "롯데백화점 에비뉴엘, 갤러리아 명품관, 신세계사이먼·롯데·현대 프리미엄 아울렛 (오프라인)",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": "연",
+     "annualCap": 300000,
+     "merchants": [
+      "롯데백화점 에비뉴엘",
+      "갤러리아 명품관",
+      "신세계사이먼 프리미엄 아울렛",
+      "롯데 프리미엄 아울렛",
+      "현대 프리미엄 아울렛"
+     ],
+     "spendCounted": null,
+     "limits": "통합 연간 30만원 한도",
+     "conditions": [
+      "청구할인, 본인·가족 합산",
+      "상품권, 선불카드 충전, 임대 매장 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "Travel",
+     "label": "공항 라운지",
+     "place": "The Lounge 제휴 전 세계 공항라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 10,
+     "countScope": "연",
+     "spendCounted": null,
+     "limits": "통합 월 2회, 연 10회",
+     "conditions": [
+      "본인·가족 합산",
+      "국내외겸용카드만(국내전용 제외)",
+      "The Lounge 앱 이용권 발급"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "기타",
+     "label": "컨시어지",
+     "place": "국내/글로벌 컨시어지, 해외 의료 지원",
+     "value": "제공",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "24시간",
+     "conditions": [
+      "특수 소재 카드(Special Plate) 본인·가족 각 1회 기본 제공"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "hana-16764",
+   "queueKey": "hana-16764",
+   "name": "Club Leaders 3 카드",
+   "cardType": "credit",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16764",
+   "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 300000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 295000
+    }
+   ],
+   "variantGroup": "Club Leaders 3 카드",
+   "docDate": "2023-05-31",
+   "minimumSpend": 500000,
+   "spendBasis": "지난달 1일~말일(승인시점) 국내 및 해외 일시불/할부 이용금액",
+   "grace": "최초카드 사용등록일부터 다음달 말일까지 실적과 관계없이 서비스 제공",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "공과금(인터넷/모바일 앱 납부 포함)",
+    "수도/전기요금",
+    "도시가스 요금",
+    "아파트 관리비",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교 납입금",
+    "대학등록금",
+    "대학원등록금",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단(하나머니 등) 충전 금액",
+    "부동산 임대료"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "국세",
+    "지방세",
+    "공과금",
+    "수도/전기요금",
+    "도시가스요금",
+    "아파트관리비",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교 납입금",
+    "대학등록금",
+    "대학원등록금",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단 충전 금액",
+    "부동산 임대료",
+    "무이자 할부 이용금액"
+   ],
+   "vouchers": [
+    {
+     "name": "Travel & Family 바우처",
+     "value": "연 1회 택1 (각 15만원)",
+     "minimumSpend": 500000,
+     "spendPeriod": "바우처 제공 기간(1차년도 발급월 포함 12개월, 이후 12개월) 국내외 일시불·할부, 가족카드 포함",
+     "spendInclusions": [
+      "가족카드 이용금액"
+     ],
+     "spendExclusions": [],
+     "conditions": [
+      "신세계면세점 선불카드 교환권 15만원(오프라인)",
+      "플래티넘 호텔 외식 통합 이용권 15만원",
+      "신세계 상품권 교환권 15만원(이마트에서 교환)",
+      "메가박스 부티크 스위트 프리미엄 영화 관람권 15만원",
+      "본인회원, 발송일부터 12개월 이용"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ],
+   "sources": [
+    {
+     "fileId": "1eGTesx1DjQxIDxucicAf7Ly3Z6o9cBhi",
+     "file": "Club_Leaders_3_카드신용카드_14465_20251224__d83b530bb115.pdf",
+     "page": null,
+     "docDate": "2023-05-31"
+    }
+   ],
+   "unverified": [
+    "후보 MP004는 Mastercard Platinum 브랜드 안내장으로 보여 14465 상품안내장 사용",
+    "docDate: 심의필 2023.05.31(준법심의 2025.12.24)",
+    "쪽 번호: PDF 텍스트에 쪽 구분 없음"
+   ],
+   "benefits": [
+    {
+     "group": "마일리지",
+     "label": "기본 적립",
+     "place": "국내외 모든 가맹점",
+     "value": "1,500원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "제한없음",
+     "conditions": [
+      "대한항공 마일리지",
+      "특별 적립과 중복 불가"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "마일리지",
+     "label": "의료",
+     "place": "국내 의료업종(병원·치과·한의원·약국·요양시설 등)",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 결제금액 100만원 한도",
+     "conditions": [
+      "특별 적립 한도 초과분은 기본 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "마일리지",
+     "label": "해외",
+     "place": "해외 모든 가맹점",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 결제금액 100만원 한도",
+     "conditions": [
+      "특별 적립 한도 초과분은 기본 적립",
+      "해외 매출은 최종 원화 청구금액 기준"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "마일리지",
+     "label": "면세/항공",
+     "place": "신세계·현대·롯데·신라면세점 국내 매장·공식몰, 대한항공·진에어 공식 홈페이지/앱·국내 오프라인",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "merchants": [
+      "신세계면세점",
+      "현대면세점",
+      "롯데면세점",
+      "신라면세점",
+      "대한항공",
+      "진에어"
+     ],
+     "spendCounted": null,
+     "limits": "월 결제금액 100만원 한도",
+     "conditions": [
+      "여행사·구매대행·온라인 쇼핑몰 경유 결제 제외",
+      "특별 적립 한도 초과분은 기본 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "Travel",
+     "label": "공항 라운지",
+     "place": "The Lounge 제휴 전 세계 공항라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 2,
+     "countScope": "연",
+     "spendCounted": null,
+     "limits": "통합 월 2회, 연 2회",
+     "conditions": [
+      "본인·가족 합산",
+      "국내외겸용카드만(국내전용 제외)",
+      "The Lounge 앱 이용권 발급"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "hana-16762",
+   "queueKey": "hana-16762",
+   "name": "Club Leaders 5 카드",
+   "cardType": "credit",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16762",
+   "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 500000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 495000
+    }
+   ],
+   "variantGroup": "Club Leaders 5 카드",
+   "docDate": "2023-05-31",
+   "minimumSpend": 500000,
+   "spendBasis": "지난달 1일~말일(승인시점) 국내 및 해외 일시불/할부 이용금액",
+   "grace": "최초카드 사용등록일부터 다음달 말일까지 실적과 관계없이 서비스 제공",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "공과금(인터넷/모바일 앱 납부 포함)",
+    "수도/전기요금",
+    "도시가스 요금",
+    "아파트 관리비",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교 납입금",
+    "대학등록금",
+    "대학원등록금",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단(하나머니 등) 충전 금액",
+    "부동산 임대료"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "국세",
+    "지방세",
+    "공과금",
+    "수도/전기요금",
+    "도시가스요금",
+    "아파트관리비",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교 납입금",
+    "대학등록금",
+    "대학원등록금",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단 충전 금액",
+    "부동산 임대료",
+    "무이자 할부 이용금액"
+   ],
+   "vouchers": [
+    {
+     "name": "Travel & Family 바우처",
+     "value": "연 1회 택1 (각 20만원)",
+     "minimumSpend": 500000,
+     "spendPeriod": "바우처 제공 기간(1차년도 발급월 포함 12개월, 이후 12개월) 국내외 일시불·할부, 가족카드 포함",
+     "spendInclusions": [
+      "가족카드 이용금액"
+     ],
+     "spendExclusions": [],
+     "conditions": [
+      "신세계면세점 선불카드 교환권 20만원(오프라인)",
+      "플래티넘 호텔 외식 통합 이용권 20만원",
+      "신세계 상품권 교환권 20만원(이마트에서 교환)",
+      "메가박스 부티크 스위트 프리미엄 영화 관람권 20만원",
+      "본인회원, 발송일부터 12개월 이용"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ],
+   "sources": [
+    {
+     "fileId": "1Hga_JnvK2XmA1U1f43HPQK3PgFRGvj4W",
+     "file": "Club_Leaders_5_카드신용카드_14423_20251224__32896d05553c.pdf",
+     "page": null,
+     "docDate": "2023-05-31"
+    }
+   ],
+   "unverified": [
+    "Golf & Culture 바우처의 실적 조건: 안내장에 언급 없음",
+    "docDate: 심의필 2023.05.31(준법심의 2025.12.24)",
+    "쪽 번호: PDF 텍스트에 쪽 구분 없음"
+   ],
+   "benefits": [
+    {
+     "group": "마일리지",
+     "label": "기본 적립",
+     "place": "국내외 모든 가맹점",
+     "value": "1,500원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "제한없음",
+     "conditions": [
+      "대한항공 마일리지",
+      "특별 적립과 중복 불가"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "마일리지",
+     "label": "의료",
+     "place": "국내 의료업종(병원·치과·한의원·약국·요양시설 등)",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 결제금액 100만원 한도",
+     "conditions": [
+      "특별 적립 한도 초과분은 기본 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "마일리지",
+     "label": "해외",
+     "place": "해외 모든 가맹점",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 결제금액 100만원 한도",
+     "conditions": [
+      "특별 적립 한도 초과분은 기본 적립",
+      "해외 매출은 최종 원화 청구금액 기준"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "마일리지",
+     "label": "면세/항공",
+     "place": "신세계·현대·롯데·신라면세점 국내 매장·공식몰, 대한항공·진에어 공식 홈페이지/앱·국내 오프라인",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "merchants": [
+      "신세계면세점",
+      "현대면세점",
+      "롯데면세점",
+      "신라면세점",
+      "대한항공",
+      "진에어"
+     ],
+     "spendCounted": null,
+     "limits": "월 결제금액 100만원 한도",
+     "conditions": [
+      "여행사·구매대행·온라인 쇼핑몰 경유 결제 제외",
+      "특별 적립 한도 초과분은 기본 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "Golf & Culture",
+     "label": "골프/공연",
+     "place": "골프장·골프연습장(오프라인), 인터파크 티켓(공식 홈페이지/앱)",
+     "value": "50,000원",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "cap": 50000,
+     "capScope": "월",
+     "minPayment": 100000,
+     "countLimit": 2,
+     "countScope": "연",
+     "spendCounted": null,
+     "limits": "건별 10만원 이상, 월 1회·연 2회",
+     "conditions": [
+      "청구할인, 본인·가족 합산"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "Travel",
+     "label": "공항 라운지",
+     "place": "The Lounge 제휴 전 세계 공항라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 6,
+     "countScope": "연",
+     "spendCounted": null,
+     "limits": "통합 월 2회, 연 6회",
+     "conditions": [
+      "본인·가족 합산",
+      "국내외겸용카드만(국내전용 제외)",
+      "The Lounge 앱 이용권 발급"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "hana-16760",
+   "queueKey": "hana-16760",
+   "name": "Club Leaders 8 카드",
+   "cardType": "credit",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16760",
+   "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 800000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 795000
+    }
+   ],
+   "variantGroup": "Club Leaders 8 카드",
+   "docDate": "2023-05-31",
+   "minimumSpend": 500000,
+   "spendBasis": "지난달 1일~말일(승인시점) 국내 및 해외 일시불/할부 이용금액",
+   "grace": "최초카드 사용등록일부터 다음달 말일까지 실적과 관계없이 서비스 제공",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "공과금(인터넷/모바일 앱 납부 포함)",
+    "수도/전기요금",
+    "도시가스 요금",
+    "아파트 관리비",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교 납입금",
+    "대학등록금",
+    "대학원등록금",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단(하나머니 등) 충전 금액",
+    "부동산 임대료"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "국세",
+    "지방세",
+    "공과금",
+    "수도/전기요금",
+    "도시가스요금",
+    "아파트관리비",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교 납입금",
+    "대학등록금",
+    "대학원등록금",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단 충전 금액",
+    "부동산 임대료",
+    "무이자 할부 이용금액"
+   ],
+   "vouchers": [
+    {
+     "name": "Travel & Family 바우처",
+     "value": "연 1회 택1 (각 30만원)",
+     "minimumSpend": 500000,
+     "spendPeriod": "바우처 제공 기간(1차년도 발급월 포함 12개월, 이후 12개월) 국내외 일시불·할부, 가족카드 포함",
+     "spendInclusions": [
+      "가족카드 이용금액"
+     ],
+     "spendExclusions": [],
+     "conditions": [
+      "신세계면세점 선불카드 교환권 30만원(오프라인)",
+      "플래티넘 호텔 외식 통합 이용권 30만원",
+      "신세계 상품권 교환권 30만원(이마트에서 교환)",
+      "메가박스 부티크 스위트 프리미엄 영화 관람권 30만원",
+      "본인회원, 발송일부터 12개월 이용"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ],
+   "sources": [
+    {
+     "fileId": "1dksQ6qWhGbjwtWb_OwIDrL61fDFPRfBl",
+     "file": "Club_Leaders_8_카드신용카드_14466_20251224__36169080820a.pdf",
+     "page": null,
+     "docDate": "2023-05-31"
+    }
+   ],
+   "unverified": [
+    "Golf & Culture 바우처의 실적 조건: 안내장에 언급 없음",
+    "docDate: 심의필 2023.05.31(준법심의 2025.12.24)",
+    "쪽 번호: PDF 텍스트에 쪽 구분 없음"
+   ],
+   "benefits": [
+    {
+     "group": "마일리지",
+     "label": "기본 적립",
+     "place": "국내외 모든 가맹점",
+     "value": "1,500원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "제한없음",
+     "conditions": [
+      "대한항공 마일리지",
+      "특별 적립과 중복 불가"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "마일리지",
+     "label": "의료",
+     "place": "국내 의료업종(병원·치과·한의원·약국·요양시설 등)",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 결제금액 100만원 한도",
+     "conditions": [
+      "특별 적립 한도 초과분은 기본 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "마일리지",
+     "label": "해외",
+     "place": "해외 모든 가맹점",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 결제금액 100만원 한도",
+     "conditions": [
+      "특별 적립 한도 초과분은 기본 적립",
+      "해외 매출은 최종 원화 청구금액 기준"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "마일리지",
+     "label": "면세/항공",
+     "place": "신세계·현대·롯데·신라면세점 국내 매장·공식몰, 대한항공·진에어 공식 홈페이지/앱·국내 오프라인",
+     "value": "1,500원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "merchants": [
+      "신세계면세점",
+      "현대면세점",
+      "롯데면세점",
+      "신라면세점",
+      "대한항공",
+      "진에어"
+     ],
+     "spendCounted": null,
+     "limits": "월 결제금액 100만원 한도",
+     "conditions": [
+      "여행사·구매대행·온라인 쇼핑몰 경유 결제 제외",
+      "특별 적립 한도 초과분은 기본 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "Golf & Culture",
+     "label": "골프/공연",
+     "place": "골프장·골프연습장(오프라인), 인터파크 티켓(공식 홈페이지/앱)",
+     "value": "50,000원",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "cap": 50000,
+     "capScope": "월",
+     "minPayment": 100000,
+     "countLimit": 4,
+     "countScope": "연",
+     "spendCounted": null,
+     "limits": "건별 10만원 이상, 월 1회·연 4회",
+     "conditions": [
+      "청구할인, 본인·가족 합산"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "Travel",
+     "label": "공항 라운지",
+     "place": "The Lounge 제휴 전 세계 공항라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 6,
+     "countScope": "연",
+     "spendCounted": null,
+     "limits": "통합 월 2회, 연 6회",
+     "conditions": [
+      "본인·가족 합산",
+      "국내외겸용카드만(국내전용 제외)",
+      "The Lounge 앱 이용권 발급"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "hana-17767",
+   "queueKey": "hana-17767",
+   "name": "JADE First",
+   "cardType": "credit",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17767",
+   "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 600000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 595000
+    }
+   ],
+   "variantGroup": "JADE First",
+   "docDate": "2024-06-10",
+   "minimumSpend": 500000,
+   "spendBasis": "국내외 일시불·할부 이용금액(지난달 1일~말일), 본인·가족 합산",
+   "grace": "최초 카드 사용 등록 후 다음 달 말일까지 지난달 실적 미달이어도 제공(특별적립·주유/EV·무료주차·라운지)",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "수도/전기요금",
+    "그 외 공과금(우편요금, 과태료, 범칙금, 벌금, 공공기관 부담금)",
+    "도시가스 요금",
+    "아파트관리비",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교납입금",
+    "대학등록금",
+    "대학원등록금",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단(하나머니 등) 충전 금액",
+    "부동산임대료"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "국세",
+    "지방세",
+    "수도/전기요금",
+    "그 외 공과금",
+    "도시가스 요금",
+    "아파트관리비",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교납입금",
+    "대학등록금",
+    "대학원등록금",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단 충전 금액",
+    "부동산 임대료",
+    "무이자 할부 이용금액"
+   ],
+   "vouchers": [
+    {
+     "name": "PREMIUM VOUCHER",
+     "value": "해외/항공/면세/여행 30만원 청구할인",
+     "minimumSpend": 12000000,
+     "spendPeriod": "1차년도 카드 발급 후 100만원 이상, 2차년도 이후 바우처 제공 기간 직전 1년간 1,200만원 이상",
+     "spendInclusions": [],
+     "spendExclusions": [],
+     "conditions": [
+      "해외·항공·면세·여행(하나투어·아고다·익스피디아·호텔스닷컴) 100% 청구할인, 누적 30만원",
+      "본인회원만",
+      "1차년도 조건은 발급 후 100만원 이상"
+     ],
+     "source": {
+      "page": 2
+     }
+    },
+    {
+     "name": "DINING VOUCHER",
+     "value": "특급호텔 레스토랑 20만원 현장 할인 (연 1회)",
+     "minimumSpend": 12000000,
+     "spendPeriod": "1차년도 카드 발급 후 100만원 이상, 2차년도 이후 직전 1년간 1,200만원 이상",
+     "spendInclusions": [],
+     "spendExclusions": [],
+     "conditions": [
+      "제휴 호텔 다이닝에서 20만원 이상 결제 시 20만원 현장 할인",
+      "본인회원만"
+     ],
+     "source": {
+      "page": 3
+     }
+    },
+    {
+     "name": "BONUS VOUCHER",
+     "value": "골프/프리미엄 아울렛 50% 청구할인 (한도 10만~20만원)",
+     "minimumSpend": 24000000,
+     "spendPeriod": "매년 카드 발급 월 포함 12개월 누적 이용금액",
+     "spendInclusions": [],
+     "spendExclusions": [
+      "승인취소·매입취소 건"
+     ],
+     "conditions": [
+      "2,400만원 이상 할인 한도 10만원, 3,600만원 이상 10만원 추가",
+      "골프장·골프연습장(스크린 포함) 오프라인, 카카오골프 공식 홈페이지/앱",
+      "롯데·신세계사이먼·현대 프리미엄 아울렛 오프라인"
+     ],
+     "source": {
+      "page": 4
+     }
+    }
+   ],
+   "sources": [
+    {
+     "fileId": "12ane7a2p6TPkL3C0Q-IkxGlKBg5QT2K2",
+     "file": "JADE_First_신용카드_14998_20250703__8fa233e54c19.pdf",
+     "page": null,
+     "docDate": "2024-06-10"
+    }
+   ],
+   "unverified": [
+    "특별적립(월 10만)·주유/EV(월 2만) 한도는 2단 배치 텍스트를 표 행 기준으로 짝지음",
+    "쪽 번호: 안내장 인쇄 쪽 기준(텍스트 순서로 추정)"
+   ],
+   "benefits": [
+    {
+     "group": "REWARD",
+     "label": "기본 적립",
+     "place": "국내 가맹점",
+     "value": "1.0~1.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": [
+      {
+       "spend": 2000000,
+       "cap": 100000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "200만원 이상 1.5% 월 10만, 미만 1.0% 무제한",
+     "conditions": [
+      "하나머니 적립(1하나머니=1원)",
+      "월 적립 한도 소진 후 추가 매출은 1.0%",
+      "매출 건당 적립금액 큰 서비스 1개만"
+     ],
+     "source": {
+      "page": 6
+     }
+    },
+    {
+     "group": "REWARD",
+     "label": "특별 적립",
+     "place": "해외 가맹점, 항공(대한항공·아시아나·진에어·에어부산·에어서울·제주항공·티웨이), 면세(신라·롯데·신세계·현대), 여행(하나투어·아고다·익스피디아·호텔스닷컴)",
+     "value": "3.0%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 100000,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 통합 10만 하나머니",
+     "conditions": [
+      "항공·면세: 공식 홈페이지/앱·오프라인, 여행사·구매대행·오픈마켓 제외",
+      "여행: 공식 홈페이지/앱(하나투어는 오프라인 포함)"
+     ],
+     "source": {
+      "page": 7
+     }
+    },
+    {
+     "group": "DRIVING",
+     "label": "주유(LPG 포함)",
+     "place": "SK에너지, GS칼텍스, S-Oil, HD현대오일뱅크, 알뜰주유소",
+     "value": "리터당 200하나머니",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "주유/EV 통합",
+     "sharedCap": 20000,
+     "merchants": [
+      "SK에너지",
+      "GS칼텍스",
+      "S-Oil",
+      "HD현대오일뱅크",
+      "알뜰주유소"
+     ],
+     "spendCounted": null,
+     "limits": "주유/EV 월 통합 2만 하나머니",
+     "conditions": [
+      "SK에너지 고시 휘발유가 기준 리터 환산"
+     ],
+     "source": {
+      "page": 7
+     }
+    },
+    {
+     "group": "DRIVING",
+     "label": "EV충전",
+     "place": "EV(전기차) 충전소",
+     "value": "50%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "주유/EV 통합",
+     "sharedCap": 20000,
+     "spendCounted": null,
+     "limits": "주유/EV 월 통합 2만 하나머니",
+     "conditions": [
+      "충전 멤버십 결제카드 등록 또는 현장 결제",
+      "관리비 등에 포함된 충전요금 제외"
+     ],
+     "source": {
+      "page": 7
+     }
+    },
+    {
+     "group": "DRIVING",
+     "label": "무료 주차",
+     "place": "하나카드 제휴 주차장",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 2,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "본인/가족 통합 월 2회",
+     "conditions": [
+      "1일 기준, 실물 카드로 정산"
+     ],
+     "source": {
+      "page": 8
+     }
+    },
+    {
+     "group": "AIRPORT",
+     "label": "공항 라운지",
+     "place": "THE LOUNGE 제휴 전세계 공항 라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 1000000,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 8,
+     "countScope": "연",
+     "spendCounted": null,
+     "limits": "본인/가족/동반자 통합 연 8회, 일 3회",
+     "conditions": [
+      "1차년도: 지난달 100만원 이상(최초 등록 후 다음달 말일까지 미달도 제공)",
+      "2차년도 이후: 서비스 제공 기간 직전 1년간 1,200만원 이상",
+      "국내외겸용카드만"
+     ],
+     "source": {
+      "page": 5
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "hana-17768",
+   "queueKey": "hana-17768",
+   "name": "JADE First Centum",
+   "cardType": "credit",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17768",
+   "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 1000000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 995000
+    }
+   ],
+   "variantGroup": "JADE First Centum",
+   "docDate": "2024-06-10",
+   "minimumSpend": 500000,
+   "spendBasis": "국내외 일시불·할부 이용금액(지난달 1일~말일), 본인·가족 합산",
+   "grace": "최초 카드 사용 등록 후 다음 달 말일까지 지난달 실적 미달이어도 제공(특별적립·주유/EV·무료주차·라운지)",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "수도/전기요금",
+    "그 외 공과금(우편요금, 과태료, 범칙금, 벌금, 공공기관 부담금)",
+    "도시가스 요금",
+    "아파트관리비",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교납입금",
+    "대학등록금",
+    "대학원등록금",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단(하나머니 등) 충전 금액",
+    "부동산임대료"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "국세",
+    "지방세",
+    "수도/전기요금",
+    "그 외 공과금",
+    "도시가스 요금",
+    "아파트관리비",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교납입금",
+    "대학등록금",
+    "대학원등록금",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단 충전 금액",
+    "부동산 임대료",
+    "무이자 할부 이용금액"
+   ],
+   "vouchers": [
+    {
+     "name": "PREMIUM VOUCHER",
+     "value": "택1: 특급호텔 1박 패키지 또는 TRAVEL 60만원 청구할인",
+     "minimumSpend": 24000000,
+     "spendPeriod": "1차년도 카드 발급 후 200만원 이상, 2차년도 이후 바우처 제공 기간 직전 1년간 2,400만원 이상",
+     "spendInclusions": [],
+     "spendExclusions": [],
+     "conditions": [
+      "연 1회, 본인회원만",
+      "TRAVEL: 해외·항공·면세·여행(하나투어·아고다·익스피디아·호텔스닷컴) 100% 청구할인, 누적 60만원",
+      "HOTEL: JADE 컨시어지 사전 예약, 노쇼 시 사용 처리",
+      "1차년도 조건은 발급 후 200만원 이상"
+     ],
+     "source": {
+      "page": 2
+     }
+    },
+    {
+     "name": "DINING VOUCHER",
+     "value": "특급호텔 레스토랑 20만원 현장 할인 (연 1회)",
+     "minimumSpend": 24000000,
+     "spendPeriod": "1차년도 카드 발급 후 200만원 이상, 2차년도 이후 직전 1년간 2,400만원 이상",
+     "spendInclusions": [],
+     "spendExclusions": [],
+     "conditions": [
+      "제휴 호텔 다이닝에서 20만원 이상 결제 시 20만원 현장 할인",
+      "본인회원만"
+     ],
+     "source": {
+      "page": 3
+     }
+    },
+    {
+     "name": "BONUS VOUCHER",
+     "value": "골프/프리미엄 아울렛 50% 청구할인 (한도 10만~20만원)",
+     "minimumSpend": 36000000,
+     "spendPeriod": "매년 카드 발급 월 포함 12개월 누적 이용금액",
+     "spendInclusions": [],
+     "spendExclusions": [
+      "승인취소·매입취소 건"
+     ],
+     "conditions": [
+      "3,600만원 이상 할인 한도 10만원, 4,800만원 이상 10만원 추가",
+      "골프장·골프연습장(스크린 포함) 오프라인, 카카오골프 공식 홈페이지/앱",
+      "롯데·신세계사이먼·현대 프리미엄 아울렛 오프라인",
+      "실적 달성 다음달부터 다음 해 실적 기간 말일까지"
+     ],
+     "source": {
+      "page": 4
+     }
+    }
+   ],
+   "sources": [
+    {
+     "fileId": "1iIZPaQY-d_2ekJEdvB8P0Ta7bhbZxViE",
+     "file": "JADE_First_Centum신용카드_14999_20250703__9baebca80302.pdf",
+     "page": null,
+     "docDate": "2024-06-10"
+    }
+   ],
+   "unverified": [
+    "특별적립(월 20만)·주유/EV(월 3만) 한도는 2단 배치 텍스트를 표 행 기준으로 짝지음",
+    "쪽 번호: 안내장 인쇄 쪽 기준(텍스트 순서로 추정)"
+   ],
+   "benefits": [
+    {
+     "group": "REWARD",
+     "label": "기본 적립",
+     "place": "국내 가맹점",
+     "value": "1.0~1.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": [
+      {
+       "spend": 2000000,
+       "cap": 100000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "200만원 이상 1.5% 월 10만, 미만 1.0% 무제한",
+     "conditions": [
+      "하나머니 적립(1하나머니=1원)",
+      "월 적립 한도 소진 후 추가 매출은 1.0%",
+      "매출 건당 적립금액 큰 서비스 1개만"
+     ],
+     "source": {
+      "page": 6
+     }
+    },
+    {
+     "group": "REWARD",
+     "label": "특별 적립",
+     "place": "해외 가맹점, 항공(대한항공·아시아나·진에어·에어부산·에어서울·제주항공·티웨이), 면세(신라·롯데·신세계·현대), 여행(하나투어·아고다·익스피디아·호텔스닷컴)",
+     "value": "3.0%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 200000,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 통합 20만 하나머니",
+     "conditions": [
+      "항공·면세: 공식 홈페이지/앱·오프라인, 여행사·구매대행·오픈마켓 제외",
+      "여행: 공식 홈페이지/앱(하나투어는 오프라인 포함)"
+     ],
+     "source": {
+      "page": 7
+     }
+    },
+    {
+     "group": "DRIVING",
+     "label": "주유(LPG 포함)",
+     "place": "SK에너지, GS칼텍스, S-Oil, HD현대오일뱅크, 알뜰주유소",
+     "value": "리터당 200하나머니",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "주유/EV 통합",
+     "sharedCap": 30000,
+     "merchants": [
+      "SK에너지",
+      "GS칼텍스",
+      "S-Oil",
+      "HD현대오일뱅크",
+      "알뜰주유소"
+     ],
+     "spendCounted": null,
+     "limits": "주유/EV 월 통합 3만 하나머니",
+     "conditions": [
+      "SK에너지 고시 휘발유가 기준 리터 환산"
+     ],
+     "source": {
+      "page": 7
+     }
+    },
+    {
+     "group": "DRIVING",
+     "label": "EV충전",
+     "place": "EV(전기차) 충전소",
+     "value": "50%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "주유/EV 통합",
+     "sharedCap": 30000,
+     "spendCounted": null,
+     "limits": "주유/EV 월 통합 3만 하나머니",
+     "conditions": [
+      "충전 멤버십 결제카드 등록 또는 현장 결제",
+      "관리비 등에 포함된 충전요금 제외"
+     ],
+     "source": {
+      "page": 7
+     }
+    },
+    {
+     "group": "DRIVING",
+     "label": "무료 주차",
+     "place": "하나카드 제휴 주차장",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 2,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "본인/가족 통합 월 2회",
+     "conditions": [
+      "1일 기준, 실물 카드로 정산"
+     ],
+     "source": {
+      "page": 8
+     }
+    },
+    {
+     "group": "AIRPORT",
+     "label": "공항 라운지",
+     "place": "THE LOUNGE 제휴 전세계 공항 라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 2000000,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 10,
+     "countScope": "연",
+     "spendCounted": null,
+     "limits": "본인/가족/동반자 통합 연 10회, 일 3회",
+     "conditions": [
+      "1차년도: 지난달 200만원 이상(최초 등록 후 다음달 말일까지 미달도 제공)",
+      "2차년도 이후: 서비스 제공 기간 직전 1년간 2,400만원 이상",
+      "국내외겸용카드만"
+     ],
+     "source": {
+      "page": 5
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "hana-17766",
+   "queueKey": "hana-17766",
+   "name": "JADE Prime",
+   "cardType": "credit",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=17766",
+   "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 300000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 295000
+    }
+   ],
+   "variantGroup": "JADE Prime",
+   "docDate": "2024-06-10",
+   "minimumSpend": 500000,
+   "spendBasis": "국내외 일시불·할부 이용금액(지난달 1일~말일), 본인·가족 합산",
+   "grace": "최초 카드 사용 등록 후 다음 달 말일까지 지난달 실적 미달이어도 제공(특별·주유/EV·택시·디지털 적립, 라운지)",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "수도/전기요금",
+    "그 외 공과금(우편요금, 과태료, 범칙금, 벌금, 공공기관 부담금)",
+    "도시가스 요금",
+    "아파트관리비",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교납입금",
+    "대학등록금",
+    "대학원등록금",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단(하나머니 등) 충전 금액",
+    "부동산임대료"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "국세",
+    "지방세",
+    "수도/전기요금",
+    "그 외 공과금",
+    "도시가스 요금",
+    "아파트관리비",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교납입금",
+    "대학등록금",
+    "대학원등록금",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단 충전 금액",
+    "부동산 임대료",
+    "무이자 할부 이용금액"
+   ],
+   "vouchers": [
+    {
+     "name": "PREMIUM VOUCHER",
+     "value": "택1: 신세계상품권 20만/TRAVEL 20만/호텔 다이닝 20만/18만 하나머니",
+     "minimumSpend": 12000000,
+     "spendPeriod": "1차년도 카드 발급 후 100만원 이상, 2차년도 이후 바우처 제공 기간 직전 1년간 1,200만원 이상",
+     "spendInclusions": [],
+     "spendExclusions": [],
+     "conditions": [
+      "SHOPPING: 신세계 상품권 20만원 모바일 교환권(이마트에서 교환)",
+      "TRAVEL: 해외·항공·면세·여행 100% 청구할인 누적 20만원",
+      "HOTEL: 제휴 호텔 다이닝 20만원 이상 결제 시 20만원 현장 할인",
+      "FINANCE: 18만 하나머니 적립",
+      "연 1회, 본인회원만, 1차년도 조건은 발급 후 100만원 이상"
+     ],
+     "source": {
+      "page": 2
+     }
+    },
+    {
+     "name": "BONUS VOUCHER",
+     "value": "10만 하나머니 적립 (연 1회)",
+     "minimumSpend": 24000000,
+     "spendPeriod": "매년 카드 발급 월 포함 12개월 누적 이용금액",
+     "spendInclusions": [],
+     "spendExclusions": [
+      "승인취소·매입취소 건"
+     ],
+     "conditions": [
+      "실적 달성 다음 다음달 10영업일 이내 적립",
+      "제공 시점에 정상 카드 소지 본인회원"
+     ],
+     "source": {
+      "page": 3
+     }
+    }
+   ],
+   "sources": [
+    {
+     "fileId": "1QIg5R6xi7D08yqVmnW5-ikg4Ms_QvEwF",
+     "file": "JADE_Prime_골드클럽멤버스신용카드_14997_20250703__6d419a782a23.pdf",
+     "page": null,
+     "docDate": "2024-06-10"
+    }
+   ],
+   "unverified": [
+    "JADE Prime 골드클럽멤버스: 파일명만 골드클럽멤버스이고 본문은 JADE Prime 기준, 별도 혜택 차이 언급 없음",
+    "쪽 번호: 안내장 인쇄 쪽 기준(텍스트 순서로 추정)"
+   ],
+   "benefits": [
+    {
+     "group": "REWARD",
+     "label": "기본 적립",
+     "place": "국내 가맹점",
+     "value": "1.0~1.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": [
+      {
+       "spend": 2000000,
+       "cap": 100000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "200만원 이상 1.5% 월 10만, 미만 1.0% 무제한",
+     "conditions": [
+      "하나머니 적립(1하나머니=1원)",
+      "월 적립 한도 소진 후 추가 매출은 1.0%",
+      "매출 건당 적립금액 큰 서비스 1개만"
+     ],
+     "source": {
+      "page": 6
+     }
+    },
+    {
+     "group": "REWARD",
+     "label": "특별 적립",
+     "place": "해외 가맹점, 항공(대한항공·아시아나·진에어·에어부산·에어서울·제주항공·티웨이), 면세(신라·롯데·신세계·현대), 여행(하나투어·아고다·익스피디아·호텔스닷컴)",
+     "value": "3.0%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 50000,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 통합 5만 하나머니",
+     "conditions": [
+      "항공·면세: 공식 홈페이지/앱·오프라인, 여행사·구매대행·오픈마켓 제외",
+      "여행: 공식 홈페이지/앱(하나투어는 오프라인 포함)"
+     ],
+     "source": {
+      "page": 7
+     }
+    },
+    {
+     "group": "DRIVING",
+     "label": "주유(LPG 포함)",
+     "place": "SK에너지, GS칼텍스, S-Oil, HD현대오일뱅크, 알뜰주유소",
+     "value": "리터당 150하나머니",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "주유/EV 통합",
+     "sharedCap": 10000,
+     "merchants": [
+      "SK에너지",
+      "GS칼텍스",
+      "S-Oil",
+      "HD현대오일뱅크",
+      "알뜰주유소"
+     ],
+     "spendCounted": null,
+     "limits": "주유/EV 월 통합 1만 하나머니",
+     "conditions": [
+      "SK에너지 고시 휘발유가 기준 리터 환산"
+     ],
+     "source": {
+      "page": 8
+     }
+    },
+    {
+     "group": "DRIVING",
+     "label": "EV충전",
+     "place": "EV(전기차) 충전소",
+     "value": "30%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "주유/EV 통합",
+     "sharedCap": 10000,
+     "spendCounted": null,
+     "limits": "주유/EV 월 통합 1만 하나머니",
+     "conditions": [
+      "충전 멤버십 결제카드 등록 또는 현장 결제",
+      "관리비 등에 포함된 충전요금 제외"
+     ],
+     "source": {
+      "page": 8
+     }
+    },
+    {
+     "group": "AIRPORT",
+     "label": "공항 라운지",
+     "place": "THE LOUNGE 제휴 전세계 공항 라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 1000000,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 6,
+     "countScope": "연",
+     "spendCounted": null,
+     "limits": "본인/가족/동반자 통합 연 6회, 일 3회",
+     "conditions": [
+      "1차년도: 지난달 100만원 이상(최초 등록 후 다음달 말일까지 미달도 제공)",
+      "2차년도 이후: 서비스 제공 기간 직전 1년간 1,200만원 이상",
+      "국내외겸용카드만"
+     ],
+     "source": {
+      "page": 4
+     }
+    },
+    {
+     "group": "REWARD",
+     "label": "택시",
+     "place": "택시업종, 카카오T, UT(공식 앱/홈페이지 택시 결제)",
+     "value": "50%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 5000,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 5천 하나머니",
+     "conditions": [
+      "대리운전·퀵·주차·기차 등 택시 외 결제 제외"
+     ],
+     "source": {
+      "page": 9
+     }
+    },
+    {
+     "group": "REWARD",
+     "label": "디지털 컨텐츠",
+     "place": "넷플릭스, 디즈니플러스, 유튜브 프리미엄, Wavve, 티빙, 멜론, 지니, FLO, 스포티파이 자동납부",
+     "value": "50%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월",
+     "merchants": [
+      "넷플릭스",
+      "디즈니플러스",
+      "유튜브 프리미엄",
+      "Wavve",
+      "티빙",
+      "멜론",
+      "지니",
+      "FLO",
+      "스포티파이"
+     ],
+     "spendCounted": null,
+     "limits": "월 1만 하나머니",
+     "conditions": [
+      "자동납부 결제만, 인앱결제·간편결제·충전 제외"
+     ],
+     "source": {
+      "page": 10
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "hana-19217",
+   "queueKey": "hana-19217",
+   "name": "JADE Prime 골드클럽멤버스",
+   "cardType": "credit",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=19217",
+   "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
+   "brands": [
+    "Visa",
+    "국내전용"
+   ],
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 300000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 295000
+    }
+   ],
+   "variantGroup": "JADE Prime",
+   "docDate": "2024-06-10",
+   "minimumSpend": 500000,
+   "spendBasis": "국내외 일시불·할부 이용금액(지난달 1일~말일), 본인·가족 합산",
+   "grace": "최초 카드 사용 등록 후 다음 달 말일까지 지난달 실적 미달이어도 제공(특별·주유/EV·택시·디지털 적립, 라운지)",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "수도/전기요금",
+    "그 외 공과금(우편요금, 과태료, 범칙금, 벌금, 공공기관 부담금)",
+    "도시가스 요금",
+    "아파트관리비",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교납입금",
+    "대학등록금",
+    "대학원등록금",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단(하나머니 등) 충전 금액",
+    "부동산임대료"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "국세",
+    "지방세",
+    "수도/전기요금",
+    "그 외 공과금",
+    "도시가스 요금",
+    "아파트관리비",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교납입금",
+    "대학등록금",
+    "대학원등록금",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단 충전 금액",
+    "부동산 임대료",
+    "무이자 할부 이용금액"
+   ],
+   "vouchers": [
+    {
+     "name": "PREMIUM VOUCHER",
+     "value": "택1: 신세계상품권 20만/TRAVEL 20만/호텔 다이닝 20만/18만 하나머니",
+     "minimumSpend": 12000000,
+     "spendPeriod": "1차년도 카드 발급 후 100만원 이상, 2차년도 이후 바우처 제공 기간 직전 1년간 1,200만원 이상",
+     "spendInclusions": [],
+     "spendExclusions": [],
+     "conditions": [
+      "SHOPPING: 신세계 상품권 20만원 모바일 교환권(이마트에서 교환)",
+      "TRAVEL: 해외·항공·면세·여행 100% 청구할인 누적 20만원",
+      "HOTEL: 제휴 호텔 다이닝 20만원 이상 결제 시 20만원 현장 할인",
+      "FINANCE: 18만 하나머니 적립",
+      "연 1회, 본인회원만, 1차년도 조건은 발급 후 100만원 이상"
+     ],
+     "source": {
+      "page": 2
+     }
+    },
+    {
+     "name": "BONUS VOUCHER",
+     "value": "10만 하나머니 적립 (연 1회)",
+     "minimumSpend": 24000000,
+     "spendPeriod": "매년 카드 발급 월 포함 12개월 누적 이용금액",
+     "spendInclusions": [],
+     "spendExclusions": [
+      "승인취소·매입취소 건"
+     ],
+     "conditions": [
+      "실적 달성 다음 다음달 10영업일 이내 적립",
+      "제공 시점에 정상 카드 소지 본인회원"
+     ],
+     "source": {
+      "page": 3
+     }
+    }
+   ],
+   "sources": [
+    {
+     "fileId": "1QIg5R6xi7D08yqVmnW5-ikg4Ms_QvEwF",
+     "file": "JADE_Prime_골드클럽멤버스신용카드_14997_20250703__6d419a782a23.pdf",
+     "page": null,
+     "docDate": "2024-06-10"
+    }
+   ],
+   "unverified": [
+    "JADE Prime 골드클럽멤버스: 파일명만 골드클럽멤버스이고 본문은 JADE Prime 기준, 별도 혜택 차이 언급 없음",
+    "쪽 번호: 안내장 인쇄 쪽 기준(텍스트 순서로 추정)"
+   ],
+   "benefits": [
+    {
+     "group": "REWARD",
+     "label": "기본 적립",
+     "place": "국내 가맹점",
+     "value": "1.0~1.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": [
+      {
+       "spend": 2000000,
+       "cap": 100000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "200만원 이상 1.5% 월 10만, 미만 1.0% 무제한",
+     "conditions": [
+      "하나머니 적립(1하나머니=1원)",
+      "월 적립 한도 소진 후 추가 매출은 1.0%",
+      "매출 건당 적립금액 큰 서비스 1개만"
+     ],
+     "source": {
+      "page": 6
+     }
+    },
+    {
+     "group": "REWARD",
+     "label": "특별 적립",
+     "place": "해외 가맹점, 항공(대한항공·아시아나·진에어·에어부산·에어서울·제주항공·티웨이), 면세(신라·롯데·신세계·현대), 여행(하나투어·아고다·익스피디아·호텔스닷컴)",
+     "value": "3.0%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 50000,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 통합 5만 하나머니",
+     "conditions": [
+      "항공·면세: 공식 홈페이지/앱·오프라인, 여행사·구매대행·오픈마켓 제외",
+      "여행: 공식 홈페이지/앱(하나투어는 오프라인 포함)"
+     ],
+     "source": {
+      "page": 7
+     }
+    },
+    {
+     "group": "DRIVING",
+     "label": "주유(LPG 포함)",
+     "place": "SK에너지, GS칼텍스, S-Oil, HD현대오일뱅크, 알뜰주유소",
+     "value": "리터당 150하나머니",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "주유/EV 통합",
+     "sharedCap": 10000,
+     "merchants": [
+      "SK에너지",
+      "GS칼텍스",
+      "S-Oil",
+      "HD현대오일뱅크",
+      "알뜰주유소"
+     ],
+     "spendCounted": null,
+     "limits": "주유/EV 월 통합 1만 하나머니",
+     "conditions": [
+      "SK에너지 고시 휘발유가 기준 리터 환산"
+     ],
+     "source": {
+      "page": 8
+     }
+    },
+    {
+     "group": "DRIVING",
+     "label": "EV충전",
+     "place": "EV(전기차) 충전소",
+     "value": "30%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "주유/EV 통합",
+     "sharedCap": 10000,
+     "spendCounted": null,
+     "limits": "주유/EV 월 통합 1만 하나머니",
+     "conditions": [
+      "충전 멤버십 결제카드 등록 또는 현장 결제",
+      "관리비 등에 포함된 충전요금 제외"
+     ],
+     "source": {
+      "page": 8
+     }
+    },
+    {
+     "group": "AIRPORT",
+     "label": "공항 라운지",
+     "place": "THE LOUNGE 제휴 전세계 공항 라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 1000000,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 6,
+     "countScope": "연",
+     "spendCounted": null,
+     "limits": "본인/가족/동반자 통합 연 6회, 일 3회",
+     "conditions": [
+      "1차년도: 지난달 100만원 이상(최초 등록 후 다음달 말일까지 미달도 제공)",
+      "2차년도 이후: 서비스 제공 기간 직전 1년간 1,200만원 이상",
+      "국내외겸용카드만"
+     ],
+     "source": {
+      "page": 4
+     }
+    },
+    {
+     "group": "REWARD",
+     "label": "택시",
+     "place": "택시업종, 카카오T, UT(공식 앱/홈페이지 택시 결제)",
+     "value": "50%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 5000,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 5천 하나머니",
+     "conditions": [
+      "대리운전·퀵·주차·기차 등 택시 외 결제 제외"
+     ],
+     "source": {
+      "page": 9
+     }
+    },
+    {
+     "group": "REWARD",
+     "label": "디지털 컨텐츠",
+     "place": "넷플릭스, 디즈니플러스, 유튜브 프리미엄, Wavve, 티빙, 멜론, 지니, FLO, 스포티파이 자동납부",
+     "value": "50%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 10000,
+     "capScope": "월",
+     "merchants": [
+      "넷플릭스",
+      "디즈니플러스",
+      "유튜브 프리미엄",
+      "Wavve",
+      "티빙",
+      "멜론",
+      "지니",
+      "FLO",
+      "스포티파이"
+     ],
+     "spendCounted": null,
+     "limits": "월 1만 하나머니",
+     "conditions": [
+      "자동납부 결제만, 인앱결제·간편결제·충전 제외"
+     ],
+     "source": {
+      "page": 10
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "hana-8321",
+   "queueKey": "hana-8321",
+   "name": "Mile 1.6 대한항공",
+   "cardType": "credit",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=8321",
+   "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
+   "brands": [
+    "American Express"
+   ],
+   "annualFee": [
+    {
+     "brand": "American Express",
+     "amount": 45000
+    }
+   ],
+   "variantGroup": "Mile 1.6 대한항공",
+   "docDate": "2025-12-24",
+   "minimumSpend": 500000,
+   "spendBasis": "지난달 1일~말일 국내외 일시불/할부 이용금액, 본인·가족카드 합산",
+   "grace": "최초 카드 사용등록일부터 다음달 말일까지 지난달 실적과 관계없이 청구할인 제공",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단(하나머니 등) 충전",
+    "국세",
+    "지방세",
+    "공과금",
+    "수도/전기 요금",
+    "도시가스",
+    "아파트관리비",
+    "초·중·고 학교 납입금·대학등록금",
+    "인터넷/모바일앱 공과금 납부",
+    "국민연금, 고용·산재·건강보험료"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "무이자할부 및 부분무이자할부 이용금액",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단(하나머니 등) 충전",
+    "국세",
+    "지방세",
+    "공과금",
+    "수도/전기 요금",
+    "도시가스",
+    "아파트관리비",
+    "초·중·고 학교 납입금·대학등록금",
+    "인터넷/모바일앱 공과금 납부",
+    "국민연금, 고용·산재·건강보험료",
+    "청구할인 적용 받은 매출금액 전체"
+   ],
+   "sources": [
+    {
+     "fileId": "1IGssEOcBCUO0nEyUMh_YRvtefwc-yZAd",
+     "file": "Mile_16_대한항공신용카드_11662_20251224__1b42cee72b00.pdf",
+     "page": null,
+     "docDate": "2025-12-24"
+    }
+   ],
+   "unverified": [
+    "docDate: 여신금융협회 심의필 표기 없어 준법심의 날짜(2025.12.24) 사용",
+    "쪽 번호: 텍스트에 쪽 구분 없어 null",
+    "가족카드 연회비 1만원은 annualFee에 넣지 않음",
+    "HANA Mile 전환율: 대한항공 등 항공사 1마일, Hilton 2.0, 하나머니 10으로 표가 흩어져 있어 혜택에 미기재"
+   ],
+   "benefits": [
+    {
+     "group": "HANA Mile 적립",
+     "label": "국내 적립",
+     "place": "국내 가맹점",
+     "value": "1,500원당 1.6 Mile",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "적립한도 없음",
+     "conditions": [
+      "건별 일시불/할부 이용금액 1,500원 미만 절사",
+      "1 HANA Mile = 11원 결제대금 차감 가능",
+      "HANA Mile 유효기간 5년"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "HANA Mile 적립",
+     "label": "해외 적립",
+     "place": "해외 가맹점",
+     "value": "1,500원당 1.8 Mile",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": 1000,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 1천 HANA Mile까지",
+     "conditions": [
+      "한도 초과 시 국내 적립률 적용",
+      "해외현금서비스·현금인출 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "청구할인",
+     "label": "스타벅스",
+     "place": "국내 스타벅스 매장",
+     "value": "4,000원",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 12,
+     "countScope": "연",
+     "merchants": [
+      "스타벅스"
+     ],
+     "spendCounted": null,
+     "limits": "월 1회, 연 12회",
+     "conditions": [
+      "브런치 판매시간(매장 open~PM 3시) 커피 구매 시",
+      "상품권 구매·충전, 백화점/마트 입점 점포 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "청구할인",
+     "label": "영화",
+     "place": "CGV, 롯데시네마 현장 및 홈페이지",
+     "value": "4,000원",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "minPayment": 10000,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 12,
+     "countScope": "연",
+     "merchants": [
+      "CGV",
+      "롯데시네마"
+     ],
+     "spendCounted": null,
+     "limits": "월 1회, 연 12회",
+     "conditions": [
+      "영화관람권 구매 및 이용 건당 1만원 이상"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "hana-13913",
+   "queueKey": "hana-13913",
+   "name": "하나 스카이패스 아멕스 플래티늄 카드",
+   "cardType": "credit",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=13913",
+   "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
+   "brands": [
+    "American Express"
+   ],
+   "annualFee": [
+    {
+     "brand": "American Express",
+     "amount": 45000
+    }
+   ],
+   "variantGroup": "하나 스카이패스 아멕스 플래티늄 카드",
+   "docDate": "2026-02-09",
+   "minimumSpend": 500000,
+   "spendBasis": "지난달 1일~말일(승인시점 기준) 국내 및 해외 일시불/할부 이용금액",
+   "grace": "특별적립은 최초카드 사용등록일부터 다음달 말일까지 실적 무관 제공(공항서비스는 없음)",
+   "spendInclusions": [
+    "할부 이용 전체 금액(할부 이용한 달)",
+    "후불교통요금 등 무승인거래(매출 접수월)"
+   ],
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "공과금(인터넷/모바일 앱 납부 포함)",
+    "수도/전기요금",
+    "도시가스요금",
+    "아파트관리비",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교 납입금",
+    "대학등록금",
+    "대학원등록금",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단(하나머니 등) 충전",
+    "부동산 임대료",
+    "무이자 할부 이용금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "국세",
+    "지방세",
+    "공과금(인터넷/모바일 앱 납부 포함)",
+    "수도/전기요금",
+    "도시가스요금",
+    "아파트관리비",
+    "국민연금/고용보험료/산재보험료/건강보험료",
+    "스쿨뱅킹",
+    "초·중·고 학교 납입금",
+    "대학등록금",
+    "대학원등록금",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단(하나머니 등) 충전",
+    "부동산 임대료",
+    "무이자 할부 이용금액"
+   ],
+   "sources": [
+    {
+     "fileId": "1d6Wm47KVpHuUH8KpYphP1ourSWPORigi",
+     "file": "하나_스카이패스_아멕스_플래티늄_카드신용카드_13351_20260115__b3c995a78f2d.pdf",
+     "page": null,
+     "docDate": "2026-02-09"
+    }
+   ],
+   "unverified": [
+    "연회비 가족카드 2만원(기본 2만원)은 annualFee 칸에 넣지 않음(본인 45,000원만)",
+    "특별적립 '지난달 실적' 칸 금액은 텍스트상 '50만원 미만 시 기본 적립률 적용' 문장으로 50만원으로 판단"
+   ],
+   "benefits": [
+    {
+     "group": "스카이패스 마일리지",
+     "label": "국내 기본 적립",
+     "place": "국내 가맹점",
+     "value": "1천원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "적립한도 없음",
+     "conditions": [
+      "결제일 총 청구금액 합산 기준, 소수점 이하 올림",
+      "결제일로부터 2영업일 이내 대한항공 스카이패스 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "스카이패스 마일리지",
+     "label": "해외 특별 적립",
+     "place": "해외 가맹점",
+     "value": "1천원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "적립한도 없음",
+     "conditions": [
+      "지난달 실적 50만원 미만 시 기본 적립률(1천원당 1마일) 적용",
+      "기본 적립과 특별 적립 중복 제공 안 됨",
+      "해외 매출은 최종 원화 청구금액 기준"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "공항서비스",
+     "label": "인천공항 라운지",
+     "place": "인천공항 T1 스카이허브·마티나 라운지, T2 마티나·스카이허브(동편·서편) 라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 2,
+     "countScope": "연",
+     "spendCounted": null,
+     "limits": "월 1회 / 연 2회",
+     "conditions": [
+      "당일 탑승권·여권·카드 제시",
+      "본인·가족 실적 및 횟수 합산",
+      "동반자 및 초과 이용은 별도 청구, 마티나 골드 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "hana-9912",
+   "queueKey": "hana-9912",
+   "name": "My Trip SKYPASS 카드 My flight",
+   "cardType": "credit",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=9912",
+   "termsUrl": "https://www.hanacard.co.kr/ATTACH/WWW/pdf/provision/credit_card_260512.pdf",
+   "brands": [
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 30000
+    }
+   ],
+   "variantGroup": "My Trip SKYPASS 카드 My flight",
+   "docDate": "2019-08-16",
+   "minimumSpend": 500000,
+   "spendBasis": "1일~말일(승인시점 기준) 국내 및 해외 일시불/할부 이용금액, 할부는 전체금액을 이용한 달 실적으로 반영",
+   "grace": "최초카드 사용등록일~다음달 말일 실적 무관(진에어 할인)",
+   "spendInclusions": [
+    "해외 일시불/할부 이용금액"
+   ],
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "공과금(인터넷/모바일앱 납부 포함)",
+    "국민연금/고용보험료/산재보험료/건강보험료 납부금액",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단(하나머니 등) 충전금액",
+    "수도/전기요금",
+    "아파트관리비",
+    "도시가스",
+    "대학등록금",
+    "초·중·고 학교납입금"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "국세",
+    "지방세",
+    "공과금(인터넷/모바일앱 납부 포함)",
+    "국민연금/고용보험료/산재보험료/건강보험료 납부금액",
+    "상품권 및 기프트카드 구매",
+    "선불카드 및 선불전자지급수단(하나머니 등) 충전금액",
+    "수도/전기요금",
+    "아파트관리비",
+    "도시가스",
+    "대학등록금",
+    "초·중·고 학교납입금",
+    "무이자 할부 이용금액",
+    "진에어 항공권 청구할인 적용 매출"
+   ],
+   "sources": [
+    {
+     "fileId": "1A72ZQS6qcNxIAgi2ES4cujV2hFa8lZPe",
+     "file": "My_Trip_SKYPASS_카드_My_flight신용카드_12552_20251224__3f336ee49dae.pdf",
+     "page": null,
+     "docDate": "2019-08-16"
+    }
+   ],
+   "unverified": [
+    "source.page: PDF 텍스트에 쪽 번호 없음",
+    "docDate: 심의필 2019.08.16 사용(준법심의 2025.12.24 별도 표기)"
+   ],
+   "benefits": [
+    {
+     "group": "항공",
+     "label": "마일리지 국내 적립",
+     "place": "국내 일시불/할부 이용금액",
+     "value": "1,500원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "annualCap": null,
+     "perPaymentCap": null,
+     "perPaymentSpendCap": null,
+     "minPayment": null,
+     "spendCounted": null,
+     "limits": "실적 무관, 적립한도 없음",
+     "conditions": [
+      "대한항공 스카이패스 마일리지",
+      "적립 대상 총 청구금액 합산 기준, 소수점 이하 올림",
+      "할부는 회차별 청구금액만큼 분할 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "항공",
+     "label": "마일리지 해외 적립",
+     "place": "해외 일시불 이용금액",
+     "value": "1,500원당 1.2마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "annualCap": null,
+     "perPaymentCap": null,
+     "perPaymentSpendCap": null,
+     "minPayment": null,
+     "spendCounted": null,
+     "limits": "실적 무관, 적립한도 없음",
+     "conditions": [
+      "대한항공 스카이패스 마일리지",
+      "적립 대상 총 청구금액 합산 기준, 소수점 이하 올림"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "항공",
+     "label": "진에어 항공권 할인",
+     "place": "진에어 공식 홈페이지/모바일(App) 항공권 구매",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "annualCap": null,
+     "perPaymentCap": 15000,
+     "perPaymentSpendCap": null,
+     "minPayment": null,
+     "countLimit": 1,
+     "countScope": "월",
+     "merchants": [
+      "진에어"
+     ],
+     "spendCounted": null,
+     "limits": "월 1회, 연 2회(1회 1만5천원 한도)",
+     "conditions": [
+      "청구할인",
+      "연 2회 한도",
+      "타 여행사·구매대행·간편결제 구매 제외",
+      "항공권 외 포인트·마일리지 구매 제외",
+      "공항시설이용료·유류할증료 등 별도 결제도 할인 적용되어 횟수 차감"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "hana-16948",
+   "queueKey": "hana-16948",
+   "name": "원더카드 2.0 FREE+",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16948",
+   "termsUrl": null,
+   "docDate": "2026-07-06",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 19900
+    },
+    {
+     "brand": "해외겸용",
+     "amount": 19900
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "해외겸용"
+   ],
+   "minimumSpend": 400000,
+   "spendBasis": "전월 일시불·할부 구간 40만·80만·120만원(전가맹점·간편결제는 실적 무관)",
+   "grace": "최초 카드 사용등록일부터 다음 달 말일까지 40만~80만원 미만 기준, 범용형·혼합형 전가맹점 영역은 실적 무관",
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "공과금(인터넷·모바일 납부 포함)",
+    "수도·전기요금",
+    "도시가스",
+    "아파트관리비",
+    "4대보험료",
+    "스쿨뱅킹·학교 납입금",
+    "대학(원) 등록금",
+    "상품권·기프트카드 구매",
+    "선불카드·하나머니 등 선불 충전",
+    "부동산 임대료",
+    "서비스 받은 매출(전가맹점 1.0% 이하·간편결제 1.2% 이하 적립 매출은 포함)"
+   ],
+   "benefitExclusions": [
+    "국세",
+    "지방세",
+    "공과금(인터넷·모바일 납부 포함)",
+    "수도·전기요금",
+    "도시가스",
+    "아파트관리비",
+    "4대보험료",
+    "스쿨뱅킹·학교 납입금",
+    "대학(원) 등록금",
+    "상품권·기프트카드 구매",
+    "선불카드·하나머니 등 선불 충전",
+    "부동산 임대료",
+    "무이자 할부 이용금액",
+    "승인취소·매입취소 건"
+   ],
+   "benefits": [
+    {
+     "group": "하나머니",
+     "label": "국내외 가맹점",
+     "place": "국내외 가맹점",
+     "value": "0.8%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "한도 없음",
+     "conditions": []
+    },
+    {
+     "group": "하나머니",
+     "label": "간편결제",
+     "place": "간편결제",
+     "value": "1.2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "한도 없음",
+     "conditions": []
+    },
+    {
+     "group": "하나머니",
+     "label": "쿠팡",
+     "place": "쿠팡",
+     "value": "2%",
+     "valueType": "적립",
+     "minimumSpend": null,
+     "cap": 50000,
+     "capScope": "월",
+     "shared": "쿠팡 통합 5만",
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "하나머니",
+     "label": "딜리버리",
+     "place": "딜리버리",
+     "value": "4%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 4000
+      },
+      {
+       "spend": 800000,
+       "cap": 6000
+      },
+      {
+       "spend": 1200000,
+       "cap": 10000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "하나머니",
+     "label": "온라인·오픈마켓·택시",
+     "place": "슈퍼마켓 2%, 온라인식품&쇼핑·오픈마켓·택시 4%",
+     "value": "2~4%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 4000
+      },
+      {
+       "spend": 800000,
+       "cap": 8000
+      },
+      {
+       "spend": 1200000,
+       "cap": 12000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": []
+    }
+   ]
+  },
+  {
+   "cardId": "hana-16950",
+   "queueKey": "hana-16950",
+   "name": "원더카드 2.0 HAPPY+",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=16948",
+   "termsUrl": null,
+   "docDate": "2026-07-06",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 19900
+    },
+    {
+     "brand": "해외겸용",
+     "amount": 19900
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "해외겸용"
+   ],
+   "minimumSpend": 400000,
+   "spendBasis": "전월 일시불·할부 구간 40만·80만·120만원(전가맹점은 실적 무관)",
+   "grace": "최초 카드 사용등록일부터 다음 달 말일까지 40만~80만원 미만 기준, 범용형·혼합형 전가맹점 영역은 실적 무관",
+   "spendExclusions": [
+    "국세",
+    "지방세",
+    "공과금(인터넷·모바일 납부 포함)",
+    "수도·전기요금",
+    "도시가스",
+    "아파트관리비",
+    "4대보험료",
+    "스쿨뱅킹·학교 납입금",
+    "대학(원) 등록금",
+    "상품권·기프트카드 구매",
+    "선불카드·하나머니 등 선불 충전",
+    "부동산 임대료",
+    "서비스 받은 매출(전가맹점 1.0% 이하·간편결제 1.2% 이하 적립 매출은 포함)"
+   ],
+   "benefitExclusions": [
+    "국세",
+    "지방세",
+    "공과금(인터넷·모바일 납부 포함)",
+    "수도·전기요금",
+    "도시가스",
+    "아파트관리비",
+    "4대보험료",
+    "스쿨뱅킹·학교 납입금",
+    "대학(원) 등록금",
+    "상품권·기프트카드 구매",
+    "선불카드·하나머니 등 선불 충전",
+    "부동산 임대료",
+    "무이자 할부 이용금액",
+    "승인취소·매입취소 건"
+   ],
+   "benefits": [
+    {
+     "group": "하나머니",
+     "label": "국내외 가맹점",
+     "place": "국내외 가맹점",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": "한도 없음",
+     "conditions": []
+    },
+    {
+     "group": "하나머니",
+     "label": "간편결제",
+     "place": "간편결제",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 4000
+      },
+      {
+       "spend": 800000,
+       "cap": 6000
+      },
+      {
+       "spend": 1200000,
+       "cap": 10000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "shared": null,
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "하나머니",
+     "label": "쿠팡",
+     "place": "쿠팡",
+     "value": "2%",
+     "valueType": "적립",
+     "minimumSpend": null,
+     "cap": 50000,
+     "capScope": "월",
+     "shared": "쿠팡 통합 5만",
+     "limits": null,
+     "conditions": []
+    },
+    {
+     "group": "하나머니",
+     "label": "생활",
+     "place": "백화점·마트·홈쇼핑·슈퍼마켓·편의점·베이커리",
+     "value": "2%",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "cap": null,
+     "capScope": null,
+     "shared": null,
+     "limits": null,
+     "conditions": [
+      "원문 요약에 월 한도 미표기"
+     ]
+    }
+   ]
+  }
+ ]
+}

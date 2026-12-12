@@ -1,0 +1,149 @@
+{
+ "type": "card-events",
+ "issuer": "현대카드",
+ "collectedAt": "2026-12-12",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://www.hyundaicard.com/cpb/ev/CPBEV0101_01.hc"
+ ],
+ "events": [
+  {
+   "id": "hyundai-202612-nexon-edition2-fee",
+   "kind": "cashback",
+   "title": "넥슨 현대카드 Edition2 발급 시 연회비 상당 포인트 적립",
+   "summary": "발급 시 연회비 상당 포인트 적립",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "넥슨 현대카드 Edition2"
+   ],
+   "conditions": [],
+   "url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=R91024",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "hyundai-202612-amex-edition2-400000",
+   "kind": "cashback",
+   "title": "아메리칸 익스프레스 카드 Edition2 신규 회원 최대 40만원 캐시백 이벤트",
+   "summary": "최대 40만원 캐시백",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "아메리칸 익스프레스 카드 Edition2"
+   ],
+   "conditions": [],
+   "url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=IC8576",
+   "cashbackAmount": 400000,
+   "channel": "카드사 공식",
+   "cashbackIsMaximum": true
+  },
+  {
+   "id": "hyundai-202611-oliveyoung-plus-136000",
+   "kind": "card",
+   "title": "올리브영 현대카드 Plus 최대 13만 6천원 상당 혜택",
+   "summary": "최대 13만 6천원 상당 혜택",
+   "category": "기타",
+   "startsAt": "2026-11-29",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "올리브영 현대카드 Plus"
+   ],
+   "conditions": [],
+   "url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=BF1054",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "hyundai-202612-emart-ecard-basic-100000",
+   "kind": "cashback",
+   "title": "이마트 e카드 Basic 이마트 최대 10만원 특별 할인 쿠폰 이벤트",
+   "summary": "이마트 최대 10만원 할인 쿠폰",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "이마트 e카드 Basic"
+   ],
+   "conditions": [],
+   "url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=GX7957",
+   "cashbackAmount": 100000,
+   "channel": "카드사 공식",
+   "cashbackIsMaximum": true
+  },
+  {
+   "id": "hyundai-202612-energyplus-800000",
+   "kind": "cashback",
+   "title": "에너지플러스 현대카드 최대 80만원 캐시백+GS칼텍스 추가 5% 청구 할인",
+   "summary": "최대 80만원 캐시백 · GS칼텍스 5% 추가 할인",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "에너지플러스 현대카드"
+   ],
+   "conditions": [],
+   "url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=CNE507",
+   "cashbackAmount": 800000,
+   "channel": "카드사 공식",
+   "cashbackIsMaximum": true
+  },
+  {
+   "id": "hyundai-202612-kbank-business-480000",
+   "kind": "cashback",
+   "title": "케이뱅크 BUSINESS 현대카드 최대 30% 적립+최대 48만원 캐시백",
+   "summary": "최대 30% 적립 · 최대 48만원 캐시백",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "케이뱅크 BUSINESS 현대카드"
+   ],
+   "conditions": [],
+   "url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=XW1001",
+   "cashbackAmount": 480000,
+   "channel": "카드사 공식",
+   "cashbackIsMaximum": true
+  },
+  {
+   "id": "hyundai-202612-merchant-installment",
+   "kind": "card",
+   "title": "가맹점 업종별 무이자 할부/ 부분 무이자 할부",
+   "summary": "업종별 무이자·부분 무이자 할부",
+   "category": "기타",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [],
+   "url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=XJO693",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "hyundai-202612-hipass-fee",
+   "kind": "cashback",
+   "title": "현대·기아·제네시스 e hi-pass 신규 이용 시 연회비 캐시백 제공",
+   "summary": "신규 이용 시 연회비 캐시백",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "현대카드 e hi-pass"
+   ],
+   "conditions": [],
+   "url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=TE6524",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  }
+ ]
+}

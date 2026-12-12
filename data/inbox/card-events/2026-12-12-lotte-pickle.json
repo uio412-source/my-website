@@ -1,0 +1,324 @@
+{
+ "type": "card-events",
+ "issuer": "롯데카드",
+ "collectedAt": "2026-12-12",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://www.lottecard.co.kr/app/LPBNFDA_V100.lc"
+ ],
+ "events": [
+  {
+   "id": "lotte-202611-tello-skt",
+   "kind": "card",
+   "title": "TELLO NE 롯데카드 SKT 통신요금 할인 프로모션",
+   "summary": "SKT 통신요금 할인",
+   "category": "통신사 등 제휴",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [],
+   "url": "https://www.lottecard.co.kr/app/LPBNFDA_V100.lc",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "lotte-202611-skt-t-light",
+   "kind": "card",
+   "title": "T 라이트 롯데카드 장기할부 캐시백 프로모션",
+   "summary": "SKT 단말기 장기할부 월 최대 35,000원 캐시백",
+   "category": "통신사 등 제휴",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "T 라이트 롯데카드"
+   ],
+   "conditions": [
+    "행사 직전 6개월간 롯데카드 사용 이력이 없는 회원, 하이패스 포함",
+    "SKT 단말기를 대상 카드로 24개월 또는 36개월 라이트할부 구매",
+    "전월 50만원 이상 34,000원, 100만원 이상 35,000원",
+    "장기할부 유지 시 최대 24개월"
+   ],
+   "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11305",
+   "cashbackAmount": 35000,
+   "channel": "카드사 공식",
+   "cashbackIsMaximum": true
+  },
+  {
+   "id": "lotte-202611-travelwallet-krw",
+   "kind": "card",
+   "title": "트래블월렛 하이브리드 롯데카드 20만원 캐시백",
+   "summary": "30만원 이상 신용결제 시 트래블월렛 원화 20만원",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": true,
+   "cards": [
+    "트래블월렛 하이브리드 롯데카드"
+   ],
+   "conditions": [
+    "응모 11.30까지, 이용 12.10까지. 국내·해외 신용 승인만 인정, 트래블페이 충전 잔액 사용 제외",
+    "직전 6개월 롯데 개인 신용카드 결제 이력 및 직전 12개월 카드 이용 이벤트 수혜 이력 없는 회원",
+    "혜택은 응모월 다음 달 25일 지급, 트래블월렛 원화 충전 약관 동의 필요",
+    "별도 라운지 혜택은 전월 50만원 충족 시 12.31까지 본인 1회 무료"
+   ],
+   "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11292",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "lotte-202611-likit-20-reactivation",
+   "kind": "card",
+   "title": "LOCA LIKIT 2.0 한번 써보세요 캐시백+내년 연회비 면제까지",
+   "summary": "12월 10만원 이용 시 2만원 캐시백·연회비 면제 별도",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "LOCA LIKIT2.0"
+   ],
+   "conditions": [
+    "11.30 기준 대상 카드 보유 및 직전 6개월 대상 카드 결제 이력이 없는 회원",
+    "12.1~31 대상 카드 10만원 이상 이용 시 2027년 1월 말 캐시백",
+    "연간 600만원 이상 이용 시 다음 해 연회비 면제",
+    "지급 시 대상 카드 포함 신용카드 2장 이상 정상 보유, 오프라인 발급·상품권·선불 충전 등 제외"
+   ],
+   "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11193",
+   "cashbackAmount": 20000,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "lotte-202611-likit-15-reactivation",
+   "kind": "card",
+   "title": "LOCA LIKIT 1.5 한번 써보세요 캐시백+내년 연회비 면제까지",
+   "summary": "12월 10만원 이용 시 1만원 캐시백·연회비 면제 별도",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "LOCA LIKIT1.5"
+   ],
+   "conditions": [
+    "11.30 기준 대상 카드 보유 및 직전 6개월 대상 카드 결제 이력이 없는 회원",
+    "12.1~31 대상 카드 10만원 이상 이용 시 2027년 1월 말 캐시백",
+    "연간 600만원 이상 이용 시 다음 해 연회비 면제",
+    "지급 시 대상 카드 포함 신용카드 2장 이상 정상 보유, 오프라인 발급·상품권·선불 충전 등 제외"
+   ],
+   "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11192",
+   "cashbackAmount": 10000,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "lotte-202611-mobile-x-loca-se",
+   "kind": "card",
+   "title": "Mobile X LOCA SE 카드로 알뜰폰 통신요금 월 최대 25,000원 결제일 할인",
+   "summary": "알뜰폰 자동납부 월 최대 25,000원 결제일 할인",
+   "category": "통신사 등 제휴",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "Mobile X LOCA SE"
+   ],
+   "conditions": [
+    "대상 카드로 대상 알뜰폰 요금 자동납부 및 전월 실적 달성",
+    "전월 30만·70만·150만원 이상 시 각각 월 23,000원·24,000원·25,000원",
+    "최초 자동납부 승인 필요, 행사 전 자동납부 이력 또는 직전 6개월 롯데 개인 신용카드 사용 이력 있으면 제외",
+    "추가할인 최대 24개월"
+   ],
+   "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11173",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "lotte-202611-travelwallet-reactivation",
+   "kind": "card",
+   "title": "트래블월렛 하이브리드 롯데카드 캐시백+내년 연회비 면제까지",
+   "summary": "12월 10만원 이용 시 2만원 캐시백·연회비 면제 별도",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "트래블월렛 하이브리드 롯데카드"
+   ],
+   "conditions": [
+    "11.30 기준 대상 카드 보유 및 직전 6개월 대상 카드 결제 이력이 없는 회원",
+    "12.1~31 대상 카드 10만원 이상 이용 시 2027년 1월 말 캐시백",
+    "연간 600만원 이상 이용 시 다음 해 연회비 면제",
+    "지급 시 대상 카드 포함 신용카드 2장 이상 정상 보유, 오프라인 발급·상품권·선불 충전 등 제외"
+   ],
+   "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11139",
+   "cashbackAmount": 20000,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "lotte-202611-loca-money-reactivation",
+   "kind": "card",
+   "title": "LOCA MONEY 카드 캐시백+내년 연회비 면제까지",
+   "summary": "12월 10만원 이용 시 25,000원 캐시백·연회비 면제 별도",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "LOCA MONEY 카드"
+   ],
+   "conditions": [
+    "11.30 기준 대상 카드 보유 및 직전 6개월 대상 카드 결제 이력이 없는 회원",
+    "12.1~31 대상 카드 10만원 이상 이용 시 2027년 1월 말 캐시백",
+    "연간 600만원 이상 이용 시 다음 해 연회비 면제",
+    "지급 시 대상 카드 포함 신용카드 2장 이상 정상 보유, 오프라인 발급·상품권·선불 충전 등 제외"
+   ],
+   "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11138",
+   "cashbackAmount": 25000,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "lotte-202611-lotte-members-reactivation",
+   "kind": "card",
+   "title": "롯데멤버스 카드 한번 써보세요 캐시백 + 내년 연회비 면제",
+   "summary": "12월 10만원 이용 시 2만원 캐시백·연회비 면제 별도",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "롯데멤버스 카드"
+   ],
+   "conditions": [
+    "11.30 기준 대상 카드 보유 및 직전 6개월 대상 카드 결제 이력이 없는 회원",
+    "12.1~31 대상 카드 10만원 이상 이용 시 2027년 1월 말 캐시백",
+    "연간 600만원 이상 이용 시 다음 해 연회비 면제",
+    "지급 시 대상 카드 포함 신용카드 2장 이상 정상 보유, 오프라인 발급·상품권·선불 충전 등 제외"
+   ],
+   "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11136",
+   "cashbackAmount": 20000,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "lotte-202611-las-vegas-reactivation",
+   "kind": "card",
+   "title": "디지로카 Las Vegas 한번 써보세요 캐시백 + 내년 연회비 면제",
+   "summary": "12월 10만원 이용 시 2만원 캐시백·연회비 면제 별도",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "디지로카 Las Vegas"
+   ],
+   "conditions": [
+    "11.30 기준 대상 카드 보유 및 직전 6개월 대상 카드 결제 이력이 없는 회원",
+    "12.1~31 대상 카드 10만원 이상 이용 시 2027년 1월 말 캐시백",
+    "연간 600만원 이상 이용 시 다음 해 연회비 면제",
+    "지급 시 대상 카드 포함 신용카드 2장 이상 정상 보유, 오프라인 발급·상품권·선불 충전 등 제외"
+   ],
+   "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11134",
+   "cashbackAmount": 20000,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "lotte-202611-london-reactivation",
+   "kind": "card",
+   "title": "디지로카 London 한번 써보세요 캐시백 + 내년 연회비 면제",
+   "summary": "12월 10만원 이용 시 2만원 캐시백·연회비 면제 별도",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "디지로카 London"
+   ],
+   "conditions": [
+    "11.30 기준 대상 카드 보유 및 직전 6개월 대상 카드 결제 이력이 없는 회원",
+    "12.1~31 대상 카드 10만원 이상 이용 시 2027년 1월 말 캐시백",
+    "연간 600만원 이상 이용 시 다음 해 연회비 면제",
+    "지급 시 대상 카드 포함 신용카드 2장 이상 정상 보유, 오프라인 발급·상품권·선불 충전 등 제외"
+   ],
+   "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11116",
+   "cashbackAmount": 20000,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "lotte-202611-kt-dc",
+   "kind": "card",
+   "title": "KT통신요금 월 최대 29,000원 결제일 할인",
+   "summary": "KT 요금 자동납부 월 28,000~29,000원 결제일 할인",
+   "category": "통신사 등 제휴",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "KT DC 롯데카드"
+   ],
+   "conditions": [
+    "직전 6개월 롯데 개인 신용카드 사용 이력 없는 회원",
+    "행사 기간 내 대상 카드로 통신요금 자동납부 연결",
+    "전월 40만원 이상 28,000원, 80만원 이상 29,000원 할인",
+    "최대 24개월"
+   ],
+   "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11105",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "lotte-202611-hanssem-loca-plan-plus",
+   "kind": "card",
+   "title": "한샘 X LOCA 플랜+카드 최대 16만원 캐시백",
+   "summary": "한샘 결제 등 3개 미션 완료 시 최대 16만원 캐시백",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": true,
+   "cards": [
+    "한샘 X LOCA 플랜+카드"
+   ],
+   "conditions": [
+    "11.30까지 응모, 12.31까지 100만원 이상 결제에 한샘몰·한샘가구 매장 단건 50만원 이상 포함 시 12만원",
+    "2027년 1월·2월에 각각 한샘 외 가맹점 10만원 이상 이용 시 월별 2만원",
+    "12.10까지 크레딧케어 최초 가입 시 첫 2개월 무료 및 5개월 유지 시 스타벅스 쿠폰"
+   ],
+   "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=7820",
+   "cashbackAmount": 160000,
+   "channel": "카드사 공식",
+   "cashbackIsMaximum": true
+  },
+  {
+   "id": "lotte-202612-uplus-telecom-30000",
+   "kind": "card",
+   "title": "U+ 통신요금 월 최대 30,000원 할인 혜택",
+   "summary": "U+ 통신요금 월 최대 30,000원 결제일 할인",
+   "category": "통신사 등 제휴",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [],
+   "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11106",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "lotte-202612-las-vegas-160000",
+   "kind": "cashback",
+   "title": "디지로카 Las Vegas카드 최대 16만원 캐시백까지",
+   "summary": "최대 16만원 캐시백",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-01",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "디지로카 Las Vegas"
+   ],
+   "conditions": [],
+   "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11299",
+   "cashbackAmount": 160000,
+   "cashbackIsMaximum": true,
+   "channel": "카드사 공식"
+  }
+ ]
+}

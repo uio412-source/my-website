@@ -1,8 +1,8 @@
 "use client";
 // 카드 계산기 — ⓪ 받을 혜택(components/claim.tsx, 첫 탭) ① 실전 결제 계산기(이 결제, 어느 카드가 가장 유리한가) ② 월 소비 카드 조합 추천(1~3장 배분)
 // 계산은 lib/spend-engine.ts. 카드사 원문 혜택을 자동 분류한 '예상' 값이라 결과마다 근거(혜택 이름·한도·전월실적)를 함께 보여 줍니다.
-import {useDeferredValue, useMemo, useState} from 'react';
-import {ChartColumn, ChevronRight, Copy, CreditCard, Gift, Share2, Sparkles} from 'lucide-react';
+import {lazy, Suspense, useCallback, useDeferredValue, useMemo, useRef, useState} from 'react';
+import {ChartColumn, ChevronRight, Copy, CreditCard, FileSpreadsheet, Gift, Share2, Sparkles} from 'lucide-react';
 import type {Card, Offer} from '@/lib/catalog-types';
 import {ClaimView} from '@/components/claim';
 import {CardArt, Chips, Empty} from '@/components/mc-ui';
@@ -14,6 +14,9 @@ import {
   CATEGORIES, CATEGORY_LABEL, comboSummary, rankExcluded, rankPayment, recommendCombos,
   type CategoryMix, type Combo, type PaymentPick, type SpendCategory,
 } from '@/lib/spend-engine';
+
+// 이용내역 파일 올리기는 누를 때만 받습니다(엑셀 읽기 코드가 첫 화면에 실리지 않게).
+const StatementUpload = lazy(() => import('@/components/statement-upload'));
 
 const AMOUNTS = [10000, 30000, 50000, 100000, 200000];
 const TOTALS = [1000000, 1500000, 2000000, 3000000];
@@ -191,6 +194,21 @@ export function PlanCalc({cards}: {cards: Card[]}) {
   const [notice, setNotice] = useState('');
   const [manual, setManual] = useState('');
   const wallet = useStoredIds(MINE_KEY);
+  // 이용내역 파일로 채우기 전 값 — 파일을 모두 빼면 되돌립니다.
+  const before = useRef<{totalText: string; shares: CategoryMix} | null>(null);
+  const latest = useRef({totalText, shares});
+  latest.current = {totalText, shares};
+  const applyStatement = useCallback((monthly: number, next: CategoryMix) => {
+    if (!before.current) before.current = latest.current;
+    setTotalText(String(Math.min(999999999, Math.max(0, monthly))));
+    setShares(next);
+  }, []);
+  const resetStatement = useCallback(() => {
+    if (!before.current) return;
+    setTotalText(before.current.totalText);
+    setShares(before.current.shares);
+    before.current = null;
+  }, []);
   const total = Number(totalText) || 0;
   const mix = useDeferredValue(shares);
   const deferredTotal = useDeferredValue(total);
@@ -225,7 +243,7 @@ export function PlanCalc({cards}: {cards: Card[]}) {
 
   if (!result || !result.one) {
     return <>
-      <PlanPanel {...{totalText, setTotalText, shares, sum, setShare, applyPreset, walletOnly, setWalletOnly, wallet, total}}/>
+      <PlanPanel {...{totalText, setTotalText, shares, sum, setShare, applyPreset, walletOnly, setWalletOnly, wallet, total, applyStatement, resetStatement}}/>
       <div className="cl-body">
         <Empty title={total <= 0 ? '한 달 소비 금액을 입력해 주세요.' : walletOnly && !wallet.length ? '아직 담은 카드가 없어요.' : '이 조건의 혜택 규칙이 확인된 카드가 없어요. 비중을 조정해 보세요.'}
           action={walletOnly && !wallet.length ? {label: '카드 담으러 가기', onClick: () => { location.hash = '#cards'; }} : undefined}/>
@@ -239,7 +257,7 @@ export function PlanCalc({cards}: {cards: Card[]}) {
   const oneIsEnough = topCombo === result.one || gainVsOne < 1000;
   const best = oneIsEnough ? result.one : topCombo;
   return <>
-    <PlanPanel {...{totalText, setTotalText, shares, sum, setShare, applyPreset, walletOnly, setWalletOnly, wallet, total}}/>
+    <PlanPanel {...{totalText, setTotalText, shares, sum, setShare, applyPreset, walletOnly, setWalletOnly, wallet, total, applyStatement, resetStatement}}/>
     <div className="cl-body">
     <p className="sr" role="status">{`월 ${won(total)} 소비 기준 추천은 ${best.cards.filter(c => c.spend >= 1).map(c => c.profile.card.familyName ?? c.profile.card.name).join(', ')}, 예상 혜택 ${won(Math.round(best.benefit))}`}</p>
 
@@ -283,9 +301,23 @@ type PlanPanelProps = {
   totalText: string; setTotalText: (v: string) => void; shares: CategoryMix; sum: number;
   setShare: (id: SpendCategory, value: number) => void; applyPreset: (patch: Partial<CategoryMix>) => void;
   walletOnly: boolean; setWalletOnly: (v: boolean) => void; wallet: string[]; total: number;
+  applyStatement: (monthly: number, shares: CategoryMix) => void; resetStatement: () => void;
 };
-function PlanPanel({totalText, setTotalText, shares, sum, setShare, applyPreset, walletOnly, setWalletOnly, wallet, total}: PlanPanelProps) {
+function PlanPanel({totalText, setTotalText, shares, sum, setShare, applyPreset, walletOnly, setWalletOnly, wallet, total, applyStatement, resetStatement}: PlanPanelProps) {
+  const [upload, setUpload] = useState(false);
+  const [opened, setOpened] = useState(false);
   return <section className="cl-panel" aria-label="월 소비 조건">
+    <div className="cl-field cl-upload">
+      <button type="button" className="cl-upload-btn" aria-expanded={upload} onClick={() => { setUpload(v => !v); setOpened(true); }}>
+        <FileSpreadsheet aria-hidden="true"/>
+        <span><b>내 이용내역 파일로 채우기</b><small>카드사·카카오페이·토스 엑셀·CSV → 한 달 소비·업종 비중 자동 계산</small></span>
+        <ChevronRight aria-hidden="true" className="cl-upload-chev"/>
+      </button>
+      {/* 접어도 올린 파일이 남도록 한 번 연 뒤에는 숨기기만 합니다. */}
+      {opened && <div hidden={!upload}><Suspense fallback={<p className="cl-hint">불러오는 중…</p>}>
+        <StatementUpload onApply={applyStatement} onReset={resetStatement}/>
+      </Suspense></div>}
+    </div>
     <div className="cl-field">
       <label className="cl-label" htmlFor="cl-total">한 달 카드 소비</label>
       <div className="cl-amount">

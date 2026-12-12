@@ -1,0 +1,3589 @@
+{
+ "type": "card-terms",
+ "issuer": "NH농협카드",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "nh-90000198",
+   "queueKey": "nh-90000198",
+   "name": "공무원연금체크카드(퇴직)(비씨)",
+   "cardType": "debit",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000198&WRS_TUP_C=113997",
+   "termsUrl": null,
+   "brands": [
+    "국내전용"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "공무원연금체크카드(퇴직)(비씨)",
+   "docDate": "2026-07-01",
+   "minimumSpend": 0,
+   "spendBasis": null,
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "OK캐쉬백 기본 적립: 농협경제사업장·주유업종 제외"
+   ],
+   "sources": [
+    {
+     "file": "NH농협카드 상품 페이지 90000198 (2026-12-11 확인, 준법감시인 심의필 2026-3845)",
+     "docDate": "2026-07-01"
+    }
+   ],
+   "unverified": [
+    "WebFetch 요약으로 읽음",
+    "여신협회 심의필 없음: docDate는 준법감시인 심의필 유효 시작일",
+    "전월실적 조건·실적 제외·할인 제외 목록 페이지에 없음(주유만 최근 3개월 30만원 조건)",
+    "발급 대상(공무원연금 퇴직자) 문장 페이지에 없음",
+    "농협경제사업장 범위(가맹점 목록) 페이지에 없음"
+   ],
+   "benefits": [
+    {
+     "group": "주요 서비스",
+     "label": "영화 현장할인",
+     "place": "롯데시네마, CGV, 메가박스 등 주요 영화관",
+     "value": "1,500원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "perPaymentCap": 1500,
+     "countLimit": 2,
+     "countScope": "월",
+     "limits": "월 2회, 연 12회",
+     "spendCounted": null,
+     "conditions": [
+      "건당 1,500원 현장할인",
+      "월 2회·연 12회"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "주요 서비스",
+     "label": "인터넷 영화예매",
+     "place": "맥스무비, 인터파크, 메인티켓, 예스24 영화 예매",
+     "value": "1,500원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "perPaymentCap": 1500,
+     "countLimit": 2,
+     "countScope": "월",
+     "merchants": [
+      "맥스무비",
+      "인터파크",
+      "메인티켓",
+      "예스24"
+     ],
+     "limits": "월 2회, 연 12회",
+     "spendCounted": null,
+     "conditions": [
+      "할인금액은 매출표접수 익영업일 결제계좌 입금"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "주요 서비스",
+     "label": "SK주유",
+     "place": "SK주유소(경유·등유는 휘발유 기준 환산, LPG 제외)",
+     "value": "리터당 40원",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentSpendCap": 100000,
+     "countLimit": 6,
+     "countScope": "월",
+     "merchants": [
+      "SK주유소"
+     ],
+     "limits": "1일 2회, 1회 10만원 이내, 월 6회",
+     "spendCounted": null,
+     "conditions": [
+      "최근 3개월간 SK주유소 이용액을 제외하고 30만원 이상 이용 시 제공",
+      "SK(주) 고시 휘발유 기준가 적용",
+      "할인금액은 매출표접수 익영업일 결제계좌 입금"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "OK캐쉬백",
+     "label": "기본 적립",
+     "place": "전 가맹점(농협경제사업장·주유업종 제외)",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "conditions": [
+      "OK캐쉬백 포인트, 적립금액의 10%는 수수료로 차감"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "OK캐쉬백",
+     "label": "농협경제사업장",
+     "place": "농협경제사업장",
+     "value": "2.0%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "월 최대 1만원 적립",
+     "spendCounted": null,
+     "conditions": [
+      "OK캐쉬백 포인트, 적립금액의 10%는 수수료로 차감"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "SMS",
+     "place": "카드 이용 문자 알림",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "nh-90000199",
+   "queueKey": "nh-90000199",
+   "name": "공무원연금카드(퇴직)(비씨)",
+   "cardType": "credit",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000199&WRS_TUP_C=113984",
+   "termsUrl": null,
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 3000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 5000
+    }
+   ],
+   "variantGroup": "공무원연금카드(퇴직)(비씨)",
+   "docDate": "2026-07-01",
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 국내·외 일시불·할부(전액). 국내 승인일, 해외 매출표 접수일 기준",
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [
+    "대학(대학원) 등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "각종 세금 및 공과금",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "거래 취소금액",
+    "포인트 결제 시 포인트 사용분",
+    "SK 주유(충전)소 이용액(주유·농협판매장 등 서비스별)",
+    "인천정유(충전소) 이용액(이동통신·대중교통 등 서비스별)"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "TOP포인트: 할인 대상 가맹점·해외이용금액·상품권·기프트카드 등 적립 제외"
+   ],
+   "sources": [
+    {
+     "file": "NH농협카드 상품 페이지 90000199 (2026-12-11 확인, 준법감시인 심의필 2026-3845)",
+     "docDate": "2026-07-01"
+    }
+   ],
+   "unverified": [
+    "WebFetch 요약으로 읽음",
+    "여신협회 심의필 번호 없음: docDate는 준법감시인 심의필 유효 시작일",
+    "발급 대상(공무원연금 퇴직자) 조건 문장 페이지에 없음",
+    "사용등록 유예 문구 없음",
+    "공무원연금 지정매장·프로스포츠는 전월실적 조건 문구 없음(0으로 기록)",
+    "놀이공원 연 횟수·금액 한도 없음(월 1회만)"
+   ],
+   "benefits": [
+    {
+     "group": "주요 서비스",
+     "label": "SK주유",
+     "place": "SK주유소(SK LPG충전소는 리터당 40원)",
+     "value": "리터당 60원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "perPaymentSpendCap": 100000,
+     "countLimit": 6,
+     "countScope": "월",
+     "merchants": [
+      "SK주유소",
+      "SK LPG충전소"
+     ],
+     "limits": "일 2회, 월 6회, 1회 주유 10만원 한도",
+     "conditions": [
+      "SK LPG충전소 리터당 40원",
+      "전월실적 산정 시 SK 주유(충전)소 이용액 제외"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "연금공단 지정매장",
+     "place": "공무원연금관리공단 지정매장",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "shared": "지정매장·농협 통합",
+     "sharedCap": 10000,
+     "limits": "통합 월 할인한도 1만원",
+     "conditions": [
+      "전월실적 조건 문구 없음"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "농협판매장",
+     "place": "하나로클럽, 하나로마트, 농협몰 등 전국 농협판매장",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "shared": "지정매장·농협 통합",
+     "sharedCap": 10000,
+     "merchants": [
+      "하나로클럽",
+      "하나로마트",
+      "농협몰"
+     ],
+     "limits": "통합 월 할인한도 1만원",
+     "conditions": [
+      "전월실적 산정 시 SK 주유(충전)소 이용액 제외"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "이동통신",
+     "place": "SKT·KT·LGU+ 이동통신요금 자동이체",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": 5000,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "countLimit": 1,
+     "countScope": "월",
+     "merchants": [
+      "SKT",
+      "KT",
+      "LGU+"
+     ],
+     "limits": "월 1회, 월 할인한도 5천원",
+     "conditions": [
+      "전월실적 산정 시 SK 주유(충전)소·인천정유(충전소) 이용액 제외"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "대중교통",
+     "place": "지하철, 버스",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": 5000,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "limits": "월 할인한도 5천원",
+     "conditions": [
+      "전월실적 산정 시 SK 주유(충전)소·인천정유(충전소) 이용액 제외"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "패밀리레스토랑",
+     "place": "아웃백, 빕스, 온더보더, 불고기브라더스",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 10000,
+     "countLimit": 1,
+     "countScope": "월",
+     "merchants": [
+      "아웃백",
+      "빕스",
+      "온더보더",
+      "불고기브라더스"
+     ],
+     "limits": "월 1회, 연 6회, 1회 한도 1만원",
+     "conditions": [
+      "연 6회",
+      "전월실적 산정 시 SK 주유(충전)소·인천정유(충전소) 이용액 제외"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "영화",
+     "place": "전국 주요 영화관 현장할인·인터넷 예매 청구할인",
+     "value": "1,500원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 1500,
+     "countLimit": 2,
+     "countScope": "월",
+     "limits": "월 2회, 연 12회, 회당 1,500원",
+     "conditions": [
+      "연 12회",
+      "전월실적 산정 시 SK 주유(충전)소(현장할인은 인천정유도) 이용액 제외"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "도서",
+     "place": "교보문고, 영풍문고, Yes24",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 2000,
+     "minPayment": 30000,
+     "countLimit": 1,
+     "countScope": "월",
+     "merchants": [
+      "교보문고",
+      "영풍문고",
+      "Yes24"
+     ],
+     "limits": "월 1회, 연 6회, 건당 3만원 이상",
+     "conditions": [
+      "연 6회",
+      "전월실적 산정 시 SK 주유(충전)소·인천정유(충전소) 이용액 제외"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "프로스포츠",
+     "place": "프로스포츠 입장료(티켓링크 예매)",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 2000,
+     "countLimit": 2,
+     "countScope": "월",
+     "merchants": [
+      "티켓링크"
+     ],
+     "limits": "월 2회, 회당 2,000원",
+     "conditions": [
+      "전월실적 조건 문구 없음"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "놀이공원",
+     "place": "에버랜드·롯데월드·이월드·서울랜드·경주월드·통도환타지아·캐리비안베이·캘리포니아비치 외",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "countLimit": 1,
+     "countScope": "월",
+     "limits": "통합 월 1회",
+     "conditions": [
+      "현장할인: 에버랜드·롯데월드·이월드 자유이용권 50%, 서울랜드·경주월드·통도환타지아 무료입장 또는 50%",
+      "캐리비안베이·캘리포니아비치 입장권 30%",
+      "청구할인: 전주시동물원 무료, 아산스파비스 11,500원, 한국민속촌·드림랜드·대전오월드 8,000원",
+      "패밀리랜드(광주) 6,000원, 강원랜드·무주리조트 5,000원(서비스금액 이상 결제 시)"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "TOP포인트",
+     "place": "일반 가맹점(할인 대상 가맹점 제외)",
+     "value": "0.2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "limits": "한도 문구 없음",
+     "conditions": [
+      "할인 대상 가맹점·현금서비스·해외이용·상품권·기프트카드·대학등록금·제세공과금 적립 제외"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "무이자할부",
+     "place": "전국 모든 가맹점(조세서비스 특약업종 제외)",
+     "value": "2~3개월",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "limits": "상시 2~3개월 무이자",
+     "conditions": [
+      "조세서비스 특약업종 제외"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "nh-90000388",
+   "queueKey": "nh-90000388",
+   "name": "올바른TRAVEL카드(중국특화)",
+   "cardType": "credit",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90000388&WRS_TUP_C=M11078",
+   "termsUrl": null,
+   "brands": [
+    "유피아이"
+   ],
+   "annualFee": [
+    {
+     "brand": "유피아이",
+     "amount": 20000
+    }
+   ],
+   "variantGroup": "올바른TRAVEL카드(중국특화)",
+   "docDate": "2021-07-22",
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(승인일 기준) 국내·외 일시불·할부(전액). 해외는 매출표 접수일 기준, 할인대상 가맹점 이용액은 50% 반영",
+   "grace": "카드사용등록 월~다음 달 말일 실적 미달에도 최저한도(월 1만원) 기준 제공. 공항 교통·비자 수수료는 사용등록 월 제외",
+   "spendInclusions": [
+    "할인대상 가맹점 이용액(50%만 반영)"
+   ],
+   "spendExclusions": [
+    "대학(대학원) 등록금",
+    "교육비(학부모분담금)",
+    "임대료",
+    "각종 세금 및 공과금",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용/산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "거래 취소금액",
+    "포인트 결제 시 포인트 사용분"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "무이자 할부(무이자 행사·우수고객 무이자 포함)",
+    "상품권 구매(선불카드 구입·충전 포함)",
+    "백화점·할인점·쇼핑몰 내 임대매장",
+    "NH농협카드 다른 할인과 중복 불가(큰 혜택 하나만)"
+   ],
+   "sources": [
+    {
+     "file": "NH농협카드 상품 페이지 90000388 (2026-12-11 확인, 심의필 제2021-C1a-06535)",
+     "docDate": "2021-07-22"
+    }
+   ],
+   "unverified": [
+    "WebFetch 요약으로 읽음",
+    "영화 1,500원 할인에 건당 2만원 이상 조건이 붙는지 불분명",
+    "해외 7%의 1회 이용금액 한도는 페이지에 없음"
+   ],
+   "benefits": [
+    {
+     "group": "주요 서비스",
+     "label": "해외",
+     "place": "해외 가맹점(해외사이트 포함, 국제브랜드사 가맹점)",
+     "value": "7%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "주요 서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      },
+      {
+       "spend": 1500000,
+       "cap": 50000
+      }
+     ],
+     "minPayment": 20000,
+     "limits": "건당 2만원 이상, 통합 월 1만~5만원",
+     "spendCounted": null,
+     "conditions": [
+      "전월실적 산정 시 할인대상 가맹점 이용액은 50%만 반영"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "주요 서비스",
+     "label": "국내면세점",
+     "place": "시내·공항·인터넷면세점(기내면세점 제외)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "주요 서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      },
+      {
+       "spend": 1500000,
+       "cap": 50000
+      }
+     ],
+     "minPayment": 20000,
+     "limits": "건당 2만원 이상, 통합 월 1만~5만원",
+     "spendCounted": null,
+     "conditions": [
+      "전월실적 산정 시 할인대상 가맹점 이용액은 50%만 반영"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "주요 서비스",
+     "label": "온라인쇼핑",
+     "place": "G마켓, 옥션, 인터파크, 11번가",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "주요 서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      },
+      {
+       "spend": 1500000,
+       "cap": 50000
+      }
+     ],
+     "minPayment": 20000,
+     "limits": "건당 2만원 이상, 통합 월 1만~5만원",
+     "spendCounted": null,
+     "conditions": [
+      "전월실적 산정 시 할인대상 가맹점 이용액은 50%만 반영"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "G마켓",
+      "옥션",
+      "인터파크",
+      "11번가"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "대형마트",
+     "place": "하나로마트, 이마트, 홈플러스, 롯데마트(인터넷몰 제외)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "주요 서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      },
+      {
+       "spend": 1500000,
+       "cap": 50000
+      }
+     ],
+     "minPayment": 20000,
+     "limits": "건당 2만원 이상, 통합 월 1만~5만원",
+     "spendCounted": null,
+     "conditions": [
+      "전월실적 산정 시 할인대상 가맹점 이용액은 50%만 반영"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "하나로마트",
+      "이마트",
+      "홈플러스",
+      "롯데마트"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "백화점",
+     "place": "롯데·신세계·현대·AK·갤러리아 백화점(인터넷몰 제외)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "주요 서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      },
+      {
+       "spend": 1500000,
+       "cap": 50000
+      }
+     ],
+     "minPayment": 20000,
+     "limits": "건당 2만원 이상, 통합 월 1만~5만원",
+     "spendCounted": null,
+     "conditions": [
+      "전월실적 산정 시 할인대상 가맹점 이용액은 50%만 반영"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "롯데백화점",
+      "신세계백화점",
+      "현대백화점",
+      "AK백화점",
+      "갤러리아백화점"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "농협몰",
+     "place": "농협몰(nonghyupmall.com)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "주요 서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      },
+      {
+       "spend": 1500000,
+       "cap": 50000
+      }
+     ],
+     "minPayment": 20000,
+     "limits": "건당 2만원 이상, 통합 월 1만~5만원",
+     "spendCounted": null,
+     "conditions": [
+      "전월실적 산정 시 할인대상 가맹점 이용액은 50%만 반영"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "농협몰"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "편의점",
+     "place": "GS25, CU, 세븐일레븐, 미니스톱 등",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "주요 서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      },
+      {
+       "spend": 1500000,
+       "cap": 50000
+      }
+     ],
+     "minPayment": 10000,
+     "limits": "건당 1만원 이상, 통합 월 1만~5만원",
+     "spendCounted": null,
+     "conditions": [
+      "전월실적 산정 시 할인대상 가맹점 이용액은 50%만 반영"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "GS25",
+      "CU",
+      "세븐일레븐",
+      "미니스톱"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "커피",
+     "place": "스타벅스, 이디야, 커피빈",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "주요 서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      },
+      {
+       "spend": 1500000,
+       "cap": 50000
+      }
+     ],
+     "minPayment": 10000,
+     "limits": "건당 1만원 이상, 통합 월 1만~5만원",
+     "spendCounted": null,
+     "conditions": [
+      "전월실적 산정 시 할인대상 가맹점 이용액은 50%만 반영"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "스타벅스",
+      "이디야",
+      "커피빈"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "베이커리",
+     "place": "파리바게뜨, 파리크라상, 던킨도너츠, 베스킨라빈스",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "주요 서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      },
+      {
+       "spend": 1500000,
+       "cap": 50000
+      }
+     ],
+     "minPayment": 20000,
+     "limits": "건당 2만원 이상, 통합 월 1만~5만원",
+     "spendCounted": null,
+     "conditions": [
+      "전월실적 산정 시 할인대상 가맹점 이용액은 50%만 반영"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "파리바게뜨",
+      "파리크라상",
+      "던킨도너츠",
+      "베스킨라빈스"
+     ]
+    },
+    {
+     "group": "주요 서비스",
+     "label": "영화",
+     "place": "CGV, 롯데시네마, 메가박스(온라인 예매 포함, 매점 제외)",
+     "value": "1,500원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "주요 서비스 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 600000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 30000
+      },
+      {
+       "spend": 1500000,
+       "cap": 50000
+      }
+     ],
+     "minPayment": 20000,
+     "limits": "건당 2만원 이상, 통합 월 1만~5만원",
+     "spendCounted": null,
+     "conditions": [
+      "건당 1,500원 청구할인",
+      "건당 2만원 이상 조건이 영화에도 적용되는지 원문 문장만으로 불분명",
+      "전월실적 산정 시 할인대상 가맹점 이용액은 50%만 반영"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "CGV",
+      "롯데시네마",
+      "메가박스"
+     ]
+    },
+    {
+     "group": "특별 할인",
+     "label": "중국 비자 수수료",
+     "place": "중국 비자 발급센터 비자 발급 수수료",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": 30000,
+     "capScope": "연",
+     "annualCap": 30000,
+     "countLimit": 1,
+     "countScope": "연",
+     "limits": "연 1회, 최대 3만원",
+     "spendCounted": null,
+     "conditions": [
+      "주요 서비스 통합한도와 별도",
+      "사용등록 월에는 제공 안 됨"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "특별 할인",
+     "label": "인천공항 교통",
+     "place": "인천공항 리무진버스(T1, 편도 1만원 이하)·공항철도 직통열차·고속도로 통행료(소형차)",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "countLimit": 2,
+     "countScope": "연",
+     "limits": "통합 일 1회, 연 2회",
+     "spendCounted": null,
+     "conditions": [
+      "리무진 1만원 초과 시 차액 본인 부담",
+      "이용권은 K BOOKS 매장(T1 1층, T2 3층)에서 발급",
+      "사용등록 월에는 제공 안 됨"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "nh-90010009",
+   "queueKey": "nh-90010009",
+   "name": "NH농협 올바른LIFE카드(할인형)",
+   "cardType": "credit",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010009&WRS_TUP_C=M11098",
+   "termsUrl": null,
+   "brands": [
+    "국내전용",
+    "Visa",
+    "더블류"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 8000
+    },
+    {
+     "brand": "Visa",
+     "amount": 10000
+    },
+    {
+     "brand": "더블류",
+     "amount": 8000
+    }
+   ],
+   "variantGroup": "NH농협 올바른LIFE카드(할인형)",
+   "docDate": "2023-12-28",
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일(승인일 기준) 국내·외 일시불·할부(전액) 이용금액. 해외는 매출표 접수일 기준, 가족카드 미합산",
+   "grace": "카드사용등록일~다음 달 말일 실적 미달에도 최소실적구간 서비스 제공",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "대학(대학원) 등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "국세·지방세 및 공과금",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "할부 및 SMS 수수료 등",
+    "이자 및 연체료",
+    "연회비",
+    "거래취소금액",
+    "포인트 결제 시 포인트 사용분"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "무이자할부(무이자할부 행사·우수고객 무이자 지원 포함)",
+    "백화점·할인점(아울렛)·역사·쇼핑몰 입점매장(제외될 수 있음)"
+   ],
+   "sources": [
+    {
+     "file": "NH농협카드 상품 페이지 90010009 (2026-12-11 확인, 심의필 제2023-C1a-14136호)",
+     "docDate": "2023-12-28"
+    }
+   ],
+   "unverified": [
+    "WebFetch 요약으로 읽음: 건당 한도·최소 결제금액·횟수 제한은 페이지에 없다고 함(통합한도 내 횟수 제한 없음)",
+    "놀이공원 현장할인 금액 한도 없음(횟수 제한만)"
+   ],
+   "benefits": [
+    {
+     "group": "생활 청구할인",
+     "label": "온라인쇼핑",
+     "place": "농협몰, G마켓, 11번가, 인터파크, 옥션",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "올바른LIFE 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ],
+     "limits": "통합 월 8천~3만원(실적별), 횟수 제한 없음",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "농협몰",
+      "G마켓",
+      "11번가",
+      "인터파크",
+      "옥션"
+     ]
+    },
+    {
+     "group": "생활 청구할인",
+     "label": "대형마트",
+     "place": "하나로마트·클럽, 롯데마트, 이마트, 홈플러스(인터넷몰 제외)",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "올바른LIFE 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ],
+     "limits": "통합 월 8천~3만원(실적별), 횟수 제한 없음",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "하나로마트",
+      "하나로클럽",
+      "롯데마트",
+      "이마트",
+      "홈플러스"
+     ],
+     "conditions": [
+      "인터넷몰 제외"
+     ]
+    },
+    {
+     "group": "생활 청구할인",
+     "label": "병원·약국",
+     "place": "가맹점 분류상 병원·의원·한의원·건강검진센터·약국 업종",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "올바른LIFE 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ],
+     "limits": "통합 월 8천~3만원(실적별), 횟수 제한 없음",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "생활 청구할인",
+     "label": "서점",
+     "place": "온라인: 교보문고·영풍문고·반디앤루니스·예스24·알라딘·인터파크도서 / 오프라인: 서점 업종",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "올바른LIFE 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ],
+     "limits": "통합 월 8천~3만원(실적별), 횟수 제한 없음",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "conditions": [
+      "온라인은 교보문고·영풍문고·반디앤루니스·예스24·알라딘·인터파크도서만"
+     ]
+    },
+    {
+     "group": "생활 청구할인",
+     "label": "커피전문점",
+     "place": "스타벅스(사이렌오더 포함), 투썸플레이스, 커피빈, 이디야",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "올바른LIFE 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ],
+     "limits": "통합 월 8천~3만원(실적별), 횟수 제한 없음",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "스타벅스",
+      "투썸플레이스",
+      "커피빈",
+      "이디야"
+     ],
+     "conditions": [
+      "현장결제만 해당, PG 결제 제외"
+     ]
+    },
+    {
+     "group": "생활 청구할인",
+     "label": "영화",
+     "place": "CGV, 메가박스, 롯데시네마",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "올바른LIFE 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ],
+     "limits": "통합 월 8천~3만원(실적별), 횟수 제한 없음",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "CGV",
+      "메가박스",
+      "롯데시네마"
+     ],
+     "conditions": [
+      "매점 및 예매대행사이트 제외"
+     ]
+    },
+    {
+     "group": "생활 청구할인",
+     "label": "편의점",
+     "place": "가맹점 분류상 편의점 업종",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "올바른LIFE 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ],
+     "limits": "통합 월 8천~3만원(실적별), 횟수 제한 없음",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "생활 청구할인",
+     "label": "제과점",
+     "place": "파리바게뜨, 뚜레쥬르",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "올바른LIFE 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 800000,
+       "cap": 15000
+      },
+      {
+       "spend": 1500000,
+       "cap": 30000
+      }
+     ],
+     "limits": "통합 월 8천~3만원(실적별), 횟수 제한 없음",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "파리바게뜨",
+      "뚜레쥬르"
+     ]
+    },
+    {
+     "group": "부가서비스",
+     "label": "이동통신요금",
+     "place": "SKT·KT·LGU+ 이동통신요금 자동납부(알뜰폰 제외)",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": 2000,
+     "capScope": "월",
+     "perPaymentCap": 2000,
+     "countLimit": 1,
+     "countScope": "월",
+     "merchants": [
+      "SKT",
+      "KT",
+      "LGU+"
+     ],
+     "limits": "월 1회 2,000원",
+     "spendCounted": null,
+     "conditions": [
+      "통신요금이 2,000원 미만이면 자동납부된 금액까지 할인"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "놀이공원",
+     "place": "에버랜드·롯데월드·서울랜드·통도환타지아·경주월드·이월드·광주패밀리랜드·한국민속촌",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "놀이공원 통합",
+     "limits": "놀이공원 통합 월 1회, 연 6회",
+     "spendCounted": null,
+     "merchants": [
+      "에버랜드",
+      "롯데월드",
+      "서울랜드",
+      "통도환타지아",
+      "경주월드",
+      "이월드",
+      "광주패밀리랜드",
+      "한국민속촌"
+     ],
+     "conditions": [
+      "본인 자유이용권 50% 현장할인",
+      "놀이공원 통합 연 6회"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "워터파크",
+     "place": "캐리비안베이, 캘리포니아비치, 아쿠아환타지아(통도)",
+     "value": "30%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "놀이공원 통합",
+     "limits": "놀이공원 통합 월 1회, 연 6회",
+     "spendCounted": null,
+     "merchants": [
+      "캐리비안베이",
+      "캘리포니아비치",
+      "아쿠아환타지아"
+     ],
+     "conditions": [
+      "본인 입장료 30% 현장할인",
+      "아쿠아환타지아(통도)는 본인 및 동반 1인 30%",
+      "놀이공원 통합 연 6회"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "nh-90010022",
+   "queueKey": "nh-90010022",
+   "name": "위 레아카드(포인트)",
+   "cardType": "credit",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010022&WRS_TUP_C=M11083",
+   "termsUrl": null,
+   "brands": [
+    "Mastercard",
+    "유피아이"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 300000
+    },
+    {
+     "brand": "유피아이",
+     "amount": 295000
+    }
+   ],
+   "variantGroup": "위 레아카드(포인트)",
+   "docDate": "2025-07-10",
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일(승인일 기준) 본인카드 국내·외 일시불·할부 이용금액. 해외는 매출표 접수일 기준, 가족카드 미합산",
+   "grace": "카드사용등록일~익월 말일 전월실적 미달에도 기본 적립 정상 제공(추가 적립 제외)",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "대학(대학원) 등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "국세·지방세 및 공과금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "할부 및 SMS 수수료 등",
+    "이자 및 연체료",
+    "연회비",
+    "거래취소금액",
+    "포인트(전부·일부) 이용금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "대학(대학원) 등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "국세·지방세 및 공과금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "할부 및 SMS 수수료 등",
+    "이자 및 연체료",
+    "연회비",
+    "거래취소금액",
+    "포인트(전부·일부) 이용금액",
+    "무이자할부(무이자할부 행사·우수고객 무이자할부 지원 포함)"
+   ],
+   "vouchers": [
+    {
+     "name": "연 1회 선택 바우처",
+     "value": "택1: 호텔 외식이용권 23만원·상품권 20만원·NH포인트 20만점",
+     "minimumSpend": 5000000,
+     "spendPeriod": "발급월 포함 12개월(전년도) 국내·외 일시불·할부, 첫해는 50만원 이상",
+     "spendInclusions": [],
+     "spendExclusions": [
+      "대학(대학원) 등록금",
+      "교육비(학부모부담금)",
+      "임대료",
+      "국세·지방세 및 공과금",
+      "사회보험(국민건강·국민연금·고용·산재)",
+      "아파트관리비",
+      "도시가스요금",
+      "전기요금",
+      "상품권 및 선불카드류 구매(충전 포함)",
+      "단기카드대출(현금서비스)",
+      "장기카드대출(카드론)",
+      "할부 및 SMS 수수료 등",
+      "이자 및 연체료",
+      "연회비",
+      "거래취소금액",
+      "포인트(전부·일부) 이용금액",
+      "가족카드 이용금액"
+     ],
+     "conditions": [
+      "발급 초년도: 연회비 완납 + 국내·외 일시불·할부 50만원 이상",
+      "2차년도 이후: 연회비 완납 + 전년도 이용금액 500만원 이상",
+      "택1: 호텔 외식이용권 23만원·신세계상품권 20만원·농촌사랑상품권 20만원·SK상품권 20만원·NH포인트 20만점",
+      "신청 기간: 발급월 익월 1일부터 12개월, 미신청 시 소멸",
+      "한 번 선택하면 변경 불가",
+      "준법감시인 심의필 2024-6071(2024.11.21~2026.10.31)"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ],
+   "sources": [
+    {
+     "file": "NH농협카드 상품 페이지 90010022 (2026-12-11 확인, 심의필 제2025-C1a-09800호)",
+     "docDate": "2025-07-10"
+    }
+   ],
+   "unverified": [
+    "WebFetch 요약으로 읽음",
+    "가족카드 연회비 5만원",
+    "가득·가득 플러스 제휴 서비스는 카드사 공통 플랫폼이라 제외(가득 위만 기록)",
+    "월 통합 한도 50만 포인트는 페이지 원문 그대로(포인트 단위)"
+   ],
+   "benefits": [
+    {
+     "group": "기본 적립",
+     "label": "국내 기본",
+     "place": "국내 전 가맹점",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "limits": "월 통합 한도 50만P",
+     "spendCounted": null,
+     "conditions": [
+      "NH포인트"
+     ],
+     "source": {
+      "page": null
+     },
+     "shared": "기본·추가 통합",
+     "sharedCap": 500000
+    },
+    {
+     "group": "기본 적립",
+     "label": "해외 기본",
+     "place": "해외 전 가맹점",
+     "value": "2%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "limits": "월 통합 한도 50만P",
+     "spendCounted": null,
+     "conditions": [
+      "NH포인트"
+     ],
+     "source": {
+      "page": null
+     },
+     "shared": "기본·추가 통합",
+     "sharedCap": 500000
+    },
+    {
+     "group": "추가 적립",
+     "label": "국내 특별 가맹점",
+     "place": "국내 주유(LPG·충전소 제외)·백화점·골프장·면세점 업종",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "기본·추가 통합",
+     "sharedCap": 500000,
+     "limits": "월 통합 한도 50만P",
+     "spendCounted": null,
+     "conditions": [
+      "기본 1%에 추가 1%(합계 2%)"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "보너스",
+     "label": "연간 보너스",
+     "place": "연간 국내·외 일시불·할부 이용금액",
+     "value": "5만P",
+     "valueType": "적립",
+     "minimumSpend": null,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "countLimit": 1,
+     "countScope": "연",
+     "limits": "연 3천만원 이상 시 연 1회",
+     "spendCounted": null,
+     "conditions": [
+      "NH포인트 5만점, 발급월 익월 15일 적립",
+      "본인·가족카드 이용금액 각각 적용"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "공항 라운지",
+     "place": "더 라운지 멤버스 국내·외 공항 라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "countLimit": 10,
+     "countScope": "연",
+     "limits": "국내·외 통합 일 2회, 연 10회",
+     "spendCounted": null,
+     "conditions": [
+      "카드사용등록 월에는 제공 안 됨",
+      "연간 한도 1월 1일~12월 31일",
+      "동반자 1인은 동반자용 이용권 추가 다운로드",
+      "이용권 다운로드 후 24시간 유효"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "브랜드 선택 서비스",
+     "place": "Mastercard World·UnionPay Diamond 공항 발레파킹·공항 라운지·호텔 발레파킹 등 선택 서비스",
+     "value": "제공",
+     "valueType": "제공",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "limits": "전월실적 30만원 이상",
+     "spendCounted": null,
+     "conditions": [
+      "기간은 매년 1월 1일~12월 31일",
+      "상세는 국제브랜드 안내"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "가득 위",
+     "place": "특급호텔 라운지·베이커리/다이닝 무료음료 1잔, 백미당 무료음료/소프트아이스크림",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": null,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "limits": "횟수는 자세히보기 안내",
+     "spendCounted": null,
+     "conditions": [
+      "준법감시인 심의필 2026-2355(2026.04.03~2026.12.31)",
+      "제공 횟수·실적 조건은 페이지 본문에 없음"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "nh-90010024",
+   "queueKey": "nh-90010024",
+   "name": "위 레아카드(아시아나클럽)",
+   "cardType": "credit",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010024&WRS_TUP_C=M11085",
+   "termsUrl": null,
+   "brands": [
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 330000
+    }
+   ],
+   "variantGroup": "위 레아카드(아시아나클럽)",
+   "docDate": "2025-07-10",
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일(승인일 기준) 본인카드 국내·외 일시불·할부 이용금액. 해외는 매출표 접수일 기준, 가족카드 미합산",
+   "grace": "카드사용등록일~익월 말일 전월실적 미달에도 기본 적립 정상 제공(추가 적립 제외)",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "대학(대학원) 등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "국세·지방세 및 공과금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "할부 및 SMS 수수료 등",
+    "이자 및 연체료",
+    "연회비",
+    "거래취소금액",
+    "포인트(전부·일부) 이용금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "대학(대학원) 등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "국세·지방세 및 공과금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "할부 및 SMS 수수료 등",
+    "이자 및 연체료",
+    "연회비",
+    "거래취소금액",
+    "포인트(전부·일부) 이용금액",
+    "무이자할부(무이자할부 행사·우수고객 무이자할부 지원 포함)"
+   ],
+   "vouchers": [
+    {
+     "name": "연 1회 선택 바우처",
+     "value": "택1: 호텔 외식이용권 23만원·상품권 20만원·NH포인트 20만점",
+     "minimumSpend": 5000000,
+     "spendPeriod": "발급월 포함 12개월(전년도) 국내·외 일시불·할부, 첫해는 50만원 이상",
+     "spendInclusions": [],
+     "spendExclusions": [
+      "대학(대학원) 등록금",
+      "교육비(학부모부담금)",
+      "임대료",
+      "국세·지방세 및 공과금",
+      "사회보험(국민건강·국민연금·고용·산재)",
+      "아파트관리비",
+      "도시가스요금",
+      "전기요금",
+      "상품권 및 선불카드류 구매(충전 포함)",
+      "단기카드대출(현금서비스)",
+      "장기카드대출(카드론)",
+      "할부 및 SMS 수수료 등",
+      "이자 및 연체료",
+      "연회비",
+      "거래취소금액",
+      "포인트(전부·일부) 이용금액",
+      "가족카드 이용금액"
+     ],
+     "conditions": [
+      "발급 초년도: 연회비 완납 + 국내·외 일시불·할부 50만원 이상",
+      "2차년도 이후: 연회비 완납 + 전년도 이용금액 500만원 이상",
+      "택1: 호텔 외식이용권 23만원·신세계상품권 20만원·농촌사랑상품권 20만원·SK상품권 20만원·NH포인트 20만점",
+      "신청 기간: 발급월 익월 1일부터 12개월, 미신청 시 소멸",
+      "한 번 선택하면 변경 불가",
+      "준법감시인 심의필 2024-6071(2024.11.21~2026.10.31)"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ],
+   "sources": [
+    {
+     "file": "NH농협카드 상품 페이지 90010024 (2026-12-11 확인, 심의필 제2025-C1a-09800호)",
+     "docDate": "2025-07-10"
+    }
+   ],
+   "unverified": [
+    "WebFetch 요약으로 읽음",
+    "가족카드 연회비 5만원",
+    "가득·가득 플러스 제휴 서비스는 카드사 공통 플랫폼이라 제외(가득 위만 기록)",
+    "2025-04-02부터 아시아나클럽 카드 신규 신청 불가(페이지 안내)",
+    "월 통합 한도 5만 마일리지는 원 단위가 아니라 sharedCap 대신 limits에만 적음"
+   ],
+   "benefits": [
+    {
+     "group": "기본 적립",
+     "label": "국내 기본",
+     "place": "국내 전 가맹점",
+     "value": "1,000원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "limits": "기본·추가 통합 월 5만 마일",
+     "spendCounted": null,
+     "conditions": [
+      "아시아나클럽 마일리지"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "기본 적립",
+     "label": "해외 기본",
+     "place": "해외 전 가맹점",
+     "value": "1,000원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "limits": "기본·추가 통합 월 5만 마일",
+     "spendCounted": null,
+     "conditions": [
+      "아시아나클럽 마일리지"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "추가 적립",
+     "label": "국내 특별 가맹점",
+     "place": "국내 주유(LPG·충전소 제외)·백화점·골프장·면세점 업종",
+     "value": "1,000원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "limits": "기본·추가 통합 월 5만 마일",
+     "spendCounted": null,
+     "conditions": [
+      "기본 1마일에 추가 1마일(합계 1,000원당 2마일)"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "보너스",
+     "label": "연간 보너스",
+     "place": "연간 국내·외 일시불·할부 이용금액",
+     "value": "5만P",
+     "valueType": "적립",
+     "minimumSpend": null,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "countLimit": 1,
+     "countScope": "연",
+     "limits": "연 3천만원 이상 시 연 1회",
+     "spendCounted": null,
+     "conditions": [
+      "NH포인트 5만점(페이지 표기)",
+      "본인·가족카드 이용금액 각각 적용"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "공항 라운지",
+     "place": "더 라운지 멤버스 국내·외 공항 라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "countLimit": 10,
+     "countScope": "연",
+     "limits": "국내·외 통합 일 2회, 연 10회",
+     "spendCounted": null,
+     "conditions": [
+      "카드사용등록 월에는 제공 안 됨",
+      "연간 한도 1월 1일~12월 31일",
+      "동반자 1인은 동반자용 이용권 추가 다운로드",
+      "이용권 다운로드 후 24시간 유효"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "브랜드 선택 서비스",
+     "place": "Mastercard World 공항 발레파킹·공항 라운지·호텔 발레파킹 등 선택 서비스",
+     "value": "제공",
+     "valueType": "제공",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "limits": "전월실적 30만원 이상",
+     "spendCounted": null,
+     "conditions": [
+      "기간은 매년 1월 1일~12월 31일",
+      "상세는 국제브랜드 안내"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "가득 위",
+     "place": "특급호텔 라운지·베이커리/다이닝 무료음료 1잔, 백미당 무료음료/소프트아이스크림",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": null,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "limits": "횟수는 자세히보기 안내",
+     "spendCounted": null,
+     "conditions": [
+      "준법감시인 심의필 2026-2355(2026.04.03~2026.12.31)",
+      "제공 횟수·실적 조건은 페이지 본문에 없음"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "nh-90010027",
+   "queueKey": "nh-90010027",
+   "name": "위 테라카드(아시아나클럽)",
+   "cardType": "credit",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010027&WRS_TUP_C=M11088",
+   "termsUrl": null,
+   "brands": [
+    "Visa"
+   ],
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 530000
+    }
+   ],
+   "variantGroup": "위 테라카드(아시아나클럽)",
+   "docDate": "2025-07-10",
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일(승인일 기준) 본인카드 국내·외 일시불·할부 이용금액. 해외는 매출표 접수일 기준, 가족카드 미합산",
+   "grace": "카드사용등록일~익월 말일 전월실적 미달에도 기본 적립 정상 제공(추가 적립 제외)",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "대학(대학원) 등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "국세·지방세 및 공과금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "할부 및 SMS 수수료 등",
+    "이자 및 연체료",
+    "연회비",
+    "거래취소금액",
+    "포인트(전부·일부) 이용금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "대학(대학원) 등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "국세·지방세 및 공과금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "할부 및 SMS 수수료 등",
+    "이자 및 연체료",
+    "연회비",
+    "거래취소금액",
+    "포인트(전부·일부) 이용금액",
+    "무이자할부(무이자할부 행사·우수고객 무이자할부 지원 포함)"
+   ],
+   "vouchers": [
+    {
+     "name": "연 1회 선택 바우처",
+     "value": "택1: 호텔 외식·신라면세점 33만원, 상품권 30만원, NH포인트 30만점",
+     "minimumSpend": 5000000,
+     "spendPeriod": "발급월 포함 12개월(전년도) 국내·외 일시불·할부, 첫해는 50만원 이상",
+     "spendInclusions": [],
+     "spendExclusions": [
+      "대학(대학원) 등록금",
+      "교육비(학부모부담금)",
+      "임대료",
+      "국세·지방세 및 공과금",
+      "사회보험(국민건강·국민연금·고용·산재)",
+      "아파트관리비",
+      "도시가스요금",
+      "전기요금",
+      "상품권 및 선불카드류 구매(충전 포함)",
+      "단기카드대출(현금서비스)",
+      "장기카드대출(카드론)",
+      "할부 및 SMS 수수료 등",
+      "이자 및 연체료",
+      "연회비",
+      "거래취소금액",
+      "포인트(전부·일부) 이용금액",
+      "가족카드 이용금액"
+     ],
+     "conditions": [
+      "발급 초년도: 연회비 완납 + 국내·외 일시불·할부 50만원 이상",
+      "2차년도 이후: 연회비 완납 + 전년도 이용금액 500만원 이상",
+      "택1: 호텔 외식이용권 33만원·신라면세점 선불카드 33만원·신세계상품권 30만원·농촌사랑상품권 30만원·NH포인트 30만점",
+      "신청 기간: 발급월 익월 1일부터 12개월, 미신청 시 소멸",
+      "한 번 선택하면 변경 불가",
+      "준법감시인 심의필 2024-6071(2024.11.21~2026.10.31)"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ],
+   "sources": [
+    {
+     "file": "NH농협카드 상품 페이지 90010027 (2026-12-11 확인, 심의필 제2025-C1a-09801호)",
+     "docDate": "2025-07-10"
+    }
+   ],
+   "unverified": [
+    "WebFetch 요약으로 읽음",
+    "가족카드 연회비 5만원",
+    "가득·가득 플러스 제휴 서비스는 카드사 공통 플랫폼이라 제외(가득 위만 기록)",
+    "월 적립 한도: 페이지에 문장 없음(한도 없음이라는 말도 없음)",
+    "스타벅스 4천원 할인의 최소 결제금액: 페이지에 없음",
+    "2025-04-02부터 아시아나클럽 카드 신규 신청 불가(페이지 안내)"
+   ],
+   "benefits": [
+    {
+     "group": "기본 적립",
+     "label": "국내 기본",
+     "place": "국내 전 가맹점",
+     "value": "1,000원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "conditions": [
+      "아시아나클럽 마일리지",
+      "자동차 판매·제약업종은 기본 적립만"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "기본 적립",
+     "label": "해외 기본",
+     "place": "해외 전 가맹점",
+     "value": "1,000원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "conditions": [
+      "아시아나클럽 마일리지",
+      "자동차 판매·제약업종은 기본 적립만"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "추가 적립",
+     "label": "국내 주말",
+     "place": "국내 토·일 이용",
+     "value": "1,000원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "conditions": [
+      "기본에 추가 1마일(합계 1,000원당 2마일)",
+      "자동차 판매·제약업종 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "추가 적립",
+     "label": "해외 주말",
+     "place": "해외 토·일 이용",
+     "value": "1,000원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "conditions": [
+      "기본에 추가 1마일(합계 1,000원당 3마일)",
+      "자동차 판매·제약업종 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "스타벅스",
+     "place": "전 세계 스타벅스 음료 구매",
+     "value": "4,000원",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": 4000,
+     "capScope": "월",
+     "perPaymentCap": 4000,
+     "countLimit": 1,
+     "countScope": "월",
+     "merchants": [
+      "스타벅스"
+     ],
+     "limits": "월 1회, 연 12회",
+     "spendCounted": null,
+     "conditions": [
+      "청구할인"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "공항 라운지",
+     "place": "더 라운지 멤버스 국내·외 공항 라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "countLimit": 20,
+     "countScope": "연",
+     "limits": "국내·외 통합 일 2회, 연 20회",
+     "spendCounted": null,
+     "conditions": [
+      "카드사용등록 월에는 제공 안 됨",
+      "연간 한도 1월 1일~12월 31일",
+      "동반자 1인은 동반자용 이용권 추가 다운로드",
+      "이용권 다운로드 후 24시간 유효"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "브랜드 선택 서비스",
+     "place": "VISA Signature 공항 발레파킹·공항 라운지·호텔 발레파킹 등 선택 서비스",
+     "value": "제공",
+     "valueType": "제공",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "limits": "전월실적 30만원 이상",
+     "spendCounted": null,
+     "conditions": [
+      "기간은 매년 1월 1일~12월 31일",
+      "상세는 국제브랜드 안내"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "가득 위",
+     "place": "특급호텔 라운지·베이커리/다이닝 무료음료 1잔, 백미당 무료음료/소프트아이스크림",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": null,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "limits": "횟수는 자세히보기 안내",
+     "spendCounted": null,
+     "conditions": [
+      "준법감시인 심의필 2026-2355(2026.04.03~2026.12.31)",
+      "제공 횟수·실적 조건은 페이지 본문에 없음"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "nh-90010028",
+   "queueKey": "nh-90010028",
+   "name": "위 테라카드(포인트)",
+   "cardType": "credit",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010028&WRS_TUP_C=M11086",
+   "termsUrl": null,
+   "brands": [
+    "Visa",
+    "유피아이"
+   ],
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 500000
+    },
+    {
+     "brand": "유피아이",
+     "amount": 495000
+    }
+   ],
+   "variantGroup": "위 테라카드(포인트)",
+   "docDate": "2025-07-10",
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일(승인일 기준) 본인카드 국내·외 일시불·할부 이용금액. 해외는 매출표 접수일 기준, 가족카드 미합산",
+   "grace": "카드사용등록일~익월 말일 전월실적 미달에도 기본 적립 정상 제공(추가 적립 제외)",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "대학(대학원) 등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "국세·지방세 및 공과금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "할부 및 SMS 수수료 등",
+    "이자 및 연체료",
+    "연회비",
+    "거래취소금액",
+    "포인트(전부·일부) 이용금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "대학(대학원) 등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "국세·지방세 및 공과금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "할부 및 SMS 수수료 등",
+    "이자 및 연체료",
+    "연회비",
+    "거래취소금액",
+    "포인트(전부·일부) 이용금액",
+    "무이자할부(무이자할부 행사·우수고객 무이자할부 지원 포함)"
+   ],
+   "vouchers": [
+    {
+     "name": "연 1회 선택 바우처",
+     "value": "택1: 호텔 외식·신라면세점 33만원, 상품권 30만원, NH포인트 30만점",
+     "minimumSpend": 5000000,
+     "spendPeriod": "발급월 포함 12개월(전년도) 국내·외 일시불·할부, 첫해는 50만원 이상",
+     "spendInclusions": [],
+     "spendExclusions": [
+      "대학(대학원) 등록금",
+      "교육비(학부모부담금)",
+      "임대료",
+      "국세·지방세 및 공과금",
+      "사회보험(국민건강·국민연금·고용·산재)",
+      "아파트관리비",
+      "도시가스요금",
+      "전기요금",
+      "상품권 및 선불카드류 구매(충전 포함)",
+      "단기카드대출(현금서비스)",
+      "장기카드대출(카드론)",
+      "할부 및 SMS 수수료 등",
+      "이자 및 연체료",
+      "연회비",
+      "거래취소금액",
+      "포인트(전부·일부) 이용금액",
+      "가족카드 이용금액"
+     ],
+     "conditions": [
+      "발급 초년도: 연회비 완납 + 국내·외 일시불·할부 50만원 이상",
+      "2차년도 이후: 연회비 완납 + 전년도 이용금액 500만원 이상",
+      "택1: 호텔 외식이용권 33만원·신라면세점 선불카드 33만원·신세계상품권 30만원·농촌사랑상품권 30만원·NH포인트 30만점",
+      "신청 기간: 발급월 익월 1일부터 12개월, 미신청 시 소멸",
+      "한 번 선택하면 변경 불가",
+      "준법감시인 심의필 2024-6071(2024.11.21~2026.10.31)"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ],
+   "sources": [
+    {
+     "file": "NH농협카드 상품 페이지 90010028 (2026-12-11 확인, 심의필 제2025-C1a-09801호)",
+     "docDate": "2025-07-10"
+    }
+   ],
+   "unverified": [
+    "WebFetch 요약으로 읽음",
+    "가족카드 연회비 5만원",
+    "가득·가득 플러스 제휴 서비스는 카드사 공통 플랫폼이라 제외(가득 위만 기록)",
+    "월 적립 한도: 페이지에 문장 없음(한도 없음이라는 말도 없음)",
+    "스타벅스 4천원 할인의 최소 결제금액: 페이지에 없음"
+   ],
+   "benefits": [
+    {
+     "group": "기본 적립",
+     "label": "국내 기본",
+     "place": "국내 전 가맹점",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "conditions": [
+      "NH포인트",
+      "자동차 판매·제약업종은 기본 적립만"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "기본 적립",
+     "label": "해외 기본",
+     "place": "해외 전 가맹점",
+     "value": "2%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "conditions": [
+      "NH포인트",
+      "자동차 판매·제약업종은 기본 적립만"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "추가 적립",
+     "label": "국내 주말",
+     "place": "국내 토·일 이용",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "conditions": [
+      "기본 1%에 추가 1%(합계 2%)",
+      "자동차 판매·제약업종 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "추가 적립",
+     "label": "해외 주말",
+     "place": "해외 토·일 이용",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "conditions": [
+      "기본 2%에 추가 1%(합계 3%)",
+      "자동차 판매·제약업종 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "스타벅스",
+     "place": "전 세계 스타벅스 음료 구매",
+     "value": "4,000원",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": 4000,
+     "capScope": "월",
+     "perPaymentCap": 4000,
+     "countLimit": 1,
+     "countScope": "월",
+     "merchants": [
+      "스타벅스"
+     ],
+     "limits": "월 1회, 연 12회",
+     "spendCounted": null,
+     "conditions": [
+      "청구할인"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "공항 라운지",
+     "place": "더 라운지 멤버스 국내·외 공항 라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "countLimit": 20,
+     "countScope": "연",
+     "limits": "국내·외 통합 일 2회, 연 20회",
+     "spendCounted": null,
+     "conditions": [
+      "카드사용등록 월에는 제공 안 됨",
+      "연간 한도 1월 1일~12월 31일",
+      "동반자 1인은 동반자용 이용권 추가 다운로드",
+      "이용권 다운로드 후 24시간 유효"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "브랜드 선택 서비스",
+     "place": "VISA Signature·UnionPay Diamond 공항 발레파킹·공항 라운지·호텔 발레파킹 등 선택 서비스",
+     "value": "제공",
+     "valueType": "제공",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "limits": "전월실적 30만원 이상",
+     "spendCounted": null,
+     "conditions": [
+      "기간은 매년 1월 1일~12월 31일",
+      "상세는 국제브랜드 안내"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "가득 위",
+     "place": "특급호텔 라운지·베이커리/다이닝 무료음료 1잔, 백미당 무료음료/소프트아이스크림",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": null,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "limits": "횟수는 자세히보기 안내",
+     "spendCounted": null,
+     "conditions": [
+      "준법감시인 심의필 2026-2355(2026.04.03~2026.12.31)",
+      "제공 횟수·실적 조건은 페이지 본문에 없음"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "nh-90010057",
+   "queueKey": "nh-90010057",
+   "name": "ON PLATINUM카드(포인트)",
+   "cardType": "credit",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010057&WRS_TUP_C=F10051",
+   "termsUrl": null,
+   "brands": [
+    "국내전용",
+    "Visa",
+    "더블류"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 118000
+    },
+    {
+     "brand": "Visa",
+     "amount": 120000
+    },
+    {
+     "brand": "더블류",
+     "amount": 118000
+    }
+   ],
+   "variantGroup": "ON PLATINUM카드(포인트)",
+   "docDate": "2025-07-11",
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일(승인일 기준) 국내·외 일시불·할부 이용금액. 해외는 매출표 접수일 기준, 가족카드 미합산",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "대학(대학원) 등록금",
+    "교육비(학부모 부담금)",
+    "임대료",
+    "각종 세금 및 공과금",
+    "상하수도요금",
+    "과태료(범칙금)",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "거래취소금액",
+    "포인트 결제 시 포인트 사용분"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "대학(대학원) 등록금",
+    "교육비(학부모 부담금)",
+    "임대료",
+    "각종 세금 및 공과금",
+    "상하수도요금",
+    "과태료(범칙금)",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "거래취소금액",
+    "포인트 결제 시 포인트 사용분",
+    "무이자 할부(무이자 할부 행사·우수고객 무이자 할부 지원 포함)"
+   ],
+   "grace": "카드사용등록일~다음 달 말일 실적 미달 시 기본 0.8%만, 50만원 충족 시 더블적립",
+   "sources": [
+    {
+     "file": "NH농협카드 상품 페이지 90010057 (2026-12-11 확인, 심의필 제2025-C1a-09876호)",
+     "docDate": "2025-07-11"
+    }
+   ],
+   "unverified": [
+    "WebFetch 요약으로 읽음",
+    "card minimumSpend 50만원은 더블적립 기준(기본 0.8%는 무실적), 라운지·브랜드 서비스는 30만원",
+    "가족카드 연회비 5만원"
+   ],
+   "benefits": [
+    {
+     "group": "포인트",
+     "label": "기본 적립",
+     "place": "국내·외 전 가맹점",
+     "value": "0.8%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "limits": "한도 없음",
+     "spendCounted": null,
+     "conditions": [
+      "NH포인트 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "더블적립",
+     "label": "온라인쇼핑",
+     "place": "G마켓, 옥션, 11번가, 쿠팡, 농협몰",
+     "value": "0.8%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "merchants": [
+      "G마켓",
+      "옥션",
+      "11번가",
+      "쿠팡",
+      "농협몰"
+     ],
+     "limits": "한도 없음",
+     "spendCounted": null,
+     "conditions": [
+      "기본 0.8%에 추가 0.8%(합계 1.6%)"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "더블적립",
+     "label": "오프라인쇼핑",
+     "place": "롯데·신세계·현대·갤러리아·AK백화점(인터넷몰 제외)",
+     "value": "0.8%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "merchants": [
+      "롯데백화점",
+      "신세계백화점",
+      "현대백화점",
+      "갤러리아백화점",
+      "AK백화점"
+     ],
+     "limits": "한도 없음",
+     "spendCounted": null,
+     "conditions": [
+      "기본 0.8%에 추가 0.8%(합계 1.6%)",
+      "인터넷몰 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "더블적립",
+     "label": "여가/커피",
+     "place": "골프장(골프연습장·스크린골프 포함), 면세점(인터넷몰 포함), 스타벅스",
+     "value": "0.8%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "merchants": [
+      "스타벅스"
+     ],
+     "limits": "한도 없음",
+     "spendCounted": null,
+     "conditions": [
+      "기본 0.8%에 추가 0.8%(합계 1.6%)",
+      "골프장에 골프연습장·스크린골프 연습장 포함",
+      "커피는 백화점·할인점(아울렛) 입점매장 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "더블적립",
+     "label": "구독",
+     "place": "넷플릭스, 유튜브 프리미엄, 밀리의 서재",
+     "value": "0.8%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "merchants": [
+      "넷플릭스",
+      "유튜브 프리미엄",
+      "밀리의 서재"
+     ],
+     "limits": "한도 없음",
+     "spendCounted": null,
+     "conditions": [
+      "기본 0.8%에 추가 0.8%(합계 1.6%)"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "더블적립",
+     "label": "편리미엄",
+     "place": "배달의민족, 런드리고",
+     "value": "0.8%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "merchants": [
+      "배달의민족",
+      "런드리고"
+     ],
+     "limits": "한도 없음",
+     "spendCounted": null,
+     "conditions": [
+      "기본 0.8%에 추가 0.8%(합계 1.6%)"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "보너스",
+     "label": "분기 보너스",
+     "place": "본인카드 분기 국내·외 일시불·할부 이용실적",
+     "value": "1만5천~2만5천P",
+     "valueType": "적립",
+     "minimumSpend": null,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "countLimit": 4,
+     "countScope": "연",
+     "limits": "분기별 1회, 연 4회",
+     "spendCounted": null,
+     "conditions": [
+      "분기 100만원 이상 150만원 미만: 1만5천 NH포인트",
+      "분기 150만원 이상: 2만5천 NH포인트",
+      "연회비 납부 필요, 다음 분기 첫 달 15일 이후 제공",
+      "본인회원만"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "공항 라운지",
+     "place": "더 라운지 멤버스 국내·외 공항 라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "countLimit": 3,
+     "countScope": "연",
+     "limits": "국내·외 통합 일 1회, 연 3회",
+     "spendCounted": null,
+     "conditions": [
+      "카드사용등록 월에는 제공 안 됨",
+      "연간 한도 1월 1일~12월 31일",
+      "이용권 다운로드 후 24시간 유효",
+      "본인·가족회원 실적 각각 산정"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "VISA 선택 서비스",
+     "place": "VISA Platinum 공항 발레파킹·공항 라운지·호텔 발레파킹 등 선택 서비스",
+     "value": "제공",
+     "valueType": "제공",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "limits": "전월실적 30만원 이상",
+     "spendCounted": null,
+     "conditions": [
+      "기간은 매년 1월 1일~12월 31일 단위",
+      "상세는 국제브랜드 안내"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "nh-90010059",
+   "queueKey": "nh-90010059",
+   "name": "ON PLATINUM카드(아시아나클럽)",
+   "cardType": "credit",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010059&WRS_TUP_C=F10053",
+   "termsUrl": null,
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 128000
+    },
+    {
+     "brand": "Visa",
+     "amount": 130000
+    }
+   ],
+   "variantGroup": "ON PLATINUM카드(아시아나클럽)",
+   "docDate": "2025-07-11",
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일(승인일 기준) 국내·외 일시불·할부 이용금액. 해외는 매출표 접수일 기준, 가족카드 미합산",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "대학(대학원) 등록금",
+    "교육비(학부모 부담금)",
+    "임대료",
+    "각종 세금 및 공과금",
+    "상하수도요금",
+    "과태료(범칙금)",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "거래취소금액",
+    "포인트 결제 시 포인트 사용분"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "대학(대학원) 등록금",
+    "교육비(학부모 부담금)",
+    "임대료",
+    "각종 세금 및 공과금",
+    "상하수도요금",
+    "과태료(범칙금)",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드류 구매(충전 포함)",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "거래취소금액",
+    "포인트 결제 시 포인트 사용분",
+    "무이자 할부(무이자 할부 행사·우수고객 무이자 할부 지원 포함)"
+   ],
+   "grace": null,
+   "sources": [
+    {
+     "file": "NH농협카드 상품 페이지 90010059 (2026-12-11 확인, 심의필 제2025-C1a-09876호)",
+     "docDate": "2025-07-11"
+    }
+   ],
+   "unverified": [
+    "WebFetch 요약으로 읽음",
+    "페이지: 2025-04-02부터 아시아나클럽 카드 신청 불가(신규 발급 중단)",
+    "마일리지 적립은 전월실적 조건·한도 없음, 라운지·브랜드 서비스만 30만원",
+    "가족카드 연회비 5만원"
+   ],
+   "benefits": [
+    {
+     "group": "마일리지",
+     "label": "기본 적립",
+     "place": "국내·외 전 가맹점",
+     "value": "1,000원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "limits": "한도 없음",
+     "spendCounted": null,
+     "conditions": [
+      "아시아나클럽 마일리지",
+      "소수점 이하 반올림, 결제일 후 10영업일 적립"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "보너스",
+     "label": "분기 보너스",
+     "place": "본인카드 분기 국내·외 일시불·할부 이용실적",
+     "value": "750~1,500마일",
+     "valueType": "적립",
+     "minimumSpend": null,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "countLimit": 4,
+     "countScope": "연",
+     "limits": "분기별 1회, 연 4회",
+     "spendCounted": null,
+     "conditions": [
+      "분기 100만원 이상 150만원 미만: 750마일",
+      "분기 150만원 이상: 1,500마일",
+      "연회비 납부 필요, 다음 분기 첫 달 15일 이후 제공",
+      "본인회원만"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "공항 라운지",
+     "place": "더 라운지 멤버스 국내·외 공항 라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "countLimit": 3,
+     "countScope": "연",
+     "limits": "국내·외 통합 일 1회, 연 3회",
+     "spendCounted": null,
+     "conditions": [
+      "카드사용등록 월에는 제공 안 됨",
+      "연간 한도 1월 1일~12월 31일",
+      "이용권 다운로드 후 24시간 유효",
+      "본인·가족회원 실적 각각 산정"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "VISA 선택 서비스",
+     "place": "VISA Platinum 공항 발레파킹·공항 라운지·호텔 발레파킹 등 선택 서비스",
+     "value": "제공",
+     "valueType": "제공",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "limits": "전월실적 30만원 이상",
+     "spendCounted": null,
+     "conditions": [
+      "기간은 매년 1월 1일~12월 31일 단위",
+      "상세는 국제브랜드 안내"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "nh-90010153",
+   "queueKey": "nh-90010153",
+   "name": "NH FIT 체크할인형(경남FC)",
+   "cardType": "debit",
+   "url": "https://card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=90010153&WRS_TUP_C=F20106",
+   "termsUrl": null,
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "NH FIT 체크할인형(경남FC)",
+   "docDate": "2022-06-09",
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일(승인일 기준) 국내·외 일시불·할부 합산. 해외는 매출표 접수일 기준",
+   "grace": "최초 발급카드는 사용등록 후 익월 말일까지 실적 무관 10대 업종 0.5%·해외 2%·ATM 면제",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "대학(대학원) 등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "각종 세금 및 공과금",
+    "상하수도요금",
+    "과태료(범칙금)",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드 구매(충전 포함)",
+    "가상화폐 거래소 이용금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "거래 취소금액",
+    "포인트 결제 시 포인트 사용분"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "대학(대학원) 등록금",
+    "교육비(학부모부담금)",
+    "임대료",
+    "각종 세금 및 공과금",
+    "상하수도요금",
+    "과태료(범칙금)",
+    "우체국 우편요금",
+    "사회보험(국민건강·국민연금·고용·산재)",
+    "아파트관리비",
+    "도시가스요금",
+    "전기요금",
+    "상품권 및 선불카드 구매(충전 포함)",
+    "가상화폐 거래소 이용금액",
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "각종 수수료 및 이자",
+    "연체료",
+    "연회비",
+    "거래 취소금액",
+    "포인트 결제 시 포인트 사용분",
+    "무이자 할부(무이자 행사·우수고객 무이자 포함)",
+    "상품권·선물하기·현금성 상품",
+    "일부 간편결제(제외될 수 있음)"
+   ],
+   "sources": [
+    {
+     "file": "NH농협카드 상품 페이지 90010153 (2026-12-11 확인, 심의필 제2022-C1a-04456호)",
+     "docDate": "2022-06-09"
+    }
+   ],
+   "unverified": [
+    "WebFetch 요약으로 읽음",
+    "10대 업종 적립률 0.5%/1.0%는 표에서 쇼핑 행에만 보임(병합 칸으로 보고 전 업종에 적용)",
+    "전월실적 20만원 미만 시 10대 업종 캐시백 여부 원문에 없음",
+    "월간 통합 할인한도(1만/2만/3만원)가 경남FC 입장료에 적용되는지 원문에 명시 없음",
+    "경남FC 입장료 전월실적 조건 원문에 없음"
+   ],
+   "benefits": [
+    {
+     "group": "10대 업종 캐시백",
+     "label": "쇼핑",
+     "place": "하나로마트, 하나로클럽, 농협몰",
+     "value": "0.5~1.0%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "10대 업종 통합",
+     "sharedCap": 30000,
+     "limits": "20만↑ 0.5%, 50만↑ 1.0%, 통합 월 3만원",
+     "spendCounted": null,
+     "conditions": [
+      "전월실적 20만원 이상~50만원 미만 0.5%, 50만원 이상 1.0%",
+      "결제일에 일괄 입금"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "하나로마트",
+      "하나로클럽",
+      "농협몰"
+     ]
+    },
+    {
+     "group": "10대 업종 캐시백",
+     "label": "편의점",
+     "place": "GS25, CU, 세븐일레븐",
+     "value": "0.5~1.0%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "10대 업종 통합",
+     "sharedCap": 30000,
+     "limits": "20만↑ 0.5%, 50만↑ 1.0%, 통합 월 3만원",
+     "spendCounted": null,
+     "conditions": [
+      "전월실적 20만원 이상~50만원 미만 0.5%, 50만원 이상 1.0%",
+      "결제일에 일괄 입금",
+      "현장결제만",
+      "지하철 역사·백화점·아울렛 입점 매장 제외"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "GS25",
+      "CU",
+      "세븐일레븐"
+     ]
+    },
+    {
+     "group": "10대 업종 캐시백",
+     "label": "H&B",
+     "place": "올리브영",
+     "value": "0.5~1.0%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "10대 업종 통합",
+     "sharedCap": 30000,
+     "limits": "20만↑ 0.5%, 50만↑ 1.0%, 통합 월 3만원",
+     "spendCounted": null,
+     "conditions": [
+      "전월실적 20만원 이상~50만원 미만 0.5%, 50만원 이상 1.0%",
+      "결제일에 일괄 입금",
+      "현장결제만"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "올리브영"
+     ]
+    },
+    {
+     "group": "10대 업종 캐시백",
+     "label": "온라인도서",
+     "place": "인터파크도서, 알라딘, 교보문고(온라인)",
+     "value": "0.5~1.0%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "10대 업종 통합",
+     "sharedCap": 30000,
+     "limits": "20만↑ 0.5%, 50만↑ 1.0%, 통합 월 3만원",
+     "spendCounted": null,
+     "conditions": [
+      "전월실적 20만원 이상~50만원 미만 0.5%, 50만원 이상 1.0%",
+      "결제일에 일괄 입금",
+      "공식 홈페이지·앱 결제 건만"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "인터파크도서",
+      "알라딘",
+      "교보문고"
+     ]
+    },
+    {
+     "group": "10대 업종 캐시백",
+     "label": "영화",
+     "place": "CGV, 롯데시네마, 메가박스",
+     "value": "0.5~1.0%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "10대 업종 통합",
+     "sharedCap": 30000,
+     "limits": "20만↑ 0.5%, 50만↑ 1.0%, 통합 월 3만원",
+     "spendCounted": null,
+     "conditions": [
+      "전월실적 20만원 이상~50만원 미만 0.5%, 50만원 이상 1.0%",
+      "결제일에 일괄 입금",
+      "현장결제 및 공식 홈페이지·앱 온라인 결제"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "CGV",
+      "롯데시네마",
+      "메가박스"
+     ]
+    },
+    {
+     "group": "10대 업종 캐시백",
+     "label": "커피",
+     "place": "스타벅스(사이렌오더 포함), 투썸플레이스, 이디야",
+     "value": "0.5~1.0%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "10대 업종 통합",
+     "sharedCap": 30000,
+     "limits": "20만↑ 0.5%, 50만↑ 1.0%, 통합 월 3만원",
+     "spendCounted": null,
+     "conditions": [
+      "전월실적 20만원 이상~50만원 미만 0.5%, 50만원 이상 1.0%",
+      "결제일에 일괄 입금",
+      "현장 식음료 결제만",
+      "지하철 역사·백화점·아울렛 입점 매장 제외"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "스타벅스",
+      "투썸플레이스",
+      "이디야"
+     ]
+    },
+    {
+     "group": "10대 업종 캐시백",
+     "label": "베이커리",
+     "place": "파리바게뜨, 뚜레쥬르, 베스킨라빈스",
+     "value": "0.5~1.0%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "10대 업종 통합",
+     "sharedCap": 30000,
+     "limits": "20만↑ 0.5%, 50만↑ 1.0%, 통합 월 3만원",
+     "spendCounted": null,
+     "conditions": [
+      "전월실적 20만원 이상~50만원 미만 0.5%, 50만원 이상 1.0%",
+      "결제일에 일괄 입금",
+      "현장결제만",
+      "지하철 역사·백화점·아울렛 입점 매장 제외"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "파리바게뜨",
+      "뚜레쥬르",
+      "베스킨라빈스"
+     ]
+    },
+    {
+     "group": "10대 업종 캐시백",
+     "label": "해외관련",
+     "place": "면세점(현장결제), 공항리무진(후불교통)",
+     "value": "0.5~1.0%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "10대 업종 통합",
+     "sharedCap": 30000,
+     "limits": "20만↑ 0.5%, 50만↑ 1.0%, 통합 월 3만원",
+     "spendCounted": null,
+     "conditions": [
+      "전월실적 20만원 이상~50만원 미만 0.5%, 50만원 이상 1.0%",
+      "결제일에 일괄 입금",
+      "면세점은 현장결제만",
+      "공항리무진은 실물카드 후불교통 이용 시만"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "10대 업종 캐시백",
+     "label": "대중교통",
+     "place": "버스, 지하철(후불교통)",
+     "value": "0.5~1.0%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "10대 업종 통합",
+     "sharedCap": 30000,
+     "limits": "20만↑ 0.5%, 50만↑ 1.0%, 통합 월 3만원",
+     "spendCounted": null,
+     "conditions": [
+      "전월실적 20만원 이상~50만원 미만 0.5%, 50만원 이상 1.0%",
+      "결제일에 일괄 입금",
+      "실물카드 후불교통 이용 시만",
+      "시외·고속버스 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "10대 업종 캐시백",
+     "label": "통신",
+     "place": "SKT, KT, LGU+ 이동통신요금 자동납부(알뜰폰 제외)",
+     "value": "0.5~1.0%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": "월",
+     "shared": "10대 업종 통합",
+     "sharedCap": 30000,
+     "limits": "20만↑ 0.5%, 50만↑ 1.0%, 통합 월 3만원",
+     "spendCounted": null,
+     "conditions": [
+      "전월실적 20만원 이상~50만원 미만 0.5%, 50만원 이상 1.0%",
+      "결제일에 일괄 입금",
+      "자동납부 건만"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "SKT",
+      "KT",
+      "LGU+"
+     ]
+    },
+    {
+     "group": "해외",
+     "label": "해외 이용",
+     "place": "해외 가맹점",
+     "value": "2%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": 100000,
+     "capScope": "월",
+     "minPayment": 10000,
+     "limits": "건당 1만원 이상, 월 10만원 한도",
+     "spendCounted": null,
+     "conditions": [
+      "결제일에 일괄 입금",
+      "월간 통합할인한도와 별도"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "해외 ATM 수수료",
+     "place": "해외 ATM 현금인출 수수료($3)",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "minPayment": 10000,
+     "countLimit": 2,
+     "countScope": "월",
+     "limits": "건당 1만원 이상 인출, 월 2회",
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "공항 라운지",
+     "place": "인천공항 마티나 일반·스카이허브·SPC라운지·롯데라운지L, 김포·김해공항 스카이허브",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "countLimit": 1,
+     "countScope": "연",
+     "limits": "월 1회, 연 1회",
+     "spendCounted": null,
+     "conditions": [
+      "사용등록 월에는 제공 안 됨",
+      "당일 출발 탑승권과 카드 제시"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "부가서비스",
+     "label": "놀이공원",
+     "place": "에버랜드·롯데월드·서울랜드·통도환타지아·경주월드·이월드·금호패밀리랜드·한국민속촌",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "countLimit": 1,
+     "countScope": "월",
+     "limits": "월 1회, 연 6회",
+     "spendCounted": null,
+     "conditions": [
+      "본인 자유이용권 50% 현장할인",
+      "캐리비안베이·캘리포니아비치 본인 입장료 30%",
+      "아쿠아환타지아(통도) 본인·동반 1인 입장료 30%",
+      "연 6회, 월간 통합한도에서 제외",
+      "사용등록 월에는 제공 안 됨"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "경남FC",
+     "label": "경남FC 입장료",
+     "place": "경남FC 홈구장 입장권(티켓링크 가맹점 구매)",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 800000,
+       "cap": 20000
+      },
+      {
+       "spend": 1200000,
+       "cap": 30000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 1000,
+     "minPayment": 10000,
+     "countLimit": 2,
+     "countScope": "월",
+     "merchants": [
+      "티켓링크"
+     ],
+     "limits": "입장권 1만원 이상, 일 1회, 월 2회",
+     "spendCounted": null,
+     "conditions": [
+      "체크카드 1,000원 청구할인(신용카드는 3,000원)",
+      "좌석 종류 관계없이 정액",
+      "tiers는 월간 통합 할인한도 표(적용 여부 원문에 명시 없음)",
+      "메가스토어 품목별 5~10% 구단 자체 현장할인"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  }
+ ]
+}

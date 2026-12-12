@@ -1,0 +1,88 @@
+{
+ "type": "card-terms",
+ "issuer": "트래블월렛",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "travelwallet-travelpay",
+   "queueKey": "travelwallet-travelpay",
+   "name": "트래블페이 카드",
+   "cardType": "prepaid",
+   "url": "https://www.travel-wallet.com/en/docs/product_manual",
+   "termsUrl": null,
+   "brands": [
+    "Visa"
+   ],
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "트래블페이 카드",
+   "docDate": "2026-12-11",
+   "minimumSpend": 0,
+   "spendBasis": null,
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [],
+   "benefitInclusions": [],
+   "benefitExclusions": [],
+   "sources": [
+    {
+     "file": "트래블월렛 상품설명서 docs/product_manual v1.0 (2024년 8월 기준, 2026-12-11 확인, 심의필 없음)",
+     "docDate": null
+    },
+    {
+     "file": "트래블월렛 홈페이지 /en (2026-12-11 확인)",
+     "docDate": null
+    }
+   ],
+   "unverified": [
+    "docDate: 상품설명서 기준일이 '2024년 8월'(일 없음)이라 확인일로 둠",
+    "해외 ATM 출금 수수료 면제 조건: 문서에 없음",
+    "국내 결제 적립·캐시백: 문서에 없음",
+    "환전 수수료 0%(USD·JPY·EUR)는 홈페이지 문구",
+    "발급사 이름: 문서에 'the company'로만 표기"
+   ],
+   "benefits": [
+    {
+     "group": "해외",
+     "label": "해외결제 수수료",
+     "place": "해외 가맹점 결제(모든 통화)",
+     "value": "수수료 0%",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "모든 통화 카드 거래 수수료 0%"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "환전 수수료",
+     "place": "USD·JPY·EUR 충전 환전",
+     "value": "수수료 0%",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "홈페이지 기준 USD·JPY·EUR 환전 수수료 0%",
+      "고시 환율 적용"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  }
+ ]
+}

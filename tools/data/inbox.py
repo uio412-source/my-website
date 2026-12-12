@@ -70,6 +70,10 @@ ISSUERS = {
     "신협": "cu", "우체국예금": "post", "전북은행": "jb", "카카오뱅크": "kakaobank", "케이뱅크": "kbank", "토스뱅크": "tossbank",
     "MG새마을금고": "mg", "새마을금고": "mg",
 }
+# 선불카드(충전식)를 내는 핀테크 회사 — card-terms에서만 받습니다(카드 DB type prepaid, 2026-12-11).
+# 여신금융협회 상품설명서가 없어 회사 공식 상품 페이지·상품설명서(없으면 회사 공식 보도자료)가 근거입니다.
+PREPAID_ISSUERS = {"KG파이낸셜": "kg", "NHN페이코": "payco", "네이버페이": "npay", "코나카드": "kona", "트래블월렛": "travelwallet", "한패스": "hanpass"}
+PREPAID_DOMAINS = ("mobilcard.co.kr", "payco.com", "navercorp.com", "konacard.co.kr", "travel-wallet.com", "hanpass.com")
 # 출처로 인정하는 도메인 (카드사 공식 + 발급 이벤트를 여는 플랫폼)
 CARD_DOMAINS = (
     "shinhancard.com", "kbcard.com", "samsungcard.com", "hyundaicard.com", "wooricard.com", "hanacard.co.kr",
@@ -182,8 +186,10 @@ def _keys(p: Problems, where: str, obj: dict, required: set, optional: set):
 
 # ---------------- 양식 검사 ----------------
 def check_card_events(doc: dict, where: str, p: Problems):
-    if not _keys(p, where, doc, {"type", "issuer", "collectedAt", "collector", "listUrls", "events"}, set()):
+    if not _keys(p, where, doc, {"type", "issuer", "collectedAt", "collector", "listUrls", "events"}, {"listCheck"}):
         return
+    if "listCheck" in doc:
+        check_list_check(doc["listCheck"], f"{where} listCheck", p)
     issuer = doc.get("issuer")
     if issuer not in ISSUERS:
         p.add(where, f"issuer는 {', '.join(ISSUERS)} 중 하나여야 합니다")
@@ -242,6 +248,77 @@ def check_card_events(doc: dict, where: str, p: Problems):
             p.add(w, "cashbackIsMaximum은 true/false")
         if "channel" in e and not _text(e["channel"], 2, 20):
             p.add(w, "channel은 2~20자 (예: 카드사 공식, 네이버페이, 카카오페이, 페이북)")
+
+
+def check_list_check(lc, where: str, p: Problems):
+    """공식 목록 대조 결과. stillListed = 오늘도 목록에 있는 기존 이벤트(확인일만 갱신),
+    delisted = 목록 전체를 끝까지 봤는데 없는 기존 이벤트(종료 처리). delisted는 complete=true일 때만."""
+    if not _keys(p, where, lc, {"complete", "stillListed", "delisted"}, set()):
+        return
+    if not isinstance(lc.get("complete"), bool):
+        p.add(where, "complete는 true/false (목록을 끝까지 다 봤으면 true)")
+    lists = {}
+    for k in ("stillListed", "delisted"):
+        v = lc.get(k)
+        if not isinstance(v, list) or not all(isinstance(i, str) and ID.match(i) and len(i) <= 64 for i in v):
+            p.add(where, f"{k}는 기존 이벤트 id 배열")
+            v = []
+        if len(set(v)) != len(v):
+            p.add(where, f"{k} 안에 같은 id가 두 번 있습니다")
+        lists[k] = set(v)
+    if lists["stillListed"] & lists["delisted"]:
+        p.add(where, "같은 id가 stillListed와 delisted에 함께 있습니다")
+    if lists["delisted"] and lc.get("complete") is not True:
+        p.add(where, "delisted는 목록을 끝까지 확인한 경우(complete=true)에만 넣습니다")
+
+
+def check_list_check_ids(docs, p: Problems):
+    """listCheck의 id가 이미 저장된 이벤트(events.json)나 받은편지함 이벤트에 실제로 있고 같은 카드사인지."""
+    known = {}
+    if EVENTS.exists():
+        known = {o["id"]: o.get("issuer") for o in json.loads(EVENTS.read_text(encoding="utf-8"))}
+    for folder, _, doc in docs:
+        if folder == "card-events":
+            known.update({e["id"]: doc["issuer"] for e in doc["events"] if isinstance(e, dict) and isinstance(e.get("id"), str)})
+    for folder, path, doc in docs:
+        lc = doc.get("listCheck") if folder == "card-events" else None
+        if not isinstance(lc, dict):
+            continue
+        rel = path.relative_to(ROOT).as_posix()
+        for k in ("stillListed", "delisted"):
+            for i in lc.get(k) or []:
+                if i not in known:
+                    p.add(f"{rel} listCheck", f"{k}의 '{i}'는 저장된 이벤트에 없는 id입니다")
+                elif known[i] != doc.get("issuer"):
+                    p.add(f"{rel} listCheck", f"{k}의 '{i}'는 다른 카드사({known[i]}) 이벤트입니다")
+
+
+def apply_list_check(events: list, by_id: dict, doc: dict) -> tuple[int, int]:
+    """stillListed는 확인일(verifiedAt)만 수집일로, delisted는 종료(expired)+delistedAt으로. 반환: (확인, 내림)"""
+    lc, got = doc.get("listCheck") or {}, doc["collectedAt"]
+    seen = gone = 0
+    for i in lc.get("stillListed") or []:
+        o = events[by_id[i]] if i in by_id else None
+        if o is None:
+            continue
+        o.pop("delistedAt", None)
+        if (o.get("verifiedAt") or "") < got:
+            o["verifiedAt"] = got
+            o["verificationNote"] = f"{doc['collector']} {got} 공식 목록 대조 · 계속 게시 중"
+        if o.get("status") == "expired" and not (o.get("endsAt") and o["endsAt"] < got):
+            o["status"] = "upcoming" if o.get("startsAt") and o["startsAt"] > got else "active"
+        seen += 1
+    if lc.get("complete") is True:
+        for i in lc.get("delisted") or []:
+            o = events[by_id[i]] if i in by_id else None
+            if o is None:
+                continue
+            o["status"] = "expired"
+            o["delistedAt"] = got
+            o["verifiedAt"] = got
+            o["verificationNote"] = f"{doc['collector']} {got} 공식 목록 대조 · 목록에서 내려가 종료 처리"
+            gone += 1
+    return seen, gone
 
 
 def check_hotel_events(doc: dict, where: str, p: Problems):
@@ -535,8 +612,10 @@ def check_benefit_detail(b: dict, bw: str, p: "Problems"):
 def check_card_terms(doc: dict, where: str, p: Problems):
     if not _keys(p, where, doc, {"type", "issuer", "collectedAt", "collector", "cards"}, set()):
         return
-    if doc.get("issuer") not in ISSUERS:
-        p.add(where, f"issuer는 {', '.join(ISSUERS)} 중 하나")
+    prepaid = doc.get("issuer") in PREPAID_ISSUERS
+    if doc.get("issuer") not in ISSUERS and not prepaid:
+        p.add(where, f"issuer는 {', '.join([*ISSUERS, *PREPAID_ISSUERS])} 중 하나")
+    official = OFFICIAL_CARD + PREPAID_DOMAINS if prepaid else OFFICIAL_CARD
     if not _day(doc.get("collectedAt")):
         p.add(where, "collectedAt은 YYYY-MM-DD")
     cards = doc.get("cards")
@@ -553,11 +632,11 @@ def check_card_terms(doc: dict, where: str, p: Problems):
             p.add(w, "cardId는 catalog-snapshot의 id 또는 null")
         if not _text(c.get("name"), 2, 60):
             p.add(w, "name은 카드사 표기 그대로")
-        if c.get("cardType") not in ("credit", "debit"):
-            p.add(w, "cardType은 credit 또는 debit")
-        if not _url(c.get("url"), OFFICIAL_CARD):
+        if c.get("cardType") not in (("prepaid",) if prepaid else ("credit", "debit")):
+            p.add(w, "cardType은 credit 또는 debit (선불카드 회사는 prepaid)")
+        if not _url(c.get("url"), official):
             p.add(w, "url은 카드사 상품 페이지 https")
-        if c.get("termsUrl") is not None and not _url(c.get("termsUrl"), OFFICIAL_CARD):
+        if c.get("termsUrl") is not None and not _url(c.get("termsUrl"), official):
             p.add(w, "termsUrl은 상품설명서 PDF https 또는 null")
         if not _day(c.get("docDate")):
             p.add(w, "docDate는 상품설명서 기준일(심의필 날짜) YYYY-MM-DD")
@@ -774,6 +853,9 @@ def merge(docs) -> None:
                 o["cardIds"] = ids
         if o.get("status") not in ("active", "upcoming", "expired"):
             continue
+        if o.get("delistedAt"):  # 공식 목록에서 내려간 이벤트는 날짜와 상관없이 종료로 둡니다(listCheck)
+            o["status"] = "expired"
+            continue
         starts, ends = o.get("startsAt"), o.get("endsAt")
         o["status"] = "expired" if ends and ends < today_iso else "upcoming" if starts and starts > today_iso else "active"
     by_id = {o["id"]: i for i, o in enumerate(events)}
@@ -781,7 +863,7 @@ def merge(docs) -> None:
     by_url = {o["sourceDetailUrl"]: i for i, o in enumerate(events) if o.get("sourceDetailUrl")}
     hotel = json.loads(HOTEL_EVENTS.read_text(encoding="utf-8"))
     h_by_id = {o["id"]: i for i, o in enumerate(hotel["events"])}
-    added = replaced = h_added = h_replaced = queued = 0
+    added = replaced = h_added = h_replaced = queued = listed = delisted = 0
     vendor, brand, terms = {}, {}, {}
     partner_dropped = []
     if VENDOR_EVENTS.exists():
@@ -807,6 +889,10 @@ def merge(docs) -> None:
                 by_id[e["id"]] = by_title[key] = i
                 if offer.get("sourceDetailUrl"):
                     by_url[offer["sourceDetailUrl"]] = i
+            if doc.get("listCheck"):
+                a, b = apply_list_check(events, by_id, doc)
+                listed += a
+                delisted += b
         elif folder == "hotel-events":
             for e in doc["events"]:
                 if e["id"] in h_by_id:
@@ -850,7 +936,7 @@ def merge(docs) -> None:
 
     EVENTS.write_text(json.dumps(events, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     HOTEL_EVENTS.write_text(json.dumps(hotel, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"카드 이벤트: 추가 {added} · 교체 {replaced} / 호텔 이벤트: 추가 {h_added} · 교체 {h_replaced} / 여행 이벤트 {len(vend)}")
+    print(f"카드 이벤트: 추가 {added} · 교체 {replaced} · 목록 대조 확인 {listed} · 목록에서 내려감 {delisted} / 호텔 이벤트: 추가 {h_added} · 교체 {h_replaced} / 여행 이벤트 {len(vend)}")
     print(f"브랜드·선택 서비스 프로그램 {len(brand)} (발레파킹 추가 {valet_added} · 교체 {valet_replaced}) / 상품설명서 정리 {len(terms)}종 / 카드 상품 알림 {queued}")
     if unmapped:
         print("발레파킹: 서울 호텔 이름을 hotels/valet.json에서 못 찾음 (hotels에 추가하거나 aliases에 넣어 주세요):")
@@ -1024,6 +1110,7 @@ def main() -> int:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "validate"
     p = Problems()
     docs = load_inbox(p)
+    check_list_check_ids(docs, p)
     if p:
         print(f"받은편지함 양식 오류 {len(p)}건 (양식: docs/data-update.md)")
         for line in p:

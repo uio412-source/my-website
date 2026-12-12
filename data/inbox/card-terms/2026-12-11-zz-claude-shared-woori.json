@@ -1,0 +1,1727 @@
+{
+ "type": "card-terms",
+ "issuer": "우리카드",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "woori-102861",
+   "queueKey": "woori-102861",
+   "name": "U&I우리카드(체크)+",
+   "cardType": "debit",
+   "url": "https://pc.wooricard.com/dcpc/totSearch.do?searchTerm=U%26I&gubn=01&mGubn=W",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/9/9/7746308e-01f7-40c3-b5bc-570c75e177f0.pdf",
+   "brands": [
+    "국내전용"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "U&I우리카드(체크)+",
+   "docDate": "2026-12-11",
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 국내 가맹점 이용실적(매출 승인일 기준, 교통·통신 자동납부는 매출표 접수일)",
+   "grace": "카드 수령(사용개시일 포함) 등록일부터 다음 달 말일까지 30만원 구간 서비스",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "각종 수수료 및 이자",
+    "해외 이용금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "결제 건당 1만원 미만",
+    "국세·지방세·공공요금",
+    "대학(대학원) 등록금",
+    "상품권·기프트카드·선불카드 구매 및 충전",
+    "고속버스(차내 단말기·앱 결제)",
+    "정부지원금",
+    "아파트관리비(임대료)",
+    "매출취소 금액"
+   ],
+   "sources": [
+    {
+     "file": "우리카드 통합검색 상품 안내 102861 (2026-12-11 확인)",
+     "docDate": null
+    }
+   ],
+   "unverified": [
+    "심의필 번호·날짜가 페이지에 없어 docDate는 확인일(2026-12-11)",
+    "실적 제외 목록이 페이지에 '수수료·이자'만 있어 나머지는 적지 않음",
+    "건당 1만원 미만 적립 제외가 후불 대중교통(월 합산 청구)에 어떻게 적용되는지 페이지에 없음"
+   ],
+   "benefits": [
+    {
+     "group": "특별적립",
+     "label": "이동통신",
+     "place": "SKT, KT, LG U+, 헬로모바일, KTM모바일, U+유모바일 휴대전화 요금 자동납부",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "기본·특별 통합 월 1만/2만/3만점",
+     "conditions": [
+      "이 카드로 자동납부한 휴대전화 요금만",
+      "인터넷·유선전화 결합상품 제외",
+      "건당 1만원 미만 결제 적립 제외",
+      "기본적립과 특별적립 중복 불가"
+     ],
+     "source": {
+      "page": null
+     },
+     "minPayment": 10000,
+     "shared": "모아포인트 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      }
+     ],
+     "merchants": [
+      "SKT",
+      "KT",
+      "LG U+",
+      "헬로모바일",
+      "KTM모바일",
+      "U+유모바일"
+     ]
+    },
+    {
+     "group": "특별적립",
+     "label": "대중교통",
+     "place": "교통-버스, 교통-지하철 매출",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "기본·특별 통합 월 1만/2만/3만점",
+     "conditions": [
+      "건당 1만원 미만 결제 적립 제외",
+      "기본적립과 특별적립 중복 불가"
+     ],
+     "source": {
+      "page": null
+     },
+     "minPayment": 10000,
+     "shared": "모아포인트 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      }
+     ]
+    },
+    {
+     "group": "특별적립",
+     "label": "커피",
+     "place": "스타벅스, 엔제리너스, 이디야",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "기본·특별 통합 월 1만/2만/3만점",
+     "conditions": [
+      "커피 브랜드 상품권·선불카드 구매·충전 제외",
+      "건당 1만원 미만 결제 적립 제외",
+      "기본적립과 특별적립 중복 불가"
+     ],
+     "source": {
+      "page": null
+     },
+     "minPayment": 10000,
+     "shared": "모아포인트 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      }
+     ],
+     "merchants": [
+      "스타벅스",
+      "엔제리너스",
+      "이디야"
+     ]
+    },
+    {
+     "group": "특별적립",
+     "label": "영화",
+     "place": "CGV, 롯데시네마",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "기본·특별 통합 월 1만/2만/3만점",
+     "conditions": [
+      "예매 대행사이트 결제 제외",
+      "건당 1만원 미만 결제 적립 제외",
+      "기본적립과 특별적립 중복 불가"
+     ],
+     "source": {
+      "page": null
+     },
+     "minPayment": 10000,
+     "shared": "모아포인트 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      }
+     ],
+     "merchants": [
+      "CGV",
+      "롯데시네마"
+     ]
+    },
+    {
+     "group": "특별적립",
+     "label": "백화점",
+     "place": "신세계, 현대, 롯데백화점",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "기본·특별 통합 월 1만/2만/3만점",
+     "conditions": [
+      "온라인 결제 제외",
+      "건당 1만원 미만 결제 적립 제외",
+      "기본적립과 특별적립 중복 불가"
+     ],
+     "source": {
+      "page": null
+     },
+     "minPayment": 10000,
+     "shared": "모아포인트 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      }
+     ],
+     "merchants": [
+      "신세계백화점",
+      "현대백화점",
+      "롯데백화점"
+     ]
+    },
+    {
+     "group": "특별적립",
+     "label": "대형마트",
+     "place": "이마트, 홈플러스, 롯데마트, 트레이더스 홀세일 클럽, 롯데마트맥스",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "기본·특별 통합 월 1만/2만/3만점",
+     "conditions": [
+      "온라인 결제 제외",
+      "건당 1만원 미만 결제 적립 제외",
+      "기본적립과 특별적립 중복 불가"
+     ],
+     "source": {
+      "page": null
+     },
+     "minPayment": 10000,
+     "shared": "모아포인트 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      }
+     ],
+     "merchants": [
+      "이마트",
+      "홈플러스",
+      "롯데마트",
+      "트레이더스 홀세일 클럽",
+      "롯데마트맥스"
+     ]
+    },
+    {
+     "group": "특별적립",
+     "label": "온라인쇼핑",
+     "place": "11번가, G마켓, 옥션, 롯데ON, 쿠팡, 티몬, 롯데홈쇼핑, 우리WON마켓",
+     "value": "0.5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "기본·특별 통합 월 1만/2만/3만점",
+     "conditions": [
+      "건당 1만원 미만 결제 적립 제외",
+      "기본적립과 특별적립 중복 불가"
+     ],
+     "source": {
+      "page": null
+     },
+     "minPayment": 10000,
+     "shared": "모아포인트 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      }
+     ],
+     "merchants": [
+      "11번가",
+      "G마켓",
+      "옥션",
+      "롯데ON",
+      "쿠팡",
+      "티몬",
+      "롯데홈쇼핑",
+      "우리WON마켓"
+     ]
+    },
+    {
+     "group": "기본적립",
+     "label": "기본적립",
+     "place": "그 외 국내 적립 대상 가맹점",
+     "value": "0.3%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "기본·특별 통합 월 1만/2만/3만점",
+     "conditions": [
+      "건당 1만원 미만 결제 적립 제외",
+      "기본적립과 특별적립 중복 불가"
+     ],
+     "source": {
+      "page": null
+     },
+     "minPayment": 10000,
+     "shared": "모아포인트 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      },
+      {
+       "spend": 800000,
+       "cap": 30000
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "woori-102865",
+   "queueKey": "woori-102865",
+   "name": "우리 모두의카드(체크)",
+   "cardType": "debit",
+   "url": "https://m.wooricard.com/dcmw/mobile/totSearch.do?searchTerm=K-%ED%8C%A8%EC%8A%A4&gubn=01&mGubn=M",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2024/12/23/8d856cff-d0a2-4aa9-bab8-b592e6059dc1.pdf",
+   "brands": [
+    "국내전용"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "우리 모두의카드(체크)",
+   "docDate": "2026-12-11",
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 국내 가맹점 이용실적(매출 승인일 기준, 자동납부는 매출표 접수일)",
+   "grace": "신규: 카드 수령(사용)등록일·사용개시일 중 빠른 날부터 다음 달 말일까지 30만원 구간 혜택",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "후불교통 이용금액",
+    "생활 혜택 적용 이용금액",
+    "정부지원금",
+    "아파트 관리비",
+    "공공임대료·부동산임대료",
+    "대학 등록금",
+    "국세·지방세·관세",
+    "공공요금",
+    "상품권·선불카드 구매 및 충전",
+    "교통카드 구매 및 충전",
+    "시외·고속버스 요금",
+    "각종 수수료·이자",
+    "매출취소금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "커피 브랜드 상품권·선불카드 구매·충전",
+    "백화점·대형마트·면세점·공항·미군부대·리조트 일부 입점 매장",
+    "전용 가맹점번호 PG·간편결제 가맹점",
+    "시외·공항버스, 공항철도"
+   ],
+   "sources": [
+    {
+     "file": "우리카드 통합검색 상품 안내 102865 (2026-12-11 확인)",
+     "docDate": null
+    }
+   ],
+   "unverified": [
+    "심의필 번호·날짜가 페이지에 없어 docDate는 확인일(2026-12-11)",
+    "생활 혜택은 스타벅스·폴바셋과 CU·GS25가 한 한도 줄('생활 혜택')을 같이 써서 통합으로 적음",
+    "기존 정리본은 생활·대중교통을 한 통합 한도로 묶었으나 원문은 캐시백 영역별 한도라 대중교통은 별도 tiers로 고침"
+   ],
+   "benefits": [
+    {
+     "group": "생활 혜택",
+     "label": "커피",
+     "place": "스타벅스, 폴바셋",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "생활 통합 월 2천/5천원",
+     "conditions": [
+      "건당 1만원 이상 결제"
+     ],
+     "source": {
+      "page": null
+     },
+     "shared": "생활 혜택 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 2000
+      },
+      {
+       "spend": 600000,
+       "cap": 5000
+      }
+     ],
+     "merchants": [
+      "스타벅스",
+      "폴바셋"
+     ],
+     "minPayment": 10000
+    },
+    {
+     "group": "생활 혜택",
+     "label": "편의점",
+     "place": "CU, GS25(오프라인 매장)",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "생활 통합 월 2천/5천원",
+     "conditions": [
+      "오프라인 매장 결제만"
+     ],
+     "source": {
+      "page": null
+     },
+     "shared": "생활 혜택 통합",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 2000
+      },
+      {
+       "spend": 600000,
+       "cap": 5000
+      }
+     ],
+     "merchants": [
+      "CU",
+      "GS25"
+     ]
+    },
+    {
+     "group": "대중교통",
+     "label": "대중교통",
+     "place": "버스·지하철(후불교통, 티머니·이즐 모바일 등록 포함)",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 3000
+      },
+      {
+       "spend": 600000,
+       "cap": 5000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 3천/5천원",
+     "conditions": [
+      "버스·지하철 합산 월 5만원 이상 이용 시",
+      "고속·시외·공항버스, 공항철도 제외",
+      "후불교통 이용금액은 실적 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "woori-103496",
+   "queueKey": "woori-103496",
+   "name": "카드의정석2 ExK 체크",
+   "cardType": "debit",
+   "url": "https://pc.wooricard.com/dcpc/totSearch.do?searchTerm=EXK&gubn=01&mGubn=W",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/7/1/5e993473-406c-4469-aa3f-61169d574b21.pdf",
+   "brands": [
+    "국내전용"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "카드의정석2 ExK 체크",
+   "docDate": "2026-12-11",
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 국내 가맹점 이용실적(매출 승인일 기준, 교통·통신 자동납부는 매출표 접수일)",
+   "grace": "신규: 카드 등록일·사용개시일 중 빠른 날부터 다음 달 말일까지 20만원 구간 서비스(공항·아웃백은 20만원 이용 다음 날부터)",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "무이자할부금액",
+    "정부지원금(보육료·유치원보조비·바우처)",
+    "아파트 관리비",
+    "공공임대료·부동산임대료",
+    "대학(대학원) 등록금",
+    "국세·지방세",
+    "공공요금(공과금)",
+    "상품권·선불카드·기프트카드 구매 및 충전",
+    "교통카드 구매·충전",
+    "고속·시외버스 요금",
+    "각종 수수료·이자·연회비",
+    "단기·장기카드대출",
+    "매출취소금액",
+    "이벤트 혜택 매출",
+    "신차구매금액",
+    "의약품 전용몰·제약 업종",
+    "해외 가맹점 이용금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "무이자할부금액",
+    "정부지원금",
+    "아파트 관리비",
+    "공공임대료·부동산임대료",
+    "대학(대학원) 등록금",
+    "국세·지방세·관세",
+    "공공요금(공과금)",
+    "상품권·선불카드·기프트카드 구매 및 충전",
+    "교통카드 구매·충전",
+    "고속버스 요금",
+    "각종 수수료·이자·연회비",
+    "단기·장기카드대출",
+    "매출취소금액",
+    "해외 가맹점 이용금액"
+   ],
+   "sources": [
+    {
+     "file": "우리카드 통합검색 상품 안내 103496 (2026-12-11 확인)",
+     "docDate": null
+    }
+   ],
+   "unverified": [
+    "심의필 번호·날짜가 페이지에 없어 docDate는 확인일(2026-12-11)",
+    "F&B 한도는 표 제목 '영역별 월 캐시백한도'라 커피·편의점·배달 각각 3천/6천원으로 적음",
+    "실적 제외의 해외 이용금액은 '국내 가맹점 실적' 정의에 따름"
+   ],
+   "benefits": [
+    {
+     "group": "F&B 5%",
+     "label": "커피",
+     "place": "메가MGC커피, 컴포즈커피",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 3000
+      },
+      {
+       "spend": 500000,
+       "cap": 6000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "건당 1천원, 영역별 월 3천/6천원",
+     "conditions": [
+      "오프라인·공식 카페앱 오더 결제만"
+     ],
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 1000,
+     "merchants": [
+      "메가MGC커피",
+      "컴포즈커피"
+     ]
+    },
+    {
+     "group": "F&B 5%",
+     "label": "편의점",
+     "place": "GS25, CU",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 3000
+      },
+      {
+       "spend": 500000,
+       "cap": 6000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "건당 1천원, 영역별 월 3천/6천원",
+     "conditions": [
+      "오프라인 일반 결제만"
+     ],
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 1000,
+     "merchants": [
+      "GS25",
+      "CU"
+     ]
+    },
+    {
+     "group": "F&B 5%",
+     "label": "배달",
+     "place": "배달의민족, 쿠팡이츠",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 3000
+      },
+      {
+       "spend": 500000,
+       "cap": 6000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "건당 1천원, 영역별 월 3천/6천원",
+     "conditions": [
+      "공식 앱 내 카드결제만"
+     ],
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 1000,
+     "merchants": [
+      "배달의민족",
+      "쿠팡이츠"
+     ]
+    },
+    {
+     "group": "아웃백",
+     "label": "아웃백 5천원",
+     "place": "아웃백스테이크하우스",
+     "value": "5,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "건",
+     "spendCounted": null,
+     "limits": "반기별 1회, 건당 5만원 이상",
+     "conditions": [
+      "1~6월·7~12월 각 1회"
+     ],
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 5000,
+     "minPayment": 50000,
+     "countLimit": 2,
+     "countScope": "연",
+     "merchants": [
+      "아웃백스테이크하우스"
+     ]
+    },
+    {
+     "group": "여행 5%",
+     "label": "항공",
+     "place": "항공사 업종(공식 홈페이지/앱, 오프라인)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "건당 1천원, 통합 월 5천원",
+     "conditions": [
+      "여행사·구매대행·간편결제 등 제외"
+     ],
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 1000,
+     "shared": "여행 통합",
+     "sharedCap": 5000
+    },
+    {
+     "group": "여행 5%",
+     "label": "면세점",
+     "place": "롯데면세점, 신세계면세점, 신라면세점",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "건당 1천원, 통합 월 5천원",
+     "conditions": [
+      "전월실적 조건 없음"
+     ],
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 1000,
+     "shared": "여행 통합",
+     "sharedCap": 5000,
+     "merchants": [
+      "롯데면세점",
+      "신세계면세점",
+      "신라면세점"
+     ]
+    },
+    {
+     "group": "여행 5%",
+     "label": "NOL 숙소",
+     "place": "NOL(야놀자) 숙소 예매",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "건당 1천원, 통합 월 5천원",
+     "conditions": [
+      "숙소 예매 건만"
+     ],
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 1000,
+     "shared": "여행 통합",
+     "sharedCap": 5000,
+     "merchants": [
+      "NOL(야놀자)"
+     ]
+    },
+    {
+     "group": "공항",
+     "label": "공항 커피",
+     "place": "더라운지 공항 커피(아메리카노 1잔)",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 200000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "연",
+     "spendCounted": null,
+     "limits": "연 2회",
+     "conditions": [
+      "더라운지 앱에서 이용권 발급, 24시간 내 사용"
+     ],
+     "source": {
+      "page": null
+     },
+     "countLimit": 2,
+     "countScope": "연"
+    },
+    {
+     "group": "해외",
+     "label": "해외 ATM 인출",
+     "place": "해외 ATM 예금인출(미국·필리핀·베트남·태국·인도네시아)",
+     "value": "환율우대 30%",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "인출 수수료 건당 500원",
+     "conditions": [
+      "국제브랜드 수수료 면제",
+      "예금조회 수수료 건당 US$0.5",
+      "현지 ATM 수수료 별도"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "woori-500049",
+   "queueKey": "woori-500049",
+   "name": "the OPUS blue",
+   "cardType": "credit",
+   "url": "https://m.wooricard.com/ai-data/cardDetail_theOpusBlue.html",
+   "termsUrl": "https://pc.wooricard.com/upload/cardClause/2026/6/18/a0a73d98-1db8-4928-a51c-9866cc748ae8.pdf",
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 300000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 300000
+    }
+   ],
+   "variantGroup": "the OPUS blue",
+   "docDate": "2026-06-11",
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 국내외 가맹점 이용실적(매출 승인일 기준, 해외·교통·통신 자동납부는 매출표 접수일)",
+   "grace": "신규 카드: 카드 수령(사용)등록일·사용개시일 중 빠른 날부터 다음 달 말일까지 실적 미충족이어도 혜택 제공",
+   "spendInclusions": [
+    "해외 이용금액"
+   ],
+   "spendExclusions": [
+    "무이자할부금액",
+    "정부지원금(보육료·유치원보조비·바우처)",
+    "아파트 관리비",
+    "공공임대료·부동산임대료",
+    "초·중·고 학교 납부금",
+    "대학(대학원) 등록금",
+    "국세·지방세·관세",
+    "공공요금(4대보험·전기·우편·가스·상하수도 등)",
+    "상품권·선불카드·기프트카드 구매 및 충전",
+    "환금성 업종 이용금액",
+    "교통카드 구매 및 충전",
+    "시외·고속버스 요금",
+    "신차구매금액",
+    "의약품 전용몰·제약회사 업종",
+    "각종 수수료·이자·연회비",
+    "단기·장기카드대출",
+    "매출취소금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "멤버십 정기결제(일상적립)",
+    "PG·간편결제 가맹점 결제(바우처)",
+    "해외 이용금액의 한도 초과분 기본적립"
+   ],
+   "vouchers": [
+    {
+     "name": "프리미엄 바우처",
+     "value": "택1: 할인형 21/23/25만원 또는 신세계 상품권 20만원",
+     "minimumSpend": 1000000,
+     "spendPeriod": "카드 발급월 포함 12개월(2년차부터 전년 12개월 1,200만원)",
+     "spendInclusions": [],
+     "spendExclusions": [
+      "해외 이용금액",
+      "매출취소",
+      "수수료·이자",
+      "연회비",
+      "단기·장기카드대출"
+     ],
+     "conditions": [
+      "연회비 완납 필수",
+      "본인카드만 사용",
+      "미사용 바우처가 있으면 다음 해 같은 바우처 불가"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ],
+   "sources": [
+    {
+     "file": "우리카드 상품 페이지 cardDetail_theOpusBlue (2026-12-11 확인, 심의필 2026-C1a-08625)",
+     "docDate": "2026-06-11"
+    }
+   ],
+   "unverified": [
+    "2년차 바우처 실적 1,200만원 기준(초년도 100만원)은 페이지 요약대로 적음",
+    "가족카드 연회비 5만원은 표에 따로 있어 variants에 넣지 않음",
+    "기본적립 1%: 페이지에 월 한도 언급 없음(한도 없음 문구도 확인 못 함)"
+   ],
+   "benefits": [
+    {
+     "group": "기본적립",
+     "label": "국내 기본적립",
+     "place": "국내 가맹점",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": null,
+     "conditions": [
+      "전월실적 조건 없음",
+      "일상·특별적립과 중복 불가"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "일상적립",
+     "label": "백화점",
+     "place": "롯데·신세계·현대·갤러리아백화점",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "일상적립 통합 월 5만 포인트",
+     "conditions": [
+      "오프라인 결제 건만",
+      "멤버십 정기결제·주차료·전기차 충전·문화센터 등 기타서비스 제외",
+      "일상·특별 한도 초과 시 기본적립 1% 제공",
+      "기본적립과 중복 불가(높은 혜택 1건)"
+     ],
+     "source": {
+      "page": null
+     },
+     "shared": "일상적립 통합",
+     "sharedCap": 50000,
+     "merchants": [
+      "롯데백화점",
+      "신세계백화점",
+      "현대백화점",
+      "갤러리아백화점"
+     ]
+    },
+    {
+     "group": "일상적립",
+     "label": "아울렛·쇼핑몰",
+     "place": "롯데·현대 아울렛, 롯데·신세계사이먼·현대 프리미엄 아울렛, 스타필드·스타필드시티·롯데몰",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "일상적립 통합 월 5만 포인트",
+     "conditions": [
+      "오프라인 결제 건만",
+      "스타필드 마켓 등 파생 브랜드 제외",
+      "멤버십 정기결제·주차료·전기차 충전·문화센터 등 기타서비스 제외",
+      "일상·특별 한도 초과 시 기본적립 1% 제공",
+      "기본적립과 중복 불가(높은 혜택 1건)"
+     ],
+     "source": {
+      "page": null
+     },
+     "shared": "일상적립 통합",
+     "sharedCap": 50000,
+     "merchants": [
+      "롯데아울렛",
+      "현대아울렛",
+      "롯데프리미엄아울렛",
+      "신세계사이먼 프리미엄아울렛",
+      "현대프리미엄아울렛",
+      "스타필드",
+      "스타필드시티",
+      "롯데몰"
+     ]
+    },
+    {
+     "group": "일상적립",
+     "label": "대형마트",
+     "place": "이마트, 트레이더스 홀세일 클럽, 롯데마트",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "일상적립 통합 월 5만 포인트",
+     "conditions": [
+      "오프라인 결제 건만",
+      "멤버십 정기결제·주차료·전기차 충전·문화센터 등 기타서비스 제외",
+      "일상·특별 한도 초과 시 기본적립 1% 제공",
+      "기본적립과 중복 불가(높은 혜택 1건)"
+     ],
+     "source": {
+      "page": null
+     },
+     "shared": "일상적립 통합",
+     "sharedCap": 50000,
+     "merchants": [
+      "이마트",
+      "트레이더스 홀세일 클럽",
+      "롯데마트"
+     ]
+    },
+    {
+     "group": "일상적립",
+     "label": "온라인쇼핑",
+     "place": "쿠팡, 무신사, SSG.COM, 롯데ON, Hmall",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "일상적립 통합 월 5만 포인트",
+     "conditions": [
+      "공식 홈페이지/앱 온라인 결제 건만",
+      "멤버십 정기결제·주차료·전기차 충전·문화센터 등 기타서비스 제외",
+      "일상·특별 한도 초과 시 기본적립 1% 제공",
+      "기본적립과 중복 불가(높은 혜택 1건)"
+     ],
+     "source": {
+      "page": null
+     },
+     "shared": "일상적립 통합",
+     "sharedCap": 50000,
+     "merchants": [
+      "쿠팡",
+      "무신사",
+      "SSG.COM",
+      "롯데ON",
+      "Hmall"
+     ]
+    },
+    {
+     "group": "일상적립",
+     "label": "주유·충전",
+     "place": "주유/LPG충전소 업종",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "일상적립 통합 월 5만 포인트",
+     "conditions": [
+      "오프라인 일반 결제 건만",
+      "부탄가스·바이오매스 등 기타 가스·석유사업 제외",
+      "멤버십 정기결제·주차료·전기차 충전·문화센터 등 기타서비스 제외",
+      "일상·특별 한도 초과 시 기본적립 1% 제공",
+      "기본적립과 중복 불가(높은 혜택 1건)"
+     ],
+     "source": {
+      "page": null
+     },
+     "shared": "일상적립 통합",
+     "sharedCap": 50000
+    },
+    {
+     "group": "특별적립",
+     "label": "항공",
+     "place": "대한항공, 제주항공, 진에어, 티웨이항공, 이스타항공, 에어부산, 에어서울",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "특별적립 통합 월 8만 포인트",
+     "conditions": [
+      "여행사·구매대행·오픈마켓·소셜 결제 제외",
+      "기내면세·굿즈몰 등 별도 가맹점번호 제외",
+      "한도 초과 시 기본적립 1%"
+     ],
+     "source": {
+      "page": null
+     },
+     "shared": "특별적립 통합",
+     "sharedCap": 80000,
+     "merchants": [
+      "대한항공",
+      "제주항공",
+      "진에어",
+      "티웨이항공",
+      "이스타항공",
+      "에어부산",
+      "에어서울"
+     ]
+    },
+    {
+     "group": "특별적립",
+     "label": "호텔",
+     "place": "국내 특급호텔 업종",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "특별적립 통합 월 8만 포인트",
+     "conditions": [
+      "숙박 예약 외 식음료·수영장·룸서비스 등 제외",
+      "한도 초과 시 기본적립 1%"
+     ],
+     "source": {
+      "page": null
+     },
+     "shared": "특별적립 통합",
+     "sharedCap": 80000
+    },
+    {
+     "group": "특별적립",
+     "label": "면세점",
+     "place": "롯데·신세계·신라면세점",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "특별적립 통합 월 8만 포인트",
+     "conditions": [
+      "외화결제·기내면세 등 별도 가맹점 제외",
+      "한도 초과 시 기본적립 1%"
+     ],
+     "source": {
+      "page": null
+     },
+     "shared": "특별적립 통합",
+     "sharedCap": 80000,
+     "merchants": [
+      "롯데면세점",
+      "신세계면세점",
+      "신라면세점"
+     ]
+    },
+    {
+     "group": "특별적립",
+     "label": "레저",
+     "place": "골프장·골프연습장 업종(파크골프장·스크린 연습장 포함), 헬스장 업종",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "특별적립 통합 월 8만 포인트",
+     "conditions": [
+      "골프용품·강습료·식음료·입점업체 결제 제외",
+      "헬스장 주차장·매점·스포츠용품 제외"
+     ],
+     "source": {
+      "page": null
+     },
+     "shared": "특별적립 통합",
+     "sharedCap": 80000
+    },
+    {
+     "group": "특별적립",
+     "label": "해외",
+     "place": "해외가맹점(온/오프라인)",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "특별적립 통합 월 8만 포인트",
+     "conditions": [
+      "해외 현금서비스·현금인출·가상화폐·사행성 제외",
+      "국내 전자지급결제대행사로 결제되는 해외 사이트 제외",
+      "한도 초과 시 해외 이용금액은 기본적립 없음"
+     ],
+     "source": {
+      "page": null
+     },
+     "shared": "특별적립 통합",
+     "sharedCap": 80000
+    },
+    {
+     "group": "라이프 5대 영역",
+     "label": "구독",
+     "place": "유튜브 프리미엄, ChatGPT, Claude, Grok",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "건당 1만원 이상, 통합 월 1만원",
+     "conditions": [
+      "공식 홈페이지 온라인 정기결제만",
+      "간편결제·인앱결제·일반결제·업그레이드 제외"
+     ],
+     "source": {
+      "page": null
+     },
+     "minPayment": 10000,
+     "shared": "라이프 통합",
+     "sharedCap": 10000,
+     "merchants": [
+      "유튜브 프리미엄",
+      "ChatGPT",
+      "Claude",
+      "Grok"
+     ]
+    },
+    {
+     "group": "라이프 5대 영역",
+     "label": "생활",
+     "place": "올리브영, 다이소",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "건당 1만원 이상, 통합 월 1만원",
+     "conditions": [
+      "온·오프라인(타 사이트 연결 결제 제외)"
+     ],
+     "source": {
+      "page": null
+     },
+     "minPayment": 10000,
+     "shared": "라이프 통합",
+     "sharedCap": 10000,
+     "merchants": [
+      "올리브영",
+      "다이소"
+     ]
+    },
+    {
+     "group": "라이프 5대 영역",
+     "label": "커피",
+     "place": "스타벅스, 블루보틀, 폴바셋, 투썸플레이스",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "건당 1만원 이상, 통합 월 1만원",
+     "conditions": [
+      "매장 또는 공식 앱(사이렌오더 포함) 식음료 주문만"
+     ],
+     "source": {
+      "page": null
+     },
+     "minPayment": 10000,
+     "shared": "라이프 통합",
+     "sharedCap": 10000,
+     "merchants": [
+      "스타벅스",
+      "블루보틀",
+      "폴바셋",
+      "투썸플레이스"
+     ]
+    },
+    {
+     "group": "라이프 5대 영역",
+     "label": "교통",
+     "place": "카카오T 주차·택시(카카오T 앱 등록 결제), 택시 업종",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "건당 1만원 이상, 통합 월 1만원",
+     "conditions": [
+      "택시 업종은 오프라인·후불 결제"
+     ],
+     "source": {
+      "page": null
+     },
+     "minPayment": 10000,
+     "shared": "라이프 통합",
+     "sharedCap": 10000,
+     "merchants": [
+      "카카오T"
+     ]
+    },
+    {
+     "group": "라이프 5대 영역",
+     "label": "외식",
+     "place": "아웃백스테이크하우스, VIPS",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "건당 1만원 이상, 통합 월 1만원",
+     "conditions": [
+      "오프라인만, 백화점·마트·면세점·공항·리조트 입점 매장 제외"
+     ],
+     "source": {
+      "page": null
+     },
+     "minPayment": 10000,
+     "shared": "라이프 통합",
+     "sharedCap": 10000,
+     "merchants": [
+      "아웃백스테이크하우스",
+      "VIPS"
+     ]
+    },
+    {
+     "group": "프리미엄 서비스",
+     "label": "프리미엄 바우처",
+     "place": "할인형 바우처(항공·호텔·면세점·레저·해외) 또는 신세계 상품권 모바일 교환권 20만원 중 택1",
+     "value": "210,000원",
+     "valueType": "제공",
+     "minimumSpend": 1000000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "연",
+     "spendCounted": null,
+     "limits": "연 1회 택1, 할인형 21/23/25만원",
+     "conditions": [
+      "할인형: 1년차 21만, 2년차 23만, 3년차 이후 25만원",
+      "신세계 상품권 선택 시 20만원",
+      "1년차 국내 100만원 이상+연회비 완납, 2년차부터 전년 1,200만원 이상",
+      "할인형은 혜택금액 이상 1건 결제 시 청구할인, 분할 사용 불가"
+     ],
+     "source": {
+      "page": null
+     },
+     "countLimit": 1,
+     "countScope": "연"
+    },
+    {
+     "group": "프리미엄 서비스",
+     "label": "더라운지",
+     "place": "국내외 공항라운지(본인+동반 1인)",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "월 2회·연 4회",
+     "conditions": [
+      "연 4회",
+      "입장 1인당 1회 차감",
+      "본인카드만, 동반인 단독 이용 불가"
+     ],
+     "source": {
+      "page": null
+     },
+     "countLimit": 2,
+     "countScope": "월"
+    },
+    {
+     "group": "프리미엄 서비스",
+     "label": "공항 주차",
+     "place": "인천·김포공항 주차장",
+     "value": "10,000원",
+     "valueType": "할인",
+     "minimumSpend": 500000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "월 2회·연 8회",
+     "conditions": [
+      "주차요금 3만원 이상 결제 시",
+      "연 8회",
+      "오프라인 결제만(온라인·발레·간편결제 제외)"
+     ],
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 10000,
+     "minPayment": 30000,
+     "countLimit": 2,
+     "countScope": "월"
+    }
+   ]
+  },
+  {
+   "cardId": "woori-500106",
+   "queueKey": "woori-500106",
+   "name": "카드의정석2 PAY",
+   "cardType": "credit",
+   "url": "https://m.wooricard.com/ai-data/card_pay_geo.html",
+   "termsUrl": null,
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 22000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 22000
+    }
+   ],
+   "variantGroup": "카드의정석2 PAY",
+   "docDate": "2026-10-26",
+   "minimumSpend": 400000,
+   "spendBasis": "전월 1일~말일 국내외 가맹점 이용금액 합산(해외는 매출표 접수일 기준)",
+   "grace": "신규: 카드 수령(사용)등록일·사용개시일 중 빠른 날이 속한 달의 다음 달 말일까지 간편결제 특별할인·일상할인 제공(일상은 월 한도 50%)",
+   "spendInclusions": [
+    "해외 가맹점 이용금액"
+   ],
+   "spendExclusions": [
+    "간편결제·일상 할인 혜택이 적용된 이용금액 전체",
+    "무이자할부금액(부분무이자 포함)",
+    "정부지원금(보육료·유치원보조비·바우처)",
+    "각종 수수료·이자·연회비·단기/장기카드대출·매출취소",
+    "아파트 관리비, 공공임대료·부동산임대료",
+    "초·중·고 학교 납부금, 대학 등록금",
+    "국세·지방세·관세·공공요금",
+    "상품권·선불카드·기프트카드 구매 및 충전",
+    "교통카드 구매·충전, 시외·고속버스 요금",
+    "신차구매금액·의약품 전용몰"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "구글플레이·앱스토어 등 인앱결제(정기결제)",
+    "정기결제 30% 대상 가맹점의 간편결제 할인"
+   ],
+   "sources": [
+    {
+     "file": "우리카드 상품 페이지 card_pay_geo (2026-12-11 확인, 심의필 2026-C1h-16518)",
+     "docDate": "2026-10-26"
+    }
+   ],
+   "unverified": [
+    "docDate: 심의필 유효기간 시작일 2026-10-26(콘텐츠 제작일 2026-10-19)",
+    "실적 제외 목록은 이번 페이지에 없어 기존 정리본(2026-11-29 pickle49) 값을 그대로 둠",
+    "최소 결제금액 언급 없음"
+   ],
+   "benefits": [
+    {
+     "group": "간편결제 특별할인",
+     "label": "우리WON페이",
+     "place": "국내 온·오프라인 가맹점(우리WON페이 결제)",
+     "value": "15%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 12000
+      },
+      {
+       "spend": 800000,
+       "cap": 24000
+      },
+      {
+       "spend": 1200000,
+       "cap": 36000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "건당 3천원, 월 1.2만/2.4만/3.6만원",
+     "conditions": [
+      "건당 할인한도 3,000원",
+      "기본할인 1%와 중복 불가",
+      "정기결제 30% 대상 가맹점은 간편결제 할인 제외"
+     ],
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 3000,
+     "shared": "간편결제 특별 통합",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 18000
+      },
+      {
+       "spend": 800000,
+       "cap": 36000
+      },
+      {
+       "spend": 1200000,
+       "cap": 54000
+      }
+     ]
+    },
+    {
+     "group": "간편결제 특별할인",
+     "label": "네이버·카카오·토스페이",
+     "place": "국내 온·오프라인 가맹점(네이버페이·카카오페이·토스페이 결제)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 6000
+      },
+      {
+       "spend": 800000,
+       "cap": 12000
+      },
+      {
+       "spend": 1200000,
+       "cap": 18000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "건당 3천원, 월 6천/1.2만/1.8만원",
+     "conditions": [
+      "건당 할인한도 3,000원",
+      "기본할인 1%와 중복 불가",
+      "정기결제 30% 대상 가맹점은 간편결제 할인 제외"
+     ],
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 3000,
+     "shared": "간편결제 특별 통합",
+     "sharedTiers": [
+      {
+       "spend": 400000,
+       "cap": 18000
+      },
+      {
+       "spend": 800000,
+       "cap": 36000
+      },
+      {
+       "spend": 1200000,
+       "cap": 54000
+      }
+     ]
+    },
+    {
+     "group": "간편결제 기본할인",
+     "label": "우리WON페이 기본",
+     "place": "국내 가맹점(우리WON페이 결제)",
+     "value": "1%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 12000,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "전월 40만원 미만, 월 1.2만원",
+     "conditions": [
+      "전월실적 40만원 미만일 때만 적용",
+      "특별할인과 중복 불가",
+      "건당 할인한도 3,000원",
+      "기본할인 통합 월 1만8천원"
+     ],
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 3000,
+     "shared": "간편결제 기본 통합",
+     "sharedCap": 18000
+    },
+    {
+     "group": "간편결제 기본할인",
+     "label": "네이버·카카오·토스 기본",
+     "place": "국내 가맹점(네이버페이·카카오페이·토스페이 결제)",
+     "value": "1%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": 6000,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "전월 40만원 미만, 월 6천원",
+     "conditions": [
+      "전월실적 40만원 미만일 때만 적용",
+      "특별할인과 중복 불가",
+      "건당 할인한도 3,000원",
+      "기본할인 통합 월 1만8천원"
+     ],
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 3000,
+     "shared": "간편결제 기본 통합",
+     "sharedCap": 18000
+    },
+    {
+     "group": "일상",
+     "label": "일상 5%",
+     "place": "배달의민족·SSG.COM·컬리·무신사·29CM·W컨셉(온라인), 올리브영·다이소(오프라인)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": null,
+     "cap": 3000,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "건당 1천원, 통합 월 3천원",
+     "conditions": [
+      "간편결제 할인과 중복 적용 가능"
+     ],
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 1000,
+     "merchants": [
+      "배달의민족",
+      "SSG.COM",
+      "컬리",
+      "무신사",
+      "29CM",
+      "W컨셉",
+      "올리브영",
+      "다이소"
+     ]
+    },
+    {
+     "group": "정기결제",
+     "label": "정기결제 30%",
+     "place": "넷플릭스, 유튜브 프리미엄, 티빙, 디즈니+, 쿠팡 와우, 네이버플러스, 배민클럽, 컬리멤버스",
+     "value": "30%",
+     "valueType": "할인",
+     "minimumSpend": 400000,
+     "tiers": null,
+     "cap": 5000,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "건당 3천원, 통합 월 5천원",
+     "conditions": [
+      "공식 홈페이지·앱에서 이 카드로 등록한 정기결제만",
+      "구글플레이·앱스토어 인앱결제 제외"
+     ],
+     "source": {
+      "page": null
+     },
+     "perPaymentCap": 3000,
+     "merchants": [
+      "넷플릭스",
+      "유튜브 프리미엄",
+      "티빙",
+      "디즈니+",
+      "쿠팡 와우 멤버십",
+      "네이버플러스 멤버십",
+      "배민클럽",
+      "컬리멤버스"
+     ]
+    }
+   ]
+  }
+ ]
+}

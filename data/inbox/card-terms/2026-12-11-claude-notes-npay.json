@@ -1,0 +1,187 @@
+{
+ "type": "card-terms",
+ "issuer": "네이버페이",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "npay-moneycard-y",
+   "queueKey": "npay-moneycard-y",
+   "name": "Npay 머니카드Y",
+   "cardType": "prepaid",
+   "url": "https://www.navercorp.com/media/pressReleasesDetail?seq=33659",
+   "termsUrl": null,
+   "brands": [],
+   "annualFee": [
+    {
+     "brand": "미확인",
+     "amount": null
+    }
+   ],
+   "variantGroup": "Npay 머니카드Y",
+   "docDate": "2025-12-16",
+   "minimumSpend": 0,
+   "spendBasis": null,
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [],
+   "benefitInclusions": [],
+   "benefitExclusions": [],
+   "sources": [
+    {
+     "file": "네이버 보도자료 seq=33659 (2026-12-11 확인, 심의필 없음)",
+     "docDate": "2025-12-16"
+    }
+   ],
+   "unverified": [
+    "보도자료(회사 도메인)만 출처, 공개 상품 페이지·상품설명서 없음(앱 안내)",
+    "docDate는 보도자료 날짜",
+    "연회비·브랜드·발급사·월 한도·전월실적: 보도자료에 없음(전월실적 0은 언급 없음으로 둔 값)",
+    "1.5%가 카드 실물 결제인지 Npay 머니 결제인지 보도자료에 구분 없음",
+    "교통카드 기능 적립률 없음",
+    "연말 GS25 삼각김밥·컵라면 2천포인트 1회 프로모션(2025년 연말 한정)은 넣지 않음"
+   ],
+   "benefits": [
+    {
+     "group": "온라인",
+     "label": "네이버 쇼핑",
+     "place": "네이버 쇼핑·디지털콘텐츠 결제",
+     "value": "1.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "네이버에서 쇼핑·디지털콘텐츠 결제 시",
+      "Npay 포인트로 적립"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "현장결제",
+     "label": "현장결제 뽑기",
+     "place": "GS25·다이소·올리브영·피카PC방 등 현장결제 가맹점",
+     "value": "포인트 뽑기 1회",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "merchants": [
+      "GS25",
+      "다이소",
+      "올리브영",
+      "피카PC방"
+     ],
+     "conditions": [
+      "Npay 앱으로 현장결제 시 포인트 뽑기 1회 추가"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "발급",
+     "label": "발급 혜택",
+     "place": "신규 발급",
+     "value": "2천~1만 포인트",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 1,
+     "countScope": "연",
+     "conditions": [
+      "발급 시 2천~1만 포인트 1회 랜덤 지급"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    }
+   ],
+   "issueTarget": "만 12~18세"
+  },
+  {
+   "cardId": "npay-moneycard",
+   "queueKey": "npay-moneycard",
+   "name": "Npay 머니카드",
+   "cardType": "prepaid",
+   "url": "https://www.navercorp.com/media/pressReleasesDetail?seq=33546",
+   "termsUrl": null,
+   "brands": [
+    "Visa"
+   ],
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "Npay 머니카드",
+   "docDate": "2025-11-13",
+   "minimumSpend": 0,
+   "spendBasis": null,
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [],
+   "benefitInclusions": [],
+   "benefitExclusions": [],
+   "sources": [
+    {
+     "file": "네이버 보도자료 seq=33546 (2026-12-11 확인, 심의필 없음)",
+     "docDate": "2025-11-13"
+    }
+   ],
+   "unverified": [
+    "보도자료(회사 도메인)만 출처, 공개 상품 페이지·상품설명서 없음(앱 안내)",
+    "docDate는 보도자료 날짜",
+    "국제브랜드: 보도자료에 없음, 카드 DB 값(Visa) 유지",
+    "해외 결제 수수료·적립 제외 대상·적립 대상 결제 범위(Npay 머니 결제 여부): 보도자료에 없음",
+    "발급 제휴사 BC카드(2주년 한정판 기준)"
+   ],
+   "benefits": [
+    {
+     "group": "해외",
+     "label": "해외",
+     "place": "해외 온·오프라인 가맹점",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "전월실적·연회비 없이 적립",
+      "Npay 포인트로 적립"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내",
+     "label": "국내",
+     "place": "국내 가맹점",
+     "value": "0.3%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "전월실적 없이 적립",
+      "Npay 포인트로 적립"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  }
+ ]
+}

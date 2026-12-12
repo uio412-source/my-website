@@ -1,0 +1,474 @@
+{
+ "type": "card-terms",
+ "issuer": "한패스",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "hanpass-easy",
+   "queueKey": "hanpass-easy",
+   "name": "이지 카드",
+   "cardType": "prepaid",
+   "url": "https://www.hanpass.com/kr/business/card",
+   "termsUrl": null,
+   "brands": [
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 10000
+    }
+   ],
+   "variantGroup": "한패스 이지 카드",
+   "docDate": "2026-12-11",
+   "minimumSpend": 100000,
+   "spendBasis": null,
+   "grace": "발급일의 익월까지 10만원 결제조건 없이 캐시백 적용",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "캐시백 금액",
+    "연회비",
+    "할부 수수료·이자",
+    "국세·지방세",
+    "4대 보험",
+    "공과금(상하수도·전기·도시가스)",
+    "범칙금·벌과금·과태료",
+    "공공기관 가맹점",
+    "관리비",
+    "학교 납입금·대학등록금",
+    "후불교통 이용액",
+    "상품권·선불카드 구매·충전",
+    "카카오톡 선물하기",
+    "백화점·할인점·아울렛·쇼핑몰·휴게소 입점 점포"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "캐시백 금액",
+    "연회비",
+    "할부 수수료·이자",
+    "국세·지방세",
+    "4대 보험",
+    "공과금(상하수도·전기·도시가스)",
+    "범칙금·벌과금·과태료",
+    "공공기관 가맹점",
+    "관리비",
+    "학교 납입금·대학등록금",
+    "후불교통 이용액",
+    "상품권·선불카드 구매·충전",
+    "카카오톡 선물하기",
+    "백화점·할인점·아울렛·쇼핑몰·휴게소 입점 점포",
+    "승인거절·취소·반품·환불 거래"
+   ],
+   "sources": [
+    {
+     "file": "한패스 카드 페이지 kr/business/card (2026-12-11 확인, 심의필 표시 없음)",
+     "docDate": null
+    }
+   ],
+   "unverified": [
+    "docDate: 심의필·날짜 없어 확인일로 둠",
+    "발급사·발급 대상: 페이지에 없음",
+    "실적·혜택 제외 목록은 페이지 공통 문구(카드별 구분 없음)",
+    "최대 5천원의 기간(월·건) 페이지에 없음",
+    "해외 결제·ATM 수수료: 페이지에 없음"
+   ],
+   "benefits": [
+    {
+     "group": "국내",
+     "label": "국내 특정 가맹점",
+     "place": "편의점·카페·패스트푸드 오프라인 가맹점",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 100000,
+     "cap": 5000,
+     "capScope": null,
+     "merchants": [
+      "GS25",
+      "CU",
+      "이마트24",
+      "세븐일레븐",
+      "스타벅스",
+      "투썸플레이스",
+      "메가커피",
+      "컴포즈커피",
+      "맥도날드",
+      "버거킹",
+      "KFC",
+      "롯데리아"
+     ],
+     "limits": "최대 5천원(기간 미기재)",
+     "conditions": [
+      "전월 10만원 이상 결제 시",
+      "발급월 3% 적용, 익월부터 전월 실적 확인",
+      "오프라인 결제만"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "hanpass-go",
+   "queueKey": "hanpass-go",
+   "name": "GO 카드",
+   "cardType": "prepaid",
+   "url": "https://www.hanpass.com/kr/business/card",
+   "termsUrl": null,
+   "brands": [
+    "UnionPay"
+   ],
+   "annualFee": [
+    {
+     "brand": "UnionPay",
+     "amount": 10000
+    }
+   ],
+   "variantGroup": "한패스 GO 카드",
+   "docDate": "2026-12-11",
+   "minimumSpend": 300000,
+   "spendBasis": null,
+   "grace": "발급일의 익월까지 30만원 결제조건 없이 캐시백 적용",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "캐시백 금액",
+    "연회비",
+    "할부 수수료·이자",
+    "국세·지방세",
+    "4대 보험",
+    "공과금(상하수도·전기·도시가스)",
+    "범칙금·벌과금·과태료",
+    "공공기관 가맹점",
+    "관리비",
+    "학교 납입금·대학등록금",
+    "후불교통 이용액",
+    "상품권·선불카드 구매·충전",
+    "카카오톡 선물하기",
+    "백화점·할인점·아울렛·쇼핑몰·휴게소 입점 점포"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "캐시백 금액",
+    "연회비",
+    "할부 수수료·이자",
+    "국세·지방세",
+    "4대 보험",
+    "공과금(상하수도·전기·도시가스)",
+    "범칙금·벌과금·과태료",
+    "공공기관 가맹점",
+    "관리비",
+    "학교 납입금·대학등록금",
+    "후불교통 이용액",
+    "상품권·선불카드 구매·충전",
+    "카카오톡 선물하기",
+    "백화점·할인점·아울렛·쇼핑몰·휴게소 입점 점포",
+    "승인거절·취소·반품·환불 거래"
+   ],
+   "sources": [
+    {
+     "file": "한패스 카드 페이지 kr/business/card (2026-12-11 확인, 심의필 표시 없음)",
+     "docDate": null
+    }
+   ],
+   "unverified": [
+    "docDate: 심의필·날짜 없어 확인일로 둠",
+    "발급사·발급 대상: 페이지에 없음",
+    "실적·혜택 제외 목록은 페이지 공통 문구(카드별 구분 없음)",
+    "최대 8천원의 기간(월·건) 페이지에 없음",
+    "해외 ATM $3 면제는 요약 문구에만 있음, 넣지 않음",
+    "전월실적 산정 기준: '전월 30만원 이상 결제'만 있음",
+    "merchants는 페이지의 일반 슈퍼·택시·숙박 업종을 빼고 이름만 적음"
+   ],
+   "benefits": [
+    {
+     "group": "국내",
+     "label": "국내 특정 가맹점",
+     "place": "대형마트·슈퍼마켓·편의점·올리브영·배달앱·택시(우버 제외)·영화·레저·티켓·숙박(대형 예약 플랫폼 제외)",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 8000,
+     "capScope": null,
+     "merchants": [
+      "이마트",
+      "트레이더스",
+      "홈플러스",
+      "롯데마트",
+      "하나로마트",
+      "GS더프레시",
+      "이마트 에브리데이",
+      "롯데프레시",
+      "뉴코아",
+      "메가마트",
+      "세이브존",
+      "GS25",
+      "CU",
+      "emart24",
+      "세븐일레븐",
+      "CJ올리브영",
+      "배달의민족",
+      "요기요",
+      "쿠팡이츠",
+      "위메프오",
+      "카카오택시",
+      "타다",
+      "CGV",
+      "메가박스",
+      "롯데시네마",
+      "시네마24",
+      "롯데월드",
+      "에버랜드",
+      "인터파크",
+      "11번가"
+     ],
+     "limits": "최대 8천원(기간 미기재)",
+     "conditions": [
+      "전월 30만원 이상 결제 시",
+      "발급월 5% 적용, 익월부터 전월 실적 확인",
+      "다이소 제외, 숙박은 아고다·여기어때·야놀자 등 플랫폼 제외",
+      "티켓 대행 플랫폼 결제 제외"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "hanpass-triple-auto",
+   "queueKey": "hanpass-triple-auto",
+   "name": "트리플 오토 카드",
+   "cardType": "prepaid",
+   "url": "https://www.hanpass.com/kr/business/card",
+   "termsUrl": null,
+   "brands": [
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 10000
+    }
+   ],
+   "variantGroup": "한패스 트리플 오토 카드",
+   "docDate": "2026-12-11",
+   "minimumSpend": 0,
+   "spendBasis": null,
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [
+    "캐시백 금액",
+    "연회비",
+    "할부 수수료·이자",
+    "국세·지방세",
+    "4대 보험",
+    "공과금(상하수도·전기·도시가스)",
+    "범칙금·벌과금·과태료",
+    "공공기관 가맹점",
+    "관리비",
+    "학교 납입금·대학등록금",
+    "후불교통 이용액",
+    "상품권·선불카드 구매·충전",
+    "카카오톡 선물하기",
+    "백화점·할인점·아울렛·쇼핑몰·휴게소 입점 점포"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "캐시백 금액",
+    "연회비",
+    "할부 수수료·이자",
+    "국세·지방세",
+    "4대 보험",
+    "공과금(상하수도·전기·도시가스)",
+    "범칙금·벌과금·과태료",
+    "공공기관 가맹점",
+    "관리비",
+    "학교 납입금·대학등록금",
+    "후불교통 이용액",
+    "상품권·선불카드 구매·충전",
+    "카카오톡 선물하기",
+    "백화점·할인점·아울렛·쇼핑몰·휴게소 입점 점포",
+    "승인거절·취소·반품·환불 거래"
+   ],
+   "sources": [
+    {
+     "file": "한패스 카드 페이지 kr/business/card (2026-12-11 확인, 심의필 표시 없음)",
+     "docDate": null
+    }
+   ],
+   "unverified": [
+    "docDate: 심의필·날짜 없어 확인일로 둠",
+    "발급사·발급 대상: 페이지에 없음",
+    "실적·혜택 제외 목록은 페이지 공통 문구(카드별 구분 없음)",
+    "국내 0.3%: 상세 표에 없어 넣지 않음",
+    "해외 결제 환전 수수료: 페이지에 없음"
+   ],
+   "benefits": [
+    {
+     "group": "해외",
+     "label": "해외",
+     "place": "해외 가맹점 결제",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "실적·한도 없이 실시간 즉시 적립"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "해외 ATM 수수료",
+     "place": "해외 ATM 출금",
+     "value": "건당 US$3",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "ATM 기기별 별도 수수료는 부과될 수 있음"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "hanpass-triple",
+   "queueKey": "hanpass-triple",
+   "name": "트리플 카드",
+   "cardType": "prepaid",
+   "url": "https://www.hanpass.com/kr/business/card",
+   "termsUrl": null,
+   "brands": [
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 10000
+    }
+   ],
+   "variantGroup": "한패스 트리플 카드",
+   "docDate": "2026-12-11",
+   "minimumSpend": 0,
+   "spendBasis": null,
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [
+    "캐시백 금액",
+    "연회비",
+    "할부 수수료·이자",
+    "국세·지방세",
+    "4대 보험",
+    "공과금(상하수도·전기·도시가스)",
+    "범칙금·벌과금·과태료",
+    "공공기관 가맹점",
+    "관리비",
+    "학교 납입금·대학등록금",
+    "후불교통 이용액",
+    "상품권·선불카드 구매·충전",
+    "카카오톡 선물하기",
+    "백화점·할인점·아울렛·쇼핑몰·휴게소 입점 점포"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "캐시백 금액",
+    "연회비",
+    "할부 수수료·이자",
+    "국세·지방세",
+    "4대 보험",
+    "공과금(상하수도·전기·도시가스)",
+    "범칙금·벌과금·과태료",
+    "공공기관 가맹점",
+    "관리비",
+    "학교 납입금·대학등록금",
+    "후불교통 이용액",
+    "상품권·선불카드 구매·충전",
+    "카카오톡 선물하기",
+    "백화점·할인점·아울렛·쇼핑몰·휴게소 입점 점포",
+    "승인거절·취소·반품·환불 거래"
+   ],
+   "sources": [
+    {
+     "file": "한패스 카드 페이지 kr/business/card (2026-12-11 확인, 심의필 표시 없음)",
+     "docDate": null
+    }
+   ],
+   "unverified": [
+    "docDate: 심의필·날짜 없어 확인일로 둠",
+    "발급사·발급 대상: 페이지에 없음",
+    "실적·혜택 제외 목록은 페이지 공통 문구(카드별 구분 없음)",
+    "OTT 결제 캐시백: 율 없음(해외 결제 3%에 포함으로 보임, 확인 안 됨)",
+    "해외 결제 환전 수수료: 페이지에 없음"
+   ],
+   "benefits": [
+    {
+     "group": "해외",
+     "label": "해외",
+     "place": "해외 가맹점 결제",
+     "value": "3%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "실적·한도 없이 즉시 적립",
+      "결제 즉시 월렛으로 지급",
+      "넷플릭스·디즈니·아마존프라임·애플TV 등 OTT 해외 결제 포함 안내"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내",
+     "label": "국내",
+     "place": "국내 가맹점 결제",
+     "value": "0.3%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "전월 실적 상관없이 결제 즉시 월렛으로 지급"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "해외 ATM 수수료",
+     "place": "해외 ATM 출금",
+     "value": "건당 US$3",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "ATM 기기별 별도 수수료는 부과될 수 있음"
+     ],
+     "spendCounted": null,
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  }
+ ]
+}

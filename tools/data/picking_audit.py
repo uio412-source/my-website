@@ -24,6 +24,7 @@ Node 없이 돌릴 수 있게 두었으니, 배포 전 검수나 에이전트 �
         혜택, 또는 정리본이 쿠폰형 할인(e쿠폰 등)·현장할인형인데 계산에 남은 혜택(Ahn 결정 2026-12-01 17:01)
         — 규칙에 pickingExclude를 달거나 coupon_onsite.py·terms_to_plans.py를 다시 돌릴 대상
      A15 건(capScope '건') 한도 칸에 결제금액 한도('1회 이용금액 2만원 한도')·이용금액의 % 한도를 적은 카드(0건 유지)
+     A16 비율(%) 줄의 구간 한도로 만든 '월 N원' 시나리오가 남은 카드(0건 유지, 2026-12-11)
   B. 누락된 혜택·피킹률
      B1 상품설명서 정리본(card-terms.json)은 있는데 카드 DB 요율 모델이 없는 카드
      B2 카드 DB 혜택 표와 정리본 혜택 표의 줄 수가 크게 다른 카드(정리본이 더 자세함)
@@ -57,12 +58,12 @@ CARD_DATA = ROOT / "paymorevent" / "data"
 NICHE_PICKING = re.compile(
     r"놀이공원|테마파크|에버랜드|롯데월드|서울랜드|워터파크|캐리비안|아쿠아리움|동물원|입장권|경기\s*관람|"
     r"야구|축구|농구|배구|구단|(?<![A-Z])FC(?![A-Z])|메가스토어|골프|스키장|리프트|공연|뮤지컬|박물관|미술관|"
-    r"아카데미|문화센터|호텔스닷컴|익스피디아|아고다|심야|동시\s*충족", re.I
+    r"아카데미|문화센터|호텔스닷컴|익스피디아|아고다|호텔\s*객실|심야|동시\s*충족", re.I
 )
 # 정액·입장형 혜택 (Ahn 결정 2026-12-01, docs/data-update.md 14장 '정액·입장형 혜택 제외') — catalog-model.ts 와 같은 식
 FLAT_PLACE = re.compile(
     r"패밀리\s*레스토랑|아웃백|빕스|VIPS|애슐리|CJ\s*(?:외식|푸드빌)|더\s*플레이스|매드포갈릭|온더보더|계절밥상|생어거스틴|TGI|베니건스|토니로마스|"
-    r"(?:특급\s*호텔|공항)\s*(?:레스토랑|뷔페|다이닝)|영화|극장|CGV|메가\s*박스|롯데\s*시네마|씨네|시네마|전시|"
+    r"(?:특급\s*호텔|공항)\s*(?:레스토랑|뷔페|다이닝)|호텔\s*(?:식음료?|식음\s*업장|F\s*&\s*B)|영화|극장|CGV|메가\s*박스|롯데\s*시네마|씨네|시네마|전시|"
     r"키즈\s*(?:파크|카페)|아쿠아|수족관|키자니아|찜질|사우나", re.I
 )
 GENERIC_AREA = re.compile(r"외식|문화|여가|놀이|엔터")
@@ -164,8 +165,8 @@ def flat_coupon_percent(label=None, note=None):
 # '주유서비스 월 이용금액 한도 30만원', '월 20만원 이용 금액까지', '월 이용액 100만원까지'처럼
 # 적힌 금액은 할인액 한도가 아닙니다. 할인액으로 쓰면 10%×30만원=3만원이 30만원이 되어 네 배로 부풀려집니다.
 USAGE_LIMIT_PATTERNS = (
-    # '이용금액 한도 30만원' · '이용금액 20만원까지'
-    re.compile(r"(?:이용|사용|결제|승인|충전)\s*금액\s*(?:한도|까지)?[^0-9]{0,6}([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원"),
+    # '이용금액 한도 30만원' · '이용금액 20만원까지' ('이용금액 1,500원 미만 절사'·'1만원 이상'은 한도가 아님)
+    re.compile(r"(?:이용|사용|결제|승인|충전)\s*금액\s*(?:한도|까지)?[^0-9]{0,6}([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원(?!\s*(?:미만|이상|초과|당|단위))"),
     # '20만원 이용 금액까지' · '100만원 이용금액 한도'
     re.compile(r"([\d,]+(?:\.\d+)?)\s*(만|천)?\s*원\s*(?:이용|사용|결제|승인|충전)\s*(?:금액|액)\s*(?:까지|한도)"),
     # '월 이용액 100만원까지'
@@ -215,6 +216,9 @@ OTHER_AREA_SPEND = re.compile(
     r"국내\s*(?:전월\s*)?실적|전월실적\s*조건|실적\s*조건|국내\s*이용\s*실적|국내\s*가맹점"
 )
 FOREIGN_AREA = re.compile(r"해외|외화|해외겸용|해외\s*이용")
+
+# A16 변환기(terms_to_plans.build_scenarios)가 구간 한도 시나리오에 붙이는 가정 문구
+RATE_TIER_SCENARIO = "상품설명서 표의 전월실적 구간별 할인한도입니다."
 
 # A15 건(capScope '건') 한도 칸에 넣으면 안 되는 값 — 결제금액 한도·이용금액의 % 한도·리터당 요율의 큰 금액
 # (2026-12-01 올마이쇼핑 카드 (해외): '건당 2만원 한도'를 할인 한도로 적어 화면이 '건당 2만원'을 할인한도로
@@ -765,6 +769,10 @@ def picking_options(card: dict):
                 outside = excluded and fill != float("inf")
                 if outside:
                     spend = min(fill, SUBSCRIPTION_SPEND if sub else float("inf"))
+                    if fixed and not sub:
+                        # 자동납부 정액(월 N원을 요율 1로 적은 줄): 청구액을 실적과 같은 금액으로 봄
+                        # (14장 '렌탈은 보수적으로', 시나리오와 같은 값 — 2026-12-11 전수검사)
+                        spend = r["minimumSpend"]
                 result = reward_at_spend(r, spend)
                 if not result:
                     continue
@@ -804,7 +812,7 @@ from model_scope_audit import scope_findings
 def audit(cards: list[dict], terms: dict, detail: bool):
     term_by_id = {c.get("cardId"): c for c in terms.get("cards", [])}
     findings = {k: [] for k in ("A1", "A2", "A3", "A4", "A5", "A6", "A7", "A8", "A9", "A10", "A11", "A12", "A13", "A14",
-                                "A15", "B1", "B2", "C1", "C2")}
+                                "A15", "A16", "B1", "B2", "C1", "C2")}
     stats = {"cards": len(cards), "withPicking": 0, "withRates": 0, "withTerms": 0, "pending": 0}
 
     for card in cards:
@@ -935,16 +943,22 @@ def audit(cards: list[dict], terms: dict, detail: bool):
         #    한도÷실적이 없는 피킹률이 됩니다(예: 40만원 2만원 / 100만원 5만원인데 40만원에 5만원).
         if cid in term_by_id:
             tier_caps = {}
+            pct_labels = set()
             for tb in term_by_id[cid].get("benefits") or []:
                 tl = (tb.get("label") or tb.get("group") or "").strip()
                 tiers = [t for t in tb.get("tiers") or []
                          if isinstance(t.get("spend"), (int, float)) and isinstance(t.get("cap"), (int, float))]
                 if tl and tiers:
                     tier_caps[tl] = sorted(tiers, key=lambda t: t["spend"])
+                    if "%" in str(tb.get("value") or "") and "원" not in str(tb.get("value") or ""):
+                        pct_labels.add(tl)
             for s in card.get("pickingScenarios") or []:
                 if s.get("pickingExclude"):
                     continue
                 scope = (s.get("benefitScope") or "").strip()
+                # A16 비율(%) 줄의 구간 한도를 '월 최대 혜택' 시나리오로 만든 것 — 요율로 못 채우는 한도를 실적에 붙임
+                if scope in pct_labels and RATE_TIER_SCENARIO in " ".join(s.get("assumptions") or []):
+                    findings["A16"].append({"id": cid, "name": card["name"], "label": s.get("label")})
                 tiers = tier_caps.get(scope)
                 spend = s.get("minimumEligibleSpend") or s.get("monthlySpend") or 0
                 amount = s.get("monthlyBenefit")
@@ -1112,6 +1126,7 @@ def summarize(findings, stats, detail: bool) -> str:
         "A13": "A13 모델 실적보다 높은 혜택별 실적 조건 후보",
         "A14": "A14 동일 한도 혜택 간 모델 그룹 누락 후보",
         "A15": "A15 건(capScope '건') 한도 오매핑 — 결제금액 한도·이용금액의 % 한도를 건당 혜택 한도로 적음(0건 유지)",
+        "A16": "A16 비율(%) 줄의 구간 한도로 만든 '월 N원' 시나리오(요율로 못 채우는 한도를 실적에 붙임 — 0건 유지)",
         "B1": "B1 상품설명서 정리본은 있는데 피킹률이 비는 카드",
         "B2": "B2 정리본 혜택 표가 카드 DB보다 자세한 카드",
         "C1": "C1 혜택 줄이 추상 문구만 있는 카드(대상 업종·가맹점 없음)",

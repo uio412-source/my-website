@@ -1,0 +1,1872 @@
+{
+ "type": "card-terms",
+ "issuer": "KB국민카드",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "kb-07964",
+   "queueKey": "kb-07964",
+   "name": "노리2 체크카드(KB Pay)",
+   "cardType": "debit",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=07964&mainCC=a",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/07964__prdctOpmn_20260716.pdf",
+   "brands": [
+    "국내전용",
+    "Mastercard",
+    "Visa"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "노리2 체크카드(KB Pay)",
+   "docDate": "2026-08-26",
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인시점 이용금액(해외는 매입완료 기준), 취소는 접수월 차감, 타 노리2 카드와 미합산",
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [
+    "후불교통요금",
+    "무승인금액(자판기·터널통행료·기차/고속버스 취소 반환 수수료 등)",
+    "정부지원금 이용금액(보육료·유치원보조비·바우처 등)",
+    "포인트리 충전금액",
+    "대학(대학원) 등록금",
+    "상품권 및 선불카드(선불전자지급수단 포함) 구입·충전금액",
+    "연체료",
+    "지방세(지방세·상하수도·세외수입)",
+    "취소금액",
+    "각종 수수료 및 이자"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "PG(결제대행)·할인 미제공 타 간편결제를 통한 결제",
+    "호텔·백화점·대형마트·철도역사 등 입점 가맹점",
+    "할인대상 업종코드 미등록 가맹점",
+    "상품권 및 선불카드 구입·충전금액",
+    "제휴업체 정책상 타 할인카드와 중복 할인 제한"
+   ],
+   "sources": [
+    {
+     "file": "KB국민카드 상품 페이지 07964 (2026-12-11 확인, 심의필 260826-02849-HPP)",
+     "docDate": "2026-08-26"
+    }
+   ],
+   "unverified": [
+    "심의필은 KB국민카드 준법감시인 번호, 여신금융협회 심의필은 페이지에서 미확인",
+    "건당 최소 결제금액·월 이용분 한도 문구가 이 카드 페이지에 없어 minPayment 비움",
+    "KB Pay 온라인 2천원·오프라인 3천원 한도와 통합한도의 관계 페이지 설명 없음",
+    "전월실적 20만원 미만일 때 커피 할인의 통합한도 페이지에 없음",
+    "신규 발급 유예 문구 없음"
+   ],
+   "benefits": [
+    {
+     "group": "일상",
+     "label": "커피",
+     "place": "스타벅스, 커피빈",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "merchants": [
+      "스타벅스",
+      "커피빈"
+     ],
+     "limits": "월 3천원",
+     "conditions": [
+      "전월 이용실적 조건 없이 제공",
+      "월 통합할인한도에 포함(20만원 미만 구간 통합한도는 페이지에 없음)"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "일상",
+     "label": "모바일",
+     "place": "구글플레이스토어, 앱스토어",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "merchants": [
+      "구글플레이스토어",
+      "앱스토어"
+     ],
+     "limits": "월 5천원",
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "일상",
+     "label": "문화",
+     "place": "인터파크 티켓",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 7000,
+     "capScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "merchants": [
+      "인터파크 티켓"
+     ],
+     "limits": "월 7천원",
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "일상",
+     "label": "뷰티",
+     "place": "올리브영, 미용실 업종",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "월 2천원",
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "일상",
+     "label": "편의점",
+     "place": "GS25, CU",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "merchants": [
+      "GS25",
+      "CU"
+     ],
+     "limits": "월 2천원",
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "일상",
+     "label": "구독",
+     "place": "넷플릭스, 유튜브 프리미엄",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 2000,
+     "capScope": "월",
+     "perPaymentCap": 1000,
+     "countLimit": 2,
+     "countScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "merchants": [
+      "넷플릭스",
+      "유튜브 프리미엄"
+     ],
+     "limits": "월 2회(월 2,000원)",
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "일상",
+     "label": "배달",
+     "place": "배달의민족, 요기요",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 1000,
+     "capScope": "월",
+     "perPaymentCap": 1000,
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "merchants": [
+      "배달의민족",
+      "요기요"
+     ],
+     "limits": "월 1회(월 1,000원)",
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "일상",
+     "label": "이동통신",
+     "place": "SKT, KT, LG U+, Liiv M",
+     "value": "2,500원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 2500,
+     "capScope": "월",
+     "perPaymentCap": 2500,
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "merchants": [
+      "SKT",
+      "KT",
+      "LG U+",
+      "Liiv M"
+     ],
+     "limits": "월 1회(월 2,500원)",
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "일상",
+     "label": "영화",
+     "place": "CGV",
+     "value": "4,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 8000,
+     "capScope": "월",
+     "perPaymentCap": 4000,
+     "countLimit": 2,
+     "countScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "merchants": [
+      "CGV"
+     ],
+     "limits": "월 2회(월 8,000원)",
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "일상",
+     "label": "놀이공원",
+     "place": "에버랜드, 롯데월드",
+     "value": "15,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 15000,
+     "capScope": "월",
+     "perPaymentCap": 15000,
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "merchants": [
+      "에버랜드",
+      "롯데월드"
+     ],
+     "limits": "월 1회(월 15,000원)",
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "KB Pay",
+     "label": "KB Pay 온라인",
+     "place": "KB Pay 온라인 가맹점 결제",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "월 2,000원",
+     "conditions": [
+      "일상 혜택과 중복 적용"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "KB Pay",
+     "label": "KB Pay 오프라인",
+     "place": "KB Pay 오프라인 가맹점 결제",
+     "value": "2%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "월 3,000원",
+     "conditions": [
+      "일상 혜택과 중복 적용"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "kb-07986",
+   "queueKey": "kb-07986",
+   "name": "노리2 체크카드(Play)",
+   "cardType": "debit",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=07986&mainCC=a",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/07986__prdctOpmn_20260716.pdf",
+   "brands": [
+    "국내전용",
+    "Mastercard",
+    "Visa"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "노리2 체크카드(Play)",
+   "docDate": "2026-05-22",
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 승인시점 이용금액(해외는 매입완료 기준), 취소는 접수월 차감, 타 노리2 카드와 미합산",
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [
+    "후불교통요금",
+    "무승인금액(자판기·터널통행료·기차/고속버스 취소 반환 수수료 등)",
+    "정부지원금 이용금액(보육료·유치원보조비·바우처 등)",
+    "포인트리 충전금액",
+    "대학(대학원) 등록금",
+    "상품권 및 선불카드(선불전자지급수단 포함) 구입·충전금액",
+    "연체료",
+    "지방세(지방세·상하수도·세외수입)",
+    "취소금액",
+    "각종 수수료 및 이자"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "PG(결제대행)·할인 미제공 타 간편결제를 통한 결제",
+    "호텔·백화점·대형마트·철도역사 등 입점 가맹점",
+    "할인대상 업종코드 미등록 가맹점",
+    "상품권 및 선불카드 구입·충전금액",
+    "제휴업체 정책상 타 할인카드와 중복 할인 제한"
+   ],
+   "sources": [
+    {
+     "file": "KB국민카드 상품 페이지 07986 (2026-12-11 확인, 심의필 260522-01722-HPP)",
+     "docDate": "2026-05-22"
+    }
+   ],
+   "unverified": [
+    "심의필은 KB국민카드 준법감시인 번호, 여신금융협회 심의필은 페이지에서 미확인",
+    "전월실적 20만원 미만일 때 커피 할인의 통합한도 페이지에 없음",
+    "신규 발급 유예 문구 없음"
+   ],
+   "benefits": [
+    {
+     "group": "일상",
+     "label": "커피",
+     "place": "스타벅스, 커피빈",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": 3000,
+     "capScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "merchants": [
+      "스타벅스",
+      "커피빈"
+     ],
+     "limits": "월 3천원 (월 3만원 이용분까지)",
+     "conditions": [
+      "전월 이용실적 조건 없이 제공",
+      "월 통합할인한도에 포함(20만원 미만 구간 통합한도는 페이지에 없음)"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "일상",
+     "label": "모바일",
+     "place": "구글플레이스토어, 앱스토어",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 5000,
+     "capScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "merchants": [
+      "구글플레이스토어",
+      "앱스토어"
+     ],
+     "limits": "월 5천원 (월 5만원 이용분까지)",
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "일상",
+     "label": "문화",
+     "place": "인터파크 티켓(공연 예매)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 7000,
+     "capScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "merchants": [
+      "인터파크 티켓"
+     ],
+     "limits": "월 7천원 (월 7만원 이용분까지)",
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "일상",
+     "label": "뷰티",
+     "place": "올리브영, 미용실 업종",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "월 2천원 (월 4만원 이용분까지)",
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "일상",
+     "label": "편의점",
+     "place": "GS25, CU",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "merchants": [
+      "GS25",
+      "CU"
+     ],
+     "limits": "월 2천원 (월 4만원 이용분까지)",
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "일상",
+     "label": "구독",
+     "place": "넷플릭스, 유튜브 프리미엄",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 2000,
+     "capScope": "월",
+     "perPaymentCap": 1000,
+     "minPayment": 10000,
+     "countLimit": 2,
+     "countScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "merchants": [
+      "넷플릭스",
+      "유튜브 프리미엄"
+     ],
+     "limits": "월 2회(월 2,000원)",
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "일상",
+     "label": "배달",
+     "place": "배달의민족, 요기요",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 1000,
+     "capScope": "월",
+     "perPaymentCap": 1000,
+     "minPayment": 10000,
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "merchants": [
+      "배달의민족",
+      "요기요"
+     ],
+     "limits": "월 1회(월 1,000원)",
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "일상",
+     "label": "이동통신",
+     "place": "SKT, KT, LG U+, Liiv M",
+     "value": "2,500원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 2500,
+     "capScope": "월",
+     "perPaymentCap": 2500,
+     "minPayment": 50000,
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "merchants": [
+      "SKT",
+      "KT",
+      "LG U+",
+      "Liiv M"
+     ],
+     "limits": "월 1회(월 2,500원)",
+     "conditions": [
+      "통신요금 5만원 이상(자동이체 기준)"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "일상",
+     "label": "영화",
+     "place": "CGV",
+     "value": "4,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 8000,
+     "capScope": "월",
+     "perPaymentCap": 4000,
+     "minPayment": 10000,
+     "countLimit": 2,
+     "countScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "merchants": [
+      "CGV"
+     ],
+     "limits": "월 2회(월 8,000원)",
+     "conditions": [
+      "CGV 상품권 구매 및 매점 이용 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "일상",
+     "label": "놀이공원",
+     "place": "에버랜드, 롯데월드",
+     "value": "15,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 15000,
+     "capScope": "월",
+     "perPaymentCap": 15000,
+     "minPayment": 30000,
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "merchants": [
+      "에버랜드",
+      "롯데월드"
+     ],
+     "limits": "월 1회(월 15,000원)",
+     "conditions": [
+      "티켓 결제 3만원 이상",
+      "놀이공원 상품권 구매 및 매점 이용 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "Play",
+     "label": "게임(Play)",
+     "place": "PC방 업종",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 2000,
+     "capScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "월 2천원 (월 2만원 이용분까지)",
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "Play",
+     "label": "푸드(Play)",
+     "place": "패스트푸드 업종",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 1000,
+     "capScope": "월",
+     "perPaymentCap": 1000,
+     "minPayment": 10000,
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "월 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 200000,
+       "cap": 20000
+      },
+      {
+       "spend": 400000,
+       "cap": 30000
+      },
+      {
+       "spend": 600000,
+       "cap": 40000
+      },
+      {
+       "spend": 800000,
+       "cap": 50000
+      }
+     ],
+     "spendCounted": null,
+     "limits": "월 1회(월 1,000원)",
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "kb-09084",
+   "queueKey": "kb-09084",
+   "name": "보탬e전용카드",
+   "cardType": "credit",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09084&mainCC=a",
+   "termsUrl": "https://img2.kbcard.com/obj/card/download/09084__prdctOpmn_20230630.pdf",
+   "brands": [
+    "국내전용",
+    "Mastercard",
+    "Visa",
+    "JCB",
+    "K-World(UPI)"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    },
+    {
+     "brand": "JCB",
+     "amount": 0
+    },
+    {
+     "brand": "K-World(UPI)",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "KB국민 보탬e전용카드",
+   "docDate": "2023-06-29",
+   "minimumSpend": 0,
+   "spendBasis": null,
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [],
+   "benefitInclusions": [],
+   "benefitExclusions": [],
+   "issueTarget": "지방보조금 보조사업자(보조금 받는 개인)",
+   "sources": [
+    {
+     "file": "KB국민카드 상품 페이지 09084 (2026-12-11 확인, 심의필 제2023-C1a-07072)",
+     "docDate": "2023-06-29"
+    },
+    {
+     "fileId": "1N_vHqhXxsSJQHqY3n7XQMMIIjBeYh1Lz",
+     "file": "KB국민_보탬e전용카드__2f54f549667d.pdf",
+     "page": null,
+     "docDate": null
+    }
+   ],
+   "unverified": [
+    "금전 혜택 없음: 지방보조금 결제 전용(일시불만, 클린카드 제한업종 사용 불가)",
+    "Drive 상품설명서 PDF는 본문이 이미지라 텍스트 없음, 상품 페이지 기준"
+   ],
+   "benefits": [
+    {
+     "group": "서비스",
+     "label": "SMS 수수료 면제",
+     "place": "카드사용알림서비스(SMS)",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "실적 조건 없음",
+     "conditions": [
+      "일시불 거래만 가능(할부·현금서비스·카드론·리볼빙 불가)",
+      "보탬e 지정 제한업종(유흥·위생·레저·사행 등) 사용 불가",
+      "KB Pay에서만 신청, 가족카드 발급 불가"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "kb-09562",
+   "queueKey": "kb-09562",
+   "name": "트래블러스 체크카드(스페셜)",
+   "cardType": "debit",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09562&mainCC=a",
+   "termsUrl": null,
+   "brands": [
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "트래블러스 체크카드",
+   "docDate": "2026-07-10",
+   "minimumSpend": 200000,
+   "spendBasis": "전월 이용실적(산정 기간 문구는 페이지에서 미확인)",
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [
+    "후불교통요금",
+    "무승인금액(자판기·터널통행료·유료도로·기차/고속버스 취소 반환수수료 등)",
+    "정부지원금 이용금액(보육료·유치원보조비·바우처 등)",
+    "포인트리 충전금액",
+    "대학(대학원) 등록금",
+    "상품권 및 선불카드(선불전자지급수단 포함) 구입·충전금액",
+    "연체료",
+    "지방세(상하수도·세외수입 포함)",
+    "취소금액",
+    "각종 수수료 및 이자"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "호텔·백화점·대형마트·철도역사 내 입점 가맹점",
+    "상품권·선불카드(선불전자지급수단 포함) 구입·충전",
+    "결제대행업체(PG)·간편결제 가맹점명 결제",
+    "KB 할인대상 업종코드 미등록 가맹점",
+    "다른 할인카드와 중복 할인 불가"
+   ],
+   "sources": [
+    {
+     "file": "KB국민카드 상품 페이지 09562 (2026-12-11 확인, 심의필 260710-02323-HPP)",
+     "docDate": "2026-07-10"
+    },
+    {
+     "file": "KB국민카드 상품 페이지 09565 (2026-12-11 확인)",
+     "docDate": null
+    }
+   ],
+   "unverified": [
+    "심의필은 KB국민카드 준법감시인 번호(2026.07.10), 여신금융협회 심의필 번호는 페이지에서 미확인",
+    "환율우대 100%: 배너 문구만 있고 대상 통화·한도 등 세부 조건은 페이지에서 미확인",
+    "전월실적 산정 기간·신규 발급 유예 문구는 페이지에서 미확인",
+    "스페셜·캐릭터형 혜택표 동일(페이지 비교), 디자인 차이로 판단"
+   ],
+   "benefits": [
+    {
+     "group": "해외",
+     "label": "해외 이용 수수료 면제",
+     "place": "해외 가맹점 이용",
+     "value": "1.25%",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "국제브랜드수수료 1% + 해외서비스수수료 0.25% 면제",
+      "전월 이용실적 조건 없음"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "해외 ATM 수수료 면제",
+     "place": "해외 ATM 인출",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 10,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "월 10회",
+     "conditions": [
+      "국제브랜드수수료 1% + 해외서비스수수료 건당 $3 면제",
+      "면제 횟수 초과 시 $3 상당 수수료 부과"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "해외 환율우대",
+     "place": "해외 결제계좌(KB Pay 외화머니 또는 KB국민은행 외화통장)",
+     "value": "100%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "세부 조건 페이지 미확인",
+     "conditions": [
+      "상품 페이지 배너 문구 '100% 환율우대'",
+      "이용가능 통화 외 국가는 국제브랜드 환율로 USD 환산 출금"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "해외 가맹점 할인",
+     "place": "온·오프라인 해외 가맹점",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 1만원 이내",
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내",
+     "label": "KB Pay 추가 할인",
+     "place": "KB Pay 온·오프라인 결제",
+     "value": "200원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 2000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 200,
+     "minPayment": 10000,
+     "countLimit": 10,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "1만원 이상 결제 시 월 10회(월 2천원)",
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내",
+     "label": "카페",
+     "place": "커피음료전문점 업종",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 1000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 1000,
+     "minPayment": 5000,
+     "countLimit": 1,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "5천원 이상 결제 시 월 1회",
+     "conditions": [
+      "앱 또는 온라인 주문 할인 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내",
+     "label": "빵집",
+     "place": "제과·아이스크림 업종",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 2000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 2000,
+     "minPayment": 10000,
+     "countLimit": 1,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "1만원 이상 결제 시 월 1회",
+     "conditions": [
+      "앱 또는 온라인 주문 할인 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내",
+     "label": "철도",
+     "place": "코레일 앱 승차권 구매",
+     "value": "5,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 5000,
+     "minPayment": 20000,
+     "countLimit": 1,
+     "countScope": "월",
+     "merchants": [
+      "코레일"
+     ],
+     "spendCounted": null,
+     "limits": "2만원 이상 결제 시 월 1회",
+     "conditions": [
+      "코레일 앱을 통한 승차권 구매만, 다른 앱·온라인 구매 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내",
+     "label": "고속버스",
+     "place": "고속·시외버스 업종",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 2000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 2000,
+     "minPayment": 10000,
+     "countLimit": 1,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "1만원 이상 결제 시 월 1회",
+     "conditions": [
+      "앱 또는 온라인 이용 시 할인 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내",
+     "label": "주차장",
+     "place": "주차장 업종",
+     "value": "500원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 3000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 500,
+     "minPayment": 1000,
+     "countLimit": 6,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "1천원 이상 결제 시 월 6회(월 3천원)",
+     "conditions": [
+      "앱 또는 온라인 이용 시 할인 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내",
+     "label": "전국맛집",
+     "place": "푸딘코 선정 전국 맛집",
+     "value": "5,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": 5000,
+     "capScope": "월",
+     "perPaymentCap": 5000,
+     "minPayment": 20000,
+     "countLimit": 1,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "2만원 이상 결제 시 월 1회",
+     "conditions": [
+      "전월 이용실적 없이 제공",
+      "앱 또는 온라인 이용 시 할인 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "서비스",
+     "label": "국제학생증",
+     "place": "ISIC 국제학생증 제휴",
+     "value": "제공",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "세부 조건 페이지 미확인",
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  },
+  {
+   "cardId": "kb-09565",
+   "queueKey": "kb-09565",
+   "name": "트래블러스 체크카드(캐릭터형)",
+   "cardType": "debit",
+   "url": "https://card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=09565&mainCC=a",
+   "termsUrl": null,
+   "brands": [
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "트래블러스 체크카드",
+   "docDate": "2026-07-10",
+   "minimumSpend": 200000,
+   "spendBasis": "전월 이용실적(산정 기간 문구는 페이지에서 미확인)",
+   "grace": null,
+   "spendInclusions": [],
+   "spendExclusions": [
+    "후불교통요금",
+    "무승인금액(자판기·터널통행료·유료도로·기차/고속버스 취소 반환수수료 등)",
+    "정부지원금 이용금액(보육료·유치원보조비·바우처 등)",
+    "포인트리 충전금액",
+    "대학(대학원) 등록금",
+    "상품권 및 선불카드(선불전자지급수단 포함) 구입·충전금액",
+    "연체료",
+    "지방세(상하수도·세외수입 포함)",
+    "취소금액",
+    "각종 수수료 및 이자"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "호텔·백화점·대형마트·철도역사 내 입점 가맹점",
+    "상품권·선불카드(선불전자지급수단 포함) 구입·충전",
+    "결제대행업체(PG)·간편결제 가맹점명 결제",
+    "KB 할인대상 업종코드 미등록 가맹점",
+    "다른 할인카드와 중복 할인 불가"
+   ],
+   "sources": [
+    {
+     "file": "KB국민카드 상품 페이지 09562 (2026-12-11 확인, 심의필 260710-02323-HPP)",
+     "docDate": "2026-07-10"
+    },
+    {
+     "file": "KB국민카드 상품 페이지 09565 (2026-12-11 확인)",
+     "docDate": null
+    }
+   ],
+   "unverified": [
+    "심의필은 KB국민카드 준법감시인 번호(2026.07.10), 여신금융협회 심의필 번호는 페이지에서 미확인",
+    "환율우대 100%: 배너 문구만 있고 대상 통화·한도 등 세부 조건은 페이지에서 미확인",
+    "전월실적 산정 기간·신규 발급 유예 문구는 페이지에서 미확인",
+    "스페셜·캐릭터형 혜택표 동일(페이지 비교), 디자인 차이로 판단"
+   ],
+   "benefits": [
+    {
+     "group": "해외",
+     "label": "해외 이용 수수료 면제",
+     "place": "해외 가맹점 이용",
+     "value": "1.25%",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "한도 없음",
+     "conditions": [
+      "국제브랜드수수료 1% + 해외서비스수수료 0.25% 면제",
+      "전월 이용실적 조건 없음"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "해외 ATM 수수료 면제",
+     "place": "해외 ATM 인출",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 10,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "월 10회",
+     "conditions": [
+      "국제브랜드수수료 1% + 해외서비스수수료 건당 $3 면제",
+      "면제 횟수 초과 시 $3 상당 수수료 부과"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "해외 환율우대",
+     "place": "해외 결제계좌(KB Pay 외화머니 또는 KB국민은행 외화통장)",
+     "value": "100%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "세부 조건 페이지 미확인",
+     "conditions": [
+      "상품 페이지 배너 문구 '100% 환율우대'",
+      "이용가능 통화 외 국가는 국제브랜드 환율로 USD 환산 출금"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "해외",
+     "label": "해외 가맹점 할인",
+     "place": "온·오프라인 해외 가맹점",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 10000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "spendCounted": null,
+     "limits": "월 1만원 이내",
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내",
+     "label": "KB Pay 추가 할인",
+     "place": "KB Pay 온·오프라인 결제",
+     "value": "200원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 2000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 200,
+     "minPayment": 10000,
+     "countLimit": 10,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "1만원 이상 결제 시 월 10회(월 2천원)",
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내",
+     "label": "카페",
+     "place": "커피음료전문점 업종",
+     "value": "1,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 1000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 1000,
+     "minPayment": 5000,
+     "countLimit": 1,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "5천원 이상 결제 시 월 1회",
+     "conditions": [
+      "앱 또는 온라인 주문 할인 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내",
+     "label": "빵집",
+     "place": "제과·아이스크림 업종",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 2000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 2000,
+     "minPayment": 10000,
+     "countLimit": 1,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "1만원 이상 결제 시 월 1회",
+     "conditions": [
+      "앱 또는 온라인 주문 할인 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내",
+     "label": "철도",
+     "place": "코레일 앱 승차권 구매",
+     "value": "5,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 5000,
+     "minPayment": 20000,
+     "countLimit": 1,
+     "countScope": "월",
+     "merchants": [
+      "코레일"
+     ],
+     "spendCounted": null,
+     "limits": "2만원 이상 결제 시 월 1회",
+     "conditions": [
+      "코레일 앱을 통한 승차권 구매만, 다른 앱·온라인 구매 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내",
+     "label": "고속버스",
+     "place": "고속·시외버스 업종",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 2000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 2000,
+     "minPayment": 10000,
+     "countLimit": 1,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "1만원 이상 결제 시 월 1회",
+     "conditions": [
+      "앱 또는 온라인 이용 시 할인 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내",
+     "label": "주차장",
+     "place": "주차장 업종",
+     "value": "500원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 3000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentCap": 500,
+     "minPayment": 1000,
+     "countLimit": 6,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "1천원 이상 결제 시 월 6회(월 3천원)",
+     "conditions": [
+      "앱 또는 온라인 이용 시 할인 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "국내",
+     "label": "전국맛집",
+     "place": "푸딘코 선정 전국 맛집",
+     "value": "5,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": 5000,
+     "capScope": "월",
+     "perPaymentCap": 5000,
+     "minPayment": 20000,
+     "countLimit": 1,
+     "countScope": "월",
+     "spendCounted": null,
+     "limits": "2만원 이상 결제 시 월 1회",
+     "conditions": [
+      "전월 이용실적 없이 제공",
+      "앱 또는 온라인 이용 시 할인 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "서비스",
+     "label": "국제학생증",
+     "place": "ISIC 국제학생증 제휴",
+     "value": "제공",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "spendCounted": null,
+     "limits": "세부 조건 페이지 미확인",
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  }
+ ]
+}

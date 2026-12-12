@@ -1,0 +1,237 @@
+{
+ "type": "card-terms",
+ "issuer": "IBK기업은행",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "ibk-104310",
+   "queueKey": "ibk-104310",
+   "name": "I-Campus(자기개발형)",
+   "cardType": "debit",
+   "url": "https://www.bccard.com/app/card/CheckCardMain.do?gdsno=104310&mbkNo=003",
+   "termsUrl": null,
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "I-Campus(자기개발형)",
+   "docDate": "2025-09-25",
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 국내·외 가맹점 이용금액, 승인취소는 취소 접수월에서 차감",
+   "grace": "카드 사용 등록일~다음 월말 통합 월 할인한도 1만5천원 기본 제공",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "국세·지방세·관세 등 세금",
+    "공과금(장애인 고용부담금·전기·우편·도시가스·상하수도·여권발급·과태료·범칙금·벌금 등)",
+    "4대보험(건강·국민연금·고용·산재)",
+    "국가·공공기관·공공단체 개설 가맹점 이용금액",
+    "대학(대학원) 등록금",
+    "초중고 학부모부담금",
+    "각종 수수료 및 이자",
+    "상품권(선불카드 포함) 구입 및 충전",
+    "아파트관리비",
+    "후불교통 이용금액",
+    "매출취소금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "상품권(선불카드 포함) 구입 및 충전",
+    "간편결제(제공되지 않을 수 있음)",
+    "OTT 1회성 결제"
+   ],
+   "sources": [
+    {
+     "file": "BC카드 상품 페이지 104310 (IBK기업은행, 2026-12-11 확인, 준법감시인 심의필 제2025-6476호)",
+     "docDate": "2025-09-25"
+    }
+   ],
+   "unverified": [
+    "WebFetch 요약으로 읽음",
+    "여신협회 심의필 없음: docDate는 준법감시인 심의일",
+    "발급수수료 2천원(당행 최초 발급 면제)은 연회비가 아니라 기록 안 함"
+   ],
+   "benefits": [
+    {
+     "group": "자기개발",
+     "label": "학원",
+     "place": "외국어·컴퓨터·기능·예체능 등 학원 업종(오프라인 가맹점)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": 3000,
+     "capScope": "월",
+     "minPayment": 50000,
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "I-Campus 통합",
+     "sharedCap": 15000,
+     "limits": "건당 5만원 이상, 월 1회 3천원",
+     "spendCounted": null,
+     "conditions": [
+      "오프라인 가맹점만"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "자기개발",
+     "label": "서점",
+     "place": "교보문고, 영풍문고, YES24",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": 2000,
+     "capScope": "월",
+     "minPayment": 20000,
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "I-Campus 통합",
+     "sharedCap": 15000,
+     "limits": "건당 2만원 이상, 월 1회 2천원",
+     "spendCounted": null,
+     "conditions": [
+      "YES24는 온라인 가맹점만"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "교보문고",
+      "영풍문고",
+      "YES24"
+     ]
+    },
+    {
+     "group": "자기개발",
+     "label": "어학시험",
+     "place": "TOEIC, JPT 어학시험 응시료(공식 홈페이지 결제)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": 4000,
+     "capScope": "월",
+     "minPayment": 40000,
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "I-Campus 통합",
+     "sharedCap": 15000,
+     "limits": "건당 4만원 이상, 월 1회·연 2회 4천원",
+     "spendCounted": null,
+     "conditions": [
+      "연 2회",
+      "공식 홈페이지 결제 건만"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "TOEIC",
+      "JPT"
+     ]
+    },
+    {
+     "group": "생활밀착",
+     "label": "통신",
+     "place": "SKT, KT, LG U+ 통신요금 자동납부",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": 3000,
+     "capScope": "월",
+     "minPayment": 50000,
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "I-Campus 통합",
+     "sharedCap": 15000,
+     "limits": "건당 5만원 이상, 월 1회 3천원",
+     "spendCounted": null,
+     "conditions": [
+      "순수 통신요금 자동납부 금액만"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "SKT",
+      "KT",
+      "LG U+"
+     ]
+    },
+    {
+     "group": "생활밀착",
+     "label": "철도·고속버스",
+     "place": "철도(KORAIL 매표소·온라인·공식 앱), 고속버스(터미널 매표소·온라인·티머니 앱)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": 2000,
+     "capScope": "월",
+     "minPayment": 10000,
+     "countLimit": 2,
+     "countScope": "월",
+     "shared": "I-Campus 통합",
+     "sharedCap": 15000,
+     "limits": "건당 1만원 이상, 월 2회, 통합 2천원",
+     "spendCounted": null,
+     "conditions": [
+      "철도·고속버스 통합 월 2천원"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "KORAIL"
+     ]
+    },
+    {
+     "group": "생활밀착",
+     "label": "OTT",
+     "place": "넷플릭스, 유튜브프리미엄, 디즈니플러스, 티빙 정기결제",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": 1000,
+     "capScope": "월",
+     "minPayment": 7000,
+     "countLimit": 1,
+     "countScope": "월",
+     "shared": "I-Campus 통합",
+     "sharedCap": 15000,
+     "limits": "건당 7천원 이상, 월 1회 1천원",
+     "spendCounted": null,
+     "conditions": [
+      "공식 앱·홈페이지 직접 신청 정기결제만",
+      "1회성 결제 제외"
+     ],
+     "source": {
+      "page": null
+     },
+     "merchants": [
+      "넷플릭스",
+      "유튜브프리미엄",
+      "디즈니플러스",
+      "티빙"
+     ]
+    }
+   ]
+  }
+ ]
+}

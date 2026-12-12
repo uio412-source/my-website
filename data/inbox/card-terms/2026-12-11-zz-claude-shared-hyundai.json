@@ -1,0 +1,184 @@
+{
+ "type": "card-terms",
+ "issuer": "현대카드",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "hyundai-mrdscr",
+   "queueKey": "hyundai-mrdscr",
+   "name": "Kia Members 경차전용카드(유류세 환급)",
+   "cardType": "credit",
+   "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MRDSCR",
+   "termsUrl": null,
+   "brands": [
+    "국내전용"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "Kia Members 경차전용카드(유류세 환급)",
+   "docDate": "2026-12-08",
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불·할부 이용금액(할부는 개월 수 무관 이용 월 합산)",
+   "grace": "신규 발급 시 발급월 포함 2개월간 전월 실적 무관 30만원 구간 서비스",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "장기카드대출(카드론)",
+    "단기카드대출(현금서비스)",
+    "연회비",
+    "제수수료",
+    "이자",
+    "지방세·국세 등 세금 납부액",
+    "도시가스요금",
+    "대학·대학원 등록금",
+    "자동납부서비스 이용수수료",
+    "당사의 모든 할인서비스 이용금액",
+    "무이자할부 이용금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [],
+   "issueTarget": "경차 유류세 환급 대상자",
+   "sources": [
+    {
+     "fileId": "18Oa9i5CeFnX95ahyCE3Km7zVXIZg5Qdn",
+     "file": "Kia_Members_경차전용카드__032bda120986.pdf",
+     "page": null,
+     "docDate": "2026-12-08"
+    }
+   ],
+   "unverified": [
+    "docDate: 안내장에 심의필·표지 날짜가 없어 Drive 파일 날짜(2026-12-08)를 씀",
+    "주유·LPG 할인은 최초 신청 유종 하나만 받으므로 통합 한도(shared)가 아니라 유종별 구간 한도(tiers)로 정리 — 기존 '주유 할인 통합' shared 삭제",
+    "상품 페이지의 기아 신차 구매 M포인트 1.5% 적립은 안내장에 조건이 없어 넣지 않음",
+    "혜택 제외 기준 별도 문구 없음 → benefitExclusions 비움"
+   ],
+   "benefits": [
+    {
+     "group": "유류세 환급",
+     "label": "경차 유류세 환급",
+     "place": "전국 모든 주유소 및 충전소(LPG)",
+     "value": "리터당 250원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "연",
+     "annualCap": 300000,
+     "perPaymentCap": null,
+     "perPaymentSpendCap": 60000,
+     "spendCounted": null,
+     "limits": "연 30만원, 1회 6만원·1일 12만원",
+     "conditions": [
+      "경차 유류세 환급 대상자, 신청자·차량 명의자 동일 시 발급",
+      "카드 앞면 차량번호와 동일 차량 주유(충전) 시만 적용",
+      "휘발유·경유 리터당 250원, LPG 리터당 160.82원",
+      "연간 한도는 매년 1월 1일~12월 31일 기준",
+      "정부 유류세 환급제도 지원"
+     ],
+     "source": {
+      "page": 1
+     }
+    },
+    {
+     "group": "주유 할인",
+     "label": "주유 할인",
+     "place": "HD현대오일뱅크·SK에너지 주유소",
+     "value": "리터당 200원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 20000
+      },
+      {
+       "spend": 700000,
+       "cap": 30000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentSpendCap": 60000,
+     "merchants": [
+      "HD현대오일뱅크",
+      "SK에너지"
+     ],
+     "spendCounted": false,
+     "limits": "30만 리터당 200원·월 2만, 70만 400원·3만",
+     "conditions": [
+      "주유 유종 선택 시(최초 신청 유종)",
+      "전월 70만원 이상이면 리터당 400원, 월 3만원",
+      "유류비 결제금액 기준 1회 6만원, 1일 12만원 한도 내 청구 할인",
+      "월간 한도는 유류 판매사 브랜드 구분 없이 전월 이용금액에 따라 적용"
+     ],
+     "source": {
+      "page": 1
+     }
+    },
+    {
+     "group": "주유 할인",
+     "label": "LPG 충전 할인",
+     "place": "모든 충전소(LPG)",
+     "value": "리터당 100원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 15000
+      },
+      {
+       "spend": 700000,
+       "cap": 20000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "perPaymentSpendCap": 60000,
+     "spendCounted": false,
+     "limits": "30만 리터당 100원·월 1.5만, 70만 200원·2만",
+     "conditions": [
+      "LPG 유종 선택 시(최초 신청 유종)",
+      "전월 70만원 이상이면 리터당 200원, 월 2만원",
+      "유류비 결제금액 기준 1회 6만원, 1일 12만원 한도 내 청구 할인"
+     ],
+     "source": {
+      "page": 1
+     }
+    },
+    {
+     "group": "자동차 보험",
+     "label": "자동차보험 할인",
+     "place": "현대해상 자동차 보험료",
+     "value": "30,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "연",
+     "annualCap": 30000,
+     "perPaymentCap": 30000,
+     "minPayment": 30000,
+     "countLimit": 1,
+     "countScope": "연",
+     "merchants": [
+      "현대해상"
+     ],
+     "spendCounted": false,
+     "limits": "연 1회",
+     "conditions": [
+      "전월 이용금액 30만원 이상",
+      "3만원 이상 결제 시 3만원 청구 할인"
+     ],
+     "source": {
+      "page": 1
+     }
+    }
+   ]
+  }
+ ]
+}

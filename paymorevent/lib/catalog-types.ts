@@ -52,6 +52,7 @@ export type Card = {
   /** 발급 대상 제한(국제학생증 소지자·지역 주민·사업자 등) — 빌드 때 scripts/rule-terms.mjs가 붙임. 계산기 일반 순위에서 뺌 */ issueTarget?: string | null;
   verificationNote: string; eligibility?:string[]; searchText?:string; benefitCount?:number;
   /** 상품설명서 정리본(카드 상세 card-data/<id>.json에만, scripts/card-terms.mjs) */ terms?: import('./card-terms').CardTerms;
+  /** 데이터 출처(카드 상세 card-data/<id>.json에만, scripts/card-terms.mjs의 dataSource): guide = 상품설명서 원본 확인, page = 공식 페이지 기준 */ dataSource?: {kind: 'guide' | 'page'; checkedAt: string | null};
 };
 export type Offer = {
   verificationLevel?: 'official_list' | 'official_detail';

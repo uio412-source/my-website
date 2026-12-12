@@ -1,0 +1,435 @@
+{
+ "type": "card-terms",
+ "issuer": "신한카드",
+ "collectedAt": "2026-12-11",
+ "collector": "Claude",
+ "cards": [
+  {
+   "cardId": "shinhan-200704010001",
+   "queueKey": "shinhan-200704010001",
+   "name": "LG트윈스 신한카드",
+   "cardType": "credit",
+   "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188426_2207.html",
+   "termsUrl": null,
+   "brands": [
+    "Visa"
+   ],
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 10000
+    }
+   ],
+   "variantGroup": "LG트윈스 신한카드",
+   "docDate": "2025-06-26",
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 해당카드 일시불+할부 이용금액(영화·테마파크만 30만원 이상), 해외는 매입일자 기준",
+   "grace": "신규발급 시 발급월 포함 2개월 동안 이용실적 관계없이 영화·테마파크 서비스 제공",
+   "spendInclusions": [
+    "교통카드 이용금액(전월 기준 합산)",
+    "해외 이용금액(카드사 매입일자 기준)"
+   ],
+   "spendExclusions": [
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "연회비",
+    "각종 수수료 및 이자",
+    "포인트사용금액",
+    "기프트카드 구매금액",
+    "선불카드 충전금액",
+    "거래취소금액",
+    "할부전환금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "입장권 할인: 프리미엄석·테이블석·익사이팅존·현장 무인발권기"
+   ],
+   "sources": [
+    {
+     "file": "신한카드 상품 페이지 1188426_2207 (2026-12-11 확인, 심의필 제2025-C1a-08871호)",
+     "docDate": "2025-06-26"
+    }
+   ],
+   "unverified": [
+    "LG트윈스 용품 10% 할인 횟수·한도: 원문에 없음",
+    "영화·테마파크 월 할인금액 한도: 원문은 횟수만 명시",
+    "연회비: 페이지에 본인카드 금액 없음, 카드 DB 값(Visa 플래티늄 10,000원) 사용"
+   ],
+   "benefits": [
+    {
+     "group": "LG트윈스",
+     "label": "입장권",
+     "place": "LG트윈스 정규시즌 홈경기 입장권(프리미엄석·테이블석·익사이팅존·현장 무인발권기 제외)",
+     "value": "3,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "perPaymentCap": 3000,
+     "countLimit": 1,
+     "countScope": "일",
+     "merchants": [
+      "LG트윈스"
+     ],
+     "limits": "일 1회 본인, 정규시즌 횟수 제한 없음",
+     "conditions": [
+      "전월 이용금액 조건 없음"
+     ]
+    },
+    {
+     "group": "LG트윈스",
+     "label": "용품",
+     "place": "잠실 경기장 내·외 오프라인매장(트윈스 어패럴샵·굿즈샵·콜랩샵)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "merchants": [
+      "트윈스 어패럴샵",
+      "트윈스 굿즈샵",
+      "트윈스 콜랩샵"
+     ],
+     "limits": "현장 할인, 한도 원문 없음",
+     "conditions": [
+      "전월 이용금액 조건 없음"
+     ]
+    },
+    {
+     "group": "문화",
+     "label": "영화",
+     "place": "전국 CGV 영화관(2매 기준)",
+     "value": "3,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "perPaymentCap": 3000,
+     "countLimit": 5,
+     "countScope": "월",
+     "merchants": [
+      "CGV"
+     ],
+     "limits": "일 1회 2매, 월 5회, 연 12회",
+     "conditions": [
+      "현장할인, 3,000원은 2매 기준",
+      "전월 이용금액 30만원 이상 시 제공"
+     ]
+    },
+    {
+     "group": "레저",
+     "label": "테마파크 자유이용권",
+     "place": "롯데월드·서울랜드·에버랜드 자유이용권",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 3,
+     "countScope": "연",
+     "merchants": [
+      "롯데월드",
+      "서울랜드",
+      "에버랜드"
+     ],
+     "limits": "각 일 1회, 연 3회",
+     "conditions": [
+      "전월 이용금액 30만원 이상 시 제공"
+     ]
+    },
+    {
+     "group": "레저",
+     "label": "캐리비안베이",
+     "place": "캐리비안베이 입장권",
+     "value": "30%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 3,
+     "countScope": "연",
+     "merchants": [
+      "캐리비안베이"
+     ],
+     "limits": "일 1회, 연 3회",
+     "conditions": [
+      "전월 이용금액 30만원 이상 시 제공"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "shinhan-202201070003",
+   "queueKey": "shinhan-202201070003",
+   "name": "땡겨요 신한카드 체크(라이더형)",
+   "cardType": "debit",
+   "url": "https://www.shinhancard.com/pconts/html/card/apply/check/1215124_2206.html",
+   "termsUrl": null,
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "variantGroup": "땡겨요 신한카드 체크(라이더형)",
+   "docDate": "2022-01-18",
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 거래시점 일시불+할부. 해외는 매입일, 교통카드는 전전월(모바일 후불교통은 전월). 카드별 따로 산정",
+   "grace": "카드 사용 등록월 익월말까지 20만원 이상 구간 적립률 적용",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "연회비",
+    "각종 수수료·이자(할부수수료·연체이자 등)",
+    "기프트카드·선불카드 구매·충전금액",
+    "거래 취소금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "연회비",
+    "각종 수수료·이자",
+    "기프트카드·선불카드 구매·충전",
+    "포인트 사용거래 중 포인트 금액",
+    "무이자할부(부분 무이자 포함)",
+    "지방세",
+    "국세",
+    "4대보험",
+    "스쿨뱅킹",
+    "아파트관리비",
+    "도시가스",
+    "전기요금",
+    "상품권·선불전자지급수단 구매·충전",
+    "땡겨요 신한카드 할인(이벤트 포함) 적용 거래 전체",
+    "거래 취소금액",
+    "가맹점명이 결제앱으로 표시되는 간편결제(네이버페이·PAYCO 등)"
+   ],
+   "sources": [
+    {
+     "file": "신한카드 상품 페이지 1215124_2206 (2026-12-11 확인, 심의필 제2022-C1a-00389호)",
+     "docDate": "2022-01-18"
+    }
+   ],
+   "unverified": [
+    "월 통합적립한도: 전월 20만원 미만 5만 포인트만 적혀 있고 20만원 이상 구간 칸은 비어 있음",
+    "발급 대상: 페이지에 명시 없음",
+    "연회비: 상품 페이지에 금액이 표시되지 않아 카드 DB annualFeeText 값을 씀"
+   ],
+   "benefits": [
+    {
+     "group": "포인트",
+     "minimumSpend": 0,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "annualCap": null,
+     "perPaymentCap": null,
+     "perPaymentSpendCap": null,
+     "minPayment": null,
+     "countLimit": null,
+     "countScope": null,
+     "spendCounted": null,
+     "limits": "전월 20만 미만 통합 월 5만P",
+     "conditions": [
+      "마이신한포인트"
+     ],
+     "label": "기본 적립",
+     "place": "전 가맹점",
+     "value": "0.2%",
+     "valueType": "적립",
+     "shared": "통합 적립",
+     "sharedTiers": [
+      {
+       "spend": 0,
+       "cap": 50000
+      }
+     ]
+    },
+    {
+     "group": "포인트",
+     "minimumSpend": 200000,
+     "tiers": [],
+     "cap": null,
+     "capScope": null,
+     "annualCap": null,
+     "perPaymentCap": null,
+     "perPaymentSpendCap": null,
+     "minPayment": null,
+     "countLimit": null,
+     "countScope": null,
+     "spendCounted": null,
+     "limits": "기본 0.2%에 추가 0.2%",
+     "conditions": [
+      "편의점은 5대 편의점, 주유는 주유소 업종의 휘발유·경유·등유·LPG",
+      "오프라인 매장만, 인터넷·모바일앱 온라인 거래 제외",
+      "백화점·할인점 입점 매장, 온라인 충전, 상품권 구매 제외"
+     ],
+     "label": "주유·편의점 추가",
+     "place": "주유소(휘발유·경유·등유·LPG)·5대 편의점 오프라인",
+     "value": "0.2%",
+     "valueType": "적립",
+     "shared": "통합 적립",
+     "sharedTiers": [
+      {
+       "spend": 0,
+       "cap": 50000
+      }
+     ],
+     "merchants": [
+      "GS25",
+      "CU",
+      "세븐일레븐",
+      "미니스톱",
+      "이마트24"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "shinhan-201601250001",
+   "queueKey": "shinhan-201601250001",
+   "name": "제주항공 Refresh Point 신한카드",
+   "cardType": "credit",
+   "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1188428_2207.html",
+   "termsUrl": null,
+   "brands": [
+    "URS"
+   ],
+   "annualFee": [
+    {
+     "brand": "URS",
+     "amount": 13000
+    },
+    {
+     "brand": "URS 플래티늄",
+     "amount": 23000
+    }
+   ],
+   "variantGroup": "제주항공 Refresh Point 신한카드",
+   "docDate": "2017-06-13",
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 이용금액(JDC 할인 실적)",
+   "grace": "카드 등록월 포함 2개월 JDC 할인 30만원 미만이어도 8천원 한도",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "연회비",
+    "현금서비스",
+    "카드론",
+    "지방세",
+    "수도요금",
+    "각종 수수료·이자",
+    "포인트 사용금액",
+    "선불카드 충전",
+    "Gift카드 구매",
+    "거래취소금액"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "연회비",
+    "현금서비스",
+    "카드론",
+    "지방세",
+    "수도요금",
+    "각종 수수료·이자",
+    "선불카드 충전(Gift카드 구매 포함)",
+    "당사 할인 적용 거래",
+    "무이자·슬림할부",
+    "거래취소금액"
+   ],
+   "sources": [
+    {
+     "file": "신한카드 상품 페이지 1188428_2207 (2026-12-11 확인, 심의필 제2017-C1a-07298호)",
+     "docDate": "2017-06-13"
+    }
+   ],
+   "unverified": [
+    "연회비: 페이지에 금액 미표시 → 카드 DB 값(URS 기본 13,000원·플래티늄 23,000원)",
+    "포인트 적립 월 한도 페이지에 없음",
+    "2021-10-28 신규 발급 중단(기존 회원 재발급만)"
+   ],
+   "benefits": [
+    {
+     "group": "적립",
+     "label": "전 가맹점",
+     "place": "국내외 가맹점 일시불·할부",
+     "value": "1,200원당 10P",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "limits": "한도 미기재",
+     "conditions": [
+      "제주항공 Refresh Point 적립",
+      "청구금액 1,200원 단위, 미만 반올림",
+      "결제일 2일 후 항공사 전송"
+     ],
+     "spendCounted": null
+    },
+    {
+     "group": "적립",
+     "label": "제주항공 추가",
+     "place": "제주항공 일시불·할부",
+     "value": "1,200원당 10P",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "merchants": [
+      "제주항공"
+     ],
+     "limits": "기본 적립에 추가",
+     "conditions": [
+      "2017.06.15부터 추가 적립"
+     ],
+     "spendCounted": null
+    },
+    {
+     "group": "면세점",
+     "label": "JDC면세점",
+     "place": "JDC면세점",
+     "value": "8%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 600000,
+       "cap": 32000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "merchants": [
+      "JDC면세점"
+     ],
+     "limits": "30만원 8천원·60만원 3만2천원",
+     "conditions": [
+      "결제일 할인",
+      "JDC면세점 내국인 구매한도 적용"
+     ],
+     "spendCounted": null
+    }
+   ]
+  }
+ ]
+}

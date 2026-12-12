@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#11151c" media="(prefers-color-scheme: dark)">
+  <title>자동매매 | Mr. Stocks</title>
+  <meta name="description" content="줍줍LV에 맞춰 매일 모으고, 깊은 조정에서 나눠 채우는 자동매매 설정.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Mr. Stocks">
+  <meta property="og:title" content="자동매매 | Mr. Stocks">
+  <meta property="og:description" content="줍줍LV에 맞춰 매일 모으고, 깊은 조정에서 나눠 채우는 자동매매 설정.">
+  <meta property="og:image" content="https://uio412-source.github.io/my-website/assets/img/og-stocks.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://uio412-source.github.io/my-website/autotrade.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/portfolio.css">
+  <link rel="stylesheet" href="assets/css/autotrade.css">
+  <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="ungjup.html">Mr. <span>Stocks</span></a>
+      <div class="head-right">
+      <nav class="nav" aria-label="메인 메뉴">
+        <ul>
+          <li><a href="ungjup.html">마켓뷰</a></li>
+          <li><a href="holdings.html">관심종목 &amp; 뉴스</a></li>
+          <li><a href="dividend.html">분배금 계산</a></li>
+          <li><a href="autotrade.html" aria-current="page">자동매매</a></li>
+        </ul>
+      </nav>
+        <button class="theme-btn" id="theme-btn" type="button" aria-label="다크 모드 전환" title="다크/라이트 모드">
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page at">
+    <div class="container">
+      <div class="wl-head">
+        <div>
+          <h1>자동매매</h1>
+          <p class="wl-sub" id="at-sub">불러오는 중…</p>
+        </div>
+        <button class="wl-add" id="at-add" type="button" aria-label="모으기 종목 추가">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>종목 추가</span>
+        </button>
+      </div>
+
+      <section class="at-hero" id="at-hero" aria-label="오늘 상태"></section>
+
+      <section class="at-sec" aria-labelledby="plan-title">
+        <div class="wl-sec-head"><h2 id="plan-title">매일 모으기</h2><span id="plan-sum"></span></div>
+        <ul class="at-plans" id="at-plans"></ul>
+      </section>
+
+      <section class="at-sec" aria-labelledby="lv-title">
+        <div class="at-sw-head">
+          <h2 id="lv-title">줍줍LV 연계 모으기</h2>
+          <button class="at-sw" id="lv-on" type="button" role="switch" aria-checked="false" aria-labelledby="lv-title"><i></i></button>
+        </div>
+        <p class="at-note">음영에 들어서면 그날 모으기 금액을 배수만큼 늘립니다.</p>
+        <div class="at-mults" id="lv-mults">
+          <label><span>평상시</span><input type="number" min="0" max="5" step="0.1" data-z="0" class="sheet-input">배</label>
+          <label><span class="at-z1">관심</span><input type="number" min="0" max="5" step="0.1" data-z="1" class="sheet-input">배</label>
+          <label><span class="at-z2">줍줍</span><input type="number" min="0" max="5" step="0.1" data-z="2" class="sheet-input">배</label>
+        </div>
+      </section>
+
+      <section class="at-sec" aria-labelledby="rb-title">
+        <div class="at-sw-head">
+          <h2 id="rb-title">주식 · 현금 비중</h2>
+          <button class="at-sw" id="rb-on" type="button" role="switch" aria-checked="false" aria-labelledby="rb-title"><i></i></button>
+        </div>
+        <p class="at-note">평소엔 팔지 않고, 관심 음영에서 리밸런싱을 준비하고, 줍줍 음영에서 모자란 주식을 30~90일에 나눠 채웁니다.</p>
+        <div class="at-ratio">
+          <label for="rb-stock">주식 <b id="rb-stock-v">70</b>% · 현금 <b id="rb-cash-v">30</b>%</label>
+          <input type="range" id="rb-stock" min="30" max="95" step="5">
+        </div>
+        <div class="at-sim">
+          <label class="fld"><span>지금 주식 평가금액</span><input id="sim-stock" class="sheet-input" type="text" inputmode="numeric" placeholder="예: 7,000,000"></label>
+          <label class="fld"><span>지금 현금</span><input id="sim-cash" class="sheet-input" type="text" inputmode="numeric" placeholder="예: 3,000,000"></label>
+          <label class="fld"><span>기준 지수</span><select id="sim-asset" class="sheet-input"></select></label>
+        </div>
+        <div class="at-simout" id="sim-out"></div>
+      </section>
+
+      <section class="at-sec" aria-labelledby="an-title">
+        <div class="wl-sec-head"><h2 id="an-title">깊은 조정에서 사면?</h2><span>과거 데이터 분석</span></div>
+        <div class="wl-tabs at-an-tabs" id="an-tabs" role="tablist" aria-label="분석 자산"></div>
+        <div id="an-out" class="at-an"></div>
+      </section>
+
+      <section class="at-sec" aria-labelledby="run-title">
+        <div class="wl-sec-head"><h2 id="run-title">실행기 연결</h2><span>주문은 내 PC에서</span></div>
+        <ol class="at-steps">
+          <li>설정을 <b>autotrade.json</b>으로 내려받습니다. API 키는 이 페이지에 넣지 않습니다.</li>
+          <li>PC에서 저장소의 <code>tools/autotrade/</code>를 받고, <code>.env</code>에 Binance·메리츠 키를 넣습니다(<code>.env.example</code> 참고).</li>
+          <li><code>python3 tools/autotrade/run.py --config autotrade.json</code>로 먼저 <b>모의 실행</b>해 주문 목록을 확인합니다.</li>
+          <li>실주문은 설정의 실주문 켜기 + <code>--live</code> + <code>AUTOTRADE_LIVE=1</code> 세 가지가 모두 있어야 나갑니다. 매일 한 번 돌도록 예약하세요.</li>
+        </ol>
+        <div class="at-live">
+          <label class="at-check"><input type="checkbox" id="cfg-live"> 실주문 허용(설정 파일에 표시)</label>
+          <label class="fld at-max"><span>하루 주문 합계 상한 (원, 달러는 환율로 환산)</span><input id="cfg-max" class="sheet-input" type="text" inputmode="numeric" placeholder="예: 500,000"></label>
+        </div>
+        <div class="at-btns">
+          <button type="button" class="btn-primary" id="cfg-dl">autotrade.json 내려받기</button>
+          <button type="button" class="btn-soft" id="cfg-copy">복사</button>
+          <label class="btn-soft at-file">불러오기<input type="file" id="cfg-file" accept="application/json,.json" hidden></label>
+        </div>
+        <p class="at-msg" id="cfg-msg" role="status"></p>
+      </section>
+
+      <p class="at-foot">과거 통계와 규칙에 따른 자동 주문 도구이며 투자 권유가 아닙니다. 손실은 투자자 본인에게 있습니다. 설정은 이 브라우저에만 저장됩니다.</p>
+    </div>
+  </main>
+
+  <dialog class="sheet" id="at-dlg" aria-labelledby="at-dlg-title">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h2 id="at-dlg-title">모으기 종목 추가</h2>
+      <button class="sheet-x" type="button" data-close aria-label="닫기">✕</button>
+    </div>
+    <form class="sheet-step" id="at-form" novalidate>
+      <div class="at-seg" id="f-broker" role="radiogroup" aria-label="거래소">
+        <button type="button" role="radio" data-b="binance:crypto" aria-checked="true">Binance</button>
+        <button type="button" role="radio" data-b="meritz:kr" aria-checked="false">메리츠 국내</button>
+        <button type="button" role="radio" data-b="meritz:us" aria-checked="false">메리츠 해외</button>
+      </div>
+      <div class="fld-row">
+        <label class="fld"><span id="f-sym-l">거래쌍</span><input id="f-sym" class="sheet-input" type="text" autocomplete="off" autocapitalize="characters"></label>
+        <label class="fld"><span>이름</span><input id="f-name" class="sheet-input" type="text" autocomplete="off" placeholder="비우면 종목 코드"></label>
+      </div>
+      <div class="fld-row">
+        <label class="fld"><span id="f-amt-l">하루 금액</span><input id="f-amt" class="sheet-input" type="text" inputmode="decimal"></label>
+        <label class="fld"><span>줍줍LV 기준</span><select id="f-lv" class="sheet-input"></select></label>
+      </div>
+      <p class="at-hint" id="f-hint"></p>
+      <label class="at-check"><input type="checkbox" id="f-on" checked> 매일 모으기 사용</label>
+      <p class="dv-err at-err" id="f-err" role="alert"></p>
+      <div class="sheet-btns">
+        <button type="button" class="btn-danger" id="f-del" hidden>삭제</button>
+        <button type="submit" class="btn-primary">저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <nav class="tabbar" aria-label="메인 메뉴">
+    <a href="ungjup.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg><span>마켓뷰</span></a>
+    <a href="holdings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>관심종목 &amp; 뉴스</span></a>
+    <a href="dividend.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><span>분배금 계산</span></a>
+    <a href="autotrade.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/><path d="M12 8v4l3 2"/></svg><span>자동매매</span></a>
+  </nav>
+  <script src="assets/js/autotrade.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
