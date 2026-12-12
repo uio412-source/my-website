@@ -355,12 +355,12 @@ body.stocks-onepage .uj-card .lv { font-size: .95rem; margin-top: 2px; }
 body.stocks-onepage .uj-card .bar,
 body.stocks-onepage .uj-card .uj-quote { display: none; }
 body.stocks-onepage .uj-updated { display: none; }
-body.stocks-onepage .uj-panel { padding: 14px 16px; }
+body.stocks-onepage .uj-panel { padding: 14px 16px 34px; }
 /* 명언 한 줄 자막 티커 (#qroll[data-ticker]) */
 body.stocks-onepage .qroll.qroll-ticker,
 .qroll.qroll-ticker {
-  display: flex; align-items: center; height: 34px; min-height: 34px;
-  margin: 0 0 8px; padding: 0 10px 0 14px;
+  display: flex; align-items: center; height: 42px; min-height: 42px;
+  margin: 0 0 8px; padding: 0 12px 0 16px;
   border-radius: 10px; border: 1px solid var(--glass-line, var(--color-border));
   overflow: hidden; cursor: default;
 }
@@ -376,7 +376,7 @@ body.stocks-onepage .qroll.qroll-ticker,
 .qroll-viewport:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; border-radius: 6px; }
 .qroll-track {
   display: flex; align-items: center; width: max-content; will-change: transform;
-  animation: qroll-marquee 55s linear infinite;
+  animation: qroll-marquee 95s linear infinite;
 }
 .qroll.qroll-ticker:hover .qroll-track,
 .qroll.qroll-ticker:focus-within .qroll-track {
@@ -385,13 +385,13 @@ body.stocks-onepage .qroll.qroll-ticker,
 .qroll-set { display: flex; align-items: center; flex: none; }
 .qroll-titem {
   display: inline-flex; align-items: center; flex: none; white-space: nowrap;
-  font-size: .78rem; line-height: 1; color: var(--color-text);
+  font-size: .94rem; line-height: 1; color: var(--color-text);
 }
 .qroll-titem::after {
   content: "·"; margin: 0 16px; color: var(--color-muted); opacity: .55;
 }
 .qroll-tq { font-weight: 600; }
-.qroll-tby { margin-left: 4px; font-size: .74rem; font-weight: 500; color: var(--color-muted); }
+.qroll-tby { margin-left: 6px; font-size: .86rem; font-weight: 500; color: var(--color-muted); }
 @keyframes qroll-marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
