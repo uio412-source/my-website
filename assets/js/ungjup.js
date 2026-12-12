@@ -460,13 +460,9 @@
     ctx.clearRect(0, 0, W, H);
 
     const narrow = W < 520;
-    const padL = 8, padR = narrow ? 52 : 64, padT = 8, gap = 26, padB = 24;
+    const padT = 8, gap = 26, padB = 24;
     const lowerH = Math.round((H - padT - gap - padB) * 0.36);
     const topH = H - padT - gap - padB - lowerH;
-    const x0 = padL, x1 = W - padR;
-    const cnt = n - start;
-    const xAt = (i) => x0 + ((i - start) / Math.max(1, cnt - 1)) * (x1 - x0);
-
     // 가격 범위
     let lo = Infinity, hi = -Infinity;
     for (let i = start; i < n; i++) {
@@ -482,6 +478,27 @@
     const yP = (v) => padT + (1 - (tf(v) - tlo) / (thi - tlo)) * topH;
     const ly0 = padT + topH + gap;
     const yL = (v) => ly0 + (1 - v / LV_MAX) * lowerH;
+
+
+    // 눈금 글자 폭을 재서 오른쪽 눈금 칸을 정하고, 왼쪽도 같은 폭을 비워 그래프가 패널 가운데 오게 (HJ 2026-12-13 "양옆 균형")
+    ctx.font = `${narrow ? 10 : 11}px system-ui, sans-serif`;
+    let yt;
+    if (useLog) {
+      yt = [];
+      const e0 = Math.floor(Math.log10(lo)), e1 = Math.ceil(Math.log10(hi));
+      for (let e = e0; e <= e1; e++) for (const m of [1, 2, 5]) {
+        const v = m * Math.pow(10, e);
+        if (v >= Math.exp(tlo) && v <= Math.exp(thi)) yt.push(v);
+      }
+    } else {
+      yt = niceTicks(tlo, thi, narrow ? 5 : 6);
+    }
+    const yLabel = (v) => (v >= 1000 ? Math.round(v).toLocaleString("ko-KR") : String(+v.toFixed(2)));
+    const labelW = Math.max(ctx.measureText("1000").width, ...yt.map((v) => ctx.measureText(yLabel(v)).width));
+    const padR = Math.ceil(labelW) + (narrow ? 10 : 14), padL = padR;
+    const x0 = padL, x1 = W - padR;
+    const cnt = n - start;
+    const xAt = (i) => x0 + ((i - start) / Math.max(1, cnt - 1)) * (x1 - x0);
 
     // 음영 (두 패널 모두)
     const step = (x1 - x0) / Math.max(1, cnt - 1);
@@ -505,26 +522,14 @@
     }
 
     // 격자 + 눈금
-    ctx.font = `${narrow ? 10 : 11}px system-ui, sans-serif`;
     ctx.fillStyle = css("--chart-axis");
     ctx.strokeStyle = css("--chart-grid");
     ctx.lineWidth = 1;
-    let yt;
-    if (useLog) {
-      yt = [];
-      const e0 = Math.floor(Math.log10(lo)), e1 = Math.ceil(Math.log10(hi));
-      for (let e = e0; e <= e1; e++) for (const m of [1, 2, 5]) {
-        const v = m * Math.pow(10, e);
-        if (v >= Math.exp(tlo) && v <= Math.exp(thi)) yt.push(v);
-      }
-    } else {
-      yt = niceTicks(tlo, thi, narrow ? 5 : 6);
-    }
     ctx.textAlign = "left"; ctx.textBaseline = "middle";
     yt.forEach((v) => {
       const y = yP(v);
       ctx.beginPath(); ctx.moveTo(x0, y + 0.5); ctx.lineTo(x1, y + 0.5); ctx.stroke();
-      ctx.fillText(v >= 1000 ? Math.round(v).toLocaleString("ko-KR") : +v.toFixed(2), x1 + 6, y);
+      ctx.fillText(yLabel(v), x1 + 6, y);
     });
     [1, 500, 1000].forEach((v) => {
       const y = yL(v);

@@ -461,3 +461,51 @@ section { padding: 64px 0; }
 }
 .qroll:hover { border-color: color-mix(in srgb, var(--chart-zone-strip) 42%, var(--color-border)); box-shadow: var(--shadow-sm); }
 .qroll::before { width: 4px; background: linear-gradient(180deg, var(--chart-zone-strip), var(--color-primary)); }
+
+/* ===== 유리 느낌 공통 칸 (HJ 2026-12-13 "하단 네비바 유리처럼, 사이트 전반 통일감 있게") =====
+   모든 사이트(Stocks·Savings·Hotel & Travel·인사이트)가 같은 토큰을 씁니다. Mr.Cards & Pay는 paymorevent/app/mc-glass.css에 같은 값.
+   새 칸을 만들면 class="glass"(큰 칸) 또는 "glass-chip"(칩·버튼)을 붙이거나 아래 목록에 넣으세요.
+   색·글자는 그대로 두고 바탕(반투명+옅은 위쪽 빛)·테두리·그림자·흐림만 바꿉니다. 고른 상태(파란 바탕 등)는 건드리지 않습니다. */
+:root {
+  --glass-bg: linear-gradient(180deg, color-mix(in srgb, var(--color-text) 4%, transparent), color-mix(in srgb, var(--color-text) 1%, transparent)),
+    color-mix(in srgb, var(--color-bg) 74%, transparent);
+  --glass-line: color-mix(in srgb, var(--color-text) 11%, transparent);
+  --glass-shadow: 0 8px 24px rgba(15, 23, 42, .06), inset 0 1px 0 rgba(255, 255, 255, .7);
+  --glass-chip-shadow: 0 1px 2px rgba(15, 23, 42, .04), inset 0 1px 0 rgba(255, 255, 255, .6);
+  --glass-blur: blur(16px) saturate(170%);
+  --glass-backdrop: radial-gradient(1100px 620px at -10% -12%, color-mix(in srgb, var(--color-primary) 8%, transparent), transparent 62%),
+    radial-gradient(900px 620px at 110% 112%, color-mix(in srgb, #a855f7 6%, transparent), transparent 60%);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --glass-shadow: 0 10px 28px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .07);
+    --glass-chip-shadow: 0 1px 2px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255, 255, 255, .06);
+  }
+}
+:root[data-theme="dark"] {
+  --glass-shadow: 0 10px 28px rgba(0, 0, 0, .28), inset 0 1px 0 rgba(255, 255, 255, .07);
+  --glass-chip-shadow: 0 1px 2px rgba(0, 0, 0, .2), inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+/* 바탕에 아주 옅은 빛 번짐을 깔아 유리 칸이 비쳐 보이게 */
+body { background: var(--glass-backdrop), var(--color-bg); background-attachment: fixed; }
+/* 큰 칸: 패널·카드·목록 상자 */
+:root :is(.glass, .card, .uj-panel, .uj-card:not([aria-selected="true"]), .ref-card, .oson-card, .band-card:not(.here), .qroll,
+  .wl-rows, .wl-breadth, .cm-card, .news-card, .dt-stat, .ft-card,
+  .tv-filters, .tv .tv-detail, .tv .tv-months, .hm-city, .hv-m, .hv-cl:not(.ok), .rate-table),
+:root #results {
+  background: var(--glass-bg);
+  border-color: var(--glass-line);
+  box-shadow: var(--glass-shadow);
+}
+/* 작은 칸: 칩·버튼·묶음 버튼·검색 */
+:root :is(.glass-chip, .uj-seg, .cc-sw:not([aria-checked="true"]), .wl-tabs button:not([aria-selected="true"]), .hm-chip:not([aria-pressed="true"]),
+  .tv-search, .cat-tabs, .data-stamp, .theme-btn),
+:root #filters {
+  background: var(--glass-bg);
+  border-color: var(--glass-line);
+  box-shadow: var(--glass-chip-shadow);
+}
+/* 누를 수 있는 칸은 올리면 테두리가 살짝 파랗게 (위 규칙이 각 페이지 :hover를 덮어서 다시 줌) */
+:root :is(.card, .uj-card:not([aria-selected="true"]), .band-card:not(.here), .hm-city, .news-card, .ref-card, .qroll):hover {
+  border-color: color-mix(in srgb, var(--color-primary) 40%, var(--glass-line));
+}
