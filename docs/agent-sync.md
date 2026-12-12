@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-13 03:31 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-13 06:07 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,8 @@ _자동 생성 2026-12-13 03:31 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#955](https://github.com/uio412-source/my-website/pull/955) | 기타 | docs(cards): 12일차 검수 기록 — NH A형 '실적 무관' 표시 남은 이유 명시 | 2026-12-13 03:37 | 1파일 · docs/ 1 | 머지 |
+| [#954](https://github.com/uio412-source/my-website/pull/954) | Pickle | chore(agent): Pickle 12일차 검수 기록 — NH 국민행복 A형 실적 조건·현황판 | 2026-12-13 03:32 | 5파일 · docs/ 2 · data/ 1 · data/inbox/card-terms… | 머지 |
 | [#953](https://github.com/uio412-source/my-website/pull/953) | Pickle | fix(cards): 카드 12일차 야간 검수 — 원문 대조 312장, A13 20→3·A14 2→0 | 2026-12-13 03:26 | 9파일 · data/inbox/card-terms 3 · data/ 2 · docs/… | 머지 |
 | [#951](https://github.com/uio412-source/my-website/pull/951) | 기타 | 차트 칸 꽉 채우기: 마켓뷰·관심종목 차트 좌우 여백 제거 | 2026-12-13 01:03 | 4파일 · assets/ 3 · 루트 1 | 머지 |
 | [#952](https://github.com/uio412-source/my-website/pull/952) | Claude | 주요 하락장 최저점 기준 / 현재 기준 · 커버드콜 그래프 꽉 채움 | 2026-12-13 01:03 | 6파일 · assets/ 3 · 루트 2 · docs/ 1 | 머지 |
@@ -60,8 +62,6 @@ _자동 생성 2026-12-13 03:31 KST · `python tools/data/agent_sync.py` · 기�
 | [#932](https://github.com/uio412-source/my-website/pull/932) | Claude | feat(cards): 해외 결제 수수료 면제 피킹률 가산 · 혜택분 실적 포함 보정 · 전 영역 규칙서 | 2026-12-12 23:13 | 11파일 · paymorevent/ 6 · docs/ 2 · tools/data 2 … | 머지 |
 | [#933](https://github.com/uio412-source/my-website/pull/933) | Gemini | feat(stocks): 일봉·주봉·월봉 및 3개월~전체 기간 선택 추가, 모바일 차트 한눈에 높이 최적화 | 2026-12-12 23:09 | 6파일 · assets/ 4 · 루트 2 | 머지 |
 | [#931](https://github.com/uio412-source/my-website/pull/931) | Gemini | fix(cards): customer-shell.tsx 46번 줄 sitePath 닫는 괄호 위치 수정 | 2026-12-12 22:15 | 1파일 · paymorevent/ 1 | 머지 |
-| [#930](https://github.com/uio412-source/my-website/pull/930) | Gemini | fix: customer-shell.tsx 빌드 구문 오류 및 ungjup.js 문법 오류 긴급 복구 | 2026-12-12 22:07 | 2파일 · assets/ 1 · paymorevent/ 1 | 머지 |
-| [#929](https://github.com/uio412-source/my-website/pull/929) | Gemini | style: 사이트 전반 박스·버튼·네비 디자인 고도화 및 인사이트 페이지 스타일 적용 | 2026-12-12 21:49 | 5파일 · assets/ 3 · paymorevent/ 1 · savings/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 236시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 239시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -79,7 +79,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#954](https://github.com/uio412-source/my-website/pull/954) | Pickle | `ai/chatgpt/data-2026-12-13-pickle` | 2026-12-13 03:29 | 11파일 · data/ 3 · data/inbox/card-terms … | chore(agent): Pickle 12일차 검수 기록 — NH 국민행복 A형 실적 조… |
+| [#956](https://github.com/uio412-source/my-website/pull/956) | Pickle | `ai/chatgpt/data-2026-12-13-pickle2` | 2026-12-13 06:07 | 1파일 · data/inbox/hotel-events 1 | data(hotels): 롯데리조트 럭키 뉴 이어 패키지 (12-13 Pickle) |
 | [#924](https://github.com/uio412-source/my-website/pull/924) | ChatGPT | `ai/chatgpt/savings-tabs-limit-1212` | 2026-12-12 20:01 | 11파일 · savings/ 5 · data/ 2 · tools/sav… | Mr. Savings 상단 4탭 및 금리·한도순 추가 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
 | [#684](https://github.com/uio412-source/my-website/pull/684) | ChatGPT | `ai/chatgpt/fix-picking-review-kb-…` | 2026-11-30 12:53 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 피킹률 전수검수 및 KB CHALLENGE BAG·삼성 iD GLO… |
@@ -105,23 +105,29 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #922 카드 상세의 실적 인정·혜택 적용을 ✓·✕ 표로 복원 | 2026-12-12 19:07 | 0건 |
 | Claude | `data/agent-notes/claude.json` | #952 주요 하락장 최저점 기준 / 현재 기준 · 커버드콜 그래프 … | 2026-12-13 01:03 | 38건 |
-| Pickle | `data/agent-notes/pickle.json` | #953 fix(cards): 카드 12일차 야간 검수 — 원문 대조… | 2026-12-13 03:26 | 220건 |
+| Pickle | `data/agent-notes/pickle.json` | #954 chore(agent): Pickle 12일차 검수 기록 —… | 2026-12-13 03:32 | 222건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 | Gemini | **없음 — 만들어 주세요** | #936 fix: 한 화면 차트 스크롤 방지, Savings 중복 상… | 2026-12-12 23:50 | 0건 |
-| 기타 | **없음 — 만들어 주세요** | #951 차트 칸 꽉 채우기: 마켓뷰·관심종목 차트 좌우 여백 제거 | 2026-12-13 01:03 | 0건 |
+| 기타 | **없음 — 만들어 주세요** | #955 docs(cards): 12일차 검수 기록 — NH A형 '… | 2026-12-13 03:37 | 0건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 283건
+### 다시 볼 것 (open) — 285건
 
+- **2026-12-13 · Pickle · NH농협카드 이벤트 목록(card.nonghyup.com/content/CardEventList.do)**
+  - 사유: 응답이 '홈페이지 제공서비스 일시 중단 안내' 페이지(점검 추정), m.card.nonghyup.com은 연결 실패
+  - 재시도: 점검 종료 후 재시도
 - **2026-12-13 · Pickle · mg-deonaun 더나은 체크카드**
   - 사유: 상세 주소에 PRDT_CD가 없어 MG 카드 상세 정적 청크(PMW<코드>Prdt)로 열리지 않음
   - 재시도: MG 상품몰 목록에서 PRDT_CD 확인 후 정적 청크로 판독
 - **2026-12-13 · Pickle · travel-events**
   - 사유: 12-05 이후 새 수집 없음(항공사 프로모션 페이지 동적 렌더)
   - 재시도: 대한항공·아시아나·마이리얼트립 프로모션 페이지를 브라우저로 확인
+- **2026-12-13 · Pickle · 신한카드 진행중 이벤트 목록(MOBFW11011C02.shc)**
+  - 사유: 브ROWSER에서 '진행중 이벤트' 목록이 0건으로 렌더(총 건 비어 있음), 페이지가 부르는 logic/json/evnEndList03.json은 curl로 404 페이지
+  - 재시도: PC 이벤트 목록 경로(pconts)나 앱 API 확인, 또는 목록 ajax 요청 주소를 네트워크 응답에서 확보
 - **2026-12-13 · Pickle · 우리 42·광주 35·현대 20장 (원문 껍데기)**
   - 사유: termsUrl 요청이 셸/약관만 반환(NHN·SPA 렌더). 정리본 숫자 대조에 쓸 혜택 표가 없음
   - 재시도: 브라우저 탭 textContent(우리)·같은 출처 iframe(광주)·가이드북 PDF(현대)로 10~15장씩
