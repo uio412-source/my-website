@@ -20,6 +20,20 @@
   if (!box) return;
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var n = QUOTES.length;
+  if (box.hasAttribute('data-ticker')) {
+    var setHtml = QUOTES.map(function (x, k) {
+      return '<span class="qroll-titem" data-k="' + k + '">'
+        + '<span class="qroll-tq">“' + esc(x.q) + '”</span>'
+        + '<span class="qroll-tby"> — ' + esc(x.by) + '</span>'
+        + '</span>';
+    }).join('');
+    box.innerHTML = '<div class="qroll-viewport" tabindex="0" aria-label="투자 명언 자막">'
+      + '<div class="qroll-track">'
+      + '<div class="qroll-set">' + setHtml + '</div>'
+      + '<div class="qroll-set" aria-hidden="true">' + setHtml + '</div>'
+      + '</div></div>';
+    return;
+  }
   var i = Math.floor(Math.random() * n);
   box.innerHTML = QUOTES.map(function (x, k) {
     var who = String(x.by).replace(/의 말로 알려짐$/, '');

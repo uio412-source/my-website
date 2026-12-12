@@ -1,38 +1,35 @@
 /* 차트 페이지 — 색상은 style.css 변수만 사용 */
 
 /* 지수 카드: 좌우로 밀어서 선택 */
-.uj-carousel-wrap { position: relative; margin-bottom: 16px; }
+.uj-carousel-wrap { position: relative; margin-bottom: 10px; }
 .uj-carousel {
-  display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
-  padding: 2px 2px 8px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding: 2px 2px 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
 }
 .uj-carousel::-webkit-scrollbar { display: none; }
 .uj-card {
-  flex: 1 0 150px; scroll-snap-align: start; text-align: left; cursor: pointer; font: inherit;
-  border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg);
-  color: var(--color-text); padding: 14px; transition: border-color .15s, box-shadow .15s;
+  flex: 1 0 auto; min-width: 92px; scroll-snap-align: start; text-align: left; cursor: pointer; font: inherit;
+  border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-bg);
+  color: var(--color-text); padding: 6px 9px; line-height: 1.2; transition: border-color .15s, box-shadow .15s;
 }
 .uj-card:hover { border-color: var(--color-primary); }
 .uj-card[aria-selected="true"] { border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-primary) inset; }
-.uj-card .nm { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-weight: 700; font-size: .92rem; }
-.uj-card .lv { font-size: 1.7rem; font-weight: 800; line-height: 1.1; margin-top: 6px; letter-spacing: -.02em; }
-.uj-card .lv small { font-size: .72rem; font-weight: 600; color: var(--color-muted); margin-right: 3px; }
-.uj-card .bar { height: 4px; border-radius: 2px; background: var(--color-border); margin-top: 8px; overflow: hidden; }
+.uj-card .nm { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-weight: 700; font-size: .7rem; line-height: 1.2; white-space: nowrap; }
+.uj-card .lv { font-size: .95rem; font-weight: 800; line-height: 1.1; margin-top: 2px; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.uj-card .lv small { font-size: .62rem; font-weight: 600; color: var(--color-muted); margin-right: 2px; }
+.uj-card .bar { display: none; }
 .uj-card .bar i { display: block; height: 100%; border-radius: 2px; }
-.uj-quote {
-  display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 2px 6px;
-  margin-top: 8px; font-size: .82rem; font-weight: 700; font-variant-numeric: tabular-nums;
-}
+.uj-quote { display: none; }
 .uj-quote span { white-space: nowrap; }
 .uj-quote .uj-change { font-size: .75rem; }
 .uj-change .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-/* 마지막 갱신 시각 (카드 바로 아래 한 줄) */
+/* 마지막 갱신 시각 (인사이트 헤더용; 마켓뷰에서는 숨김) */
 .uj-updated { margin: -8px 0 14px; font-size: .74rem; color: var(--color-muted); line-height: 1.5; }
 .uj-updated time { font-weight: 700; color: var(--color-text); font-variant-numeric: tabular-nums; }
 .uj-updated.stale, .uj-updated.stale time { color: color-mix(in srgb, var(--cat-4) 65%, var(--color-text)); }
 @media (max-width: 420px) { .uj-upd-note { display: none; } }
 .uj-chip {
-  font-size: .68rem; font-weight: 600; padding: 1px 7px; border-radius: 999px; white-space: nowrap;
+  font-size: .58rem; font-weight: 600; padding: 0 5px; border-radius: 999px; white-space: nowrap; line-height: 1.3;
   border: 1px solid var(--color-border); color: var(--color-muted);
 }
 .uj-chip.z1 { background: var(--chart-zone1); color: var(--color-text); }
@@ -273,7 +270,7 @@
   .cc-tr .cell { font-size: .68rem; padding: 6px 0; letter-spacing: -.03em; border-radius: 6px; }
   .cc-th button { font-size: .66rem; letter-spacing: -.03em; }
   .cc-sub { display: block; margin: 2px 0 0; }
-  .uj-card { flex-basis: 42%; }
+  .uj-card { flex: 1 0 auto; min-width: 92px; }
   .uj-panel { padding: 12px; margin: 0 -4px; }
   .ref-card { padding: 14px 12px; }
   .ref-bands { grid-template-columns: repeat(2, 1fr); gap: 8px; }
@@ -304,7 +301,7 @@
 
 /* ===== Mr. Stocks 1페이지 마켓뷰 · 인사이트 페이지 · 감각적 카드/버튼 ===== */
 .uj-card {
-  border-radius: 16px; background: var(--surface-card, var(--color-bg));
+  border-radius: 12px; background: var(--surface-card, var(--color-bg));
   box-shadow: var(--shadow-xs), var(--sheen);
   transition: transform .18s var(--ease-spring, ease), border-color .18s ease, box-shadow .18s ease, background .18s ease;
 }
@@ -345,19 +342,69 @@ body.stocks-onepage .stocks-main > .container { flex: 1 1 auto; min-height: 0; d
 body.stocks-onepage :is(.qroll, .uj-carousel-wrap, .uj-updated, .uj-controls, .uj-err) { flex: none; }
 body.stocks-onepage .uj-panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 body.stocks-onepage .uj-chart { flex: 1 1 auto; min-height: 140px; height: auto; }
-body.stocks-onepage .stocks-main { padding: 12px 0 20px; }
-body.stocks-onepage .qroll { margin: 0 0 10px; padding: 8px 46px 8px 14px; }
+body.stocks-onepage .stocks-main { padding: 10px 0 16px; }
+body.stocks-onepage .qroll { margin: 0 0 8px; padding: 8px 46px 8px 14px; }
 body.stocks-onepage .qroll-photo { width: 38px; height: 38px; }
 body.stocks-onepage .qroll blockquote { font-size: .86rem; line-height: 1.4; }
 body.stocks-onepage .qroll figcaption { margin-top: 2px; font-size: .72rem; }
-body.stocks-onepage .uj-carousel-wrap { margin-bottom: 10px; }
-body.stocks-onepage .uj-carousel { padding: 2px 2px 6px; gap: 10px; }
-body.stocks-onepage .uj-card { padding: 10px 12px; }
-body.stocks-onepage .uj-card .lv { font-size: 1.4rem; margin-top: 4px; }
-body.stocks-onepage .uj-card .bar { margin-top: 6px; }
-body.stocks-onepage .uj-quote { margin-top: 6px; font-size: .78rem; }
-body.stocks-onepage .uj-updated { margin: -4px 0 8px; font-size: .72rem; }
+body.stocks-onepage .uj-carousel-wrap { margin-bottom: 8px; }
+body.stocks-onepage .uj-carousel { padding: 2px 2px 4px; gap: 8px; }
+body.stocks-onepage .uj-card { padding: 6px 9px; border-radius: 12px; min-width: 92px; flex: 1 0 auto; }
+body.stocks-onepage .uj-card .nm { font-size: .7rem; }
+body.stocks-onepage .uj-card .lv { font-size: .95rem; margin-top: 2px; }
+body.stocks-onepage .uj-card .bar,
+body.stocks-onepage .uj-card .uj-quote { display: none; }
+body.stocks-onepage .uj-updated { display: none; }
 body.stocks-onepage .uj-panel { padding: 14px 16px; }
+/* 명언 한 줄 자막 티커 (#qroll[data-ticker]) */
+body.stocks-onepage .qroll.qroll-ticker,
+.qroll.qroll-ticker {
+  display: flex; align-items: center; height: 34px; min-height: 34px;
+  margin: 0 0 8px; padding: 0 10px 0 14px;
+  border-radius: 10px; border: 1px solid var(--glass-line, var(--color-border));
+  overflow: hidden; cursor: default;
+}
+.qroll.qroll-ticker::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; z-index: 2;
+  background: linear-gradient(180deg, var(--chart-zone-strip), var(--color-primary));
+}
+.qroll-viewport {
+  flex: 1 1 auto; min-width: 0; height: 100%; display: flex; align-items: center; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+}
+.qroll-viewport:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; border-radius: 6px; }
+.qroll-track {
+  display: flex; align-items: center; width: max-content; will-change: transform;
+  animation: qroll-marquee 55s linear infinite;
+}
+.qroll.qroll-ticker:hover .qroll-track,
+.qroll.qroll-ticker:focus-within .qroll-track {
+  animation-play-state: paused;
+}
+.qroll-set { display: flex; align-items: center; flex: none; }
+.qroll-titem {
+  display: inline-flex; align-items: center; flex: none; white-space: nowrap;
+  font-size: .78rem; line-height: 1; color: var(--color-text);
+}
+.qroll-titem::after {
+  content: "·"; margin: 0 16px; color: var(--color-muted); opacity: .55;
+}
+.qroll-tq { font-weight: 600; }
+.qroll-tby { margin-left: 4px; font-size: .74rem; font-weight: 500; color: var(--color-muted); }
+@keyframes qroll-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qroll-viewport {
+    overflow-x: auto; scrollbar-width: none;
+    -webkit-mask-image: none; mask-image: none;
+  }
+  .qroll-viewport::-webkit-scrollbar { display: none; }
+  .qroll-track { animation: none !important; transform: none !important; }
+  .qroll-set + .qroll-set { display: none; }
+}
 /* 그래프는 패널 안쪽 여백을 넘어 좌우 테두리까지 꽉 채움 (HJ 2026-12-13 "꽉 채워줘라 그래프들") */
 body.stocks-onepage .uj-chart { margin: 0 -16px -6px; width: auto; }
 body.stocks-onepage .uj-controls { justify-content: space-between; margin-bottom: 6px; gap: 6px 12px; }
@@ -372,13 +419,16 @@ body.stocks-onepage .uj-legend { margin: 0; }
 
 @media (max-width: 720px) {
   body.stocks-onepage .stocks-main { padding: 6px 0 0; }
-  body.stocks-onepage .qroll { display: none; }
+  body.stocks-onepage .qroll:not(.qroll-ticker) { display: none; }
+  body.stocks-onepage .qroll.qroll-ticker { display: flex; height: 32px; min-height: 32px; margin-bottom: 6px; padding: 0 8px 0 12px; }
+  body.stocks-onepage .qroll-titem { font-size: .74rem; }
+  body.stocks-onepage .qroll-tby { font-size: .7rem; }
   body.stocks-onepage .uj-carousel-wrap { margin-bottom: 6px; }
-  body.stocks-onepage .uj-carousel { padding: 2px 2px 4px; gap: 8px; }
-  body.stocks-onepage .uj-card { padding: 8px 10px; }
-  body.stocks-onepage .uj-card .lv { font-size: 1.25rem; margin-top: 2px; }
-  body.stocks-onepage .uj-quote { margin-top: 4px; font-size: .74rem; }
-  body.stocks-onepage .uj-updated { margin: -2px 0 5px; font-size: .7rem; }
+  body.stocks-onepage .uj-carousel { padding: 2px 2px 4px; gap: 6px; }
+  body.stocks-onepage .uj-card { padding: 6px 9px; border-radius: 12px; min-width: 92px; flex: 1 0 auto; }
+  body.stocks-onepage .uj-card .nm { font-size: .7rem; }
+  body.stocks-onepage .uj-card .lv { font-size: .95rem; margin-top: 2px; }
+  body.stocks-onepage .uj-updated { display: none; }
   body.stocks-onepage .uj-panel { padding: 10px 10px 8px; }
   body.stocks-onepage .uj-chart { margin: 0 -10px -4px; }
   body.stocks-onepage .uj-controls { gap: 5px 6px; margin-bottom: 4px; }
