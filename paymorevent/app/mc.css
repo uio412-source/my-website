@@ -633,10 +633,14 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
 
 /* ----- 발급 지원금 비교 (발급이벤트) ----- */
 .is-panel { border: 1px solid var(--mc-border); border-radius: 16px; padding: 12px 14px 10px; margin-bottom: 12px; background: var(--mc-bg); }
-.is-panel-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.is-panel-head { display: flex; align-items: center; gap: 8px; width: 100%; padding: 2px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.is-panel-head[aria-expanded="true"] { margin-bottom: 8px; }
+.is-panel-head:focus-visible { outline: 2px solid var(--mc-primary); outline-offset: 4px; border-radius: 8px; }
+.is-panel-caret { width: 8px; height: 8px; flex: none; border-right: 2px solid var(--mc-muted); border-bottom: 2px solid var(--mc-muted); transform: rotate(45deg) translateY(-2px); transition: transform .15s; }
+.is-panel-head[aria-expanded="true"] .is-panel-caret { transform: rotate(-135deg) translateY(-1px); }
 .is-panel-head b { font-size: .95rem; }
 .is-panel-head small { margin-left: 2px; font-size: .74rem; color: var(--mc-muted); font-weight: 600; }
-.is-panel-note { margin-left: auto; font-size: .68rem; color: var(--mc-muted); white-space: nowrap; }
+.is-panel-note { margin-left: auto; font-size: .72rem; color: var(--mc-muted); font-weight: 600; white-space: nowrap; }
 .is-p-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
 .is-p-item { border: 1px solid var(--mc-border); border-radius: 12px; overflow: hidden; background: var(--mc-bg); }
 .is-p-item.open { grid-column: 1 / -1; border-color: color-mix(in srgb, var(--mc-primary) 45%, var(--mc-border)); }
