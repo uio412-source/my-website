@@ -15,6 +15,7 @@ export function rewardProgram(unit:string,context=''){
  if(/힐튼|Hilton|Honors/i.test(t)&&/포인트|point|점/i.test(u))return 'hilton';
  if(/매리어트|메리어트|Marriott|Bonvoy|본보이/i.test(t)&&/포인트|point|점/i.test(u))return 'marriott';
  if(/아코르|Accor|ALL\s*(?:리워드|Reward|우리)/i.test(t)&&/포인트|point|점/i.test(u))return 'accor';
+ if(/(?:아멕스|아메리칸\s*익스프레스|Amex|American\s*Express).{0,16}(?:MR|멤버십\s*리워즈|Membership\s*Rewards)|\bMR\b|멤버십\s*리워즈|Membership\s*Rewards/i.test(t))return 'amex-mr';
  if(/마일|mile|크리스플라이어|KrisFlyer/i.test(u))return 'other-airline';
  return null;
 }
