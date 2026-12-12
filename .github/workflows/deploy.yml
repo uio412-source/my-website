@@ -141,7 +141,31 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+      actions: read
     steps:
+      # 저장소 Pages 설정이 아직 '브랜치에서 배포'라서, main에 푸시될 때마다 GitHub이 데이터 단계 없이
+      # 저장소 그대로를 'pages build and deployment'로 한 번 더 올립니다. 그게 이 배포보다 늦게 끝나면
+      # 갱신 전 시세가 보입니다(QQQ 빠짐). 그래서 같은 커밋의 그 배포가 끝난 뒤에 이 배포를 올려 항상 마지막이 되게 합니다.
+      # 설정을 'GitHub Actions'로 바꾸면 그 배포가 없어지고, 이 단계는 1분 안에 그냥 넘어갑니다.
+      - name: 예전 방식(브랜치) Pages 배포가 끝날 때까지 기다리기
+        if: github.event_name == 'push'
+        continue-on-error: true
+        timeout-minutes: 6
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          q='[.workflow_runs[] | select(.name == "pages build and deployment")]'
+          for i in $(seq 1 30); do
+            runs=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs?head_sha=${GITHUB_SHA}&per_page=50" --jq "$q | [length, (map(select(.status != \"completed\")) | length)] | @tsv" || echo "0	0")
+            seen=$(echo "$runs" | cut -f1); pending=$(echo "$runs" | cut -f2)
+            if [ "$seen" -gt 0 ] && [ "$pending" -eq 0 ]; then echo "예전 방식 배포 끝남 — 이어서 배포"; exit 0; fi
+            if [ "$seen" -eq 0 ] && [ "$i" -ge 6 ]; then echo "예전 방식 배포 없음 — 바로 배포"; exit 0; fi
+            sleep 10
+          done
+          echo "기다리다 시간 초과 — 그대로 배포"
       - id: deployment
         uses: actions/deploy-pages@v5
 
