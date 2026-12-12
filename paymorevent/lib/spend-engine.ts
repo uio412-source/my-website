@@ -564,10 +564,11 @@ export function cardMonthlyBenefit(profile: CardProfile, spend: number, mix: Cat
   }
   // 해외 결제 수수료 면제: 해외결제 금액 전체에 붙고 카드 혜택 한도와 따로입니다(HJ 2026-12-12).
   if (fee) {
-    const benefit = amounts.overseas * fee.rate / 100;
+    const abroad = amounts.overseas ?? 0;
+    const benefit = abroad * fee.rate / 100;
     const row = rows.find(r => r.category === 'overseas');
     if (row) {row.benefit += benefit; row.label = `${row.label} + ${OVERSEAS_FEE_LABEL}`;}
-    else rows.push({category: 'overseas', amount: amounts.overseas, benefit, label: OVERSEAS_FEE_LABEL});
+    else rows.push({category: 'overseas', amount: abroad, benefit, label: OVERSEAS_FEE_LABEL});
     total += benefit;
   }
   return {benefit: total, rows};
