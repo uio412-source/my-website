@@ -6,6 +6,17 @@
   "runs": [
     {
       "at": "2026-12-12",
+      "kind": "docs",
+      "pr": null,
+      "summary": "수집 규칙서(docs/data-update.md) 최신화: 처음 온 작업자용 한 번 실행 순서·최근 바뀐 규칙 표, 모든 에이전트 수집 브랜치 ai/chatgpt/data-(Claude 옛 ai/claude/data- PR #277·#795가 자동 머지 안 돼 몇 주 열림), gh pr 안 될 때 REST 명령, 0건 유지 검수 항목(A2·A4·A8·A9·A10·A11·A15·A16·C1·C2)과 빠진 A6·A9·A10·A12~14 표, dailyLimit 칸, 1장 쓰임 표(Travel 혜택 폐지), PR 예산 예시, 대기열 자동 갱신 권한 꺼짐(12-12 로그) 안내.",
+      "queueKeys": [],
+      "picking": {
+        "checked": 0,
+        "newProblems": 0
+      }
+    },
+    {
+      "at": "2026-12-12",
       "kind": "code",
       "pr": null,
       "summary": "Cards 카드 상세 개편(HJ '보기 불편'): 휴대폰 머리 축소, 핵심 숫자 칸(.cd-stats), 붙는 구역 바로가기(.cd-jump), 가로줄만 남긴 표, 결제별 인정 묶음 칩, 공유 한 줄. 검사 63건 통과, 카드 42장 360px 넘침 0. 브랜치 ai/claude/card-detail-readability",
