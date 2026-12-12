@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:32:40+09:00",
+  "generatedAt": "2026-12-12T16:17:30+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": false,
@@ -35,7 +35,7 @@
     "Claude": {
       "noteFile": "data/agent-notes/claude.json",
       "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
-      "updatedAt": "2026-12-12T13:30:00+09:00",
+      "updatedAt": "2026-12-12T16:10:00+09:00",
       "lock": null,
       "lastMergedPR": {
         "number": 909,
@@ -44,6 +44,18 @@
         "mergedAtKST": "2026-12-12 13:44"
       },
       "runs": [
+        {
+          "at": "2026-12-12T16:10:00+09:00",
+          "kind": "code",
+          "pr": null,
+          "summary": "Stocks 휴대폰 좌우 밀림 수정 — iOS Safari가 16px 미만 입력칸(관심종목 정렬 12.5px·분배금 금융소득 입력 15.2px·종목별 분류/계좌 선택)을 누르면 확대하고 되돌리지 않던 것을 터치 기기에서 입력칸 16px로, 모바일 html·body overflow-x: clip 안전망, 관심종목 탭 네 개가 한 줄을 다 쓰게(탭 줄 안 좌우 스크롤 제거). 브랜치 ai/claude/stocks-mobile-scroll",
+          "queueKeys": [],
+          "picking": {
+            "checked": 0,
+            "newIssues": 0,
+            "note": "카드 데이터 무관"
+          }
+        },
         {
           "at": "2026-12-12T13:30:00+09:00",
           "kind": "code",
@@ -1614,7 +1626,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 224.0,
+      "ageHours": 224.8,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
