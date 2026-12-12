@@ -138,6 +138,7 @@ tools/travel/prep.py     Mr. Cards·Hotels 데이터 → travel/prep.json (여�
 tools/travel/world.mjs   세계지도 → travel/world.json (지도 바꿀 때만)
 tools/data/inbox.py      수집 파일(data/inbox) 검사·배포 때 합치기
 tools/site_dist.py       배포 파일 묶기(GitHub Pages /my-website/ · 공개용 복제본 / 둘 다)
+tools/cloudflare_build.sh Cloudflare Pages(Git 연결) 빌드 명령, 출력 폴더 _site
 tools/data/automerge.py  수집 PR(ai/chatgpt/data-*) 검사 후 자동 머지·배포 실행
 tools/data/queue.py      수집 대기열 → data/collect-queue.json
 tools/data/agent_sync.py 에이전트 현황판 → docs/agent-sync.md · data/agent-status.json

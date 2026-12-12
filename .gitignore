@@ -14,3 +14,6 @@ tools/autotrade/.env
 autotrade.json
 .mrstocks-autotrade/
 **/.env
+
+# Cloudflare Pages 빌드 출력(tools/cloudflare_build.sh)
+_site/

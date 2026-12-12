@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# 공개용 복제본 Cloudflare Pages(Git 연결) 빌드 명령:  bash tools/cloudflare_build.sh   → 출력 폴더 _site
+# 배포 워크플로(deploy.yml)의 데이터 단계와 같은 순서로 돌고, 루트 주소(/)용으로 묶습니다.
+# 환경 변수: SITE_URL(공개 주소, 예 https://프로젝트.pages.dev/ — 대표 주소·공유 미리보기에 씀), GA4_ID(선택)
+set -u
+python3 -m pip install --quiet numpy pandas && python3 tools/ungjup/build.py || echo "줍줍 지표 갱신 실패: 저장소 데이터로 계속"
+python3 tools/data/inbox.py merge || exit 1
+python3 tools/data/queue.py || true
+python3 tools/travel/benefits.py || true
+python3 tools/travel/prep.py || true
+timeout 300 python3 tools/hotels/images.py || true
+sha="${CF_PAGES_COMMIT_SHA:-dev}"
+python3 tools/stamp_version.py "${sha:0:7}" >/dev/null || exit 1
+python3 tools/site_dist.py --out _site --base / --url "${SITE_URL:-${CF_PAGES_URL:-https://example.pages.dev/}}" --ga "${GA4_ID:-}"
