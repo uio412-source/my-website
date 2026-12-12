@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Mile valuation scenarios and fee break-even chart">
+  <rect width="960" height="540" fill="#f7f4ec"/>
+
+  <!-- Header -->
+  <line x1="72" y1="74" x2="888" y2="74" stroke="#14213d" stroke-opacity="0.18" stroke-width="1.5"/>
+  <text x="72" y="56" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2.2" fill="#14213d">VALUATION &amp; BREAK-EVEN</text>
+  <text x="888" y="56" text-anchor="end" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="#2456e8">1 MILE / 1,000 · 49K FEE ASSUMPTION</text>
+
+  <!-- Left chart: Effective Earn Rate vs 1.5% Cashback -->
+  <g transform="translate(72 108)">
+    <rect width="456" height="372" rx="18" fill="#f7f4ec" stroke="#14213d" stroke-width="1.75"/>
+    <text x="28" y="42" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="800" letter-spacing="1.4" fill="#14213d">IMPLIED RATE BY 1-MILE VALUE</text>
+
+    <!-- 1.5% Cashback benchmark line -->
+    <line x1="304" y1="74" x2="304" y2="308" stroke="#2456e8" stroke-width="1.75" stroke-dasharray="5 4"/>
+    <rect x="242" y="64" width="124" height="24" rx="12" fill="#2456e8"/>
+    <text x="304" y="80" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10" font-weight="800" fill="#f7f4ec">1.5% CASHBACK</text>
+
+    <!-- Baseline axis -->
+    <line x1="124" y1="96" x2="124" y2="308" stroke="#14213d" stroke-width="1.5"/>
+
+    <!-- Bar 1: 10 KRW = 1.0% -->
+    <text x="28" y="142" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="800" fill="#14213d">10 KRW</text>
+    <rect x="124" y="122" width="120" height="32" rx="6" fill="#14213d" fill-opacity="0.22" stroke="#14213d" stroke-width="1.5"/>
+    <text x="256" y="143" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#14213d">1.0%</text>
+
+    <!-- Bar 2: 15 KRW = 1.5% -->
+    <text x="28" y="212" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="800" fill="#14213d">15 KRW</text>
+    <rect x="124" y="192" width="180" height="32" rx="6" fill="#2456e8" fill-opacity="0.78" stroke="#14213d" stroke-width="1.5"/>
+    <text x="316" y="213" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#2456e8">1.5%</text>
+
+    <!-- Bar 3: 20 KRW = 2.0% -->
+    <text x="28" y="282" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="800" fill="#14213d">20 KRW</text>
+    <rect x="124" y="262" width="240" height="32" rx="6" fill="#f2b544" stroke="#14213d" stroke-width="1.75"/>
+    <text x="376" y="283" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#14213d">2.0%</text>
+
+    <line x1="28" y1="326" x2="428" y2="326" stroke="#14213d" stroke-opacity="0.16" stroke-width="1.5"/>
+    <text x="28" y="350" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#14213d" fill-opacity="0.75">AT 1,500 KRW / MILE: 0.67% · 1.0% · 1.33%</text>
+  </g>
+
+  <!-- Right card: Annual Spend Required -->
+  <g transform="translate(556 108)">
+    <rect width="332" height="372" rx="18" fill="#14213d"/>
+    <text x="28" y="42" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="800" letter-spacing="1.4" fill="#f2b544">ANNUAL SPEND BREAK-EVEN</text>
+    <text x="28" y="64" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" fill="#f7f4ec" fill-opacity="0.72">TO OFFSET 49,000 KRW ANNUAL FEE</text>
+
+    <!-- Metric rows -->
+    <g transform="translate(28 88)">
+      <rect width="276" height="58" rx="10" fill="#f7f4ec" fill-opacity="0.08" stroke="#f7f4ec" stroke-opacity="0.2" stroke-width="1.5"/>
+      <text x="16" y="24" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#f7f4ec" fill-opacity="0.7">10 KRW / MILE</text>
+      <text x="16" y="46" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#f7f4ec">4.90M / YR</text>
+      <text x="260" y="44" text-anchor="end" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#f7f4ec" fill-opacity="0.75">~410K / MO</text>
+    </g>
+
+    <g transform="translate(28 158)">
+      <rect width="276" height="58" rx="10" fill="#2456e8" fill-opacity="0.35" stroke="#2456e8" stroke-width="1.5"/>
+      <text x="16" y="24" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10" font-weight="700" fill="#f7f4ec" fill-opacity="0.85">15 KRW / MILE</text>
+      <text x="16" y="46" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#f7f4ec">3.27M / YR</text>
+      <text x="260" y="44" text-anchor="end" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="600" fill="#f7f4ec">~270K / MO</text>
+    </g>
+
+    <g transform="translate(28 228)">
+      <rect width="276" height="58" rx="10" fill="#f2b544"/>
+      <text x="16" y="24" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10" font-weight="800" fill="#14213d">20 KRW / MILE</text>
+      <text x="16" y="46" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="16" font-weight="800" fill="#14213d">2.45M / YR</text>
+      <text x="260" y="44" text-anchor="end" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="800" fill="#14213d">~200K / MO</text>
+    </g>
+
+    <!-- Bottom callout: beating 1.5% no-fee cashback -->
+    <line x1="28" y1="306" x2="304" y2="306" stroke="#f7f4ec" stroke-opacity="0.2" stroke-width="1.5"/>
+    <text x="28" y="330" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#f2b544">BEAT 0-FEE 1.5% CASHBACK (AT 20 KRW)</text>
+    <text x="28" y="352" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#f7f4ec">9.80M / YR  (~820K / MO)</text>
+  </g>
+</svg>

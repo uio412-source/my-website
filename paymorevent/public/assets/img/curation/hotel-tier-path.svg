@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Hotel tier attainment path comparison">
+  <rect width="960" height="540" fill="#f7f4ec"/>
+
+  <!-- Header -->
+  <line x1="72" y1="74" x2="888" y2="74" stroke="#14213d" stroke-opacity="0.18" stroke-width="1.5"/>
+  <text x="72" y="56" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2.2" fill="#14213d">STATUS ROUTE</text>
+  <text x="888" y="56" text-anchor="end" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="#2456e8">STAY vs CO-BRAND CARD</text>
+
+  <!-- Start node -->
+  <g transform="translate(116 280)">
+    <circle r="36" fill="#f7f4ec" stroke="#14213d" stroke-width="2"/>
+    <circle r="24" fill="#14213d" fill-opacity="0.08"/>
+    <text y="5" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="800" letter-spacing="1.2" fill="#14213d">MEMBER</text>
+  </g>
+
+  <!-- Upper route: Direct Nights Stay (longer stepped path) -->
+  <path d="M144 252 C210 154, 300 144, 480 144 C660 144, 740 154, 804 246" fill="none" stroke="#14213d" stroke-opacity="0.45" stroke-width="1.75" stroke-dasharray="6 6"/>
+
+  <!-- Stepping night nodes along upper route -->
+  <g stroke="#14213d" stroke-width="1.5">
+    <circle cx="250" cy="176" r="10" fill="#f7f4ec"/>
+    <circle cx="330" cy="152" r="10" fill="#f7f4ec"/>
+    <circle cx="415" cy="144" r="10" fill="#f7f4ec"/>
+    <circle cx="500" cy="144" r="10" fill="#f7f4ec"/>
+    <circle cx="585" cy="148" r="10" fill="#f7f4ec"/>
+    <circle cx="670" cy="164" r="10" fill="#f7f4ec"/>
+    <circle cx="745" cy="196" r="10" fill="#f7f4ec"/>
+  </g>
+  <rect x="386" y="96" width="188" height="28" rx="14" fill="#f7f4ec" stroke="#14213d" stroke-opacity="0.35" stroke-width="1.5"/>
+  <text x="480" y="114" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="1.4" fill="#14213d">ORGANIC NIGHTS PATH</text>
+
+  <!-- Lower route: Card Fast-Track (express solid blue curve) -->
+  <path d="M150 294 C260 392, 680 392, 796 296" fill="none" stroke="#2456e8" stroke-width="2" stroke-linecap="round"/>
+  <path d="M784 294 L800 294 L795 310" fill="none" stroke="#2456e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Card emblem at center of express route -->
+  <g transform="translate(384 318)">
+    <rect width="192" height="114" rx="14" fill="#14213d" stroke="#14213d" stroke-width="2"/>
+    <rect x="18" y="20" width="30" height="20" rx="4" fill="#f2b544"/>
+    <rect x="18" y="54" width="76" height="8" rx="4" fill="#2456e8"/>
+    <rect x="18" y="70" width="110" height="6" rx="3" fill="#f7f4ec" fill-opacity="0.45"/>
+    <rect x="18" y="84" width="84" height="6" rx="3" fill="#f7f4ec" fill-opacity="0.3"/>
+    <circle cx="154" cy="34" r="14" fill="#2456e8"/>
+    <polygon points="154,24 156.5,31 164,31 158,35 160,42 154,38 148,42 150,35 144,31 151.5,31" fill="#f2b544"/>
+  </g>
+
+  <!-- Fast-track badges on card path -->
+  <g transform="translate(214 358)">
+    <rect width="132" height="34" rx="17" fill="#f7f4ec" stroke="#2456e8" stroke-width="1.75"/>
+    <text x="66" y="21" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="1" fill="#2456e8">TIER + NIGHTS</text>
+  </g>
+  <g transform="translate(614 358)">
+    <rect width="132" height="34" rx="17" fill="#f2b544" stroke="#14213d" stroke-width="1.75"/>
+    <text x="66" y="21" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="800" letter-spacing="1" fill="#14213d">ANNUAL SPEND</text>
+  </g>
+
+  <!-- Destination ELITE node -->
+  <g transform="translate(836 280)">
+    <circle r="48" fill="#f2b544" fill-opacity="0.26"/>
+    <circle r="36" fill="#2456e8" stroke="#14213d" stroke-width="2"/>
+    <polygon points="0,-19 5,-6 19,-6 8,2 12,16 0,8 -12,16 -8,2 -19,-6 -5,-6" fill="#f2b544" stroke="#14213d" stroke-width="1.5" stroke-linejoin="round"/>
+    <text y="56" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="800" letter-spacing="1.6" fill="#14213d">ELITE TIER</text>
+  </g>
+
+  <!-- Bottom note -->
+  <text x="480" y="486" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="1.8" fill="#14213d" fill-opacity="0.72">CARD FAST-TRACK · STATUS · NIGHT CREDITS · FREE NIGHTS</text>
+</svg>

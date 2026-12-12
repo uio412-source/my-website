@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" role="img" aria-label="Gift card spend fill versus direct earn flow">
+  <rect width="960" height="540" fill="#f7f4ec"/>
+
+  <!-- Header -->
+  <line x1="72" y1="74" x2="888" y2="74" stroke="#14213d" stroke-opacity="0.18" stroke-width="1.5"/>
+  <text x="72" y="56" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="2.2" fill="#14213d">TWO STRATEGIES</text>
+  <text x="888" y="56" text-anchor="end" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="#2456e8">SPEND GATE vs DIRECT EARN</text>
+
+  <!-- Track 1: Spend Fill (MG Deonaun Check) -->
+  <g transform="translate(72 108)">
+    <rect width="816" height="176" rx="18" fill="#f7f4ec" stroke="#14213d" stroke-width="1.75"/>
+    <rect x="24" y="20" width="184" height="26" rx="13" fill="#2456e8"/>
+    <text x="116" y="37" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="800" letter-spacing="1.2" fill="#f7f4ec">01 · SPEND FILLING</text>
+    <text x="792" y="37" text-anchor="end" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#14213d" fill-opacity="0.7">DEONAUN CHECK EXAMPLE</text>
+
+    <!-- Step 1 -->
+    <rect x="24" y="66" width="212" height="84" rx="12" fill="#f2b544" fill-opacity="0.3" stroke="#14213d" stroke-width="1.75"/>
+    <text x="130" y="98" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#14213d">GIFT PURCHASE</text>
+    <text x="130" y="122" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#14213d" fill-opacity="0.75">0% DIRECT CASHBACK</text>
+
+    <!-- Arrow 1 -->
+    <line x1="244" y1="108" x2="294" y2="108" stroke="#14213d" stroke-width="2"/>
+    <path d="M286 101 L296 108 L286 115" fill="none" stroke="#14213d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Step 2 -->
+    <rect x="304" y="66" width="204" height="84" rx="12" fill="#2456e8" fill-opacity="0.12" stroke="#2456e8" stroke-width="1.75"/>
+    <text x="406" y="98" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#2456e8">300K SPEND ✓</text>
+    <text x="406" y="122" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#14213d">UNLOCK NEXT MONTH</text>
+
+    <!-- Arrow 2 -->
+    <line x1="516" y1="108" x2="566" y2="108" stroke="#2456e8" stroke-width="2"/>
+    <path d="M558 101 L568 108 L558 115" fill="none" stroke="#2456e8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Step 3 -->
+    <rect x="576" y="66" width="216" height="84" rx="12" fill="#14213d"/>
+    <text x="684" y="98" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#f2b544">20% CASHBACK</text>
+    <text x="684" y="122" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#f7f4ec">3 AREAS · MAX 18K / MO</text>
+  </g>
+
+  <!-- Track 2: Direct Earn (& Mileage Platinum) -->
+  <g transform="translate(72 312)">
+    <rect width="816" height="176" rx="18" fill="#14213d"/>
+    <rect x="24" y="20" width="184" height="26" rx="13" fill="#f2b544"/>
+    <text x="116" y="37" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="800" letter-spacing="1.2" fill="#14213d">02 · DIRECT EARNING</text>
+    <text x="792" y="37" text-anchor="end" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#f7f4ec" fill-opacity="0.72">&amp; MILEAGE PLATINUM EXAMPLE</text>
+
+    <!-- Step 1 -->
+    <rect x="24" y="66" width="212" height="84" rx="12" fill="#f7f4ec"/>
+    <text x="130" y="98" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="13" font-weight="800" fill="#14213d">GIFT PURCHASE</text>
+    <text x="130" y="122" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#2456e8">REGISTERED MERCHANT</text>
+
+    <!-- Direct bridge skipping gate -->
+    <path d="M246 108 H564" stroke="#f2b544" stroke-width="2" stroke-dasharray="6 4"/>
+    <path d="M556 101 L566 108 L556 115" fill="none" stroke="#f2b544" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="326" y="88" width="160" height="40" rx="20" fill="#2456e8" stroke="#f7f4ec" stroke-width="1.5"/>
+    <text x="406" y="112" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="800" letter-spacing="1" fill="#f7f4ec">NO MIN SPEND</text>
+
+    <!-- Step 3 -->
+    <rect x="576" y="66" width="216" height="84" rx="12" fill="#f2b544"/>
+    <text x="684" y="98" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#14213d">1 MILE / 1,000</text>
+    <text x="684" y="122" text-anchor="middle" font-family="ui-sans-serif, -apple-system, sans-serif" font-size="11" font-weight="700" fill="#14213d">NO BASE EARN CAP</text>
+  </g>
+</svg>
