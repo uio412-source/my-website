@@ -1,0 +1,54 @@
+{
+  "checkedAt": "2026-12-12T09:33:00Z",
+  "assets": [
+    {
+      "symbol": "U", "name": "United Stables", "url": "https://www.binance.com/en/earn/u", "apr": null,
+      "offers": [
+        {
+          "kind": "보유 보상", "rate": "기준 APR 최대 1.8배",
+          "terms": "최근 3주 평균 대비 증가분 1.5배, 주간 2,500 U 이상 인정 거래분 1.3배, 두 조건을 만족한 부분 1.8배. 스테이블코인 간 거래 제외. 12/8 첫 지급분은 연환산 6.46~11.64%로, 이번 주 비율은 미정입니다.",
+          "start": "2026-11-27T00:00:00Z", "end": "2026-12-25T00:00:00Z",
+          "source": "https://www.binance.com/en/support/announcement/detail/9806b3a10d50423aa9c3d18f2b358600"
+        }
+      ]
+    },
+    {
+      "symbol": "USDT", "name": "Tether", "url": "https://www.binance.com/en/earn/usdt",
+      "apr": 1.3, "asOf": "2026-12-09", "source": "https://www.binance.com/en/support/announcement/detail/f9f1ad60297c42bd8e01fe35ba4b536a",
+      "offers": [
+        {
+          "kind": "신규 가입", "rate": "추가 연 35%p · 7일",
+          "terms": "시작 시각 이후 신규 가입하고 신원 인증과 입금을 마친 회원. 최소 0.1 USDT, 첫 200 USDT까지만 선착순 적용.",
+          "start": "2026-11-23T12:00:00Z", "end": "2027-02-01T00:00:00Z",
+          "source": "https://www.binance.com/en/support/announcement/detail/b9738c47408844a6a5545d7623eb394e"
+        }
+      ]
+    },
+    {
+      "symbol": "USDC", "name": "USD Coin", "url": "https://www.binance.com/en/earn/USDC",
+      "apr": 1.5, "asOf": "2026-12-11", "source": "https://www.binance.com/en/support/announcement/detail/011fe5c97d71476881540e49e45aac37",
+      "offers": [
+        {
+          "kind": "구간 우대", "rate": "추가 연 3~4%p",
+          "terms": "신원 인증 조건 충족 시 일반 회원은 첫 5,000 USDC에 3%p, VIP는 첫 50,000 USDC에 4%p 추가. 초과분에는 실시간 APR만 적용.",
+          "start": "2026-12-12T00:00:00Z", "end": "2026-12-31T00:00:00Z",
+          "source": "https://www.binance.com/en/support/announcement/detail/011fe5c97d71476881540e49e45aac37"
+        }
+      ]
+    },
+    {
+      "symbol": "USD1", "name": "World Liberty Financial", "url": "https://www.binance.com/en/earn/USD1", "apr": null,
+      "offers": [
+        {
+          "kind": "보유 보상", "rate": "매주 지급일에 결정",
+          "terms": "총 500만 USD1을 배분하는 행사. 시간별 최저 인정 잔액의 7일 평균에 따라 지급하며 차입금 등은 차감합니다.",
+          "start": "2026-12-04T00:00:00Z", "end": "2027-01-01T00:00:00Z",
+          "source": "https://www.binance.com/en/support/announcement/detail/8a562dd74bcc47f7bd5bb20f655e037d"
+        }
+      ]
+    },
+    {
+      "symbol": "USDe", "name": "Ethena", "url": "https://www.binance.com/en/earn/usde-page", "apr": null, "offers": []
+    }
+  ]
+}

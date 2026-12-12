@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-12 18:23 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-12 18:39 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-12 18:23 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#919](https://github.com/uio412-source/my-website/pull/919) | ChatGPT | Mr. 사이트 메뉴를 Cards → Stocks → Hotels → Travel 순으로 통일하고 설명 제거 | 2026-12-12 18:24 | 10파일 · paymorevent/ 3 · assets/ 2 · data/ 2 외 2곳 | 머지 |
 | [#918](https://github.com/uio412-source/my-website/pull/918) | ChatGPT | Cards 내 혜택에 받을 혜택을 통합하고 큐레이션 탭 추가 | 2026-12-12 18:07 | 32파일 · paymorevent/ 28 · data/ 2 · docs/ 1 외 1곳 | 머지 |
 | [#917](https://github.com/uio412-source/my-website/pull/917) | ChatGPT | Cards 카드사 이벤트 목록에 기간·요약을 표시하고 카드사로 연결 | 2026-12-12 17:47 | 11파일 · paymorevent/ 7 · data/ 2 · docs/ 1 외 1곳 | 머지 |
 | [#916](https://github.com/uio412-source/my-website/pull/916) | ChatGPT | Cards 상품 비교를 3개 구역으로 정리하고 발급 브랜드를 텍스트로 표시 | 2026-12-12 17:38 | 18파일 · paymorevent/ 14 · data/ 2 · docs/ 1 외 1곳 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-12 18:23 KST · `python tools/data/agent_sync.py` · 기�
 | [#897](https://github.com/uio412-source/my-website/pull/897) | Pickle | chore(agent): Pickle 12일차 전 영역 최신화 기록 — PR #896·배포 확인 | 2026-12-12 06:15 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#896](https://github.com/uio412-source/my-website/pull/896) | Pickle | data: 12-12 전 영역 최신화 (Pickle) — 롯데 15건 갱신·2건 신규, 현대 8건 신규, … | 2026-12-12 06:10 | 6파일 · data/inbox/card-events 2 · data/inbox/hot… | 머지 |
 | [#895](https://github.com/uio412-source/my-website/pull/895) | Pickle | fix(cards): mg-15486 한도 문구 중복 표시 정리 | 2026-12-12 03:11 | 1파일 · data/inbox/card-terms 1 | 머지 |
-| [#894](https://github.com/uio412-source/my-website/pull/894) | Pickle | fix(cards): MG 정리본 3장 보완 — 연회비·통합 한도·해외 수수료 | 2026-12-12 03:05 | 6파일 · docs/ 3 · data/ 2 · data/inbox/card-terms… | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| ChatGPT | `assets/js/main.js`, `assets/css/style.css`, `paymorevent/components/customer-shell.tsx`, `paymorevent/app/mr-cards.css`, `paymorevent/app/mc.css`, `404.html` | `ai/chatgpt/mr-sites-menu-1212` | - | 2026-12-12 18:22 | 1시간 안 | 사이트 전환 순서 변경·설명 제거, 병합 후 해제 |
+| ChatGPT | `assets/js/main.js`, `404.html`, `savings/`, `tools/savings`, `paymorevent/components/customer-shell.tsx`, `paymorevent/app/mc.css` | `ai/chatgpt/mr-savings-1212` | - | 2026-12-12 18:31 | 1시간 안 | Mr. Savings 및 사이트맵 개편, 병합 후 해제 |
 | Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 227시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
@@ -103,7 +103,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
-| ChatGPT | `data/agent-notes/chatgpt.json` | #918 Cards 내 혜택에 받을 혜택을 통합하고 큐레이션 탭 추가 | 2026-12-12 18:07 | 0건 |
+| ChatGPT | `data/agent-notes/chatgpt.json` | #919 Mr. 사이트 메뉴를 Cards → Stocks → Hote… | 2026-12-12 18:24 | 0건 |
 | Claude | `data/agent-notes/claude.json` | #915 docs(data): 수집 규칙서 최신화 — 실행 순서·최근… | 2026-12-12 16:41 | 38건 |
 | Pickle | `data/agent-notes/pickle.json` | #897 chore(agent): Pickle 12일차 전 영역 최신… | 2026-12-12 06:15 | 217건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
