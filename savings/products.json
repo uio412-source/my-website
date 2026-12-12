@@ -1,0 +1,79 @@
+{
+  "checked": "2026-12-12",
+  "deposit": [
+    {
+      "bank": "케이뱅크", "name": "내맘대로 이자받는 정기예금",
+      "rates": {"12개월": 3.91}, "terms": "100만원 이상 · 한도 없음", "detail": "이자를 받을 시점을 고를 수 있고, 가입 후 추가 입금 가능",
+      "url": "https://www.kbanknow.com/web/product/deposit/flexible-interest-fixed"
+    },
+    {
+      "bank": "카카오뱅크", "name": "정기예금",
+      "rates": {"3개월": 3.5, "6개월": 3.6, "12개월": 3.8}, "terms": "1~36개월 · 긴급출금 최대 2회", "detail": "만기 지급 기준. 개인별 금리 쿠폰 제외",
+      "url": "https://www.kakaobank.com/products/deposit"
+    },
+    {
+      "bank": "토스뱅크", "name": "원하는 날 만기되는 정기예금",
+      "rates": {"3개월": 3.3, "6개월": 3.4, "12개월": 3.8}, "terms": "100만원~10억원 · 1만원 단위", "detail": "원하는 날짜를 만기일로 지정",
+      "url": "https://www.tossbank.com/product-service/savings/dday-deposit",
+      "source": "https://tossbank.com/customer/guide?category=INTEREST"
+    },
+    {
+      "bank": "토스뱅크", "name": "먼저 이자 받는 정기예금",
+      "rates": {"3개월": 3.1, "6개월": 3.3, "12개월": 3.6}, "terms": "100만원~10억원 · 이자 선지급", "detail": "토스뱅크 통장 또는 서브 통장 보유 개인",
+      "url": "https://www.tossbank.com/product-service/savings/time-deposit",
+      "source": "https://tossbank.com/customer/guide?category=INTEREST"
+    }
+  ],
+  "saving": [
+    {
+      "bank": "케이뱅크", "name": "주거래우대 자유적금",
+      "rates": {"12개월": 3.7}, "max": 4.3, "terms": "월 1천원~300만원", "detail": "급여 이체(건당 50만원 이상) 또는 통신 3사 자동이체 3개월 이상 +0.3%p. 케이뱅크 체크카드 월 20만원 이상 3개월 +0.3%p",
+      "url": "https://www.kbanknow.com/web/product/deposit/primary-saving"
+    },
+    {
+      "bank": "카카오뱅크", "name": "자유적금",
+      "rates": {"12개월": 3.85}, "max": 4.05, "terms": "월 1천원~300만원 · 6~36개월", "detail": "계약 월수의 절반 이상 자동이체하면 +0.2%p",
+      "url": "https://www.kakaobank.com/products/savings"
+    },
+    {
+      "bank": "토스뱅크", "name": "자유적금",
+      "rates": {"12개월": 3.25}, "max": 3.75, "terms": "월 최대 300만원", "detail": "계약 월수의 절반 이상 자동이체하면 +0.5%p",
+      "url": "https://www.tossbank.com/product-service/savings/savings-freedom"
+    },
+    {
+      "bank": "카카오뱅크", "name": "26주적금",
+      "rates": {"6개월": 2}, "max": 5, "terms": "매주 1·2·3·5천원 또는 1만원씩 증액", "detail": "자동이체 연속 성공 시 7주 +1%p, 26주 추가 +2%p",
+      "url": "https://www.kakaobank.com/products/26weeks"
+    },
+    {
+      "bank": "카카오뱅크", "name": "한달적금",
+      "rates": {"31일": 0.5}, "max": 6, "terms": "하루 1회 · 최대 3만원", "detail": "매일 직접 납입 시 회당 +0.1%p. 31회 모두 납입하면 보너스 6회를 포함해 총 +5.5%p",
+      "url": "https://www.kakaobank.com/products/m1savings"
+    }
+  ],
+  "parking": [
+    {
+      "bank": "케이뱅크", "name": "플러스박스",
+      "rates": {"파킹": 1.81}, "tier": 2.5, "terms": "5천만원 이하", "detail": "5천만원 초과분에만 적용 · 보관 한도 없음",
+      "url": "https://www.kbanknow.com/web/product/deposit/plusbox"
+    },
+    {
+      "bank": "카카오뱅크", "name": "세이프박스",
+      "rates": {"파킹": 1.8}, "tier": 2.7, "terms": "1억원 이하", "detail": "1억원 초과분에만 적용 · 보관 한도 없음",
+      "url": "https://www.kakaobank.com/products/safeboxes",
+      "source": "https://m.kakaobank.com/Notices/view/20446"
+    },
+    {
+      "bank": "토스뱅크", "name": "나눠모으기 통장",
+      "rates": {"파킹": 1.4}, "terms": "매일 이자 지급", "detail": "목적별로 분리해 보관",
+      "url": "https://www.tossbank.com/product-service/savings/space-account",
+      "source": "https://tossbank.com/customer/guide?category=INTEREST"
+    },
+    {
+      "bank": "미래에셋증권", "name": "CMA RP형",
+      "rates": {"CMA": 2.25}, "terms": "개인 · RP 자동투자", "detail": "개인용 고시 수익률 기준. 재투자 시 수익률 변동 가능",
+      "url": "https://securities.miraeasset.com/mw/mks/mks4113/n02.do",
+      "source": "https://securities.miraeasset.com/hks/hks4033/n01.do"
+    }
+  ]
+}

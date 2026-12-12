@@ -40,10 +40,11 @@ function useNav({current, onNav}: NavProps) {
   }));
 }
 
-// Mr. 사이트 전환 (Stocks·Hotels·Travel은 assets/js/main.js에서 같은 메뉴를 만듦)
+// Mr. 사이트 전환 (Stocks·Savings·Hotels·Travel은 assets/js/main.js에서 같은 메뉴를 만듦)
 const SITES = [
   {id: 'cards', name: 'Cards & Pay', href: () => sitePath()},
   {id: 'stocks', name: 'Stocks', href: () => sitePath('../ungjup.html')},
+  {id: 'savings', name: 'Savings', href: () => sitePath('../savings/')},
   {id: 'hotels', name: 'Hotels', href: () => sitePath('../hotels/')},
   {id: 'travel', name: 'Travel', href: () => sitePath('../travel/')},
 ] as const;

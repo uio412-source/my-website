@@ -11,7 +11,7 @@ MS.getJSON = (url) => {
 };
 
 (() => {
-// Mr. Hotels·Mr. Travel 같은 하위 사이트는 <html data-site="hotels|travel">이고 폴더 한 단계 아래에 있음
+// Mr. Hotels·Mr. Travel 같은 하위 사이트는 <html data-site="savings|hotels|travel">이고 폴더 한 단계 아래에 있음
 const subSite = document.documentElement.dataset.site || "";
 const isHotels = subSite !== ""; // 종목 데이터 배지·새로고침 버튼은 Mr. Stocks에서만
 const siteRoot = subSite ? "../" : "";
@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
   sysDark.addEventListener("change", () => { label(); window.dispatchEvent(new Event("themechange")); });
 });
 
-// ---------- 공통: 사이트 전환 (Stocks·Hotels·Travel). Mr.Cards & Pay 메뉴는 paymorevent/components/customer-shell.tsx ----------
+// ---------- 공통: 사이트 전환 (Stocks·Savings·Hotels·Travel). Mr.Cards & Pay 메뉴는 paymorevent/components/customer-shell.tsx ----------
 document.addEventListener("DOMContentLoaded", () => {
   const logo = document.querySelector(".site-header .logo");
   if (!logo) return;
@@ -48,6 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
     '<div class="site-switch-menu" hidden>' +
     `<a href="${siteRoot}paymorevent/"><b>Mr.<span>Cards &amp; Pay</span></b></a>` +
     `<a href="${siteRoot}ungjup.html"${subSite ? "" : ' aria-current="true"'}><b>Mr. <span>Stocks</span></b></a>` +
+    `<a href="${siteRoot}savings/"${subSite === "savings" ? ' aria-current="true"' : ""}><b>Mr. <span>Savings</span></b></a>` +
     `<a href="${siteRoot}hotels/"${subSite === "hotels" ? ' aria-current="true"' : ""}><b>Mr. <span>Hotels</span></b></a>` +
     `<a href="${siteRoot}travel/"${subSite === "travel" ? ' aria-current="true"' : ""}><b>Mr. <span>Travel</span></b></a>` +
     "</div>";
