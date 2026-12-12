@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-12 12:57 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-12 13:42 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,17 @@ _자동 생성 2026-12-12 12:57 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#908](https://github.com/uio412-source/my-website/pull/908) | 기타 | data(cards): BC·IBK 공식 이벤트 목록 대조 — 종료 8, 새 8 | 2026-12-12 13:31 | 2파일 · data/inbox/card-events 2 | 머지 |
+| [#907](https://github.com/uio412-source/my-website/pull/907) | 기타 | 계산기: 정리본 줄 맞추기 보강 (확인 필요 127→100장) | 2026-12-12 13:26 | 3파일 · docs/ 1 · paymorevent/ 1 · 루트 1 | 머지 |
+| [#905](https://github.com/uio412-source/my-website/pull/905) | 기타 | data(cards): 롯데·우리카드 공식 목록 대조 — 종료 24건, 새 15건, 기간 갱신 6건 | 2026-12-12 13:24 | 2파일 · data/inbox/card-events 2 | 머지 |
+| [#906](https://github.com/uio412-source/my-website/pull/906) | 기타 | fix(calc): 통합 한도 그룹만 있는 규칙도 계산기에 넣기 (한도미상 28→12) | 2026-12-12 13:21 | 4파일 · paymorevent/ 2 · docs/ 1 · 루트 1 | 머지 |
+| [#904](https://github.com/uio412-source/my-website/pull/904) | 기타 | fix(cards): 혜택 표 적용처 칸 문장 정리(F012) + 검사를 화면 기준으로 | 2026-12-12 13:17 | 4파일 · paymorevent/ 2 · docs/ 1 · 루트 1 | 머지 |
+| [#903](https://github.com/uio412-source/my-website/pull/903) | Claude | data(cards): 카드사 4곳 공식 이벤트 목록 대조 — 끝난 72건 종료, 새 30건 추가 | 2026-12-12 13:10 | 8파일 · data/inbox/card-events 4 · tools/data 2 ·… | 머지 |
+| [#902](https://github.com/uio412-source/my-website/pull/902) | 기타 | fix(cards): 한도 없이 계산되던 혜택 5장에 공식 한도 반영 (묶음 8) | 2026-12-12 13:09 | 1파일 · paymorevent/ 1 | 머지 |
+| [#901](https://github.com/uio412-source/my-website/pull/901) | Claude | feat(cards): 발급 지원금 '내 카드사 상태' 입력 칸 처음엔 접기 | 2026-12-12 13:04 | 4파일 · paymorevent/ 2 · docs/ 1 · 루트 1 | 머지 |
+| [#900](https://github.com/uio412-source/my-website/pull/900) | Claude | feat(stocks): 뉴스 같은 기사 묶기·등락 ▲▼·데이터 갱신 시각 | 2026-12-12 13:03 | 10파일 · assets/ 5 · tools/ungjup 2 · 루트 2 외 1곳 | 머지 |
+| [#899](https://github.com/uio412-source/my-website/pull/899) | Claude | fix(automerge): 수집 PR 머지 경로를 워크플로 하나로 정리 | 2026-12-12 13:02 | 8파일 · data/ 2 · docs/ 2 · tools/data 2 외 2곳 | 머지 |
+| [#898](https://github.com/uio412-source/my-website/pull/898) | Claude | data(hotels): 아코르 엔니스모어 포인트 2·3배 프로모 추가 | 2026-12-12 12:58 | 3파일 · data/inbox/hotel-events 1 · docs/ 1 · hot… | 머지 |
 | [#897](https://github.com/uio412-source/my-website/pull/897) | Pickle | chore(agent): Pickle 12일차 전 영역 최신화 기록 — PR #896·배포 확인 | 2026-12-12 06:15 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#896](https://github.com/uio412-source/my-website/pull/896) | Pickle | data: 12-12 전 영역 최신화 (Pickle) — 롯데 15건 갱신·2건 신규, 현대 8건 신규, … | 2026-12-12 06:10 | 6파일 · data/inbox/card-events 2 · data/inbox/hot… | 머지 |
 | [#895](https://github.com/uio412-source/my-website/pull/895) | Pickle | fix(cards): mg-15486 한도 문구 중복 표시 정리 | 2026-12-12 03:11 | 1파일 · data/inbox/card-terms 1 | 머지 |
@@ -51,17 +62,6 @@ _자동 생성 2026-12-12 12:57 KST · `python tools/data/agent_sync.py` · 기�
 | [#886](https://github.com/uio412-source/my-website/pull/886) | 기타 | 연간 금액 한도·법인 한도·가족카드 전용 줄 정리, 호텔 식음료·객실 할인 피킹률 제외 | 2026-12-11 16:35 | 11파일 · docs/ 3 · tools/data 3 · data/ 2 외 2곳 | 머지 |
 | [#885](https://github.com/uio412-source/my-website/pull/885) | 기타 | 마일리지 적립 결제는 상품설명서대로 전월실적에 포함 | 2026-12-11 16:21 | 9파일 · docs/ 3 · data/ 2 · tools/data 2 외 2곳 | 머지 |
 | [#884](https://github.com/uio412-source/my-website/pull/884) | 기타 | 크리스플라이어 마일 18원으로 계산 | 2026-12-11 16:13 | 9파일 · data/ 2 · docs/ 2 · tools/data 2 외 3곳 | 머지 |
-| [#883](https://github.com/uio412-source/my-website/pull/883) | 기타 | 마일리지 택1 카드를 스카이패스 기준으로 계산 | 2026-12-11 16:08 | 7파일 · data/ 2 · docs/ 2 · tools/data 2 외 1곳 | 머지 |
-| [#882](https://github.com/uio412-source/my-website/pull/882) | 기타 | 카드 계산기: 스카이패스 1마일 20원·아시아나 15원으로 마일리지 카드 계산 | 2026-12-11 15:59 | 8파일 · data/ 2 · docs/ 2 · tools/data 2 외 2곳 | 머지 |
-| [#881](https://github.com/uio412-source/my-website/pull/881) | 기타 | 카드 DB: 전월실적 정리 45장·정리본 없던 46장 추가·통합 한도 26장 재정리 | 2026-12-11 15:17 | 45파일 · data/inbox/card-terms 36 · paymorevent/ … | 머지 |
-| [#880](https://github.com/uio412-source/my-website/pull/880) | 기타 | 피킹률 7차: 원문 대조 7장 보정 | 2026-12-11 14:33 | 1파일 · paymorevent/ 1 | 머지 |
-| [#879](https://github.com/uio412-source/my-website/pull/879) | 기타 | fix(cards): 피킹률 정정 묶음 6 — 비율 줄 구간 한도 시나리오 1,563건 제거 + A16 검사 | 2026-12-11 14:17 | 4파일 · docs/ 1 · paymorevent/ 1 · tools/data 1 외… | 머지 |
-| [#878](https://github.com/uio412-source/my-website/pull/878) | 기타 | fix(cards): 피킹률 정정 묶음 5 — 자동납부 정액 요율 계산 + 원문 대조 4장 | 2026-12-11 14:16 | 6파일 · paymorevent/ 2 · tools/data 2 · docs/ 1 외… | 머지 |
-| [#876](https://github.com/uio412-source/my-website/pull/876) | Claude | fix(cards): 피킹률 정정 묶음 4 — 브라우저 원문 대조 5장 | 2026-12-11 13:59 | 1파일 · paymorevent/ 1 | 머지 |
-| [#874](https://github.com/uio412-source/my-website/pull/874) | Claude | fix(cards): 피킹률 원문 대조 3차 — 신한 6장 한도 반영 | 2026-12-11 13:58 | 1파일 · paymorevent/ 1 | 머지 |
-| [#873](https://github.com/uio412-source/my-website/pull/873) | Claude | fix(cards): 피킹률 원문 대조 2차 — 15장 한도·주유 반영 | 2026-12-11 13:57 | 1파일 · paymorevent/ 1 | 머지 |
-| [#861](https://github.com/uio412-source/my-website/pull/861) | Claude | fix(cards): 하나증권 캐시백 투자 카드 스타벅스 캐시백 5%→10% | 2026-12-11 13:42 | 2파일 · paymorevent/ 2 | 머지 |
-| [#864](https://github.com/uio412-source/my-website/pull/864) | Claude | fix(cards): '상품설명서 기준'으로만 적힌 혜택을 무실적·무한도로 옮기지 않기 | 2026-12-11 13:39 | 6파일 · tools/data 3 · docs/ 1 · paymorevent/ 1 외… | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -79,7 +79,6 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#898](https://github.com/uio412-source/my-website/pull/898) (초안) | Claude | `ai/claude/accor-ennismore-bonus` | 2026-12-12 12:53 | 3파일 · data/inbox/hotel-events 1 · docs/… | data(hotels): 아코르 엔니스모어 포인트 2·3배 프로모 추가 |
 | [#877](https://github.com/uio412-source/my-website/pull/877) | Claude | `ai/claude/calc-my-benefits` | 2026-12-11 14:00 | 14파일 · paymorevent/ 9 · data/ 2 · docs/… | feat(cards): 카드 계산기 첫 탭에 '받을 혜택' 추가 |
 | [#795](https://github.com/uio412-source/my-website/pull/795) (초안) | Claude | `ai/claude/data-2026-12-05` | 2026-12-05 04:56 | 5파일 · data/ 3 · data/inbox/card-terms 1… | data: 수집 2026-12-05 (Claude · 상품설명서 1종) |
 | [#734](https://github.com/uio412-source/my-website/pull/734) | ChatGPT | `ai/chatgpt/fix-issuance-december-…` | 2026-12-01 16:01 | 7파일 · paymorevent/ 5 · tools/data 2 | fix(issuance): IBK·하나 12월 발급 이벤트 소비·수령 조건 정정 |
@@ -107,17 +106,19 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | - | - | 0건 |
-| Claude | `data/agent-notes/claude.json` | #876 fix(cards): 피킹률 정정 묶음 4 — 브라우저 원문… | 2026-12-11 13:59 | 36건 |
+| Claude | `data/agent-notes/claude.json` | #903 data(cards): 카드사 4곳 공식 이벤트 목록 대조 … | 2026-12-12 13:10 | 37건 |
 | Pickle | `data/agent-notes/pickle.json` | #897 chore(agent): Pickle 12일차 전 영역 최신… | 2026-12-12 06:15 | 217건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
-| 기타 | **없음 — 만들어 주세요** | #891 feat(cards): 카드 상세에 데이터 출처 표시 — 상… | 2026-12-11 17:26 | 0건 |
+| 기타 | **없음 — 만들어 주세요** | #908 data(cards): BC·IBK 공식 이벤트 목록 대조 … | 2026-12-12 13:31 | 0건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 278건
+### 다시 볼 것 (open) — 279건
 
+- **2026-12-12 · Claude · **
+  - 사유: 변환기가 새 정리본을 옮기지 못함(무실적 기본과 조건부 혜택 구분·혼합 실적 기간·구간별 통합 한도 근거 부족·옮길 줄 없음) — 예전 계획 유지, 정리본 원문 재검수 필요
 - **2026-12-11 · Claude · **
 - **2026-12-11 · Claude · **
 - **2026-12-11 · Pickle · 이응패스 여민전 체크카드(2026-12-31 중단, 하나카드 공지 MKANNC0020M.web?AN_NO=14582)**

@@ -1841,9 +1841,10 @@
      "value": "5%",
      "valueType": "할인",
      "minimumSpend": 300000,
-     "cap": 10000,
      "capScope": "월",
-     "tiers": [
+     "limits": "기본 서비스 통합 5천/7천/1만원",
+     "shared": "기본 서비스 통합",
+     "sharedTiers": [
       {
        "spend": 300000,
        "cap": 5000
@@ -1856,8 +1857,7 @@
        "spend": 1000000,
        "cap": 10000
       }
-     ],
-     "limits": "기본 서비스 통합 5천/7천/1만원"
+     ]
     },
     {
      "label": "병원·의원",
@@ -1865,9 +1865,10 @@
      "value": "5%",
      "valueType": "할인",
      "minimumSpend": 300000,
-     "cap": 10000,
      "capScope": "월",
-     "tiers": [
+     "limits": "기본 서비스 통합 5천/7천/1만원",
+     "shared": "기본 서비스 통합",
+     "sharedTiers": [
       {
        "spend": 300000,
        "cap": 5000
@@ -1880,8 +1881,7 @@
        "spend": 1000000,
        "cap": 10000
       }
-     ],
-     "limits": "기본 서비스 통합 5천/7천/1만원"
+     ]
     },
     {
      "label": "전통시장",
@@ -1889,9 +1889,10 @@
      "value": "5%",
      "valueType": "할인",
      "minimumSpend": 300000,
-     "cap": 10000,
      "capScope": "월",
-     "tiers": [
+     "limits": "월 3회, 통합 5천/7천/1만원",
+     "shared": "기본 서비스 통합",
+     "sharedTiers": [
       {
        "spend": 300000,
        "cap": 5000
@@ -1904,8 +1905,7 @@
        "spend": 1000000,
        "cap": 10000
       }
-     ],
-     "limits": "월 3회, 통합 5천/7천/1만원"
+     ]
     },
     {
      "label": "통신요금",
