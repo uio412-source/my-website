@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", () => {
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>' +
     '<div class="site-switch-menu" hidden>' +
     `<a href="${siteRoot}paymorevent/"><b>Mr.<span>Cards &amp; Pay</span></b><small>카드상품 · 이벤트 · 내 혜택</small></a>` +
-    `<a href="${siteRoot}ungjup.html"${subSite ? "" : ' aria-current="true"'}><b>Mr. <span>Stocks</span></b><small>마켓뷰 · 인사이트 · 관심종목 &amp; 뉴스</small></a>` +
+    `<a href="${siteRoot}ungjup.html"${subSite ? "" : ' aria-current="true"'}><b>Mr. <span>Stocks</span></b><small>인사이트 · 마켓뷰 · 관심종목 &amp; 뉴스</small></a>` +
     `<a href="${siteRoot}savings/"${subSite === "savings" ? ' aria-current="true"' : ""}><b>Mr. <span>Savings</span></b><small>예금 · 적금 · 파킹 · Earn</small></a>` +
     `<a href="${siteRoot}hotels/"${subSite === "hotels" ? ' aria-current="true"' : ""}><b>Mr. <span>Hotels</span></b><small>호텔 지도 · 등급표 · 이벤트 · 발레파킹</small></a>` +
     `<a href="${siteRoot}travel/"${subSite === "travel" ? ' aria-current="true"' : ""}><b>Mr. <span>Travel</span></b><small>여행지 · 여행준비 · 카드 혜택</small></a>` +
