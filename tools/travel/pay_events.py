@@ -54,7 +54,7 @@ PLACES = [
     ("CH", r"스위스"), ("TR", r"튀르키예|터키|이스탄불"), ("AE", r"두바이|아랍에미리트|UAE"),
 ]
 PLACES = [(pid, re.compile(rx, re.I)) for pid, rx in PLACES]
-GENERIC_BENEFIT = re.compile(r"^(카드사 이벤트 안내|공식 혜택·이벤트 확인)?$")
+GENERIC_BENEFIT = re.compile(r"^(카드사 이벤트 안내|공식 혜택·이벤트 확인|공식 진행 이벤트 · 상세 혜택 및 참여 조건 확인)?$")
 
 
 def booking_or_airport(text):
@@ -83,7 +83,9 @@ def pick(e):
         if m and not re.search(r"페이\s*포인트", title[m.start():m.end() + 4]):
             channel = m.group(1) + "페이"
     places = [pid for pid, rx in PLACES if rx.search(f"{title} {benefit}")]
-    if GENERIC_BENEFIT.match(benefit) or benefit == title:
+    # 혜택 문구가 제목을 되풀이만 하면(제목 일부·끝 문장부호만 다름) 화면에 두 번 보이지 않게 비움
+    squash = lambda t: re.sub(r"[\s!·,.~?\[\]()]", "", t).lower()
+    if GENERIC_BENEFIT.match(benefit) or not squash(benefit) or squash(benefit) in squash(title):
         benefit = ""
     return {
         "id": e.get("id"),
@@ -101,15 +103,19 @@ def pick(e):
 
 def main():
     events = json.loads(EVENTS.read_text(encoding="utf-8"))
-    rows, seen = [], set()
+    rows = []
     for e in events:
         r = pick(e)
         if not r:
             continue
-        key = (r["issuer"], r["title"], r["end"])  # 같은 카드사·제목·마감은 하나만
-        if key in seen:
+        # 같은 카드사·마감에 제목이 같거나 한쪽이 다른 쪽 앞부분(예: '… 10% 혜택' / '… 10% 혜택 제공')이면 하나만
+        t = re.sub(r"[\s!·,.~?]", "", r["title"]).lower()
+        dup = next((x for x in rows if x["issuer"] == r["issuer"] and x["end"] == r["end"]
+                    and (lambda u: u.startswith(t) or t.startswith(u))(re.sub(r"[\s!·,.~?]", "", x["title"]).lower())), None)
+        if dup:
+            if not dup["benefit"] and r["benefit"]:
+                dup["benefit"] = r["benefit"]
             continue
-        seen.add(key)
         rows.append(r)
     rows.sort(key=lambda r: (r["start"] is not None, r["end"] or "9999-12-31", r["issuer"], r["title"]))
     out = {"built": TODAY, "count": len(rows), "events": rows}

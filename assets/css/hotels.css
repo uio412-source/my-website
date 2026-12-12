@@ -370,6 +370,10 @@ button.hx-tier { width: 100%; font: inherit; text-align: left; color: inherit; b
   .hx-h { padding: 10px 12px; }
   .hx-cards { grid-template-columns: minmax(0, 1fr); }
 }
+/* 휴대폰: 제목 아래 줄로 내려간 발레파킹·등급표 버튼을 양 끝으로 벌리지 않고 나란히 */
+@media (max-width: 560px) {
+  .hm .wl-head-act { justify-content: flex-start; }
+}
 @media (max-width: 380px) {
   .hx-tier .hx-perks { grid-column: 1 / -1; }
   .hx-h { grid-template-columns: 64px minmax(0, 1fr) repeat(3, 40px); gap: 4px 6px; }
