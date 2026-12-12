@@ -104,6 +104,10 @@ def handle(pr: dict, dry: bool, min_age: float) -> str:
     """'merged' · 'wait' · 'skip' · 'blocked'"""
     n, sha, head = pr["number"], pr["head"]["sha"], pr["head"]
     if pr.get("state") != "open":
+        if pr.get("merged") and head["ref"].startswith(BRANCH_PREFIXES):
+            who = (pr.get("merged_by") or {}).get("login", "?")
+            if who != "github-actions[bot]":
+                print(f"::notice::#{n}: 수집 PR을 {who}이(가) 직접 머지함 — 수집 PR은 자동 머지 워크플로만 머지합니다(docs/data-update.md 9장)")
         return "skip"
     if not head["ref"].startswith(BRANCH_PREFIXES) or (head.get("repo") or {}).get("full_name") != REPO:
         return "skip"
@@ -118,7 +122,8 @@ def handle(pr: dict, dry: bool, min_age: float) -> str:
     bad = file_problems(files)
     if bad:
         print(f"#{n}: 파일 조건 불통과 {bad}")
-        comment_once(n, sha, "\n".join(f"- {b}" for b in bad), dry)
+        comment_once(n, sha, "\n".join(f"- {b}" for b in bad)
+                     + "\n\n수집 파일이 아닌 변경은 `ai/<에이전트>/…` 브랜치의 별도 PR로 올려 주세요(docs/data-update.md 9장).", dry)
         return "blocked"
     status, log = validate(n, sha, [f["filename"] for f in files])
     if status == "moved":
@@ -187,6 +192,11 @@ def refresh_queue(dry: bool) -> None:
             print(f"대기열: 다시 만들어 PR #{n}으로 머지함")
     except Exception as err:  # 대기열 갱신 실패가 머지 결과를 가리지 않게
         print(f"대기열: 갱신 실패(머지·배포에는 영향 없음) {err}")
+        if "not permitted to create or approve pull requests" in str(err):
+            print("::warning::대기열 갱신 PR을 못 만듦 — 저장소 Settings → Actions → General → Workflow permissions의 "
+                  "'Allow GitHub Actions to create and approve pull requests'를 켜야 합니다")
+        else:
+            print(f"::warning::대기열 갱신 실패 {str(err)[:200]}")
     sh("git", "push", "--quiet", "origin", "--delete", branch, check=False)
 
 

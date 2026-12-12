@@ -716,6 +716,17 @@
         }
       },
       "result": "상세 1,579장 중 원본 414장·공식 페이지 1,165장"
+    },
+    {
+      "at": "2026-12-12",
+      "kind": "fix",
+      "what": "수집 PR 머지 경로 하나로 정리: ai/chatgpt/data-* 수집 PR은 워크플로만 머지(에이전트 직접 머지 금지, 섞인 변경은 ai/<에이전트>/ 브랜치), PR이 닫히면 10분 대기 즉시 종료, 직접 머지·대기열 갱신 실패를 경고로 표시. 규칙서 9장·AGENTS.md·agent_sync 규칙 줄 갱신",
+      "checks": {
+        "yaml": "ok",
+        "py_compile": "ok",
+        "automergeDryRun": "#895 직접 머지 알림 확인"
+      },
+      "result": "대기열 갱신 PR은 저장소 설정 'Allow GitHub Actions to create and approve pull requests'가 꺼져 있어 2026-12-06부터 실패 중(설정 변경 필요)"
     }
   ],
   "skipped": [
