@@ -69,20 +69,29 @@ body { font-family: var(--mc-font); background: var(--mc-bg); color: var(--mc-te
 @media (max-width: 720px) {
   .mc-header .mc-container { height: 56px; }
   .mc-nav { display: none; }
-  .pm-site { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .pm-site { padding-bottom: calc(92px + env(safe-area-inset-bottom)); }
   .mc-tabbar {
-    display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-    padding-bottom: env(safe-area-inset-bottom);
-    background: color-mix(in srgb, var(--mc-bg) 92%, transparent);
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-    border-top: 1px solid var(--mc-border);
+    display: flex; align-items: center; gap: 4px;
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 30;
+    width: min(calc(100% - 28px), 420px); padding: 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--mc-bg) 68%, transparent);
+    backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
+    border: 1px solid color-mix(in srgb, var(--mc-text) 12%, transparent);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, .14), inset 0 1px 0 color-mix(in srgb, #ffffff 38%, transparent);
   }
   .mc-tabbar a {
-    flex: 1; min-width: 0; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 8px 0 10px;
-    color: var(--mc-muted); text-decoration: none; font-size: .72rem; font-weight: 600; white-space: nowrap;
+    flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2px; padding: 7px 6px; border-radius: 999px;
+    color: var(--mc-muted); text-decoration: none; font-size: .7rem; font-weight: 600; white-space: nowrap;
+    transition: background .18s ease, color .18s ease;
   }
-  .mc-tabbar a svg { width: 22px; height: 22px; }
-  .mc-tabbar a[aria-current="page"] { color: var(--mc-primary); }
+  .mc-tabbar a svg { width: 20px; height: 20px; }
+  .mc-tabbar a[aria-current="page"] {
+    color: var(--mc-primary);
+    background: color-mix(in srgb, var(--mc-primary) 13%, transparent);
+  }
   .pm-main { padding: 20px 16px 40px; }
   .pm-chips { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; } /* 본문 여백 16px에 맞춤 */
   .pm-intro h1 { font-size: 1.35rem; }
@@ -130,3 +139,33 @@ body { font-family: var(--mc-font); background: var(--mc-bg); color: var(--mc-te
   .mc-nav a { font-size: .86rem; }
   .mc-head-right { gap: 8px; }
 }
+
+/* ----- Mr. Cards 감각적 네비·버튼·박스 통일 ----- */
+.mc-header {
+  background: color-mix(in srgb, var(--mc-bg) 82%, transparent);
+  backdrop-filter: blur(16px) saturate(160%); -webkit-backdrop-filter: blur(16px) saturate(160%);
+}
+.mc-nav ul { gap: 6px; }
+.mc-nav a {
+  display: inline-flex; align-items: center; padding: 7px 14px; border-radius: 999px;
+  font-size: .92rem; font-weight: 600; color: var(--mc-muted);
+  transition: background .18s ease, color .18s ease;
+}
+.mc-nav a:hover { background: var(--mc-bg-alt); color: var(--mc-text); }
+.mc-nav a[aria-current="page"] {
+  background: color-mix(in srgb, var(--mc-primary) 11%, transparent);
+  color: var(--mc-primary); font-weight: 700;
+}
+.theme-btn {
+  box-shadow: 0 1px 3px rgba(15, 23, 42, .06);
+  transition: transform .16s ease, border-color .18s ease, color .18s ease, background .18s ease;
+}
+.theme-btn:hover { transform: translateY(-1px); background: var(--mc-bg-alt); }
+.theme-btn:active { transform: scale(.94); }
+.pm-site :is(.pm-card, .pm-box, .pm-offer-card, [class*="card"]) {
+  transition: transform .18s cubic-bezier(.22, 1, .36, 1), box-shadow .18s ease, border-color .18s ease;
+}
+.pm-site button, .pm-site [role="button"] {
+  transition: transform .14s ease, background .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease;
+}
+.pm-site button:active:not(:disabled) { transform: scale(.97); }
