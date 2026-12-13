@@ -1,3 +1,4 @@
+import type {Index} from '../lib/payment';
 import {sitePath} from '@/lib/site-path';
 import type {Card} from '@/lib/catalog-types';
 import {normalizeBrands} from '@/lib/network-brand';
@@ -23,17 +24,37 @@ const omitted = (): Pick<Card, 'description' | 'sourceUrl' | 'annualFeeText' | '
 let summaries: Promise<Card[]> | undefined;
 let searchable: Promise<Card[]> | undefined;
 
+
+export let paymentIndex: Index;
+let progress = 0;
+const listeners = new Set<()=>void>();
+export const getProgress = () => progress;
+export function watchProgress(fn:()=>void) {
+  listeners.add(fn);
+  return () => { listeners.delete(fn); };
+}
+function updateProgress(value:number) {
+  progress = value;
+  listeners.forEach(fn=>fn());
+}
+
 export function readCardSummaries() {
-  summaries ??= readData<{cards: Card[]}>('card-list.json', '카드 목록을 불러오지 못했습니다.')
-    .then(data => {
-      if (!Array.isArray(data.cards)) throw new Error('카드 목록 형식이 올바르지 않습니다.');
-      // 브랜드 이름은 하나로(제이씨비 → JCB, 유피아이·UPI → UnionPay, 신한 S& → American Express …, lib/network-brand.ts)
-      return data.cards.map(card => ({...omitted(), ...card, brands: normalizeBrands(card.brands)}));
-    })
-    .catch((error: unknown) => {
-      summaries = undefined;
-      throw error;
-    });
+  summaries ??= new Promise<Card[]>((resolve,reject)=>{
+    updateProgress(0);
+    const worker = new Worker(new URL('./card-worker.ts',import.meta.url),{type:'module'});
+    const fail = () => {worker.terminate(); reject(Error('카드 목록을 불러오지 못했습니다.'));};
+    worker.onerror = fail;
+    worker.onmessageerror = fail;
+    worker.onmessage = ({data})=>{
+      if(data.failed) return fail();
+      if(data.progress!=null) return updateProgress(data.progress);
+      worker.terminate();
+      paymentIndex = data.index;
+      for(const key of ['load','parse','indexTime']) performance.measure('cards-'+key,{start:0,duration:data[key]});
+      resolve(data.cards.map((card:Card)=>({...omitted(),...card})));
+    };
+    worker.postMessage(sitePath(`card-list.json?v=${__CARD_DATA_VERSION__}`));
+  }).catch(error=>{summaries=undefined; throw error;});
   return summaries;
 }
 

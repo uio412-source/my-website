@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T06:18:01+09:00",
+  "generatedAt": "2026-12-13T09:32:32+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -7,15 +7,16 @@
     "ChatGPT": {
       "noteFile": "data/agent-notes/chatgpt.json",
       "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-      "updatedAt": "2026-12-12T19:06:31+09:00",
+      "updatedAt": "2026-12-13T09:32:28+09:00",
       "lock": null,
-      "lastMergedPR": {
-        "number": 922,
-        "title": "카드 상세의 실적 인정·혜택 적용을 ✓·✕ 표로 복원",
-        "mergedAt": "2026-12-12T10:07:08Z",
-        "mergedAtKST": "2026-12-12 19:07"
-      },
+      "lastMergedPR": null,
       "runs": [
+        {
+          "at": "2026-12-13T09:32:28+09:00",
+          "kind": "cards-ui",
+          "summary": "결제 예정금액 계산기에 전체 카드 색인·한도·환산·카드사와 페이 이벤트 비교 추가. 원본 DB 변경 없음. 빌드·테스트 86건 통과. 커피 5만원 1,579장 검토, 240장 계산. 360·390·1440 양 테마 넘침과 콘솔 오류 없음. 초기 숫자 결합 오류 수정. 후속 점검은 원문이 짧은 상품의 조건과 복합 이벤트. picking_audit.py A1 6건·A2 0건·A3 49건.",
+          "queueKeys": []
+        },
         {
           "at": "2026-12-12T19:06:31+09:00",
           "kind": "cards-ui",
@@ -919,10 +920,10 @@
       "updatedAt": "2026-12-13T06:25:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 954,
-        "title": "chore(agent): Pickle 12일차 검수 기록 — NH 국민행복 A형 실적 조건·현황판",
-        "mergedAt": "2026-12-12T18:32:30Z",
-        "mergedAtKST": "2026-12-13 03:32"
+        "number": 957,
+        "title": "chore(agent): Pickle 12-13 전 영역 최신화 기록",
+        "mergedAt": "2026-12-12T21:30:53Z",
+        "mergedAtKST": "2026-12-13 06:30"
       },
       "runs": [
         {
@@ -1690,6 +1691,20 @@
       ],
       "openIssues": 50
     },
+    "Curation-reboot": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 964,
+        "title": "큐레이션 개편: 새 글 3편 + 일러스트",
+        "mergedAt": "2026-12-12T23:47:25Z",
+        "mergedAtKST": "2026-12-13 08:47"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
     "Gemini": {
       "noteFile": null,
       "role": "",
@@ -1700,6 +1715,127 @@
         "title": "fix: 한 화면 차트 스크롤 방지, Savings 중복 상단 탭 제거, 인사이트 중복 지수 제거 및 오선 요약 영상 배치",
         "mergedAt": "2026-12-12T14:50:13Z",
         "mergedAtKST": "2026-12-12 23:50"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Gold-covered": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 961,
+        "title": "insights: 골드(GLD vs GLDI) 비교 + 지수 탭 연동",
+        "mergedAt": "2026-12-12T23:12:36Z",
+        "mergedAtKST": "2026-12-13 08:12"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Layout-fixes": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 963,
+        "title": "레이아웃 수정 + 장학 Earn 자동화(최대 APR·한도)",
+        "mergedAt": "2026-12-12T23:41:35Z",
+        "mergedAtKST": "2026-12-13 08:41"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Light-cards": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 962,
+        "title": "라이트 기본 · 카드 페이지 첫화면 · 상세페이지 개선",
+        "mergedAt": "2026-12-12T23:18:22Z",
+        "mergedAtKST": "2026-12-13 08:18"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Moneycomics-insight": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 958,
+        "title": "insights: 유튜브 채널 '머니코믹스' 카드 추가",
+        "mergedAt": "2026-12-12T22:21:59Z",
+        "mergedAtKST": "2026-12-13 07:21"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Ticker-names": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 966,
+        "title": "마켓뷰 표시명 한글화 + 자막 티커 조정",
+        "mergedAt": "2026-12-12T23:51:26Z",
+        "mergedAtKST": "2026-12-13 08:51"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Travel-events": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 965,
+        "title": "여행: 해외이벤트 페이지",
+        "mergedAt": "2026-12-12T23:48:06Z",
+        "mergedAtKST": "2026-12-13 08:48"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Travel-flow": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 967,
+        "title": "여행 준비 6단계 플로우 (유리 UI)",
+        "mergedAt": "2026-12-12T23:55:42Z",
+        "mergedAtKST": "2026-12-13 08:55"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Wepoll-insight": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": null,
+      "runs": [],
+      "openIssues": 0
+    },
+    "Wepoll-insight2": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 960,
+        "title": "insights: 위폴 WePoll 채널 교체",
+        "mergedAt": "2026-12-12T22:46:53Z",
+        "mergedAtKST": "2026-12-13 07:46"
       },
       "runs": [],
       "openIssues": 0
@@ -1732,29 +1868,19 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 238.8,
+      "ageHours": 242.0,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
     {
-      "number": 957,
-      "title": "chore(agent): Pickle 12-13 전 영역 최신화 기록",
-      "agent": "Pickle",
-      "branch": "ai/pickle/daily-2026-12-13",
-      "createdAtKST": "2026-12-13 06:08",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "url": "https://github.com/uio412-source/my-website/pull/957",
-      "draft": false
-    },
-    {
-      "number": 956,
-      "title": "data(hotels): 롯데리조트 럭키 뉴 이어 패키지 (12-13 Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-13-pickle2",
-      "createdAtKST": "2026-12-13 06:07",
-      "area": "2파일 · data/inbox/hotel-events 2",
-      "url": "https://github.com/uio412-source/my-website/pull/956",
+      "number": 959,
+      "title": "insights: 위폴 WePoll 채널 추가",
+      "agent": "Wepoll-insight",
+      "branch": "ai/wepoll-insight",
+      "createdAtKST": "2026-12-13 07:46",
+      "area": "4파일 · assets/ 2 · data/ 1 · tools/ungjup 1",
+      "url": "https://github.com/uio412-source/my-website/pull/959",
       "draft": false
     },
     {
@@ -1859,6 +1985,160 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 967,
+      "title": "여행 준비 6단계 플로우 (유리 UI)",
+      "agent": "Travel-flow",
+      "branch": "ai/travel-flow",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T23:55:42Z",
+      "mergedAtKST": "2026-12-13 08:55",
+      "createdAt": "2026-12-12T23:55:39Z",
+      "createdAtKST": "2026-12-13 08:55",
+      "area": "4파일 · assets/ 2 · travel/ 2",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/967"
+    },
+    {
+      "number": 966,
+      "title": "마켓뷰 표시명 한글화 + 자막 티커 조정",
+      "agent": "Ticker-names",
+      "branch": "ai/ticker-names",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T23:51:26Z",
+      "mergedAtKST": "2026-12-13 08:51",
+      "createdAt": "2026-12-12T23:51:23Z",
+      "createdAtKST": "2026-12-13 08:51",
+      "area": "4파일 · assets/ 2 · data/ 1 · tools/ungjup 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/966"
+    },
+    {
+      "number": 965,
+      "title": "여행: 해외이벤트 페이지",
+      "agent": "Travel-events",
+      "branch": "ai/travel-events",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T23:48:06Z",
+      "mergedAtKST": "2026-12-13 08:48",
+      "createdAt": "2026-12-12T23:48:03Z",
+      "createdAtKST": "2026-12-13 08:48",
+      "area": "3파일 · assets/ 2 · travel/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/965"
+    },
+    {
+      "number": 964,
+      "title": "큐레이션 개편: 새 글 3편 + 일러스트",
+      "agent": "Curation-reboot",
+      "branch": "ai/curation-reboot",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T23:47:25Z",
+      "mergedAtKST": "2026-12-13 08:47",
+      "createdAt": "2026-12-12T23:47:22Z",
+      "createdAtKST": "2026-12-13 08:47",
+      "area": "21파일 · paymorevent/ 21",
+      "files": 21,
+      "url": "https://github.com/uio412-source/my-website/pull/964"
+    },
+    {
+      "number": 963,
+      "title": "레이아웃 수정 + 장학 Earn 자동화(최대 APR·한도)",
+      "agent": "Layout-fixes",
+      "branch": "ai/layout-fixes",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T23:41:35Z",
+      "mergedAtKST": "2026-12-13 08:41",
+      "createdAt": "2026-12-12T23:41:32Z",
+      "createdAtKST": "2026-12-13 08:41",
+      "area": "8파일 · assets/ 3 · savings/ 2 · .github/ 1 외 2곳",
+      "files": 8,
+      "url": "https://github.com/uio412-source/my-website/pull/963"
+    },
+    {
+      "number": 962,
+      "title": "라이트 기본 · 카드 페이지 첫화면 · 상세페이지 개선",
+      "agent": "Light-cards",
+      "branch": "ai/light-cards",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T23:18:22Z",
+      "mergedAtKST": "2026-12-13 08:18",
+      "createdAt": "2026-12-12T23:18:19Z",
+      "createdAtKST": "2026-12-13 08:18",
+      "area": "28파일 · paymorevent/ 10 · 루트 7 · hotels/ 4 외 3곳",
+      "files": 28,
+      "url": "https://github.com/uio412-source/my-website/pull/962"
+    },
+    {
+      "number": 961,
+      "title": "insights: 골드(GLD vs GLDI) 비교 + 지수 탭 연동",
+      "agent": "Gold-covered",
+      "branch": "ai/gold-covered",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T23:12:36Z",
+      "mergedAtKST": "2026-12-13 08:12",
+      "createdAt": "2026-12-12T23:12:32Z",
+      "createdAtKST": "2026-12-13 08:12",
+      "area": "3파일 · assets/ 2 · tools/ungjup 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/961"
+    },
+    {
+      "number": 960,
+      "title": "insights: 위폴 WePoll 채널 교체",
+      "agent": "Wepoll-insight2",
+      "branch": "ai/wepoll-insight2",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T22:46:53Z",
+      "mergedAtKST": "2026-12-13 07:46",
+      "createdAt": "2026-12-12T22:46:50Z",
+      "createdAtKST": "2026-12-13 07:46",
+      "area": "3파일 · assets/ 1 · data/ 1 · tools/ungjup 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/960"
+    },
+    {
+      "number": 958,
+      "title": "insights: 유튜브 채널 '머니코믹스' 카드 추가",
+      "agent": "Moneycomics-insight",
+      "branch": "ai/moneycomics-insight",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T22:21:59Z",
+      "mergedAtKST": "2026-12-13 07:21",
+      "createdAt": "2026-12-12T22:21:47Z",
+      "createdAtKST": "2026-12-13 07:21",
+      "area": "4파일 · assets/ 2 · data/ 1 · tools/ungjup 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/958"
+    },
+    {
+      "number": 957,
+      "title": "chore(agent): Pickle 12-13 전 영역 최신화 기록",
+      "agent": "Pickle",
+      "branch": "ai/pickle/daily-2026-12-13",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T21:30:53Z",
+      "mergedAtKST": "2026-12-13 06:30",
+      "createdAt": "2026-12-12T21:08:18Z",
+      "createdAtKST": "2026-12-13 06:08",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/957"
+    },
+    {
+      "number": 956,
+      "title": "data(hotels): 롯데리조트 럭키 뉴 이어 패키지 (12-13 Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-12-13-pickle2",
+      "state": "MERGED",
+      "mergedAt": "2026-12-12T21:28:15Z",
+      "mergedAtKST": "2026-12-13 06:28",
+      "createdAt": "2026-12-12T21:07:29Z",
+      "createdAtKST": "2026-12-13 06:07",
+      "area": "2파일 · data/inbox/hotel-events 2",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/956"
+    },
     {
       "number": 955,
       "title": "docs(cards): 12일차 검수 기록 — NH A형 '실적 무관' 표시 남은 이유 명시",
@@ -2250,132 +2530,6 @@
       "area": "6파일 · assets/ 3 · 루트 3",
       "files": 6,
       "url": "https://github.com/uio412-source/my-website/pull/928"
-    },
-    {
-      "number": 927,
-      "title": "ui(savings): 상단 4탭(예금·적금·파킹·Earn), 기간 분리 제거 및 상품 상세 모달 추가",
-      "agent": "Gemini",
-      "branch": "ai/gemini/savings-redesign",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T11:52:56Z",
-      "mergedAtKST": "2026-12-12 20:52",
-      "createdAt": "2026-12-12T11:51:52Z",
-      "createdAtKST": "2026-12-12 20:51",
-      "area": "4파일 · savings/ 4",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/927"
-    },
-    {
-      "number": 926,
-      "title": "ui(stocks): 첫 화면 1페이지 차트, 좌측 인사이트 패널, 플로팅 유리 하단바 및 메뉴 정돈",
-      "agent": "Gemini",
-      "branch": "ai/gemini/stocks-redesign",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T11:35:04Z",
-      "mergedAtKST": "2026-12-12 20:35",
-      "createdAt": "2026-12-12T11:33:52Z",
-      "createdAtKST": "2026-12-12 20:33",
-      "area": "4파일 · assets/ 2 · 루트 2",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/926"
-    },
-    {
-      "number": 925,
-      "title": "ui: Mr. 사이트 메뉴 한 줄 설명 복원 및 카드 계산기 메뉴 숨김",
-      "agent": "Gemini",
-      "branch": "ai/gemini/site-menu-desc",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T11:18:26Z",
-      "mergedAtKST": "2026-12-12 20:18",
-      "createdAt": "2026-12-12T11:17:43Z",
-      "createdAtKST": "2026-12-12 20:17",
-      "area": "4파일 · assets/ 2 · paymorevent/ 2",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/925"
-    },
-    {
-      "number": 923,
-      "title": "ci: AI 작업 PR 자동 머지 워크플로우 추가",
-      "agent": "Gemini",
-      "branch": "ai/gemini/add-automerge",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T10:54:47Z",
-      "mergedAtKST": "2026-12-12 19:54",
-      "createdAt": "2026-12-12T10:53:09Z",
-      "createdAtKST": "2026-12-12 19:53",
-      "area": "1파일 · .github/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/923"
-    },
-    {
-      "number": 922,
-      "title": "카드 상세의 실적 인정·혜택 적용을 ✓·✕ 표로 복원",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/cards-payment-table-1212",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T10:07:08Z",
-      "mergedAtKST": "2026-12-12 19:07",
-      "createdAt": "2026-12-12T10:06:51Z",
-      "createdAtKST": "2026-12-12 19:06",
-      "area": "6파일 · data/ 2 · paymorevent/ 2 · docs/ 1 외 1곳",
-      "files": 6,
-      "url": "https://github.com/uio412-source/my-website/pull/922"
-    },
-    {
-      "number": 921,
-      "title": "Savings 목록을 다섯 항목으로 간소화",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/savings-compact-1212",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T09:47:01Z",
-      "mergedAtKST": "2026-12-12 18:47",
-      "createdAt": "2026-12-12T09:46:43Z",
-      "createdAtKST": "2026-12-12 18:46",
-      "area": "11파일 · savings/ 5 · data/ 2 · tools/savings 2 외 2곳",
-      "files": 11,
-      "url": "https://github.com/uio412-source/my-website/pull/921"
-    },
-    {
-      "number": 920,
-      "title": "Mr. Savings 금리 비교 추가 및 하단 사이트맵 간소화",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/mr-savings-1212",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T09:43:30Z",
-      "mergedAtKST": "2026-12-12 18:43",
-      "createdAt": "2026-12-12T09:39:58Z",
-      "createdAtKST": "2026-12-12 18:39",
-      "area": "26파일 · assets/ 11 · savings/ 6 · data/ 2 외 4곳",
-      "files": 26,
-      "url": "https://github.com/uio412-source/my-website/pull/920"
-    },
-    {
-      "number": 919,
-      "title": "Mr. 사이트 메뉴를 Cards → Stocks → Hotels → Travel 순으로 통일하고 설명 제거",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/mr-sites-menu-1212",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T09:24:10Z",
-      "mergedAtKST": "2026-12-12 18:24",
-      "createdAt": "2026-12-12T09:23:50Z",
-      "createdAtKST": "2026-12-12 18:23",
-      "area": "10파일 · paymorevent/ 3 · assets/ 2 · data/ 2 외 2곳",
-      "files": 10,
-      "url": "https://github.com/uio412-source/my-website/pull/919"
-    },
-    {
-      "number": 918,
-      "title": "Cards 내 혜택에 받을 혜택을 통합하고 큐레이션 탭 추가",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/cards-curation-1212",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T09:07:46Z",
-      "mergedAtKST": "2026-12-12 18:07",
-      "createdAt": "2026-12-12T09:07:29Z",
-      "createdAtKST": "2026-12-12 18:07",
-      "area": "32파일 · paymorevent/ 28 · data/ 2 · docs/ 1 외 1곳",
-      "files": 32,
-      "url": "https://github.com/uio412-source/my-website/pull/918"
     }
   ],
   "queue": {

@@ -15,7 +15,7 @@ export const SECTIONS = [
 ] as const;
 
 // 상단 메뉴·하단 탭바에서 뺀 섹션. 화면과 주소는 그대로 두고, 바닥글 '전체 메뉴'에서만 보여 줌
-export const NAV_HIDDEN = new Set<string>(['cashback', 'calc', 'ai-advisor']);
+export const NAV_HIDDEN = new Set<string>(['cashback', 'ai-advisor']);
 export const NAV_SECTIONS = SECTIONS.filter(section => !NAV_HIDDEN.has(section.id));
 
 type NavProps = {current?: string; onNav?: (id: string) => void};

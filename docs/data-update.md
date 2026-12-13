@@ -50,6 +50,7 @@
 
 | 영역 | 화면이 읽는 파일 | 고치는 길 | 근거(출처) | 검사 | 갱신 주기·자동화 | 자세한 규칙 |
 |---|---|---|---|---|---|---|
+| Cards & Pay · 결제 예정금액 | 빌드한 `card-list.json`, `paymorevent/data/events.json`, `travel/pay-events.json` | 계산 로직은 `paymorevent/lib/payment*.ts`, 원본은 각 수집 경로 | 카드 혜택·검증 요율·이벤트 조건 | 빌드 후 `node --test scripts/payment.test.mjs` | 배포 때 목록 생성 | 14장 |
 | Cards & Pay · 카드사 이벤트 | `paymorevent/data/events.json` | `data/inbox/card-events/` 새 파일 → 배포 때 `inbox.py merge` | 카드사 공식 이벤트 페이지(간편결제사 공식 페이지 예외) | `python3 tools/data/inbox.py validate` | 매일 수집(10장), 배포 하루 2번 | 3장 |
 | Cards · 카드 혜택·실적(상품설명서) | `paymorevent/data/card-terms.json`(배포 때 생성) | `data/inbox/card-terms/` 새 파일 | 카드사 상품설명서·상품 페이지(제3자 출처는 14장 조건으로만) | `inbox.py validate` + `picking_audit.py` 0건 유지 항목 | 매일 10종(10장) | 7장 |
 | Cards · 피킹률 계산 | `catalog-snapshot.json` → `verified-card-rules.json.gz` → `terms-rules.json.gz` → `terms-plans.json.gz` → `picking-review.json` | 코드·검수 PR(계산이 바뀌면 이 규칙서와 `AGENTS.md`를 같은 PR에) | 정리본 + 원문 근거를 `why`·`note`에 | `python3 tools/data/picking_audit.py --md docs/picking-audit.md`, `paymorevent` 테스트 | 수시 | 14장 |
@@ -737,6 +738,13 @@ cards: kb-09246 부터 · brandPrograms: lotte-visa-platinum 부터
 - 양식에 없는 항목 추가 (검사에서 실패합니다)
 
 ## 14. 피킹률·혜택 데이터 검수 (모든 에이전트)
+
+### 결제 예정금액 단건 비교 (2026-12-13)
+
+`#calc`는 카드 전체를 메모리에서 한 번 색인합니다. 업종은 목록의 혜택 분류를 사용하고 커피와 카페는 함께 비교합니다. 원문 요율·원당 적립·정액·구간표를 읽고 검증 요율과 배분 계획에서 일치하는 영역의 한도를 확인합니다. 전월실적 충족과 잔여 한도가 있는 한 건을 기본으로 하며 마일·항공마일 각 15원, 포인트 1원, 호텔 포인트 8원은 사용자가 바꿀 수 있습니다. 부가 서비스는 따로 표시합니다. 상품권·관리비·국세·지방세는 혜택 인정 판정을 확인합니다.
+
+카드별 최고 혜택 한 건에 기간·대상과 금액이 맞는 이벤트 한 건을 더합니다. 추첨·응모 등 추가 확인이 필요한 행사는 금액에서 뺍니다. 이번 결제 혜택률은 합산액을 결제액으로 나누고 연간 순이익은 검증된 월 시나리오 최대 혜택의 12배에서 최저 연회비를 뺍니다. 연회비 대비 효율은 이번 결제 혜택을 최저 연회비로 나눕니다. 월 조합과 피킹률 계산은 기존 기준을 유지합니다.
+
 
 카드 상세의 **최고 피킹률**은 `paymorevent/lib/catalog-model.ts`의 `pickingOptions()`가 계산합니다. 화면은 카드 DB 원본이 아니라 아래 순서로 덮은 값을 씁니다(뒤에 있는 것이 이깁니다).
 
