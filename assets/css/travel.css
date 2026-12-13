@@ -88,8 +88,8 @@
   stroke-width: 3px; stroke-linejoin: round; display: none; pointer-events: none;
 }
 .tv-svg.zoomed .tv-pin .lab { display: block; }
-.tv-pin.on .dot { fill: var(--chart-zone-strip); r: 7; }
-.tv-pin.on .lab { display: block; font-size: 12.5px; fill: var(--chart-zone-strip); }
+.tv-pin.on .dot { fill: var(--color-primary); r: 7; }
+.tv-pin.on .lab { display: block; font-size: 12.5px; fill: var(--color-primary); }
 .tv-pin:focus-visible .dot { stroke: var(--color-primary); stroke-width: 3; }
 @media (hover: hover) { .tv-pin:hover .dot { r: 6.5; } .tv-pin:hover .lab { display: block; } }
 .tv-chips { margin-bottom: 18px; }
