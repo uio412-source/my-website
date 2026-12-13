@@ -12,6 +12,7 @@ import '@/app/mc.css';
 import '@/app/mc-wallet.css';
 import '@/app/card-comparison.css';
 import '@/app/mc-glass.css';
+import '@/app/ai-advisor.css';
 
 // 첫 화면을 빨리 띄우려고 화면 코드와 큰 데이터(이벤트 2MB, 첫 카드 목록)는 따로 받습니다.
 // 머리글·바닥글과 공통 CSS만 먼저 오고, 나머지는 필요한 화면에서 동시에 내려받습니다.
@@ -93,14 +94,18 @@ function Home() {
 }
 const NO_EVENTS: Offer[] = [];
 
-// 큐레이션 링크는 카드·이벤트 데이터가 없어도 열리도록 목록과 분리한다.
+// 큐레이션·AI 카드 분석 링크는 카드·이벤트 데이터가 없어도 열리도록 목록과 분리한다.
 const Curation = lazy(() => import('./curation'));
+const AiAdvisor = lazy(() => import('./ai-advisor'));
 function watchHash(sync: () => void) {
   window.addEventListener('hashchange', sync);
   return () => window.removeEventListener('hashchange', sync);
 }
 function Landing() {
   const hash = useSyncExternalStore(watchHash, () => location.hash);
+  if (hash === '#ai-advisor' || hash.startsWith('#ai-advisor/')) {
+    return <Suspense fallback={<Status message="AI 카드 분석을 불러오고 있어요."/>}><AiAdvisor/></Suspense>;
+  }
   const slug = hash === '#curation' ? '' : hash.startsWith('#curation/') ? hash.slice('#curation/'.length) : null;
   if (slug === null) return <Home/>;
   return <Suspense fallback={<Status message="글을 불러오고 있어요."/>}><Curation slug={slug}/></Suspense>;
