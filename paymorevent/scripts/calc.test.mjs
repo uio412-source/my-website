@@ -56,4 +56,23 @@ for (const {name, tx, minTx} of cases) {
   pass++;
 }
 
-console.log(`\n${pass}/${cases.length} 케이스 통과`);
+// 6) 실적 제외 규칙: 상품권 결제는 실적에서 빠지고, "할인 금액 실적 제외" 카드는 혜택만큼 실적이 줄어든다.
+{
+  const card = {
+    id: 'test-post', issuer: '테스트', name: '개이득형 체크', annualFeeMin: 0,
+    minimumSpend: 300000, discountExcludedFromSpend: true,
+    spendExclusions: ['상품권 구매'],
+    benefits: [{category: '온라인쇼핑', rate: '10%', cap: '월 5만원'}],
+  };
+  const tx = [
+    {date: '2026-12-01', month: '2026-12', merchant: '쿠팡', amount: 320000, category: '온라인쇼핑', cancelled: false},
+    {date: '2026-12-02', month: '2026-12', merchant: '상품권몰', amount: 100000, category: '기타', cancelled: false},
+  ];
+  const {rows} = computeRanking([card], tx);
+  // 실적 = 320,000(상품권 10만 제외) - 혜택 32,000 = 288,000 < 300,000 → 혜택 0
+  assert.equal(rows.length, 0, '할인금액 실적제외 규칙이 적용되지 않음');
+  console.log('✓ 실적제외: 상품권 제외 + 할인금액 차감 → 기준 미달 시 0');
+  pass++;
+}
+
+console.log(`\n${pass}/${cases.length + 1} 케이스 통과`);
