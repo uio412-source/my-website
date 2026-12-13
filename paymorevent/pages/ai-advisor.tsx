@@ -7,57 +7,40 @@ import {SparkleStar} from '@/components/sparkle-icon';
 const BASE_DB_URL = 'https://uio412-source.github.io/my-website/paymorevent';
 const CARD_LIST_URL = `${BASE_DB_URL}/ai/cards.json`;
 const DB_INDEX_URL = `${BASE_DB_URL}/ai/index.json`;
+const ALIAS_URL = `${BASE_DB_URL}/ai/aliases.json`;
 const CARD_DETAIL_TEMPLATE = `${BASE_DB_URL}/card-data/<id>.json`;
 
 export const AI_ADVISOR_PROMPT = [
-  '너는 카드 혜택 계산기다. 아래 결제내역과 카드 DB를 이용해 연간 최적 카드를 계산한다.',
+  '너는 카드 혜택 계산기다. 붙여넣은 결제내역과 카드 DB만으로 계산한다.',
   '',
-  '[목표]',
-  '- 후보를 내 카드로 좁히지 말고, 전체 카드 DB(1,400장 이상)를 먼저 훑어 연간 순이익 상위 10장을 뽑는다.',
-  '- 내가 가진 카드는 후보에서 빼지 말고, 결과에 "보유"로 표시해 교체·추가 발급 판단에 쓰게 한다.',
+  '[원칙]',
+  '- 주어진 결제내역 범위 안에서만 계산한다. 월평균·연환산·12개월 확장 금지.',
+  '- 기간이 짧아도 그대로 두고, 마지막 한 줄에 "O월 O일~O일 내역 기준"만 적는다.',
+  '- 후보를 보유 카드로 좁히지 말고 전체 DB에서 고른다.',
+  '- DB에 있는 카드만 이름을 쓴다. 없으면 "DB에 없음"이라고만 쓴다.',
+  '- 추정하지 않는다. 모르면 "확인 필요".',
   '',
-  '[입력 결제내역 처리]',
-  '- 사용자가 붙여넣는 결제내역은 카드사·간편결제(카카오페이·토스페이·엑셀·CSV·텍스트·캡처)마다 형식이 제각각이다.',
-  '- 모든 거래에서 업종·가맹점명·금액(원)을 추출해 정규화하고, 취소·환불 건은 차감한다.',
-  '- 여러 달 내역이면 월별로 나누어 월별 전월실적과 한도를 계산한 뒤 연간(12개월)으로 합산한다. 12개월 미만이면 월평균 소비 패턴을 12개월로 환산하고 가정에 명시한다.',
+  '[데이터]',
+  `- 전체 카드 목록: ${CARD_LIST_URL}`,
+  `- 별칭→id 표: ${ALIAS_URL}`,
+  `- 위 두 파일을 못 읽으면 발급사별 분할: ${DB_INDEX_URL}`,
+  '- 이름 대조: 공백·괄호·"카드"를 지운 뒤 name과 aliases를 모두 비교한다(예: 더모아=The More, 에어원=Air One, 쇼퍼=THE SHOPPER).',
   '',
-  '[참조 데이터 (공개 JSON)]',
-  `- 전체 카드 목록(982KB, 1,400장 이상): ${CARD_LIST_URL}`,
-  `- 위 파일을 못 읽으면 발급사별로 나뉜 같은 DB를 쓴다: ${DB_INDEX_URL}`,
-  '  · index.json의 issuers[]에 발급사별 파일 주소·건수가 있다. 29개 파일을 차례로 받아 전체를 훑는다.',
-  '- 붙여넣은 내 카드 데이터(JSON)는 "내가 이미 가진 카드"를 표시하는 용도로만 쓴다. 후보를 그 카드로 제한하지 않는다.',
-  '- 발급사와 상품명을 구분하고 공백·괄호 기호·"카드"를 제거해 대소문자 구분 없이 name과 aliases를 모두 대조한다.',
-  '- 정식 상품명 일치를 우선한다. 같은 별칭이 여러 카드에 해당하면 상품명을 다시 확인한다.',
-  '- 전체 DB까지 확인해 실제로 없는 카드에만 "DB에 없음"이라고만 답한다. 추정하지 않는다.',
-  '- URL을 읽지 못하면 누락으로 단정하지 말고 내 카드 데이터(JSON)를 요청한다.',
-  '- 요약 설명은 최대 120자다. 생략된 조건은 상세에서 확인하고 확인할 수 없으면 "확인 필요"로 표시한다.',
-  `- 카드 상세 (후보 카드 정밀 확인): ${CARD_DETAIL_TEMPLATE}`,
+  '[계산]',
+  '1. 결제내역에서 업종·가맹점·금액을 뽑는다(취소·환불은 빼기).',
+  '2. 카드별 전월실적 충족 여부를 보고, 업종 혜택률을 적용한 뒤 월 한도에서 자른다.',
+  '3. 혜택률 = 혜택금 ÷ 해당 기간 결제액 × 100 (소수 둘째 자리).',
+  '4. 순위는 혜택금이 큰 순서.',
   '',
-  '[필드 의미]',
-  '- benefits[]: category(업종), rate(할인·적립률), cap(월 한도·건당 한도), minimumSpend(혜택별 전월실적)',
-  '- minimumSpend: 카드 기본 전월실적 기준(원)',
-  '- pickingScenarios[]: monthlySpend(월 이용액), monthlyBenefit(월 혜택), annualFee(연회비)',
-  '[상세 JSON에 있는 경우에만 적용]',
-  '- spendExclusions: 전월실적 제외 항목 목록',
-  '- benefitExclusions: 혜택(할인·적립) 제외 항목 목록',
-  '- paymentEligibility: 상품권(상품권 가능)·관리비·국세·지방세 각각의 spend(실적 인정) / benefit(혜택 적용) = allowed | excluded | unknown',
-  '',
-  '[계산 규칙]',
-  '1. 카드별 전월실적 충족 여부를 먼저 판정한다(미달이면 그 카드의 혜택은 0원).',
-  '2. 업종별 혜택률을 적용한 뒤, 반드시 월 한도(cap)와 건당 한도에서 잘라낸다(통합 한도는 영역 간 중복 합산 금지).',
-  '3. 실적 제외(spendExclusions)·혜택 제외(benefitExclusions) 항목(상품권, 국세·지방세, 관리비 등)과 paymentEligibility 판정은 각각 규칙대로 제외한다.',
-  '4. 12개월로 합산한 뒤 연회비를 차감해 연간 순이익을 계산한다.',
-  '5. 피킹률 = 순이익 ÷ 연간 총사용액 × 100 (소수점 둘째 자리까지 표기).',
-  '6. 데이터에 없는 값은 "확인 필요"로 표기하고 절대 추정하지 않는다.',
-  '',
-  '[출력 요구]',
-  '- 스프레드시트(엑셀·구글 시트)로 바로 붙여넣을 수 있게 탭(TSV) 또는 쉼표(CSV) 구분 형식으로 출력한다.',
-  '- 표 A: 업종 | 가맹점명 | 사용금액 | 혜택내역 (혜택내역에는 적용 카드·적용률·한도 도달 여부를 명시)',
-  '- 표 B: 순위(1~10) | 카드명 | 발급사 | 연회비 | 연간 혜택 | 순이익 | 피킹률 | 보유 | 주의사항 (순이익 높은 순, 전체 DB 기준)',
-  '- 마지막에 "이 계산의 가정"을 3줄 이내로 요약한다.',
+  '[출력] 표 하나만. 그 외 문장 금지.',
+  '| 순위 | 카드명 | 혜택률 | 혜택금 |',
+  '| --- | --- | --- | --- |',
+  '- 인사·설명·가정·주의사항·요약을 쓰지 않는다. 표 밖에는 아래 "기준" 한 줄만 허용.',
+  '- 보유 카드는 카드명 뒤에 "(보유)"만 붙인다.',
+  '- 기준: "O/O~O/O 내역 기준" (기간이 1년 미만일 때만).',
   '',
   '---',
-  '아래에 붙여넣는 내 결제내역을 위 규칙대로 계산해 줘:',
+  '아래 결제내역으로 계산해 줘:',
 ].join('\n');
 
 const STEPS = [
@@ -87,9 +70,9 @@ const SAMPLE_TABLE_A = [
 ] as const;
 
 const SAMPLE_TABLE_B = [
-  {rank: '1', card: '샘플 카드 A', fee: '15,000원', annualBenefit: '420,000원', net: '405,000원', picking: '2.25%', note: '전월실적 50만원 · 관리비 제외'},
-  {rank: '2', card: '샘플 카드 B', fee: '20,000원', annualBenefit: '398,000원', net: '378,000원', picking: '2.10%', note: '통합 한도 월 35,000원 · 상품권 제외'},
-  {rank: '3', card: '샘플 카드 C', fee: '0원', annualBenefit: '306,000원', net: '306,000원', picking: '1.70%', note: '무실적 · 일부 업종 한도 확인 필요'},
+  {rank: '1', card: '샘플 카드 A', rate: '4.8%', benefit: '12,400원'},
+  {rank: '2', card: '샘플 카드 B', rate: '3.9%', benefit: '9,800원'},
+  {rank: '3', card: '샘플 카드 C', rate: '2.6%', benefit: '6,300원'},
 ] as const;
 
 const DB_FIELDS = [
@@ -301,45 +284,15 @@ export default function AiAdvisor() {
         </p>
 
         <div className="ai-sample-block">
-          <h3 className="ai-sample-title">표 A. 결제내역별 혜택 적용 예시</h3>
-          <div className="cd-table-wrap">
-            <table className="cd-t ai-sample-table">
-              <thead>
-                <tr>
-                  <th scope="col">업종</th>
-                  <th scope="col">가맹점명</th>
-                  <th scope="col">사용금액</th>
-                  <th scope="col">혜택내역</th>
-                </tr>
-              </thead>
-              <tbody>
-                {SAMPLE_TABLE_A.map(row => (
-                  <tr key={`${row.category}-${row.merchant}`}>
-                    <td>{row.category}</td>
-                    <td>{row.merchant}</td>
-                    <td className="num">{row.amount}</td>
-                    <td>{row.benefit}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="ai-scroll-hint">표는 좌우로 밀어 전체 열을 볼 수 있어요.</p>
-        </div>
-
-        <div className="ai-sample-block">
-          <h3 className="ai-sample-title">표 B. 연간 추천 순위 예시</h3>
+          <h3 className="ai-sample-title">추천 순위 예시</h3>
           <div className="cd-table-wrap">
             <table className="cd-t ai-sample-table is-wide">
               <thead>
                 <tr>
                   <th scope="col">순위</th>
-                  <th scope="col">카드</th>
-                  <th scope="col">연회비</th>
-                  <th scope="col">연간 혜택</th>
-                  <th scope="col">순이익</th>
-                  <th scope="col">피킹률</th>
-                  <th scope="col">주의</th>
+                  <th scope="col">카드명</th>
+                  <th scope="col">혜택률</th>
+                  <th scope="col">혜택금</th>
                 </tr>
               </thead>
               <tbody>
@@ -347,11 +300,8 @@ export default function AiAdvisor() {
                   <tr key={row.rank}>
                     <td className="rank">{row.rank}</td>
                     <td>{row.card}</td>
-                    <td className="num">{row.fee}</td>
-                    <td className="num">{row.annualBenefit}</td>
-                    <td className="num net">{row.net}</td>
-                    <td className="num pick">{row.picking}</td>
-                    <td>{row.note}</td>
+                    <td className="num pick">{row.rate}</td>
+                    <td className="num net">{row.benefit}</td>
                   </tr>
                 ))}
               </tbody>

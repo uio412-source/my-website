@@ -10,12 +10,26 @@ SITE = Path(__file__).resolve().parents[2] / "paymorevent"
 OUT = SITE / "public/ai"
 
 
+EXTRA_ALIASES = {
+    "shinhan-201905230001": ["에어원", "air one", "스카이패스", "skypass"],
+    "woori-103187": ["올 우리카드", "all 우리카드", "인피니트", "infinite"],
+}
+
+
+def norm(text: str) -> str:
+    return re.sub(r"[^0-9a-z가-힣]", "", (text or "").lower())
+
+
 def compact(card):
     result = {key: card.get(key) for key in (
         "id", "issuer", "name", "annualFeeMin", "annualFeeText",
         "minimumSpend", "type", "brands", "benefitKinds",
     )}
-    result["aliases"] = card.get("searchAliases") or []
+    aliases = list(card.get("searchAliases") or [])
+    for extra in EXTRA_ALIASES.get(card.get("id"), []):
+        if extra not in aliases:
+            aliases.append(extra)
+    result["aliases"] = aliases
     benefits = card.get("benefits") or []
     result["categories"] = list(dict.fromkeys(b["category"] for b in benefits if b.get("category")))
     result["benefits"] = []
@@ -68,6 +82,25 @@ def main():
                                    ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         issuers.append({"issuer": issuer, "slug": slug, "count": len(rows),
                         "url": f"ai/by-issuer/{slug}.json", "kb": round(path.stat().st_size / 1000, 1)})
+
+    # 상품명은 항상 우선한다(별칭 충돌과 무관).
+    name_sets = {}
+    for card in cards:
+        k = norm(card.get("name"))
+        if k:
+            name_sets.setdefault(k, set()).add(card["id"])
+    alias_map = {k: next(iter(v)) for k, v in name_sets.items() if len(v) == 1}
+    # 별칭은 상품명과 겹치지 않고, 한 카드에만 걸릴 때만 넣는다.
+    alias_sets = {}
+    for card in cards:
+        for alias in card.get("aliases") or []:
+            k = norm(alias)
+            if k and k not in alias_map:
+                alias_sets.setdefault(k, set()).add(card["id"])
+    alias_map.update({k: next(iter(v)) for k, v in alias_sets.items() if len(v) == 1})
+    (OUT / "aliases.json").write_text(
+        json.dumps({"built": built, "count": len(alias_map), "map": alias_map}, ensure_ascii=False, separators=(",", ":")),
+        encoding="utf-8")
 
     for name, data in (
         ("cards", {"cards": cards}),
