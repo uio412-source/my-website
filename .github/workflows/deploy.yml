@@ -97,6 +97,9 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: paymorevent/package-lock.json
+      - name: AI 카드 분석용 JSON 생성
+        continue-on-error: true
+        run: python tools/ai/cards_compact.py
       - name: 페이모먼트 정적 사이트 빌드
         working-directory: paymorevent
         run: |

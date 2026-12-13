@@ -1,9 +1,15 @@
 {
   "agent": "ChatGPT",
   "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-  "updatedAt": "2026-12-13T09:32:28+09:00",
+  "updatedAt": "2026-12-13T09:58:05+09:00",
   "lock": null,
   "runs": [
+    {
+      "at": "2026-12-13T09:58:05+09:00",
+      "kind": "cards-ui",
+      "summary": "AI 카드 분석용 cards.json 1,579장 982,166바이트와 설명 보조 파일 생성. 카드 12장 선택·개별/통합 복사 추가. THE SHOPPER 별칭 중복으로 정식 이름 우선 정렬 적용. 빌드 성공, 4장 통합 복사 6,032자, 360·390·1440 양 테마 넘침·콘솔 오류 0. 원본 변경 없음. picking_audit.py A1 6건·A2 0건·A3 49건. 배포 후 두 JSON의 동시 갱신 확인 필요.",
+      "queueKeys": []
+    },
     {
       "at": "2026-12-13T09:32:28+09:00",
       "kind": "cards-ui",
@@ -57,14 +63,18 @@
       "kind": "card-terms",
       "pr": 99,
       "summary": "BC 바로 모두의카드(bc-103112) 전월실적 제외 정정 1종 — 아파트 관리비 추가",
-      "queueKeys": ["bc-103112"]
+      "queueKeys": [
+        "bc-103112"
+      ]
     },
     {
       "at": "2026-11-25T14:06:00+09:00",
       "kind": "card-terms",
       "pr": 97,
       "summary": "BC 바로 모두의카드 1종 · 혜택 6줄 — 2026-10-28 약관 개정으로 K-패스→모두의카드 명칭 변경 확인(카드 ID 유지)",
-      "queueKeys": ["bc-103112"]
+      "queueKeys": [
+        "bc-103112"
+      ]
     }
   ],
   "skipped": []
