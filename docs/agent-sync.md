@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-13 16:13 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-13 16:23 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,10 @@ _자동 생성 2026-12-13 16:13 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1000](https://github.com/uio412-source/my-website/pull/1000) | Exclusions | 실적 제외 규칙·전수검사·내 혜택 안내 | 2026-12-13 16:21 | 20파일 · paymorevent/ 18 · tools/ai 2 | 머지 |
+| [#999](https://github.com/uio412-source/my-website/pull/999) | First-cards | 첫 화면 Mr.Cards 고정 | 2026-12-13 16:18 | 1파일 · 루트 1 | 머지 |
+| [#998](https://github.com/uio412-source/my-website/pull/998) | Travel0 | 여행 0단계·환율·결제수단 카드 | 2026-12-13 16:16 | 6파일 · assets/ 2 · travel/ 2 · .github/ 1 외 1곳 | 머지 |
+| [#997](https://github.com/uio412-source/my-website/pull/997) | ChatGPT | Stocks 기존 분배금·자동매매 주소에서 마켓뷰로 이동 | 2026-12-13 16:14 | 7파일 · 루트 4 · data/ 2 · docs/ 1 | 머지 |
 | [#996](https://github.com/uio412-source/my-website/pull/996) | Layers | 해외이벤트 레이어·리스트 보기 | 2026-12-13 16:08 | 3파일 · assets/ 2 · travel/ 1 | 머지 |
 | [#995](https://github.com/uio412-source/my-website/pull/995) | Hide | 계산기 운영 숨김 | 2026-12-13 16:01 | 3파일 · paymorevent/ 3 | 머지 |
 | [#994](https://github.com/uio412-source/my-website/pull/994) | Std | 계산 표준화 + 사진 입력 | 2026-12-13 15:31 | 9파일 · paymorevent/ 8 · .github/ 1 | 머지 |
@@ -58,10 +62,6 @@ _자동 생성 2026-12-13 16:13 KST · `python tools/data/agent_sync.py` · 기�
 | [#978](https://github.com/uio412-source/my-website/pull/978) | Calc-entry3 | 계산기 진입: 상세 라우트에서도 AI 계산으로(라우터 처리) | 2026-12-13 10:27 | 1파일 · paymorevent/ 1 | 머지 |
 | [#977](https://github.com/uio412-source/my-website/pull/977) | Calc-entry2 | 계산기 진입: 상세 페이지에서도 AI 계산으로 | 2026-12-13 10:21 | 1파일 · paymorevent/ 1 | 머지 |
 | [#976](https://github.com/uio412-source/my-website/pull/976) | Calc-entry | 계산기 진입 안정화: #calc 정규화 + 청크 실패 자동복구 | 2026-12-13 10:17 | 1파일 · paymorevent/ 1 | 머지 |
-| [#975](https://github.com/uio412-source/my-website/pull/975) | Qa-fix | QA: 호텔·여행 핀 색 통일 | 2026-12-13 10:10 | 2파일 · assets/ 2 | 머지 |
-| [#974](https://github.com/uio412-source/my-website/pull/974) | Calc-layout | 계산기 레이아웃 수정: 입력 좌/결과 우 | 2026-12-13 10:00 | 1파일 · paymorevent/ 1 | 머지 |
-| [#973](https://github.com/uio412-source/my-website/pull/973) | Compact-db | 내 AI로 계산: 컴팩트 DB·카드 선택기·기존 계산기 대체 | 2026-12-13 09:59 | 12파일 · paymorevent/ 7 · data/ 2 · .github/ 1 외 … | 머지 |
-| [#972](https://github.com/uio412-source/my-website/pull/972) | Cleanup | 계산기 정리: 플로팅 아이콘·월 조합 제거 | 2026-12-13 09:52 | 2파일 · paymorevent/ 2 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -103,9 +103,9 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
-| ChatGPT | `data/agent-notes/chatgpt.json` | #969 카드 계산기: 결제 예정금액 최고의 조합 | 2026-12-13 09:46 | 0건 |
+| ChatGPT | `data/agent-notes/chatgpt.json` | #997 Stocks 기존 분배금·자동매매 주소에서 마켓뷰로 이동 | 2026-12-13 16:14 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 38건 |
-| Pickle | `data/agent-notes/pickle.json` | #957 chore(agent): Pickle 12-13 전 영역 최… | 2026-12-13 06:30 | 222건 |
+| Pickle | `data/agent-notes/pickle.json` | - | - | 222건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 | Ai-advisor | **없음 — 만들어 주세요** | #968 Cards & Pay: AI 카드 분석 페이지 + 플로팅 메뉴 | 2026-12-13 09:45 | 0건 |
 | Calc-entry | **없음 — 만들어 주세요** | #976 계산기 진입 안정화: #calc 정규화 + 청크 실패 자동복구 | 2026-12-13 10:17 | 0건 |
@@ -119,6 +119,8 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | En | **없음 — 만들어 주세요** | #989 AI 계산: 영문 프롬프트·출력 고정·조합 모드·UI | 2026-12-13 14:54 | 0건 |
 | En2 | **없음 — 만들어 주세요** | #991 AI 계산 개편: 엔진·다이제스트·조합 모드 | 2026-12-13 15:03 | 0건 |
 | Engine2 | **없음 — 만들어 주세요** | #992 계산 엔진 보정(한도·전용업종 가드) | 2026-12-13 15:06 | 0건 |
+| Exclusions | **없음 — 만들어 주세요** | #1000 실적 제외 규칙·전수검사·내 혜택 안내 | 2026-12-13 16:21 | 0건 |
+| First-cards | **없음 — 만들어 주세요** | #999 첫 화면 Mr.Cards 고정 | 2026-12-13 16:18 | 0건 |
 | Full-db | **없음 — 만들어 주세요** | #981 AI 계산: 전체 DB에서 상위 10장 + 발급사별 분할 | 2026-12-13 12:59 | 0건 |
 | Gold-covered | **없음 — 만들어 주세요** | #961 insights: 골드(GLD vs GLDI) 비교 + 지수… | 2026-12-13 08:12 | 0건 |
 | Hide | **없음 — 만들어 주세요** | #995 계산기 운영 숨김 | 2026-12-13 16:01 | 0건 |
@@ -126,7 +128,6 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | Layout-fixes | **없음 — 만들어 주세요** | #963 레이아웃 수정 + 장학 Earn 자동화(최대 APR·한도) | 2026-12-13 08:41 | 0건 |
 | Leftovers | **없음 — 만들어 주세요** | #970 정리: 라운지 내카드 키(mrcards.mine) 우선, 큐… | 2026-12-13 09:46 | 0건 |
 | Light-cards | **없음 — 만들어 주세요** | #962 라이트 기본 · 카드 페이지 첫화면 · 상세페이지 개선 | 2026-12-13 08:18 | 0건 |
-| Moneycomics-insight | **없음 — 만들어 주세요** | #958 insights: 유튜브 채널 '머니코믹스' 카드 추가 | 2026-12-13 07:21 | 0건 |
 | Monthly | **없음 — 만들어 주세요** | #988 AI 계산: 월별 분할 규칙 | 2026-12-13 14:48 | 0건 |
 | Nav-fix | **없음 — 만들어 주세요** | #979 계산기 메뉴 클릭 빈 화면 수정 | 2026-12-13 12:13 | 0건 |
 | Pay-brand | **없음 — 만들어 주세요** | #971 해외이벤트: 페이사·국제 브랜드사 추가 | 2026-12-13 09:50 | 0건 |
@@ -142,8 +143,8 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | Ticker-names | **없음 — 만들어 주세요** | #966 마켓뷰 표시명 한글화 + 자막 티커 조정 | 2026-12-13 08:51 | 0건 |
 | Travel-events | **없음 — 만들어 주세요** | #965 여행: 해외이벤트 페이지 | 2026-12-13 08:48 | 0건 |
 | Travel-flow | **없음 — 만들어 주세요** | #967 여행 준비 6단계 플로우 (유리 UI) | 2026-12-13 08:55 | 0건 |
+| Travel0 | **없음 — 만들어 주세요** | #998 여행 0단계·환율·결제수단 카드 | 2026-12-13 16:16 | 0건 |
 | Wepoll-insight | **없음 — 만들어 주세요** | - | - | 0건 |
-| Wepoll-insight2 | **없음 — 만들어 주세요** | #960 insights: 위폴 WePoll 채널 교체 | 2026-12-13 07:46 | 0건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
