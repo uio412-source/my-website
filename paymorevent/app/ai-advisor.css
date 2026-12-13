@@ -523,7 +523,7 @@ code.ai-db-url {
 .ai-page .ai-prompt-code { max-height: 220px; }
 
 /* --- 간단 모드: 한 화면에 '복사 → 붙여넣기'만 --- */
-.ai-action { margin-top: 26px; padding: 24px 22px; border-radius: 22px;
+.ai-action { margin-top: 26px; padding: 22px 20px; border-radius: 22px;
   background: var(--color-card, #fff); border: 1px solid color-mix(in srgb, var(--color-text) 9%, transparent);
   box-shadow: 0 10px 30px color-mix(in srgb, #0b1220 10%, transparent); }
 .ai-action-title { margin: 0 0 14px; font-size: 1.15rem; letter-spacing: -.01em; }
@@ -537,11 +537,12 @@ code.ai-db-url {
 .ai-cta-row .ai-copy-btn { min-height: 46px; padding: 0 18px; font-size: .95rem; font-weight: 700; }
 .ai-copy-ghost { background: transparent; border: 1px solid color-mix(in srgb, var(--color-text, #11151c) 22%, transparent); color: var(--color-text, #11151c); }
 .ai-copy-ghost:hover { background: color-mix(in srgb, var(--color-text) 6%, transparent); }
-.ai-fold { margin-top: 16px; border-top: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); padding-top: 12px; }
+.ai-fold { margin-top: 8px; border-top: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); padding-top: 8px; }
 .ai-fold > summary { cursor: pointer; font-size: .9rem; font-weight: 700; color: var(--color-text);
   display: flex; align-items: center; gap: 8px; list-style: none; min-height: 44px; }
 .ai-fold > summary::-webkit-details-marker { display: none; }
 .ai-fold > summary::after { content: '+'; margin-left: auto; font-weight: 800; opacity: .55; }
 .ai-fold[open] > summary::after { content: '–'; }
-.ai-fold-body { padding-top: 6px; }
+.ai-fold-body { padding-top: 4px; }
+.ai-action .ai-sec-sub { margin: 10px 0 2px; color: color-mix(in srgb, var(--color-text, #11151c) 62%, transparent); font-size: .86rem; }
 .ai-fold-sec { margin-top: 22px; }
