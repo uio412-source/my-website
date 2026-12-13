@@ -72,13 +72,18 @@ function rateOf(benefit) {
 
 function capOf(benefit) {
   const text = String(benefit.cap || '');
-  const monthly = text.match(/월\s*(?:최대|통합)?\s*([\d,]+)\s*원/) || text.match(/([\d,]+)\s*원\s*(?:까지|한도)/);
+  const man = text.match(/월\s*(?:최대|통합)?\s*([\d.]+)\s*만\s*원/);
+  const won = text.match(/월\s*(?:최대|통합)?\s*([\d,]+)\s*원/) || text.match(/([\d,]+)\s*원\s*(?:까지|한도)/);
   const perDay = text.match(/1일\s*(\d+)\s*회/);
   return {
-    monthly: monthly ? parseInt(monthly[1].replace(/,/g, ''), 10) : null,
+    monthly: man ? Math.round(parseFloat(man[1]) * 10000) : won ? parseInt(won[1].replace(/,/g, ''), 10) : null,
     perDay: perDay ? parseInt(perDay[1], 10) : null,
   };
 }
+
+// 특정 업종 전용 혜택(반려동물·주유 등)이 다른 업종에 적용되지 않게 막는다.
+const NARROW = /반려|펫|주유|충전|약국|병원|의료|항공|면세|골프|스키|학원|보험|렌터카|호텔|숙박|영화|도서|키즈|유아|통신/;
+function narrowOk(text) { return NARROW.test(text); }
 
 const CAT_ALIAS = {
   '커피': ['커피', '카페'],
@@ -126,6 +131,11 @@ export function computeRanking(cards, transactions, { top = 10, ownedIds = new S
         // 같은 결제에 여러 혜택이 걸리면 가장 높은 율 하나만 쓴다(중복 적용 금지).
         const b = (card.benefits || [])
           .filter((x) => matchesCategory(x, t.category) && rateOf(x) > 0)
+          .filter((x) => {
+            const narrow = `${x.title || ''} ${x.detail || ''}`;
+            if (!narrowOk(narrow)) return true;
+            return narrowOk(`${t.merchant} ${t.category}`) || (narrow.match(NARROW) || [''])[0] === `${t.category}`;
+          })
           .sort((a, b2) => rateOf(b2) - rateOf(a))[0];
         if (!b) continue;
         const key = `${b.category}|${b.rate}`;
