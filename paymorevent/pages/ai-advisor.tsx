@@ -222,11 +222,11 @@ export default function AiAdvisor() {
     }, 2600);
   }
 
-  function copyButton(label: string, text: string) {
-    return <button type="button" disabled={!text} className="mc-btn primary ai-copy-btn"
+  function copyButton(label: string, text: string, display?: string, ghost = false) {
+    return <button type="button" disabled={!text} className={`mc-btn ai-copy-btn${ghost ? ' ai-copy-ghost' : ' primary'}`}
       aria-label={label} onClick={() => handleCopy(label, text)}>
       {copied === label ? <CheckIcon aria-hidden="true" /> : <Copy aria-hidden="true" />}
-      {copied === label ? '복사됨' : label === '둘 다 복사' ? label : '복사'}
+      {copied === label ? '복사됨' : display || '복사'}
     </button>;
   }
 
@@ -242,62 +242,55 @@ export default function AiAdvisor() {
         </p>
       </section>
 
-      <section className="ai-sec" aria-labelledby="ai-steps-title">
-        <div className="ai-sec-head">
-          <h2 id="ai-steps-title">3단계 사용 방법</h2>
-        </div>
-        <ol className="ai-steps">
-          {STEPS.map(step => (
-            <li key={step.num} className="ai-step">
-              <span className="ai-step-num" aria-hidden="true">{step.num}</span>
-              <h3>{step.title}</h3>
-              <p>{step.desc}</p>
-            </li>
-          ))}
+      <section className="ai-sec ai-action" aria-labelledby="ai-act-title">
+        <h2 id="ai-act-title" className="ai-action-title">복사 → 붙여넣기, 끝</h2>
+        <ol className="ai-flow">
+          <li><b>①</b> 결제내역 준비</li>
+          <li><b>②</b> 프롬프트 복사</li>
+          <li><b>③</b> 내 AI에 붙여넣기</li>
         </ol>
-      </section>
+        <div className="ai-cta-row">
+          {copyButton('프롬프트 복사', AI_ADVISOR_PROMPT, '프롬프트 복사')}
+          {copyButton('내 카드까지 복사', snippet && `${AI_ADVISOR_PROMPT}\n---\n${snippet}`,
+            selected.length ? `내 카드 ${selected.length}장까지 복사` : '내 카드까지 복사', true)}
+        </div>
+        <p className="ai-sec-sub">카드번호·이름은 가리고 붙여넣으세요. 파일 업로드도 서버 저장도 없습니다.</p>
 
-      <section className="ai-sec" aria-labelledby="ai-select-title">
-        <div className="ai-sec-head">
-          <h2 id="ai-select-title">내 카드 선택</h2>
-          <span aria-live="polite">{selected.length} / 12장</span>
-        </div>
-        <p className="ai-sec-sub">AI가 카드 정보를 못 읽는다면 이 JSON을 함께 붙여넣으세요.</p>
-        <input className="ai-search" type="search" aria-label="카드 검색" placeholder="카드명·카드사·별칭 검색"
-          value={query} onFocus={startSearch} onChange={e => { setQuery(e.target.value); startSearch(); }} />
-        {status === 'loading' && <p role="status">카드 목록을 불러오는 중입니다.</p>}
-        {status === 'error' && <p role="alert">카드 목록을 불러오지 못했습니다. <button className="mc-btn" onClick={startSearch}>다시 시도</button></p>}
-        {status === 'ready' && words.length > 0 && (
-          matches.length ? <div className="ai-results">
-            {matches.map(card => {
-              const checked = selected.some(c => c.id === card.id);
-              return <label key={card.id}>
-                <input type="checkbox" checked={checked} disabled={!checked && selected.length >= 12}
-                  onChange={e => toggle(card, e.target.checked)} />
-                <span>{card.name} <small>{card.issuer}</small></span>
-              </label>;
-            })}
-          </div> : <p role="status">일치하는 카드가 없습니다. 다른 이름으로 검색해 보세요.</p>
-        )}
-        <div className="ai-chosen">
-          {selected.map(card => <button key={card.id} aria-label={`${card.name} 선택 해제`}
-            onClick={() => toggle(card, false)}>{card.name} ×</button>)}
-        </div>
-        <div className="ai-sec-head">
-          <strong>붙여넣기 전 카드번호·이름을 가려 주세요.</strong>
-          {copyButton('둘 다 복사', snippet && `${AI_ADVISOR_PROMPT}\n---\n${snippet}`)}
-        </div>
-        {[['프롬프트', AI_ADVISOR_PROMPT], ['내 카드 데이터(JSON)', snippet]].map(([title, content]) => (
-          <div key={title} className="ai-prompt-box">
-            <div className="ai-prompt-bar">
-              <h3 className="ai-prompt-meta"><FileText aria-hidden="true" />{title}</h3>
-              {copyButton(`${title} 복사`, content)}
+        <details className="ai-fold">
+          <summary>내 카드 표시 <span aria-live="polite">{selected.length} / 12</span></summary>
+          <div className="ai-fold-body">
+            <p className="ai-sec-sub">가진 카드를 넣으면 순위표에 "보유"로 표시됩니다. (선택)</p>
+            <input className="ai-search" type="search" aria-label="카드 검색" placeholder="카드명·카드사·별칭 검색"
+              value={query} onFocus={startSearch} onChange={e => { setQuery(e.target.value); startSearch(); }} />
+            {status === 'loading' && <p role="status">카드 목록을 불러오는 중입니다.</p>}
+            {status === 'error' && <p role="alert">카드 목록을 불러오지 못했습니다. <button className="mc-btn" onClick={startSearch}>다시 시도</button></p>}
+            {status === 'ready' && words.length > 0 && (
+              matches.length ? <div className="ai-results">
+                {matches.map(card => {
+                  const checked = selected.some(c => c.id === card.id);
+                  return <label key={card.id}>
+                    <input type="checkbox" checked={checked} disabled={!checked && selected.length >= 12}
+                      onChange={e => toggle(card, e.target.checked)} />
+                    <span>{card.name} <small>{card.issuer}</small></span>
+                  </label>;
+                })}
+              </div> : <p role="status">일치하는 카드가 없습니다. 다른 이름으로 검색해 보세요.</p>
+            )}
+            <div className="ai-chosen">
+              {selected.map(card => <button key={card.id} aria-label={`${card.name} 선택 해제`}
+                onClick={() => toggle(card, false)}>{card.name} ×</button>)}
             </div>
-            <pre className="ai-prompt-code"><code>{content || '카드를 선택하면 여기에 JSON이 표시됩니다.'}</code></pre>
           </div>
-        ))}
+        </details>
+
+        <details className="ai-fold">
+          <summary>프롬프트 미리보기</summary>
+          <pre className="ai-prompt-code"><code>{AI_ADVISOR_PROMPT}</code></pre>
+        </details>
       </section>
 
+      <details className="ai-fold ai-fold-sec">
+      <summary>결과 예시 보기</summary>
       <section className="ai-sec" aria-labelledby="ai-sample-title">
         <div className="ai-sec-head">
           <h2 id="ai-sample-title">결과 예시 표</h2>
@@ -368,18 +361,21 @@ export default function AiAdvisor() {
         </div>
       </section>
 
+      </details>
+
       <section className="ai-sec ai-privacy" aria-labelledby="ai-privacy-title">
         <div className="ai-privacy-head">
           <span className="ai-privacy-icon" aria-hidden="true"><Lock /></span>
           <h2 id="ai-privacy-title">프라이버시 모드 안내</h2>
         </div>
         <ul>
-          <li>결제내역 파일을 <strong>서버로 보내지 않습니다.</strong> 이 페이지에는 파일 업로드 기능도, 서버 저장도 없습니다.</li>
-          <li>모든 분석은 사용자가 직접 사용하는 AI(ChatGPT·Gemini·Claude 등) 안에서만 이루어집니다.</li>
-          <li>AI에 붙여넣기 전 카드번호·이름·주민번호 등 개인정보는 반드시 마스킹하세요 (예: <code>1234-****-****-5678</code>).</li>
+          <li>분석은 <strong>당신이 쓰는 AI 안에서만</strong> 일어납니다. 업로드·서버 저장 없음.</li>
+          <li>붙여넣기 전 카드번호·이름은 마스킹하세요 (예: <code>1234-****-****-5678</code>).</li>
         </ul>
       </section>
 
+      <details className="ai-fold ai-fold-sec">
+      <summary>제공 카드 DB 안내</summary>
       <section className="ai-sec" aria-labelledby="ai-db-title">
         <div className="ai-sec-head">
           <h2 id="ai-db-title">제공 카드 혜택 DB 안내</h2>
@@ -411,6 +407,7 @@ export default function AiAdvisor() {
           </dl>
         </div>
       </section>
+      </details>
     </main>
     <SiteFooter current="ai-advisor" />
     {toast && (

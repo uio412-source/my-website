@@ -521,3 +521,27 @@ code.ai-db-url {
 .ai-copy-btn:disabled { opacity: .5; cursor: default; }
 .ai-prompt-box + .ai-prompt-box { margin-top: 14px; }
 .ai-page .ai-prompt-code { max-height: 220px; }
+
+/* --- 간단 모드: 한 화면에 '복사 → 붙여넣기'만 --- */
+.ai-action { margin-top: 26px; padding: 24px 22px; border-radius: 22px;
+  background: var(--color-card, #fff); border: 1px solid color-mix(in srgb, var(--color-text) 9%, transparent);
+  box-shadow: 0 10px 30px color-mix(in srgb, #0b1220 10%, transparent); }
+.ai-action-title { margin: 0 0 14px; font-size: 1.15rem; letter-spacing: -.01em; }
+.ai-flow { display: flex; flex-wrap: wrap; gap: 8px 10px; margin: 0 0 16px; padding: 0; list-style: none; }
+.ai-flow li { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px 7px 8px; border-radius: 999px;
+  background: color-mix(in srgb, var(--color-primary, #2456e8) 12%, transparent); color: var(--color-text);
+  font-size: .88rem; font-weight: 700; }
+.ai-flow b { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--color-primary, #2456e8); color: #fff; font-size: .72rem; font-weight: 800; }
+.ai-cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ai-cta-row .ai-copy-btn { min-height: 46px; padding: 0 18px; font-size: .95rem; font-weight: 700; }
+.ai-copy-ghost { background: transparent; border: 1px solid color-mix(in srgb, var(--color-text, #11151c) 22%, transparent); color: var(--color-text, #11151c); }
+.ai-copy-ghost:hover { background: color-mix(in srgb, var(--color-text) 6%, transparent); }
+.ai-fold { margin-top: 16px; border-top: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent); padding-top: 12px; }
+.ai-fold > summary { cursor: pointer; font-size: .9rem; font-weight: 700; color: var(--color-text);
+  display: flex; align-items: center; gap: 8px; list-style: none; min-height: 44px; }
+.ai-fold > summary::-webkit-details-marker { display: none; }
+.ai-fold > summary::after { content: '+'; margin-left: auto; font-weight: 800; opacity: .55; }
+.ai-fold[open] > summary::after { content: '–'; }
+.ai-fold-body { padding-top: 6px; }
+.ai-fold-sec { margin-top: 22px; }
