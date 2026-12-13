@@ -25,11 +25,11 @@
       // 예전 '계산기'(#calc) 링크·즐겨찾기는 AI 계산 페이지로 보낸다. 라우트 진입 전에 처리해 어떤 경로에서도 동작한다.
       try {
         if (location.hash === '#calc' || location.hash === '#card-calc') {
-          history.replaceState(null, '', location.pathname + location.search + '#ai-advisor');
+          history.replaceState(null, '', location.pathname + location.search);
         }
         // 카드·이벤트 상세 경로에서 #ai-advisor로 들어오면 앱 루트로 옮긴다(상세 화면은 해시를 무시한다).
-        if (location.hash.indexOf('#ai-advisor') === 0 && /\/(cards|events)\//.test(location.pathname)) {
-          location.replace(location.pathname.replace(/\/(cards|events)\/.*$/, '/') + location.hash);
+        if (location.hash.indexOf('#ai-advisor') === 0 && /\/(cards|events)\//.test(location.pathname) && !/[?&]ai=/.test(location.search)) {
+          location.replace(location.pathname.replace(/\/(cards|events)\/.*$/, '/'));
         }
         // 배포로 청크 이름이 바뀐 뒤 옛 페이지가 남아 있으면 새로고침 1회로 복구한다.
         window.addEventListener('vite:preloadError', function () {
