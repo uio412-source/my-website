@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T16:13:30+09:00",
+  "generatedAt": "2026-12-13T16:23:46+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -7,15 +7,21 @@
     "ChatGPT": {
       "noteFile": "data/agent-notes/chatgpt.json",
       "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-      "updatedAt": "2026-12-13T16:13:26+09:00",
+      "updatedAt": "2026-12-13T16:23:43+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 969,
-        "title": "카드 계산기: 결제 예정금액 최고의 조합",
-        "mergedAt": "2026-12-13T00:46:01Z",
-        "mergedAtKST": "2026-12-13 09:46"
+        "number": 997,
+        "title": "Stocks 기존 분배금·자동매매 주소에서 마켓뷰로 이동",
+        "mergedAt": "2026-12-13T07:14:12Z",
+        "mergedAtKST": "2026-12-13 16:14"
       },
       "runs": [
+        {
+          "at": "2026-12-13T16:23:43+09:00",
+          "kind": "cards-ui",
+          "summary": "agy gemini-4-carbon-high로 케이뱅크 BUSINESS 현대카드 큐레이션 1편 및 표지 추가. 기존 3편 유지. 상품설명서 정리본과 양사 공지 대조, 빌드, 테스트 88개, 계산 회귀 3개, 화면 360·390·1160px에서 4편과 글·뒤로가기·새로고침 검증 통과.",
+          "queueKeys": []
+        },
         {
           "at": "2026-12-13T16:13:26+09:00",
           "kind": "stocks-ui",
@@ -931,12 +937,7 @@
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
       "updatedAt": "2026-12-13T06:25:00+09:00",
       "lock": null,
-      "lastMergedPR": {
-        "number": 957,
-        "title": "chore(agent): Pickle 12-13 전 영역 최신화 기록",
-        "mergedAt": "2026-12-12T21:30:53Z",
-        "mergedAtKST": "2026-12-13 06:30"
-      },
+      "lastMergedPR": null,
       "runs": [
         {
           "at": "2026-12-12T06:05:00+09:00",
@@ -1871,6 +1872,34 @@
       "runs": [],
       "openIssues": 0
     },
+    "Exclusions": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 1000,
+        "title": "실적 제외 규칙·전수검사·내 혜택 안내",
+        "mergedAt": "2026-12-13T07:21:09Z",
+        "mergedAtKST": "2026-12-13 16:21"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "First-cards": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 999,
+        "title": "첫 화면 Mr.Cards 고정",
+        "mergedAt": "2026-12-13T07:18:56Z",
+        "mergedAtKST": "2026-12-13 16:18"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
     "Full-db": {
       "noteFile": null,
       "role": "",
@@ -1965,20 +1994,6 @@
         "title": "라이트 기본 · 카드 페이지 첫화면 · 상세페이지 개선",
         "mergedAt": "2026-12-12T23:18:22Z",
         "mergedAtKST": "2026-12-13 08:18"
-      },
-      "runs": [],
-      "openIssues": 0
-    },
-    "Moneycomics-insight": {
-      "noteFile": null,
-      "role": "",
-      "updatedAt": null,
-      "lock": null,
-      "lastMergedPR": {
-        "number": 958,
-        "title": "insights: 유튜브 채널 '머니코믹스' 카드 추가",
-        "mergedAt": "2026-12-12T22:21:59Z",
-        "mergedAtKST": "2026-12-13 07:21"
       },
       "runs": [],
       "openIssues": 0
@@ -2188,26 +2203,26 @@
       "runs": [],
       "openIssues": 0
     },
+    "Travel0": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 998,
+        "title": "여행 0단계·환율·결제수단 카드",
+        "mergedAt": "2026-12-13T07:16:33Z",
+        "mergedAtKST": "2026-12-13 16:16"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
     "Wepoll-insight": {
       "noteFile": null,
       "role": "",
       "updatedAt": null,
       "lock": null,
       "lastMergedPR": null,
-      "runs": [],
-      "openIssues": 0
-    },
-    "Wepoll-insight2": {
-      "noteFile": null,
-      "role": "",
-      "updatedAt": null,
-      "lock": null,
-      "lastMergedPR": {
-        "number": 960,
-        "title": "insights: 위폴 WePoll 채널 교체",
-        "mergedAt": "2026-12-12T22:46:53Z",
-        "mergedAtKST": "2026-12-13 07:46"
-      },
       "runs": [],
       "openIssues": 0
     }
@@ -2225,7 +2240,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 248.7,
+      "ageHours": 248.9,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2342,6 +2357,62 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1000,
+      "title": "실적 제외 규칙·전수검사·내 혜택 안내",
+      "agent": "Exclusions",
+      "branch": "ai/exclusions",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T07:21:09Z",
+      "mergedAtKST": "2026-12-13 16:21",
+      "createdAt": "2026-12-13T07:21:05Z",
+      "createdAtKST": "2026-12-13 16:21",
+      "area": "20파일 · paymorevent/ 18 · tools/ai 2",
+      "files": 20,
+      "url": "https://github.com/uio412-source/my-website/pull/1000"
+    },
+    {
+      "number": 999,
+      "title": "첫 화면 Mr.Cards 고정",
+      "agent": "First-cards",
+      "branch": "ai/first-cards",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T07:18:56Z",
+      "mergedAtKST": "2026-12-13 16:18",
+      "createdAt": "2026-12-13T07:18:52Z",
+      "createdAtKST": "2026-12-13 16:18",
+      "area": "1파일 · 루트 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/999"
+    },
+    {
+      "number": 998,
+      "title": "여행 0단계·환율·결제수단 카드",
+      "agent": "Travel0",
+      "branch": "ai/travel0",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T07:16:33Z",
+      "mergedAtKST": "2026-12-13 16:16",
+      "createdAt": "2026-12-13T07:16:30Z",
+      "createdAtKST": "2026-12-13 16:16",
+      "area": "6파일 · assets/ 2 · travel/ 2 · .github/ 1 외 1곳",
+      "files": 6,
+      "url": "https://github.com/uio412-source/my-website/pull/998"
+    },
+    {
+      "number": 997,
+      "title": "Stocks 기존 분배금·자동매매 주소에서 마켓뷰로 이동",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/stocks-bookmarks-1213",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T07:14:12Z",
+      "mergedAtKST": "2026-12-13 16:14",
+      "createdAt": "2026-12-13T07:13:51Z",
+      "createdAtKST": "2026-12-13 16:13",
+      "area": "7파일 · 루트 4 · data/ 2 · docs/ 1",
+      "files": 7,
+      "url": "https://github.com/uio412-source/my-website/pull/997"
+    },
     {
       "number": 996,
       "title": "해외이벤트 레이어·리스트 보기",
@@ -2845,48 +2916,6 @@
       "area": "3파일 · assets/ 2 · tools/ungjup 1",
       "files": 3,
       "url": "https://github.com/uio412-source/my-website/pull/961"
-    },
-    {
-      "number": 960,
-      "title": "insights: 위폴 WePoll 채널 교체",
-      "agent": "Wepoll-insight2",
-      "branch": "ai/wepoll-insight2",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T22:46:53Z",
-      "mergedAtKST": "2026-12-13 07:46",
-      "createdAt": "2026-12-12T22:46:50Z",
-      "createdAtKST": "2026-12-13 07:46",
-      "area": "3파일 · assets/ 1 · data/ 1 · tools/ungjup 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/960"
-    },
-    {
-      "number": 958,
-      "title": "insights: 유튜브 채널 '머니코믹스' 카드 추가",
-      "agent": "Moneycomics-insight",
-      "branch": "ai/moneycomics-insight",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T22:21:59Z",
-      "mergedAtKST": "2026-12-13 07:21",
-      "createdAt": "2026-12-12T22:21:47Z",
-      "createdAtKST": "2026-12-13 07:21",
-      "area": "4파일 · assets/ 2 · data/ 1 · tools/ungjup 1",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/958"
-    },
-    {
-      "number": 957,
-      "title": "chore(agent): Pickle 12-13 전 영역 최신화 기록",
-      "agent": "Pickle",
-      "branch": "ai/pickle/daily-2026-12-13",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T21:30:53Z",
-      "mergedAtKST": "2026-12-13 06:30",
-      "createdAt": "2026-12-12T21:08:18Z",
-      "createdAtKST": "2026-12-13 06:08",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/957"
     }
   ],
   "queue": {
