@@ -10,6 +10,22 @@ SITE = Path(__file__).resolve().parents[2] / "paymorevent"
 OUT = SITE / "public/ai"
 
 
+# 실적에서 빠지는 결제(상품권·국세 등)와 "할인받은 금액 실적 제외" 카드.
+# 원문(catalog-snapshot)의 spendExclusions를 그대로 쓰고, 문구만 있는 카드는 여기서 보탠다.
+MANUAL_DISCOUNT_EXCLUDED = {
+    "post-660109442101",  # 우체국 개이득 체크(교통)
+    "post-660109442401",  # 우체국 개이득 체크(비교통)
+}
+EXCLUDE_KEYWORDS = {
+    "상품권": ["상품권"],
+    "국세": ["국세"],
+    "지방세": ["지방세"],
+    "관리비": ["관리비", "아파트"],
+    "현금서비스": ["현금서비스", "현금 서비스", "단기카드대출"],
+    "세금": ["세금"],
+}
+
+
 EXTRA_ALIASES = {
     "shinhan-201905230001": ["에어원", "air one", "스카이패스", "skypass"],
     "woori-103187": ["올 우리카드", "all 우리카드", "인피니트", "infinite"],
@@ -39,6 +55,16 @@ def compact(card):
         if row.get("detail"):
             benefit["detail"] = row["detail"][:120]
         result["benefits"].append(benefit)
+    # 실적·혜택 제외 규칙(엔진이 그대로 쓴다)
+    spend = list(card.get("spendExclusions") or [])
+    benefit_ex = list(card.get("benefitExclusions") or [])
+    if spend:
+        result["spendExclusions"] = spend[:12]
+    if benefit_ex:
+        result["benefitExclusions"] = benefit_ex[:12]
+    if card.get("id") in MANUAL_DISCOUNT_EXCLUDED:
+        result["discountExcludedFromSpend"] = True
+
     result["pickingScenarios"] = [
         {k: row.get(k) for k in ("label", "monthlySpend", "monthlyBenefit", "annualFee")}
         for row in card.get("pickingScenarios") or []

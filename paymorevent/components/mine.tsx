@@ -65,6 +65,7 @@ export function MineView({cards, events, eventsLoading, ready}: {cards: Card[]; 
       <button type="button" aria-pressed={view === 'claim'} onClick={() => setView('claim')}><Gift aria-hidden/>받을 혜택</button>
       <button type="button" aria-pressed={view === 'cards'} onClick={() => setView('cards')}><Ticket aria-hidden/>카드별 이벤트</button>
     </div>
+    <p className="my-privacy"><span aria-hidden="true">🔒</span> 님 폰에서만 저장되니 걱정 마세요 · 서버로 보내지 않아요</p>
     {!mine.length && <div className="my-intro">
       <div className="my-intro-art" aria-hidden="true"><span/><span/><span/></div>
       <p>내 카드를 등록하고<br/><b>{view === 'claim' ? '지금 받을 혜택을' : '카드별 이벤트를'}</b> 확인하세요</p>
@@ -74,7 +75,7 @@ export function MineView({cards, events, eventsLoading, ready}: {cards: Card[]; 
       ? <ClaimView mine={mine} matches={matches} eventsLoading={eventsLoading}/>
       : eventsLoading ? <Empty title="이벤트를 불러오고 있어요…"/>
       : groups.map(({c, list}) => <CardGroup key={c.id} card={c} list={list} open={open.includes(c.id)} onToggle={() => toggle(c.id)}/>))}
-    {mine.length > 0 && <p className="mc-note my-foot">등록한 카드는 이 브라우저에만 저장돼요.</p>}
+
   </>;
 }
 

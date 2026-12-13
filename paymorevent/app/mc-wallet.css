@@ -376,3 +376,8 @@ details.cm-group > .cm-h { cursor: pointer; }
   .pc > :not(section.cl-panel) { grid-column: 2; }
   .pc > .pc-count { margin-top: 0; }
 }
+
+/* 내 혜택: 저장 위치 안내 */
+.my-privacy { display: flex; align-items: center; gap: 6px; margin: 10px 0 2px; font-size: .84rem; font-weight: 600;
+  color: color-mix(in srgb, var(--color-text, #11151c) 62%, transparent); }
+.my-privacy span { font-size: .9rem; }

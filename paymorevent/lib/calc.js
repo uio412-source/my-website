@@ -121,6 +121,28 @@ function matchesCategory(benefit, category) {
   return allowed.some((a) => t.includes(a)) && !/모든|전\s*가맹점/.test(t);
 }
 
+const EXCLUDE_PATTERNS = {
+  '상품권': /상품권/,
+  '국세': /국세/,
+  '지방세': /지방세/,
+  '관리비': /관리비|아파트/,
+  '현금서비스': /현금서비스|현금\s*서비스|단기카드대출/,
+  '세금': /세금/,
+};
+
+// 카드의 제외 문구 목록 → 가맹점 매칭용 정규식
+function exclusionRx(list) {
+  if (!Array.isArray(list) || !list.length) return null;
+  const names = new Set();
+  for (const item of list) {
+    for (const [name, rx] of Object.entries(EXCLUDE_PATTERNS)) {
+      if (rx.test(String(item))) names.add(name);
+    }
+  }
+  if (!names.size) return null;
+  return new RegExp([...names].map((n) => EXCLUDE_PATTERNS[n].source).join('|'));
+}
+
 export function computeRanking(cards, transactions, { top = 10, ownedIds = new Set() } = {}) {
   const tx = transactions.filter((t) => !t.cancelled && t.amount > 0);
   const spend = tx.reduce((s, t) => s + t.amount, 0);
@@ -131,13 +153,18 @@ export function computeRanking(cards, transactions, { top = 10, ownedIds = new S
   for (const card of cards) {
     let total = 0;
     let ok = true;
+    const spendRx = exclusionRx(card.spendExclusions);
+    const benefitRx = exclusionRx(card.benefitExclusions);
     for (const month of months) {
-      const mtx = tx.filter((t) => t.month === month);
+      const all = tx.filter((t) => t.month === month);
+      // 실적 산정에서 빠지는 결제(상품권·국세·관리비 등)는 제외한다.
+      const mtx = spendRx ? all.filter((t) => !spendRx.test(t.merchant)) : all;
       const monthSpend = mtx.reduce((s, t) => s + t.amount, 0);
       if (card.minimumSpend && monthSpend < card.minimumSpend) continue; // 실적 미달 → 0
       const catTotals = new Map();
       const dayCount = new Map();
       for (const t of mtx) {
+        if (benefitRx && benefitRx.test(t.merchant)) continue; // 혜택 제외 항목
         // 같은 결제에 여러 혜택이 걸리면 가장 높은 율 하나만 쓴다(중복 적용 금지).
         const b = (card.benefits || [])
           .filter((x) => matchesCategory(x, t.category) && rateOf(x) > 0)
@@ -158,11 +185,18 @@ export function computeRanking(cards, transactions, { top = 10, ownedIds = new S
         }
         catTotals.set(key, (catTotals.get(key) || 0) + t.amount * rateOf(b));
       }
+      let monthBenefit = 0;
       for (const [key, value] of catTotals) {
         const b = (card.benefits || []).find((x) => `${x.category}|${x.rate}` === key);
         const cap = capOf(b || {});
-        total += cap.monthly ? Math.min(value, cap.monthly) : value;
+        monthBenefit += cap.monthly ? Math.min(value, cap.monthly) : value;
       }
+      // "할인받은 금액은 실적 제외" 카드: 받은 혜택만큼 실적이 줄어 다음 달 기준에 영향.
+      if (card.discountExcludedFromSpend && card.minimumSpend) {
+        const effective = monthSpend - monthBenefit;
+        if (effective < card.minimumSpend) continue;
+      }
+      total += monthBenefit;
     }
     if (total <= 0) ok = false;
     if (ok) results.push({
