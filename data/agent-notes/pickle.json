@@ -1,8 +1,13 @@
 {
   "agent": "Pickle",
   "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-  "updatedAt": "2026-12-14T04:50:00+09:00",
-  "lock": null,
+  "updatedAt": "2026-12-14T06:45:00+09:00",
+  "lock": {
+    "area": "hotels/events.json, data/inbox/hotel-events, paymorevent/data/verified-issuance-status.json",
+    "branch": "ai/pickle/refresh-2026-12-14",
+    "since": "2026-12-14T06:45:00+09:00",
+    "note": "12-14 전 영역 최신화 — IHG 2X 신규, 현대 NOL 단종 적용"
+  },
   "runs": [
     {
       "at": "2026-12-14T04:50:00+09:00",
