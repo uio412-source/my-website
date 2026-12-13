@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-13 16:23 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-14 03:16 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,9 @@ _자동 생성 2026-12-13 16:23 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1003](https://github.com/uio412-source/my-website/pull/1003) | Verify-ci | 배포마다 규칙 감사·검산 | 2026-12-13 16:32 | 1파일 · .github/ 1 | 머지 |
+| [#1002](https://github.com/uio412-source/my-website/pull/1002) | Rules-fill | 실적 규칙 채움·검산 도구 | 2026-12-13 16:29 | 14파일 · paymorevent/ 11 · tools/ai 3 | 머지 |
+| [#1001](https://github.com/uio412-source/my-website/pull/1001) | ChatGPT | 케이뱅크 BUSINESS 현대카드 큐레이션과 표지 추가 | 2026-12-13 16:24 | 5파일 · data/ 2 · paymorevent/ 2 · docs/ 1 | 머지 |
 | [#1000](https://github.com/uio412-source/my-website/pull/1000) | Exclusions | 실적 제외 규칙·전수검사·내 혜택 안내 | 2026-12-13 16:21 | 20파일 · paymorevent/ 18 · tools/ai 2 | 머지 |
 | [#999](https://github.com/uio412-source/my-website/pull/999) | First-cards | 첫 화면 Mr.Cards 고정 | 2026-12-13 16:18 | 1파일 · 루트 1 | 머지 |
 | [#998](https://github.com/uio412-source/my-website/pull/998) | Travel0 | 여행 0단계·환율·결제수단 카드 | 2026-12-13 16:16 | 6파일 · assets/ 2 · travel/ 2 · .github/ 1 외 1곳 | 머지 |
@@ -59,9 +62,6 @@ _자동 생성 2026-12-13 16:23 KST · `python tools/data/agent_sync.py` · 기�
 | [#981](https://github.com/uio412-source/my-website/pull/981) | Full-db | AI 계산: 전체 DB에서 상위 10장 + 발급사별 분할 | 2026-12-13 12:59 | 32파일 · paymorevent/ 31 · tools/ai 1 | 머지 |
 | [#980](https://github.com/uio412-source/my-website/pull/980) | Pay-collect | 페이사 해외결제 이벤트 실제 수집 | 2026-12-13 12:15 | 4파일 · .github/ 1 · assets/ 1 · tools/travel 1 외… | 머지 |
 | [#979](https://github.com/uio412-source/my-website/pull/979) | Nav-fix | 계산기 메뉴 클릭 빈 화면 수정 | 2026-12-13 12:13 | 2파일 · paymorevent/ 2 | 머지 |
-| [#978](https://github.com/uio412-source/my-website/pull/978) | Calc-entry3 | 계산기 진입: 상세 라우트에서도 AI 계산으로(라우터 처리) | 2026-12-13 10:27 | 1파일 · paymorevent/ 1 | 머지 |
-| [#977](https://github.com/uio412-source/my-website/pull/977) | Calc-entry2 | 계산기 진입: 상세 페이지에서도 AI 계산으로 | 2026-12-13 10:21 | 1파일 · paymorevent/ 1 | 머지 |
-| [#976](https://github.com/uio412-source/my-website/pull/976) | Calc-entry | 계산기 진입 안정화: #calc 정규화 + 청크 실패 자동복구 | 2026-12-13 10:17 | 1파일 · paymorevent/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 249시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 260시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -103,7 +103,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
-| ChatGPT | `data/agent-notes/chatgpt.json` | #997 Stocks 기존 분배금·자동매매 주소에서 마켓뷰로 이동 | 2026-12-13 16:14 | 0건 |
+| ChatGPT | `data/agent-notes/chatgpt.json` | #1001 케이뱅크 BUSINESS 현대카드 큐레이션과 표지 추가 | 2026-12-13 16:24 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 38건 |
 | Pickle | `data/agent-notes/pickle.json` | - | - | 222건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
@@ -122,18 +122,16 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | Exclusions | **없음 — 만들어 주세요** | #1000 실적 제외 규칙·전수검사·내 혜택 안내 | 2026-12-13 16:21 | 0건 |
 | First-cards | **없음 — 만들어 주세요** | #999 첫 화면 Mr.Cards 고정 | 2026-12-13 16:18 | 0건 |
 | Full-db | **없음 — 만들어 주세요** | #981 AI 계산: 전체 DB에서 상위 10장 + 발급사별 분할 | 2026-12-13 12:59 | 0건 |
-| Gold-covered | **없음 — 만들어 주세요** | #961 insights: 골드(GLD vs GLDI) 비교 + 지수… | 2026-12-13 08:12 | 0건 |
 | Hide | **없음 — 만들어 주세요** | #995 계산기 운영 숨김 | 2026-12-13 16:01 | 0건 |
 | Layers | **없음 — 만들어 주세요** | #996 해외이벤트 레이어·리스트 보기 | 2026-12-13 16:08 | 0건 |
-| Layout-fixes | **없음 — 만들어 주세요** | #963 레이아웃 수정 + 장학 Earn 자동화(최대 APR·한도) | 2026-12-13 08:41 | 0건 |
 | Leftovers | **없음 — 만들어 주세요** | #970 정리: 라운지 내카드 키(mrcards.mine) 우선, 큐… | 2026-12-13 09:46 | 0건 |
-| Light-cards | **없음 — 만들어 주세요** | #962 라이트 기본 · 카드 페이지 첫화면 · 상세페이지 개선 | 2026-12-13 08:18 | 0건 |
 | Monthly | **없음 — 만들어 주세요** | #988 AI 계산: 월별 분할 규칙 | 2026-12-13 14:48 | 0건 |
 | Nav-fix | **없음 — 만들어 주세요** | #979 계산기 메뉴 클릭 빈 화면 수정 | 2026-12-13 12:13 | 0건 |
 | Pay-brand | **없음 — 만들어 주세요** | #971 해외이벤트: 페이사·국제 브랜드사 추가 | 2026-12-13 09:50 | 0건 |
 | Pay-collect | **없음 — 만들어 주세요** | #980 페이사 해외결제 이벤트 실제 수집 | 2026-12-13 12:15 | 0건 |
 | Qa-fix | **없음 — 만들어 주세요** | #975 QA: 호텔·여행 핀 색 통일 | 2026-12-13 10:10 | 0건 |
 | Rules | **없음 — 만들어 주세요** | #987 AI 계산 규칙 보강(중복·한도·제외) | 2026-12-13 14:47 | 0건 |
+| Rules-fill | **없음 — 만들어 주세요** | #1002 실적 규칙 채움·검산 도구 | 2026-12-13 16:29 | 0건 |
 | Simple | **없음 — 만들어 주세요** | #982 AI 계산 페이지 단순화 | 2026-12-13 13:42 | 0건 |
 | Simple2 | **없음 — 만들어 주세요** | - | - | 0건 |
 | Simple3 | **없음 — 만들어 주세요** | #984 AI 계산 페이지 여백 정리 | 2026-12-13 13:52 | 0건 |
@@ -144,6 +142,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | Travel-events | **없음 — 만들어 주세요** | #965 여행: 해외이벤트 페이지 | 2026-12-13 08:48 | 0건 |
 | Travel-flow | **없음 — 만들어 주세요** | #967 여행 준비 6단계 플로우 (유리 UI) | 2026-12-13 08:55 | 0건 |
 | Travel0 | **없음 — 만들어 주세요** | #998 여행 0단계·환율·결제수단 카드 | 2026-12-13 16:16 | 0건 |
+| Verify-ci | **없음 — 만들어 주세요** | #1003 배포마다 규칙 감사·검산 | 2026-12-13 16:32 | 0건 |
 | Wepoll-insight | **없음 — 만들어 주세요** | - | - | 0건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)

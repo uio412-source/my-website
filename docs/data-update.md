@@ -841,6 +841,15 @@ cards: kb-09246 부터 · brandPrograms: lotte-visa-platinum 부터
 - 카드사 **통합 페이지**(삼성 `window.__NUXT__` 전 카드, KB 셸, BC 목록)의 업종·요율은 다른 카드 것이 섞입니다. 업종 누락(D) 판정은 카드 전용 PDF가 있을 때만 합니다.
 - 무료 API가 **429·빈 응답**(`finish_reason=length`인데 content 없음 = 추론 토큰 소진)이면 같은 요청을 반복하지 않고, 숫자 정규화 대조(금액·요율·한도)와 원문 발췌 확인으로 확정합니다. `max_tokens`를 늘려도 추론 모델은 더 느려지므로, 빠른 비추론 모델(`minimax-m3.1-flash`)을 먼저 씁니다.
 
+### 2026-12-14 13일차에서 정한 것 (원문 정적 경로·국민행복 A/B/C)
+
+- **롯데카드 상품설명서는 카드 코드로 바로 받습니다**: `https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/<vtCdKndC>.pdf` (`vtCdKndC`는 카드 DB `sourceUrl`의 `?vtCdKndC=P12345-A12345` 값). 상세 페이지를 열지 않고 `pymupdf`로 텍스트를 뽑습니다(카드당 5,000~38,000자). 신형 코드(`P15xxx`·`P16xxx`)는 404이므로 그때만 상세 페이지를 브라우저로 엽니다. 국민행복카드처럼 이미지 PDF(텍스트 1자)인 카드는 이 경로로 대조하지 않습니다.
+- **새마을금고(MG)는 정적 청크 맵에 카드 코드가 모두 있습니다**: `assets/js/PMWCARD060201-*.js` 안 `f = { PMW<PRDT_CD>: () => import("./PMW<PRDT_CD>Prdt-<hash>.js") }`. 코드를 모르면 이름으로 찾습니다(`더나은 체크카드` = **103043**). 혜택 표는 `PMW<코드>Prdt-*.js`의 `VxAccordion` HTML 안에 있고, `card_<코드>_v.js`는 이미지 파일입니다. 129개 코드가 들어 있어 MG 카드 16장은 브라우저 없이 전부 읽을 수 있습니다.
+- **`docDate`는 원문 준법심의필 날짜로 적습니다**: MG 16장 중 16장이 다른 날짜(수집일)로 적혀 있었습니다. 원문 문장은 `새마을금고중앙회 준법심의필 제26-081호 (2026.11.09)`처럼 나오므로 이 날짜를 씁니다.
+- **국민행복카드(One Card-Multi Service)는 발급사마다 A/B/C 표가 있습니다**: IBK(BC 발급)는 `bccard.com/app/card/CreditCardMain.do?gdsno=<번호>&mbkNo=003`·`CheckCardMain.do` 가 정적이라 A(for baby)·B(for children)·C(for green life) 표를 그대로 읽습니다. 정리본에는 A/B/C 줄을 모두 적고, B·C 줄은 `conditions`에 "B type 선택 시"를 적어 계산은 대표 타입(A)만 쓰게 합니다. NH(12일차)·IBK(13일차)에서 같은 누락이 있었으니 광주·롯데·하나 국민행복카드도 같은 구조인지 확인합니다.
+- **주 단위 혜택은 `conditions`에 적습니다**: 롯데 Weekly 체크처럼 평일 실적에 따라 주말 캐시백이 달라지는 카드는 `minimumSpend`·`tiers`(전월실적 전용)에 주간 구간을 넣지 않고 `limits`·`conditions`에 "같은 주 평일 5~10만 0.5%…"로 적습니다(14장 '주 단위 실적과 월 통합 한도는 별개').
+- **무료 API로 표를 통째로 뽑는 것은 아직 이릅니다**: NVIDIA 무료 모델에 카드 1장(6,000자)은 답하지만 2장 이상 묶으면 `finish_reason=length`로 내용이 비고, 나온 결과도 통합 한도·전월실적을 빠뜨립니다. 정리본 신설은 원문을 직접 읽고, 무료 API는 후보 찾기(어느 줄이 문제인지)에만 씁니다.
+
 ### 반드시 지키는 여섯 가지
 
 1. **실적 조건 영역 ≠ 혜택 영역**: "국내 전월실적 100만원 초과 시 해외 4%"처럼 조건이 다른 영역에 걸려 있으면 그 요율에 `minimumSpendArea: '국내'`와 `minimumSpendAreaRewardUnits`(국내 실적에 붙는 기본 적립률, 예 1.2)를 적습니다. 그러면 계산은 **국내 실적 + 같은 금액을 혜택 영역에** 쓴 경우가 되고, 국내 실적에 붙는 기본 적립도 더합니다. 조건 금액을 혜택 영역에 그대로 쓴 것으로 계산하면 없는 피킹률이 나옵니다.

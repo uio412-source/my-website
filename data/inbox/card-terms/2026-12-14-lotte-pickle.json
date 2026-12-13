@@ -1,0 +1,251 @@
+{
+ "type": "card-terms",
+ "issuer": "롯데카드",
+ "collectedAt": "2026-12-14",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "lotte-C01278-A01278",
+   "queueKey": "lotte-C01278-A01278",
+   "name": "SUPER PLUS 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=C01278-A01278",
+   "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/C01278-A01278.pdf",
+   "docDate": "2021-09-30",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 3000
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전전월 1일~말일 SUPER PLUS 체크카드 이용실적(SUPER10·PLUS10 적용 매출 제외, 본인·가족 합산)",
+   "grace": "최초 발급월 포함 3개월은 20~40만원 구간 캐시백율·한도 제공, 기간 중 40만원 이상이면 해당 구간 적용",
+   "spendExclusions": [
+    "SUPER10·PLUS10 서비스 적용 매출",
+    "지방세·국세",
+    "고용보험·산재보험",
+    "각종 수수료",
+    "매출취소금액"
+   ],
+   "benefitExclusions": [
+    "매출취소금액",
+    "2만원 미만 이용 건"
+   ],
+   "benefits": [
+    {
+     "label": "롯데슈퍼",
+     "place": "전국 롯데슈퍼",
+     "value": "5~10%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 400000,
+       "cap": 10000
+      }
+     ],
+     "capScope": "월",
+     "limits": "2만원 이상 이용 건",
+     "conditions": [
+      "SUPER10 서비스",
+      "전전월 실적 40만원 이상 10%, 20~40만원 5%"
+     ]
+    },
+    {
+     "label": "외식",
+     "place": "일반음식점·패스트푸드·패밀리레스토랑·커피전문점·제과점·아이스크림점",
+     "value": "5~10%",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "tiers": [
+      {
+       "spend": 200000,
+       "cap": 5000
+      },
+      {
+       "spend": 400000,
+       "cap": 10000
+      }
+     ],
+     "capScope": "월",
+     "limits": "2만원 이상 이용 건",
+     "conditions": [
+      "PLUS10 서비스",
+      "전전월 실적 40만원 이상 10%, 20~40만원 5%"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "lotte-C10343-A10343",
+   "queueKey": "lotte-C10343-A10343",
+   "name": "롯데 Weekly 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=C10343-A10343",
+   "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/C10343-A10343.pdf",
+   "docDate": "2021-06-21",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "UnionPay",
+     "amount": 0
+    },
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "UnionPay",
+    "Visa"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "기본서비스는 전월 1일~말일 일시불·할부 이용금액 20만원 이상, 주말 캐시백은 같은 주 평일(월~금) 이용실적",
+   "grace": "신규회원 최초 카드사용등록 월 포함 3개월 차 말일까지 기본서비스 실적조건 없이 제공, 첫 주말 캐시백은 0.5%",
+   "spendExclusions": [
+    "지방세·국세",
+    "고용보험·산재보험",
+    "이자·각종 수수료",
+    "매출취소금액",
+    "무승인 매출(접수일 기준 합산)"
+   ],
+   "benefitExclusions": [
+    "매출취소금액",
+    "현금·임대매장 이용금액(백화점 쿠폰 기준)"
+   ],
+   "benefits": [
+    {
+     "label": "주말 캐시백",
+     "place": "전 가맹점(토·일 이용)",
+     "value": "0.5~2%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 20000,
+     "capScope": "월",
+     "limits": "주 1회 제공 · 월 2만원 한도",
+     "conditions": [
+      "주 단위 혜택: 같은 주 평일(월~금) 이용실적 5~10만원 0.5%, 10~20만원 1.0%, 20만원 이상 2.0%",
+      "본인·가족카드 평일 실적·주말 이용금액 합산"
+     ]
+    },
+    {
+     "label": "롯데백화점",
+     "place": "롯데백화점",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": null,
+     "limits": "e-쿠폰 월 2매",
+     "conditions": [
+      "쿠폰 발행월 직전 6개월간 롯데백화점 30만원 이상 이용 회원",
+      "세일상품·식당·슈퍼·가전·임대매장·아울렛 제외"
+     ]
+    },
+    {
+     "label": "롯데ON",
+     "place": "롯데ON",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": null,
+     "limits": "일부 품목 제외",
+     "conditions": []
+    },
+    {
+     "label": "롯데시네마",
+     "place": "롯데시네마",
+     "value": "1,500원",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": null,
+     "limits": "일 1회·월 5회·연 12회",
+     "conditions": [
+      "관람권 환급 할인"
+     ]
+    },
+    {
+     "label": "롯데월드",
+     "place": "롯데월드",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": null,
+     "limits": "통합 월 1회·연 6회",
+     "conditions": [
+      "본인 종합이용권 현장 할인"
+     ]
+    },
+    {
+     "label": "T.G.I.FRiDAY'S",
+     "place": "T.G.I.FRiDAY'S",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": 20000,
+     "capScope": "건",
+     "limits": "일 1회 · 결제금액 20만원까지",
+     "conditions": [
+      "주류 제외",
+      "통신사 카드·할인권 중복 불가",
+      "현장 할인"
+     ]
+    },
+    {
+     "label": "광주패밀리랜드",
+     "place": "광주패밀리랜드",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": null,
+     "limits": "본인 자유이용권",
+     "conditions": [
+      "현장 할인"
+     ]
+    },
+    {
+     "label": "서울랜드",
+     "place": "서울랜드",
+     "value": "30%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": null,
+     "limits": "본인 자유이용권",
+     "conditions": [
+      "현장 할인"
+     ]
+    },
+    {
+     "label": "롯데리아·엔제리너스·나뚜루",
+     "place": "롯데리아·엔제리너스커피·나뚜루",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": null,
+     "limits": "1,000원당 50원 할인",
+     "conditions": []
+    }
+   ]
+  }
+ ]
+}
