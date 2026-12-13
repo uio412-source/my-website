@@ -600,3 +600,10 @@ code.ai-db-url {
   font: inherit; font-size: .9rem; line-height: 1.5; resize: vertical; }
 .ai-paste:focus { outline: 2px solid color-mix(in srgb, #2456e8 45%, transparent); outline-offset: 1px; }
 .ai-calc .ai-sample-table { margin-top: 12px; }
+
+.ai-photo { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+.ai-photo-btn { display: inline-flex; align-items: center; min-height: 42px; padding: 0 16px; border-radius: 12px;
+  border: 1px solid color-mix(in srgb, #2456e8 28%, transparent); color: #2456e8; font-weight: 700; font-size: .9rem;
+  cursor: pointer; background: color-mix(in srgb, #2456e8 6%, transparent); }
+.ai-photo-btn:hover { background: color-mix(in srgb, #2456e8 12%, transparent); }
+.ai-warn { font-size: .82rem; font-weight: 700; color: #b45309; }

@@ -5,6 +5,7 @@ import {sitePath} from '@/lib/site-path';
 import {SparkleStar} from '@/components/sparkle-icon';
 import digest from '@/data/digest.txt?raw';
 import {parseTransactions, computeRanking} from '@/lib/calc';
+import {ocrImage, suspectLines} from '@/lib/ocr';
 
 const BASE_DB_URL = 'https://uio412-source.github.io/my-website/paymorevent';
 const CARD_LIST_URL = `${BASE_DB_URL}/ai/cards.json`;
@@ -185,6 +186,8 @@ export default function AiAdvisor() {
   const [paste, setPaste] = useState('');
   const [calc, setCalc] = useState<{spend: number; rows: any[]} | null>(null);
   const [calcState, setCalcState] = useState<'idle' | 'loading' | 'error'>('idle');
+  const [ocrPct, setOcrPct] = useState<number | null>(null);
+  const [suspects, setSuspects] = useState<string[]>([]);
   const prompt = advisorPrompt(mode);
   const snippet = selected.length ? JSON.stringify({cards: selected}) : '';
   const words = query.split(/\s+/).map(normalize).filter(Boolean);
@@ -239,6 +242,26 @@ export default function AiAdvisor() {
       setCopied('');
       setToast('');
     }, 2600);
+  }
+
+  async function onPhoto(file: File | undefined) {
+    if (!file) return;
+    setOcrPct(0);
+    try {
+      const text = await ocrImage(file, (p) => setOcrPct(p));
+      setPaste(text);
+      setSuspects(suspectLines(text));
+      setOcrPct(null);
+      const tx = parseTransactions(text);
+      if (tx.length) {
+        const cards = await loadCards();
+        const owned = new Set(selected.map((c) => c.id));
+        setCalc(computeRanking(cards as any, tx, {top: 10, ownedIds: owned}));
+      }
+    } catch {
+      setOcrPct(null);
+      setCalcState('error');
+    }
   }
 
   async function runCalc() {
@@ -334,6 +357,14 @@ export default function AiAdvisor() {
       <section className="ai-sec ai-calc" aria-labelledby="ai-calc-title">
         <h2 id="ai-calc-title">여기서 바로 계산</h2>
         <p className="ai-sec-sub">카드사·페이 앱에서 복사한 이용내역을 붙여넣으면 브라우저에서 바로 계산합니다. 서버로 보내지 않습니다.</p>
+        <div className="ai-photo">
+          <label className="ai-photo-btn">
+            사진으로 불러오기
+            <input type="file" accept="image/*" hidden onChange={(e) => onPhoto(e.target.files?.[0])} />
+          </label>
+          {ocrPct !== null && <span className="ai-sec-sub" role="status">사진 읽는 중… {ocrPct}%</span>}
+          {suspects.length > 0 && <span className="ai-warn">금액이 안 읽힌 줄 {suspects.length}개 — 아래에서 고쳐 주세요</span>}
+        </div>
         <textarea className="ai-paste" value={paste} onChange={(e) => setPaste(e.target.value)}
           placeholder={'2026-12-10 메가커피 2,000원\n2026-12-10 롯데마트 잠실 31,000원'} aria-label="결제내역 붙여넣기" />
         <div className="ai-cta-row">
