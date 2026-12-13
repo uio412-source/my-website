@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-13 06:18 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-13 09:32 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,17 @@ _자동 생성 2026-12-13 06:18 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#967](https://github.com/uio412-source/my-website/pull/967) | Travel-flow | 여행 준비 6단계 플로우 (유리 UI) | 2026-12-13 08:55 | 4파일 · assets/ 2 · travel/ 2 | 머지 |
+| [#966](https://github.com/uio412-source/my-website/pull/966) | Ticker-names | 마켓뷰 표시명 한글화 + 자막 티커 조정 | 2026-12-13 08:51 | 4파일 · assets/ 2 · data/ 1 · tools/ungjup 1 | 머지 |
+| [#965](https://github.com/uio412-source/my-website/pull/965) | Travel-events | 여행: 해외이벤트 페이지 | 2026-12-13 08:48 | 3파일 · assets/ 2 · travel/ 1 | 머지 |
+| [#964](https://github.com/uio412-source/my-website/pull/964) | Curation-reboot | 큐레이션 개편: 새 글 3편 + 일러스트 | 2026-12-13 08:47 | 21파일 · paymorevent/ 21 | 머지 |
+| [#963](https://github.com/uio412-source/my-website/pull/963) | Layout-fixes | 레이아웃 수정 + 장학 Earn 자동화(최대 APR·한도) | 2026-12-13 08:41 | 8파일 · assets/ 3 · savings/ 2 · .github/ 1 외 2곳 | 머지 |
+| [#962](https://github.com/uio412-source/my-website/pull/962) | Light-cards | 라이트 기본 · 카드 페이지 첫화면 · 상세페이지 개선 | 2026-12-13 08:18 | 28파일 · paymorevent/ 10 · 루트 7 · hotels/ 4 외 3곳 | 머지 |
+| [#961](https://github.com/uio412-source/my-website/pull/961) | Gold-covered | insights: 골드(GLD vs GLDI) 비교 + 지수 탭 연동 | 2026-12-13 08:12 | 3파일 · assets/ 2 · tools/ungjup 1 | 머지 |
+| [#960](https://github.com/uio412-source/my-website/pull/960) | Wepoll-insight2 | insights: 위폴 WePoll 채널 교체 | 2026-12-13 07:46 | 3파일 · assets/ 1 · data/ 1 · tools/ungjup 1 | 머지 |
+| [#958](https://github.com/uio412-source/my-website/pull/958) | Moneycomics-insight | insights: 유튜브 채널 '머니코믹스' 카드 추가 | 2026-12-13 07:21 | 4파일 · assets/ 2 · data/ 1 · tools/ungjup 1 | 머지 |
+| [#957](https://github.com/uio412-source/my-website/pull/957) | Pickle | chore(agent): Pickle 12-13 전 영역 최신화 기록 | 2026-12-13 06:30 | 3파일 · data/ 2 · docs/ 1 | 머지 |
+| [#956](https://github.com/uio412-source/my-website/pull/956) | Pickle | data(hotels): 롯데리조트 럭키 뉴 이어 패키지 (12-13 Pickle) | 2026-12-13 06:28 | 2파일 · data/inbox/hotel-events 2 | 머지 |
 | [#955](https://github.com/uio412-source/my-website/pull/955) | 기타 | docs(cards): 12일차 검수 기록 — NH A형 '실적 무관' 표시 남은 이유 명시 | 2026-12-13 03:37 | 1파일 · docs/ 1 | 머지 |
 | [#954](https://github.com/uio412-source/my-website/pull/954) | Pickle | chore(agent): Pickle 12일차 검수 기록 — NH 국민행복 A형 실적 조건·현황판 | 2026-12-13 03:32 | 5파일 · docs/ 2 · data/ 1 · data/inbox/card-terms… | 머지 |
 | [#953](https://github.com/uio412-source/my-website/pull/953) | Pickle | fix(cards): 카드 12일차 야간 검수 — 원문 대조 312장, A13 20→3·A14 2→0 | 2026-12-13 03:26 | 9파일 · data/inbox/card-terms 3 · data/ 2 · docs/… | 머지 |
@@ -51,17 +62,6 @@ _자동 생성 2026-12-13 06:18 KST · `python tools/data/agent_sync.py` · 기�
 | [#944](https://github.com/uio412-source/my-website/pull/944) | Claude | Hotel & Travel 다듬기: 휴대폰 호텔검색 버튼, 해외결제 이벤트 반복 문구 정리 | 2026-12-13 00:33 | 3파일 · assets/ 1 · tools/travel 1 · travel/ 1 | 머지 |
 | [#943](https://github.com/uio412-source/my-website/pull/943) | 기타 | fix: 마켓뷰 차트 노트북 한 화면 맞춤, 휴대폰 차트모드 그래프 높이 키움 | 2026-12-13 00:30 | 5파일 · 루트 3 · assets/ 2 | 머지 |
 | [#942](https://github.com/uio412-source/my-website/pull/942) | 기타 | 공개본 정기 재빌드를 비밀값 없이 (cf-public 브랜치) + PR 묶기 규칙 | 2026-12-13 00:25 | 2파일 · .github/ 1 · 루트 1 | 머지 |
-| [#941](https://github.com/uio412-source/my-website/pull/941) | 기타 | fix: 인사이트 휴대폰 표 깨짐 복구, 카드·패널 디자인 규칙 복구, 인사이트 머리말 정렬 | 2026-12-13 00:24 | 3파일 · 루트 2 · assets/ 1 | 머지 |
-| [#940](https://github.com/uio412-source/my-website/pull/940) | Claude | 오선 영상 자동 갱신 · Mr. Hotel & Travel 4탭 통합 · 여행지 해외결제 이벤트 | 2026-12-13 00:22 | 28파일 · assets/ 7 · hotels/ 4 · travel/ 4 외 8곳 | 머지 |
-| [#939](https://github.com/uio412-source/my-website/pull/939) | 기타 | 정기 재빌드 때 공개본(Cloudflare)도 같이 다시 빌드 | 2026-12-13 00:18 | 2파일 · .github/ 1 · 루트 1 | 머지 |
-| [#938](https://github.com/uio412-source/my-website/pull/938) | 기타 | docs: GitHub Pages·공개본 동시 배포 원칙 명시 | 2026-12-13 00:13 | 1파일 · 루트 1 | 머지 |
-| [#937](https://github.com/uio412-source/my-website/pull/937) | 기타 | fix: 주식 화면 스크롤 잠김 해제 · 호텔 칩 겹침 · 오선 카드 문구 | 2026-12-13 00:07 | 5파일 · 루트 3 · assets/ 2 | 머지 |
-| [#936](https://github.com/uio412-source/my-website/pull/936) | Gemini | fix: 한 화면 차트 스크롤 방지, Savings 중복 상단 탭 제거, 인사이트 중복 지수 제거 및 오선… | 2026-12-12 23:50 | 5파일 · assets/ 2 · data/ 1 · savings/ 1 외 1곳 | 머지 |
-| [#934](https://github.com/uio412-source/my-website/pull/934) | 기타 | 공개용 복제본(Cloudflare Pages) 배포 준비: 루트 주소 빌드 지원 | 2026-12-12 23:22 | 7파일 · paymorevent/ 2 · 루트 2 · .github/ 1 외 2곳 | 머지 |
-| [#935](https://github.com/uio412-source/my-website/pull/935) | Gemini | feat: 기본 관심종목 5종(QQQ·SPY·GLD·코스피·BTCUSDT) 탑재 및 포인트 가치(메리어트 … | 2026-12-12 23:20 | 3파일 · paymorevent/ 2 · data/ 1 | 머지 |
-| [#932](https://github.com/uio412-source/my-website/pull/932) | Claude | feat(cards): 해외 결제 수수료 면제 피킹률 가산 · 혜택분 실적 포함 보정 · 전 영역 규칙서 | 2026-12-12 23:13 | 11파일 · paymorevent/ 6 · docs/ 2 · tools/data 2 … | 머지 |
-| [#933](https://github.com/uio412-source/my-website/pull/933) | Gemini | feat(stocks): 일봉·주봉·월봉 및 3개월~전체 기간 선택 추가, 모바일 차트 한눈에 높이 최적화 | 2026-12-12 23:09 | 6파일 · assets/ 4 · 루트 2 | 머지 |
-| [#931](https://github.com/uio412-source/my-website/pull/931) | Gemini | fix(cards): customer-shell.tsx 46번 줄 sitePath 닫는 괄호 위치 수정 | 2026-12-12 22:15 | 1파일 · paymorevent/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 239시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 242시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -79,8 +79,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#957](https://github.com/uio412-source/my-website/pull/957) | Pickle | `ai/pickle/daily-2026-12-13` | 2026-12-13 06:08 | 3파일 · data/ 2 · docs/ 1 | chore(agent): Pickle 12-13 전 영역 최신화 기록 |
-| [#956](https://github.com/uio412-source/my-website/pull/956) | Pickle | `ai/chatgpt/data-2026-12-13-pickle2` | 2026-12-13 06:07 | 2파일 · data/inbox/hotel-events 2 | data(hotels): 롯데리조트 럭키 뉴 이어 패키지 (12-13 Pickle) |
+| [#959](https://github.com/uio412-source/my-website/pull/959) | Wepoll-insight | `ai/wepoll-insight` | 2026-12-13 07:46 | 4파일 · assets/ 2 · data/ 1 · tools/ungju… | insights: 위폴 WePoll 채널 추가 |
 | [#924](https://github.com/uio412-source/my-website/pull/924) | ChatGPT | `ai/chatgpt/savings-tabs-limit-1212` | 2026-12-12 20:01 | 11파일 · savings/ 5 · data/ 2 · tools/sav… | Mr. Savings 상단 4탭 및 금리·한도순 추가 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
 | [#684](https://github.com/uio412-source/my-website/pull/684) | ChatGPT | `ai/chatgpt/fix-picking-review-kb-…` | 2026-11-30 12:53 | 4파일 · paymorevent/ 2 · tools/data 2 | fix(cards): 피킹률 전수검수 및 KB CHALLENGE BAG·삼성 iD GLO… |
@@ -104,11 +103,21 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
-| ChatGPT | `data/agent-notes/chatgpt.json` | #922 카드 상세의 실적 인정·혜택 적용을 ✓·✕ 표로 복원 | 2026-12-12 19:07 | 0건 |
+| ChatGPT | `data/agent-notes/chatgpt.json` | - | - | 0건 |
 | Claude | `data/agent-notes/claude.json` | #952 주요 하락장 최저점 기준 / 현재 기준 · 커버드콜 그래프 … | 2026-12-13 01:03 | 38건 |
-| Pickle | `data/agent-notes/pickle.json` | #954 chore(agent): Pickle 12일차 검수 기록 —… | 2026-12-13 03:32 | 222건 |
+| Pickle | `data/agent-notes/pickle.json` | #957 chore(agent): Pickle 12-13 전 영역 최… | 2026-12-13 06:30 | 222건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
+| Curation-reboot | **없음 — 만들어 주세요** | #964 큐레이션 개편: 새 글 3편 + 일러스트 | 2026-12-13 08:47 | 0건 |
 | Gemini | **없음 — 만들어 주세요** | #936 fix: 한 화면 차트 스크롤 방지, Savings 중복 상… | 2026-12-12 23:50 | 0건 |
+| Gold-covered | **없음 — 만들어 주세요** | #961 insights: 골드(GLD vs GLDI) 비교 + 지수… | 2026-12-13 08:12 | 0건 |
+| Layout-fixes | **없음 — 만들어 주세요** | #963 레이아웃 수정 + 장학 Earn 자동화(최대 APR·한도) | 2026-12-13 08:41 | 0건 |
+| Light-cards | **없음 — 만들어 주세요** | #962 라이트 기본 · 카드 페이지 첫화면 · 상세페이지 개선 | 2026-12-13 08:18 | 0건 |
+| Moneycomics-insight | **없음 — 만들어 주세요** | #958 insights: 유튜브 채널 '머니코믹스' 카드 추가 | 2026-12-13 07:21 | 0건 |
+| Ticker-names | **없음 — 만들어 주세요** | #966 마켓뷰 표시명 한글화 + 자막 티커 조정 | 2026-12-13 08:51 | 0건 |
+| Travel-events | **없음 — 만들어 주세요** | #965 여행: 해외이벤트 페이지 | 2026-12-13 08:48 | 0건 |
+| Travel-flow | **없음 — 만들어 주세요** | #967 여행 준비 6단계 플로우 (유리 UI) | 2026-12-13 08:55 | 0건 |
+| Wepoll-insight | **없음 — 만들어 주세요** | - | - | 0건 |
+| Wepoll-insight2 | **없음 — 만들어 주세요** | #960 insights: 위폴 WePoll 채널 교체 | 2026-12-13 07:46 | 0건 |
 | 기타 | **없음 — 만들어 주세요** | #955 docs(cards): 12일차 검수 기록 — NH A형 '… | 2026-12-13 03:37 | 0건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)

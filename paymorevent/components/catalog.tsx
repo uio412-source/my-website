@@ -75,18 +75,18 @@ export default function Catalog({initialCards, initialEvents, eventsLoading = fa
   const [cards, setCards] = useState(initialCards);
   const [loadFailed, setLoadFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const initialTab = (): Tab => { const h = location.hash.slice(1); return h === 'cashback' || h === 'events' || h === 'mine' || h === 'calc' ? h : 'cards'; };
+  const [tab, setTab] = useState<Tab>(initialTab);
   const [fullCards, setFullCards] = useState(false); // 처음엔 첫 화면용 카드 일부만, 전체 목록은 뒤이어 받음
   useEffect(() => {
     let on = true;
     // 내 카드 찾기는 검색 글이 필요 없어서 카드 목록만 먼저 오면 바로 씀(검색 글은 뒤이어 붙음)
-    readCardSummaries().then(d => { if (on) { setCards(c => c.length < d.length ? d : c); setFullCards(true); } }, () => {});
-    readSearchableCards().then(d => { if (on) { setCards(d); setFullCards(true); } }, () => on && setLoadFailed(true));
+    readCardSummaries().then(d => { if (on) { setCards(c => c.length < d.length ? d : c); setFullCards(true); setLoadFailed(false); } }, () => on && setLoadFailed(true));
+    if (tab !== 'calc') readSearchableCards().then(d => { if (on) { setCards(d); setFullCards(true); } }, () => on && setLoadFailed(true));
     return () => { on = false; };
-  }, [attempt]);
+  }, [attempt, tab]);
   const events = useMemo(() => dedupeOffers(initialEvents), [initialEvents]);
 
-  const initialTab = (): Tab => { const h = location.hash.slice(1); return h === 'cashback' || h === 'events' || h === 'mine' || h === 'calc' ? h : 'cards'; };
-  const [tab, setTab] = useState<Tab>(initialTab);
   useEffect(() => {
     const sync = () => setTab(initialTab());
     window.addEventListener('hashchange', sync);
@@ -94,16 +94,17 @@ export default function Catalog({initialCards, initialEvents, eventsLoading = fa
   }, []);
   const go = (t: Tab) => { setTab(t); history.replaceState(null, '', location.pathname + location.search + '#' + t); window.scrollTo({top: 0}); };
 
+  const retry = () => { setLoadFailed(false); setAttempt(a => a + 1); };
   return <div className="pm-site mc">
     <a className="pm-skip" href="#main-content">본문으로 이동</a>
     <SiteHeader current={tab} onNav={id => go(id as Tab)}/>
     <main id="main-content" className="mc-main" tabIndex={-1}>
       <div className="mc-head"><h1>{SECTIONS[tab].title}</h1>{SECTIONS[tab].sub && <p>{SECTIONS[tab].sub}</p>}</div>
-      {loadFailed && <div className="mc-alert" role="status">전체 카드 목록을 불러오지 못했어요. <button type="button" onClick={() => { setLoadFailed(false); setAttempt(a => a + 1); }}>다시 불러오기</button></div>}
+      {loadFailed && tab !== 'calc' && <div className="mc-alert" role="status">전체 카드 목록을 불러오지 못했어요. <button type="button" onClick={retry}>다시 불러오기</button></div>}
       {tab === 'cards' && <CardsView cards={cards} events={events} onOpenCashback={() => go('cashback')}/>}
       {tab !== 'cards' && (eventsLoading && (tab === 'cashback' || tab === 'events')
         ? <Empty title="이벤트를 불러오고 있어요…"/>
-        : tab === 'cashback' ? <CashbackView events={events}/> : tab === 'mine' ? <MineView cards={cards} events={events} eventsLoading={eventsLoading} ready={fullCards}/> : tab === 'calc' ? <CalcView cards={cards} ready={fullCards}/> : <EventsView events={events} cards={cards}/>)}
+        : tab === 'cashback' ? <CashbackView events={events}/> : tab === 'mine' ? <MineView cards={cards} events={events} eventsLoading={eventsLoading} ready={fullCards}/> : tab === 'calc' ? <CalcView cards={cards} ready={fullCards} events={events} loading={eventsLoading} failed={loadFailed} retry={retry}/> : <EventsView events={events} cards={cards}/>)}
     </main>
     <SiteFooter current={tab} onNav={id => go(id as Tab)}/>
   </div>;

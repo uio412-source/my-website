@@ -1,23 +1,24 @@
 "use client";
 // 카드 계산기 — ① 실전 결제 계산기(이 결제, 어느 카드가 가장 유리한가) ② 월 소비 카드 조합 추천(1~3장 배분)
-// 계산은 lib/spend-engine.ts. 카드사 원문 혜택을 자동 분류한 '예상' 값이라 결과마다 근거(혜택 이름·한도·전월실적)를 함께 보여 줍니다.
-import {lazy, Suspense, useCallback, useDeferredValue, useMemo, useRef, useState} from 'react';
-import {ChartColumn, ChevronRight, Copy, CreditCard, FileSpreadsheet, Share2, Sparkles} from 'lucide-react';
-import type {Card} from '@/lib/catalog-types';
-import {CardArt, Chips, Empty} from '@/components/mc-ui';
-import {WalletButton} from '@/components/wallet-toggle';
+// 단건은 lib/payment.ts, 월 조합은 lib/spend-engine.ts. 카드사 원문 혜택을 자동 분류한 '예상' 값이라 결과마다 근거(혜택 이름·한도·전월실적)를 함께 보여 줍니다.
+import {lazy, Suspense, useCallback, useDeferredValue, useMemo, useRef, useState, useSyncExternalStore} from 'react';
+import {ChartColumn, ChevronRight, Copy, CreditCard, FileSpreadsheet, Share2} from 'lucide-react';
+import type {Card, Offer} from '@/lib/catalog-types';
+import {CardArt, Empty} from '@/components/mc-ui';
+import {getProgress, watchProgress} from '@/pages/data';
 import {cardPath} from '@/lib/card-presentation';
 import {MINE_KEY, useStoredIds} from '@/lib/my-cards';
 import {won} from '@/lib/mc-text';
 import {
-  CATEGORIES, CATEGORY_LABEL, comboSummary, rankExcluded, rankPayment, recommendCombos,
-  type CategoryMix, type Combo, type PaymentPick, type SpendCategory,
+  CATEGORIES, CATEGORY_LABEL, comboSummary, recommendCombos,
+  type CategoryMix, type Combo, type SpendCategory,
 } from '@/lib/spend-engine';
 
 // 이용내역 파일 올리기는 누를 때만 받습니다(엑셀 읽기 코드가 첫 화면에 실리지 않게).
+const Payment = lazy(()=>import('./payment'));
 const StatementUpload = lazy(() => import('@/components/statement-upload'));
 
-const AMOUNTS = [10000, 30000, 50000, 100000, 200000];
+
 const TOTALS = [1000000, 1500000, 2000000, 3000000];
 const ASSUMPTIONS = ['전월실적 충족 가정', '이번 달 한도 미사용 가정', '조건부 혜택은 따로 표시', '연회비 미반영'];
 const PRESETS: {id: string; label: string; shares: Partial<CategoryMix>}[] = [
@@ -38,151 +39,27 @@ function walletPool(cards: Card[], wallet: string[]) {
   return cards.filter(c => wallet.includes(c.id) || (!!c.familyId && families.has(c.familyId)));
 }
 
-export function CalcView({cards, ready = true}: {cards: Card[]; ready?: boolean}) {
+export function CalcView({cards, ready, events, loading, failed, retry}: {
+  cards:Card[]; ready:boolean; events:Offer[]; loading:boolean; failed:boolean; retry:()=>void;
+}) {
   const [view, setView] = useState<'pay' | 'plan'>('pay');
-  // 첫 화면용 카드 일부만 받은 상태에서 계산하면 1위가 잠깐 바뀌므로, 전체 목록이 오면 계산합니다.
-  if (!ready) return <div className="cl">
-    <Empty title="카드 목록을 불러오고 있어요. 잠시만 기다려 주세요."/>
+  const progress = useSyncExternalStore(watchProgress,getProgress);
+  if (!ready) return <div className="cl cl-panel" role="status">
+    {failed ? <>카드 DB를 불러오지 못했습니다. <button className="mc-link" onClick={retry}>다시 시도</button></>
+      : <><span className="pc-spinner"/> 카드 DB 1,579장 불러오는 중… {progress===100?'색인 생성 중':progress>0 && progress+'%'}</>}
   </div>;
   return <div className="cl">
     <div className="cl-tabs" role="group" aria-label="계산기 종류">
       <button type="button" aria-pressed={view === 'pay'} onClick={() => setView('pay')}><CreditCard aria-hidden="true"/>결제 계산</button>
       <button type="button" aria-pressed={view === 'plan'} onClick={() => setView('plan')}><ChartColumn aria-hidden="true"/>월 조합</button>
     </div>
-    <p className="cl-intro">카드사 혜택을 <b>예상 금액</b>으로 계산해 가장 유리한 카드와 조합을 찾아 드려요.</p>
-    {view === 'pay' ? <PayCalc cards={cards}/> : <PlanCalc cards={cards}/>}
+    <p className="cl-intro">{view === 'pay' ? '결제 예정금액에 맞춰 카드와 이벤트의 예상 혜택을 비교해요.' : '한 달 소비에 맞는 카드 조합을 찾아 드려요.'}</p>
+    {view === 'pay' ? <Suspense fallback={<p>혜택을 준비하고 있어요…</p>}><Payment cards={cards} events={events} loading={loading}/></Suspense> : <PlanCalc cards={cards}/>}
   </div>;
 }
 
 function Assumptions() {
   return <ul className="cl-assume" aria-label="계산 가정">{ASSUMPTIONS.map(a => <li key={a}>{a}</li>)}</ul>;
-}
-
-export function PayCalc({cards}: {cards: Card[]}) {
-  const [amountText, setAmountText] = useState('50000');
-  const [category, setCategory] = useState<SpendCategory>('food');
-  const [walletOnly, setWalletOnly] = useState(false);
-  const [more, setMore] = useState(5);
-  const [excludedOpen, setExcludedOpen] = useState(false);
-  const wallet = useStoredIds(MINE_KEY);
-  const amount = Number(amountText) || 0;
-  const deferredAmount = useDeferredValue(amount);
-  const shownAmount = deferredAmount;
-  const pending = amount !== deferredAmount;
-  // 지갑에 담은 카드가 하나도 없으면 '내 지갑 카드로만'을 켜 둔 채 잠기지 않게 풉니다.
-  const walletMode = walletOnly && wallet.length > 0;
-  const pool = useMemo(() => walletMode ? walletPool(cards, wallet) : cards, [cards, wallet, walletMode]);
-  const picks = useMemo(() => rankPayment(pool, deferredAmount, category, 40), [pool, deferredAmount, category]);
-  // 전용 가맹점·시간 조건 혜택은 업종 일반 순위와 섞지 않고 따로 보여 줍니다.
-  const excluded = useMemo(() => rankExcluded(pool, deferredAmount, category), [pool, deferredAmount, category]);
-  const top = picks[0];
-  const pickCategory = (id: SpendCategory) => { setCategory(id); setMore(5); setExcludedOpen(false); };
-  const changeAmount = (value: string) => { setAmountText(value.replace(/[^\d]/g, '').slice(0, 9)); setMore(5); };
-  const categoryLabel = CATEGORY_LABEL[category];
-  const excludedWins = !!top && !!excluded[0] && excluded[0].benefit > top.benefit;
-
-  return <>
-    <section className="cl-panel" aria-label="결제 조건">
-      <div className="cl-field">
-        <span className="cl-label" id="cl-amount-label">결제 금액</span>
-        <div className="cl-amount">
-          <label className="cl-amount-in">
-            <input inputMode="numeric" value={commas(amountText)} aria-labelledby="cl-amount-label"
-              onChange={e => changeAmount(e.target.value)} placeholder="0"/>
-            <span>원</span>
-          </label>
-          <div className="cl-quick">{AMOUNTS.map(v => <button key={v} type="button" aria-pressed={amount === v} onClick={() => { setAmountText(String(v)); setMore(5); }}>{v / 10000}만</button>)}</div>
-        </div>
-        {amount >= 10000 && <small className="cl-hint">{manwon(amount)}</small>}
-      </div>
-      <div className="cl-field">
-        <span className="cl-label" id="cl-category-label">어디서 결제하나요</span>
-        <Chips label="업종" items={CATEGORIES.map(c => ({value: c.id, label: c.label}))} value={category} onChange={pickCategory}/>
-        <small className="cl-hint">{CATEGORIES.find(c => c.id === category)?.hint}</small>
-      </div>
-      <label className="mc-check cl-wallet-only">
-        <input type="checkbox" checked={walletMode} disabled={!wallet.length}
-          onChange={e => setWalletOnly(e.target.checked)}/>
-        내 지갑 카드로만 비교{wallet.length > 0 ? ` (${wallet.length}장)` : ''}
-      </label>
-      {!wallet.length && <small className="cl-hint">카드 목록의 지갑 버튼으로 가진 카드를 담으면 내 카드끼리만 비교해요.</small>}
-    </section>
-
-    <p className="sr" role="status">{shownAmount > 0 && top ? `${categoryLabel} ${won(shownAmount)} 결제 기준 1위는 ${top.profile.card.familyName ?? top.profile.card.name}, 예상 혜택 ${won(top.benefit)}` : ''}</p>
-
-    <div className={'cl-body' + (pending ? ' is-pending' : '')}>
-    {amount <= 0
-      ? <Empty title="결제 금액을 입력하면 카드별 예상 혜택을 계산해요."/>
-      : walletMode && !wallet.length
-        ? <Empty title="아직 담은 카드가 없어요." action={{label: '카드 담으러 가기', onClick: () => { location.hash = '#cards'; }}}/>
-        : !picks.length
-          ? <>
-            <Empty title={`${categoryLabel}에서 바로 쓸 수 있는 일반 혜택 카드가 없어요.`}/>
-            <ExcludedList picks={excluded} open/>
-          </>
-          : <section aria-label="결제 추천 결과">
-            <div className="cl-best">
-              <h3 className="cl-best-head"><Sparkles aria-hidden="true"/><span>{categoryLabel} {won(shownAmount)} 기준 가장 유리한 카드</span></h3>
-              <PickRow pick={top} best/>
-            </div>
-            {excludedWins && <button type="button" className="cl-excl-anchor" onClick={() => {
-              setExcludedOpen(true);
-              document.getElementById('cl-specific')?.scrollIntoView({block: 'nearest', behavior: 'smooth'});
-            }}>
-              조건이 맞으면 더 받는 카드 {excluded.length}장 <span aria-hidden="true">↓</span>
-            </button>}
-            <Assumptions/>
-            <ul className="cl-rows">
-              {picks.slice(1, more).map(pick => <li key={pick.profile.card.id}><PickRow pick={pick} bestBenefit={top.benefit}/></li>)}
-            </ul>
-            {picks.length > more && <button type="button" className="mc-more" onClick={() => setMore(n => n + 10)}>더 보기 ({picks.length - more}장 남음)</button>}
-            <ExcludedList picks={excluded} open={excludedOpen} onToggle={setExcludedOpen}/>
-            <p className="mc-note">카드사 상품설명서의 <b>검증된 혜택 영역·월 한도·전월실적</b>으로 계산한 <b>예상</b> 값이에요. 전월실적은 카드마다 적힌 금액을 채웠다고 보고, 건당 할인 한도·1회 이용금액 한도는 상품설명서 값대로 걸었어요. 한도가 확인되지 않은 혜택, 특정 가맹점·시간대 한정 혜택, 발급 대상이 정해진 카드(학생·지역 주민·사업자 등)는 일반 비교에서 뺐습니다. 실제 적용은 카드사 기준을 확인하세요.</p>
-          </section>}
-    </div>
-  </>;
-}
-
-/** 업종 일반 비교에서 뺀 전용 가맹점·조건부 혜택 */
-function ExcludedList({picks, open = false, onToggle}: {picks: PaymentPick[]; open?: boolean; onToggle?: (open: boolean) => void}) {
-  if (!picks.length) return null;
-  const rows = picks.slice(0, 8);
-  return <details className="cl-specific" id="cl-specific" open={open || undefined}
-    onToggle={e => onToggle?.(e.currentTarget.open)}>
-    <summary><span>특정 가맹점·발급 대상·조건부 혜택 {picks.length}장</span><small>조건이 맞을 때만 적용돼 순위에는 넣지 않았어요</small></summary>
-    <ul className="cl-rows">
-      {rows.map(pick => <li key={pick.profile.card.id}><PickRow pick={pick} muted/></li>)}
-    </ul>
-    {picks.length > rows.length && <p className="cl-specific-more">앞의 {rows.length}장만 보여 드려요. 업종을 바꾸거나 금액을 줄이면 더 좁혀집니다.</p>}
-  </details>;
-}
-
-function PickRow({pick, best = false, bestBenefit, muted = false}: {pick: PaymentPick; best?: boolean; bestBenefit?: number; muted?: boolean}) {
-  const {profile} = pick;
-  const card = profile.card;
-  const name = card.familyName ?? card.name;
-  const gap = bestBenefit !== undefined ? bestBenefit - pick.benefit : 0;
-  return <div className={'cl-row' + (best ? ' best' : '') + (muted ? ' is-muted' : '')}>
-    <CardArt card={card}/>
-    <div className="cl-row-t">
-      <a className="cl-name" href={cardPath(card.id)}>{name}<ChevronRight aria-hidden="true"/></a>
-      <small className="cl-sub">{card.issuer} · {pick.ruleLabel}</small>
-    </div>
-    <div className="cl-row-b">
-      <b>{muted ? '조건 맞으면 ' : '약 '}{won(pick.benefit)}</b>
-      <span>결제액의 {rateText(pick.rate)}</span>
-      {gap > 0 && <span className="cl-gap">1위보다 −{won(gap)}</span>}
-    </div>
-    <div className="cl-conds">
-      {pick.minimumSpend > 0 ? <span>전월 {won(pick.minimumSpend)} 채웠을 때</span> : <span>실적 조건 없음</span>}
-      {pick.cap !== null && <span>월 한도 {won(Math.round(pick.cap))}</span>}
-      {pick.txCap !== null && <span>건당 최대 {won(pick.txCap)}</span>}
-      {pick.txSpendCap !== null && <span>1회 {won(pick.txSpendCap)} 결제분까지</span>}
-      {pick.unchecked && <span className="cl-cond-tag">건당 조건 확인 필요</span>}
-      {pick.condition && <span className="cl-cond-tag">{pick.condition}</span>}
-    </div>
-    <WalletButton id={card.id} compact/>
-  </div>;
 }
 
 export function PlanCalc({cards}: {cards: Card[]}) {
