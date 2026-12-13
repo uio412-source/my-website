@@ -122,7 +122,12 @@ function watchHash(sync: () => void) {
 }
 function Landing() {
   const hash = useSyncExternalStore(watchHash, () => location.hash);
-  if (hash === '#calc') { location.replace(sitePath('#ai-advisor')); return null; }
+  const aiPreview = new URLSearchParams(location.search).has('ai');
+  if (hash === '#calc') { location.replace(sitePath() + (aiPreview ? '#ai-advisor' : '')); return null; }
+  if ((hash === '#ai-advisor' || hash.startsWith('#ai-advisor/')) && !aiPreview) {
+    location.replace(sitePath());
+    return null;
+  }
   if (hash === '#ai-advisor' || hash.startsWith('#ai-advisor/')) {
     return (
       <PageBoundary>
@@ -144,7 +149,7 @@ if (detail) {
   // 상세 경로에서 #calc·#ai-advisor로 들어오면 상세 대신 AI 계산 페이지로 보낸다(호스트별 HTML 처리 차이를 우회).
   const h = location.hash;
   if (h === '#calc' || h === '#card-calc' || h.indexOf('#ai-advisor') === 0) {
-    location.replace(sitePath() + '#ai-advisor');
+    location.replace(sitePath() + (new URLSearchParams(location.search).has('ai') ? '#ai-advisor' : ''));
   } else {
     const kind = detail[1] === 'cards' ? 'cards' : 'events';
     root.render(<Detail kind={kind} id={detail[2]} />);
