@@ -1,5 +1,8 @@
 """카드 원본에서 AI 상담용 공개 JSON을 만든다."""
 import json
+import hashlib
+import re
+from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -47,14 +50,36 @@ def main():
         if extra:
             details[card["id"]] = extra
     OUT.mkdir(parents=True, exist_ok=True)
+
+    # 발급사별 분할 파일: 982KB 한 덩어리를 못 받는 AI도 100KB 안팎으로 나눠 읽을 수 있게 한다.
+    groups = defaultdict(list)
+    for card in cards:
+        groups[card.get("issuer") or "기타"].append(card)
+    split = OUT / "by-issuer"
+    split.mkdir(exist_ok=True)
+    issuers = []
+    for issuer in sorted(groups):
+        slug = re.sub(r"[^a-z0-9]+", "-", issuer.lower()).strip("-")
+        if not slug:  # 한글 발급사명은 파일명이 겹치므로 짧은 해시를 쓴다.
+            slug = "issuer-" + hashlib.md5(issuer.encode("utf-8")).hexdigest()[:8]
+        rows = groups[issuer]
+        path = split / f"{slug}.json"
+        path.write_text(json.dumps({"built": built, "issuer": issuer, "count": len(rows), "cards": rows},
+                                   ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        issuers.append({"issuer": issuer, "slug": slug, "count": len(rows),
+                        "url": f"ai/by-issuer/{slug}.json", "kb": round(path.stat().st_size / 1000, 1)})
+
     for name, data in (
         ("cards", {"cards": cards}),
         ("details", {"details": details}),
-        ("index", {"urls": {"cards": "ai/cards.json"}}),
+        ("index", {"urls": {"cards": "ai/cards.json", "details": "ai/details.json"},
+                   "total": len(cards), "issuers": issuers,
+                   "guide": "발급사 파일을 차례로 읽어 전체 카드를 훑은 뒤 후보를 좁힌다."}),
     ):
         path = OUT / f"{name}.json"
         path.write_text(json.dumps({**meta, **data}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(f"{path.name}: {len(cards)} cards, {path.stat().st_size / 1000:.2f} KB")
+    print(f"by-issuer: {len(issuers)}개 파일")
 
 
 if __name__ == "__main__":
