@@ -205,6 +205,8 @@
         for (const raw of list) {
           if (!raw || !raw.title) continue;
           const ev = normalizeEvent(raw, 1);
+          ev.layer = 'prep';
+          ev.section = sec;
           if (!byId.has(ev.id)) byId.set(ev.id, ev);
         }
       }
@@ -217,7 +219,8 @@
   const state = {
     all: [],
     q: '',
-    type: 'all',     // 'all' | 'card' | 'pay'
+    type: 'all',
+    view: (localStorage.getItem('te.view') === 'list' ? 'list' : 'grid'),     // 'all' | 'card' | 'pay'
     place: 'all',    // 'all' | '__GLOBAL__' | 국가명
     sort: 'ending',  // 'ending' | 'latest'
     showExpired: false,
@@ -286,16 +289,27 @@
     return { text: `D-${ev.diffDays}`, cls: '' };
   }
 
+  function inLayer(ev, layer) {
+    if (layer === 'all') return true;
+    if (layer === 'place') return Array.isArray(ev.places) && ev.places.length > 0;
+    if (layer === 'prep') return ev.layer === 'prep';
+    return ev.type === layer;
+  }
+
   function renderTypeChips(pool, tokens) {
     const qPool = pool.filter((e) => matchesQuery(e, tokens) && matchesPlace(e, state.place));
     const counts = {
       all: qPool.length,
+      place: qPool.filter((e) => inLayer(e, 'place')).length,
       card: qPool.filter((e) => e.type === 'card').length,
       pay: qPool.filter((e) => e.type === 'pay').length,
       brand: qPool.filter((e) => e.type === 'brand').length,
+      prep: qPool.filter((e) => e.layer === 'prep').length,
     };
     const items = [
       ['all', '전체'],
+      ['place', '여행지'],
+      ['prep', '여행준비'],
       ['card', '카드사'],
       ['pay', '페이사'],
       ['brand', '브랜드사'],
@@ -362,6 +376,23 @@
     $('te-places').innerHTML = chips.join('');
   }
 
+  function renderRow(ev) {
+    const dd = ddayBadge(ev);
+    const tone = issuerTone(ev.type === 'pay' && ev.channel ? ev.channel : ev.issuer, ev.type === 'pay');
+    const places = ev.places.length ? ev.places.map((p) => p.name).join('·') : GLOBAL_LABEL;
+    const inner = `
+      <span class="te-row-day ${dd.cls || ''}">${dd.text}</span>
+      <span class="te-row-issuer"><i class="te-dot" data-tone="${tone}" aria-hidden="true"></i>${esc(ev.displayIssuer)}</span>
+      <span class="te-row-title">${esc(ev.title)}</span>
+      <span class="te-row-place">${esc(places)}</span>
+      <span class="te-row-end">${ev.end ? `~${ymd(ev.end)}` : '상시'}</span>
+    `;
+    const cls = `te-row${ev.expired ? ' is-expired' : ''}`;
+    return ev.url
+      ? `<li><a class="${cls}" href="${esc(ev.url)}" target="_blank" rel="noopener noreferrer">${inner}</a></li>`
+      : `<li><div class="${cls}">${inner}</div></li>`;
+  }
+
   function renderCard(ev) {
     const dd = ddayBadge(ev);
     const tone = issuerTone(ev.type === 'pay' && ev.channel ? ev.channel : ev.issuer, ev.type === 'pay');
@@ -407,7 +438,7 @@
 
     const filtered = sortEvents(
       pool.filter((ev) => (
-        (state.type === 'all' || ev.type === state.type)
+        inLayer(ev, state.type)
         && matchesPlace(ev, state.place)
         && matchesQuery(ev, tokens)
       ))
@@ -428,7 +459,9 @@
       return;
     }
 
-    listEl.innerHTML = `<ul class="te-grid" role="list">${filtered.map(renderCard).join('')}</ul>`;
+    listEl.innerHTML = state.view === 'list'
+      ? `<ul class="te-rows" role="list">${filtered.map(renderRow).join('')}</ul>`
+      : `<ul class="te-grid" role="list">${filtered.map(renderCard).join('')}</ul>`;
   }
 
   function renderFooter() {
@@ -559,6 +592,16 @@
       state.type = btn.dataset.type;
       render();
     });
+
+    const viewBtns = [...document.querySelectorAll('.te-view button')];
+    const syncView = () => viewBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === state.view)));
+    viewBtns.forEach((btn) => btn.addEventListener('click', () => {
+      state.view = btn.dataset.view;
+      localStorage.setItem('te.view', state.view);
+      syncView();
+      render();
+    }));
+    syncView();
 
     $('te-places').addEventListener('click', (e) => {
       const btn = e.target.closest('button[data-place]');

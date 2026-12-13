@@ -539,3 +539,30 @@ a.te-card:focus-visible {
   }
   a.te-card:hover, a.te-card:hover .te-cta-arrow { transform: none !important; }
 }
+
+/* 레이어(전체·여행지·여행준비·카드사·페이사·브랜드사) + 리스트 보기 */
+.te-view { display: inline-flex; padding: 3px; border-radius: 999px; background: color-mix(in srgb, var(--te-ink, #11151c) 7%, transparent); }
+.te-view button { border: 0; background: transparent; font: inherit; font-size: .82rem; font-weight: 700;
+  padding: 7px 12px; border-radius: 999px; color: color-mix(in srgb, var(--te-ink, #11151c) 62%, transparent); cursor: pointer; }
+.te-view button[aria-pressed="true"] { background: var(--color-bg, #fff); color: var(--te-ink, #11151c); box-shadow: 0 1px 6px rgba(15,23,42,.12); }
+.te-rows { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid color-mix(in srgb, var(--te-ink, #11151c) 10%, transparent); }
+.te-rows li { border-bottom: 1px solid color-mix(in srgb, var(--te-ink, #11151c) 8%, transparent); }
+.te-row { display: grid; grid-template-columns: 64px 150px minmax(0, 1fr) 110px 96px; gap: 10px; align-items: center;
+  padding: 12px 6px; color: inherit; text-decoration: none; }
+.te-row:hover { background: color-mix(in srgb, var(--color-primary, #2456e8) 5%, transparent); }
+.te-row-day { font-size: .78rem; font-weight: 800; color: #b45309; }
+.te-row-day.is-soon { color: #c2410c; }
+.te-row-day.is-expired { color: color-mix(in srgb, var(--te-ink, #11151c) 45%, transparent); }
+.te-row-issuer { display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.te-row-title { font-size: .92rem; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.te-row-place { font-size: .78rem; opacity: .72; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.te-row-end { font-size: .78rem; opacity: .72; text-align: right; white-space: nowrap; }
+.te-row.is-expired { opacity: .55; }
+@media (max-width: 720px) {
+  .te-row { grid-template-columns: 52px minmax(0, 1fr) 74px; grid-template-areas: "day title end" "day issuer place"; row-gap: 2px; }
+  .te-row-day { grid-area: day; align-self: start; padding-top: 2px; }
+  .te-row-title { grid-area: title; }
+  .te-row-end { grid-area: end; }
+  .te-row-issuer { grid-area: issuer; font-size: .74rem; }
+  .te-row-place { grid-area: place; text-align: right; }
+}
