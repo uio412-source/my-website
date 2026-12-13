@@ -1,9 +1,15 @@
 {
   "agent": "ChatGPT",
   "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-  "updatedAt": "2026-12-13T09:58:05+09:00",
+  "updatedAt": "2026-12-13T16:13:26+09:00",
   "lock": null,
   "runs": [
+    {
+      "at": "2026-12-13T16:13:26+09:00",
+      "kind": "stocks-ui",
+      "summary": "기존 분배금·자동매매·구 트레이딩 주소를 마켓뷰로 연결. 360px·1150px 메뉴와 세 주소, JS 비활성 리디렉션과 설정 보존 검증 통과. PC 실행기와 설정 코드 변경 없음.",
+      "queueKeys": []
+    },
     {
       "at": "2026-12-13T09:58:05+09:00",
       "kind": "cards-ui",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T09:58:07+09:00",
+  "generatedAt": "2026-12-13T16:13:30+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -7,7 +7,7 @@
     "ChatGPT": {
       "noteFile": "data/agent-notes/chatgpt.json",
       "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-      "updatedAt": "2026-12-13T09:58:05+09:00",
+      "updatedAt": "2026-12-13T16:13:26+09:00",
       "lock": null,
       "lastMergedPR": {
         "number": 969,
@@ -16,6 +16,12 @@
         "mergedAtKST": "2026-12-13 09:46"
       },
       "runs": [
+        {
+          "at": "2026-12-13T16:13:26+09:00",
+          "kind": "stocks-ui",
+          "summary": "기존 분배금·자동매매·구 트레이딩 주소를 마켓뷰로 연결. 360px·1150px 메뉴와 세 주소, JS 비활성 리디렉션과 설정 보존 검증 통과. PC 실행기와 설정 코드 변경 없음.",
+          "queueKeys": []
+        },
         {
           "at": "2026-12-13T09:58:05+09:00",
           "kind": "cards-ui",
@@ -96,12 +102,7 @@
       "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
       "updatedAt": "2026-12-12T16:10:00+09:00",
       "lock": null,
-      "lastMergedPR": {
-        "number": 952,
-        "title": "주요 하락장 최저점 기준 | 현재 기준 · 커버드콜 그래프 꽉 채움",
-        "mergedAt": "2026-12-12T16:03:20Z",
-        "mergedAtKST": "2026-12-13 01:03"
-      },
+      "lastMergedPR": null,
       "runs": [
         {
           "at": "2026-12-12",
@@ -1716,6 +1717,62 @@
       "runs": [],
       "openIssues": 0
     },
+    "Calc-entry": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 976,
+        "title": "계산기 진입 안정화: #calc 정규화 + 청크 실패 자동복구",
+        "mergedAt": "2026-12-13T01:17:34Z",
+        "mergedAtKST": "2026-12-13 10:17"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Calc-entry2": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 977,
+        "title": "계산기 진입: 상세 페이지에서도 AI 계산으로",
+        "mergedAt": "2026-12-13T01:21:53Z",
+        "mergedAtKST": "2026-12-13 10:21"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Calc-entry3": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 978,
+        "title": "계산기 진입: 상세 라우트에서도 AI 계산으로(라우터 처리)",
+        "mergedAt": "2026-12-13T01:27:32Z",
+        "mergedAtKST": "2026-12-13 10:27"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Calc-layout": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 974,
+        "title": "계산기 레이아웃 수정: 입력 좌/결과 우",
+        "mergedAt": "2026-12-13T01:00:22Z",
+        "mergedAtKST": "2026-12-13 10:00"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
     "Cleanup": {
       "noteFile": null,
       "role": "",
@@ -1726,6 +1783,34 @@
         "title": "계산기 정리: 플로팅 아이콘·월 조합 제거",
         "mergedAt": "2026-12-13T00:52:29Z",
         "mergedAtKST": "2026-12-13 09:52"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Compact-db": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 973,
+        "title": "내 AI로 계산: 컴팩트 DB·카드 선택기·기존 계산기 대체",
+        "mergedAt": "2026-12-13T00:59:47Z",
+        "mergedAtKST": "2026-12-13 09:59"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Conservative": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 993,
+        "title": "계산 엔진 보수화(과대계산 방지)",
+        "mergedAt": "2026-12-13T06:11:17Z",
+        "mergedAtKST": "2026-12-13 15:11"
       },
       "runs": [],
       "openIssues": 0
@@ -1744,16 +1829,58 @@
       "runs": [],
       "openIssues": 0
     },
-    "Gemini": {
+    "En": {
       "noteFile": null,
       "role": "",
       "updatedAt": null,
       "lock": null,
       "lastMergedPR": {
-        "number": 936,
-        "title": "fix: 한 화면 차트 스크롤 방지, Savings 중복 상단 탭 제거, 인사이트 중복 지수 제거 및 오선 요약 영상 배치",
-        "mergedAt": "2026-12-12T14:50:13Z",
-        "mergedAtKST": "2026-12-12 23:50"
+        "number": 989,
+        "title": "AI 계산: 영문 프롬프트·출력 고정·조합 모드·UI",
+        "mergedAt": "2026-12-13T05:54:09Z",
+        "mergedAtKST": "2026-12-13 14:54"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "En2": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 991,
+        "title": "AI 계산 개편: 엔진·다이제스트·조합 모드",
+        "mergedAt": "2026-12-13T06:03:08Z",
+        "mergedAtKST": "2026-12-13 15:03"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Engine2": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 992,
+        "title": "계산 엔진 보정(한도·전용업종 가드)",
+        "mergedAt": "2026-12-13T06:06:44Z",
+        "mergedAtKST": "2026-12-13 15:06"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Full-db": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 981,
+        "title": "AI 계산: 전체 DB에서 상위 10장 + 발급사별 분할",
+        "mergedAt": "2026-12-13T03:59:56Z",
+        "mergedAtKST": "2026-12-13 12:59"
       },
       "runs": [],
       "openIssues": 0
@@ -1768,6 +1895,34 @@
         "title": "insights: 골드(GLD vs GLDI) 비교 + 지수 탭 연동",
         "mergedAt": "2026-12-12T23:12:36Z",
         "mergedAtKST": "2026-12-13 08:12"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Hide": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 995,
+        "title": "계산기 운영 숨김",
+        "mergedAt": "2026-12-13T07:01:41Z",
+        "mergedAtKST": "2026-12-13 16:01"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Layers": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 996,
+        "title": "해외이벤트 레이어·리스트 보기",
+        "mergedAt": "2026-12-13T07:08:10Z",
+        "mergedAtKST": "2026-12-13 16:08"
       },
       "runs": [],
       "openIssues": 0
@@ -1828,6 +1983,34 @@
       "runs": [],
       "openIssues": 0
     },
+    "Monthly": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 988,
+        "title": "AI 계산: 월별 분할 규칙",
+        "mergedAt": "2026-12-13T05:48:21Z",
+        "mergedAtKST": "2026-12-13 14:48"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Nav-fix": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 979,
+        "title": "계산기 메뉴 클릭 빈 화면 수정",
+        "mergedAt": "2026-12-13T03:13:51Z",
+        "mergedAtKST": "2026-12-13 12:13"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
     "Pay-brand": {
       "noteFile": null,
       "role": "",
@@ -1838,6 +2021,127 @@
         "title": "해외이벤트: 페이사·국제 브랜드사 추가",
         "mergedAt": "2026-12-13T00:50:53Z",
         "mergedAtKST": "2026-12-13 09:50"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Pay-collect": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 980,
+        "title": "페이사 해외결제 이벤트 실제 수집",
+        "mergedAt": "2026-12-13T03:15:53Z",
+        "mergedAtKST": "2026-12-13 12:15"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Qa-fix": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 975,
+        "title": "QA: 호텔·여행 핀 색 통일",
+        "mergedAt": "2026-12-13T01:10:11Z",
+        "mergedAtKST": "2026-12-13 10:10"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Rules": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 987,
+        "title": "AI 계산 규칙 보강(중복·한도·제외)",
+        "mergedAt": "2026-12-13T05:47:14Z",
+        "mergedAtKST": "2026-12-13 14:47"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Simple": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 982,
+        "title": "AI 계산 페이지 단순화",
+        "mergedAt": "2026-12-13T04:42:10Z",
+        "mergedAtKST": "2026-12-13 13:42"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Simple2": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": null,
+      "runs": [],
+      "openIssues": 0
+    },
+    "Simple3": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 984,
+        "title": "AI 계산 페이지 여백 정리",
+        "mergedAt": "2026-12-13T04:52:16Z",
+        "mergedAtKST": "2026-12-13 13:52"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Std": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 994,
+        "title": "계산 표준화 + 사진 입력",
+        "mergedAt": "2026-12-13T06:31:58Z",
+        "mergedAtKST": "2026-12-13 15:31"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Strict": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 986,
+        "title": "AI 프롬프트 초간단(16줄)",
+        "mergedAt": "2026-12-13T05:46:04Z",
+        "mergedAtKST": "2026-12-13 14:46"
+      },
+      "runs": [],
+      "openIssues": 0
+    },
+    "Terse": {
+      "noteFile": null,
+      "role": "",
+      "updatedAt": null,
+      "lock": null,
+      "lastMergedPR": {
+        "number": 985,
+        "title": "AI 답변 최소화: 표 하나 + 연환산 금지 + 별칭표",
+        "mergedAt": "2026-12-13T05:35:24Z",
+        "mergedAtKST": "2026-12-13 14:35"
       },
       "runs": [],
       "openIssues": 0
@@ -1906,20 +2210,6 @@
       },
       "runs": [],
       "openIssues": 0
-    },
-    "기타": {
-      "noteFile": null,
-      "role": "",
-      "updatedAt": null,
-      "lock": null,
-      "lastMergedPR": {
-        "number": 955,
-        "title": "docs(cards): 12일차 검수 기록 — NH A형 '실적 무관' 표시 남은 이유 명시",
-        "mergedAt": "2026-12-12T18:37:48Z",
-        "mergedAtKST": "2026-12-13 03:37"
-      },
-      "runs": [],
-      "openIssues": 0
     }
   },
   "locks": [
@@ -1935,7 +2225,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 242.5,
+      "ageHours": 248.7,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2052,6 +2342,342 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 996,
+      "title": "해외이벤트 레이어·리스트 보기",
+      "agent": "Layers",
+      "branch": "ai/layers",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T07:08:10Z",
+      "mergedAtKST": "2026-12-13 16:08",
+      "createdAt": "2026-12-13T07:08:06Z",
+      "createdAtKST": "2026-12-13 16:08",
+      "area": "3파일 · assets/ 2 · travel/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/996"
+    },
+    {
+      "number": 995,
+      "title": "계산기 운영 숨김",
+      "agent": "Hide",
+      "branch": "ai/hide",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T07:01:41Z",
+      "mergedAtKST": "2026-12-13 16:01",
+      "createdAt": "2026-12-13T07:01:38Z",
+      "createdAtKST": "2026-12-13 16:01",
+      "area": "3파일 · paymorevent/ 3",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/995"
+    },
+    {
+      "number": 994,
+      "title": "계산 표준화 + 사진 입력",
+      "agent": "Std",
+      "branch": "ai/std",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T06:31:58Z",
+      "mergedAtKST": "2026-12-13 15:31",
+      "createdAt": "2026-12-13T06:31:55Z",
+      "createdAtKST": "2026-12-13 15:31",
+      "area": "9파일 · paymorevent/ 8 · .github/ 1",
+      "files": 9,
+      "url": "https://github.com/uio412-source/my-website/pull/994"
+    },
+    {
+      "number": 993,
+      "title": "계산 엔진 보수화(과대계산 방지)",
+      "agent": "Conservative",
+      "branch": "ai/conservative",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T06:11:17Z",
+      "mergedAtKST": "2026-12-13 15:11",
+      "createdAt": "2026-12-13T06:11:14Z",
+      "createdAtKST": "2026-12-13 15:11",
+      "area": "1파일 · paymorevent/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/993"
+    },
+    {
+      "number": 992,
+      "title": "계산 엔진 보정(한도·전용업종 가드)",
+      "agent": "Engine2",
+      "branch": "ai/engine2",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T06:06:44Z",
+      "mergedAtKST": "2026-12-13 15:06",
+      "createdAt": "2026-12-13T06:06:40Z",
+      "createdAtKST": "2026-12-13 15:06",
+      "area": "1파일 · paymorevent/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/992"
+    },
+    {
+      "number": 991,
+      "title": "AI 계산 개편: 엔진·다이제스트·조합 모드",
+      "agent": "En2",
+      "branch": "ai/en2",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T06:03:08Z",
+      "mergedAtKST": "2026-12-13 15:03",
+      "createdAt": "2026-12-13T06:03:04Z",
+      "createdAtKST": "2026-12-13 15:03",
+      "area": "6파일 · paymorevent/ 5 · tools/ai 1",
+      "files": 6,
+      "url": "https://github.com/uio412-source/my-website/pull/991"
+    },
+    {
+      "number": 990,
+      "title": "AI 계산 개편: 엔진·다이제스트·조합 모드",
+      "agent": "En",
+      "branch": "ai/en",
+      "state": "CLOSED",
+      "mergedAt": null,
+      "mergedAtKST": "-",
+      "createdAt": "2026-12-13T06:02:52Z",
+      "createdAtKST": "2026-12-13 15:02",
+      "area": "6파일 · paymorevent/ 5 · tools/ai 1",
+      "files": 6,
+      "url": "https://github.com/uio412-source/my-website/pull/990"
+    },
+    {
+      "number": 989,
+      "title": "AI 계산: 영문 프롬프트·출력 고정·조합 모드·UI",
+      "agent": "En",
+      "branch": "ai/en",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T05:54:09Z",
+      "mergedAtKST": "2026-12-13 14:54",
+      "createdAt": "2026-12-13T05:54:06Z",
+      "createdAtKST": "2026-12-13 14:54",
+      "area": "2파일 · paymorevent/ 2",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/989"
+    },
+    {
+      "number": 988,
+      "title": "AI 계산: 월별 분할 규칙",
+      "agent": "Monthly",
+      "branch": "ai/monthly",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T05:48:21Z",
+      "mergedAtKST": "2026-12-13 14:48",
+      "createdAt": "2026-12-13T05:48:18Z",
+      "createdAtKST": "2026-12-13 14:48",
+      "area": "1파일 · paymorevent/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/988"
+    },
+    {
+      "number": 987,
+      "title": "AI 계산 규칙 보강(중복·한도·제외)",
+      "agent": "Rules",
+      "branch": "ai/rules",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T05:47:14Z",
+      "mergedAtKST": "2026-12-13 14:47",
+      "createdAt": "2026-12-13T05:47:10Z",
+      "createdAtKST": "2026-12-13 14:47",
+      "area": "1파일 · paymorevent/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/987"
+    },
+    {
+      "number": 986,
+      "title": "AI 프롬프트 초간단(16줄)",
+      "agent": "Strict",
+      "branch": "ai/strict",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T05:46:04Z",
+      "mergedAtKST": "2026-12-13 14:46",
+      "createdAt": "2026-12-13T05:46:00Z",
+      "createdAtKST": "2026-12-13 14:46",
+      "area": "1파일 · paymorevent/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/986"
+    },
+    {
+      "number": 985,
+      "title": "AI 답변 최소화: 표 하나 + 연환산 금지 + 별칭표",
+      "agent": "Terse",
+      "branch": "ai/terse",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T05:35:24Z",
+      "mergedAtKST": "2026-12-13 14:35",
+      "createdAt": "2026-12-13T05:35:21Z",
+      "createdAtKST": "2026-12-13 14:35",
+      "area": "8파일 · paymorevent/ 7 · tools/ai 1",
+      "files": 8,
+      "url": "https://github.com/uio412-source/my-website/pull/985"
+    },
+    {
+      "number": 984,
+      "title": "AI 계산 페이지 여백 정리",
+      "agent": "Simple3",
+      "branch": "ai/simple3",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T04:52:16Z",
+      "mergedAtKST": "2026-12-13 13:52",
+      "createdAt": "2026-12-13T04:52:13Z",
+      "createdAtKST": "2026-12-13 13:52",
+      "area": "1파일 · paymorevent/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/984"
+    },
+    {
+      "number": 983,
+      "title": "AI 계산 페이지 여백 정리",
+      "agent": "Simple2",
+      "branch": "ai/simple2",
+      "state": "CLOSED",
+      "mergedAt": null,
+      "mergedAtKST": "-",
+      "createdAt": "2026-12-13T04:51:51Z",
+      "createdAtKST": "2026-12-13 13:51",
+      "area": "33파일 · paymorevent/ 32 · tools/ai 1",
+      "files": 33,
+      "url": "https://github.com/uio412-source/my-website/pull/983"
+    },
+    {
+      "number": 982,
+      "title": "AI 계산 페이지 단순화",
+      "agent": "Simple",
+      "branch": "ai/simple",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T04:42:10Z",
+      "mergedAtKST": "2026-12-13 13:42",
+      "createdAt": "2026-12-13T04:42:07Z",
+      "createdAtKST": "2026-12-13 13:42",
+      "area": "33파일 · paymorevent/ 32 · tools/ai 1",
+      "files": 33,
+      "url": "https://github.com/uio412-source/my-website/pull/982"
+    },
+    {
+      "number": 981,
+      "title": "AI 계산: 전체 DB에서 상위 10장 + 발급사별 분할",
+      "agent": "Full-db",
+      "branch": "ai/full-db",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T03:59:56Z",
+      "mergedAtKST": "2026-12-13 12:59",
+      "createdAt": "2026-12-13T03:59:52Z",
+      "createdAtKST": "2026-12-13 12:59",
+      "area": "32파일 · paymorevent/ 31 · tools/ai 1",
+      "files": 32,
+      "url": "https://github.com/uio412-source/my-website/pull/981"
+    },
+    {
+      "number": 980,
+      "title": "페이사 해외결제 이벤트 실제 수집",
+      "agent": "Pay-collect",
+      "branch": "ai/pay-collect",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T03:15:53Z",
+      "mergedAtKST": "2026-12-13 12:15",
+      "createdAt": "2026-12-13T03:15:49Z",
+      "createdAtKST": "2026-12-13 12:15",
+      "area": "4파일 · .github/ 1 · assets/ 1 · tools/travel 1 외 1곳",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/980"
+    },
+    {
+      "number": 979,
+      "title": "계산기 메뉴 클릭 빈 화면 수정",
+      "agent": "Nav-fix",
+      "branch": "ai/nav-fix",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T03:13:51Z",
+      "mergedAtKST": "2026-12-13 12:13",
+      "createdAt": "2026-12-13T03:13:48Z",
+      "createdAtKST": "2026-12-13 12:13",
+      "area": "2파일 · paymorevent/ 2",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/979"
+    },
+    {
+      "number": 978,
+      "title": "계산기 진입: 상세 라우트에서도 AI 계산으로(라우터 처리)",
+      "agent": "Calc-entry3",
+      "branch": "ai/calc-entry3",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T01:27:32Z",
+      "mergedAtKST": "2026-12-13 10:27",
+      "createdAt": "2026-12-13T01:27:29Z",
+      "createdAtKST": "2026-12-13 10:27",
+      "area": "1파일 · paymorevent/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/978"
+    },
+    {
+      "number": 977,
+      "title": "계산기 진입: 상세 페이지에서도 AI 계산으로",
+      "agent": "Calc-entry2",
+      "branch": "ai/calc-entry2",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T01:21:53Z",
+      "mergedAtKST": "2026-12-13 10:21",
+      "createdAt": "2026-12-13T01:21:50Z",
+      "createdAtKST": "2026-12-13 10:21",
+      "area": "1파일 · paymorevent/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/977"
+    },
+    {
+      "number": 976,
+      "title": "계산기 진입 안정화: #calc 정규화 + 청크 실패 자동복구",
+      "agent": "Calc-entry",
+      "branch": "ai/calc-entry",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T01:17:34Z",
+      "mergedAtKST": "2026-12-13 10:17",
+      "createdAt": "2026-12-13T01:17:31Z",
+      "createdAtKST": "2026-12-13 10:17",
+      "area": "1파일 · paymorevent/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/976"
+    },
+    {
+      "number": 975,
+      "title": "QA: 호텔·여행 핀 색 통일",
+      "agent": "Qa-fix",
+      "branch": "ai/qa-fix",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T01:10:11Z",
+      "mergedAtKST": "2026-12-13 10:10",
+      "createdAt": "2026-12-13T01:10:07Z",
+      "createdAtKST": "2026-12-13 10:10",
+      "area": "2파일 · assets/ 2",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/975"
+    },
+    {
+      "number": 974,
+      "title": "계산기 레이아웃 수정: 입력 좌/결과 우",
+      "agent": "Calc-layout",
+      "branch": "ai/calc-layout",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T01:00:22Z",
+      "mergedAtKST": "2026-12-13 10:00",
+      "createdAt": "2026-12-13T01:00:19Z",
+      "createdAtKST": "2026-12-13 10:00",
+      "area": "1파일 · paymorevent/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/974"
+    },
+    {
+      "number": 973,
+      "title": "내 AI로 계산: 컴팩트 DB·카드 선택기·기존 계산기 대체",
+      "agent": "Compact-db",
+      "branch": "ai/compact-db",
+      "state": "MERGED",
+      "mergedAt": "2026-12-13T00:59:47Z",
+      "mergedAtKST": "2026-12-13 09:59",
+      "createdAt": "2026-12-13T00:59:44Z",
+      "createdAtKST": "2026-12-13 09:59",
+      "area": "12파일 · paymorevent/ 7 · data/ 2 · .github/ 1 외 2곳",
+      "files": 12,
+      "url": "https://github.com/uio412-source/my-website/pull/973"
+    },
     {
       "number": 972,
       "title": "계산기 정리: 플로팅 아이콘·월 조합 제거",
@@ -2261,342 +2887,6 @@
       "area": "3파일 · data/ 2 · docs/ 1",
       "files": 3,
       "url": "https://github.com/uio412-source/my-website/pull/957"
-    },
-    {
-      "number": 956,
-      "title": "data(hotels): 롯데리조트 럭키 뉴 이어 패키지 (12-13 Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-13-pickle2",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T21:28:15Z",
-      "mergedAtKST": "2026-12-13 06:28",
-      "createdAt": "2026-12-12T21:07:29Z",
-      "createdAtKST": "2026-12-13 06:07",
-      "area": "2파일 · data/inbox/hotel-events 2",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/956"
-    },
-    {
-      "number": 955,
-      "title": "docs(cards): 12일차 검수 기록 — NH A형 '실적 무관' 표시 남은 이유 명시",
-      "agent": "기타",
-      "branch": "docs/pickle-audit-1213-note",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T18:37:48Z",
-      "mergedAtKST": "2026-12-13 03:37",
-      "createdAt": "2026-12-12T18:35:06Z",
-      "createdAtKST": "2026-12-13 03:35",
-      "area": "1파일 · docs/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/955"
-    },
-    {
-      "number": 954,
-      "title": "chore(agent): Pickle 12일차 검수 기록 — NH 국민행복 A형 실적 조건·현황판",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-13-pickle",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T18:32:30Z",
-      "mergedAtKST": "2026-12-13 03:32",
-      "createdAt": "2026-12-12T18:29:26Z",
-      "createdAtKST": "2026-12-13 03:29",
-      "area": "5파일 · docs/ 2 · data/ 1 · data/inbox/card-terms 1 외 1곳",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/954"
-    },
-    {
-      "number": 953,
-      "title": "fix(cards): 카드 12일차 야간 검수 — 원문 대조 312장, A13 20→3·A14 2→0",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-13-pickle",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T18:26:11Z",
-      "mergedAtKST": "2026-12-13 03:26",
-      "createdAt": "2026-12-12T18:23:50Z",
-      "createdAtKST": "2026-12-13 03:23",
-      "area": "9파일 · data/inbox/card-terms 3 · data/ 2 · docs/ 2 외 1곳",
-      "files": 9,
-      "url": "https://github.com/uio412-source/my-website/pull/953"
-    },
-    {
-      "number": 951,
-      "title": "차트 칸 꽉 채우기: 마켓뷰·관심종목 차트 좌우 여백 제거",
-      "agent": "기타",
-      "branch": "fix/chart-fill",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T16:03:23Z",
-      "mergedAtKST": "2026-12-13 01:03",
-      "createdAt": "2026-12-12T16:02:44Z",
-      "createdAtKST": "2026-12-13 01:02",
-      "area": "4파일 · assets/ 3 · 루트 1",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/951"
-    },
-    {
-      "number": 952,
-      "title": "주요 하락장 최저점 기준 | 현재 기준 · 커버드콜 그래프 꽉 채움",
-      "agent": "Claude",
-      "branch": "ai/claude/crash-basis",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T16:03:20Z",
-      "mergedAtKST": "2026-12-13 01:03",
-      "createdAt": "2026-12-12T16:02:46Z",
-      "createdAtKST": "2026-12-13 01:02",
-      "area": "6파일 · assets/ 3 · 루트 2 · docs/ 1",
-      "files": 6,
-      "url": "https://github.com/uio412-source/my-website/pull/952"
-    },
-    {
-      "number": 950,
-      "title": "Pages: 예전 방식 배포보다 Actions 배포가 항상 나중에 올라가게 (QQQ 빠짐 방지)",
-      "agent": "기타",
-      "branch": "claude/pages-legacy-race",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T15:58:24Z",
-      "mergedAtKST": "2026-12-13 00:58",
-      "createdAt": "2026-12-12T15:57:44Z",
-      "createdAtKST": "2026-12-13 00:57",
-      "area": "1파일 · .github/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/950"
-    },
-    {
-      "number": 949,
-      "title": "증시상황·Hotel & Travel 유리 느낌 맞춤",
-      "agent": "Claude",
-      "branch": "ai/claude/ht-glass",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T15:55:41Z",
-      "mergedAtKST": "2026-12-13 00:55",
-      "createdAt": "2026-12-12T15:54:57Z",
-      "createdAtKST": "2026-12-13 00:54",
-      "area": "12파일 · assets/ 4 · hotels/ 3 · travel/ 2 외 2곳",
-      "files": 12,
-      "url": "https://github.com/uio412-source/my-website/pull/949"
-    },
-    {
-      "number": 948,
-      "title": "사이트 전체 유리 느낌 통일 · 마켓뷰 차트 양옆 맞춤 · 큐레이션 한 줄 목록",
-      "agent": "기타",
-      "branch": "fix/glass-sitewide",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T15:51:52Z",
-      "mergedAtKST": "2026-12-13 00:51",
-      "createdAt": "2026-12-12T15:51:15Z",
-      "createdAtKST": "2026-12-13 00:51",
-      "area": "5파일 · assets/ 2 · paymorevent/ 2 · 루트 1",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/948"
-    },
-    {
-      "number": 947,
-      "title": "인사이트 증시상황 빈칸 제거 · 항공사 타일 코드",
-      "agent": "Claude",
-      "branch": "ai/claude/insights-yt-spacing",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T15:50:49Z",
-      "mergedAtKST": "2026-12-13 00:50",
-      "createdAt": "2026-12-12T15:49:53Z",
-      "createdAtKST": "2026-12-13 00:49",
-      "area": "5파일 · assets/ 2 · travel/ 2 · 루트 1",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/947"
-    },
-    {
-      "number": 945,
-      "title": "인사이트 '증시상황' 유튜브 3채널 · Hotel & Travel 화면 정리",
-      "agent": "Claude",
-      "branch": "ai/claude/insights-youtube",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T15:45:31Z",
-      "mergedAtKST": "2026-12-13 00:45",
-      "createdAt": "2026-12-12T15:43:19Z",
-      "createdAtKST": "2026-12-13 00:43",
-      "area": "23파일 · assets/ 6 · tools/ungjup 4 · hotels/ 3 외 6곳",
-      "files": 23,
-      "url": "https://github.com/uio412-source/my-website/pull/945"
-    },
-    {
-      "number": 946,
-      "title": "fix: 첫 화면 Cards & Pay, QQQ 빠짐 방지, Stocks 한 화면, 관심 기본 종목 추가, Cards 유리 칸",
-      "agent": "기타",
-      "branch": "fix/landing-cards",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T15:44:17Z",
-      "mergedAtKST": "2026-12-13 00:44",
-      "createdAt": "2026-12-12T15:43:35Z",
-      "createdAtKST": "2026-12-13 00:43",
-      "area": "22파일 · assets/ 7 · paymorevent/ 3 · 루트 3 외 7곳",
-      "files": 22,
-      "url": "https://github.com/uio412-source/my-website/pull/946"
-    },
-    {
-      "number": 944,
-      "title": "Hotel & Travel 다듬기: 휴대폰 호텔검색 버튼, 해외결제 이벤트 반복 문구 정리",
-      "agent": "Claude",
-      "branch": "ai/claude/hotel-travel-polish",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T15:33:41Z",
-      "mergedAtKST": "2026-12-13 00:33",
-      "createdAt": "2026-12-12T15:31:17Z",
-      "createdAtKST": "2026-12-13 00:31",
-      "area": "3파일 · assets/ 1 · tools/travel 1 · travel/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/944"
-    },
-    {
-      "number": 943,
-      "title": "fix: 마켓뷰 차트 노트북 한 화면 맞춤, 휴대폰 차트모드 그래프 높이 키움",
-      "agent": "기타",
-      "branch": "fix/stocks-chart-fit",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T15:30:56Z",
-      "mergedAtKST": "2026-12-13 00:30",
-      "createdAt": "2026-12-12T15:30:10Z",
-      "createdAtKST": "2026-12-13 00:30",
-      "area": "5파일 · 루트 3 · assets/ 2",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/943"
-    },
-    {
-      "number": 942,
-      "title": "공개본 정기 재빌드를 비밀값 없이 (cf-public 브랜치) + PR 묶기 규칙",
-      "agent": "기타",
-      "branch": "claude/cf-cron-commit",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T15:25:10Z",
-      "mergedAtKST": "2026-12-13 00:25",
-      "createdAt": "2026-12-12T15:24:23Z",
-      "createdAtKST": "2026-12-13 00:24",
-      "area": "2파일 · .github/ 1 · 루트 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/942"
-    },
-    {
-      "number": 941,
-      "title": "fix: 인사이트 휴대폰 표 깨짐 복구, 카드·패널 디자인 규칙 복구, 인사이트 머리말 정렬",
-      "agent": "기타",
-      "branch": "fix/insights-mobile",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T15:24:41Z",
-      "mergedAtKST": "2026-12-13 00:24",
-      "createdAt": "2026-12-12T15:23:39Z",
-      "createdAtKST": "2026-12-13 00:23",
-      "area": "3파일 · 루트 2 · assets/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/941"
-    },
-    {
-      "number": 940,
-      "title": "오선 영상 자동 갱신 · Mr. Hotel & Travel 4탭 통합 · 여행지 해외결제 이벤트",
-      "agent": "Claude",
-      "branch": "ai/claude/oson-auto-hotel-travel",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T15:22:10Z",
-      "mergedAtKST": "2026-12-13 00:22",
-      "createdAt": "2026-12-12T15:20:50Z",
-      "createdAtKST": "2026-12-13 00:20",
-      "area": "28파일 · assets/ 7 · hotels/ 4 · travel/ 4 외 8곳",
-      "files": 28,
-      "url": "https://github.com/uio412-source/my-website/pull/940"
-    },
-    {
-      "number": 939,
-      "title": "정기 재빌드 때 공개본(Cloudflare)도 같이 다시 빌드",
-      "agent": "기타",
-      "branch": "claude/cf-cron-hook",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T15:18:26Z",
-      "mergedAtKST": "2026-12-13 00:18",
-      "createdAt": "2026-12-12T15:17:01Z",
-      "createdAtKST": "2026-12-13 00:17",
-      "area": "2파일 · .github/ 1 · 루트 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/939"
-    },
-    {
-      "number": 938,
-      "title": "docs: GitHub Pages·공개본 동시 배포 원칙 명시",
-      "agent": "기타",
-      "branch": "claude/agents-deploy-sync",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T15:13:43Z",
-      "mergedAtKST": "2026-12-13 00:13",
-      "createdAt": "2026-12-12T15:13:08Z",
-      "createdAtKST": "2026-12-13 00:13",
-      "area": "1파일 · 루트 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/938"
-    },
-    {
-      "number": 937,
-      "title": "fix: 주식 화면 스크롤 잠김 해제 · 호텔 칩 겹침 · 오선 카드 문구",
-      "agent": "기타",
-      "branch": "fix/layout-scroll-tabs",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T15:07:08Z",
-      "mergedAtKST": "2026-12-13 00:07",
-      "createdAt": "2026-12-12T15:04:20Z",
-      "createdAtKST": "2026-12-13 00:04",
-      "area": "5파일 · 루트 3 · assets/ 2",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/937"
-    },
-    {
-      "number": 936,
-      "title": "fix: 한 화면 차트 스크롤 방지, Savings 중복 상단 탭 제거, 인사이트 중복 지수 제거 및 오선 요약 영상 배치",
-      "agent": "Gemini",
-      "branch": "ai/gemini/noscroll-savings-insights",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T14:50:13Z",
-      "mergedAtKST": "2026-12-12 23:50",
-      "createdAt": "2026-12-12T14:49:33Z",
-      "createdAtKST": "2026-12-12 23:49",
-      "area": "5파일 · assets/ 2 · data/ 1 · savings/ 1 외 1곳",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/936"
-    },
-    {
-      "number": 934,
-      "title": "공개용 복제본(Cloudflare Pages) 배포 준비: 루트 주소 빌드 지원",
-      "agent": "기타",
-      "branch": "claude/cloudflare-pages-copy",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T14:22:53Z",
-      "mergedAtKST": "2026-12-12 23:22",
-      "createdAt": "2026-12-12T14:15:30Z",
-      "createdAtKST": "2026-12-12 23:15",
-      "area": "7파일 · paymorevent/ 2 · 루트 2 · .github/ 1 외 2곳",
-      "files": 7,
-      "url": "https://github.com/uio412-source/my-website/pull/934"
-    },
-    {
-      "number": 935,
-      "title": "feat: 기본 관심종목 5종(QQQ·SPY·GLD·코스피·BTCUSDT) 탑재 및 포인트 가치(메리어트 10원·힐튼 6원·아멕스 MR 10원) 반영",
-      "agent": "Gemini",
-      "branch": "ai/gemini/defaults-and-valuations",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T14:20:08Z",
-      "mergedAtKST": "2026-12-12 23:20",
-      "createdAt": "2026-12-12T14:15:33Z",
-      "createdAtKST": "2026-12-12 23:15",
-      "area": "3파일 · paymorevent/ 2 · data/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/935"
-    },
-    {
-      "number": 933,
-      "title": "feat(stocks): 일봉·주봉·월봉 및 3개월~전체 기간 선택 추가, 모바일 차트 한눈에 높이 최적화",
-      "agent": "Gemini",
-      "branch": "ai/gemini/stocks-chart-fit",
-      "state": "MERGED",
-      "mergedAt": "2026-12-12T14:09:22Z",
-      "mergedAtKST": "2026-12-12 23:09",
-      "createdAt": "2026-12-12T14:05:27Z",
-      "createdAtKST": "2026-12-12 23:05",
-      "area": "6파일 · assets/ 4 · 루트 2",
-      "files": 6,
-      "url": "https://github.com/uio412-source/my-website/pull/933"
     }
   ],
   "queue": {
