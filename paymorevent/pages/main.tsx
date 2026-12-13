@@ -103,6 +103,7 @@ function watchHash(sync: () => void) {
 }
 function Landing() {
   const hash = useSyncExternalStore(watchHash, () => location.hash);
+  if (hash === '#calc') { location.replace(sitePath('#ai-advisor')); return null; }
   if (hash === '#ai-advisor' || hash.startsWith('#ai-advisor/')) {
     return <Suspense fallback={<Status message="AI 카드 분석을 불러오고 있어요."/>}><AiAdvisor/></Suspense>;
   }

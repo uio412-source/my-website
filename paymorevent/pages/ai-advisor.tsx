@@ -1,11 +1,11 @@
 import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {ArrowUpRight, CheckIcon, Copy, FileText, Lock} from 'lucide-react';
 import {SiteFooter, SiteHeader} from '@/components/customer-shell';
+import {sitePath} from '@/lib/site-path';
 import {SparkleStar} from '@/components/sparkle-icon';
 
 const BASE_DB_URL = 'https://uio412-source.github.io/my-website/paymorevent';
-const CARD_LIST_URL = `${BASE_DB_URL}/card-list.json`;
-const CARD_SEARCH_URL = `${BASE_DB_URL}/card-search.json`;
+const CARD_LIST_URL = `${BASE_DB_URL}/ai/cards.json`;
 const CARD_DETAIL_TEMPLATE = `${BASE_DB_URL}/card-data/<id>.json`;
 
 export const AI_ADVISOR_PROMPT = [
@@ -17,16 +17,22 @@ export const AI_ADVISOR_PROMPT = [
   '- 여러 달 내역이면 월별로 나누어 월별 전월실적과 한도를 계산한 뒤 연간(12개월)으로 합산한다. 12개월 미만이면 월평균 소비 패턴을 12개월로 환산하고 가정에 명시한다.',
   '',
   '[참조 데이터 (공개 JSON)]',
-  `- 카드 목록 (id·발급사·이름·연회비·전월실적·혜택 요약): ${CARD_LIST_URL}`,
-  `- 검색·혜택 텍스트: ${CARD_SEARCH_URL}`,
+  '- 붙여넣은 내 카드 데이터(JSON)가 있으면 먼저 사용하고 선택한 카드끼리 비교한다.',
+  `- 전체 카드 DB: ${CARD_LIST_URL}`,
+  '- 발급사와 상품명을 구분하고 공백·괄호 기호·"카드"를 제거해 대소문자 구분 없이 name과 aliases를 모두 대조한다.',
+  '- 정식 상품명 일치를 우선한다. 같은 별칭이 여러 카드에 해당하면 상품명을 다시 확인한다.',
+  '- 전체 DB까지 확인해 실제로 없는 카드에만 "DB에 없음"이라고만 답한다. 추정하지 않는다.',
+  '- URL을 읽지 못하면 누락으로 단정하지 말고 내 카드 데이터(JSON)를 요청한다.',
+  '- 요약 설명은 최대 120자다. 생략된 조건은 상세에서 확인하고 확인할 수 없으면 "확인 필요"로 표시한다.',
   `- 카드 상세 (후보 카드 정밀 확인): ${CARD_DETAIL_TEMPLATE}`,
   '',
   '[필드 의미]',
   '- benefits[]: category(업종), rate(할인·적립률), cap(월 한도·건당 한도), minimumSpend(혜택별 전월실적)',
   '- minimumSpend: 카드 기본 전월실적 기준(원)',
+  '- pickingScenarios[]: monthlySpend(월 이용액), monthlyBenefit(월 혜택), annualFee(연회비)',
+  '[상세 JSON에 있는 경우에만 적용]',
   '- spendExclusions: 전월실적 제외 항목 목록',
   '- benefitExclusions: 혜택(할인·적립) 제외 항목 목록',
-  '- pickingScenarios[]: monthlySpend(월 이용액), monthlyBenefit(월 혜택), annualFee(연회비)',
   '- paymentEligibility: 상품권(상품권 가능)·관리비·국세·지방세 각각의 spend(실적 인정) / benefit(혜택 적용) = allowed | excluded | unknown',
   '',
   '[계산 규칙]',
@@ -55,13 +61,13 @@ const STEPS = [
   },
   {
     num: '②',
-    title: '프롬프트 복사 → 내 AI에 붙여넣기',
-    desc: '아래 프롬프트를 복사해 ChatGPT·Gemini·Claude 등 본인 AI에 결제내역과 함께 붙여넣습니다.',
+    title: '내 카드 선택 후 둘 다 복사',
+    desc: '프롬프트와 카드 데이터를 복사해 개인정보를 가린 결제내역과 함께 AI에 붙여넣습니다.',
   },
   {
     num: '③',
     title: '분석표·추천 순위 확인',
-    desc: '가맹점별 혜택 적용 내역과 연간 순이익·피킹률 TOP 10 순위표를 바로 확인합니다.',
+    desc: '가맹점별 혜택 적용 내역과 연간 순이익·피킹률 상위 10장까지의 순위표를 바로 확인합니다.',
   },
 ] as const;
 
@@ -82,11 +88,50 @@ const SAMPLE_TABLE_B = [
 const DB_FIELDS = [
   {name: 'benefits[]', desc: 'category(업종) · rate(할인/적립률) · cap(월/건당 한도) · minimumSpend(혜택별 전월실적)'},
   {name: 'minimumSpend', desc: '카드 기본 전월실적 기준(원). 미달 시 혜택을 0원으로 판정'},
-  {name: 'spendExclusions', desc: '전월실적 산정에서 제외되는 결제 항목 목록'},
-  {name: 'benefitExclusions', desc: '할인·적립 혜택에서 제외되는 결제 항목 목록'},
+  {name: 'aliases', desc: '상품명과 함께 대조할 다른 이름'},
+  {name: 'spendExclusions (상세)', desc: '전월실적 산정에서 제외되는 결제 항목 목록'},
+  {name: 'benefitExclusions (상세)', desc: '할인·적립 혜택에서 제외되는 결제 항목 목록'},
   {name: 'pickingScenarios[]', desc: '검증된 시나리오: monthlySpend(월 이용액) · monthlyBenefit(월 혜택) · annualFee(연회비)'},
-  {name: 'paymentEligibility', desc: '상품권(상품권 가능) · 관리비 · 국세 · 지방세 각각의 spend / benefit = allowed | excluded | unknown'},
+  {name: 'paymentEligibility (상세)', desc: '상품권(상품권 가능) · 관리비 · 국세 · 지방세 각각의 spend / benefit = allowed | excluded | unknown'},
 ] as const;
+
+type AdvisorCard = {
+  id: string;
+  issuer: string;
+  name: string;
+  aliases: string[];
+  benefits: {category: string; title?: string; detail?: string}[];
+};
+
+function normalize(text: string) {
+  return text.toLowerCase().replace(/[\s()（）]|카드/g, '');
+}
+
+async function loadCards(): Promise<AdvisorCard[]> {
+  const [db, extra] = await Promise.all(['cards', 'details'].map(async name => {
+    const response = await fetch(sitePath(`ai/${name}.json`));
+    if (!response.ok) throw new Error('카드 데이터 오류');
+    return response.json();
+  }));
+  if (db.built !== extra.built || db.count !== extra.count) throw new Error('카드 버전 불일치');
+  return db.cards.map((card: AdvisorCard) => ({
+    annualFeeMin: null,
+    minimumSpend: null,
+    brands: [],
+    benefitKinds: [],
+    categories: [],
+    pickingScenarios: [],
+    ...card,
+    benefits: card.benefits.map((row, i) => ({
+      rate: null,
+      cap: null,
+      minimumSpend: null,
+      ...row,
+      title: row.title ?? row.category,
+      detail: row.detail ?? extra.details[card.id]?.[i],
+    })),
+  }));
+}
 
 function fallbackCopy(text: string): boolean {
   const area = document.createElement('textarea');
@@ -110,7 +155,35 @@ function fallbackCopy(text: string): boolean {
 export default function AiAdvisor() {
   const main = useRef<HTMLElement>(null);
   const timer = useRef<number | undefined>(undefined);
-  const [copied, setCopied] = useState(false);
+  const [cards, setCards] = useState<AdvisorCard[]>([]);
+  const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
+  const [query, setQuery] = useState('');
+  const [selected, setSelected] = useState<AdvisorCard[]>([]);
+  const [copied, setCopied] = useState('');
+  const snippet = selected.length ? JSON.stringify({cards: selected}) : '';
+  const words = query.split(/\s+/).map(normalize).filter(Boolean);
+  const exactName = (card: AdvisorCard) => Number(normalize(card.name) === normalize(query));
+  const matches = words.length ? cards.filter(card => {
+    const names = [card.name, card.issuer, ...card.aliases, card.issuer + card.name].map(normalize);
+    return words.every(word => names.some(name => name.includes(word)));
+  }).sort((a, b) => exactName(b) - exactName(a)) : [];
+
+  async function startSearch() {
+    if (status === 'ready' || status === 'loading') return;
+    setStatus('loading');
+    try {
+      setCards(await loadCards());
+      setStatus('ready');
+    } catch {
+      setStatus('error');
+    }
+  }
+
+  function toggle(card: AdvisorCard, checked: boolean) {
+    setSelected(prev => checked ? [...prev, card] : prev.filter(c => c.id !== card.id));
+    setCopied('');
+    setToast('');
+  }
   const [toast, setToast] = useState('');
 
   useLayoutEffect(() => {
@@ -125,32 +198,30 @@ export default function AiAdvisor() {
     if (timer.current !== undefined) window.clearTimeout(timer.current);
   }, []);
 
-  const showToast = (message: string, markCopied: boolean) => {
-    if (timer.current !== undefined) window.clearTimeout(timer.current);
-    setCopied(markCopied);
-    setToast(message);
+  async function handleCopy(label: string, text: string) {
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch {
+      ok = fallbackCopy(text);
+    }
+    window.clearTimeout(timer.current);
+    setCopied(ok ? label : '');
+    setToast(ok ? '복사했어요. 개인정보를 가린 결제내역과 함께 붙여넣으세요.' : '자동 복사에 실패했어요. 본문을 직접 선택해 복사해 주세요.');
     timer.current = window.setTimeout(() => {
-      setCopied(false);
+      setCopied('');
       setToast('');
     }, 2600);
-  };
+  }
 
-  const handleCopy = async () => {
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(AI_ADVISOR_PROMPT);
-        showToast('프롬프트를 복사했어요. 본인 AI에 결제내역과 함께 붙여넣으세요.', true);
-        return;
-      }
-    } catch {
-      // 클립보드 API가 거부된 환경에서는 아래 fallback으로 복사 시도
-    }
-    if (fallbackCopy(AI_ADVISOR_PROMPT)) {
-      showToast('프롬프트를 복사했어요. 본인 AI에 결제내역과 함께 붙여넣으세요.', true);
-    } else {
-      showToast('자동 복사에 실패했어요. 프롬프트 본문을 직접 선택해 복사해 주세요.', false);
-    }
-  };
+  function copyButton(label: string, text: string) {
+    return <button type="button" disabled={!text} className="mc-btn primary ai-copy-btn"
+      aria-label={label} onClick={() => handleCopy(label, text)}>
+      {copied === label ? <CheckIcon aria-hidden="true" /> : <Copy aria-hidden="true" />}
+      {copied === label ? '복사됨' : label === '둘 다 복사' ? label : '복사'}
+    </button>;
+  }
 
   return <div className="pm-site mc">
     <a className="pm-skip" href="#main-content" onClick={e => { e.preventDefault(); main.current?.focus(); }}>본문으로 이동</a>
@@ -179,21 +250,45 @@ export default function AiAdvisor() {
         </ol>
       </section>
 
-      <section className="ai-sec" aria-labelledby="ai-prompt-title">
+      <section className="ai-sec" aria-labelledby="ai-select-title">
         <div className="ai-sec-head">
-          <h2 id="ai-prompt-title">그대로 복사해서 쓰는 프롬프트</h2>
+          <h2 id="ai-select-title">내 카드 선택</h2>
+          <span aria-live="polite">{selected.length} / 12장</span>
         </div>
-        <p className="ai-sec-sub">별도 수정 없이 복사한 뒤, 본인 AI 대화창에 결제내역과 함께 붙여넣으면 바로 동작합니다.</p>
-        <div className="ai-prompt-box">
-          <div className="ai-prompt-bar">
-            <span className="ai-prompt-meta"><FileText aria-hidden="true" />카드 혜택 계산 프롬프트 (한국어)</span>
-            <button type="button" className="mc-btn primary ai-copy-btn" onClick={handleCopy}>
-              {copied ? <CheckIcon aria-hidden="true" /> : <Copy aria-hidden="true" />}
-              {copied ? '복사됨' : '복사'}
-            </button>
+        <p className="ai-sec-sub">AI가 카드 정보를 못 읽는다면 이 JSON을 함께 붙여넣으세요.</p>
+        <input className="ai-search" type="search" aria-label="카드 검색" placeholder="카드명·카드사·별칭 검색"
+          value={query} onFocus={startSearch} onChange={e => { setQuery(e.target.value); startSearch(); }} />
+        {status === 'loading' && <p role="status">카드 목록을 불러오는 중입니다.</p>}
+        {status === 'error' && <p role="alert">카드 목록을 불러오지 못했습니다. <button className="mc-btn" onClick={startSearch}>다시 시도</button></p>}
+        {status === 'ready' && words.length > 0 && (
+          matches.length ? <div className="ai-results">
+            {matches.map(card => {
+              const checked = selected.some(c => c.id === card.id);
+              return <label key={card.id}>
+                <input type="checkbox" checked={checked} disabled={!checked && selected.length >= 12}
+                  onChange={e => toggle(card, e.target.checked)} />
+                <span>{card.name} <small>{card.issuer}</small></span>
+              </label>;
+            })}
+          </div> : <p role="status">일치하는 카드가 없습니다. 다른 이름으로 검색해 보세요.</p>
+        )}
+        <div className="ai-chosen">
+          {selected.map(card => <button key={card.id} aria-label={`${card.name} 선택 해제`}
+            onClick={() => toggle(card, false)}>{card.name} ×</button>)}
+        </div>
+        <div className="ai-sec-head">
+          <strong>붙여넣기 전 카드번호·이름을 가려 주세요.</strong>
+          {copyButton('둘 다 복사', snippet && `${AI_ADVISOR_PROMPT}\n---\n${snippet}`)}
+        </div>
+        {[['프롬프트', AI_ADVISOR_PROMPT], ['내 카드 데이터(JSON)', snippet]].map(([title, content]) => (
+          <div key={title} className="ai-prompt-box">
+            <div className="ai-prompt-bar">
+              <h3 className="ai-prompt-meta"><FileText aria-hidden="true" />{title}</h3>
+              {copyButton(`${title} 복사`, content)}
+            </div>
+            <pre className="ai-prompt-code"><code>{content || '카드를 선택하면 여기에 JSON이 표시됩니다.'}</code></pre>
           </div>
-          <pre className="ai-prompt-code"><code>{AI_ADVISOR_PROMPT}</code></pre>
-        </div>
+        ))}
       </section>
 
       <section className="ai-sec" aria-labelledby="ai-sample-title">
@@ -274,7 +369,7 @@ export default function AiAdvisor() {
         <ul>
           <li>결제내역 파일을 <strong>서버로 보내지 않습니다.</strong> 이 페이지에는 파일 업로드 기능도, 서버 저장도 없습니다.</li>
           <li>모든 분석은 사용자가 직접 사용하는 AI(ChatGPT·Gemini·Claude 등) 안에서만 이루어집니다.</li>
-          <li>AI에 붙여넣기 전 카드번호·이름·주민번호 등 개인정보는 마스킹하는 것을 권장합니다 (예: <code>1234-****-****-5678</code>).</li>
+          <li>AI에 붙여넣기 전 카드번호·이름·주민번호 등 개인정보는 반드시 마스킹하세요 (예: <code>1234-****-****-5678</code>).</li>
         </ul>
       </section>
 
@@ -286,21 +381,14 @@ export default function AiAdvisor() {
           <ul className="ai-db-urls">
             <li>
               <strong>카드 목록 JSON</strong>
-              <p>전체 카드의 id·발급사·이름·연회비·전월실적·혜택 요약·피킹률 시나리오·결제 인정 판정</p>
+              <p>전체 카드의 id·발급사·이름·연회비·전월실적·별칭·혜택 요약·피킹률 시나리오</p>
               <a className="ai-db-url" href={CARD_LIST_URL} target="_blank" rel="noopener noreferrer">
                 {CARD_LIST_URL}<ArrowUpRight aria-hidden="true" />
               </a>
             </li>
             <li>
-              <strong>검색·혜택 텍스트 JSON</strong>
-              <p>카드 id별 전체 혜택·검색 텍스트 색인</p>
-              <a className="ai-db-url" href={CARD_SEARCH_URL} target="_blank" rel="noopener noreferrer">
-                {CARD_SEARCH_URL}<ArrowUpRight aria-hidden="true" />
-              </a>
-            </li>
-            <li>
               <strong>개별 카드 상세 JSON</strong>
-              <p>후보 카드의 세부 한도·실적 제외·혜택 제외·상품설명서 원문 (<code>card-list.json</code>의 <code>id</code>를 <code>&lt;id&gt;</code>에 대입)</p>
+              <p>후보 카드의 세부 한도·실적 제외·혜택 제외·상품설명서 원문 (<code>ai/cards.json</code>의 <code>id</code>를 <code>&lt;id&gt;</code>에 대입)</p>
               <code className="ai-db-url">{CARD_DETAIL_TEMPLATE}</code>
             </li>
           </ul>

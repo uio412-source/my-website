@@ -10,12 +10,11 @@ export const SECTIONS = [
   {id: 'cashback', label: '발급이벤트', short: '발급혜택', Icon: BadgePercent},
   {id: 'events', label: '카드사 이벤트', short: '이벤트', Icon: Ticket},
   {id: 'mine', label: '내 혜택', short: '내 혜택', Icon: Wallet},
-  {id: 'calc', label: '카드 계산기', short: '계산기', Icon: SparkleStar},
-  {id: 'ai-advisor', label: 'AI 카드 분석', short: 'AI 분석', Icon: SparkleStar},
+  {id: 'ai-advisor', label: '내 AI로 계산', short: 'AI계산', Icon: SparkleStar},
 ] as const;
 
 // 상단 메뉴·하단 탭바에서 뺀 섹션. 화면과 주소는 그대로 두고, 바닥글 '전체 메뉴'에서만 보여 줌
-export const NAV_HIDDEN = new Set<string>(['cashback', 'ai-advisor']);
+export const NAV_HIDDEN = new Set<string>(['cashback']);
 export const NAV_SECTIONS = SECTIONS.filter(section => !NAV_HIDDEN.has(section.id));
 
 type NavProps = {current?: string; onNav?: (id: string) => void};
