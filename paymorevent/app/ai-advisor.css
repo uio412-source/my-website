@@ -594,3 +594,9 @@ code.ai-db-url {
 
 /* 히어로는 카드 없이 배경에 바로 */
 .ai-hero { border: 0; background: transparent; box-shadow: none; padding: 4px 2px 0; margin-bottom: 18px; }
+
+.ai-paste { width: 100%; min-height: 120px; margin: 10px 0 12px; padding: 12px 14px; border-radius: 14px;
+  border: 1px solid color-mix(in srgb, #2456e8 16%, transparent); background: color-mix(in srgb, #fff 86%, transparent);
+  font: inherit; font-size: .9rem; line-height: 1.5; resize: vertical; }
+.ai-paste:focus { outline: 2px solid color-mix(in srgb, #2456e8 45%, transparent); outline-offset: 1px; }
+.ai-calc .ai-sample-table { margin-top: 12px; }

@@ -3,6 +3,8 @@ import {ArrowUpRight, CheckIcon, Copy, FileText, Lock} from 'lucide-react';
 import {SiteFooter, SiteHeader} from '@/components/customer-shell';
 import {sitePath} from '@/lib/site-path';
 import {SparkleStar} from '@/components/sparkle-icon';
+import digest from '@/data/digest.txt?raw';
+import {parseTransactions, computeRanking} from '@/lib/calc';
 
 const BASE_DB_URL = 'https://uio412-source.github.io/my-website/paymorevent';
 const CARD_LIST_URL = `${BASE_DB_URL}/ai/cards.json`;
@@ -49,9 +51,13 @@ export function advisorPrompt(mode: AdvisorMode = '1'): string {
     '- Owned cards are marked "(보유)". Unknown cell: "확인 필요".',
     '',
     '[DATA]',
-    `- cards: ${CARD_LIST_URL}`,
+    'DIGEST of 300 cards: id|name|issuer|annualFee|minSpend|category:rate:cap;...  Use this first.',
+    digest,
+    `- full DB: ${CARD_LIST_URL}`,
     `- aliases: ${ALIAS_URL}`,
-    '- If benefits[].cap contains conditions like "once per day", obey them.',
+    '- If a cap text mentions conditions like "once per day", obey them.',
+    '- If a card has no numeric data in the digest and the URL is unreadable, do NOT list it with "확인 필요".',
+    '- If nothing can be computed at all, output exactly: DATA_UNAVAILABLE',
     '',
     '[OUTPUT - LOCKED]',
     'Output exactly one table. Never write anything before or after it:',
@@ -176,6 +182,9 @@ export default function AiAdvisor() {
   const [selected, setSelected] = useState<AdvisorCard[]>([]);
   const [copied, setCopied] = useState('');
   const [mode, setMode] = useState<AdvisorMode>('1');
+  const [paste, setPaste] = useState('');
+  const [calc, setCalc] = useState<{spend: number; rows: any[]} | null>(null);
+  const [calcState, setCalcState] = useState<'idle' | 'loading' | 'error'>('idle');
   const prompt = advisorPrompt(mode);
   const snippet = selected.length ? JSON.stringify({cards: selected}) : '';
   const words = query.split(/\s+/).map(normalize).filter(Boolean);
@@ -230,6 +239,21 @@ export default function AiAdvisor() {
       setCopied('');
       setToast('');
     }, 2600);
+  }
+
+  async function runCalc() {
+    setCalcState('loading');
+    try {
+      const cards = await loadCards();
+      const tx = parseTransactions(paste);
+      if (!tx.length) throw new Error('no transactions');
+      const owned = new Set(selected.map((c) => c.id));
+      const result = computeRanking(cards as any, tx, {top: 10, ownedIds: owned});
+      setCalc(result);
+      setCalcState('idle');
+    } catch {
+      setCalcState('error');
+    }
   }
 
   function copyButton(label: string, text: string, display?: string, ghost = false) {
@@ -305,6 +329,36 @@ export default function AiAdvisor() {
           <summary>프롬프트 미리보기</summary>
           <pre className="ai-prompt-code"><code>{prompt}</code></pre>
         </details>
+      </section>
+
+      <section className="ai-sec ai-calc" aria-labelledby="ai-calc-title">
+        <h2 id="ai-calc-title">여기서 바로 계산</h2>
+        <p className="ai-sec-sub">카드사·페이 앱에서 복사한 이용내역을 붙여넣으면 브라우저에서 바로 계산합니다. 서버로 보내지 않습니다.</p>
+        <textarea className="ai-paste" value={paste} onChange={(e) => setPaste(e.target.value)}
+          placeholder={'2026-12-10 메가커피 2,000원\n2026-12-10 롯데마트 잠실 31,000원'} aria-label="결제내역 붙여넣기" />
+        <div className="ai-cta-row">
+          <button type="button" className="mc-btn primary ai-copy-btn" onClick={runCalc}
+            disabled={!paste.trim() || calcState === 'loading'}>
+            {calcState === 'loading' ? '계산 중…' : '계산하기'}
+          </button>
+          {calc && <span className="ai-sec-sub">결제액 {calc.spend.toLocaleString()}원</span>}
+        </div>
+        {calcState === 'error' && <p role="alert">내역을 읽지 못했어요. 날짜·가맹점·금액이 한 줄에 있는지 확인해 주세요.</p>}
+        {calc && (
+          <table className="cd-t ai-sample-table">
+            <thead><tr><th scope="col">순위</th><th scope="col">카드명</th><th scope="col">혜택률</th><th scope="col">혜택금</th></tr></thead>
+            <tbody>
+              {calc.rows.map((r, i) => (
+                <tr key={r.id}>
+                  <td className="rank">{i + 1}</td>
+                  <td>{r.name}{r.owned ? ' (보유)' : ''}</td>
+                  <td className="num pick">{r.rate}%</td>
+                  <td className="num net">{r.benefit.toLocaleString()}원</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )}
       </section>
 
       <details className="ai-fold ai-fold-sec">
