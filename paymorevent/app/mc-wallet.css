@@ -368,3 +368,11 @@ details.cm-group > .cm-h { cursor: pointer; }
   .pc-row strong { font-size:1rem; }
   .pc-count { font-size:.78rem; }
 }
+
+/* 결제 계산: 데스크톱에서 입력(좌 340px) / 결과(우 넓게) — .pc가 .cl 그리드 1열에 갇히던 문제 수정 */
+@media (min-width: 960px) {
+  .cl > .pc { grid-column: 1 / -1; display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 0 20px; align-items: start; }
+  .pc > section.cl-panel { grid-column: 1; grid-row: 1 / span 99; position: sticky; top: 80px; margin-bottom: 0; }
+  .pc > :not(section.cl-panel) { grid-column: 2; }
+  .pc > .pc-count { margin-top: 0; }
+}
