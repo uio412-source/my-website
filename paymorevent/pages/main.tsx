@@ -1,4 +1,4 @@
-import {lazy, Suspense, useEffect, useState, useSyncExternalStore} from 'react';
+import {Component, lazy, Suspense, useEffect, useState, useSyncExternalStore, type ReactNode} from 'react';
 import {createRoot} from 'react-dom/client';
 import {SiteHeader, SiteFooter} from '@/components/customer-shell';
 import type {Card, Offer} from '@/lib/catalog-types';
@@ -30,6 +30,22 @@ const readEvents = () => eventsRequest ??= import('@/data/events.json')
   .catch((err: unknown) => { eventsRequest = undefined; throw err; });
 const readHomeCards = () => import('@/data/home-cards.json').then(module => (module.default as Card[]).map(c => ({...c, brands: normalizeBrands(c.brands)})));
 const catalogRoute = /^(cards|events)\/([a-zA-Z0-9][a-zA-Z0-9._-]*)\/?$/;
+
+class PageBoundary extends Component<{children: ReactNode}, {failed: boolean}> {
+  state = {failed: false};
+  static getDerivedStateFromError() { return {failed: true}; }
+  render() {
+    if (this.state.failed) {
+      return (
+        <div className="mc-main" role="alert">
+          <p>AI 카드 분석을 불러오지 못했어요. 잠시 뒤 다시 시도해 주세요.</p>
+          <p><button type="button" onClick={() => location.reload()}>다시 시도</button></p>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 
 function Status({message}: {message: string}) {
   return <div className="pm-site mc">
@@ -96,7 +112,10 @@ const NO_EVENTS: Offer[] = [];
 
 // 큐레이션·AI 카드 분석 링크는 카드·이벤트 데이터가 없어도 열리도록 목록과 분리한다.
 const Curation = lazy(() => import('./curation'));
-const AiAdvisor = lazy(() => import('./ai-advisor'));
+const loadAiAdvisor = () => import('./ai-advisor');
+const AiAdvisor = lazy(loadAiAdvisor);
+// 첫 화면이 뜬 뒤 AI 페이지 청크를 미리 받아 두면 메뉴 클릭이 즉시 열린다(약 18KB).
+setTimeout(() => { loadAiAdvisor().catch(() => {}); }, 1800);
 function watchHash(sync: () => void) {
   window.addEventListener('hashchange', sync);
   return () => window.removeEventListener('hashchange', sync);
@@ -105,7 +124,11 @@ function Landing() {
   const hash = useSyncExternalStore(watchHash, () => location.hash);
   if (hash === '#calc') { location.replace(sitePath('#ai-advisor')); return null; }
   if (hash === '#ai-advisor' || hash.startsWith('#ai-advisor/')) {
-    return <Suspense fallback={<Status message="AI 카드 분석을 불러오고 있어요."/>}><AiAdvisor/></Suspense>;
+    return (
+      <PageBoundary>
+        <Suspense fallback={<Status message="AI 카드 분석을 불러오고 있어요."/>}><AiAdvisor/></Suspense>
+      </PageBoundary>
+    );
   }
   const slug = hash === '#curation' ? '' : hash.startsWith('#curation/') ? hash.slice('#curation/'.length) : null;
   if (slug === null) return <Home/>;

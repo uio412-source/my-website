@@ -92,7 +92,12 @@ export default function Catalog({initialCards, initialEvents, eventsLoading = fa
     window.addEventListener('hashchange', sync);
     return () => window.removeEventListener('hashchange', sync);
   }, []);
-  const go = (t: Tab) => { setTab(t); history.replaceState(null, '', location.pathname + location.search + '#' + t); window.scrollTo({top: 0}); };
+  const go = (t: Tab | 'ai-advisor') => {
+    // AI 계산은 카탈로그 탭이 아니라 별도 페이지다. 탭으로 바꾸면 SECTIONS에 없어 빈 화면이 되므로 실제 이동한다.
+    if (t === 'ai-advisor') { location.href = sitePath() + '#ai-advisor'; return; }
+    if (!(t in SECTIONS)) return;
+    setTab(t); history.replaceState(null, '', location.pathname + location.search + '#' + t); window.scrollTo({top: 0});
+  };
 
   const retry = () => { setLoadFailed(false); setAttempt(a => a + 1); };
   return <div className="pm-site mc">
