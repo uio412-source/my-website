@@ -15,6 +15,9 @@ OUT = SITE / "public/ai"
 MANUAL_DISCOUNT_EXCLUDED = {
     "post-660109442101",  # 우체국 개이득 체크(교통)
     "post-660109442401",  # 우체국 개이득 체크(비교통)
+    "woori-104140",       # 국민연금증 우리카드
+    "woori-104146",       # 우리 GS칼텍스 55 화물복지카드
+    "hana-15446",         # #MY WAY 카드
 }
 EXCLUDE_KEYWORDS = {
     "상품권": ["상품권"],
@@ -58,6 +61,20 @@ def compact(card):
     # 실적·혜택 제외 규칙(엔진이 그대로 쓴다)
     spend = list(card.get("spendExclusions") or [])
     benefit_ex = list(card.get("benefitExclusions") or [])
+    # 문구만 있고 목록이 비어 있는 카드: 문맥을 보고 자동으로 채운다(전수검사 77장 대응).
+    body = " ".join(
+        f"{b.get('title', '')} {b.get('cap', '')} {b.get('detail', '')}".strip()
+        for b in benefits
+    )
+    KEYWORDS = ["상품권", "국세", "지방세", "관리비", "현금서비스", "단기카드대출"]
+    if not spend and re.search(r"실적[^.]{0,24}제외|제외[^.]{0,16}실적", body):
+        found = [k for k in KEYWORDS if k in body]
+        if found:
+            spend = [f"{k} 제외" for k in found]
+    if not benefit_ex and re.search(r"혜택[^.]{0,24}제외|적립[^.]{0,16}제외|할인[^.]{0,16}제외", body):
+        found = [k for k in KEYWORDS if k in body]
+        if found:
+            benefit_ex = [f"{k} 제외" for k in found]
     if spend:
         result["spendExclusions"] = spend[:12]
     if benefit_ex:
