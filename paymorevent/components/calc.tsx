@@ -42,19 +42,14 @@ function walletPool(cards: Card[], wallet: string[]) {
 export function CalcView({cards, ready, events, loading, failed, retry}: {
   cards:Card[]; ready:boolean; events:Offer[]; loading:boolean; failed:boolean; retry:()=>void;
 }) {
-  const [view, setView] = useState<'pay' | 'plan'>('pay');
   const progress = useSyncExternalStore(watchProgress,getProgress);
   if (!ready) return <div className="cl cl-panel" role="status">
     {failed ? <>카드 DB를 불러오지 못했습니다. <button className="mc-link" onClick={retry}>다시 시도</button></>
       : <><span className="pc-spinner"/> 카드 DB 1,579장 불러오는 중… {progress===100?'색인 생성 중':progress>0 && progress+'%'}</>}
   </div>;
   return <div className="cl">
-    <div className="cl-tabs" role="group" aria-label="계산기 종류">
-      <button type="button" aria-pressed={view === 'pay'} onClick={() => setView('pay')}><CreditCard aria-hidden="true"/>결제 계산</button>
-      <button type="button" aria-pressed={view === 'plan'} onClick={() => setView('plan')}><ChartColumn aria-hidden="true"/>월 조합</button>
-    </div>
-    <p className="cl-intro">{view === 'pay' ? '결제 예정금액에 맞춰 카드와 이벤트의 예상 혜택을 비교해요.' : '한 달 소비에 맞는 카드 조합을 찾아 드려요.'}</p>
-    {view === 'pay' ? <Suspense fallback={<p>혜택을 준비하고 있어요…</p>}><Payment cards={cards} events={events} loading={loading}/></Suspense> : <PlanCalc cards={cards}/>}
+    <p className="cl-intro">결제 예정금액과 업종을 넣으면 카드와 이벤트를 합쳐 가장 이득인 조합을 계산해요.</p>
+    <Suspense fallback={<p>혜택을 준비하고 있어요…</p>}><Payment cards={cards} events={events} loading={loading}/></Suspense>
   </div>;
 }
 

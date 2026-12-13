@@ -142,16 +142,6 @@ export function SiteHeader(props: NavProps = {}) {
           <Icon aria-hidden="true" /><span>{short}</span>
         </a>)}
     </nav>
-    <a
-      className="ai-fab"
-      href={sitePath('#ai-advisor')}
-      aria-label="AI 카드 분석"
-      aria-current={props.current === 'ai-advisor' ? 'page' : undefined}
-      title="AI 카드 분석"
-    >
-      <SparkleStar />
-      <span className="ai-fab-tag" aria-hidden="true">AI</span>
-    </a>
   </>;
 }
 
