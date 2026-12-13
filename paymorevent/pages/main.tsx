@@ -118,8 +118,14 @@ const detail = catalogRoute.exec(relativePath);
 const root = createRoot(document.getElementById('root')!);
 
 if (detail) {
-  const kind = detail[1] === 'cards' ? 'cards' : 'events';
-  root.render(<Detail kind={kind} id={detail[2]} />);
+  // 상세 경로에서 #calc·#ai-advisor로 들어오면 상세 대신 AI 계산 페이지로 보낸다(호스트별 HTML 처리 차이를 우회).
+  const h = location.hash;
+  if (h === '#calc' || h === '#card-calc' || h.indexOf('#ai-advisor') === 0) {
+    location.replace(sitePath() + '#ai-advisor');
+  } else {
+    const kind = detail[1] === 'cards' ? 'cards' : 'events';
+    root.render(<Detail kind={kind} id={detail[2]} />);
+  }
 } else if (relativePath === '' || relativePath === 'index.html') {
   root.render(<Landing />);
 } else {
