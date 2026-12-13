@@ -91,6 +91,22 @@ def main():
             name_sets.setdefault(k, set()).add(card["id"])
     alias_map = {k: next(iter(v)) for k, v in name_sets.items() if len(v) == 1}
     # 별칭은 상품명과 겹치지 않고, 한 카드에만 걸릴 때만 넣는다.
+    # 프롬프트에 그대로 넣을 요약(상위 300장): 파일을 못 읽는 AI도 계산할 수 있게.
+    ranked = sorted(cards, key=lambda c: (-len(c.get("benefits") or []), c["id"]))[:300]
+    lines = []
+    for c in ranked:
+        perks = []
+        for b in (c.get("benefits") or [])[:4]:
+            cap = re.sub(r"\s+", " ", str(b.get("cap") or ""))[:36]
+            perks.append(":".join(x for x in [b.get("category", ""), str(b.get("rate") or ""), cap] if x))
+        lines.append("|".join([
+            c["id"], c.get("name", ""), c.get("issuer", ""),
+            str(c.get("annualFeeMin") if c.get("annualFeeMin") is not None else ""),
+            str(c.get("minimumSpend") if c.get("minimumSpend") is not None else ""),
+            ";".join(perks),
+        ]))
+    digest_text = "\n".join(lines)
+
     alias_sets = {}
     for card in cards:
         for alias in card.get("aliases") or []:
@@ -113,6 +129,13 @@ def main():
         path.write_text(json.dumps({**meta, **data}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         print(f"{path.name}: {len(cards)} cards, {path.stat().st_size / 1000:.2f} KB")
     print(f"by-issuer: {len(issuers)}개 파일")
+
+    # 앱 프롬프트에 넣을 요약본(사람이 읽는 텍스트) + 공개 파일
+    (OUT / "digest.txt").write_text(digest_text, encoding="utf-8")
+    app_data = SITE / "data/digest.txt"
+    app_data.parent.mkdir(exist_ok=True)
+    app_data.write_text(digest_text, encoding="utf-8")
+    print(f"digest: {len(ranked)}장, {len(digest_text)/1000:.1f}KB")
 
 
 if __name__ == "__main__":
