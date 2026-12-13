@@ -208,16 +208,17 @@
   }
 
   function readSavedCards() {
-    const rawCc = store.get('mrstocks.cc');
-    if (rawCc) {
-      const entries = extractCardEntries(rawCc);
-      if (entries && entries.length) return { source: 'mrstocks.cc', cards: entries };
-    }
-    // 카드앱 내 카드(mrcards.mine)가 있을 때 보조로 확인
+    // 카드앱 '내 카드'(mrcards.mine, 최대 12장)를 먼저 본다 — 실제 카드 등록 목록은 이 키에 있다.
     const rawMine = store.get('mrcards.mine');
     if (rawMine) {
       const entries = extractCardEntries(rawMine);
       if (entries && entries.length) return { source: 'mrcards.mine', cards: entries };
+    }
+    // 예전 키(mrstocks.cc)에 카드 배열이 남아 있는 경우만 보조로 사용한다(covered.js 설정 객체는 무시).
+    const rawCc = store.get('mrstocks.cc');
+    if (rawCc) {
+      const entries = extractCardEntries(rawCc);
+      if (entries && entries.length) return { source: 'mrstocks.cc', cards: entries };
     }
     return { source: null, cards: [] };
   }
