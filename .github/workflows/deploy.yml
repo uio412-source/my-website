@@ -102,6 +102,9 @@ jobs:
       - name: AI 카드 분석용 JSON 생성
         continue-on-error: true
         run: python tools/ai/cards_compact.py
+      - name: 계산 엔진 회귀 테스트 (합계·정렬·중복·한도·월분할)
+        working-directory: paymorevent
+        run: node scripts/calc.test.mjs
       - name: 페이모먼트 정적 사이트 빌드
         working-directory: paymorevent
         run: |

@@ -10,10 +10,10 @@ const CATS = [
   ['마트', /롯데마트|이마트|코스트코|홈플러스|마트/i],
   ['음식점', /식당|미미육|아리랑|김밥|치킨|피자|배달|음식점|외식/i],
   ['교통', /카카오t|티머니|지하철|버스|택시|ktx|srt|교통/i],
-  ['통신', /skt|kt|lg u\+|통신|인터넷/i],
+  ['통신', /skt|kt|lg\s*u\+|통신|인터넷|다우기술/i],
   ['구독', /넷플릭스|챗gpt|유튜브|디즈니|왓챠|구독|ott/i],
   ['주유', /오일뱅크|s-oil|주유|충전/i],
-  ['해외', /openrouter|agoda|booking|amazon|해외|외화/i],
+  ['해외', /openrouter|agoda|booking|amazon|gsiexpress|해외|외화/i],
   ['의료', /병원|약국|의료/i],
   ['공과금', /전력|도시가스|건강보험|공과금|관리비/i],
 ];
@@ -49,15 +49,17 @@ export function parseTransactions(text) {
       continue;
     }
 
-    // 2) 앱 붙여넣기 — "12/10 스타벅스 5,600원"
-    const dm = line.match(/(\d{2,4})[./-](\d{1,2})[./-](\d{1,2})/);
+    // 2) 앱 붙여넣기/OCR — "12/10 스타벅스 5,600원" (연도 없으면 올해)
+    const dm = line.match(/(\d{2,4})[./-](\d{1,2})[./-](\d{1,2})/) || line.match(/(?<!\d)(\d{1,2})[./](\d{1,2})(?!\d)/);
     const am = line.match(/-?\d[\d,]*\s*원/);
     if (!dm || !am) continue;
     const amount = parseInt(am[0].replace(/[^\d-]/g, ''), 10);
     if (!amount) continue;
     const merchant = line.replace(dm[0], '').replace(am[0], '').replace(/\s+/g, ' ').trim();
-    const year = dm[1].length === 4 ? +dm[1] : 2026;
-    const date = `${year}-${String(+dm[2]).padStart(2, '0')}-${String(+dm[3]).padStart(2, '0')}`;
+    let year = 2026; let mon = 0; let day = 0;
+    if (dm.length === 4) { year = dm[1].length === 4 ? +dm[1] : 2000 + +dm[1]; mon = +dm[2]; day = +dm[3]; }
+    else { mon = +dm[1]; day = +dm[2]; }
+    const date = `${year}-${String(mon).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
     out.push({ date, month: date.slice(0, 7), merchant, amount, category: categoryOf(merchant), cancelled: amount < 0 || /취소|환불/.test(line) });
   }
   return out;
