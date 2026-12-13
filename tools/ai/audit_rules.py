@@ -17,6 +17,7 @@ OUT = ROOT / "paymorevent/data/audit-rules.json"
 DISCOUNT = re.compile(r"할인\s*(받은\s*)?금액.{0,16}실적|실적.{0,16}할인\s*(받은\s*)?금액")
 EXCLUDE_WORDS = re.compile(r"상품권|국세|지방세|관리비|아파트|현금\s*서비스|단기카드대출")
 BENEFIT_EX = re.compile(r"혜택\s*제외|적립\s*제외|할인\s*제외")
+STRONG_SPEND = re.compile(r"실적[^.]{0,24}제외|제외[^.]{0,16}실적")
 
 
 def text_of(card):
@@ -51,11 +52,13 @@ def main():
         if EXCLUDE_WORDS.search(t):
             report["excludeMentions"] += 1
             if not has_spend:
-                report["missingRules"].append({"id": c["id"], "name": c["name"], "why": "제외 항목 문구"})
+                # "실적 ... 제외" 문맥이면 반드시 규칙이 있어야 하고, 단순 언급은 검토 목록으로 보낸다.
+                row = {"id": c["id"], "name": c["name"], "why": "실적 제외 문구" if STRONG_SPEND.search(t) else "제외 항목 언급(검토)"}
+                (report["missingRules"] if STRONG_SPEND.search(t) else report.setdefault("needsReview", [])).append(row)
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"카드 {report['cards']}장 · 실적제외 {report['withSpendExclusions']} · 혜택제외 {report['withBenefitExclusions']}"
-          f" · 할인금액실적제외 {len(report['discountExcluded'])} · 문구만 있고 규칙 없음 {len(report['missingRules'])}")
+          f" · 할인금액실적제외 {len(report['discountExcluded'])} · 규칙 누락 {len(report['missingRules'])} · 검토 {len(report.get('needsReview', []))}")
     for row in report["missingRules"][:8]:
         print(f"  - {row['name']} ({row['id']}) : {row['why']}")
     return 0
