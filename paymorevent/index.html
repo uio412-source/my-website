@@ -27,6 +27,10 @@
         if (location.hash === '#calc' || location.hash === '#card-calc') {
           history.replaceState(null, '', location.pathname + location.search + '#ai-advisor');
         }
+        // 카드·이벤트 상세 경로에서 #ai-advisor로 들어오면 앱 루트로 옮긴다(상세 화면은 해시를 무시한다).
+        if (location.hash.indexOf('#ai-advisor') === 0 && /\/(cards|events)\//.test(location.pathname)) {
+          location.replace(location.pathname.replace(/\/(cards|events)\/.*$/, '/') + location.hash);
+        }
         // 배포로 청크 이름이 바뀐 뒤 옛 페이지가 남아 있으면 새로고침 1회로 복구한다.
         window.addEventListener('vite:preloadError', function () {
           if (!sessionStorage.getItem('chunk-reload')) {
