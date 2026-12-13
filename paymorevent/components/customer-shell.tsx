@@ -11,10 +11,11 @@ export const SECTIONS = [
   {id: 'events', label: '카드사 이벤트', short: '이벤트', Icon: Ticket},
   {id: 'mine', label: '내 혜택', short: '내 혜택', Icon: Wallet},
   {id: 'calc', label: '카드 계산기', short: '계산기', Icon: SparkleStar},
+  {id: 'ai-advisor', label: 'AI 카드 분석', short: 'AI 분석', Icon: SparkleStar},
 ] as const;
 
-// 상단 메뉴·하단 탭바에서 뺀 섹션. 화면과 #cashback 주소는 그대로 두고, 바닥글 '전체 메뉴'에서만 보여 줌
-export const NAV_HIDDEN = new Set<string>(['cashback', 'calc']);
+// 상단 메뉴·하단 탭바에서 뺀 섹션. 화면과 주소는 그대로 두고, 바닥글 '전체 메뉴'에서만 보여 줌
+export const NAV_HIDDEN = new Set<string>(['cashback', 'calc', 'ai-advisor']);
 export const NAV_SECTIONS = SECTIONS.filter(section => !NAV_HIDDEN.has(section.id));
 
 type NavProps = {current?: string; onNav?: (id: string) => void};
@@ -124,12 +125,33 @@ export function SiteHeader(props: NavProps = {}) {
         </div>
       </div>
     </header>
+    {props.current === 'calc' && (
+      <div className="ai-calc-strip">
+        <a className="ai-calc-link" href={sitePath('#ai-advisor')}>
+          <span className="ai-calc-link-icon" aria-hidden="true"><SparkleStar /></span>
+          <span className="ai-calc-link-copy">
+            <strong>정확한 계산은 AI 분석으로 →</strong>
+            <small>내 결제내역과 카드 DB로 연간 순이익·피킹률을 계산해 보세요</small>
+          </span>
+        </a>
+      </div>
+    )}
     <nav className="mc-tabbar" aria-label="주요 메뉴">
       {items.map(({id, label, short, Icon, href, active, onClick}) =>
         <a key={id} href={href} aria-current={active ? 'page' : undefined} onClick={onClick} aria-label={label}>
           <Icon aria-hidden="true" /><span>{short}</span>
         </a>)}
     </nav>
+    <a
+      className="ai-fab"
+      href={sitePath('#ai-advisor')}
+      aria-label="AI 카드 분석"
+      aria-current={props.current === 'ai-advisor' ? 'page' : undefined}
+      title="AI 카드 분석"
+    >
+      <SparkleStar />
+      <span className="ai-fab-tag" aria-hidden="true">AI</span>
+    </a>
   </>;
 }
 
@@ -148,7 +170,7 @@ export function SiteFooter({current, onNav}: {current?: string; onNav?: (id: str
           <ul>
             {SECTIONS.map(({id, label}) => <li key={id}>
               <a href={sitePath() + '#' + id} aria-current={current === id ? 'page' : undefined}
-                onClick={onNav && id !== 'curation' ? ((event: MouseEvent<HTMLAnchorElement>) => {
+                onClick={onNav && id !== 'curation' && id !== 'ai-advisor' ? ((event: MouseEvent<HTMLAnchorElement>) => {
                   if (!isPlainClick(event)) return;
                   event.preventDefault();
                   onNav(id);
