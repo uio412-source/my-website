@@ -546,3 +546,51 @@ code.ai-db-url {
 .ai-fold-body { padding-top: 4px; }
 .ai-action .ai-sec-sub { margin: 10px 0 2px; color: color-mix(in srgb, var(--color-text, #11151c) 62%, transparent); font-size: .86rem; }
 .ai-fold-sec { margin-top: 22px; }
+
+/* --- 유려한 마감: 히어로·카드·버튼·접기 --- */
+.ai-page { background:
+  radial-gradient(900px 380px at 12% -8%, color-mix(in srgb, #2456e8 10%, transparent), transparent 70%),
+  radial-gradient(700px 320px at 88% 4%, color-mix(in srgb, #f2b544 12%, transparent), transparent 72%); }
+.ai-hero { padding: 8px 2px 2px; }
+.ai-hero h1 { font-size: clamp(1.6rem, 3.2vw, 2.15rem); letter-spacing: -.03em; line-height: 1.18;
+  color: var(--color-text, #11151c); }
+.ai-hero h1 em { font-style: normal; color: #2456e8; }
+.ai-kicker { box-shadow: 0 1px 0 color-mix(in srgb, #fff 60%, transparent) inset; }
+.ai-lead { max-width: 62ch; color: color-mix(in srgb, var(--color-text) 64%, transparent); }
+
+.ai-action { position: relative; border-radius: 24px; padding: 26px 24px 20px;
+  background: linear-gradient(180deg, color-mix(in srgb, #fff 92%, transparent), color-mix(in srgb, #f4f7fd 88%, transparent));
+  border: 1px solid color-mix(in srgb, #2456e8 16%, transparent);
+  box-shadow: 0 1px 0 color-mix(in srgb, #fff 80%, transparent) inset, 0 18px 44px color-mix(in srgb, #0b1220 12%, transparent); }
+.ai-action::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(140deg, color-mix(in srgb, #fff 55%, transparent), transparent 42%); mix-blend-mode: soft-light; }
+.ai-flow { gap: 8px; }
+.ai-flow li { background: color-mix(in srgb, #2456e8 9%, transparent); border: 1px solid color-mix(in srgb, #2456e8 14%, transparent); }
+.ai-cta-row { gap: 12px; margin-top: 4px; }
+.ai-cta-row .ai-copy-btn { border-radius: 14px; transition: transform .12s ease, box-shadow .12s ease, background .12s ease; }
+.ai-cta-row .ai-copy-btn.primary { box-shadow: 0 10px 22px color-mix(in srgb, #2456e8 28%, transparent); }
+.ai-cta-row .ai-copy-btn:hover { transform: translateY(-1px); }
+.ai-cta-row .ai-copy-btn:active { transform: translateY(0); }
+
+.ai-fold { margin-top: 6px; border-top: 1px solid color-mix(in srgb, #2456e8 10%, transparent); }
+.ai-fold > summary { padding: 4px 2px; border-radius: 10px; transition: background .12s ease; }
+.ai-fold > summary:hover { background: color-mix(in srgb, #2456e8 6%, transparent); }
+.ai-fold > summary::after { content: '⌄'; font-size: 1rem; transition: transform .18s ease; }
+.ai-fold[open] > summary::after { transform: rotate(180deg); }
+
+.ai-sample-table { border-radius: 14px; overflow: hidden; }
+.ai-sample-table thead th { background: color-mix(in srgb, #2456e8 7%, transparent); font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; }
+.ai-sample-table tbody tr:nth-child(even) { background: color-mix(in srgb, #0b1220 3%, transparent); }
+.ai-sample-table td.num, .ai-sample-table td.pick { font-variant-numeric: tabular-nums; }
+
+/* 모드 선택(1장/2장/3장) */
+.ai-mode { display: inline-flex; gap: 4px; padding: 4px; margin: 0 0 14px; border-radius: 999px;
+  background: color-mix(in srgb, #2456e8 8%, transparent); border: 1px solid color-mix(in srgb, #2456e8 12%, transparent); }
+.ai-mode-btn { min-height: 38px; padding: 0 16px; border: 0; border-radius: 999px; background: transparent;
+  color: color-mix(in srgb, var(--color-text, #11151c) 70%, transparent); font: inherit; font-weight: 700; font-size: .88rem;
+  cursor: pointer; transition: background .14s ease, color .14s ease, box-shadow .14s ease; }
+.ai-mode-btn:hover { color: var(--color-text, #11151c); }
+.ai-mode-btn.on { background: #fff; color: #2456e8; box-shadow: 0 2px 10px color-mix(in srgb, #2456e8 18%, transparent); }
+
+/* 히어로는 카드 없이 배경에 바로 */
+.ai-hero { border: 0; background: transparent; box-shadow: none; padding: 4px 2px 0; margin-bottom: 18px; }

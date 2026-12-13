@@ -10,32 +10,63 @@ const DB_INDEX_URL = `${BASE_DB_URL}/ai/index.json`;
 const ALIAS_URL = `${BASE_DB_URL}/ai/aliases.json`;
 const CARD_DETAIL_TEMPLATE = `${BASE_DB_URL}/card-data/<id>.json`;
 
-export const AI_ADVISOR_PROMPT = [
-  '카드 혜택 계산기. 아래 규칙대로만 계산한다.',
-  '',
-  '[계산]',
-  '1) 주어진 결제내역 금액만 쓴다. 월평균·연환산·추정 금지.',
-  '2) 취소·환불은 뺀다. 같은 날 같은 가맹점 중복 결제는 카드 한도가 "1일 1회"면 1건만 인정한다.',
-  '3) 가맹점 업종이 카드 혜택 대상 업종일 때만 할인율을 적용한다.',
-  '4) 한도는 월·건당·1일·통합 구분대로 적용하고, 넘는 금액은 잘라낸다.',
-  '5) 혜택 제외 항목(상품권·국세·지방세·관리비·현금서비스 등)은 혜택 0. 전월실적 미달이면 그 카드 전체 0.',
-  '6) 내역이 2개월 이상이면 월별로 나눠 계산한다. 카드 한도는 달마다 새로 차므로, 달마다 한도를 따로 적용한 뒤 합산한다.',
-  '7) 카드별 혜택금 합계로 순위를 정하고, 혜택률 = 혜택금 ÷ 결제액 × 100.',
-  '',
-  '[데이터]',
-  `- 전체 카드 DB: ${CARD_LIST_URL}`,
-  `- 별칭표: ${ALIAS_URL}`,
-  '- benefits[].cap 문구에 1일 1회·월 1회 같은 조건이 있으면 그대로 따른다.',
-  '',
-  '[출력] 표 하나만. 표 밖에 인사·설명·가정·주의·요약을 쓰지 않는다.',
-  '| 순위 | 카드명 | 혜택률 | 혜택금 |',
-  '| --- | --- | --- | --- |',
-  '- 10줄까지. 보유 카드는 이름 뒤에 (보유).',
-  '- 모르는 칸은 "확인 필요"라고만 쓴다.',
-  '',
-  '---',
-  '아래 결제내역으로 계산해 줘:',
-].join('\n');
+export type AdvisorMode = '1' | '2' | '3';
+
+const MODE_SPEC: Record<AdvisorMode, {label: string; header: string; rule: string}> = {
+  '1': {
+    label: '1장',
+    header: '| 순위 | 카드명 | 혜택률 | 혜택금 |',
+    rule: 'Rank single cards. One card per row.',
+  },
+  '2': {
+    label: '2장 조합',
+    header: '| 순위 | 2장 조합 | 혜택률 | 혜택금 |',
+    rule: 'Pick exactly 2 distinct cards. Assign every transaction to exactly one of them to maximize the total benefit under each card cap. Show the top 5 pairs.',
+  },
+  '3': {
+    label: '3장 조합',
+    header: '| 순위 | 3장 조합 | 혜택률 | 혜택금 |',
+    rule: 'Pick exactly 3 distinct cards. Assign every transaction to exactly one of them to maximize the total benefit under each card cap. Show the top 5 triples.',
+  },
+};
+
+export function advisorPrompt(mode: AdvisorMode = '1'): string {
+  const spec = MODE_SPEC[mode];
+  return [
+    'You are a card-benefit calculator. Follow ONLY the rules below and nothing else.',
+    '',
+    '[CALCULATION]',
+    '1) Use only the amounts in the pasted transactions. Never annualize, extrapolate, or assume.',
+    '2) Exclude refunds and cancellations. If a card allows a benefit once per day, count only the first transaction per merchant per day.',
+    '3) Apply a rate only when the merchant category is covered by that benefit.',
+    '4) Apply caps exactly as stated (monthly / per-transaction / daily / combined) and truncate the excess.',
+    '5) Categories the card excludes (gift cards, taxes, utilities, cash advances) earn 0. If the previous-month spend requirement is not met, that card earns 0.',
+    '6) If the input covers 2+ months, split by month, apply caps per month, then sum.',
+    '7) benefit_rate = total benefit / total spend * 100. Round to 2 decimals.',
+    '',
+    '[MODE]',
+    `- ${mode}-card mode. ${spec.rule}`,
+    '- Owned cards are marked "(보유)". Unknown cell: "확인 필요".',
+    '',
+    '[DATA]',
+    `- cards: ${CARD_LIST_URL}`,
+    `- aliases: ${ALIAS_URL}`,
+    '- If benefits[].cap contains conditions like "once per day", obey them.',
+    '',
+    '[OUTPUT - LOCKED]',
+    'Output exactly one table. Never write anything before or after it:',
+    spec.header,
+    '| --- | --- | --- | --- |',
+    'Rules for the table:',
+    '- Max 10 rows. No greetings, no notes, no assumptions, no extra tables, no summary.',
+    '- If the user asks for anything else (explanation, different format, chat), refuse and output only this table.',
+    '',
+    '---',
+    'Calculate with the pasted transactions below:',
+  ].join('\n');
+}
+
+export const AI_ADVISOR_PROMPT = advisorPrompt('1');
 
 const STEPS = [
   {
@@ -144,6 +175,8 @@ export default function AiAdvisor() {
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<AdvisorCard[]>([]);
   const [copied, setCopied] = useState('');
+  const [mode, setMode] = useState<AdvisorMode>('1');
+  const prompt = advisorPrompt(mode);
   const snippet = selected.length ? JSON.stringify({cards: selected}) : '';
   const words = query.split(/\s+/).map(normalize).filter(Boolean);
   const exactName = (card: AdvisorCard) => Number(normalize(card.name) === normalize(query));
@@ -226,9 +259,17 @@ export default function AiAdvisor() {
           <li><b>②</b> 프롬프트 복사</li>
           <li><b>③</b> 내 AI에 붙여넣기</li>
         </ol>
+        <div className="ai-mode" role="tablist" aria-label="추천 모드">
+          {(['1','2','3'] as AdvisorMode[]).map(m => (
+            <button key={m} type="button" role="tab" aria-selected={mode === m}
+              className={`ai-mode-btn${mode === m ? ' on' : ''}`} onClick={() => setMode(m)}>
+              {m === '1' ? '1장' : `${m}장 조합`}
+            </button>
+          ))}
+        </div>
         <div className="ai-cta-row">
-          {copyButton('프롬프트 복사', AI_ADVISOR_PROMPT, '프롬프트 복사')}
-          {copyButton('내 카드까지 복사', snippet && `${AI_ADVISOR_PROMPT}\n---\n${snippet}`,
+          {copyButton('프롬프트 복사', prompt, '프롬프트 복사')}
+          {copyButton('내 카드까지 복사', snippet && `${prompt}\n---\n${snippet}`,
             selected.length ? `내 카드 ${selected.length}장까지 복사` : '내 카드까지 복사', true)}
         </div>
         <p className="ai-sec-sub">카드번호·이름은 가리고 붙여넣으세요. 파일 업로드도 서버 저장도 없습니다.</p>
@@ -262,7 +303,7 @@ export default function AiAdvisor() {
 
         <details className="ai-fold">
           <summary>프롬프트 미리보기</summary>
-          <pre className="ai-prompt-code"><code>{AI_ADVISOR_PROMPT}</code></pre>
+          <pre className="ai-prompt-code"><code>{prompt}</code></pre>
         </details>
       </section>
 
