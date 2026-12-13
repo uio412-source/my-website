@@ -225,15 +225,48 @@
 
   // ======================= 6단계 여행 준비 플로우 (travel/index.html) =======================
   async function placesPage() {
-    const [pdata, world, prepRes, payRes] = await Promise.all([
+    const [pdata, world, prepRes, payRes, fxRes] = await Promise.all([
       MS.getJSON('places.json'),
       MS.getJSON('world.json'),
       MS.getJSON('prep.json').catch(() => null),
       MS.getJSON('pay-events.json').catch(() => null),
+      MS.getJSON('fx.json').catch(() => null),
     ]);
 
     const places = pdata.places;
     const byId = Object.fromEntries(places.map((p) => [p.id, p]));
+
+    // 나라별 환율(최근 120일) — 없으면 표시하지 않는다.
+    const FX = (fxRes && fxRes.series) || {};
+    const fxCodeOf = (p) => {
+      const m = String(p.cur || '').match(/\(([A-Z]{3})\)/);
+      return m ? m[1] : '';
+    };
+    const fxOf = (p) => {
+      const code = fxCodeOf(p);
+      const s2 = code && FX[code];
+      if (!s2 || !s2.points || !s2.points.length) return null;
+      const pts = s2.points;
+      const last = pts[pts.length - 1][1];
+      const first = pts[0][1];
+      const change = first ? ((last - first) / first) * 100 : 0;
+      return { code, unit: s2.unit || 1, last, change, pts };
+    };
+    const fxText = (p) => {
+      const f = fxOf(p);
+      if (!f) return '';
+      const v = f.unit === 100 ? f.last.toFixed(2) : f.last.toFixed(2);
+      return f.unit === 100 ? `100${f.code} = ${Number(v).toLocaleString()}원` : `1${f.code} = ${Number(v).toLocaleString()}원`;
+    };
+    const spark = (f, w = 108, h = 30) => {
+      const ys = f.pts.map((x) => x[1]);
+      const min = Math.min(...ys), max = Math.max(...ys);
+      const span = max - min || 1;
+      const step = w / Math.max(1, ys.length - 1);
+      const d = ys.map((y, i) => `${i ? 'L' : 'M'}${(i * step).toFixed(1)} ${(h - ((y - min) / span) * (h - 4) - 2).toFixed(1)}`).join('');
+      const up = f.change >= 0;
+      return `<svg class="tv-fx-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="최근 환율 추이"><path d="${d}" fill="none" stroke="${up ? '#d14343' : '#2456e8'}" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+    };
     const regions = [{ id: 'all', name: '전체' }, ...pdata.regions];
     const regionNameOf = (rid) => (pdata.regions.find((r) => r.id === rid) || {}).name || '';
 
@@ -293,6 +326,7 @@
 
     // 스텝 메타데이터
     const FLOW_STEPS = [
+      { n: 0, label: '여행지 선택', short: '선택' },
       { n: 1, label: '여행지 찾기', short: '여행지' },
       { n: 2, label: '항공권', short: '항공권' },
       { n: 3, label: '호텔 찾기', short: '호텔' },
@@ -332,7 +366,7 @@
       saveDone();
     }
     const savedStep = Number(store.get(STEP_KEY));
-    let curStep = initHash.step || (savedStep >= 1 && savedStep <= 6 ? savedStep : 1);
+    let curStep = Number.isFinite(initHash.step) && initHash.step >= 0 && initHash.step <= 6 ? initHash.step : (savedStep >= 0 && savedStep <= 6 && Number.isFinite(savedStep) ? savedStep : 0);
     store.set(STEP_KEY, String(curStep));
 
     // 지도 초기 지역: 선택 나라가 있으면 휴대폰에서는 그 지역, 아니면 전체
@@ -425,7 +459,7 @@
               <span>1단계에서 여행지를 고르면 ${esc(stepLabel)} 정보가 선택한 나라 기준으로 자동 정리돼요.</span>
             </div>
           </div>
-          <button type="button" class="tv-btn" data-go-step="1">1단계에서 여행지 고르기</button>
+          <button type="button" class="tv-btn" data-go-step="0">0단계에서 여행지 고르기</button>
         </div>`;
       }
       const p = byId[sel];
@@ -436,6 +470,7 @@
           <div class="tv-ctx-text">
             <strong>${esc(p.name)} · ${esc(p.city)}${iata ? ` (${iata.code})` : ''}</strong>
             <span>${MONTH + 1}월 ${SEASON[p.season[MONTH]]} · 비행 ${esc(p.fly)} · ${esc(p.cur)}</span>
+            ${fxOf(p) ? `<span class="tv-fx"><b>${esc(fxText(p))}</b><span class="tv-fx-chg ${fxOf(p).change >= 0 ? 'up' : 'down'}">${fxOf(p).change >= 0 ? '+' : ''}${fxOf(p).change.toFixed(1)}%</span>${spark(fxOf(p))}</span>` : ''}
           </div>
         </div>
         <button type="button" class="tv-btn" data-go-step="1">여행지 바꾸기</button>
@@ -465,7 +500,7 @@
     const renderSelectedPill = () => {
       const el = $('sel-pill');
       if (!sel || !byId[sel]) {
-        el.innerHTML = `<span class="flag" aria-hidden="true">🌍</span><span>여행지 미선택</span><span class="meta">1단계에서 고르세요</span>`;
+        el.innerHTML = `<span class="flag" aria-hidden="true">🌍</span><span>여행지 미선택</span><span class="meta">0단계에서 고르세요</span>`;
         return;
       }
       const p = byId[sel];
@@ -675,6 +710,39 @@
       };
     };
 
+    function renderStep0() {
+      const el = $('step0-body');
+      if (!el) return;
+      const q = (ui.step0q || '').trim().toLowerCase();
+      const list = places.filter((p) => !q || `${p.name} ${p.city} ${p.cur}`.toLowerCase().includes(q));
+      el.innerHTML = `
+        <div class="tv-search">
+          <input type="search" id="step0-q" placeholder="나라·도시 검색 (예: 일본, 다낭, 파리)" value="${esc(ui.step0q || '')}" aria-label="여행지 검색">
+        </div>
+        <div class="tv-country-grid" role="list">
+          ${list.map((p) => `
+            <button type="button" role="listitem" class="tv-country${p.id === sel ? ' is-on' : ''}" data-country="${p.id}">
+              <span class="tv-country-flag" aria-hidden="true">${p.flag}</span>
+              <span class="tv-country-name">${esc(p.name)}<small>${esc(p.city)}</small></span>
+              <span class="tv-country-meta">${esc(fxText(p) || p.cur)}</span>
+            </button>`).join('') || '<p class="wl-empty">검색 결과가 없습니다.</p>'}
+        </div>
+        <p class="tv-step-note">${sel ? `현재 선택: ${byId[sel].flag} ${esc(byId[sel].name)} · 다음 단계에서 지도·성수기·비용을 볼 수 있어요.` : '나라를 고르면 1단계로 넘어갑니다.'}</p>`;
+      const input = el.querySelector('#step0-q');
+      input?.addEventListener('input', (ev) => {
+        ui.step0q = ev.target.value;
+        const pos = input.selectionStart;
+        renderStep0();
+        const again = $('step0-body').querySelector('#step0-q');
+        again?.focus();
+        try { again?.setSelectionRange(pos, pos); } catch {}
+      });
+      el.querySelectorAll('[data-country]').forEach((btn) => btn.addEventListener('click', () => {
+        selectPlace(btn.dataset.country);
+        showStep(1, { push: true, markPrevDone: true, scrollTop: true });
+      }));
+    }
+
     function renderStep2() {
       const p = sel ? byId[sel] : null;
       const fl = buildFlightLinks(p);
@@ -689,7 +757,7 @@
       $('step2-body').innerHTML = `
         <header class="tv-step-head">
           <div>
-            <span class="tv-step-kicker">STEP 2 / 6</span>
+            <span class="tv-step-kicker">STEP 2 / 7</span>
             <h2 id="step-2-title">항공권 검색 · 카드 혜택</h2>
             <p class="tv-step-desc">선택한 여행지가 입력된 항공권 검색 링크로 실시간 운임을 확인하고, 카드사 항공권 혜택을 챙기세요.</p>
           </div>
@@ -773,7 +841,7 @@
       $('step3-body').innerHTML = `
         <header class="tv-step-head">
           <div>
-            <span class="tv-step-kicker">STEP 3 / 6</span>
+            <span class="tv-step-kicker">STEP 3 / 7</span>
             <h2 id="step-3-title">호텔 찾기 · 글로벌 체인</h2>
             <p class="tv-step-desc">선택한 여행지의 호텔 지도로 바로 이동하고, 글로벌 호텔 체인 프로모션과 카드사 숙박 혜택을 비교하세요.</p>
           </div>
@@ -977,7 +1045,7 @@
       $('step4-body').innerHTML = `
         <header class="tv-step-head">
           <div>
-            <span class="tv-step-kicker">STEP 4 / 6</span>
+            <span class="tv-step-kicker">STEP 4 / 7</span>
             <h2 id="step-4-title">공항 라운지 준비</h2>
             <p class="tv-step-desc">${p
               ? `${p.flag} ${esc(p.name)}(${esc(p.city)}) 출국과 귀국편 라운지를 3가지 방법 중 내 상황에 맞게 준비하세요.`
@@ -1062,7 +1130,7 @@
       $('step5-body').innerHTML = `
         <header class="tv-step-head">
           <div>
-            <span class="tv-step-kicker">STEP 5 / 6</span>
+            <span class="tv-step-kicker">STEP 5 / 7</span>
             <h2 id="step-5-title">면세점 혜택 · 공식 사이트</h2>
             <p class="tv-step-desc">출국 전 인터넷 면세점과 카드사 면세점 결제 혜택을 확인하세요.</p>
           </div>
@@ -1108,6 +1176,32 @@
         ${renderStepFooter(5)}`;
     }
 
+    // 해외 결제 혜택이 높은 카드(카드 DB에서 계산) — 결제수단 단계 상단에 붙인다.
+    let bestCardsPromise = null;
+    const rateNum = (txt) => {
+      const m = String(txt || '').match(/(\d+(?:\.\d+)?)\s*%/);
+      return m ? parseFloat(m[1]) : 0;
+    };
+    function loadBestCards() {
+      if (!bestCardsPromise) {
+        bestCardsPromise = fetch('../paymorevent/ai/cards.json')
+          .then((r) => (r.ok ? r.json() : null))
+          .then((data) => {
+            const cards = (data && data.cards) || [];
+            const rows = [];
+            for (const c of cards) {
+              const overseas = (c.benefits || []).filter((b) => /해외/.test(`${b.category || ''} ${b.title || ''}`));
+              const best = overseas.map((b) => ({ b, rate: rateNum(b.rate || b.title) })).sort((x, y) => y.rate - x.rate)[0];
+              if (best && best.rate > 0) rows.push({ id: c.id, name: c.name, issuer: c.issuer, rate: best.rate, cap: best.b.cap || '' });
+            }
+            rows.sort((a, b) => b.rate - a.rate);
+            return rows.slice(0, 6);
+          })
+          .catch(() => []);
+      }
+      return bestCardsPromise;
+    }
+
     // ======================= STEP 6: 결제수단 =======================
     const PAY_CHANNELS = ['전체', '카드사', '네이버페이', '카카오페이', '토스페이'];
 
@@ -1149,7 +1243,7 @@
       $('step6-body').innerHTML = `
         <header class="tv-step-head">
           <div>
-            <span class="tv-step-kicker">STEP 6 / 6</span>
+            <span class="tv-step-kicker">STEP 6 / 7</span>
             <h2 id="step-6-title">해외 결제수단 이벤트</h2>
             <p class="tv-step-desc">${p
               ? `${p.flag} ${esc(p.name)} 및 ${esc(regionNameOf(p.region))} 관련 해외결제 카드·페이 혜택을 우선 정렬했어요.`
@@ -1157,6 +1251,7 @@
           </div>
         </header>
         ${renderContextBar('해외결제 이벤트')}
+        <section class="tv-best" id="tv-step6-best" aria-label="해외 결제 혜택이 높은 카드"></section>
 
         <div class="tv-filter-stack">
           <div class="tv-filter-line">
@@ -1192,9 +1287,31 @@
               <button type="button" class="tv-btn" data-reset-pay="1" style="margin-top:12px;">전체 이벤트 보기</button>
             </div>`}
         ${renderStepFooter(6)}`;
+
+      loadBestCards().then((rows) => {
+        const box = $('step6-best');
+        if (!box) return;
+        if (!rows.length) { box.innerHTML = ''; return; }
+        box.innerHTML = `
+          <div class="tv-best-head">
+            <h3>해외 결제 혜택 높은 카드</h3>
+            <a class="tv-best-more" href="../paymorevent/#cards">카드 DB 전체 보기</a>
+          </div>
+          <ul class="tv-best-list" role="list">
+            ${rows.map((r) => `
+              <li>
+                <a href="../paymorevent/cards/${encodeURIComponent(r.id)}/">
+                  <span class="tv-best-name">${esc(r.name)}<small>${esc(r.issuer)}</small></span>
+                  <span class="tv-best-rate">${r.rate}%</span>
+                  <span class="tv-best-cap">${esc(String(r.cap).slice(0, 18) || '한도 확인')}</span>
+                </a>
+              </li>`).join('')}
+          </ul>`;
+      });
     }
 
     const renderDynamicSteps = () => {
+      renderStep0();
       renderSelectedPill();
       renderStep2();
       renderStep3();
@@ -1213,9 +1330,9 @@
     };
 
     const showStep = (n, opts = {}) => {
-      const targetStep = Math.max(1, Math.min(6, Number(n) || 1));
+      const targetStep = Math.max(0, Math.min(6, Number(n) || 0));
       if (opts.markPrevDone && curStep !== targetStep) {
-        if (curStep !== 1 || sel) doneSteps.add(curStep);
+        if (curStep === 0 ? !!sel : (curStep !== 1 || !!sel)) doneSteps.add(curStep);
         saveDone();
       }
       curStep = targetStep;
