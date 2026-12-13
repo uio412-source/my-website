@@ -1,0 +1,87 @@
+{
+  "built": "2026-12-13",
+  "note": "페이사·국제 브랜드사 공식 이벤트 페이지 링크입니다. 개별 이벤트는 각사 공식 페이지에서 확인하세요.",
+  "providers": [
+    {
+      "id": "pb-naverpay",
+      "issuer": "네이버페이",
+      "kind": "pay",
+      "title": "네이버페이 이벤트",
+      "benefit": "앱·웹 이벤트 모음",
+      "url": "https://pay.naver.com/",
+      "official": true
+    },
+    {
+      "id": "pb-kakaopay",
+      "issuer": "카카오페이",
+      "kind": "pay",
+      "title": "카카오페이 이벤트",
+      "benefit": "카카오페이 혜택·이벤트",
+      "url": "https://pay.kakao.com/",
+      "official": true
+    },
+    {
+      "id": "pb-tosspay",
+      "issuer": "토스페이",
+      "kind": "pay",
+      "title": "토스 혜택·이벤트",
+      "benefit": "토스 앱 혜택 모음",
+      "url": "https://toss.im/",
+      "official": true
+    },
+    {
+      "id": "pb-payco",
+      "issuer": "페이코",
+      "kind": "pay",
+      "title": "페이코 이벤트",
+      "benefit": "페이코 이벤트·쿠폰",
+      "url": "https://www.payco.com/",
+      "official": true
+    },
+    {
+      "id": "pb-visa",
+      "issuer": "Visa",
+      "kind": "brand",
+      "title": "Visa 오퍼·혜택",
+      "benefit": "Visa 글로벌/국내 오퍼",
+      "url": "https://www.visa.co.kr/support/consumer/offers.html",
+      "official": true
+    },
+    {
+      "id": "pb-mastercard",
+      "issuer": "Mastercard",
+      "kind": "brand",
+      "title": "Mastercard 오퍼·혜택",
+      "benefit": "Mastercard Priceless·오퍼",
+      "url": "https://www.mastercard.co.kr/ko-kr.html",
+      "official": true
+    },
+    {
+      "id": "pb-amex",
+      "issuer": "American Express",
+      "kind": "brand",
+      "title": "Amex 오퍼·혜택",
+      "benefit": "Amex Offers·혜택",
+      "url": "https://www.americanexpress.com/ko-kr/",
+      "official": true
+    },
+    {
+      "id": "pb-jcb",
+      "issuer": "JCB",
+      "kind": "brand",
+      "title": "JCB 이벤트",
+      "benefit": "JCB 국내·해외 이벤트",
+      "url": "https://www.jcb.co.kr/",
+      "official": true
+    },
+    {
+      "id": "pb-unionpay",
+      "issuer": "UnionPay",
+      "kind": "brand",
+      "title": "UnionPay 이벤트",
+      "benefit": "은련 해외 이용 혜택",
+      "url": "https://www.unionpayintl.com/kr/",
+      "official": true
+    }
+  ]
+}

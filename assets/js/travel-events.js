@@ -82,11 +82,13 @@
   const PREP_SECTIONS = ['air', 'lounge', 'dutyfree', 'move'];
 
   // 발급사/채널 기반 페이사 분류: issuer에 '페이' 포함 또는 channel이 페이사면 'pay', 나머지는 'card'
+  const BRAND_ISSUER_RX = /visa|비자|mastercard|마스터|amex|아멕스|american\s*express|jcb|unionpay|은련|유니온\s*페이/i;
   const PAY_ISSUER_RX = /페이|페이코|payco|naver\s*pay|kakao\s*pay|toss\s*pay/i;
   const PAY_CHANNEL_RX = /페이|페이코|토스|카카오|네이버|pay/i;
   function classifyType(raw) {
     const issuer = String(raw.issuer || '').trim();
     const channel = String(raw.channel || '').trim();
+    if (BRAND_ISSUER_RX.test(issuer)) return 'brand';
     if (PAY_ISSUER_RX.test(issuer)) return 'pay';
     if (channel && channel !== '카드사' && PAY_CHANNEL_RX.test(channel)) return 'pay';
     return 'card';
@@ -169,13 +171,30 @@
     };
   }
 
-  function mergeSources(payData, prepData) {
+  function mergeSources(payData, prepData, brandData) {
     const byId = new Map();
 
     if (payData && Array.isArray(payData.events)) {
       for (const raw of payData.events) {
         if (!raw || !raw.title) continue;
         const ev = normalizeEvent(raw, 0);
+        if (!byId.has(ev.id)) byId.set(ev.id, ev);
+      }
+    }
+
+    if (brandData && Array.isArray(brandData.providers)) {
+      for (const raw of brandData.providers) {
+        if (!raw || !raw.title) continue;
+        const ev = normalizeEvent({
+          id: raw.id,
+          issuer: raw.issuer,
+          channel: raw.kind === 'pay' ? '페이사' : '브랜드사',
+          title: raw.title,
+          benefit: raw.benefit,
+          text: raw.benefit,
+          url: raw.url,
+          official: true,
+        }, 2);
         if (!byId.has(ev.id)) byId.set(ev.id, ev);
       }
     }
@@ -273,11 +292,13 @@
       all: qPool.length,
       card: qPool.filter((e) => e.type === 'card').length,
       pay: qPool.filter((e) => e.type === 'pay').length,
+      brand: qPool.filter((e) => e.type === 'brand').length,
     };
     const items = [
       ['all', '전체'],
       ['card', '카드사'],
       ['pay', '페이사'],
+      ['brand', '브랜드사'],
     ];
     $('te-types').innerHTML = items.map(([val, label]) => (
       `<button type="button" class="te-chip" data-type="${val}" aria-pressed="${state.type === val}">${label}<span>${counts[val]}</span></button>`
@@ -459,10 +480,11 @@
       $('te-list').innerHTML = '<div class="te-state" role="status">이벤트를 불러오는 중…</div>';
     }
 
-    const [payRes, prepRes, placesRes] = await Promise.allSettled([
+    const [payRes, prepRes, placesRes, brandRes] = await Promise.allSettled([
       getJSON('pay-events.json'),
       getJSON('prep.json'),
       getJSON('places.json'),
+      getJSON('pay-brand.json'),
     ]);
 
     if (placesRes.status === 'fulfilled' && placesRes.value && Array.isArray(placesRes.value.places)) {
@@ -493,7 +515,9 @@
     const prepData = prepOk ? prepRes.value : null;
     state.builtPay = payData ? payData.built : null;
     state.builtPrep = prepData ? prepData.built : null;
-    state.all = mergeSources(payData, prepData);
+    const brandData = brandRes.status === 'fulfilled' && brandRes.value && Array.isArray(brandRes.value.providers)
+      ? brandRes.value : null;
+    state.all = mergeSources(payData, prepData, brandData);
     state.loaded = true;
     $('te-filters').hidden = false;
 
