@@ -65,9 +65,15 @@ export function parseTransactions(text) {
 
 function rateOf(benefit) {
   const text = `${benefit.rate || ''} ${benefit.title || ''} ${benefit.detail || ''}`;
+  // "7~20%" 같은 범위는 낮은 쪽을 쓴다(과대 계산 방지).
+  const range = text.match(/(\d+(?:\.\d+)?)\s*~\s*(\d+(?:\.\d+)?)\s*%/);
+  if (range) return parseFloat(range[1]) / 100;
   const pct = text.match(/(\d+(?:\.\d+)?)\s*%/);
-  if (pct) return Math.min(parseFloat(pct[1]), 30) / 100;
-  return 0;
+  if (!pct) return 0;
+  let rate = parseFloat(pct[1]);
+  // "최대 30%"는 조건부라 그대로 쓰면 과대 계산된다. 기본 3%로 눌러 둔다.
+  if (/최대/.test(text) && rate > 3) rate = 3;
+  return Math.min(rate, 30) / 100;
 }
 
 function capOf(benefit) {
@@ -75,8 +81,10 @@ function capOf(benefit) {
   const man = text.match(/월\s*(?:최대|통합)?\s*([\d.]+)\s*만\s*원/);
   const won = text.match(/월\s*(?:최대|통합)?\s*([\d,]+)\s*원/) || text.match(/([\d,]+)\s*원\s*(?:까지|한도)/);
   const perDay = text.match(/1일\s*(\d+)\s*회/);
+  const monthly = man ? Math.round(parseFloat(man[1]) * 10000) : won ? parseInt(won[1].replace(/,/g, ''), 10) : null;
   return {
-    monthly: man ? Math.round(parseFloat(man[1]) * 10000) : won ? parseInt(won[1].replace(/,/g, ''), 10) : null,
+    // 한도 문구가 없는 고율 혜택은 대개 월 한도가 있다. 보수적으로 3만원을 적용한다.
+    monthly: monthly ?? (rateOf(benefit) >= 0.05 ? 30000 : null),
     perDay: perDay ? parseInt(perDay[1], 10) : null,
   };
 }
