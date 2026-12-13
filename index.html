@@ -11,7 +11,7 @@
   <script>
     // 첫 화면은 Mr.Cards & Pay. 예전 Stocks 주소(index.html#qqq 같은 지수 해시)는 마켓뷰로 보냄.
     var h = location.hash;
-    location.replace(/^#(qqq|spy|gld|ks200|btc|ndx)$/i.test(h) ? "ungjup.html" + h : "paymorevent/" + location.search + h);
+    location.replace(/^#(qqq|spy|gld|ks200|btc|ndx)$/i.test(h) ? "ungjup.html" + h : "paymorevent/" + location.search + (h || "#cards"));
   </script>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 </head>
