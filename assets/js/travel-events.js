@@ -480,11 +480,12 @@
       $('te-list').innerHTML = '<div class="te-state" role="status">이벤트를 불러오는 중…</div>';
     }
 
-    const [payRes, prepRes, placesRes, brandRes] = await Promise.allSettled([
+    const [payRes, prepRes, placesRes, brandRes, payPayRes] = await Promise.allSettled([
       getJSON('pay-events.json'),
       getJSON('prep.json'),
       getJSON('places.json'),
       getJSON('pay-brand.json'),
+      getJSON('pay-events-pay.json'),
     ]);
 
     if (placesRes.status === 'fulfilled' && placesRes.value && Array.isArray(placesRes.value.places)) {
@@ -512,12 +513,17 @@
     if (failed.length) showPartialError(failed);
 
     const payData = payOk ? payRes.value : null;
+    // 간편결제사 공식 페이지에서 모은 행사(네이버페이·페이코·토스페이)를 합친다.
+    if (payPayRes.status === 'fulfilled' && payPayRes.value && Array.isArray(payPayRes.value.events) && payPayRes.value.events.length) {
+      if (payData) payData.events = payData.events.concat(payPayRes.value.events);
+      else state.payOnly = payPayRes.value;
+    }
     const prepData = prepOk ? prepRes.value : null;
     state.builtPay = payData ? payData.built : null;
     state.builtPrep = prepData ? prepData.built : null;
     const brandData = brandRes.status === 'fulfilled' && brandRes.value && Array.isArray(brandRes.value.providers)
       ? brandRes.value : null;
-    state.all = mergeSources(payData, prepData, brandData);
+    state.all = mergeSources(payData || state.payOnly, prepData, brandData);
     state.loaded = true;
     $('te-filters').hidden = false;
 

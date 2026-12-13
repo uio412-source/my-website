@@ -82,6 +82,8 @@ jobs:
       - name: Mr. Hotel & Travel 여행지 탭 해외결제 카드·페이 이벤트
         continue-on-error: true
         run: python tools/travel/pay_events.py
+      - name: 간편결제사 해외결제 이벤트 모으기
+        run: python tools/travel/pay_events_pay.py
       - name: Mr. Savings Earn (바이낸스 Simple Earn 최대 APR·1인 한도)
         continue-on-error: true
         run: python tools/savings/binance_earn.py --offline
