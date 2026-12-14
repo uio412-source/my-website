@@ -74,19 +74,20 @@ def with_description(desc):
     media = '<media:group xmlns:media="http://search.yahoo.com/mrss/"><media:description>' + desc + '</media:description></media:group>'
     return y.parse_feed(FEED.replace(b'</entry>', media.encode() + b'</entry>', 1), JIEUN)[0]
 
-points = ['메모리 수요 회복과 공급 부족', '미국 장기 국채 금리의 하락', '반도체 기업의 자사주 매입 확대']
+points = ['메모리 수요 회복과 공급 부족', '미국 장기 국채 금리의 하락', '반도체 기업의 자사주 매입 확대', '원유 선물 가격의 하락']
 creator = with_description('#광고\n[핵심요약]\n• 구독 이벤트 https://example.org/\n• ' + '\n• '.join(points))
+assert with_description('[핵심요약]\n* ' + '\n* '.join(points)).get('summary') == points
 assert creator.get('summary') == points and creator['summarySource'] == 'description', creator
-chapters = with_description('00:00 인트로\n01:23 금리 인상과 연준의 메시지\n04:09 AI 투자와 Nscale 변수\n23:41 로봇주의 핵심은 수주\n32:49 아웃트로')
-assert chapters.get('summary') == ['금리 인상과 연준의 메시지', 'AI 투자와 Nscale 변수', '로봇주의 핵심은 수주']
+chapters = with_description('00:00 인트로\n01:23 금리 인상과 연준의 메시지\n04:09 AI 투자와 Nscale 변수\n23:41 로봇주의 핵심은 수주\n26:00 수출 증가와 원화 강세\n28:00 주요 이벤트 일정\n32:49 아웃트로')
+assert chapters.get('summary') == ['금리 인상과 연준의 메시지', 'AI 투자와 Nscale 변수', '로봇주의 핵심은 수주', '수출 증가와 원화 강세']
 assert chapters['summarySource'] == 'chapters'
 assert 'summary' not in with_description('#미국주식\n구독권 : https://example.org\n00:00 26년 12월 11일 (금) 증시 요약')
-assert y.merge([chapters], [old])[0]['summary'] == brief
+assert y.merge([chapters], [old])[0]['summary'] == chapters['summary']
 # 새 영상은 자막에서 핵심 문장을 뽑고, 빈 자막·실패는 이전 날짜의 요약을 가져오지 않음.
 from youtube_brief import caption_brief
 script = '안녕하세요. 구독과 좋아요 부탁드립니다. 미국 증시는 상승 마감했습니다. 나스닥은 1.3% 올랐습니다. 나스닥은 1.3% 올랐습니다. 연준은 추가 금리 인상을 예고했습니다. 유가는 공급 우려 완화로 하락했습니다. 감사합니다.'
 selected = caption_brief(script, '미국 증시 오늘의 요약 · 나스닥과 금리')
-assert len(set(selected)) == len(selected) == 3, selected
+assert len(set(selected)) == len(selected) == 4, selected
 assert any('1.3%' in line for line in selected) and all('구독' not in line for line in selected), selected
 assert not caption_brief('안녕하세요. 감사합니다.', '나스닥이 상승했습니다.')
 # 자막 조회는 요약이 없는 영상만 대상. 실패해도 다른 영상은 채우고 재실행 때 다시 시도한다.
@@ -100,11 +101,16 @@ def fetch_text(vid):
 
 unavailable = dict(rows[0], id='AAAAAAAAAA2')
 pending = dict(rows[0], id='AAAAAAAAAA3')
-channel = {'items': [old, unavailable, pending, dict(creator, id='AAAAAAAAAA4')]}
+channel = {'items': [dict(old, summarySource='reviewed'), unavailable, pending, dict(creator, id='AAAAAAAAAA4')]}
 b.fill_missing({'channels': [channel]}, fetch_text)
 assert attempts == ['AAAAAAAAAA2', 'AAAAAAAAAA3'] and 'summary' not in unavailable
 assert pending['summarySource'] == 'captions' and old['summary'] == brief
 b.fill_missing({'channels': [channel]}, fetch_text)
 assert attempts == ['AAAAAAAAAA2', 'AAAAAAAAAA3', 'AAAAAAAAAA2']
 assert y.merge([old], [dict(old, summary=points, summarySource='reviewed')])[0]['summary'] == points
+assert y.merge([dict(old, summarySource='reviewed')], [dict(old, summary=points, summarySource='reviewed')])[0]['summary'] == points
+upgrade = dict(old)
+b.fill_missing({'channels': [{'items': [upgrade]}]}, fetch_text)
+assert len(upgrade['summary']) == 4
+assert len(pending['summary']) == 4
 print("youtube_live 테스트 통과")

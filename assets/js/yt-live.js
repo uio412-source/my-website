@@ -24,7 +24,11 @@
       const lines = Array.isArray(v.summary) ? v.summary.filter(s => typeof s === 'string' && s.trim()).slice(0, 4) : [];
       box.hidden = !lines.length;
       box.setAttribute('aria-label', ({ chapters: '영상 주요 주제', captions: '자막 핵심 문장', description: '채널 요약' })[v.summarySource] || '영상 요약');
-      box.querySelector('p').textContent = lines.join('\n');
+      box.querySelector('p').replaceChildren(...lines.map(line => {
+        const point = document.createElement('span');
+        point.textContent = line;
+        return point;
+      }));
       box.classList.remove('expanded');
       card.querySelector('.yt-more').setAttribute('aria-expanded', 'false');
       checkOverflow(box);
@@ -36,13 +40,13 @@
     const text = box.querySelector('p');
     const button = box.querySelector('.yt-more');
     const open = box.classList.contains('expanded');
-    button.hidden = !open && text.scrollHeight <= text.clientHeight + 1;
+    button.hidden = !open && ![...text.children].some(line => line.scrollWidth > line.clientWidth + 1);
     button.textContent = open ? '접기' : '더보기';
   }
 
   fetch("data/ungjup/youtube_live.json?v=" + Date.now()).then((r) => r.json()).then((d) => {
     const chans = ((d && d.channels) || []).map((c) => ({ ...c, items: (c.items || []).filter((v) => v && ID.test(v.id || "")) })).filter((c) => c.items.length || c.link_only);
-    if (!chans.length) { sec.hidden = true; return; }
+    if (!chans.length) { sec.hidden = tabs.hidden = true; return; }
     row.innerHTML = chans.map((c) => `
       <article class="yt-card${c.items.length ? "" : " yt-card-link"}" data-key="${esc(c.key)}" aria-label="${esc(c.name)}">
         <div class="yt-card-head"><strong>${esc(c.name)}</strong><a href="https://www.youtube.com/${esc(c.handle || "")}" target="_blank" rel="noopener">채널 ↗</a></div>
@@ -83,5 +87,5 @@
         mark(n);
       }, 80);
     }, { passive: true });
-  }).catch(() => { sec.hidden = true; });
+  }).catch(() => { sec.hidden = tabs.hidden = true; });
 })();

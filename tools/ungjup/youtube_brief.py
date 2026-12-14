@@ -14,7 +14,7 @@ def description_brief(text):
         match = CHAPTER.match(line)
         if match:
             group, point = chapters, match[1]
-        elif line.startswith(('•', '▪', '▶ ', '- ', '●')):
+        elif line.startswith(('•', '▪', '▶ ', '- ', '* ', '●')):
             group, point = bullets, line[1:].strip()
         else:
             continue
@@ -22,8 +22,8 @@ def description_brief(text):
                 and not NOISE.search(point) and point not in group):
             group.append(point)
     for source, group in [('description', bullets), ('chapters', chapters)]:
-        if len(group) >= 3:
-            return {'summary': group[:3], 'summarySource': source}
+        if len(group) >= 4:
+            return {'summary': group[:4], 'summarySource': source}
     return {}
 
 
@@ -34,7 +34,7 @@ FILLER = re.compile(r'^(?:(?:자|어|아|네|예|뭐|이제|그래서|그다음�
 
 
 def caption_brief(text, title):
-    """한국어 공개 자막의 완결 문장 중 영상 주제와 가까운 서로 다른 요점 세 개를 추린다."""
+    """한국어 공개 자막의 완결 문장 중 영상 주제와 가까운 서로 다른 요점 네 개를 추린다."""
     keywords = set(re.findall(r'[가-힣]{2,}|[A-Z]{2,}', title)) - {'오늘의', '요약', '시황분석', '미국', '주요', '지금', '시대는', '모두', '과연', '때문', '관심종목', '있는', '해야', '가장', '크게', '투자', '현황', '버디버디', '위폴', '주간시황'}
     text = ' '.join(re.sub(r'\[[^\]]{1,20}\]', ' ', text).split())
     candidates = []
@@ -51,12 +51,12 @@ def caption_brief(text, title):
                  + 2 * bool(re.search(r'\d(?:%|bp|조|억)', line)) + (pos < 12) - len(line) / 14)
         candidates.append((score, pos, line, topics))
     picked, used = [], set()
-    while candidates and len(picked) < 3:
+    while candidates and len(picked) < 4:
         top = max(candidates, key=lambda r: r[0] - 3 * len(r[3] & used))
         picked.append(top)
         used.update(top[3])
         candidates = [r for r in candidates if r[2] != top[2] and r[3] != top[3]]
-    return [p[2] for p in sorted(picked, key=lambda r: r[1])] if len(picked) == 3 else []
+    return [p[2] for p in sorted(picked, key=lambda r: r[1])] if len(picked) == 4 else []
 
 
 def fetch_captions(video_id):
@@ -78,7 +78,7 @@ def fill_missing(data, fetch=fetch_captions, budget=40):
     """기존 요약은 재사용하고 최신 영상부터 채운다. 자막이 늦게 뜨면 다음 수집 때 재시도."""
     deadline = monotonic() + budget
     pending = [v for ch in data['channels'] for v in ch['items']
-               if not v.get('summary')]
+               if len(v.get('summary', [])) < 4 and v.get('summarySource') != 'reviewed']
     for video in sorted(pending, key=lambda v: v['date'], reverse=True):
         if monotonic() >= deadline:
             break
