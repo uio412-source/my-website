@@ -348,6 +348,9 @@ body.stocks-onepage .qroll { margin: 0 0 10px; padding: 18px 48px 18px 20px; min
 body.stocks-onepage .qroll-photo { width: 96px; height: 96px; }
 body.stocks-onepage .qroll blockquote { font-size: 1.28rem; line-height: 1.5; }
 body.stocks-onepage .qroll figcaption { margin-top: 6px; font-size: .84rem; }
+/* 옛날방식: 겹침·페이드 없이 바로 바뀐다 (7초마다 한 장씩) */
+body.stocks-onepage .qroll-item { transition: none; opacity: 0; transform: none; visibility: hidden; }
+body.stocks-onepage .qroll-item.on { transition: none; opacity: 1; transform: none; visibility: visible; }
 @media (max-width: 720px) {
   body.stocks-onepage .qroll { padding: 14px 38px 14px 16px; min-height: 150px; }
   body.stocks-onepage .qroll-photo { width: 76px; height: 76px; }
