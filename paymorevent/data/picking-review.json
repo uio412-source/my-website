@@ -1,5 +1,668 @@
 {
   "cardOverrides": {
+    "shinhan-202103120002": {
+      "minimumSpend": 0,
+      "spendExclusions": [
+        "현금서비스·카드론",
+        "연회비·수수료·이자",
+        "기프트카드·선불카드 구매 및 충전",
+        "상품권·선불전자지급수단 구매 및 충전",
+        "거래 취소금액"
+      ],
+      "benefitExclusions": [
+        "현금서비스·카드론",
+        "연회비·수수료·이자",
+        "기프트카드·선불카드 구매 및 충전",
+        "상품권·선불전자지급수단 구매 및 충전",
+        "거래 취소금액",
+        "포인트 사용액",
+        "지방세·수도요금·국세·4대보험·아파트관리비·도시가스·전기요금",
+        "할인서비스 적용 거래 전액",
+        "무이자할부(부분 무이자 포함)"
+      ],
+      "benefits": [
+        {
+          "category": "탑마트 적립",
+          "title": "서원유통 탑마트 매장",
+          "detail": "탑보너스포인트, 전월 조건·한도 없음",
+          "kind": "적립",
+          "rate": "2.0%",
+          "minimumSpend": 0,
+          "cap": "한도 없음"
+        },
+        {
+          "category": "수목돌풍 추가 적립",
+          "title": "탑마트 매장(수·목요일)",
+          "detail": "수·목 매장 결제 시 기본 2%와 합계 2.5% · 한도 없음",
+          "kind": "적립",
+          "rate": "+0.5%",
+          "minimumSpend": 300000,
+          "cap": "한도 없음"
+        },
+        {
+          "category": "탑마트 외 적립",
+          "title": "탑마트를 제외한 국내외 가맹점",
+          "detail": "전월 조건·한도 없음, 할인받은 거래는 적립 제외",
+          "kind": "적립",
+          "rate": "0.5%",
+          "minimumSpend": 0,
+          "cap": "한도 없음"
+        },
+        {
+          "category": "대중교통 할인",
+          "title": "택시(오프라인)·버스·지하철",
+          "detail": "전월 30만원 이상 50만원 미만 · 고속·공항버스, 호출앱 온라인 결제 제외 · 버스는 후불교통 터치 결제",
+          "kind": "할인",
+          "rate": "3%",
+          "minimumSpend": 300000,
+          "cap": "월 3,000원"
+        },
+        {
+          "category": "대중교통 할인",
+          "title": "택시(오프라인)·버스·지하철",
+          "detail": "전월 50만원 이상 · 고속·공항버스, 호출앱 온라인 결제 제외 · 버스는 후불교통 터치 결제",
+          "kind": "할인",
+          "rate": "5%",
+          "minimumSpend": 500000,
+          "cap": "월 5,000원"
+        },
+        {
+          "category": "연간 캐시백",
+          "title": "연간 일시불·할부 150만원 이상",
+          "detail": "연 1회, 다음 해 1월 마지막 영업일 지급",
+          "kind": "캐시백",
+          "rate": "10,000원",
+          "minimumSpend": null,
+          "cap": "연 10,000원"
+        }
+      ],
+      "rewardRates": [
+        {
+          "label": "탑마트 적립",
+          "spendUnit": 100,
+          "rewardUnits": 2,
+          "rewardUnit": "탑보너스포인트",
+          "unitValue": 1,
+          "minimumSpend": 0,
+          "monthlyCapValue": null,
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200926_2207.html",
+          "note": "기본 적립, 전월 조건·한도 없음. 할인받은 거래 제외.",
+          "verified": true
+        },
+        {
+          "label": "탑마트 외 적립",
+          "spendUnit": 100,
+          "rewardUnits": 0.5,
+          "rewardUnit": "탑보너스포인트",
+          "unitValue": 1,
+          "minimumSpend": 0,
+          "monthlyCapValue": null,
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200926_2207.html",
+          "note": "기본 적립, 전월 조건·한도 없음. 할인받은 거래 제외.",
+          "verified": true
+        }
+      ],
+      "spendingPlans": [
+        {
+          "label": "전월 30만원 · 수목돌풍 + 교통",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "store",
+              "label": "수목돌풍 추가 적립 포함 2.5%",
+              "ratePercent": 2.5,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200926_2207.html",
+              "note": "수·목 탑마트 매장 결제 기본 2% + 추가 0.5%, 합산 한도 없음"
+            },
+            {
+              "id": "transport",
+              "label": "대중교통 할인 3%",
+              "ratePercent": 3,
+              "monthlyCap": 3000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200926_2207.html",
+              "spendExcluded": true,
+              "note": "월 3,000원 한도. 택시 오프라인 결제, 버스·지하철 후불교통. 교통 할인 거래에는 포인트 미적립."
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200926_2207.html",
+          "notes": [
+            "수·목 매장 결제에만 기본과 추가 적립을 합산합니다. 일반 가맹점 적립과 중복하지 않습니다.",
+            "둘째 달 비교 시 수·목 적립 매출과 교통 할인 매출은 실적에서 빼고 따로 결제합니다. 버스·지하철은 전전월 이용액 반영(모바일 후불은 전월)."
+          ]
+        },
+        {
+          "label": "전월 50만원 · 수목돌풍 + 교통",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "store",
+              "label": "수목돌풍 추가 적립 포함 2.5%",
+              "ratePercent": 2.5,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200926_2207.html",
+              "note": "수·목 탑마트 매장 결제 기본 2% + 추가 0.5%, 합산 한도 없음"
+            },
+            {
+              "id": "transport",
+              "label": "대중교통 할인 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200926_2207.html",
+              "spendExcluded": true,
+              "note": "월 5,000원 한도. 택시 오프라인 결제, 버스·지하철 후불교통. 교통 할인 거래에는 포인트 미적립."
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200926_2207.html",
+          "notes": [
+            "수·목 매장 결제에만 기본과 추가 적립을 합산합니다. 일반 가맹점 적립과 중복하지 않습니다.",
+            "둘째 달 비교 시 수·목 적립 매출과 교통 할인 매출은 실적에서 빼고 따로 결제합니다. 버스·지하철은 전전월 이용액 반영(모바일 후불은 전월)."
+          ]
+        }
+      ],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardCoverageNote": "신한카드 공식 상품 페이지 2026-12-14 대조. 수목돌풍은 전월 30만원 이상에만 적용. 연간 캐시백 제외."
+    },
+    "shinhan-202103120001": {
+      "minimumSpend": 0,
+      "spendExclusions": [
+        "현금서비스·카드론",
+        "연회비·수수료·이자",
+        "기프트카드·선불카드 구매 및 충전",
+        "상품권·선불전자지급수단 구매 및 충전",
+        "거래 취소금액"
+      ],
+      "benefitExclusions": [
+        "현금서비스·카드론",
+        "연회비·수수료·이자",
+        "기프트카드·선불카드 구매 및 충전",
+        "상품권·선불전자지급수단 구매 및 충전",
+        "거래 취소금액",
+        "포인트 사용액",
+        "지방세·수도요금·국세·4대보험·아파트관리비·도시가스·전기요금",
+        "할인서비스 적용 거래 전액",
+        "무이자할부(부분 무이자 포함)"
+      ],
+      "benefits": [
+        {
+          "category": "탑마트 적립",
+          "title": "서원유통 탑마트 매장",
+          "detail": "탑보너스포인트, 전월 조건·한도 없음",
+          "kind": "적립",
+          "rate": "1.5%",
+          "minimumSpend": 0,
+          "cap": "한도 없음"
+        },
+        {
+          "category": "수목돌풍 추가 적립",
+          "title": "탑마트 매장(수·목요일)",
+          "detail": "수·목 매장 결제 시 기본 1.5%와 합계 2.0% · 한도 없음",
+          "kind": "적립",
+          "rate": "+0.5%",
+          "minimumSpend": 300000,
+          "cap": "한도 없음"
+        },
+        {
+          "category": "탑마트 외 적립",
+          "title": "탑마트를 제외한 국내외 가맹점",
+          "detail": "전월 조건·한도 없음, 할인받은 거래는 적립 제외",
+          "kind": "적립",
+          "rate": "0.5%",
+          "minimumSpend": 0,
+          "cap": "한도 없음"
+        },
+        {
+          "category": "대중교통 할인",
+          "title": "택시(오프라인)·버스·지하철",
+          "detail": "전월 30만원 이상 50만원 미만 · 고속·공항버스, 호출앱 온라인 결제 제외 · 버스는 후불교통 터치 결제",
+          "kind": "할인",
+          "rate": "3%",
+          "minimumSpend": 300000,
+          "cap": "월 3,000원"
+        },
+        {
+          "category": "대중교통 할인",
+          "title": "택시(오프라인)·버스·지하철",
+          "detail": "전월 50만원 이상 · 고속·공항버스, 호출앱 온라인 결제 제외 · 버스는 후불교통 터치 결제",
+          "kind": "할인",
+          "rate": "5%",
+          "minimumSpend": 500000,
+          "cap": "월 5,000원"
+        }
+      ],
+      "rewardRates": [
+        {
+          "label": "탑마트 적립",
+          "spendUnit": 100,
+          "rewardUnits": 1.5,
+          "rewardUnit": "탑보너스포인트",
+          "unitValue": 1,
+          "minimumSpend": 0,
+          "monthlyCapValue": null,
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200912_2207.html",
+          "note": "기본 적립, 전월 조건·한도 없음. 할인받은 거래 제외.",
+          "verified": true
+        },
+        {
+          "label": "탑마트 외 적립",
+          "spendUnit": 100,
+          "rewardUnits": 0.5,
+          "rewardUnit": "탑보너스포인트",
+          "unitValue": 1,
+          "minimumSpend": 0,
+          "monthlyCapValue": null,
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200912_2207.html",
+          "note": "기본 적립, 전월 조건·한도 없음. 할인받은 거래 제외.",
+          "verified": true
+        }
+      ],
+      "spendingPlans": [
+        {
+          "label": "전월 30만원 · 수목돌풍 + 교통",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "store",
+              "label": "수목돌풍 추가 적립 포함 2.0%",
+              "ratePercent": 2.0,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200912_2207.html",
+              "note": "수·목 탑마트 매장 결제 기본 1.5% + 추가 0.5%, 합산 한도 없음"
+            },
+            {
+              "id": "transport",
+              "label": "대중교통 할인 3%",
+              "ratePercent": 3,
+              "monthlyCap": 3000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200912_2207.html",
+              "spendExcluded": true,
+              "note": "월 3,000원 한도. 택시 오프라인 결제, 버스·지하철 후불교통. 교통 할인 거래에는 포인트 미적립."
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200912_2207.html",
+          "notes": [
+            "수·목 매장 결제에만 기본과 추가 적립을 합산합니다. 일반 가맹점 적립과 중복하지 않습니다.",
+            "둘째 달 비교 시 수·목 적립 매출과 교통 할인 매출은 실적에서 빼고 따로 결제합니다. 버스·지하철은 전전월 이용액 반영(모바일 후불은 전월)."
+          ]
+        },
+        {
+          "label": "전월 50만원 · 수목돌풍 + 교통",
+          "minimumSpend": 500000,
+          "budget": 500000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "store",
+              "label": "수목돌풍 추가 적립 포함 2.0%",
+              "ratePercent": 2.0,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200912_2207.html",
+              "note": "수·목 탑마트 매장 결제 기본 1.5% + 추가 0.5%, 합산 한도 없음"
+            },
+            {
+              "id": "transport",
+              "label": "대중교통 할인 5%",
+              "ratePercent": 5,
+              "monthlyCap": 5000,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200912_2207.html",
+              "spendExcluded": true,
+              "note": "월 5,000원 한도. 택시 오프라인 결제, 버스·지하철 후불교통. 교통 할인 거래에는 포인트 미적립."
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200912_2207.html",
+          "notes": [
+            "수·목 매장 결제에만 기본과 추가 적립을 합산합니다. 일반 가맹점 적립과 중복하지 않습니다.",
+            "둘째 달 비교 시 수·목 적립 매출과 교통 할인 매출은 실적에서 빼고 따로 결제합니다. 버스·지하철은 전전월 이용액 반영(모바일 후불은 전월)."
+          ]
+        }
+      ],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardCoverageNote": "신한카드 공식 상품 페이지 2026-12-14 대조. 수목돌풍은 전월 30만원 이상에만 적용. 연간 캐시백 제외."
+    },
+    "shinhan-202103120003": {
+      "minimumSpend": 0,
+      "spendExclusions": [
+        "현금서비스·카드론",
+        "연회비·수수료·이자",
+        "기프트카드·선불카드 구매 및 충전",
+        "상품권·선불전자지급수단 구매 및 충전",
+        "거래 취소금액"
+      ],
+      "benefitExclusions": [
+        "현금서비스·카드론",
+        "연회비·수수료·이자",
+        "기프트카드·선불카드 구매 및 충전",
+        "상품권·선불전자지급수단 구매 및 충전",
+        "거래 취소금액",
+        "포인트 사용액",
+        "지방세·수도요금·국세·4대보험·아파트관리비·도시가스·전기요금",
+        "할인서비스 적용 거래 전액",
+        "무이자할부(부분 무이자 포함)"
+      ],
+      "benefits": [
+        {
+          "category": "탑마트 적립",
+          "title": "서원유통 탑마트 매장",
+          "detail": "탑보너스포인트, 전월 조건·한도 없음",
+          "kind": "적립",
+          "rate": "1.0%",
+          "minimumSpend": 0,
+          "cap": "한도 없음"
+        },
+        {
+          "category": "수목돌풍 추가 적립",
+          "title": "탑마트 매장(수·목요일)",
+          "detail": "수·목 매장 결제 시 기본 1%와 합계 1.2% · 한도 없음",
+          "kind": "적립",
+          "rate": "+0.2%",
+          "minimumSpend": 300000,
+          "cap": "한도 없음"
+        },
+        {
+          "category": "탑마트 외 적립",
+          "title": "탑마트를 제외한 국내외 가맹점",
+          "detail": "전월 조건·한도 없음, 할인받은 거래는 적립 제외",
+          "kind": "적립",
+          "rate": "0.1%",
+          "minimumSpend": 0,
+          "cap": "한도 없음"
+        }
+      ],
+      "rewardRates": [
+        {
+          "label": "탑마트 적립",
+          "spendUnit": 100,
+          "rewardUnits": 1,
+          "rewardUnit": "탑보너스포인트",
+          "unitValue": 1,
+          "minimumSpend": 0,
+          "monthlyCapValue": null,
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1200927_2206.html",
+          "note": "기본 적립, 전월 조건·한도 없음. 할인받은 거래 제외.",
+          "verified": true
+        },
+        {
+          "label": "탑마트 외 적립",
+          "spendUnit": 100,
+          "rewardUnits": 0.1,
+          "rewardUnit": "탑보너스포인트",
+          "unitValue": 1,
+          "minimumSpend": 0,
+          "monthlyCapValue": null,
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1200927_2206.html",
+          "note": "기본 적립, 전월 조건·한도 없음. 할인받은 거래 제외.",
+          "verified": true
+        }
+      ],
+      "spendingPlans": [
+        {
+          "label": "전월 30만원 · 수목돌풍",
+          "minimumSpend": 300000,
+          "budget": 300000,
+          "verified": true,
+          "exclusiveStreamsVerified": true,
+          "groups": [],
+          "rules": [
+            {
+              "id": "store",
+              "label": "수목돌풍 추가 적립 포함 1.2%",
+              "ratePercent": 1.2,
+              "monthlyCap": null,
+              "groupIds": [],
+              "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1200927_2206.html",
+              "note": "수·목 탑마트 매장 결제 기본 1% + 추가 0.2%, 합산 한도 없음"
+            }
+          ],
+          "sourceUrl": "https://www.shinhancard.com/pconts/html/card/apply/check/1200927_2206.html",
+          "notes": [
+            "수·목 매장 결제에만 기본과 추가 적립을 합산합니다. 일반 가맹점 적립과 중복하지 않습니다."
+          ]
+        }
+      ],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardCoverageNote": "신한카드 공식 상품 페이지 2026-12-14 대조. 수목돌풍은 전월 30만원 이상에만 적용. 연간 캐시백 제외."
+    },
+    "post-660109442101": {
+      "benefits": [
+        {
+          "category": "기본 캐시백",
+          "title": "국내 전 가맹점",
+          "detail": "OTT·패션·멤버십 이용금액 제외(30% 캐시백과 중복 불가)",
+          "rate": "0.3%",
+          "kind": "캐시백",
+          "minimumSpend": 0,
+          "cap": "한도 없음"
+        },
+        {
+          "category": "OTT",
+          "title": "유튜브프리미엄·넷플릭스·웨이브·티빙·디즈니플러스",
+          "detail": "건당 7천원 이상 공식 홈페이지 정기결제 · 모바일 앱·앱마켓·통신요금 합산·간편결제 제외",
+          "rate": "30%",
+          "kind": "캐시백",
+          "minimumSpend": 100000,
+          "cap": "특정업종 통합 월 10,000원"
+        },
+        {
+          "category": "패션",
+          "title": "무신사·지그재그·W컨셉·브랜디",
+          "detail": "건당 3만원 이상 공식 홈페이지(앱) 결제 · 간편결제 제외, 무신사는 오프라인 매장 포함",
+          "rate": "30%",
+          "kind": "캐시백",
+          "minimumSpend": 100000,
+          "cap": "특정업종 통합 월 10,000원"
+        },
+        {
+          "category": "멤버십",
+          "title": "네이버플러스·쿠팡로켓와우",
+          "detail": "공식 홈페이지(앱) 정기결제",
+          "rate": "30%",
+          "kind": "캐시백",
+          "minimumSpend": 100000,
+          "cap": "특정업종 통합 월 10,000원"
+        }
+      ],
+      "minimumSpend": 100000,
+      "spendExclusions": [
+        "선불교통 구매·충전",
+        "대학등록금",
+        "상품권 구입·충전",
+        "현금카드",
+        "해외 이용액",
+        "OTT·패션·멤버십 할인적용 원매출",
+        "제세공과금(온라인·모바일 납부는 포함될 수 있음)"
+      ],
+      "benefitExclusions": [
+        "선불교통 구매·충전",
+        "제세공과금",
+        "대학등록금",
+        "상품권 구입·충전",
+        "현금카드",
+        "해외 이용액"
+      ],
+      "rewardRates": [
+        {
+          "label": "기본 캐시백",
+          "spendUnit": 100,
+          "rewardUnits": 0.3,
+          "rewardUnit": "원",
+          "unitValue": 1,
+          "minimumSpend": 0,
+          "monthlyCapValue": null,
+          "sourceUrl": "https://mall.epostbank.go.kr/SPCDCI0000.do?gds_cd=660109442101",
+          "note": "국내 일반 가맹점. 특정업종 이용금액은 제외합니다.",
+          "verified": true
+        }
+      ],
+      "pickingScenarios": [
+        {
+          "label": "특정업종 통합 캐시백 · 둘째 달",
+          "monthlySpend": 133334,
+          "monthlyBenefit": 10000,
+          "annualFee": 0,
+          "verified": true,
+          "maximumVerified": true,
+          "calculation": "tier-cap",
+          "basis": "minimum-tier",
+          "minimumEligibleSpend": 100000,
+          "benefitSpend": 33334,
+          "totalSpend": 133334,
+          "sourceUrl": "https://mall.epostbank.go.kr/SPCDCI0000.do?gds_cd=660109442101",
+          "assumptions": [
+            "둘째 달 비교 기준으로 실적용 100,000원에는 기본 0.3%를 중복 계산하지 않습니다.",
+            "별도 패션 가맹점에서 33,334원을 한 번에 직접 결제한 예입니다. 특화 캐시백을 받은 원매출 전체가 다음 달 실적에서 빠집니다.",
+            "OTT·패션·멤버십 합산 월 10,000원 한도입니다. 동일 결제에는 기본 캐시백을 더하지 않습니다."
+          ],
+          "components": [
+            {
+              "label": "특정업종 30%",
+              "amount": 10000,
+              "cap": "월 통합 10,000원"
+            }
+          ]
+        }
+      ],
+      "spendingPlans": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardCoverageNote": "우체국 공식 상품 페이지 2026-12-14 대조. 기본 무실적, 특화 전월 국내 10만원, 월 통합 1만원. 할인액이 아닌 특화 할인 적용 원매출 전체 제외."
+    },
+    "post-660109442401": {
+      "benefits": [
+        {
+          "category": "기본 캐시백",
+          "title": "국내 전 가맹점",
+          "detail": "OTT·패션·멤버십 이용금액 제외(30% 캐시백과 중복 불가)",
+          "rate": "0.3%",
+          "kind": "캐시백",
+          "minimumSpend": 0,
+          "cap": "한도 없음"
+        },
+        {
+          "category": "OTT",
+          "title": "유튜브프리미엄·넷플릭스·웨이브·티빙·디즈니플러스",
+          "detail": "건당 7천원 이상 공식 홈페이지 정기결제 · 모바일 앱·앱마켓·통신요금 합산·간편결제 제외",
+          "rate": "30%",
+          "kind": "캐시백",
+          "minimumSpend": 100000,
+          "cap": "특정업종 통합 월 10,000원"
+        },
+        {
+          "category": "패션",
+          "title": "무신사·지그재그·W컨셉·브랜디",
+          "detail": "건당 3만원 이상 공식 홈페이지(앱) 결제 · 간편결제 제외, 무신사는 오프라인 매장 포함",
+          "rate": "30%",
+          "kind": "캐시백",
+          "minimumSpend": 100000,
+          "cap": "특정업종 통합 월 10,000원"
+        },
+        {
+          "category": "멤버십",
+          "title": "네이버플러스·쿠팡로켓와우",
+          "detail": "공식 홈페이지(앱) 정기결제",
+          "rate": "30%",
+          "kind": "캐시백",
+          "minimumSpend": 100000,
+          "cap": "특정업종 통합 월 10,000원"
+        }
+      ],
+      "minimumSpend": 100000,
+      "spendExclusions": [
+        "선불교통 구매·충전",
+        "대학등록금",
+        "상품권 구입·충전",
+        "현금카드",
+        "해외 이용액",
+        "OTT·패션·멤버십 할인적용 원매출",
+        "제세공과금(온라인·모바일 납부는 포함될 수 있음)"
+      ],
+      "benefitExclusions": [
+        "선불교통 구매·충전",
+        "제세공과금",
+        "대학등록금",
+        "상품권 구입·충전",
+        "현금카드",
+        "해외 이용액"
+      ],
+      "rewardRates": [
+        {
+          "label": "기본 캐시백",
+          "spendUnit": 100,
+          "rewardUnits": 0.3,
+          "rewardUnit": "원",
+          "unitValue": 1,
+          "minimumSpend": 0,
+          "monthlyCapValue": null,
+          "sourceUrl": "https://mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=660109442401",
+          "note": "국내 일반 가맹점. 특정업종 이용금액은 제외합니다.",
+          "verified": true
+        }
+      ],
+      "pickingScenarios": [
+        {
+          "label": "특정업종 통합 캐시백 · 둘째 달",
+          "monthlySpend": 133334,
+          "monthlyBenefit": 10000,
+          "annualFee": 0,
+          "verified": true,
+          "maximumVerified": true,
+          "calculation": "tier-cap",
+          "basis": "minimum-tier",
+          "minimumEligibleSpend": 100000,
+          "benefitSpend": 33334,
+          "totalSpend": 133334,
+          "sourceUrl": "https://mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=660109442401",
+          "assumptions": [
+            "둘째 달 비교 기준으로 실적용 100,000원에는 기본 0.3%를 중복 계산하지 않습니다.",
+            "별도 패션 가맹점에서 33,334원을 한 번에 직접 결제한 예입니다. 특화 캐시백을 받은 원매출 전체가 다음 달 실적에서 빠집니다.",
+            "OTT·패션·멤버십 합산 월 10,000원 한도입니다. 동일 결제에는 기본 캐시백을 더하지 않습니다."
+          ],
+          "components": [
+            {
+              "label": "특정업종 30%",
+              "amount": 10000,
+              "cap": "월 통합 10,000원"
+            }
+          ]
+        }
+      ],
+      "spendingPlans": [],
+      "rewardModelComplete": true,
+      "rewardCoveragePending": false,
+      "rewardCoverageNote": "우체국 공식 상품 페이지 2026-12-14 대조. 기본 무실적, 특화 전월 국내 10만원, 월 통합 1만원. 할인액이 아닌 특화 할인 적용 원매출 전체 제외."
+    },
+    "hana-17811": {
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "외화 하나머니 결제 설정 시 해외 결제 수수료 면제만 반영. 해외 결제 면제 검수표의 근거를 적용하고 미확인 적립은 합산하지 않음."
+    },
+    "hana-17807": {
+      "rewardComponentsPending": false,
+      "rewardCoverageNote": "외화 하나머니 결제 설정 시 해외 결제 수수료 면제만 반영. 해외 결제 면제 검수표의 근거를 적용하고 미확인 적립은 합산하지 않음."
+    },
     "shinhan-202504150002": {
       "rewardRates": [],
       "spendingPlans": [
@@ -16478,7 +17141,7 @@
       "rewardCoverageNote": "2026-12-12 정리본 대조: 커피·편의점·영화·외식·어학·쇼핑은 하나머니 통합 한도(3천/5천/1만원) 안에서 계산 완료. 통신·대중교통 1천 하나머니도 같은 통합 한도라 합계가 늘지 않음. OK캐쉬백 사용·충전, 해외 ATM 수수료 면제(우대), 놀이공원 현장할인은 결제 혜택이 아니거나 입장형이라 뺌."
     }
   },
-  "reviewedAt": "2026-12-12",
+  "reviewedAt": "2026-12-14",
   "about": "피킹률 검수 결과. verified-card-rules.json.gz 위에 덮어씁니다. 피킹률은 둘째 달 기준이라 혜택받은 결제는 값이 없으면 전월실적에서 뺍니다(benefitSpendIncluded가 원문 예외). 놀이공원·스포츠 경기 같은 이용률 낮은 혜택 제외와 구독료 상한은 lib/catalog-model.ts의 NICHE_PICKING·SUBSCRIPTION에서 정합니다.",
   "benefitSpendExcluded": {
     "why": "카드사 원문에 '할인(혜택) 받은 이용금액 전체는 전월실적에서 제외'라고 적힌 카드. 혜택받은 결제는 실적 밖에서 따로 쓴다고 보고 분모에 더합니다.",

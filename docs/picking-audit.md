@@ -3,22 +3,22 @@
 > `python3 tools/data/picking_audit.py --md docs/picking-audit.md`가 만든 검사 결과입니다. 손으로 고치지 말고 다시 생성하세요.
 > 화면과 같은 순서(`catalog-snapshot.json` → `verified-card-rules.json.gz` → `terms-rules.json.gz` → `picking-review.json`)로 계산하고, `pickingOptions()`(lib/catalog-model.ts)를 그대로 옮겨 쓴 사본입니다.
 
-- 검사일 2026-12-12 22:58 · 카드 1,579장 · 요율 모델 있음 481장 · 피킹률 계산됨 1,422장 · 상품설명서 정리본 1,554장 · 요율 확인 대기(rewardCoveragePending) 66장
+- 검사일 2026-12-15 06:15 · 카드 1,579장 · 요율 모델 있음 482장 · 피킹률 계산됨 1,425장 · 상품설명서 정리본 1,554장 · 요율 확인 대기(rewardCoveragePending) 66장
 
 ## A1 수수료 면제를 요율에 더한 카드(가정과 원문 확인) — 6건
 
 - 클래시 트래블카드 (`nh-90010544`) {"rate": "해외 기본 적립", "value": 4.25, "waiver": 1.25, "waiverMinimumSpend": 0, "rateMinimumSpend": 0, "note": "면제 %가 같은 적립률에 더해져 표시"}
-- 클래시 트래블카드 (`nh-90010544`) {"rate": "해외 우대 적립", "value": 3.23, "waiver": 1.25, "waiverMinimumSpend": 0, "rateMinimumSpend": 1000001, "note": "면제 %가 같은 적립률에 더해져 표시"}
+- 클래시 트래블카드 (`nh-90010544`) {"rate": "해외 우대 적립", "value": 2.63, "waiver": 1.25, "waiverMinimumSpend": 0, "rateMinimumSpend": 1000001, "note": "면제 %가 같은 적립률에 더해져 표시"}
 - 신한카드 SOL트래블 (`shinhan-202406130001`) {"rate": "해외 일시불 적립", "value": 1.68, "waiver": 1.18, "waiverMinimumSpend": 0, "rateMinimumSpend": 0, "note": "면제 %가 같은 적립률에 더해져 표시"}
 - 카드의정석 EVERY MILE SKYPASS (`woori-102488`) {"rate": "해외 기본+추가 적립 · 월 100만원까지", "value": 5.3, "waiver": 1.3, "waiverMinimumSpend": 0, "rateMinimumSpend": 0, "note": "면제 %가 같은 적립률에 더해져 표시"}
 - 트래블월렛 우리카드 (`woori-102722`) {"rate": "해외 수수료 면제 · 무실적", "value": 1.4, "waiver": 1.4, "waiverMinimumSpend": 0, "rateMinimumSpend": 0, "note": "면제 %가 같은 적립률에 더해져 표시"}
-- 트래블월렛 우리카드 (`woori-102722`) {"rate": "해외 신용 트래블 포인트 적립", "value": 2.2, "waiver": 1.4, "waiverMinimumSpend": 0, "rateMinimumSpend": 400000, "note": "면제 %가 같은 적립률에 더해져 표시"}
+- 트래블월렛 우리카드 (`woori-102722`) {"rate": "해외 신용 트래블 포인트 적립", "value": 1.7, "waiver": 1.4, "waiverMinimumSpend": 0, "rateMinimumSpend": 400000, "note": "면제 %가 같은 적립률에 더해져 표시"}
 
 ## A2 전월실적 조건 영역과 혜택 영역이 다른 카드 — 0건
 
 없음.
 
-## A3 피킹률 5% 초과(한도·근거 확인) — 46건
+## A3 피킹률 5% 초과(한도·근거 확인) — 54건
 
 - CHALLENGE BAG KB국민카드 (`kb-04409`) {"label": "11번가 SK Pay 11% OK캐쉬백 적립", "value": 5.85, "spend": 854545.4545454546, "kind": "rate", "cap": 50000}
 - Youth Club 체크카드 (`kb-04124`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 6.23, "spend": 256666.6666666667, "kind": "plan", "cap": null}
@@ -45,15 +45,23 @@
 - 신한카드 나라사랑카드 체크 (`shinhan-202511280001`) {"label": "전월 10만원 · 혜택 영역 한도 배분", "value": 13.85, "spend": 325000.0, "kind": "plan", "cap": null}
 - 신한카드 나라사랑카드 체크 (`shinhan-202511280001`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 12.73, "spend": 550000.0, "kind": "plan", "cap": null}
 - 신한카드 나라사랑카드 체크 (`shinhan-202511280001`) {"label": "전월 50만원 · 혜택 영역 한도 배분", "value": 11.3, "spend": 1150000.0, "kind": "plan", "cap": null}
+- 신한카드 나라사랑카드 체크 (`shinhan-202511280001`) {"label": "전월 70만원 · 혜택 영역 한도 배분", "value": 9.68, "spend": 1540000.0, "kind": "plan", "cap": null}
+- 신한카드 나라사랑카드 체크 (`shinhan-202511280001`) {"label": "전월 100만원 · 혜택 영역 한도 배분", "value": 8.1, "spend": 1840000.0, "kind": "plan", "cap": null}
 - 신한카드 나라사랑카드 체크(배틀그라운드 에디션) (`shinhan-202606170001`) {"label": "전월 10만원 · 혜택 영역 한도 배분", "value": 13.85, "spend": 325000.0, "kind": "plan", "cap": null}
 - 신한카드 나라사랑카드 체크(배틀그라운드 에디션) (`shinhan-202606170001`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 12.73, "spend": 550000.0, "kind": "plan", "cap": null}
 - 신한카드 나라사랑카드 체크(배틀그라운드 에디션) (`shinhan-202606170001`) {"label": "전월 50만원 · 혜택 영역 한도 배분", "value": 11.3, "spend": 1150000.0, "kind": "plan", "cap": null}
+- 신한카드 나라사랑카드 체크(배틀그라운드 에디션) (`shinhan-202606170001`) {"label": "전월 70만원 · 혜택 영역 한도 배분", "value": 9.68, "spend": 1540000.0, "kind": "plan", "cap": null}
+- 신한카드 나라사랑카드 체크(배틀그라운드 에디션) (`shinhan-202606170001`) {"label": "전월 100만원 · 혜택 영역 한도 배분", "value": 8.1, "spend": 1840000.0, "kind": "plan", "cap": null}
 - 신한카드 나라사랑카드 체크(유나) (`shinhan-202608120001`) {"label": "전월 10만원 · 혜택 영역 한도 배분", "value": 13.85, "spend": 325000.0, "kind": "plan", "cap": null}
 - 신한카드 나라사랑카드 체크(유나) (`shinhan-202608120001`) {"label": "전월 20만원 · 혜택 영역 한도 배분", "value": 12.73, "spend": 550000.0, "kind": "plan", "cap": null}
 - 신한카드 나라사랑카드 체크(유나) (`shinhan-202608120001`) {"label": "전월 50만원 · 혜택 영역 한도 배분", "value": 11.3, "spend": 1150000.0, "kind": "plan", "cap": null}
+- 신한카드 나라사랑카드 체크(유나) (`shinhan-202608120001`) {"label": "전월 70만원 · 혜택 영역 한도 배분", "value": 9.68, "spend": 1540000.0, "kind": "plan", "cap": null}
+- 신한카드 나라사랑카드 체크(유나) (`shinhan-202608120001`) {"label": "전월 100만원 · 혜택 영역 한도 배분", "value": 8.1, "spend": 1840000.0, "kind": "plan", "cap": null}
 - 아모레퍼시픽 신한카드 (`shinhan-202102250002`) {"label": "전월 30만원 구간 · 공식 한도표 수작업 배분", "value": 9.67, "spend": 300000.0, "kind": "plan", "cap": null}
 - 아모레퍼시픽 신한카드 (`shinhan-202102250002`) {"label": "전월 50만원 구간 · 공식 한도표 수작업 배분", "value": 6.2, "spend": 500000.0, "kind": "plan", "cap": null}
 - 카드의정석 EVERY MILE SKYPASS (`woori-102488`) {"label": "해외 기본+추가 적립 · 월 100만원까지", "value": 5.3, "spend": null, "kind": "rate", "cap": null}
+- 우체국 개이득 체크카드(교통)(VISA) (`post-660109442101`) {"label": "특정업종 통합 캐시백 · 둘째 달", "value": 7.5, "spend": 133334, "kind": "scenario", "cap": null}
+- 우체국 개이득 체크카드(비교통)(VISA) (`post-660109442401`) {"label": "특정업종 통합 캐시백 · 둘째 달", "value": 7.5, "spend": 133334, "kind": "scenario", "cap": null}
 - JADE First Centum (`hana-17768`) {"label": "전월 50만원 · 혜택 영역 한도 배분", "value": 5.36, "spend": 560000.0, "kind": "plan", "cap": null}
 - MOVING카드 LIFE모드 (`hana-19162`) {"label": "전월 50만원 · 혜택 영역 한도 배분", "value": 6.49, "spend": 1063333.3333333335, "kind": "plan", "cap": null}
 - MOVING카드 PLAY모드 (`hana-19161`) {"label": "전월 50만원 · 혜택 영역 한도 배분", "value": 6.12, "spend": 963333.3333333334, "kind": "plan", "cap": null}
@@ -71,7 +79,7 @@
 
 없음.
 
-## A5 (참고) 혜택별 실적이 달라 요율 모델이 일부 영역만 덮는 카드 — 23건
+## A5 (참고) 혜택별 실적이 달라 요율 모델이 일부 영역만 덮는 카드 — 25건
 
 - 인피니트 아시아나클럽 카드 (`ibk-225021`) {"benefitMinSpend": 0, "rateMinSpend": 0, "rates": 1, "benefitLines": 5}
 - BeV Ⅴ카드 (스카이패스형) (`kb-09306`) {"benefitMinSpend": 500000, "rateMinSpend": 500000, "rates": 1, "benefitLines": 19}
@@ -87,6 +95,8 @@
 - 키스해링 체크카드 (`kn-0000209893`) {"benefitMinSpend": 200000, "rateMinSpend": 0, "rates": 1, "benefitLines": 8}
 - 쌍용자동차 AUTO 롯데카드 (`lotte-P02387-A02387`) {"benefitMinSpend": 200000, "rateMinSpend": 200000, "rates": 1, "benefitLines": 6}
 - 신한카드 The CLASSIC Air (`shinhan-202603060001`) {"benefitMinSpend": 500000, "rateMinSpend": 0, "rates": 1, "benefitLines": 6}
+- 우체국 개이득 체크카드(교통)(VISA) (`post-660109442101`) {"benefitMinSpend": 100000, "rateMinSpend": 0, "rates": 1, "benefitLines": 4}
+- 우체국 개이득 체크카드(비교통)(VISA) (`post-660109442401`) {"benefitMinSpend": 100000, "rateMinSpend": 0, "rates": 1, "benefitLines": 4}
 - #tag1카드 Navy (`hana-8554`) {"benefitMinSpend": 400000, "rateMinSpend": 400000, "rates": 1, "benefitLines": 11}
 - #tag1카드 Orange (`hana-8552`) {"benefitMinSpend": 300000, "rateMinSpend": 300000, "rates": 1, "benefitLines": 11}
 - 1Q Special+ (`hana-7969`) {"benefitMinSpend": 300000, "rateMinSpend": 300000, "rates": 1, "benefitLines": 5}
@@ -191,7 +201,7 @@
 - NH FIT 신용할인형 (대한궁도협회) (`nh-90010172`) {"excluded": ["영화 건당2천원(정액·입장형 업종)"], "picking": 2.0}
 - NH FIT 신용할인형(경남FC) (`nh-90010152`) {"excluded": ["영화 건당2천원(정액·입장형 업종)", "경남FC 입장권 정액할인 30%(이용률 낮은 업종)", "경남FC 메가스토어 최고 10%(이용률 낮은 업종)"], "picking": 2.0}
 - NH FIT 체크할인형(경남FC) (`nh-90010153`) {"excluded": ["경남FC 입장권 정액할인 10%(이용률 낮은 업종)", "경남FC 메가스토어 최고 10%(이용률 낮은 업종)"], "picking": 1.92}
-- NH대한민국히어로카드(신용) (`nh-90010600`) {"excluded": ["골프연습장 5%(이용률 낮은 업종)", "놀이공원 자유이용권 50%(이용률 낮은 업종)"], "picking": 2.0}
+- NH대한민국히어로카드(신용) (`nh-90010600`) {"excluded": ["골프연습장 5%(이용률 낮은 업종)", "놀이공원 자유이용권 50%(이용률 낮은 업종)"], "picking": 1.25}
 - NH대한민국히어로카드(체크) (`nh-90010599`) {"excluded": ["CU 특정 카테고리 심야 합산 최고 16%(이용률 낮은 업종)"], "picking": 1.92}
 - NH올원 LGU+카드 (`nh-90000379`) {"excluded": ["영화 10%(정액·입장형 업종)"], "picking": 3.33}
 - NH올원 LG전자BEST카드 (`nh-90000385`) {"excluded": ["영화 10%(정액·입장형 업종)"], "picking": 5.0}
@@ -200,7 +210,7 @@
 - T라이트카드 (`nh-90000399`) {"excluded": ["생활 할인 10%(건당 정액(쿠폰형))"], "picking": 1.38}
 - zgm.play++카드 (`nh-90010468`) {"excluded": ["놀이공원 자유이용권 50%(이용률 낮은 업종)"], "picking": 2.5}
 - zgm.rounding카드 (`nh-90010213`) {"excluded": ["쇼골프50%(이용률 낮은 업종)", "일반 골프5%(이용률 낮은 업종)", "골프5%(이용률 낮은 업종)"], "picking": 1.43}
-- zgm.휴가중카드 (`nh-90010184`) {"excluded": ["호텔스닷컴20%(이용률 낮은 업종)"], "picking": 2.25}
+- zgm.휴가중카드 (`nh-90010184`) {"excluded": ["호텔스닷컴20%(이용률 낮은 업종)"], "picking": 2.0}
 - 경남 아이다누리카드(신용) (`nh-90010001`) {"excluded": ["패밀리 레스토랑 할인 5%(정액·입장형 업종)"], "picking": 2.26}
 - 기후동행카드(신용) (`nh-90010526`) {"excluded": ["놀이공원 자유이용권 50%(이용률 낮은 업종)"], "picking": null}
 - 기후동행카드(체크) (`nh-90010527`) {"excluded": ["어학시험 5%(무료·동반·연 n회)", "CGV 2,000원(정액·입장형 업종)"], "picking": 1.5}
@@ -256,33 +266,13 @@
 - 하나 나라사랑카드(체크) (`hana-18754`) {"picking": false, "reason": "전월 외 또는 혼합 실적 기간: 별도 검수"}
 - 하나 나라사랑카드(체크) (`hana-18755`) {"picking": false, "reason": "전월 외 또는 혼합 실적 기간: 별도 검수"}
 
-## A13 모델 실적보다 높은 혜택별 실적 조건 후보 — 20건
+## A13 모델 실적보다 높은 혜택별 실적 조건 후보 — 0건
 
-- 인천 New아이모아카드(신용) (`nh-90010043`) {"picking": true, "model": "요율", "benefit": "커피 5%", "modelSpend": 0, "termsSpend": 300000}
-- BNK 프렌즈 신용카드 (`busan-0600000015`) {"picking": true, "model": "요율", "benefit": "통신", "modelSpend": 0, "termsSpend": 400000}
-- BNK 프렌즈 신용카드 (`busan-0600000015`) {"picking": true, "model": "요율", "benefit": "대중교통", "modelSpend": 0, "termsSpend": 400000}
-- 빵빵체크카드 (`busan-0600000504`) {"picking": true, "model": "요율", "benefit": "해외 캐시백", "modelSpend": 0, "termsSpend": 300000}
-- 빵빵체크카드 (`busan-0600000504`) {"picking": true, "model": "요율", "benefit": "커피", "modelSpend": 0, "termsSpend": 300000}
-- 빵빵체크카드 (`busan-0600000504`) {"picking": true, "model": "요율", "benefit": "간편결제", "modelSpend": 0, "termsSpend": 300000}
-- 빵빵체크카드 (`busan-0600000504`) {"picking": true, "model": "요율", "benefit": "쇼핑", "modelSpend": 0, "termsSpend": 300000}
-- 탑마트 보너스포인트 Plus 신한카드 (`shinhan-202103120002`) {"picking": true, "model": "요율", "benefit": "수목돌풍 추가 적립", "modelSpend": 0, "termsSpend": 300000}
-- 탑마트 보너스포인트 신한카드 (`shinhan-202103120001`) {"picking": true, "model": "요율", "benefit": "수목돌풍 추가 적립", "modelSpend": 0, "termsSpend": 300000}
-- 탑마트 보너스포인트 신한카드 체크 (`shinhan-202103120003`) {"picking": true, "model": "요율", "benefit": "수목돌풍 추가 적립", "modelSpend": 0, "termsSpend": 300000}
-- 우체국 개이득 체크카드(교통)(VISA) (`post-660109442101`) {"picking": true, "model": "요율", "benefit": "OTT", "modelSpend": 0, "termsSpend": 100000}
-- 우체국 개이득 체크카드(교통)(VISA) (`post-660109442101`) {"picking": true, "model": "요율", "benefit": "패션", "modelSpend": 0, "termsSpend": 100000}
-- 우체국 개이득 체크카드(교통)(VISA) (`post-660109442101`) {"picking": true, "model": "요율", "benefit": "멤버십", "modelSpend": 0, "termsSpend": 100000}
-- 1st TRIPLE PLATINUM (`jb-credit-10`) {"picking": true, "model": "요율", "benefit": "대중교통", "modelSpend": 0, "termsSpend": 100000}
-- 1st TRIPLE PLATINUM (`jb-credit-10`) {"picking": true, "model": "요율", "benefit": "커피", "modelSpend": 0, "termsSpend": 100000}
-- 1st TRIPLE PLATINUM (`jb-credit-10`) {"picking": true, "model": "요율", "benefit": "베이커리", "modelSpend": 0, "termsSpend": 100000}
-- 1st플래티늄 (`jb-credit-12`) {"picking": true, "model": "요율", "benefit": "골프장", "modelSpend": 0, "termsSpend": 100000}
-- CLUB SK(클럽 SK)카드 (`hana-2572`) {"picking": false, "model": "요율", "benefit": "마트 5~10%", "modelSpend": 400000, "termsSpend": 1000000}
-- CLUB SK(클럽 SK)카드 (`hana-2572`) {"picking": false, "model": "전월 40만원 · 혜택 영역 한도 배분", "benefit": "마트", "modelSpend": 400000, "termsSpend": 1000000}
-- CLUB SK(클럽 SK)카드 (`hana-2572`) {"picking": false, "model": "전월 70만원 · 혜택 영역 한도 배분", "benefit": "마트", "modelSpend": 700000, "termsSpend": 1000000}
+없음.
 
-## A14 동일 한도 혜택 간 모델 그룹 누락 후보 — 2건
+## A14 동일 한도 혜택 간 모델 그룹 누락 후보 — 0건
 
-- 트레이더스신세계 삼성카드 (`samsung-aap1602`) {"picking": true, "model": "전월 40만원 · 트레이더스 3%", "shared": "통합 월 할인한도", "benefits": "학원·서점·학습지·인터넷강의, 병원·약국"}
-- 트레이더스신세계 삼성카드 (`samsung-aap1602`) {"picking": true, "model": "전월 100만원 · 트레이더스 5%", "shared": "통합 월 할인한도", "benefits": "학원·서점·학습지·인터넷강의, 병원·약국"}
+없음.
 
 ## A15 건(capScope '건') 한도 오매핑 — 결제금액 한도·이용금액의 % 한도를 건당 혜택 한도로 적음(0건 유지) — 0건
 
@@ -300,7 +290,7 @@
 
 없음.
 
-## B1 상품설명서 정리본은 있는데 피킹률이 비는 카드 — 141건
+## B1 상품설명서 정리본은 있는데 피킹률이 비는 카드 — 139건
 
 - BC 후불하이패스카드_SIM타입 (`bc-103132`) {"issuer": "BC 바로카드", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
 - BC 후불하이패스카드_카드형 (`bc-103183`) {"issuer": "BC 바로카드", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
@@ -362,9 +352,9 @@
 - 롯데포인트플러스 하이브리드카드 (`lotte-P00276-B02573`) {"issuer": "롯데카드", "termBenefits": 3, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
 - 쌍용자동차 AUTO 롯데카드 (`lotte-P02387-A02387`) {"issuer": "롯데카드", "termBenefits": 7, "minimumSpend": 0, "rates": 1, "pending": false, "benefits": 7}
 - 카버스엔로카 (`lotte-P14357-A14357`) {"issuer": "롯데카드", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": true, "benefits": 2}
-- … 외 81건 (--detail 로 전체 표)
+- … 외 79건 (--detail 로 전체 표)
 
-## B2 정리본 혜택 표가 카드 DB보다 자세한 카드 — 734건
+## B2 정리본 혜택 표가 카드 DB보다 자세한 카드 — 735건
 
 - BC 바로 On＆Off 카드 (`bc-102040`) {"cardBenefits": 2, "termBenefits": 5}
 - KaPick (`bc-103862`) {"cardBenefits": 2, "termBenefits": 6}
@@ -385,8 +375,8 @@
 - IBK포인트3.8 (`ibk-103991`) {"cardBenefits": 1, "termBenefits": 3}
 - K-패스(체크) (`ibk-103109`) {"cardBenefits": 2, "termBenefits": 6}
 - Shopping & Joy (쇼핑앤조이) (`ibk-756545`) {"cardBenefits": 2, "termBenefits": 6}
-- 국민행복카드(신용) (`ibk-755999`) {"cardBenefits": 2, "termBenefits": 5}
-- 국민행복카드(체크) (`ibk-756008`) {"cardBenefits": 2, "termBenefits": 9}
+- 국민행복카드(신용) (`ibk-755999`) {"cardBenefits": 2, "termBenefits": 17}
+- 국민행복카드(체크) (`ibk-756008`) {"cardBenefits": 2, "termBenefits": 20}
 - 알토스카드 (`ibk-101642`) {"cardBenefits": 2, "termBenefits": 7}
 - 용인시민카드(신용) (`ibk-756176`) {"cardBenefits": 2, "termBenefits": 9}
 - 용인시민카드(체크) (`ibk-756189`) {"cardBenefits": 2, "termBenefits": 9}
@@ -426,7 +416,7 @@
 - 가온 Biz카드 (`kb-09176`) {"cardBenefits": 2, "termBenefits": 4}
 - 가온 올포인트 체크카드 (`kb-01998`) {"cardBenefits": 2, "termBenefits": 7}
 - 가온 플래티늄바우처카드 (`kb-09200`) {"cardBenefits": 2, "termBenefits": 13}
-- … 외 674건 (--detail 로 전체 표)
+- … 외 675건 (--detail 로 전체 표)
 
 ## C1 혜택 줄이 추상 문구만 있는 카드(대상 업종·가맹점 없음) — 0건
 

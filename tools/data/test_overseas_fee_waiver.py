@@ -20,6 +20,13 @@ def card(**extra):
 
 
 class OverseasFeeWaiverTest(unittest.TestCase):
+    def test_reviewed_waiver_survives_summary_projection(self):
+        cards = pa.apply_verified_rules(pa.load('catalog-snapshot.json')['cards'])
+        for cid in ('hana-17811', 'hana-17807'):
+            c = next(x for x in cards if x['id'] == cid)
+            self.assertEqual([o['value'] for o in pa.picking_options(c)], [1.2])
+        self.assertFalse(pa.picking_options(card(rewardComponentsPending=True)))
+
     def test_leftover_spend_abroad(self):
         c = card(spendingPlans=[plan([{"label": "커피 20%", "ratePercent": 20, "monthlyCap": 6000, "spendExcluded": False}])],
                  overseasFeeWaiver=waiver())

@@ -1,17 +1,18 @@
 {
  "cards": 1579,
- "withSpendExclusions": 34,
- "withBenefitExclusions": 41,
- "discountExcluded": [
-  "woori-104140",
-  "woori-104146",
-  "post-660109442101",
-  "post-660109442401",
-  "hana-15446"
- ],
+ "withSpendExclusions": 59,
+ "withBenefitExclusions": 83,
+ "discountExcluded": [],
+ "grossSaleExcluded": 1569,
+ "includedException": 10,
  "missingRules": [],
- "excludeMentions": 75,
+ "excludeMentions": 84,
  "needsReview": [
+  {
+   "id": "bc-104453",
+   "name": "BC 바로 에어맥스",
+   "why": "제외 항목 언급(검토)"
+  },
   {
    "id": "ibk-104506",
    "name": "BLISS Mileage",
@@ -58,13 +59,18 @@
    "why": "제외 항목 언급(검토)"
   },
   {
-   "id": "kb-09139",
-   "name": "HERITAGE Classic[스카이패스형]",
+   "id": "kb-09064",
+   "name": "Easy shopping카드",
    "why": "제외 항목 언급(검토)"
   },
   {
    "id": "kb-09138",
    "name": "HERITAGE Classic[할인형]",
+   "why": "제외 항목 언급(검토)"
+  },
+  {
+   "id": "kb-02065",
+   "name": "국민행복카드",
    "why": "제외 항목 언급(검토)"
   },
   {
@@ -113,6 +119,11 @@
    "why": "제외 항목 언급(검토)"
   },
   {
+   "id": "nh-90000342",
+   "name": "위카드",
+   "why": "제외 항목 언급(검토)"
+  },
+  {
    "id": "nh-90010182",
    "name": "제주교통복지카드(체크)",
    "why": "제외 항목 언급(검토)"
@@ -120,11 +131,6 @@
   {
    "id": "im-554077",
    "name": "대구단디 신용카드",
-   "why": "제외 항목 언급(검토)"
-  },
-  {
-   "id": "im-554132",
-   "name": "대백-iM 뱅크카드(공통)",
    "why": "제외 항목 언급(검토)"
   },
   {
@@ -138,6 +144,16 @@
    "why": "제외 항목 언급(검토)"
   },
   {
+   "id": "kn-0000211223",
+   "name": "REXⅡ(TOP포인트형)",
+   "why": "제외 항목 언급(검토)"
+  },
+  {
+   "id": "kj-CDR20171201011",
+   "name": "1st플래티늄 플러스카드",
+   "why": "제외 항목 언급(검토)"
+  },
+  {
    "id": "lotte-P13644-A13644",
    "name": "LOCA MONEY 비즈니스 카드",
    "why": "제외 항목 언급(검토)"
@@ -148,23 +164,33 @@
    "why": "제외 항목 언급(검토)"
   },
   {
-   "id": "lotte-P10351-A10351",
-   "name": "다이아몬드 위버스카이 SKYPASS 카드",
-   "why": "제외 항목 언급(검토)"
-  },
-  {
    "id": "lotte-P02914-A02914",
    "name": "플래티넘 위버스카이 SKYPASS 카드",
    "why": "제외 항목 언급(검토)"
   },
   {
-   "id": "samsung-aap1450",
-   "name": "THE 1 (스카이패스)",
+   "id": "busan-0600000020",
+   "name": "ZipL 신용카드",
    "why": "제외 항목 언급(검토)"
   },
   {
-   "id": "samsung-aap1451",
-   "name": "THE 1 SFC (스카이패스)",
+   "id": "samsung-aap1780",
+   "name": "SFC THE iD. PLATINUM (포인트)",
+   "why": "제외 항목 언급(검토)"
+  },
+  {
+   "id": "samsung-aap1778",
+   "name": "SFC THE iD. TITANIUM (포인트)",
+   "why": "제외 항목 언급(검토)"
+  },
+  {
+   "id": "samsung-aap1779",
+   "name": "THE iD. PLATINUM (포인트)",
+   "why": "제외 항목 언급(검토)"
+  },
+  {
+   "id": "samsung-aap1777",
+   "name": "THE iD. TITANIUM (포인트)",
    "why": "제외 항목 언급(검토)"
   },
   {
@@ -173,8 +199,23 @@
    "why": "제외 항목 언급(검토)"
   },
   {
+   "id": "samsung-aap1894",
+   "name": "롯데마트 삼성카드",
+   "why": "제외 항목 언급(검토)"
+  },
+  {
+   "id": "samsung-aap1742",
+   "name": "모니모카드",
+   "why": "제외 항목 언급(검토)"
+  },
+  {
    "id": "samsung-aap1728",
    "name": "삼성 SFC iD ALL 카드",
+   "why": "제외 항목 언급(검토)"
+  },
+  {
+   "id": "samsung-aap1876",
+   "name": "삼성 SFC iD SELECT ALL 카드",
    "why": "제외 항목 언급(검토)"
   },
   {
@@ -188,8 +229,8 @@
    "why": "제외 항목 언급(검토)"
   },
   {
-   "id": "samsung-aap1453",
-   "name": "삼성카드 SFC & MILEAGE PLATINUM (스카이패스)",
+   "id": "samsung-aap1875",
+   "name": "삼성 iD SELECT ALL 카드",
    "why": "제외 항목 언급(검토)"
   },
   {
@@ -218,6 +259,11 @@
    "why": "제외 항목 언급(검토)"
   },
   {
+   "id": "suhyup-941",
+   "name": "All드림",
+   "why": "제외 항목 언급(검토)"
+  },
+  {
    "id": "shinhan-202501200001",
    "name": "신한카드 The BEST-XO",
    "why": "제외 항목 언급(검토)"
@@ -233,14 +279,14 @@
    "why": "제외 항목 언급(검토)"
   },
   {
-   "id": "woori-500049",
-   "name": "the OPUS blue",
-   "why": "제외 항목 언급(검토)"
-  },
-  {
    "id": "woori-103500",
    "name": "the OPUS silver",
    "why": "제외 항목 언급(검토)"
+  },
+  {
+   "id": "woori-104140",
+   "name": "국민연금증 우리카드",
+   "why": "할인액/원매출 구분 문맥 확인"
   },
   {
    "id": "woori-227977",
@@ -253,6 +299,11 @@
    "why": "제외 항목 언급(검토)"
   },
   {
+   "id": "woori-104146",
+   "name": "우리 GS칼텍스 55 화물복지카드",
+   "why": "할인액/원매출 구분 문맥 확인"
+  },
+  {
    "id": "woori-102490",
    "name": "카드의정석 K-LIFE CHECK",
    "why": "제외 항목 언급(검토)"
@@ -260,6 +311,16 @@
   {
    "id": "woori-102482",
    "name": "카드의정석2 칼퇴 CHECK",
+   "why": "제외 항목 언급(검토)"
+  },
+  {
+   "id": "hana-8554",
+   "name": "#tag1카드 Navy",
+   "why": "제외 항목 언급(검토)"
+  },
+  {
+   "id": "hana-7969",
+   "name": "1Q Special+",
    "why": "제외 항목 언급(검토)"
   },
   {
@@ -283,28 +344,13 @@
    "why": "제외 항목 언급(검토)"
   },
   {
-   "id": "hana-10209",
-   "name": "K리그 축덕 Young Hana 체크카드 with OKcashbag",
-   "why": "제외 항목 언급(검토)"
-  },
-  {
    "id": "hana-5545",
    "name": "Young Hana 체크카드 OK캐쉬백 국제학생증 ISIC",
    "why": "제외 항목 언급(검토)"
   },
   {
-   "id": "hana-5471",
-   "name": "Young Hana 체크카드 with OKcashbag",
-   "why": "제외 항목 언급(검토)"
-  },
-  {
    "id": "hana-16736",
    "name": "국민연금증 하나멤버스 1Q 체크카드",
-   "why": "제외 항목 언급(검토)"
-  },
-  {
-   "id": "hana-15428",
-   "name": "꿈사다리 장학금 Young Hana 체크카드 with Okcashbag",
    "why": "제외 항목 언급(검토)"
   },
   {

@@ -9,6 +9,7 @@ python3 tools/ungjup/check_deploy.py || exit 1
 python3 -m pip install -q --retries 1 --timeout 8 youtube-transcript-api==1.2.6 || echo '자막 모듈 설치 실패: RSS·기존 요약 사용'
 timeout 120 python3 tools/ungjup/youtube_live.py || true
 python3 tools/data/inbox.py merge || exit 1
+python3 tools/ai/cards_compact.py || exit 1
 python3 tools/data/queue.py || true
 python3 tools/travel/benefits.py || true
 python3 tools/travel/prep.py || true

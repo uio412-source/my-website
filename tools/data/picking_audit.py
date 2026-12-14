@@ -521,7 +521,10 @@ def _allocate_once(plan: dict, skip: set):
                   + [caps[gid] for gid in (r.get("groupIds") or [])])
         max_spend = r.get("maxSpend") if r.get("maxSpend") is not None else float("inf")
         ceiling = min(cap / rate if rate else float("inf"), max_spend)
-        outside = bool(r.get("spendExcluded")) and ceiling != float("inf")
+        outside = bool(r.get("spendExcluded"))
+        if outside and ceiling == float("inf"):
+            # 무한도도 실적 결제에 겹치지 않는다. 요율과 같은 비교 단위를 사용.
+            ceiling = plan["minimumSpend"]
         if not outside and remaining <= 0:
             continue
         spend = min(float("inf") if outside else remaining, ceiling)
@@ -771,7 +774,7 @@ def _picking_options_core(card: dict):
                 total = minimum + extra
                 value = benefit / total * 100
             options.append({"value": value, "label": s.get("label"), "calculation": s.get("calculation"),
-                            "spend": total, "kind": "scenario"})
+                            "spend": total, "benefit": benefit, "kind": "scenario"})
 
     for plan in card.get("spendingPlans") or []:
         rules = [dict(r, spendExcluded=spend_excluded(r, card),
@@ -811,17 +814,17 @@ def _picking_options_core(card: dict):
                 if not result:
                     continue
                 base_rate = (r.get("minimumSpendAreaRewardUnits") or 0) * r["unitValue"] / r["spendUnit"]
-                base = r["minimumSpend"] * base_rate
+                base = 0 if excluded else r["minimumSpend"] * base_rate
                 points = min(base + result["earning"], cap if cap is not None else float("inf"))
                 total = r["minimumSpend"] * 2
                 benefit = points + result["fee"]
                 options.append({"value": benefit / total * 100, "label": r.get("label"), "calculation": "tier-cap",
                                 "spend": total, "benefit": benefit, "kind": "rate", "otherArea": r.get("minimumSpendArea")})
                 continue
-            # 한도가 있는 실적 요율은 둘째 달 기준 '실적 + 혜택 결제'로 나눔 (40만·5%·2만 → 80만에 2만 = 2.5%)
+            # 한도 유무와 무관하게 실적 요율은 둘째 달 기준 '실적 + 혜택 결제'로 나눔 (40만·5%·2만 → 80만에 2만 = 2.5%)
             if (r.get("minimumSpend") or 0) > 0 and (
                 card.get("rewardModelComplete") or r.get("additionalMonthlyCapValue") is not None or fixed
-                or (excluded and cap is not None)
+                or excluded
             ):
                 if fixed and cap is None:
                     continue
@@ -829,8 +832,8 @@ def _picking_options_core(card: dict):
                 spend = cap if fixed else r["minimumSpend"]
                 if sub:
                     spend = min(spend, SUBSCRIPTION_SPEND)
-                outside = excluded and fill != float("inf")
-                if outside:
+                outside = excluded
+                if outside and fill != float("inf"):
                     spend = min(fill, SUBSCRIPTION_SPEND if sub else float("inf"))
                     if fixed and not sub:
                         # 자동납부 정액(월 N원을 요율 1로 적은 줄): 청구액을 실적과 같은 금액으로 봄

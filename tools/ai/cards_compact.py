@@ -2,23 +2,19 @@
 import json
 import hashlib
 import re
+import sys
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[2] / "paymorevent"
 OUT = SITE / "public/ai"
+sys.path.insert(0, str(SITE.parent / "tools/data"))
+import picking_audit as picking
 
 
-# 실적에서 빠지는 결제(상품권·국세 등)와 "할인받은 금액 실적 제외" 카드.
-# 원문(catalog-snapshot)의 spendExclusions를 그대로 쓰고, 문구만 있는 카드는 여기서 보탠다.
-MANUAL_DISCOUNT_EXCLUDED = {
-    "post-660109442101",  # 우체국 개이득 체크(교통)
-    "post-660109442401",  # 우체국 개이득 체크(비교통)
-    "woori-104140",       # 국민연금증 우리카드
-    "woori-104146",       # 우리 GS칼텍스 55 화물복지카드
-    "hana-15446",         # #MY WAY 카드
-}
+# 할인액 차감과 할인받은 매출 전액 제외는 다른 조건이다. 할인율 표 안의
+# '할인금액 ... 전월실적' 같은 단어만으로 할인액 차감 예외를 만들지 않는다.
 EXCLUDE_KEYWORDS = {
     "상품권": ["상품권"],
     "국세": ["국세"],
@@ -42,8 +38,10 @@ def norm(text: str) -> str:
 def compact(card):
     result = {key: card.get(key) for key in (
         "id", "issuer", "name", "annualFeeMin", "annualFeeText",
-        "minimumSpend", "type", "brands", "benefitKinds",
+        "minimumSpend", "type", "brands", "benefitKinds", "discountExcludedFromSpend",
     )}
+    # 둘째 달 비교의 기본값을 공개본에도 명시한다. 실제 거래내역과 별도 사용.
+    result["benefitSpendExcluded"] = card.get("benefitSpendExcluded") is not False
     aliases = list(card.get("searchAliases") or [])
     for extra in EXTRA_ALIASES.get(card.get("id"), []):
         if extra not in aliases:
@@ -53,8 +51,10 @@ def compact(card):
     result["categories"] = list(dict.fromkeys(b["category"] for b in benefits if b.get("category")))
     result["benefits"] = []
     for row in benefits:
-        benefit = {k: row[k] for k in ("category", "title", "rate", "cap", "minimumSpend")
+        benefit = {k: row[k] for k in ("category", "title", "rate", "cap", "minimumSpend", "spendExcluded", "shared")
                    if row.get(k) is not None}
+        if card["id"] == "mg-104064" and "자동납부" in row.get("title", ""):
+            benefit["spendExcluded"] = True  # 라이프핏: 자동납부 매출만 제외
         if row.get("detail"):
             benefit["detail"] = row["detail"][:120]
         result["benefits"].append(benefit)
@@ -79,20 +79,28 @@ def compact(card):
         result["spendExclusions"] = spend[:12]
     if benefit_ex:
         result["benefitExclusions"] = benefit_ex[:12]
-    if card.get("id") in MANUAL_DISCOUNT_EXCLUDED:
-        result["discountExcludedFromSpend"] = True
 
-    result["pickingScenarios"] = [
-        {k: row.get(k) for k in ("label", "monthlySpend", "monthlyBenefit", "annualFee")}
-        for row in card.get("pickingScenarios") or []
-    ]
+    # 목록의 최고 피킹률은 비교용이다. 결제내역 전체에 곱하는 요율이 아니다.
+    top = picking.best(picking.picking_options(card))
+    if top:
+        result["pickingRate"] = top["value"]
+        result["pickingBasis"] = top["label"]
+        if top["calculation"] == "tier-cap" and top.get("spend"):
+            result["pickingScenarios"] = [{
+                "label": top["label"], "monthlySpend": top["spend"],
+                "monthlyBenefit": top["benefit"], "annualFee": card.get("annualFeeMin"),
+            }]
     # 미확인·빈 값만 생략한다. 실적·연회비 0은 유효한 값이다.
     return {k: v for k, v in result.items() if k in ("aliases", "benefits") or v not in (None, "", [])}
 
 
+def reviewed_cards():
+    cards = picking.apply_verified_rules(picking.load("catalog-snapshot.json")["cards"])
+    return [compact(card) for card in cards]
+
+
 def main():
-    source = json.loads((SITE / "data/catalog-snapshot.json").read_text(encoding="utf-8"))
-    cards = [compact(card) for card in source["cards"]]
+    cards = reviewed_cards()
     built = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
     meta = {"built": built, "count": len(cards)}
     # 요율이 없는 행은 설명이 유일한 근거일 수 있어 목록에도 남긴다.
@@ -148,7 +156,7 @@ def main():
             str(c.get("minimumSpend") if c.get("minimumSpend") is not None else ""),
             ";".join(perks),
         ]))
-    digest_text = "\n".join(lines)
+    digest_text = "\n".join(line.rstrip() for line in lines)
 
     alias_sets = {}
     for card in cards:

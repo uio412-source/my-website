@@ -201,7 +201,7 @@ function pickingOptionsCore(c:Card){
   const dropped=plan.rules.filter(ruleOut).map(r=>r.label);
   const rules=plan.rules.filter(r=>!ruleOut(r)).map(r=>({...r,spendExcluded:r.spendExcluded??c.benefitSpendExcluded??true,maxSpend:r.maxSpend??(SUBSCRIPTION.test(r.label)?SUBSCRIPTION_SPEND:undefined)}));
   const result=rules.length?allocateSpending({...plan,rules}):null;if(!result||result.benefit<=0)continue;
-  legacy.push({value:result.percentage,scenario:{label:plan.label,monthlySpend:result.totalSpend,monthlyBenefit:result.benefit,annualFee:0,verified:true,maximumVerified:true,calculation:'tier-cap',basis:'minimum-tier',minimumEligibleSpend:plan.minimumSpend,totalSpend:result.totalSpend,excluded:dropped,sourceUrl:plan.sourceUrl,assumptions:[
+  legacy.push({value:result.percentage,scenario:{label:plan.label,monthlySpend:result.totalSpend,monthlyBenefit:result.benefit,annualFee:0,verified:true,maximumVerified:true,calculation:'tier-cap',basis:'minimum-tier',minimumEligibleSpend:plan.minimumSpend,totalSpend:result.totalSpend,benefitSpend:result.extraSpend,excluded:dropped,sourceUrl:plan.sourceUrl,assumptions:[
    result.extraSpend?`혜택받은 결제 ${wonText(result.extraSpend)}은 전월실적에 안 들어가서, 실적 ${wonText(plan.budget)}을 따로 채운다고 보고 총 ${wonText(result.totalSpend)} 기준으로 나눴어요.`:`총 ${wonText(plan.budget)} 결제 안에서 영역·통합 한도를 적용했어요.`,
    ...result.allocations.map(a=>`${a.label}: ${wonText(a.spend)} 결제 → ${wonText(a.benefit)}${a.outside?' (실적 미포함)':''}`),
    ...(dropped.length?[`이용률이 낮거나 정액·입장형인 ${dropped.join(', ')}은 계산에서 뺐어요.`]:[]),...plan.notes],
@@ -214,7 +214,7 @@ function pickingOptionsCore(c:Card){
    const fee=(abroad+left)*w.rate/100;
    if(fee>0){
     const benefit=result.benefit+fee;
-    legacy.push({value:benefit/result.totalSpend*100,scenario:{label:`${plan.label} · 해외 결제 수수료 면제 포함`,monthlySpend:result.totalSpend,monthlyBenefit:benefit,annualFee:0,verified:true,maximumVerified:true,calculation:'tier-cap',basis:'minimum-tier',minimumEligibleSpend:plan.minimumSpend,totalSpend:result.totalSpend,excluded:dropped,sourceUrl:plan.sourceUrl,assumptions:[
+    legacy.push({value:benefit/result.totalSpend*100,scenario:{label:`${plan.label} · 해외 결제 수수료 면제 포함`,monthlySpend:result.totalSpend,monthlyBenefit:benefit,annualFee:0,verified:true,maximumVerified:true,calculation:'tier-cap',basis:'minimum-tier',minimumEligibleSpend:plan.minimumSpend,totalSpend:result.totalSpend,benefitSpend:result.extraSpend,excluded:dropped,sourceUrl:plan.sourceUrl,assumptions:[
      left>0?`실적 ${wonText(plan.budget)} 중 혜택 영역에 쓰고 남은 ${wonText(left)}을 해외에서 결제한 경우예요(해외 이용도 실적에 들어가요).`:`해외 혜택 영역에 쓴 결제에 수수료 면제를 더했어요.`,
      ...(abroad>0&&left>0?[`해외 혜택 영역 결제 ${wonText(abroad)}에도 면제를 더했어요.`]:[]),
      waiverText(w),`수수료 면제 ${wonText(fee)}를 더해 총 ${wonText(benefit)}입니다.`,...result.allocations.map(a=>`${a.label}: ${wonText(a.spend)} 결제 → ${wonText(a.benefit)}${a.outside?' (실적 미포함)':''}`),...plan.notes],
@@ -232,36 +232,36 @@ function pickingOptionsCore(c:Card){
   const rate=r.rewardUnits*r.unitValue/r.spendUnit,cap=rateCap(r);
   const fixed=rate>=1,sub=SUBSCRIPTION.test(r.label),excluded=r.spendExcluded??c.benefitSpendExcluded??true;
   // 전월실적을 다른 영역(예: 국내)에서 채워야 열리는 요율. 요율의 minimumSpend 는 그 다른 영역의
-  // 금액이므로, 같은 금액을 이 영역에도 쓴 경우로 본다. 국내 실적에는 기본 적립이 함께 붙는다.
+  // 금액이므로, 같은 금액을 이 영역에도 쓴 경우로 본다. 인정 근거가 없으면 실적용 결제에 기본 적립을 붙이지 않는다.
   // (예: 국내 100만원 초과 시 해외 4% — 국내 100만원을 해외에 쓴 것으로 계산하면 안 됨)
   if(r.minimumSpend>0&&r.minimumSpendArea){
    const result=rewardAtSpend(r,r.minimumSpend);if(!result)continue;
-   const baseRate=(r.minimumSpendAreaRewardUnits??0)*r.unitValue/r.spendUnit,base=r.minimumSpend*baseRate;
+   const baseRate=(r.minimumSpendAreaRewardUnits??0)*r.unitValue/r.spendUnit,base=excluded?0:r.minimumSpend*baseRate;
    const points=Math.min(base+result.earning,cap??Infinity),total=r.minimumSpend*2,benefit=points+result.fee;
-   legacy.push({value:benefit/total*100,scenario:{label:r.label,monthlySpend:total,monthlyBenefit:benefit,annualFee:0,verified:true,maximumVerified:true,calculation:'tier-cap',basis:'minimum-tier',minimumEligibleSpend:r.minimumSpend,totalSpend:total,benefitScope:r.label,sourceUrl:r.sourceUrl,assumptions:[
+   legacy.push({value:benefit/total*100,scenario:{label:r.label,monthlySpend:total,monthlyBenefit:benefit,annualFee:0,verified:true,maximumVerified:true,calculation:'tier-cap',basis:'minimum-tier',minimumEligibleSpend:r.minimumSpend,totalSpend:total,benefitSpend:total-r.minimumSpend,benefitScope:r.label,sourceUrl:r.sourceUrl,assumptions:[
     `${r.minimumSpendArea} 전월실적 ${wonText(r.minimumSpend)}을 채워야 이 요율이 열려서, ${r.minimumSpendArea} ${wonText(r.minimumSpend)} + 같은 금액을 이 영역에 쓴 경우로 계산했어요${sub?' (구독료는 월 3만원까지)':''}.`,
     ...(base>0?[`${r.minimumSpendArea} 실적 ${wonText(r.minimumSpend)}에는 기본 적립 ${formatPicking(baseRate*100)}%(${wonText(base)})가 함께 붙어요.`]:[]),
     ...(cap!==null?[`국내·해외를 합친 한도 ${wonText(cap)}까지 반영했어요.`]:[]),
     ...(result.fee?[`동일 결제 수수료 면제 ${formatPicking(result.fee/r.minimumSpend*100)}% 포함.`,r.feeWaiver!.note]:[]),
-    r.note,'영역별 요율은 대안입니다. 연회비·바우처·연간 보너스는 빼고 계산해요.'],components:[...(base>0?[{label:'기본 적립(실적 결제)',amount:base,cap:'적용 조건 참조'}]:[]),{label:'적립·할인',amount:result.earning,cap:cap===null?'총 한도 없음':wonText(cap)},...(result.fee?[{label:'동일 거래 수수료 면제',amount:result.fee,cap:'적용 조건 참조'}]:[])]}});
+    r.note,'영역별 요율은 대안입니다. 연회비·바우처·연간 보너스는 빼고 계산해요.'],components:[...(base>0?[{label:'기본 적립(실적 결제)',amount:Math.min(base,points),cap:'적용 조건 참조'}]:[]),{label:'적립·할인',amount:points-Math.min(base,points),cap:cap===null?'총 한도 없음':wonText(cap)},...(result.fee?[{label:'동일 거래 수수료 면제',amount:result.fee,cap:'적용 조건 참조'}]:[])]}});
    continue;
   }
   // A complete model may have an actual total or additional earning cap at
   // the minimum tier. Apply it to that spending amount instead of publishing
   // either the headline rate or cap/minimum without checking achievable value.
-    // 한도가 있는 실적 요율은 둘째 달 기준으로 '실적 + 혜택 결제'로 나눕니다(40만 실적·5%·2만 한도 → 80만에 2만 = 2.5%).
-  if(r.minimumSpend>0&&(c.rewardModelComplete||r.additionalMonthlyCapValue!==undefined||fixed||(excluded&&cap!==null))){
+    // 한도 유무와 무관하게 실적 요율은 둘째 달 기준으로 '실적 + 혜택 결제'로 나눕니다(40만 실적·5%·2만 한도 → 80만에 2만 = 2.5%).
+  if(r.minimumSpend>0&&(c.rewardModelComplete||r.additionalMonthlyCapValue!==undefined||fixed||excluded)){
    if(fixed&&cap===null)continue;
    const fill=cap===null?Infinity:cap/rate;
    let spend=fixed?cap!:r.minimumSpend;
    if(sub)spend=Math.min(spend,SUBSCRIPTION_SPEND);
-   const outside=excluded&&Number.isFinite(fill);
-   if(outside)spend=Math.min(fill,sub?SUBSCRIPTION_SPEND:Infinity);
+   const outside=excluded;
+   if(outside&&Number.isFinite(fill))spend=Math.min(fill,sub?SUBSCRIPTION_SPEND:Infinity);
    // 자동납부 정액(월 N원을 요율 1로 적은 줄)은 청구액을 실적과 같은 금액으로 봅니다(14장, 시나리오와 같은 값 — 2026-12-11 전수검사).
    if(outside&&fixed&&!sub)spend=r.minimumSpend;
    const result=rewardAtSpend(r,spend);if(!result)continue;
    const total=outside?r.minimumSpend+spend:r.minimumSpend;
-   legacy.push({value:result.benefit/total*100,scenario:{label:r.label,monthlySpend:total,monthlyBenefit:result.benefit,annualFee:0,verified:true,maximumVerified:true,calculation:'tier-cap',basis:'minimum-tier',minimumEligibleSpend:r.minimumSpend,totalSpend:total,benefitScope:r.label,sourceUrl:r.sourceUrl,assumptions:[
+   legacy.push({value:result.benefit/total*100,scenario:{label:r.label,monthlySpend:total,monthlyBenefit:result.benefit,annualFee:0,verified:true,maximumVerified:true,calculation:'tier-cap',basis:'minimum-tier',minimumEligibleSpend:r.minimumSpend,totalSpend:total,benefitSpend:total-r.minimumSpend,benefitScope:r.label,sourceUrl:r.sourceUrl,assumptions:[
     outside?`이 혜택을 받은 결제 ${wonText(spend)}은 전월실적에 안 들어가서, 실적 ${wonText(r.minimumSpend)} + ${wonText(spend)} = ${wonText(total)} 기준으로 계산했어요.`
      :spend<r.minimumSpend?`전월 ${wonText(r.minimumSpend)} 중 ${wonText(spend)}만 이 영역에 쓴다고 봤어요${sub?' (구독료는 월 3만원까지)':''}.`
      :`전월 ${wonText(r.minimumSpend)} 조건을 채우고 같은 금액을 이 영역에 쓴 경우.`,
@@ -362,4 +362,3 @@ export function databaseChecklist(c:Card){
 }
 
 export function summarize(c:Card){c=applyRewardValuations(c);const {documents,policyNotes,feeWaivers,...light}=c;return {...light,eligibilityRules:c.eligibilityRules,rewardComponentsPending:!!c.feeWaivers?.some(f=>!f.verified),databaseChecks:databaseChecklist(c),themeTags:cardThemes(c),paymentEligibility:Object.fromEntries(ELIGIBILITY_THEMES.map(t=>[t,paymentEligibility(c,t)])),issuerGroup:c.issuerGroup??issuerGroup(c.issuer),benefitKinds:benefitKinds(c),benefitCount:c.benefits.length,searchText:[c.description,...(c.searchAliases??[]),...c.benefits.map(b=>b.title+' '+b.detail)].join(' '),benefits:c.benefits.slice(0,2).map(b=>({...b,detail:b.detail.slice(0,80),spendExclusions:undefined,benefitExclusions:undefined})),description:c.description.slice(0,100),spendExclusions:[],benefitExclusions:[]};}
-

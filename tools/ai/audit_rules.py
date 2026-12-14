@@ -34,6 +34,7 @@ def main():
         "withSpendExclusions": 0,
         "withBenefitExclusions": 0,
         "discountExcluded": [],
+        "grossSaleExcluded": 0, "includedException": 0,
         "missingRules": [],   # 문구는 있는데 규칙이 없는 카드
         "excludeMentions": 0,
     }
@@ -47,8 +48,14 @@ def main():
             report["withBenefitExclusions"] += 1
         if c.get("discountExcludedFromSpend"):
             report["discountExcluded"].append(c["id"])
+        elif c.get("benefitSpendExcluded") is True:
+            report["grossSaleExcluded"] += 1
+        elif c.get("benefitSpendExcluded") is False:
+            report["includedException"] += 1
+        else:
+            report["missingRules"].append({"id": c["id"], "name": c["name"], "why": "혜택 적용 매출의 실적 처리 누락"})
         if DISCOUNT.search(t) and not c.get("discountExcludedFromSpend"):
-            report["missingRules"].append({"id": c["id"], "name": c["name"], "why": "할인금액 실적제외 문구"})
+            report.setdefault("needsReview", []).append({"id": c["id"], "name": c["name"], "why": "할인액/원매출 구분 문맥 확인"})
         if EXCLUDE_WORDS.search(t):
             report["excludeMentions"] += 1
             if not has_spend:
