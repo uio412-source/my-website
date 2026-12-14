@@ -1,9 +1,31 @@
 {
   "agent": "Pickle",
   "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-  "updatedAt": "2026-12-15T03:25:00+09:00",
+  "updatedAt": "2026-12-15T07:20:00+09:00",
   "lock": null,
   "runs": [
+    {
+      "at": "2026-12-15T07:20:00+09:00",
+      "kind": "events",
+      "pr": 1023,
+      "summary": "06:00 정기 전 영역 최신화. NH농협카드 이벤트 목록이 브라우저·curl POST로 회복(card.nonghyup.com IPCB010501 → IpCb2001R.act pageNum 순회, 6쪽 68건)해 31건을 원문 대조해 반영 — 신규 16건(해외결제 10% 캐시백 12-07~01-03, 유니온페이 아고다 25%/18%/6%, 마스터 마카오 SJM 2+1, 상하이·청도, 중국본토·대만, VIP 뮤지컬 스위니토드, 다이소 쿠폰, 일본 골프 12%, 공무원연금 추첨, 11~12월 할부, 서울랜드 60%)과 갱신 15건(12월 CATCH·온라인몰·홈쇼핑·편의점·백화점, 자동납부 3.5만, OTT 5만·멤버십 1.3만, 에버랜드·롯데월드, 하나로마트 12-23, 비스터컬렉션 01-03, 자보 3만). 카카오페이 18건 일치(변동 0), 신한 목록 API 미확보, BC 변동 0. 호텔 30건 만료 0(힐튼 APAC·IHG 2X 기반영), 조선호텔 packageId 계속 보류. 여행·주식 변동 0. validate 667파일, A9/A10/A11/A15 0건, 유료 모델 0회.",
+      "queueKeys": [],
+      "changedCards": [],
+      "skipped": [
+        {
+          "target": "조선호텔 포포인츠 서울역·명동 패키지",
+          "reason": "package/list.do가 ajax로만 목록을 내려 상세 packageId 미확보",
+          "retry": "브라우저 네트워크 탭에서 ajax 응답 확인",
+          "status": "open"
+        },
+        {
+          "target": "신한카드 이벤트 목록",
+          "reason": "목록 API(evnEndList03)·PC 경로 모두 302/404, 모바일은 총 건수 빈 값",
+          "retry": "검색 리드→상세 검증만 유지",
+          "status": "open"
+        }
+      ]
+    },
     {
       "at": "2026-12-15T03:20:00+09:00",
       "kind": "audit",
