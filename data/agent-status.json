@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T03:14:15+09:00",
+  "generatedAt": "2026-12-15T07:11:11+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-12-14T19:47:16+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1019,
-        "title": "Stocks: 인사이트 본문 제목·갱신 시각 영역 제거",
-        "mergedAt": "2026-12-14T10:47:51Z",
-        "mergedAtKST": "2026-12-14 19:47"
+        "number": 1025,
+        "title": "fix(cards): 둘째 달 피킹률에서 혜택 적용 원매출 전액 분리",
+        "mergedAt": "2026-12-14T21:26:01Z",
+        "mergedAtKST": "2026-12-15 06:26"
       },
       "runs": [
         {
@@ -953,15 +953,49 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-15T03:25:00+09:00",
+      "updatedAt": "2026-12-15T07:52:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1020,
-        "title": "fix(cards): 카드 14일차 야간 검수 — 롯데 상세 API 143장·국민행복 2장 재작성·정리본 2장 신설",
-        "mergedAt": "2026-12-14T18:09:31Z",
-        "mergedAtKST": "2026-12-15 03:09"
+        "number": 1024,
+        "title": "chore(agent): Pickle 12-15 전 영역 최신화 기록 — NH농협 31건(#1023) · 잠금 해제",
+        "mergedAt": "2026-12-14T21:18:42Z",
+        "mergedAtKST": "2026-12-15 06:18"
       },
       "runs": [
+        {
+          "at": "2026-12-15T07:50:00+09:00",
+          "kind": "verify",
+          "pr": 1026,
+          "summary": "12-15 새 기준 보완 검증 — ① 빌드 경로 차이 확인: 운영(mr-series.pages.dev)은 deploy.yml의 CF 단계가 vars.CF_PAGES_PROJECT 부재로 skipped(최근 실행 49396801231)이고, cloudflare-sync 잡이 밀어 둔 cf-public 브랜치를 Cloudflare Pages가 tools/cloudflare_build.sh로 빌드합니다. 그 스크립트에 pay_events_pay.py·fx.py·binance_earn.py 세 단계가 없어 운영만 옛 파일을 내보내고 있었습니다(운영 pay-events-pay built 12-13T12:15·fx built 12-13·earn checkedAt 12-12T23:39Z / 개발 pay-events-pay 12-15T06:26·fx 12-14(USD 1325.38, 12-14 종가)·earn 12-14T21:26Z USDC 4.25·FDUSD 0.45·XUSD 2.95). hotels/events.json은 merge 단계가 스크립트에 있어 운영도 12-14·30건으로 최신. 세 단계를 deploy.yml과 같은 순서로 넣는 PR #1026(ai/pickle/build-path-1215)을 올렸습니다. ② 미러(mr-sites)는 hotels/events.json만 개발보다 하루·1건 뒤짐(미러 라이브 12-13·29건, 저장소 커밋본 12-12·26건, 개발 12-14·30건) — 12-14 IHG 2X Q1 이벤트가 미러 inbox에 없음. 나머지 fx·pay-events-pay·earn은 저장소 값이 개발과 같음(SAME). ③ 카드 피킹률 둘째 달 기준은 06:26 ChatGPT 에이전트 PR #1025(9024086)가 엔진·카탈로그 교차 검산까지 마쳐 picking_audit 06:23 재생성(A3 46→54, 요율 모델 482, 피킹률 1,425장) 상태 — 중복 작업하지 않음. ④ 유튜브 4채널 16편 수집(오선 최신 12-11·올랜도 킴 12-15·이지은 12-14·위폴 12-14), 요약 15/16, test_youtube_live 통과, 자막 모듈 설치 실패로 RSS·기존 요약 사용. ⑤ 바이낸스 --check 실시간 성공(USDT 4.17·USDC 4.26·USDE 4.75·XUSD 2.95·FDUSD 0.45·TUSD 2.27·USD1 0.47·BFUSD 1.46·U 3.70·RWUSD 3.70) — 개발 earn.json 값과 일치. ⑥ 이 환경에 node가 없어 node 기반 검사(scripts/calc.test.mjs·picking-parity·curation·savings/test.mjs·news-dedupe) 전부 미실행. ⑦ 페이북 80건·토스페이·네이버페이 목록 재대조와 주식 차트 종목별 마지막 거래일은 08:00 마감 전 미점검으로 남김.",
+          "tests": "inbox.py validate 667파일 통과 · bash -n cloudflare_build.sh 통과 · test_youtube_live 통과 · binance_earn --check 성공 · node 없음(관련 검사 미실행)",
+          "live": "https://uio412-source.github.io/my-website/ · https://uio412-source.github.io/mr-sites/ · https://mr-series.pages.dev/",
+          "skipped": [
+            {
+              "target": "페이북 80건·토스페이·네이버페이 카드 이벤트 전체 대조",
+              "reason": "07:55 마감 전 시간 부족(06:00 회차에서 NH·카카오페이만 완료)",
+              "retry": "bc lst-evnt-data pageNo 1~4 순회와 카드페이 3사 목록을 다음 정기 회차에",
+              "status": "open"
+            },
+            {
+              "target": "Mr. Stocks QQQ·SPY·GLD·KODEX200·BTC 종목별 마지막 거래일",
+              "reason": "build.py 미실행(배포가 갱신), check_deploy는 배포 로그상 success",
+              "retry": "다음 회차 브라우저로 종목별 차트 마지막 거래일 확인",
+              "status": "open"
+            },
+            {
+              "target": "미러 mr-sites hotels/events.json 동기화",
+              "reason": "12-14 IHG 2X 이벤트 inbox 파일이 미러에 없음 — 별도 저장소 PR 필요",
+              "retry": "2026-12-14 IHG inbox 파일과 hotels/events.json 재생성을 mr-sites PR로",
+              "status": "open"
+            },
+            {
+              "target": "node 기반 회귀 검사(calc·picking-parity·curation·savings·news-dedupe)",
+              "reason": "이 실행 환경에 node 바이너리 없음",
+              "retry": "node 있는 환경 또는 배포 워크플로(계산 엔진 회귀 테스트 success)로 확인",
+              "status": "open"
+            }
+          ]
+        },
         {
           "at": "2026-12-15T03:20:00+09:00",
           "kind": "audit",
@@ -1958,20 +1992,6 @@
       "runs": [],
       "openIssues": 0
     },
-    "Full-db": {
-      "noteFile": null,
-      "role": "",
-      "updatedAt": null,
-      "lock": null,
-      "lastMergedPR": {
-        "number": 981,
-        "title": "AI 계산: 전체 DB에서 상위 10장 + 발급사별 분할",
-        "mergedAt": "2026-12-13T03:59:56Z",
-        "mergedAtKST": "2026-12-13 12:59"
-      },
-      "runs": [],
-      "openIssues": 0
-    },
     "Hide": {
       "noteFile": null,
       "role": "",
@@ -2168,43 +2188,6 @@
       "runs": [],
       "openIssues": 0
     },
-    "Simple": {
-      "noteFile": null,
-      "role": "",
-      "updatedAt": null,
-      "lock": null,
-      "lastMergedPR": {
-        "number": 982,
-        "title": "AI 계산 페이지 단순화",
-        "mergedAt": "2026-12-13T04:42:10Z",
-        "mergedAtKST": "2026-12-13 13:42"
-      },
-      "runs": [],
-      "openIssues": 0
-    },
-    "Simple2": {
-      "noteFile": null,
-      "role": "",
-      "updatedAt": null,
-      "lock": null,
-      "lastMergedPR": null,
-      "runs": [],
-      "openIssues": 0
-    },
-    "Simple3": {
-      "noteFile": null,
-      "role": "",
-      "updatedAt": null,
-      "lock": null,
-      "lastMergedPR": {
-        "number": 984,
-        "title": "AI 계산 페이지 여백 정리",
-        "mergedAt": "2026-12-13T04:52:16Z",
-        "mergedAtKST": "2026-12-13 13:52"
-      },
-      "runs": [],
-      "openIssues": 0
-    },
     "Std": {
       "noteFile": null,
       "role": "",
@@ -2215,34 +2198,6 @@
         "title": "계산 표준화 + 사진 입력",
         "mergedAt": "2026-12-13T06:31:58Z",
         "mergedAtKST": "2026-12-13 15:31"
-      },
-      "runs": [],
-      "openIssues": 0
-    },
-    "Strict": {
-      "noteFile": null,
-      "role": "",
-      "updatedAt": null,
-      "lock": null,
-      "lastMergedPR": {
-        "number": 986,
-        "title": "AI 프롬프트 초간단(16줄)",
-        "mergedAt": "2026-12-13T05:46:04Z",
-        "mergedAtKST": "2026-12-13 14:46"
-      },
-      "runs": [],
-      "openIssues": 0
-    },
-    "Terse": {
-      "noteFile": null,
-      "role": "",
-      "updatedAt": null,
-      "lock": null,
-      "lastMergedPR": {
-        "number": 985,
-        "title": "AI 답변 최소화: 표 하나 + 연환산 금지 + 별칭표",
-        "mergedAt": "2026-12-13T05:35:24Z",
-        "mergedAtKST": "2026-12-13 14:35"
       },
       "runs": [],
       "openIssues": 0
@@ -2298,11 +2253,21 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 283.7,
+      "ageHours": 287.7,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
+    {
+      "number": 1026,
+      "title": "fix(deploy): Cloudflare 빌드에 페이사 해외행사·환율·바이낸스 Earn 단계 추가",
+      "agent": "Pickle",
+      "branch": "ai/pickle/build-path-1215",
+      "createdAtKST": "2026-12-15 07:10",
+      "area": "1파일 · tools/cloudflare_build.sh 1",
+      "url": "https://github.com/uio412-source/my-website/pull/1026",
+      "draft": false
+    },
     {
       "number": 1016,
       "title": "docs(cards): 내 AI로 카드 혜택 계산하는 공개 프롬프트",
@@ -2425,6 +2390,76 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1025,
+      "title": "fix(cards): 둘째 달 피킹률에서 혜택 적용 원매출 전액 분리",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/picking-recheck",
+      "state": "MERGED",
+      "mergedAt": "2026-12-14T21:26:01Z",
+      "mergedAtKST": "2026-12-15 06:26",
+      "createdAt": "2026-12-14T21:25:23Z",
+      "createdAtKST": "2026-12-15 06:25",
+      "area": "73파일 · paymorevent/ 55 · data/inbox/card-terms 4 · tools/ai 4 외 4곳",
+      "files": 73,
+      "url": "https://github.com/uio412-source/my-website/pull/1025"
+    },
+    {
+      "number": 1024,
+      "title": "chore(agent): Pickle 12-15 전 영역 최신화 기록 — NH농협 31건(#1023) · 잠금 해제",
+      "agent": "Pickle",
+      "branch": "ai/pickle/records-2026-12-15b",
+      "state": "MERGED",
+      "mergedAt": "2026-12-14T21:18:42Z",
+      "mergedAtKST": "2026-12-15 06:18",
+      "createdAt": "2026-12-14T21:17:52Z",
+      "createdAtKST": "2026-12-15 06:17",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1024"
+    },
+    {
+      "number": 1023,
+      "title": "data(card-events): NH농협카드 12월 이벤트 31건 — 목록 회복 후 전수 대조(신규 16·갱신 15)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/events-2026-12-15-pickle",
+      "state": "MERGED",
+      "mergedAt": "2026-12-14T21:17:10Z",
+      "mergedAtKST": "2026-12-15 06:17",
+      "createdAt": "2026-12-14T21:16:17Z",
+      "createdAtKST": "2026-12-15 06:16",
+      "area": "2파일 · data/inbox/card-events 1 · paymorevent/ 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/1023"
+    },
+    {
+      "number": 1022,
+      "title": "fix(cards): 위클리 체크카드 정리본 이름 정정 — 혜택 표가 안 붙던 카드",
+      "agent": "Pickle",
+      "branch": "ai/pickle/fix-lotte-weekly-name",
+      "state": "MERGED",
+      "mergedAt": "2026-12-14T18:18:21Z",
+      "mergedAtKST": "2026-12-15 03:18",
+      "createdAt": "2026-12-14T18:17:01Z",
+      "createdAtKST": "2026-12-15 03:17",
+      "area": "2파일 · data/inbox/card-terms 1 · docs/ 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/1022"
+    },
+    {
+      "number": 1021,
+      "title": "chore(agent): Pickle 14일차 검수 기록 마감(PR #1020) · 잠금 해제",
+      "agent": "Pickle",
+      "branch": "ai/pickle/records-2026-12-15",
+      "state": "MERGED",
+      "mergedAt": "2026-12-14T18:15:42Z",
+      "mergedAtKST": "2026-12-15 03:15",
+      "createdAt": "2026-12-14T18:14:21Z",
+      "createdAtKST": "2026-12-15 03:14",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1021"
+    },
     {
       "number": 1020,
       "title": "fix(cards): 카드 14일차 야간 검수 — 롯데 상세 API 143장·국민행복 2장 재작성·정리본 2장 신설",
@@ -2886,90 +2921,6 @@
       "area": "1파일 · paymorevent/ 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/987"
-    },
-    {
-      "number": 986,
-      "title": "AI 프롬프트 초간단(16줄)",
-      "agent": "Strict",
-      "branch": "ai/strict",
-      "state": "MERGED",
-      "mergedAt": "2026-12-13T05:46:04Z",
-      "mergedAtKST": "2026-12-13 14:46",
-      "createdAt": "2026-12-13T05:46:00Z",
-      "createdAtKST": "2026-12-13 14:46",
-      "area": "1파일 · paymorevent/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/986"
-    },
-    {
-      "number": 985,
-      "title": "AI 답변 최소화: 표 하나 + 연환산 금지 + 별칭표",
-      "agent": "Terse",
-      "branch": "ai/terse",
-      "state": "MERGED",
-      "mergedAt": "2026-12-13T05:35:24Z",
-      "mergedAtKST": "2026-12-13 14:35",
-      "createdAt": "2026-12-13T05:35:21Z",
-      "createdAtKST": "2026-12-13 14:35",
-      "area": "8파일 · paymorevent/ 7 · tools/ai 1",
-      "files": 8,
-      "url": "https://github.com/uio412-source/my-website/pull/985"
-    },
-    {
-      "number": 984,
-      "title": "AI 계산 페이지 여백 정리",
-      "agent": "Simple3",
-      "branch": "ai/simple3",
-      "state": "MERGED",
-      "mergedAt": "2026-12-13T04:52:16Z",
-      "mergedAtKST": "2026-12-13 13:52",
-      "createdAt": "2026-12-13T04:52:13Z",
-      "createdAtKST": "2026-12-13 13:52",
-      "area": "1파일 · paymorevent/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/984"
-    },
-    {
-      "number": 983,
-      "title": "AI 계산 페이지 여백 정리",
-      "agent": "Simple2",
-      "branch": "ai/simple2",
-      "state": "CLOSED",
-      "mergedAt": null,
-      "mergedAtKST": "-",
-      "createdAt": "2026-12-13T04:51:51Z",
-      "createdAtKST": "2026-12-13 13:51",
-      "area": "33파일 · paymorevent/ 32 · tools/ai 1",
-      "files": 33,
-      "url": "https://github.com/uio412-source/my-website/pull/983"
-    },
-    {
-      "number": 982,
-      "title": "AI 계산 페이지 단순화",
-      "agent": "Simple",
-      "branch": "ai/simple",
-      "state": "MERGED",
-      "mergedAt": "2026-12-13T04:42:10Z",
-      "mergedAtKST": "2026-12-13 13:42",
-      "createdAt": "2026-12-13T04:42:07Z",
-      "createdAtKST": "2026-12-13 13:42",
-      "area": "33파일 · paymorevent/ 32 · tools/ai 1",
-      "files": 33,
-      "url": "https://github.com/uio412-source/my-website/pull/982"
-    },
-    {
-      "number": 981,
-      "title": "AI 계산: 전체 DB에서 상위 10장 + 발급사별 분할",
-      "agent": "Full-db",
-      "branch": "ai/full-db",
-      "state": "MERGED",
-      "mergedAt": "2026-12-13T03:59:56Z",
-      "mergedAtKST": "2026-12-13 12:59",
-      "createdAt": "2026-12-13T03:59:52Z",
-      "createdAtKST": "2026-12-13 12:59",
-      "area": "32파일 · paymorevent/ 31 · tools/ai 1",
-      "files": 32,
-      "url": "https://github.com/uio412-source/my-website/pull/981"
     }
   ],
   "queue": {

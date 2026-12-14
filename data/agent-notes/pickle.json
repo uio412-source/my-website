@@ -1,9 +1,43 @@
 {
   "agent": "Pickle",
   "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-  "updatedAt": "2026-12-15T03:25:00+09:00",
+  "updatedAt": "2026-12-15T07:52:00+09:00",
   "lock": null,
   "runs": [
+    {
+      "at": "2026-12-15T07:50:00+09:00",
+      "kind": "verify",
+      "pr": 1026,
+      "summary": "12-15 새 기준 보완 검증 — ① 빌드 경로 차이 확인: 운영(mr-series.pages.dev)은 deploy.yml의 CF 단계가 vars.CF_PAGES_PROJECT 부재로 skipped(최근 실행 49396801231)이고, cloudflare-sync 잡이 밀어 둔 cf-public 브랜치를 Cloudflare Pages가 tools/cloudflare_build.sh로 빌드합니다. 그 스크립트에 pay_events_pay.py·fx.py·binance_earn.py 세 단계가 없어 운영만 옛 파일을 내보내고 있었습니다(운영 pay-events-pay built 12-13T12:15·fx built 12-13·earn checkedAt 12-12T23:39Z / 개발 pay-events-pay 12-15T06:26·fx 12-14(USD 1325.38, 12-14 종가)·earn 12-14T21:26Z USDC 4.25·FDUSD 0.45·XUSD 2.95). hotels/events.json은 merge 단계가 스크립트에 있어 운영도 12-14·30건으로 최신. 세 단계를 deploy.yml과 같은 순서로 넣는 PR #1026(ai/pickle/build-path-1215)을 올렸습니다. ② 미러(mr-sites)는 hotels/events.json만 개발보다 하루·1건 뒤짐(미러 라이브 12-13·29건, 저장소 커밋본 12-12·26건, 개발 12-14·30건) — 12-14 IHG 2X Q1 이벤트가 미러 inbox에 없음. 나머지 fx·pay-events-pay·earn은 저장소 값이 개발과 같음(SAME). ③ 카드 피킹률 둘째 달 기준은 06:26 ChatGPT 에이전트 PR #1025(9024086)가 엔진·카탈로그 교차 검산까지 마쳐 picking_audit 06:23 재생성(A3 46→54, 요율 모델 482, 피킹률 1,425장) 상태 — 중복 작업하지 않음. ④ 유튜브 4채널 16편 수집(오선 최신 12-11·올랜도 킴 12-15·이지은 12-14·위폴 12-14), 요약 15/16, test_youtube_live 통과, 자막 모듈 설치 실패로 RSS·기존 요약 사용. ⑤ 바이낸스 --check 실시간 성공(USDT 4.17·USDC 4.26·USDE 4.75·XUSD 2.95·FDUSD 0.45·TUSD 2.27·USD1 0.47·BFUSD 1.46·U 3.70·RWUSD 3.70) — 개발 earn.json 값과 일치. ⑥ 이 환경에 node가 없어 node 기반 검사(scripts/calc.test.mjs·picking-parity·curation·savings/test.mjs·news-dedupe) 전부 미실행. ⑦ 페이북 80건·토스페이·네이버페이 목록 재대조와 주식 차트 종목별 마지막 거래일은 08:00 마감 전 미점검으로 남김.",
+      "tests": "inbox.py validate 667파일 통과 · bash -n cloudflare_build.sh 통과 · test_youtube_live 통과 · binance_earn --check 성공 · node 없음(관련 검사 미실행)",
+      "live": "https://uio412-source.github.io/my-website/ · https://uio412-source.github.io/mr-sites/ · https://mr-series.pages.dev/",
+      "skipped": [
+        {
+          "target": "페이북 80건·토스페이·네이버페이 카드 이벤트 전체 대조",
+          "reason": "07:55 마감 전 시간 부족(06:00 회차에서 NH·카카오페이만 완료)",
+          "retry": "bc lst-evnt-data pageNo 1~4 순회와 카드페이 3사 목록을 다음 정기 회차에",
+          "status": "open"
+        },
+        {
+          "target": "Mr. Stocks QQQ·SPY·GLD·KODEX200·BTC 종목별 마지막 거래일",
+          "reason": "build.py 미실행(배포가 갱신), check_deploy는 배포 로그상 success",
+          "retry": "다음 회차 브라우저로 종목별 차트 마지막 거래일 확인",
+          "status": "open"
+        },
+        {
+          "target": "미러 mr-sites hotels/events.json 동기화",
+          "reason": "12-14 IHG 2X 이벤트 inbox 파일이 미러에 없음 — 별도 저장소 PR 필요",
+          "retry": "2026-12-14 IHG inbox 파일과 hotels/events.json 재생성을 mr-sites PR로",
+          "status": "open"
+        },
+        {
+          "target": "node 기반 회귀 검사(calc·picking-parity·curation·savings·news-dedupe)",
+          "reason": "이 실행 환경에 node 바이너리 없음",
+          "retry": "node 있는 환경 또는 배포 워크플로(계산 엔진 회귀 테스트 success)로 확인",
+          "status": "open"
+        }
+      ]
+    },
     {
       "at": "2026-12-15T03:20:00+09:00",
       "kind": "audit",
