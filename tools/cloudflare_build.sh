@@ -14,6 +14,11 @@ python3 tools/data/queue.py || true
 python3 tools/travel/benefits.py || true
 python3 tools/travel/prep.py || true
 python3 tools/travel/pay_events.py || true
+# 페이사 해외결제 이벤트·환율·바이낸스 Earn: deploy.yml 14~16단계와 같은 순서 (2026-12-15)
+# 이 세 단계가 없으면 운영(cf-public)이 저장소에 커밋된 옛 파일을 그대로 내보냅니다.
+python3 tools/travel/pay_events_pay.py || true
+python3 tools/travel/fx.py || true
+python3 tools/savings/binance_earn.py --offline || true
 timeout 300 python3 tools/hotels/images.py || true
 sha="${CF_PAGES_COMMIT_SHA:-dev}"
 python3 tools/stamp_version.py "${sha:0:7}" >/dev/null || exit 1
