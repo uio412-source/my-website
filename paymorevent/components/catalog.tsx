@@ -18,6 +18,7 @@ import {IssuanceView} from '@/components/issuance';
 import {ELIGIBILITY_THEMES, hotelTier, useFit} from '@/lib/card-themes';
 import {browseThemes} from '@/lib/customer-copy';
 import {cardPath} from '@/lib/card-presentation';
+import {recommendScore} from '@/lib/recommend-order';
 import {valetRules} from '@/lib/hotel-valet';
 import {sitePath} from '@/lib/site-path';
 import {CompareDock, CompareToggle} from '@/components/compare';
@@ -157,9 +158,9 @@ function CardsView({cards, events, onOpenCashback}: {cards: Card[]; events: Offe
       const best = bestPicking(c)?.value ?? null;
       const hl = highlights(c, 3);
       const n = (live.get(groupOf(c.issuer)) ?? []).filter(o => offerApplies(c, o)).length;
-      // 추천순: 계산된 피킹률·실물 이미지·정리된 혜택·진행 이벤트가 많을수록 위로 (데이터가 빈약한 카드는 아래로)
-      const restricted = RESTRICTED.test(c.name);
-      const rec = (best !== null ? 30 : 0) + (cardImage(c) ? 25 : 0) + Math.min(hl.length, 3) * 6 + Math.min(n, 5) * 3 + (c.normalization?.qualityScore ?? 0) / 10 - (restricted ? 60 : 0);
+      // 추천순: 보편적으로 쓰기 좋고 피킹률이 높은 카드가 위로 (정책·가중치는 lib/recommend-order.ts)
+      // 피킹률은 위에서 계산한 best(bestPicking 값)를 그대로 넘깁니다.
+      const rec = recommendScore(c, {best, highlights: hl.length, events: n, hasImage: !!cardImage(c), communityPick: Object.hasOwn(COMMUNITY_PICKS, c.id)}).score;
       m.set(c.id, {
         themes: browseThemes(c), best, events: n, hl, rec,
         text: [[(c.familyName ?? c.name) + ' ' + koReading(c.familyName ?? c.name), 100], [(c.searchAliases ?? []).join(' '), 80], [c.issuer + ' ' + groupOf(c.issuer), 40],
@@ -261,11 +262,11 @@ function CardsView({cards, events, onOpenCashback}: {cards: Card[]; events: Offe
     <AdSlot placement="list"/>
     {filtered.length ? <div className="mc-rows" data-tickers-paused={tickersPaused || undefined}>{visibleCards.map(c => {
       const m = meta.get(c.id)!;
-      const recommendation = !c.discontinuedAt && Object.hasOwn(COMMUNITY_PICKS, c.id) ? COMMUNITY_PICKS[c.id] : undefined;
+      const recommendation = c.discontinuedAt === undefined && Object.hasOwn(COMMUNITY_PICKS, c.id) ? COMMUNITY_PICKS[c.id] : undefined;
       const ticker = cardTickerFeatures(c.id, m.best, m.hl);
       const curated = curatedCardFeatures(c.id);
       const badge = badgeFor(badges, familyIds.get(cardFamilyKey(c)) ?? [c.id]);
-      const facts = [typeLabel(c.type), feeLabel(c.annualFeeMin), spendShort(c), RESTRICTED.test(c.name) ? '가입 대상 제한' : ''].filter(Boolean);
+      const facts = [typeLabel(c.type), feeLabel(c.annualFeeMin), spendShort(c), c.discontinuedAt !== undefined ? '발급 종료' : '', RESTRICTED.test(c.name) ? '가입 대상 제한' : ''].filter(Boolean);
       const why = [...new Set(themes.filter(t => EXPLAINED.has(t)).map(t => whyFor(c, t)).filter((w): w is string => !!w))];
       // 줄 전체가 링크(이름의 ::after가 줄을 덮음)이고, 비교 버튼만 따로 눌림
       return <div key={c.id} className="mc-row mc-cardrow">
