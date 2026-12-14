@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-14T06:10:16+09:00",
+  "generatedAt": "2026-12-14T13:44:21+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
-  "prFresh": true,
+  "prFresh": false,
   "agents": {
     "ChatGPT": {
       "noteFile": "data/agent-notes/chatgpt.json",
       "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-      "updatedAt": "2026-12-13T16:23:43+09:00",
+      "updatedAt": "2026-12-14T13:44:21+09:00",
       "lock": null,
       "lastMergedPR": {
         "number": 1001,
@@ -16,6 +16,12 @@
         "mergedAtKST": "2026-12-13 16:24"
       },
       "runs": [
+        {
+          "at": "2026-12-14T13:44:21+09:00",
+          "kind": "cards-docs",
+          "summary": "카드 혜택 계산은 별도 업로드 앱 대신 이용자 AI에 복사하는 공개 프롬프트로 전환. 기존 카드 DB 색인·발급사 JSON·카드 상세 연결과 BC 바로 On＆Off의 동일 ID 대조. 실제 명세서, 카드 DB, 운영 UI는 변경하지 않음.",
+          "queueKeys": []
+        },
         {
           "at": "2026-12-13T16:23:43+09:00",
           "kind": "cards-ui",
@@ -2293,7 +2299,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 262.7,
+      "ageHours": 270.2,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
