@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-14 19:38 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-14 19:47 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-14 19:38 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1018](https://github.com/uio412-source/my-website/pull/1018) | ChatGPT | Stocks: 증시상황 제목 통합 및 16편·신규 영상 4줄 요약 | 2026-12-14 19:39 | 12파일 · data/ 3 · tools/ungjup 3 · assets/ 2 외 2곳 | 머지 |
 | [#1017](https://github.com/uio412-source/my-website/pull/1017) | ChatGPT | Stocks: 증시상황 영상 16편 요약과 새 영상 요약 자동화 | 2026-12-14 19:32 | 14파일 · data/ 3 · tools/ungjup 3 · assets/ 2 외 4곳 | 머지 |
 | [#1015](https://github.com/uio412-source/my-website/pull/1015) | Quote-50b | 명언 50px 정확히 | 2026-12-14 13:03 | 2파일 · assets/ 1 · 루트 1 | 머지 |
 | [#1014](https://github.com/uio412-source/my-website/pull/1014) | Quote-50 | 명언 50px·박스/차트 추가 확보 | 2026-12-14 13:01 | 2파일 · assets/ 1 · 루트 1 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-14 19:38 KST · `python tools/data/agent_sync.py` · 기�
 | [#995](https://github.com/uio412-source/my-website/pull/995) | Hide | 계산기 운영 숨김 | 2026-12-13 16:01 | 3파일 · paymorevent/ 3 | 머지 |
 | [#994](https://github.com/uio412-source/my-website/pull/994) | Std | 계산 표준화 + 사진 입력 | 2026-12-13 15:31 | 9파일 · paymorevent/ 8 · .github/ 1 | 머지 |
 | [#993](https://github.com/uio412-source/my-website/pull/993) | Conservative | 계산 엔진 보수화(과대계산 방지) | 2026-12-13 15:11 | 1파일 · paymorevent/ 1 | 머지 |
-| [#992](https://github.com/uio412-source/my-website/pull/992) | Engine2 | 계산 엔진 보정(한도·전용업종 가드) | 2026-12-13 15:06 | 1파일 · paymorevent/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -104,11 +104,10 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
-| ChatGPT | `data/agent-notes/chatgpt.json` | #1017 Stocks: 증시상황 영상 16편 요약과 새 영상 요약 자… | 2026-12-14 19:32 | 0건 |
+| ChatGPT | `data/agent-notes/chatgpt.json` | #1018 Stocks: 증시상황 제목 통합 및 16편·신규 영상 4줄… | 2026-12-14 19:39 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 38건 |
 | Pickle | `data/agent-notes/pickle.json` | #1006 chore(agent): Pickle 12-14 전 영역 최… | 2026-12-14 06:11 | 4건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
-| Calc-entry3 | **없음 — 만들어 주세요** | #978 계산기 진입: 상세 라우트에서도 AI 계산으로(라우터 처리) | 2026-12-13 10:27 | 0건 |
 | Conservative | **없음 — 만들어 주세요** | #993 계산 엔진 보수화(과대계산 방지) | 2026-12-13 15:11 | 0건 |
 | En | **없음 — 만들어 주세요** | #989 AI 계산: 영문 프롬프트·출력 고정·조합 모드·UI | 2026-12-13 14:54 | 0건 |
 | En2 | **없음 — 만들어 주세요** | #991 AI 계산 개편: 엔진·다이제스트·조합 모드 | 2026-12-13 15:03 | 0건 |
