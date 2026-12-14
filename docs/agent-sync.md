@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-15 07:30 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-15 08:58 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,8 @@ _자동 생성 2026-12-15 07:30 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1028](https://github.com/uio412-source/my-website/pull/1028) | Pickle | feat(cards): 추천순을 보편적 사용성·피킹률 정책으로 교체 | 2026-12-15 08:51 | 6파일 · paymorevent/ 5 · docs/ 1 | 머지 |
+| [#1027](https://github.com/uio412-source/my-website/pull/1027) | ChatGPT | feat(stocks): 인사이트에 수페TV 채널·영상 4편과 4줄 요약 추가 | 2026-12-15 08:17 | 12파일 · data/ 3 · assets/ 2 · docs/ 2 외 3곳 | 머지 |
 | [#1026](https://github.com/uio412-source/my-website/pull/1026) | Pickle | fix(deploy): Cloudflare 빌드에 페이사 해외행사·환율·바이낸스 Earn 단계 추가 | 2026-12-15 07:25 | 4파일 · data/ 2 · docs/ 1 · tools/cloudflare_buil… | 머지 |
 | [#1025](https://github.com/uio412-source/my-website/pull/1025) | ChatGPT | fix(cards): 둘째 달 피킹률에서 혜택 적용 원매출 전액 분리 | 2026-12-15 06:26 | 73파일 · paymorevent/ 55 · data/inbox/card-terms … | 머지 |
 | [#1024](https://github.com/uio412-source/my-website/pull/1024) | Pickle | chore(agent): Pickle 12-15 전 영역 최신화 기록 — NH농협 31건(#1023) · … | 2026-12-15 06:18 | 3파일 · data/ 2 · docs/ 1 | 머지 |
@@ -60,8 +62,6 @@ _자동 생성 2026-12-15 07:30 KST · `python tools/data/agent_sync.py` · 기�
 | [#1005](https://github.com/uio412-source/my-website/pull/1005) | Pickle | data(hotels): 12-14 최신화 — IHG 2027 1분기 2X 포인트 신규, 현대 NOL 발급… | 2026-12-14 06:07 | 4파일 · data/ 1 · data/inbox/hotel-events 1 · hot… | 머지 |
 | [#1004](https://github.com/uio412-source/my-website/pull/1004) | Pickle | fix(cards): 카드 13일차 야간 검수 — 롯데 상품설명서 PDF·MG 16장·국민행복 A/B/C | 2026-12-14 03:17 | 9파일 · data/ 3 · data/inbox/card-terms 3 · docs/… | 머지 |
 | [#1003](https://github.com/uio412-source/my-website/pull/1003) | Verify-ci | 배포마다 규칙 감사·검산 | 2026-12-13 16:32 | 1파일 · .github/ 1 | 머지 |
-| [#1002](https://github.com/uio412-source/my-website/pull/1002) | Rules-fill | 실적 규칙 채움·검산 도구 | 2026-12-13 16:29 | 14파일 · paymorevent/ 11 · tools/ai 3 | 머지 |
-| [#1001](https://github.com/uio412-source/my-website/pull/1001) | ChatGPT | 케이뱅크 BUSINESS 현대카드 큐레이션과 표지 추가 | 2026-12-13 16:24 | 5파일 · data/ 2 · paymorevent/ 2 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 288시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 290시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -104,9 +104,9 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
-| ChatGPT | `data/agent-notes/chatgpt.json` | #1025 fix(cards): 둘째 달 피킹률에서 혜택 적용 원매출 … | 2026-12-15 06:26 | 0건 |
+| ChatGPT | `data/agent-notes/chatgpt.json` | #1027 feat(stocks): 인사이트에 수페TV 채널·영상 4편… | 2026-12-15 08:17 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 38건 |
-| Pickle | `data/agent-notes/pickle.json` | #1026 fix(deploy): Cloudflare 빌드에 페이사 해… | 2026-12-15 07:25 | 4건 |
+| Pickle | `data/agent-notes/pickle.json` | #1028 feat(cards): 추천순을 보편적 사용성·피킹률 정책으… | 2026-12-15 08:51 | 4건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 | Conservative | **없음 — 만들어 주세요** | #993 계산 엔진 보수화(과대계산 방지) | 2026-12-13 15:11 | 0건 |
 | En | **없음 — 만들어 주세요** | #989 AI 계산: 영문 프롬프트·출력 고정·조합 모드·UI | 2026-12-13 14:54 | 0건 |
@@ -116,7 +116,6 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | First-cards | **없음 — 만들어 주세요** | #999 첫 화면 Mr.Cards 고정 | 2026-12-13 16:18 | 0건 |
 | Hide | **없음 — 만들어 주세요** | #995 계산기 운영 숨김 | 2026-12-13 16:01 | 0건 |
 | Layers | **없음 — 만들어 주세요** | #996 해외이벤트 레이어·리스트 보기 | 2026-12-13 16:08 | 0건 |
-| Monthly | **없음 — 만들어 주세요** | #988 AI 계산: 월별 분할 규칙 | 2026-12-13 14:48 | 0건 |
 | Quote-50 | **없음 — 만들어 주세요** | #1014 명언 50px·박스/차트 추가 확보 | 2026-12-14 13:01 | 0건 |
 | Quote-50b | **없음 — 만들어 주세요** | #1015 명언 50px 정확히 | 2026-12-14 13:03 | 0건 |
 | Quote-60 | **없음 — 만들어 주세요** | #1013 명언 60px·종목박스 +8 | 2026-12-14 12:58 | 0건 |
@@ -126,7 +125,6 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | Quote-fix | **없음 — 만들어 주세요** | #1008 Stocks 명언 모바일 복구·2배 확대 | 2026-12-14 11:36 | 0건 |
 | Quote-half | **없음 — 만들어 주세요** | #1010 명언 칸 절반 높이 | 2026-12-14 11:44 | 0건 |
 | Quote-static | **없음 — 만들어 주세요** | #1009 명언 즉시 교체 | 2026-12-14 11:41 | 0건 |
-| Rules | **없음 — 만들어 주세요** | #987 AI 계산 규칙 보강(중복·한도·제외) | 2026-12-13 14:47 | 0건 |
 | Rules-fill | **없음 — 만들어 주세요** | #1002 실적 규칙 채움·검산 도구 | 2026-12-13 16:29 | 0건 |
 | Std | **없음 — 만들어 주세요** | #994 계산 표준화 + 사진 입력 | 2026-12-13 15:31 | 0건 |
 | Travel0 | **없음 — 만들어 주세요** | #998 여행 0단계·환율·결제수단 카드 | 2026-12-13 16:16 | 0건 |

@@ -1,9 +1,25 @@
 {
   "agent": "Pickle",
   "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-  "updatedAt": "2026-12-15T07:52:00+09:00",
+  "updatedAt": "2026-12-15T09:00:00+09:00",
   "lock": null,
   "runs": [
+    {
+      "at": "2026-12-15T09:00:00+09:00",
+      "kind": "code",
+      "pr": 1028,
+      "summary": "Mr. Cards 목록 '추천순' 정책 교체(현정 님 지시: 보편적으로 사용성 우수한 피킹률 높은 카드를 추천순으로). 기존 rec는 best 유무·이미지·혜택 줄·이벤트·품질만 봐서 상위권이 같은 점수의 이름순으로 채워지고(경남FC·틴업·0.3% 카드) 피킹률 수치·사용 범위를 반영하지 못했습니다. paymorevent/lib/recommend-order.ts에 점수를 모아 ① 피킹률은 bestPicking 값을 그대로 신호로만 받고 재계산하지 않음(현정 님 지시 '피킹률은 너가 계산 마라 된걸로 써') ② 발급 종료(discontinuedAt, 종료일 미상 null 포함) -150 · 가입 대상 제한 -70 · 구단/지역/전용 -40 ③ 일상 영역(간편결제·편의점·커피·교통·통신·외식·배달·쇼핑·마트·주유) 영역당 +3 · 전가맹점 기본혜택 +10 ④ 피킹률 구간 1.5~8%(실측 중간값 1.67%·90분위 3.89%라 2~10%는 변별 불가)에 보편성 계수 0.4~1.0 ⑤ 연회비 0원·전월실적 0원 소폭 가점, 커뮤니티 추천·이미지·혜택 줄·진행 이벤트 가점 유지. 목록 줄에 '발급 종료' 표시, 종료 카드의 커뮤니티 추천 배지 숨김, 정책 테스트 9건을 prebuild에 등록, docs/recommend-order.md에 가중치 표·근거 기록. 빌드 card-list 기준 상위 25장 평균 피킹률 1.85%→5.07%, 상위 100장의 제한·전용·종료 3→0장, 더모아 1,474위·한화이글스 1,372위·아모레퍼시픽 183위. Pages·cf-public 운영 배포 모두 확인.",
+      "tests": "이 환경에 node가 없어 Node 22.24.0을 받아 직접 실행 — node --test scripts/*.test.mjs 109건 통과(신규 recommend-order 9건 포함), npm run build 성공(prebuild picking-parity 11 + recommend-order 9), Deploy to GitHub Pages 49423568568 build·deploy·cloudflare-sync 모두 success",
+      "live": "https://uio412-source.github.io/my-website/paymorevent/#cards · https://mr-series.pages.dev/paymorevent/ — 추천순 1위 CHALLENGE BAG KB국민카드(5.85%)·모니모카드(5.85%)·Youth Club 체크(6.23%)·THE SHOPPER(4.94%)",
+      "skipped": [
+        {
+          "target": "ai/pickle 브랜치 PR 단계 CI",
+          "reason": "AI 작업 PR 자동 머지 워크플로가 ai/gemini·claude·codex·updates만 대상이라 ai/pickle은 skipping(기존 알려진 현상)",
+          "retry": "PR CI 대상에 ai/pickle을 넣을지 정한 뒤 반영",
+          "status": "open"
+        }
+      ]
+    },
     {
       "at": "2026-12-15T07:50:00+09:00",
       "kind": "verify",
