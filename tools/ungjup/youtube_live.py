@@ -112,9 +112,10 @@ def merge(*lists, keep=KEEP):
         for i in lst:
             row = by_id.setdefault(i["id"], {k: i[k] for k in ("id", "date", "title")})
             source, lines = i.get("summarySource"), i.get("summary")
-            if (isinstance(source, str) and quality.get(source, 0) > quality.get(row.get("summarySource"), 0)
-                    and isinstance(lines, list) and 3 <= len(lines) <= 4
-                    and all(isinstance(s, str) and 0 < len(s.strip()) <= 90 for s in lines)):
+            # 배포 중에는 이전 공개본의 3줄과 저장소 4줄이 섞인다. 같은 ID의 4줄을 우선한다.
+            if (isinstance(source, str) and source in quality and isinstance(lines, list) and len(lines) in (3, 4)
+                    and all(isinstance(s, str) and 0 < len(s.strip()) <= 90 for s in lines)
+                    and (len(lines), quality[source]) > (len(row.get('summary', [])), quality.get(row.get('summarySource'), 0))):
                 row.update(summary=lines, summarySource=source)
     return sorted(by_id.values(), key=lambda i: i["date"], reverse=True)[:keep]
 

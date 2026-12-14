@@ -1,9 +1,15 @@
 {
   "agent": "ChatGPT",
   "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-  "updatedAt": "2026-12-14T19:30:52+09:00",
+  "updatedAt": "2026-12-14T19:38:27+09:00",
   "lock": null,
   "runs": [
+    {
+      "at": "2026-12-14T19:38:27+09:00",
+      "kind": "stocks-ui",
+      "summary": "증시상황으로 본문 h1 교체, 인사이트 메뉴명 유지. 16편을 4줄씩 보강하고 4줄 요약 우선 병합. 기존 공개본 + 수집기 재생 테스트와 320·360·390·768·1440px 모든 날짜 전환 통과.",
+      "queueKeys": []
+    },
     {
       "at": "2026-12-14T19:30:52+09:00",
       "kind": "stocks-ui",

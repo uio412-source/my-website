@@ -420,9 +420,9 @@ body.stocks-onepage .uj-controls { justify-content: space-between; margin-bottom
 body.stocks-onepage .uj-legend { margin: 0; }
 
 .insights-main { padding: 20px 0 64px; }
-.insights-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 2px 14px; margin-bottom: 14px; }
-.insights-head h1 { grid-column: 1; font-size: 1.45rem; font-weight: 800; letter-spacing: -.025em; margin: 0; }
-.insights-head .uj-updated { grid-column: 2; grid-row: 1; align-self: end; margin: 0; text-align: right; }
+.insights-head { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 14px; margin-bottom: 10px; }
+.insights-head h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: -.025em; margin: 0; }
+.insights-head .uj-updated { margin: 0 0 0 auto; text-align: right; }
 .stocks-insights .cc { margin-top: 8px; padding: 0; }
 .stocks-insights .uj-ref { margin-top: 32px; padding: 0; }
 
@@ -443,16 +443,14 @@ body.stocks-onepage .uj-legend { margin: 0; }
   body.stocks-onepage .uj-seg button { padding: 4px 8px; font-size: .72rem; }
   body.stocks-onepage .uj-legend { font-size: .66rem; gap: 3px 8px; }
   .insights-main { padding: 14px 0 40px; }
-  .insights-head { grid-template-columns: minmax(0, 1fr); }
+  .insights-head { column-gap: 6px; justify-content: space-between; }
   .insights-head h1 { font-size: 1.25rem; }
-  .insights-head .uj-updated { grid-column: 1; grid-row: auto; text-align: left; }
+  .insights-head .uj-updated { flex-basis: 100%; margin: 0; text-align: left; }
 }
 
-/* 인사이트 '증시상황': 채널 카드(오선·올랜도 킴·이지은)를 가로로 넘겨 봄. 휴대폰은 다음 카드 끝이 보이게, 넓은 화면은 두 장 반 */
+/* 인사이트 '증시상황': 채널 카드(오선·올랜도 킴·이지은·위폴)를 가로로 넘겨 봄. 휴대폰은 다음 카드 끝이 보이게, 넓은 화면은 두 장 반 */
 .yt { margin: 0 0 22px; padding: 0; }
-.yt-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 10px; }
-.yt-head .ref-h { margin: 0; }
-.yt-tabs { display: flex; gap: 6px; }
+.yt-tabs:not([hidden]) { display: flex; gap: 6px; flex-wrap: wrap; }
 .yt-tabs button { font: inherit; font-size: .76rem; font-weight: 700; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--surface-card, var(--color-bg)); color: var(--color-muted); cursor: pointer; }
 .yt-tabs button.on { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
 .yt-row { display: grid; grid-auto-flow: column; grid-auto-columns: 88%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 2px; padding: 2px 2px 8px; scrollbar-width: none; overscroll-behavior-x: contain; }
@@ -478,9 +476,11 @@ body.stocks-onepage .uj-legend { margin: 0; }
 .yt-dates button { font: inherit; font-size: .72rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-bg-alt); color: var(--color-muted); cursor: pointer; font-variant-numeric: tabular-nums; }
 .yt-dates button.on { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
 .yt-summary { margin: 10px 2px 0; padding: 9px 0 0; border-top: 1px solid var(--glass-line, var(--color-border)); }
-.yt-summary p { margin: 0; white-space: pre-line; font-size: .84rem; line-height: 1.55; letter-spacing: -.015em; color: var(--color-text); word-break: keep-all; overflow-wrap: anywhere; }
-.yt-summary:not(.expanded) p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.yt-summary p { margin: 0; font-size: .84rem; line-height: 1.55; letter-spacing: -.015em; color: var(--color-text); word-break: keep-all; overflow-wrap: anywhere; }
+.yt-summary span { display: block; }
+.yt-summary:not(.expanded) span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .yt-more { font: inherit; font-size: .76rem; font-weight: 600; color: var(--color-primary); border: 0; padding: 4px 0; background: none; cursor: pointer; }
+@media (max-width: 350px) { .insights-head .yt-tabs { gap: 4px; } .insights-head .yt-tabs button { padding-inline: 6px; } }
 @media (max-width: 390px) { .yt-dates button { padding-inline: 7px; } .yt-summary p { font-size: .8rem; } }
 @media (min-width: 700px) { .yt-row { grid-auto-columns: 62%; gap: 14px; } }
 @media (min-width: 1000px) { .yt-row { grid-auto-columns: calc((100% - 28px) / 2.35); } }
