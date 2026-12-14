@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-15 03:05 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-15 03:14 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-15 03:05 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1020](https://github.com/uio412-source/my-website/pull/1020) | Pickle | fix(cards): 카드 14일차 야간 검수 — 롯데 상세 API 143장·국민행복 2장 재작성·정리본 … | 2026-12-15 03:09 | 8파일 · data/ 3 · docs/ 3 · data/inbox/card-terms… | 머지 |
 | [#1019](https://github.com/uio412-source/my-website/pull/1019) | ChatGPT | Stocks: 인사이트 본문 제목·갱신 시각 영역 제거 | 2026-12-14 19:47 | 5파일 · data/ 2 · assets/ 1 · docs/ 1 외 1곳 | 머지 |
 | [#1018](https://github.com/uio412-source/my-website/pull/1018) | ChatGPT | Stocks: 증시상황 제목 통합 및 16편·신규 영상 4줄 요약 | 2026-12-14 19:39 | 12파일 · data/ 3 · tools/ungjup 3 · assets/ 2 외 2곳 | 머지 |
 | [#1017](https://github.com/uio412-source/my-website/pull/1017) | ChatGPT | Stocks: 증시상황 영상 16편 요약과 새 영상 요약 자동화 | 2026-12-14 19:32 | 14파일 · data/ 3 · tools/ungjup 3 · assets/ 2 외 4곳 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-15 03:05 KST · `python tools/data/agent_sync.py` · 기�
 | [#997](https://github.com/uio412-source/my-website/pull/997) | ChatGPT | Stocks 기존 분배금·자동매매 주소에서 마켓뷰로 이동 | 2026-12-13 16:14 | 7파일 · 루트 4 · data/ 2 · docs/ 1 | 머지 |
 | [#996](https://github.com/uio412-source/my-website/pull/996) | Layers | 해외이벤트 레이어·리스트 보기 | 2026-12-13 16:08 | 3파일 · assets/ 2 · travel/ 1 | 머지 |
 | [#995](https://github.com/uio412-source/my-website/pull/995) | Hide | 계산기 운영 숨김 | 2026-12-13 16:01 | 3파일 · paymorevent/ 3 | 머지 |
-| [#994](https://github.com/uio412-source/my-website/pull/994) | Std | 계산 표준화 + 사진 입력 | 2026-12-13 15:31 | 9파일 · paymorevent/ 8 · .github/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,6 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Pickle | - | `ai/chatgpt/data-2026-12-15-pickle` | - | - | - | 14일차 야간 검수 — 롯데 상세 API로 143장 원문, 국민행복 2장 재작성, 정리본… |
 | Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 284시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
@@ -80,7 +79,6 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#1020](https://github.com/uio412-source/my-website/pull/1020) | Pickle | `ai/chatgpt/data-2026-12-15-pickle` | 2026-12-15 03:03 | 8파일 · data/ 3 · docs/ 3 · data/inbox/ca… | fix(cards): 카드 14일차 야간 검수 — 롯데 상세 API 143장·국민행복 2… |
 | [#1016](https://github.com/uio412-source/my-website/pull/1016) | ChatGPT | `ai/chatgpt/card-benefit-prompt` | 2026-12-14 13:45 | 5파일 · data/ 2 · docs/ 2 · 루트 1 | docs(cards): 내 AI로 카드 혜택 계산하는 공개 프롬프트 |
 | [#959](https://github.com/uio412-source/my-website/pull/959) | Wepoll-insight | `ai/wepoll-insight` | 2026-12-13 07:46 | 4파일 · assets/ 2 · data/ 1 · tools/ungju… | insights: 위폴 WePoll 채널 추가 |
 | [#924](https://github.com/uio412-source/my-website/pull/924) | ChatGPT | `ai/chatgpt/savings-tabs-limit-1212` | 2026-12-12 20:01 | 11파일 · savings/ 5 · data/ 2 · tools/sav… | Mr. Savings 상단 4탭 및 금리·한도순 추가 |
@@ -108,7 +106,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #1019 Stocks: 인사이트 본문 제목·갱신 시각 영역 제거 | 2026-12-14 19:47 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 38건 |
-| Pickle | `data/agent-notes/pickle.json` | #1006 chore(agent): Pickle 12-14 전 영역 최… | 2026-12-14 06:11 | 4건 |
+| Pickle | `data/agent-notes/pickle.json` | #1020 fix(cards): 카드 14일차 야간 검수 — 롯데 상세… | 2026-12-15 03:09 | 4건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 | Conservative | **없음 — 만들어 주세요** | #993 계산 엔진 보수화(과대계산 방지) | 2026-12-13 15:11 | 0건 |
 | En | **없음 — 만들어 주세요** | #989 AI 계산: 영문 프롬프트·출력 고정·조합 모드·UI | 2026-12-13 14:54 | 0건 |
