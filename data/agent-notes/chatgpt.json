@@ -1,9 +1,15 @@
 {
   "agent": "ChatGPT",
   "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-  "updatedAt": "2026-12-14T19:38:27+09:00",
+  "updatedAt": "2026-12-14T19:47:16+09:00",
   "lock": null,
   "runs": [
+    {
+      "at": "2026-12-14T19:47:16+09:00",
+      "kind": "stocks-ui",
+      "summary": "인사이트 본문 상단 별도 제목·시각 영역 삭제. 증시상황·채널 탭, 날짜별 4줄 유지. 390px에서 첫 영상 28.8px 위로 이동, 5개 폭에서 16편 확인.",
+      "queueKeys": []
+    },
     {
       "at": "2026-12-14T19:38:27+09:00",
       "kind": "stocks-ui",

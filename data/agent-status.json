@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T19:38:28+09:00",
+  "generatedAt": "2026-12-14T19:47:19+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -7,15 +7,21 @@
     "ChatGPT": {
       "noteFile": "data/agent-notes/chatgpt.json",
       "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-      "updatedAt": "2026-12-14T19:38:27+09:00",
+      "updatedAt": "2026-12-14T19:47:16+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1017,
-        "title": "Stocks: 증시상황 영상 16편 요약과 새 영상 요약 자동화",
-        "mergedAt": "2026-12-14T10:32:21Z",
-        "mergedAtKST": "2026-12-14 19:32"
+        "number": 1018,
+        "title": "Stocks: 증시상황 제목 통합 및 16편·신규 영상 4줄 요약",
+        "mergedAt": "2026-12-14T10:39:35Z",
+        "mergedAtKST": "2026-12-14 19:39"
       },
       "runs": [
+        {
+          "at": "2026-12-14T19:47:16+09:00",
+          "kind": "stocks-ui",
+          "summary": "인사이트 본문 상단 별도 제목·시각 영역 삭제. 증시상황·채널 탭, 날짜별 4줄 유지. 390px에서 첫 영상 28.8px 위로 이동, 5개 폭에서 16편 확인.",
+          "queueKeys": []
+        },
         {
           "at": "2026-12-14T19:38:27+09:00",
           "kind": "stocks-ui",
@@ -1811,20 +1817,6 @@
       ],
       "openIssues": 50
     },
-    "Calc-entry3": {
-      "noteFile": null,
-      "role": "",
-      "updatedAt": null,
-      "lock": null,
-      "lastMergedPR": {
-        "number": 978,
-        "title": "계산기 진입: 상세 라우트에서도 AI 계산으로(라우터 처리)",
-        "mergedAt": "2026-12-13T01:27:32Z",
-        "mergedAtKST": "2026-12-13 10:27"
-      },
-      "runs": [],
-      "openIssues": 0
-    },
     "Conservative": {
       "noteFile": null,
       "role": "",
@@ -2277,7 +2269,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 276.1,
+      "ageHours": 276.3,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2404,6 +2396,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1018,
+      "title": "Stocks: 증시상황 제목 통합 및 16편·신규 영상 4줄 요약",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/insights-heading",
+      "state": "MERGED",
+      "mergedAt": "2026-12-14T10:39:35Z",
+      "mergedAtKST": "2026-12-14 19:39",
+      "createdAt": "2026-12-14T10:39:08Z",
+      "createdAtKST": "2026-12-14 19:39",
+      "area": "12파일 · data/ 3 · tools/ungjup 3 · assets/ 2 외 2곳",
+      "files": 12,
+      "url": "https://github.com/uio412-source/my-website/pull/1018"
+    },
     {
       "number": 1017,
       "title": "Stocks: 증시상황 영상 16편 요약과 새 영상 요약 자동화",
@@ -2935,20 +2941,6 @@
       "area": "2파일 · paymorevent/ 2",
       "files": 2,
       "url": "https://github.com/uio412-source/my-website/pull/979"
-    },
-    {
-      "number": 978,
-      "title": "계산기 진입: 상세 라우트에서도 AI 계산으로(라우터 처리)",
-      "agent": "Calc-entry3",
-      "branch": "ai/calc-entry3",
-      "state": "MERGED",
-      "mergedAt": "2026-12-13T01:27:32Z",
-      "mergedAtKST": "2026-12-13 10:27",
-      "createdAt": "2026-12-13T01:27:29Z",
-      "createdAtKST": "2026-12-13 10:27",
-      "area": "1파일 · paymorevent/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/978"
     }
   ],
   "queue": {
