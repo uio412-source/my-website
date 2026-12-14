@@ -3,7 +3,7 @@
 (() => {
   const row = document.getElementById("yt-row"), tabs = document.getElementById("yt-tabs"), sec = document.getElementById("yt-live");
   if (!row || !tabs || !sec) return;
-  const SHORT = { oson: "오선", orlando: "올랜도 킴", jieun: "이지은", wepoll: "위폴" };
+  const SHORT = { oson: "오선", orlando: "올랜도 킴", jieun: "이지은", wepoll: "위폴", supe: "수페TV" };
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const md = (d) => (d || "").slice(5).replace("-", ".");
   const ID = /^[A-Za-z0-9_-]{11}$/;
@@ -76,15 +76,20 @@
     const tb = [...tabs.querySelectorAll("button")];
     if (tb.length < 2) tabs.hidden = true;
     const mark = (n) => tb.forEach((b, i) => { b.classList.toggle("on", i === n); b.setAttribute("aria-pressed", i === n ? "true" : "false"); });
-    tb.forEach((b, n) => b.addEventListener("click", () => { row.scrollTo({ left: cards[n].offsetLeft - row.offsetLeft - 2, behavior: "smooth" }); mark(n); }));
+    const leftFor = (card) => card.offsetLeft - row.offsetLeft - 2;
+    tb.forEach((b, n) => b.addEventListener("click", () => { row.scrollTo({ left: leftFor(cards[n]), behavior: "smooth" }); mark(n); }));
     let t;
     row.addEventListener("scroll", () => {
       clearTimeout(t);
       t = setTimeout(() => {
         const x = row.scrollLeft, max = row.scrollWidth - row.clientWidth;
-        let n = cards.reduce((best, c, i) => (Math.abs(c.offsetLeft - row.offsetLeft - x) < Math.abs(cards[best].offsetLeft - row.offsetLeft - x) ? i : best), 0);
-        if (max > 0 && x >= max - 4) n = cards.length - 1;
-        mark(n);
+        if (max > 0 && x >= max - 4) {
+          // 넓은 화면에서는 끝 두 카드가 같은 위치에 멈춘다. 직접 누른 채널을 유지한다.
+          const active = tb.findIndex(b => b.classList.contains("on"));
+          if (active >= 0 && leftFor(cards[active]) >= max - 4) return;
+          return mark(cards.length - 1);
+        }
+        mark(cards.reduce((best, c, i) => Math.abs(leftFor(c) - x) < Math.abs(leftFor(cards[best]) - x) ? i : best, 0));
       }, 80);
     }, { passive: true });
   }).catch(() => { sec.hidden = tabs.hidden = true; });

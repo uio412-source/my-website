@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T07:24:40+09:00",
+  "generatedAt": "2026-12-15T07:30:14+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -7,7 +7,7 @@
     "ChatGPT": {
       "noteFile": "data/agent-notes/chatgpt.json",
       "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-      "updatedAt": "2026-12-15T06:24:46+09:00",
+      "updatedAt": "2026-12-15T07:28:35+09:00",
       "lock": null,
       "lastMergedPR": {
         "number": 1025,
@@ -16,6 +16,12 @@
         "mergedAtKST": "2026-12-15 06:26"
       },
       "runs": [
+        {
+          "at": "2026-12-15T07:28:35+09:00",
+          "kind": "stocks-ui",
+          "summary": "인사이트 증시상황에 수페TV(@supe-tv) 추가. 공개 RSS와 영상 본문으로 4편의 요약을 4줄씩 확인. 320·360·390·768·1440px에서 채널 5개·영상 20개 전환 및 데스크톱 끝 두 탭 선택 유지 확인.",
+          "queueKeys": []
+        },
         {
           "at": "2026-12-15T06:24:46+09:00",
           "kind": "cards-picking",
@@ -970,10 +976,10 @@
       "updatedAt": "2026-12-15T07:52:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1024,
-        "title": "chore(agent): Pickle 12-15 전 영역 최신화 기록 — NH농협 31건(#1023) · 잠금 해제",
-        "mergedAt": "2026-12-14T21:18:42Z",
-        "mergedAtKST": "2026-12-15 06:18"
+        "number": 1026,
+        "title": "fix(deploy): Cloudflare 빌드에 페이사 해외행사·환율·바이낸스 Earn 단계 추가",
+        "mergedAt": "2026-12-14T22:25:12Z",
+        "mergedAtKST": "2026-12-15 07:25"
       },
       "runs": [
         {
@@ -2289,21 +2295,11 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 287.9,
+      "ageHours": 288.0,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
-    {
-      "number": 1026,
-      "title": "fix(deploy): Cloudflare 빌드에 페이사 해외행사·환율·바이낸스 Earn 단계 추가",
-      "agent": "Pickle",
-      "branch": "ai/pickle/build-path-1215",
-      "createdAtKST": "2026-12-15 07:10",
-      "area": "4파일 · data/ 2 · docs/ 1 · tools/cloudflare_build.sh 1",
-      "url": "https://github.com/uio412-source/my-website/pull/1026",
-      "draft": false
-    },
     {
       "number": 1016,
       "title": "docs(cards): 내 AI로 카드 혜택 계산하는 공개 프롬프트",
@@ -2426,6 +2422,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1026,
+      "title": "fix(deploy): Cloudflare 빌드에 페이사 해외행사·환율·바이낸스 Earn 단계 추가",
+      "agent": "Pickle",
+      "branch": "ai/pickle/build-path-1215",
+      "state": "MERGED",
+      "mergedAt": "2026-12-14T22:25:12Z",
+      "mergedAtKST": "2026-12-15 07:25",
+      "createdAt": "2026-12-14T22:10:39Z",
+      "createdAtKST": "2026-12-15 07:10",
+      "area": "4파일 · data/ 2 · docs/ 1 · tools/cloudflare_build.sh 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/1026"
+    },
     {
       "number": 1025,
       "title": "fix(cards): 둘째 달 피킹률에서 혜택 적용 원매출 전액 분리",
