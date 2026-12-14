@@ -291,7 +291,7 @@ function CardsView({cards, events, onOpenCashback}: {cards: Card[]; events: Offe
     })}</div> : <Empty title="조건에 맞는 카드가 없어요. 조건을 줄여 보세요." action={{label: '전체 카드 보기', onClick: reset}}/>}
     {filtered.length > more && <button type="button" className="mc-more" onClick={() => setMore(n => n + PAGE)}>더 보기 ({(filtered.length - more).toLocaleString('ko-KR')}개 남음)</button>}
     <CompareDock cards={cards} events={events}/>
-    <p className="mc-note">최대 피킹률 = 최소 실적 구간의 최대 혜택 ÷ 실적</p>
+    <p className="mc-note">둘째 달 피킹률 = 월 혜택 ÷ 총결제액 × 100. 실적에서 빠지는 혜택 결제는 실적 충족액에 더합니다.</p>
   </>;
 }
 

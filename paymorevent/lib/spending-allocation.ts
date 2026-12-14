@@ -29,10 +29,11 @@ function allocateOnce(plan:AllocationPlan,skip:Set<string>){
  for(const r of [...plan.rules].sort((a,b)=>b.ratePercent-a.ratePercent||a.id.localeCompare(b.id))){
   if(!r.ratePercent||skip.has(r.id))continue;
   const rate=r.ratePercent/100;const cap=Math.min(r.monthlyCap??Infinity,...r.groupIds.map(id=>caps.get(id)!));
-  // Excluded spend needs a finite ceiling; otherwise it stays inside the budget.
-  const outside=!!r.spendExcluded&&Number.isFinite(Math.min(cap/rate,r.maxSpend??Infinity));
+  // 한도가 없는 실적부 혜택도 실적 충족액과 분리한다. 비교용 결제액은 한 구간의 실적액.
+  const outside=!!r.spendExcluded;
+  const ceiling=Math.min(cap/rate,r.maxSpend??Infinity);
   if(!outside&&remaining<=0)continue;
-  const spend=Math.min(outside?Infinity:remaining,cap/rate,r.maxSpend??Infinity);const benefit=spend*rate;if(spend<=0)continue;
+  const spend=outside?(Number.isFinite(ceiling)?ceiling:plan.minimumSpend):Math.min(remaining,ceiling);const benefit=spend*rate;if(spend<=0)continue;
   if(outside)extraSpend+=spend;else remaining-=spend;
   for(const id of r.groupIds)caps.set(id,caps.get(id)!-benefit);
   allocations.push({id:r.id,label:r.label,spend,benefit,rate:r.ratePercent,cap:r.monthlyCap,outside});

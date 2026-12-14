@@ -8,8 +8,8 @@ import {issuerGroup} from './catalog-model';
 
 export const today = () => new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 10);
 
-export const won = (n: number) => n == null ? '' : n === 0 ? '없음' : n >= 10000
-  ? `${Number((n / 10000).toFixed(1)).toLocaleString('ko-KR')}만원` : `${n.toLocaleString('ko-KR')}원`;
+export const won = (n: number) => n == null ? '' : n === 0 ? '없음' : n >= 10000 && n % 1000 === 0
+  ? `${(n / 10000).toLocaleString('ko-KR')}만원` : `${Math.round(n).toLocaleString('ko-KR')}원`;
 export const spendLabel = (n: number | null | undefined) => n == null ? null : n === 0 ? '무실적' : `전월 ${won(n)}`;
 export const feeLabel = (n: number | null | undefined) => n == null ? null : n === 0 ? '연회비 없음' : `연회비 ${won(n)}~`;
 

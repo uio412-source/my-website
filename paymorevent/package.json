@@ -5,6 +5,7 @@
   "engines": { "node": ">=22.13.0" },
   "scripts": {
     "dev": "vite",
+    "prebuild": "node --test scripts/picking-parity.test.mjs",
     "build": "vite build && node scripts/publish-detail-pages.mjs",
     "preview": "vite preview",
     "theme": "node scripts/dark-theme.mjs"

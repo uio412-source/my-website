@@ -607,9 +607,21 @@ def benefit_rate(benefit: dict, monthly: bool = False) -> tuple[float | None, st
     return None, "", None
 
 
+def spend_tiers(benefits: list[dict], base_spend: int) -> list[int]:
+    """세 구간에서 자르지 않고 근거가 있는 개별·통합 한도 구간을 모두 쓴다."""
+    spends = {base_spend}
+    for b in benefits:
+        for t in (b.get("tiers") or []) + (b.get("sharedTiers") or []):
+            amount = t.get("spend")
+            if isinstance(amount, (int, float)) and base_spend <= amount <= 2_000_000:
+                spends.add(int(amount))
+    return sorted(spends)
+
+
 def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
     benefits = card.get("benefits") or []
     rules, skipped, shared_caps = [], [], {}
+    daily_limited, full_pool = {}, set()
     # Member-level cap/tiers, including per-booking amounts, cannot prove a shared pool.
     evidence = {}
     for b in benefits:
@@ -759,7 +771,22 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
                 rule["note"] += f" · 건당 {pay:,}원×월 {count}회로 계산"
             elif count:
                 rule["note"] += f" · 월 {count}회"
+        # 한 가맹점의 같은 요율·월 한도 안에 소액 일 한도와 일반 구간이 함께 있으면,
+        # 단독으로 배분 가능한 일반 구간으로만 계산한다. 소액 결제의 일 한도를 월 한도로 오인하지 않는다.
+        if shared and not rule.get("pickingExclude"):
+            key = (shared, label.split("(")[0].strip(), pct, benefit.get("valueType"), benefit_min)
+            if benefit.get("countScope") == "일" and benefit.get("perPaymentCap"):
+                daily_limited[rule["id"]] = key
+            elif (not benefit.get("countLimit") and not benefit.get("perPaymentCap")
+                  and 0 < (benefit.get("minPayment") or 0) <= spend and cap == shared_caps[shared]
+                  and (max_spend is None or max_spend >= spend)):
+                full_pool.add(key)
         rules.append((rule, shared))
+    if full_pool and daily_limited:
+        for rule, _ in rules:
+            if daily_limited.get(rule["id"]) in full_pool:
+                skipped.append(f"{rule['label']}(월 한도 공유, 일 한도 없는 동일 요율 구간으로 배분)")
+        rules = [(rule, group) for rule, group in rules if daily_limited.get(rule["id"]) not in full_pool]
     if not rules:
         return None
     # 통합 한도 그룹: 같은 이름을 쓰는 규칙을 한 그룹으로 묶고 한도는 그 중 가장 작은 값
@@ -1159,12 +1186,7 @@ def build(dry_run: bool = False, report: dict | None = None) -> int:
             made += 1
             examples.append((cid, db_card.get("name") or card.get("name"), round(top["value"], 2), 0, len(rates)))
             continue
-        spends = {base_spend}
-        for b in card.get("benefits") or []:
-            for t in (b.get("tiers") or []) + (b.get("sharedTiers") or []):
-                if isinstance(t.get("spend"), (int, float)) and 0 < t["spend"] <= 2_000_000:
-                    spends.add(int(t["spend"]))
-        tiers = sorted(s for s in spends if s >= base_spend)[:3] or [base_spend]
+        tiers = spend_tiers(card.get("benefits") or [], base_spend)
         plans = []
         for spend in tiers:
             plan = build_plan(card, db_card, spend)

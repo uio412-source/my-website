@@ -32,10 +32,10 @@ const CHECK_PATTERNS:Record<string,RegExp>={
  '등록금':/등록금|학교\s*납입금|학부모\s*(?:부담|분담)금|수업료/,
  '임대료':/임대료|월세/,
  '무이자할부':/무이자\s*할부/,
- '할인받은 이용금액':/(?:할인|적립|혜택)[^,，。;\n]{0,25}(?:받은|적용(?:된|받은)?|제공된)\s*(?:전체\s*)?(?:이용|매출|결제|금액|건|전표)/,
+ '할인받은 이용금액':/(?:할인|적립|혜택|캐시백)[^,，。;\n]{0,25}(?:받은|적용(?:된|받은)?|제공된)\s*(?:전체\s*)?(?:이용|원?매출|결제|금액|건|전표)|(?:할인|캐시백)\s*원매출/,
 };
 export type PaymentCheck={spend:PaymentEligibility['spend'];benefit:PaymentEligibility['benefit']|'na';spendEvidence?:string;benefitEvidence?:string};
-const snippet=(texts:string[],re:RegExp)=>{for(const t of texts){const m=re.exec(t);if(m){const a=Math.max(0,m.index-40),b=Math.min(t.length,m.index+m[0].length+40);return (a?'…':'')+t.slice(a,b).replace(/\s+/g,' ').trim()+(b<t.length?'…':'');}}return undefined;};
+const snippet=(texts:string[]=[],re:RegExp)=>{for(const t of texts){const m=re.exec(t);if(m){const a=Math.max(0,m.index-40),b=Math.min(t.length,m.index+m[0].length+40);return (a?'…':'')+t.slice(a,b).replace(/\s+/g,' ').trim()+(b<t.length?'…':'');}}return undefined;};
 /** 저장된 판정(상품권·관리비·국세·지방세)은 그대로 쓰고, 나머지는 원문 제외 목록에서 찾습니다.
  * 제외 목록 전체를 확인한 카드(full_exclusion_list)만 '목록에 없음 = 인정'으로 봅니다. */
 export function paymentCheck(c:Card,key:string):PaymentCheck{
@@ -46,7 +46,9 @@ export function paymentCheck(c:Card,key:string):PaymentCheck{
  const freeNote=free?SPEND_FREE_NOTE:undefined;
  if(!re){const saved=paymentEligibility(c,key),e=paymentVerdict(c,key),lines=(saved.evidence??'').split('\n'),pr=patterns[key]??/$^/;return {spend:e.spend,benefit:e.benefit,spendEvidence:e.spend==='excluded'?snippet(lines.slice(0,1),pr)??snippet(c.spendExclusions,pr):e.spend==='allowed'?freeNote:undefined,benefitEvidence:e.benefit==='excluded'?snippet(lines.slice(-1),pr)??snippet(c.benefitExclusions,pr):undefined};}
  const complete=Object.values(c.paymentEligibility??{}).some(e=>e.basis==='full_exclusion_list');
- const spendEvidence=snippet(c.spendExclusions,re),benefitEvidence=spendOnly?undefined:snippet(c.benefitExclusions,re);
+ // 원매출 제외는 상세 정리본에도 있다. ‘실적 포함’ 예외와 단순 할인금액 표제는 제외 근거가 아니다.
+ const exclusions=spendOnly?[...(c.spendExclusions??[]),...(c.terms?.spendExclusions??[])].filter(t=>!/(?:실적.{0,6}(?:인정|포함)|이용건은 포함|적립 매출은 포함)/.test(t)):c.spendExclusions;
+ const spendEvidence=snippet(exclusions,re),benefitEvidence=spendOnly?undefined:snippet(c.benefitExclusions,re);
  const spend=spendOnly && c.benefitSpendExcluded !== undefined ? (c.benefitSpendExcluded ? 'excluded' : 'allowed')
   : spendEvidence ? 'excluded' : complete || free ? 'allowed' : 'unknown';
  return {spend,benefit:spendOnly?'na':benefitEvidence?'excluded':complete?'allowed':'unknown',spendEvidence:spendEvidence??(spend==='allowed'?freeNote:undefined),benefitEvidence};

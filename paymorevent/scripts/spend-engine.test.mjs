@@ -73,12 +73,13 @@ test('한도가 미상인 규칙은 무제한으로 합산하지 않는다', () 
   const profile = engine.cardProfile(stated);
   assert.equal(profile.rules.length, 1);
   assert.equal(profile.rules[0].cap, null, "'한도 없음'이 확인된 규칙만 무제한으로 둔다");
-  assert.equal(Math.round(engine.cardMonthlyBenefit(profile, 200000, mix({online: 100})).benefit), 10000);
+  assert.equal(engine.cardMonthlyBenefit(profile, 200000, mix({online: 100})).benefit, 0, '전액을 실적용으로 남김');
+  assert.equal(Math.round(engine.cardMonthlyBenefit(profile, 400000, mix({online: 100})).benefit), 10000, '무한도라도 별도 매출 20만원에만 적용');
 });
 
 test('실적 구간 한도는 그 구간에서만 — 단건 결제는 가장 낮은 구간을 가정한다(A9)', () => {
   const tiered = card({
-    id: 'tiered', minimumSpend: 400000,
+    id: 'tiered', minimumSpend: 400000, benefitSpendExcluded: false, // 이 검사는 실적 포함 카드의 구간 한도만 확인
     spendingPlans: [
       plan(400000, [rule('커피 50%', 50, 5000)]),
       plan(1000000, [rule('커피 50%', 50, 15000)]),
@@ -157,6 +158,16 @@ test('통합 한도 그룹에만 한도가 있는 규칙도 계산한다 — 그
   // 교통·생활 고루 → 1만원 + 5천원
   const both = engine.cardMonthlyBenefit(profile, 1000000, mix({transit: 50, online: 25, mart: 25}));
   assert.equal(Math.round(both.benefit), 15000);
+});
+
+test('둘째 달 월 지출: 실적용 금액과 제외 원매출을 분리하고 명시된 예외만 포함한다', () => {
+  const c = card({id:'second', minimumSpend:400000, spendingPlans:[plan(400000,[rule('온라인 5%',5,20000)])]});
+  const monthly = (data, budget) => engine.cardMonthlyBenefit(engine.cardProfile(data),budget,mix({online:100})).benefit;
+  assert.equal(monthly(c,400000),0);
+  assert.equal(monthly(c,500000),5000);
+  assert.equal(monthly(c,800000),20000);
+  assert.equal(monthly({...c,benefitSpendExcluded:false},400000),20000);
+  assert.equal(monthly({...c,benefitSpendExcluded:false,spendingPlans:[plan(400000,[rule('온라인 5%',5,20000,{spendExcluded:true})])]},400000),0);
 });
 
 test('카드 전체 전월실적을 못 채우면 혜택 0', () => {

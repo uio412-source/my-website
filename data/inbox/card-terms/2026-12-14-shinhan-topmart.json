@@ -1,0 +1,320 @@
+{
+  "type": "card-terms",
+  "issuer": "신한카드",
+  "collectedAt": "2026-12-14",
+  "collector": "ChatGPT",
+  "cards": [
+    {
+      "cardId": "shinhan-202103120002",
+      "queueKey": "shinhan-202103120002",
+      "name": "탑마트 보너스포인트 Plus 신한카드",
+      "cardType": "credit",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200926_2207.html",
+      "termsUrl": null,
+      "docDate": "2021-05-11",
+      "annualFee": [
+        {
+          "brand": "Local",
+          "amount": 30000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 33000
+        }
+      ],
+      "brands": [
+        "Local",
+        "Mastercard"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": "수목돌풍은 등록월 다음 달 말까지 전월 조건 면제 · 교통은 같은 기간 하위 구간 적용(실적 달성 시 해당 구간)",
+      "spendExclusions": [
+        "현금서비스·카드론",
+        "연회비·수수료·이자",
+        "기프트카드·선불카드 구매 및 충전",
+        "상품권·선불전자지급수단 구매 및 충전",
+        "거래 취소금액"
+      ],
+      "benefitExclusions": [
+        "현금서비스·카드론",
+        "연회비·수수료·이자",
+        "기프트카드·선불카드 구매 및 충전",
+        "상품권·선불전자지급수단 구매 및 충전",
+        "거래 취소금액",
+        "포인트 사용액",
+        "지방세·수도요금·국세·4대보험·아파트관리비·도시가스·전기요금",
+        "할인서비스 적용 거래 전액",
+        "무이자할부(부분 무이자 포함)"
+      ],
+      "benefits": [
+        {
+          "label": "탑마트 적립",
+          "place": "서원유통 탑마트 매장",
+          "value": "2.0%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "탑보너스포인트, 전월 조건·한도 없음"
+          ]
+        },
+        {
+          "label": "수목돌풍 추가 적립",
+          "place": "탑마트 매장(수·목요일)",
+          "value": "+0.5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "수·목 매장 결제 시 기본 2%와 합계 2.5% · 한도 없음"
+          ]
+        },
+        {
+          "label": "탑마트 외 적립",
+          "place": "탑마트를 제외한 국내외 가맹점",
+          "value": "0.5%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "전월 조건·한도 없음, 할인받은 거래는 적립 제외"
+          ]
+        },
+        {
+          "label": "대중교통 할인",
+          "place": "택시(오프라인)·버스·지하철",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 3000,
+          "capScope": "월",
+          "limits": "전월 30만원 이상 50만원 미만",
+          "conditions": [
+            "고속·공항버스, 호출앱 온라인 결제 제외",
+            "버스는 후불교통 터치 결제"
+          ]
+        },
+        {
+          "label": "대중교통 할인",
+          "place": "택시(오프라인)·버스·지하철",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "전월 50만원 이상",
+          "conditions": [
+            "고속·공항버스, 호출앱 온라인 결제 제외",
+            "버스는 후불교통 터치 결제"
+          ]
+        },
+        {
+          "label": "연간 캐시백",
+          "place": "연간 일시불·할부 150만원 이상",
+          "value": "10,000원",
+          "valueType": "캐시백",
+          "minimumSpend": null,
+          "cap": 10000,
+          "capScope": "연",
+          "limits": "연 1회, 다음 해 1월 마지막 영업일 지급"
+        }
+      ]
+    },
+    {
+      "cardId": "shinhan-202103120001",
+      "queueKey": "shinhan-202103120001",
+      "name": "탑마트 보너스포인트 신한카드",
+      "cardType": "credit",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1200912_2207.html",
+      "termsUrl": null,
+      "docDate": "2021-05-11",
+      "annualFee": [
+        {
+          "brand": "Local",
+          "amount": 15000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 18000
+        }
+      ],
+      "brands": [
+        "Local",
+        "Mastercard"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": "수목돌풍은 등록월 다음 달 말까지 전월 조건 면제 · 교통은 같은 기간 하위 구간 적용(실적 달성 시 해당 구간)",
+      "spendExclusions": [
+        "현금서비스·카드론",
+        "연회비·수수료·이자",
+        "기프트카드·선불카드 구매 및 충전",
+        "상품권·선불전자지급수단 구매 및 충전",
+        "거래 취소금액"
+      ],
+      "benefitExclusions": [
+        "현금서비스·카드론",
+        "연회비·수수료·이자",
+        "기프트카드·선불카드 구매 및 충전",
+        "상품권·선불전자지급수단 구매 및 충전",
+        "거래 취소금액",
+        "포인트 사용액",
+        "지방세·수도요금·국세·4대보험·아파트관리비·도시가스·전기요금",
+        "할인서비스 적용 거래 전액",
+        "무이자할부(부분 무이자 포함)"
+      ],
+      "benefits": [
+        {
+          "label": "탑마트 적립",
+          "place": "서원유통 탑마트 매장",
+          "value": "1.5%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "탑보너스포인트, 전월 조건·한도 없음"
+          ]
+        },
+        {
+          "label": "수목돌풍 추가 적립",
+          "place": "탑마트 매장(수·목요일)",
+          "value": "+0.5%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "수·목 매장 결제 시 기본 1.5%와 합계 2.0% · 한도 없음"
+          ]
+        },
+        {
+          "label": "탑마트 외 적립",
+          "place": "탑마트를 제외한 국내외 가맹점",
+          "value": "0.5%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "전월 조건·한도 없음, 할인받은 거래는 적립 제외"
+          ]
+        },
+        {
+          "label": "대중교통 할인",
+          "place": "택시(오프라인)·버스·지하철",
+          "value": "3%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 3000,
+          "capScope": "월",
+          "limits": "전월 30만원 이상 50만원 미만",
+          "conditions": [
+            "고속·공항버스, 호출앱 온라인 결제 제외",
+            "버스는 후불교통 터치 결제"
+          ]
+        },
+        {
+          "label": "대중교통 할인",
+          "place": "택시(오프라인)·버스·지하철",
+          "value": "5%",
+          "valueType": "할인",
+          "minimumSpend": 500000,
+          "cap": 5000,
+          "capScope": "월",
+          "limits": "전월 50만원 이상",
+          "conditions": [
+            "고속·공항버스, 호출앱 온라인 결제 제외",
+            "버스는 후불교통 터치 결제"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "shinhan-202103120003",
+      "queueKey": "shinhan-202103120003",
+      "name": "탑마트 보너스포인트 신한카드 체크",
+      "cardType": "debit",
+      "url": "https://www.shinhancard.com/pconts/html/card/apply/check/1200927_2206.html",
+      "termsUrl": null,
+      "docDate": "2021-05-26",
+      "annualFee": [
+        {
+          "brand": "Local",
+          "amount": 0
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Local",
+        "Mastercard"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월(승인일 기준 1일~말일) 국내·외 일시불·할부 합산 이용금액",
+      "grace": "수목돌풍은 등록월 다음 달 말까지 전월 조건 면제",
+      "spendExclusions": [
+        "현금서비스·카드론",
+        "연회비·수수료·이자",
+        "기프트카드·선불카드 구매 및 충전",
+        "상품권·선불전자지급수단 구매 및 충전",
+        "거래 취소금액"
+      ],
+      "benefitExclusions": [
+        "현금서비스·카드론",
+        "연회비·수수료·이자",
+        "기프트카드·선불카드 구매 및 충전",
+        "상품권·선불전자지급수단 구매 및 충전",
+        "거래 취소금액",
+        "포인트 사용액",
+        "지방세·수도요금·국세·4대보험·아파트관리비·도시가스·전기요금",
+        "할인서비스 적용 거래 전액",
+        "무이자할부(부분 무이자 포함)"
+      ],
+      "benefits": [
+        {
+          "label": "탑마트 적립",
+          "place": "서원유통 탑마트 매장",
+          "value": "1.0%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "탑보너스포인트, 전월 조건·한도 없음"
+          ]
+        },
+        {
+          "label": "수목돌풍 추가 적립",
+          "place": "탑마트 매장(수·목요일)",
+          "value": "+0.2%",
+          "valueType": "적립",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "수·목 매장 결제 시 기본 1%와 합계 1.2% · 한도 없음"
+          ]
+        },
+        {
+          "label": "탑마트 외 적립",
+          "place": "탑마트를 제외한 국내외 가맹점",
+          "value": "0.1%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "전월 조건·한도 없음, 할인받은 거래는 적립 제외"
+          ]
+        }
+      ]
+    }
+  ]
+}
