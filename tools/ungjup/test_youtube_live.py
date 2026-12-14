@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import youtube_live as y
 
-OSON, ORL, JIEUN = (copy.deepcopy(c) for c in y.CHANNELS)
+OSON, ORL, JIEUN, WEPOLL = copy.deepcopy(y.CHANNELS)
 
 FEED = """<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns="http://www.w3.org/2005/Atom">
@@ -32,7 +32,7 @@ REPO = {"updated": "2026-12-12 01:00 UTC", "channels": [
 
 d = y.build(REPO, None, {"oson": rows}, NOW)
 o = d["channels"][0]
-assert [c["key"] for c in d["channels"]] == ["oson", "orlando", "jieun"]
+assert [c["key"] for c in d["channels"]] == ["oson", "orlando", "jieun", "wepoll"]
 assert [i["date"] for i in o["items"]] == ["2026-12-12", "2026-12-11", "2026-12-11", "2026-12-10"], o["items"]
 assert o["updated"] == "2026-12-13 01:00 UTC"
 # RSS가 없거나 실패한 채널은 기존 목록·updated·찾아 둔 채널 id 그대로, 빈 채널은 빈 채로
@@ -62,4 +62,49 @@ assert y.resolve_channel_id("없음") == ""
 # 저장 형식이 JSON으로 다시 읽힘
 import json
 assert json.loads(y.dump(d)) == d
+# 같은 날 올린 영상도 ID로 구분. 날짜·제목은 RSS, 검증된 요약은 같은 ID에서만 보존.
+brief = ["반도체주가 반등했습니다.", "유가가 하락했습니다.", "국채 금리는 상승했습니다."]
+old = dict(rows[0], title="옛 제목", summary=brief, summarySource="captions")
+other = dict(rows[1], date=old["date"])
+merged = y.merge([rows[0], other], [old])
+assert merged[0].get("summary") == brief and merged[0]["title"] == rows[0]["title"], merged
+assert merged[0]["summarySource"] == "captions" and "summary" not in merged[1]
+# 제작자가 쓴 핵심요약/타임라인만 선별. 후원 링크나 날짜, 제목을 되풀이하지 않음.
+def with_description(desc):
+    media = '<media:group xmlns:media="http://search.yahoo.com/mrss/"><media:description>' + desc + '</media:description></media:group>'
+    return y.parse_feed(FEED.replace(b'</entry>', media.encode() + b'</entry>', 1), JIEUN)[0]
+
+points = ['메모리 수요 회복과 공급 부족', '미국 장기 국채 금리의 하락', '반도체 기업의 자사주 매입 확대']
+creator = with_description('#광고\n[핵심요약]\n• 구독 이벤트 https://example.org/\n• ' + '\n• '.join(points))
+assert creator.get('summary') == points and creator['summarySource'] == 'description', creator
+chapters = with_description('00:00 인트로\n01:23 금리 인상과 연준의 메시지\n04:09 AI 투자와 Nscale 변수\n23:41 로봇주의 핵심은 수주\n32:49 아웃트로')
+assert chapters.get('summary') == ['금리 인상과 연준의 메시지', 'AI 투자와 Nscale 변수', '로봇주의 핵심은 수주']
+assert chapters['summarySource'] == 'chapters'
+assert 'summary' not in with_description('#미국주식\n구독권 : https://example.org\n00:00 26년 12월 11일 (금) 증시 요약')
+assert y.merge([chapters], [old])[0]['summary'] == brief
+# 새 영상은 자막에서 핵심 문장을 뽑고, 빈 자막·실패는 이전 날짜의 요약을 가져오지 않음.
+from youtube_brief import caption_brief
+script = '안녕하세요. 구독과 좋아요 부탁드립니다. 미국 증시는 상승 마감했습니다. 나스닥은 1.3% 올랐습니다. 나스닥은 1.3% 올랐습니다. 연준은 추가 금리 인상을 예고했습니다. 유가는 공급 우려 완화로 하락했습니다. 감사합니다.'
+selected = caption_brief(script, '미국 증시 오늘의 요약 · 나스닥과 금리')
+assert len(set(selected)) == len(selected) == 3, selected
+assert any('1.3%' in line for line in selected) and all('구독' not in line for line in selected), selected
+assert not caption_brief('안녕하세요. 감사합니다.', '나스닥이 상승했습니다.')
+# 자막 조회는 요약이 없는 영상만 대상. 실패해도 다른 영상은 채우고 재실행 때 다시 시도한다.
+import youtube_brief as b
+attempts = []
+def fetch_text(vid):
+    attempts.append(vid)
+    if vid == 'AAAAAAAAAA2':
+        raise TimeoutError()
+    return script
+
+unavailable = dict(rows[0], id='AAAAAAAAAA2')
+pending = dict(rows[0], id='AAAAAAAAAA3')
+channel = {'items': [old, unavailable, pending, dict(creator, id='AAAAAAAAAA4')]}
+b.fill_missing({'channels': [channel]}, fetch_text)
+assert attempts == ['AAAAAAAAAA2', 'AAAAAAAAAA3'] and 'summary' not in unavailable
+assert pending['summarySource'] == 'captions' and old['summary'] == brief
+b.fill_missing({'channels': [channel]}, fetch_text)
+assert attempts == ['AAAAAAAAAA2', 'AAAAAAAAAA3', 'AAAAAAAAAA2']
+assert y.merge([old], [dict(old, summary=points, summarySource='reviewed')])[0]['summary'] == points
 print("youtube_live 테스트 통과")

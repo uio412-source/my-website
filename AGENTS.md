@@ -155,7 +155,7 @@ tools/ungjup/build.py 데이터 생성기 (Yahoo Finance → data/ungjup/*.json)
 tools/ungjup/extras.py 종목 검색 목록(symbols.json)·종목별 뉴스(news.json) 생성
 tools/ungjup/dividends.py 종목별 최근 12개월 주당 배당금(dividends.json) 생성
 tools/ungjup/covered.py   커버드콜 vs 본주 종가·분배금(covered.json) 생성
-tools/ungjup/youtube_live.py 인사이트 '증시상황' 유튜브 3채널 영상 4개씩(유튜브 RSS → youtube_live.json, 배포 때)
+tools/ungjup/youtube_live.py 인사이트 '증시상황' 유튜브 4채널 영상 4개씩(RSS·공개 자막 → youtube_live.json, 요약 추출은 youtube_brief.py)
 data/watchlist.json   기본 관심종목 목록 (종목명과 티커)
 data/dividend_extra.json (선택) 배당 데이터를 꼭 계산할 추가 티커 목록 ["SCHD", "005930.KS"]
 data/dividend-profiles.json 배당 프로필(User1·2·3) 기본 보유 내역(증권사 화면 평가금액·손익·수량)
@@ -225,7 +225,7 @@ assets/img/           이미지
 
 ## 줍줍 지표
 - 데이터는 배포 워크플로가 하루 두 번(한국시간 06:40, 16:40) `tools/ungjup/build.py`로 갱신합니다.
-- **인사이트 '증시상황' 유튜브**(`insights.html`, `data/ungjup/youtube_live.json`): 인사이트 제목 바로 아래 '증시상황' 칸에 채널 카드 3장을 가로로 넘겨 봅니다 — ①오선의 미국 증시(제목에 '오늘의 요약'이 든 영상, 날짜는 제목 끝 날짜) ②올랜도 킴 미국주식(@orlandocampus, 새 영상) ③이지은의 이지스탁(@easyunstock, '핵심 이슈 요약' 재생목록). 셋 다 쇼츠는 빼고 **채널마다 최신 4개**, 게시일은 한국 날짜. 배포 때 `tools/ungjup/youtube_live.py`가 유튜브 RSS(키 없음, 채널 id 또는 재생목록 id)를 읽고, 채널 id가 비어 있으면 핸들 페이지에서 찾아 파일에 적어 둡니다. `deploy.yml`의 `0 1 * * 1-6`(월~토 한국시간 10:00) 일정과 그 밖의 모든 배포 때 돕니다(커밋하지 않음 — main은 PR로만 바뀌어 워크플로가 직접 push하지 않음). 채널마다 저장소 파일·지금 공개된 파일·RSS를 영상 id로 합쳐 날짜순 4개만 쓰고, **RSS를 못 받거나 맞는 영상이 없으면 그 채널은 기존 목록을 그대로 두며 빈 목록으로 덮지 않습니다**(채널 `updated`도 RSS를 읽었을 때만 바뀜). 영상이 하나도 없는 채널 카드는 화면에서 숨깁니다. 채널을 더하거나 바꿀 땐 `CHANNELS`(화면 순서와 같음)만 고치면 됩니다. 규칙 확인: `python3 tools/ungjup/test_youtube_live.py`. 손으로 고칠 땐 같은 형식(`id`·`date`·`title`)으로 채널마다 4개. 인사이트 화면 머리에는 설명 문장을 두지 않습니다(제목 '인사이트' → '증시상황' → '커버드콜 vs 본주' → 참고자료 순).
+- **인사이트 '증시상황' 유튜브**(`insights.html`, `data/ungjup/youtube_live.json`): 인사이트 제목 바로 아래 '증시상황' 칸에 채널 카드 4장을 가로로 넘겨 봅니다 — ①오선의 미국 증시(제목에 '오늘의 요약'이 든 영상, 날짜는 제목 끝 날짜) ②올랜도 킴 미국주식(@orlandocampus, 새 영상) ③이지은의 이지스탁(@easyunstock, '핵심 이슈 요약' 재생목록) ④위폴(@wepoll_original). 모두 쇼츠는 빼고 **채널마다 최신 4개**, 게시일은 한국 날짜. 배포 때 `tools/ungjup/youtube_live.py`가 유튜브 RSS(키 없음, 채널 id 또는 재생목록 id)를 읽고, 채널 id가 비어 있으면 핸들 페이지에서 찾아 파일에 적어 둡니다. `deploy.yml`의 `0 1 * * 1-6`(월~토 한국시간 10:00) 일정과 그 밖의 모든 배포 때 돕니다(커밋하지 않음 — main은 PR로만 바뀌어 워크플로가 직접 push하지 않음). 채널마다 저장소 파일·지금 공개된 파일·RSS를 영상 id로 합쳐 날짜순 4개만 쓰고, **RSS를 못 받거나 맞는 영상이 없으면 그 채널은 기존 목록을 그대로 두며 빈 목록으로 덮지 않습니다**(채널 `updated`도 RSS를 읽었을 때만 바뀜). 영상이 하나도 없는 채널 카드는 화면에서 숨깁니다. 채널을 더하거나 바꿀 땐 `CHANNELS`(화면 순서와 같음)만 고치면 됩니다. 규칙 확인: `python3 tools/ungjup/test_youtube_live.py`. 날짜 아래 요약은 영상 ID로 연결합니다. 검토한 요약은 `summary`(3~4줄 배열)와 `summarySource: reviewed`를 함께 저장합니다. 요약이 없는 영상은 RSS 요점·챕터 또는 공개 자막에서 추리고, 원문이 부족하면 다음 수집 때 다시 확인합니다. 인사이트 화면 머리에는 설명 문장을 두지 않습니다(제목 '인사이트' → '증시상황' → '커버드콜 vs 본주' → 참고자료 순).
 - 마켓뷰 지수 카드 바로 아래에 `index.json`의 `updated`를 한국 시간으로 '오늘 오전 6:41 갱신'(오늘이 아니면 '12월 11일 오후 4:41 갱신')처럼 보여 줍니다(`ungjup.js`의 `renderUpdated`). 하루 반(36시간) 넘게 지났으면 '최신 데이터가 아닐 수 있어요'를 붙입니다.
 - 자산 추가·변경은 `build.py`의 `ASSETS` 목록만 고치면 페이지에 자동으로 나타납니다.
 - **줍줍LV(v2)** = 지금의 하락 스트레스가 "전체 자산(지수+관심종목) 과거 모든 날 중 몇 번째인가"를 1~1000으로 나타낸 값입니다.

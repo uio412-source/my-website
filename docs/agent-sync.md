@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-14 06:10 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-14 19:30 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,16 @@ _자동 생성 2026-12-14 06:10 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1015](https://github.com/uio412-source/my-website/pull/1015) | Quote-50b | 명언 50px 정확히 | 2026-12-14 13:03 | 2파일 · assets/ 1 · 루트 1 | 머지 |
+| [#1014](https://github.com/uio412-source/my-website/pull/1014) | Quote-50 | 명언 50px·박스/차트 추가 확보 | 2026-12-14 13:01 | 2파일 · assets/ 1 · 루트 1 | 머지 |
+| [#1013](https://github.com/uio412-source/my-website/pull/1013) | Quote-60 | 명언 60px·종목박스 +8 | 2026-12-14 12:58 | 2파일 · assets/ 1 · 루트 1 | 머지 |
+| [#1012](https://github.com/uio412-source/my-website/pull/1012) | Quote-75b | 명언 75px 정확히 | 2026-12-14 11:54 | 2파일 · assets/ 1 · 루트 1 | 머지 |
+| [#1011](https://github.com/uio412-source/my-website/pull/1011) | Quote-75 | 명언 75px·종목박스 +6 | 2026-12-14 11:50 | 2파일 · assets/ 1 · 루트 1 | 머지 |
+| [#1010](https://github.com/uio412-source/my-website/pull/1010) | Quote-half | 명언 칸 절반 높이 | 2026-12-14 11:44 | 2파일 · assets/ 1 · 루트 1 | 머지 |
+| [#1009](https://github.com/uio412-source/my-website/pull/1009) | Quote-static | 명언 즉시 교체 | 2026-12-14 11:41 | 2파일 · assets/ 1 · 루트 1 | 머지 |
+| [#1008](https://github.com/uio412-source/my-website/pull/1008) | Quote-fix | Stocks 명언 모바일 복구·2배 확대 | 2026-12-14 11:36 | 2파일 · assets/ 1 · 루트 1 | 머지 |
+| [#1007](https://github.com/uio412-source/my-website/pull/1007) | Quote-big | Stocks 명언 칸 2배·차트 축소 | 2026-12-14 11:28 | 2파일 · assets/ 1 · 루트 1 | 머지 |
+| [#1006](https://github.com/uio412-source/my-website/pull/1006) | Pickle | chore(agent): Pickle 12-14 전 영역 최신화 기록 | 2026-12-14 06:11 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1005](https://github.com/uio412-source/my-website/pull/1005) | Pickle | data(hotels): 12-14 최신화 — IHG 2027 1분기 2X 포인트 신규, 현대 NOL 발급… | 2026-12-14 06:07 | 4파일 · data/ 1 · data/inbox/hotel-events 1 · hot… | 머지 |
 | [#1004](https://github.com/uio412-source/my-website/pull/1004) | Pickle | fix(cards): 카드 13일차 야간 검수 — 롯데 상품설명서 PDF·MG 16장·국민행복 A/B/C | 2026-12-14 03:17 | 9파일 · data/ 3 · data/inbox/card-terms 3 · docs/… | 머지 |
 | [#1003](https://github.com/uio412-source/my-website/pull/1003) | Verify-ci | 배포마다 규칙 감사·검산 | 2026-12-13 16:32 | 1파일 · .github/ 1 | 머지 |
@@ -52,16 +62,6 @@ _자동 생성 2026-12-14 06:10 KST · `python tools/data/agent_sync.py` · 기�
 | [#993](https://github.com/uio412-source/my-website/pull/993) | Conservative | 계산 엔진 보수화(과대계산 방지) | 2026-12-13 15:11 | 1파일 · paymorevent/ 1 | 머지 |
 | [#992](https://github.com/uio412-source/my-website/pull/992) | Engine2 | 계산 엔진 보정(한도·전용업종 가드) | 2026-12-13 15:06 | 1파일 · paymorevent/ 1 | 머지 |
 | [#991](https://github.com/uio412-source/my-website/pull/991) | En2 | AI 계산 개편: 엔진·다이제스트·조합 모드 | 2026-12-13 15:03 | 6파일 · paymorevent/ 5 · tools/ai 1 | 머지 |
-| [#990](https://github.com/uio412-source/my-website/pull/990) | En | AI 계산 개편: 엔진·다이제스트·조합 모드 | 2026-12-13 15:02 | 6파일 · paymorevent/ 5 · tools/ai 1 | 닫힘 |
-| [#989](https://github.com/uio412-source/my-website/pull/989) | En | AI 계산: 영문 프롬프트·출력 고정·조합 모드·UI | 2026-12-13 14:54 | 2파일 · paymorevent/ 2 | 머지 |
-| [#988](https://github.com/uio412-source/my-website/pull/988) | Monthly | AI 계산: 월별 분할 규칙 | 2026-12-13 14:48 | 1파일 · paymorevent/ 1 | 머지 |
-| [#987](https://github.com/uio412-source/my-website/pull/987) | Rules | AI 계산 규칙 보강(중복·한도·제외) | 2026-12-13 14:47 | 1파일 · paymorevent/ 1 | 머지 |
-| [#986](https://github.com/uio412-source/my-website/pull/986) | Strict | AI 프롬프트 초간단(16줄) | 2026-12-13 14:46 | 1파일 · paymorevent/ 1 | 머지 |
-| [#985](https://github.com/uio412-source/my-website/pull/985) | Terse | AI 답변 최소화: 표 하나 + 연환산 금지 + 별칭표 | 2026-12-13 14:35 | 8파일 · paymorevent/ 7 · tools/ai 1 | 머지 |
-| [#984](https://github.com/uio412-source/my-website/pull/984) | Simple3 | AI 계산 페이지 여백 정리 | 2026-12-13 13:52 | 1파일 · paymorevent/ 1 | 머지 |
-| [#983](https://github.com/uio412-source/my-website/pull/983) | Simple2 | AI 계산 페이지 여백 정리 | 2026-12-13 13:51 | 33파일 · paymorevent/ 32 · tools/ai 1 | 닫힘 |
-| [#982](https://github.com/uio412-source/my-website/pull/982) | Simple | AI 계산 페이지 단순화 | 2026-12-13 13:42 | 33파일 · paymorevent/ 32 · tools/ai 1 | 머지 |
-| [#981](https://github.com/uio412-source/my-website/pull/981) | Full-db | AI 계산: 전체 DB에서 상위 10장 + 발급사별 분할 | 2026-12-13 12:59 | 32파일 · paymorevent/ 31 · tools/ai 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 263시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 276시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -79,6 +79,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
+| [#1016](https://github.com/uio412-source/my-website/pull/1016) | ChatGPT | `ai/chatgpt/card-benefit-prompt` | 2026-12-14 13:45 | 5파일 · data/ 2 · docs/ 2 · 루트 1 | docs(cards): 내 AI로 카드 혜택 계산하는 공개 프롬프트 |
 | [#959](https://github.com/uio412-source/my-website/pull/959) | Wepoll-insight | `ai/wepoll-insight` | 2026-12-13 07:46 | 4파일 · assets/ 2 · data/ 1 · tools/ungju… | insights: 위폴 WePoll 채널 추가 |
 | [#924](https://github.com/uio412-source/my-website/pull/924) | ChatGPT | `ai/chatgpt/savings-tabs-limit-1212` | 2026-12-12 20:01 | 11파일 · savings/ 5 · data/ 2 · tools/sav… | Mr. Savings 상단 4탭 및 금리·한도순 추가 |
 | [#695](https://github.com/uio412-source/my-website/pull/695) | ChatGPT | `ai/chatgpt/fix-converter-maximum-…` | 2026-11-30 14:00 | 9파일 · data/inbox/card-terms 4 · paymore… | fix(cards): 자동 피킹률의 미검증 최대값 보류 및 천원 단위 수정 |
@@ -105,15 +106,10 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #1001 케이뱅크 BUSINESS 현대카드 큐레이션과 표지 추가 | 2026-12-13 16:24 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 38건 |
-| Pickle | `data/agent-notes/pickle.json` | #1005 data(hotels): 12-14 최신화 — IHG 202… | 2026-12-14 06:07 | 4건 |
+| Pickle | `data/agent-notes/pickle.json` | #1006 chore(agent): Pickle 12-14 전 영역 최… | 2026-12-14 06:11 | 4건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
-| Ai-advisor | **없음 — 만들어 주세요** | #968 Cards & Pay: AI 카드 분석 페이지 + 플로팅 메뉴 | 2026-12-13 09:45 | 0건 |
-| Calc-entry | **없음 — 만들어 주세요** | #976 계산기 진입 안정화: #calc 정규화 + 청크 실패 자동복구 | 2026-12-13 10:17 | 0건 |
 | Calc-entry2 | **없음 — 만들어 주세요** | #977 계산기 진입: 상세 페이지에서도 AI 계산으로 | 2026-12-13 10:21 | 0건 |
 | Calc-entry3 | **없음 — 만들어 주세요** | #978 계산기 진입: 상세 라우트에서도 AI 계산으로(라우터 처리) | 2026-12-13 10:27 | 0건 |
-| Calc-layout | **없음 — 만들어 주세요** | #974 계산기 레이아웃 수정: 입력 좌/결과 우 | 2026-12-13 10:00 | 0건 |
-| Cleanup | **없음 — 만들어 주세요** | #972 계산기 정리: 플로팅 아이콘·월 조합 제거 | 2026-12-13 09:52 | 0건 |
-| Compact-db | **없음 — 만들어 주세요** | #973 내 AI로 계산: 컴팩트 DB·카드 선택기·기존 계산기 대체 | 2026-12-13 09:59 | 0건 |
 | Conservative | **없음 — 만들어 주세요** | #993 계산 엔진 보수화(과대계산 방지) | 2026-12-13 15:11 | 0건 |
 | En | **없음 — 만들어 주세요** | #989 AI 계산: 영문 프롬프트·출력 고정·조합 모드·UI | 2026-12-13 14:54 | 0건 |
 | En2 | **없음 — 만들어 주세요** | #991 AI 계산 개편: 엔진·다이제스트·조합 모드 | 2026-12-13 15:03 | 0건 |
@@ -123,12 +119,18 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | Full-db | **없음 — 만들어 주세요** | #981 AI 계산: 전체 DB에서 상위 10장 + 발급사별 분할 | 2026-12-13 12:59 | 0건 |
 | Hide | **없음 — 만들어 주세요** | #995 계산기 운영 숨김 | 2026-12-13 16:01 | 0건 |
 | Layers | **없음 — 만들어 주세요** | #996 해외이벤트 레이어·리스트 보기 | 2026-12-13 16:08 | 0건 |
-| Leftovers | **없음 — 만들어 주세요** | #970 정리: 라운지 내카드 키(mrcards.mine) 우선, 큐… | 2026-12-13 09:46 | 0건 |
 | Monthly | **없음 — 만들어 주세요** | #988 AI 계산: 월별 분할 규칙 | 2026-12-13 14:48 | 0건 |
 | Nav-fix | **없음 — 만들어 주세요** | #979 계산기 메뉴 클릭 빈 화면 수정 | 2026-12-13 12:13 | 0건 |
-| Pay-brand | **없음 — 만들어 주세요** | #971 해외이벤트: 페이사·국제 브랜드사 추가 | 2026-12-13 09:50 | 0건 |
 | Pay-collect | **없음 — 만들어 주세요** | #980 페이사 해외결제 이벤트 실제 수집 | 2026-12-13 12:15 | 0건 |
-| Qa-fix | **없음 — 만들어 주세요** | #975 QA: 호텔·여행 핀 색 통일 | 2026-12-13 10:10 | 0건 |
+| Quote-50 | **없음 — 만들어 주세요** | #1014 명언 50px·박스/차트 추가 확보 | 2026-12-14 13:01 | 0건 |
+| Quote-50b | **없음 — 만들어 주세요** | #1015 명언 50px 정확히 | 2026-12-14 13:03 | 0건 |
+| Quote-60 | **없음 — 만들어 주세요** | #1013 명언 60px·종목박스 +8 | 2026-12-14 12:58 | 0건 |
+| Quote-75 | **없음 — 만들어 주세요** | #1011 명언 75px·종목박스 +6 | 2026-12-14 11:50 | 0건 |
+| Quote-75b | **없음 — 만들어 주세요** | #1012 명언 75px 정확히 | 2026-12-14 11:54 | 0건 |
+| Quote-big | **없음 — 만들어 주세요** | #1007 Stocks 명언 칸 2배·차트 축소 | 2026-12-14 11:28 | 0건 |
+| Quote-fix | **없음 — 만들어 주세요** | #1008 Stocks 명언 모바일 복구·2배 확대 | 2026-12-14 11:36 | 0건 |
+| Quote-half | **없음 — 만들어 주세요** | #1010 명언 칸 절반 높이 | 2026-12-14 11:44 | 0건 |
+| Quote-static | **없음 — 만들어 주세요** | #1009 명언 즉시 교체 | 2026-12-14 11:41 | 0건 |
 | Rules | **없음 — 만들어 주세요** | #987 AI 계산 규칙 보강(중복·한도·제외) | 2026-12-13 14:47 | 0건 |
 | Rules-fill | **없음 — 만들어 주세요** | #1002 실적 규칙 채움·검산 도구 | 2026-12-13 16:29 | 0건 |
 | Simple | **없음 — 만들어 주세요** | #982 AI 계산 페이지 단순화 | 2026-12-13 13:42 | 0건 |
@@ -137,8 +139,6 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | Std | **없음 — 만들어 주세요** | #994 계산 표준화 + 사진 입력 | 2026-12-13 15:31 | 0건 |
 | Strict | **없음 — 만들어 주세요** | #986 AI 프롬프트 초간단(16줄) | 2026-12-13 14:46 | 0건 |
 | Terse | **없음 — 만들어 주세요** | #985 AI 답변 최소화: 표 하나 + 연환산 금지 + 별칭표 | 2026-12-13 14:35 | 0건 |
-| Ticker-names | **없음 — 만들어 주세요** | #966 마켓뷰 표시명 한글화 + 자막 티커 조정 | 2026-12-13 08:51 | 0건 |
-| Travel-flow | **없음 — 만들어 주세요** | #967 여행 준비 6단계 플로우 (유리 UI) | 2026-12-13 08:55 | 0건 |
 | Travel0 | **없음 — 만들어 주세요** | #998 여행 0단계·환율·결제수단 카드 | 2026-12-13 16:16 | 0건 |
 | Verify-ci | **없음 — 만들어 주세요** | #1003 배포마다 규칙 감사·검산 | 2026-12-13 16:32 | 0건 |
 | Wepoll-insight | **없음 — 만들어 주세요** | - | - | 0건 |

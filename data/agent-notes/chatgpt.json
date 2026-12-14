@@ -1,9 +1,15 @@
 {
   "agent": "ChatGPT",
   "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-  "updatedAt": "2026-12-13T16:23:43+09:00",
+  "updatedAt": "2026-12-14T19:30:52+09:00",
   "lock": null,
   "runs": [
+    {
+      "at": "2026-12-14T19:30:52+09:00",
+      "kind": "stocks-ui",
+      "summary": "증시상황 4채널 16편(12/14 4편 포함) 영상별 3줄 요약, RSS·공개 자막 추출과 ID별 재사용. 320·360·390·768·1440px 날짜 전환 검증. 자막 IP 차단 시 기존 요약을 유지하고 누락분은 다음 배포 때 재시도.",
+      "queueKeys": []
+    },
     {
       "at": "2026-12-13T16:23:43+09:00",
       "kind": "cards-ui",
