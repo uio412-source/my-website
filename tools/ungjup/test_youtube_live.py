@@ -6,7 +6,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import youtube_live as y
 
-OSON, ORL, JIEUN, WEPOLL = copy.deepcopy(y.CHANNELS)
+by_key = {ch['key']: copy.deepcopy(ch) for ch in y.CHANNELS}
+OSON, ORL, JIEUN = (by_key[k] for k in ('oson', 'orlando', 'jieun'))
+assert 'supe' in by_key, '수페TV 채널 누락'
+SUPE = by_key['supe']
+assert (SUPE['name'], SUPE['handle'], SUPE['channel_id']) == ('수페TV', '@supe-tv', 'UCfnqgWlC5IvJEAPTmyjaixA')
 
 FEED = """<?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns="http://www.w3.org/2005/Atom">
@@ -22,6 +26,7 @@ assert [(r["id"], r["date"]) for r in rows] == [("AAAAAAAAAA1", "2026-12-12"), (
 # 올랜도: 제목 조건 없음, 쇼츠 제외
 rows2 = y.parse_feed(FEED, ORL)
 assert [r["id"] for r in rows2] == ["AAAAAAAAAA1", "CCCCCCCCCC3"], rows2
+assert y.parse_feed(FEED, SUPE) == rows2  # 일반 영상만, 쇼츠 제외
 
 REPO = {"updated": "2026-12-12 01:00 UTC", "channels": [
     {"key": "oson", "updated": "2026-12-12 01:00 UTC", "items": [
@@ -32,7 +37,10 @@ REPO = {"updated": "2026-12-12 01:00 UTC", "channels": [
 
 d = y.build(REPO, None, {"oson": rows}, NOW)
 o = d["channels"][0]
-assert [c["key"] for c in d["channels"]] == ["oson", "orlando", "jieun", "wepoll"]
+assert [c["key"] for c in d["channels"]] == ["oson", "orlando", "jieun", "wepoll", "supe"]
+supe = y.build(REPO, None, {'supe': rows2}, NOW)
+assert y.channel_of(supe, 'supe')['items'] == rows2
+assert y.channel_of(y.build(REPO, supe, {}, NOW), 'supe')['items'] == rows2
 assert [i["date"] for i in o["items"]] == ["2026-12-12", "2026-12-11", "2026-12-11", "2026-12-10"], o["items"]
 assert o["updated"] == "2026-12-13 01:00 UTC"
 # RSS가 없거나 실패한 채널은 기존 목록·updated·찾아 둔 채널 id 그대로, 빈 채널은 빈 채로

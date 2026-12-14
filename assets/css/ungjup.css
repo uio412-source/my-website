@@ -446,7 +446,7 @@ body.stocks-onepage .uj-legend { margin: 0; }
   .yt-head h1 { font-size: 1.25rem; }
 }
 
-/* 인사이트 '증시상황': 채널 카드(오선·올랜도 킴·이지은·위폴)를 가로로 넘겨 봄. 휴대폰은 다음 카드 끝이 보이게, 넓은 화면은 두 장 반 */
+/* 인사이트 '증시상황': 채널 카드를 가로로 넘겨 봄. 휴대폰은 다음 카드 끝이 보이게, 넓은 화면은 두 장 반 */
 .yt { margin: 0 0 22px; padding: 0; }
 .yt-tabs:not([hidden]) { display: flex; gap: 6px; flex-wrap: wrap; }
 .yt-tabs button { font: inherit; font-size: .76rem; font-weight: 700; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--surface-card, var(--color-bg)); color: var(--color-muted); cursor: pointer; }
@@ -478,7 +478,8 @@ body.stocks-onepage .uj-legend { margin: 0; }
 .yt-summary span { display: block; }
 .yt-summary:not(.expanded) span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .yt-more { font: inherit; font-size: .76rem; font-weight: 600; color: var(--color-primary); border: 0; padding: 4px 0; background: none; cursor: pointer; }
-@media (max-width: 350px) { .yt-head .yt-tabs { gap: 4px; } .yt-head .yt-tabs button { padding-inline: 6px; } }
+@media (max-width: 390px) { .yt-head .yt-tabs { gap: 4px; } .yt-head .yt-tabs button { padding-inline: 6px; } }
+@media (max-width: 350px) { .yt-head .yt-tabs { gap: 3px; } .yt-head .yt-tabs button { padding-inline: 3px; } }
 @media (max-width: 390px) { .yt-dates button { padding-inline: 7px; } .yt-summary p { font-size: .8rem; } }
 @media (min-width: 700px) { .yt-row { grid-auto-columns: 62%; gap: 14px; } }
 @media (min-width: 1000px) { .yt-row { grid-auto-columns: calc((100% - 28px) / 2.35); } }

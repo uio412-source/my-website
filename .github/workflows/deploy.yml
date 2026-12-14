@@ -61,7 +61,7 @@ jobs:
             !data/ungjup/lv_model.json
             !data/ungjup/youtube_live.json
           key: ungjup-data-${{ github.run_id }}
-      - name: 인사이트 '증시상황' 유튜브 4채널 최신 영상과 요약 (RSS·공개 자막)
+      - name: 인사이트 '증시상황' 유튜브 5채널 최신 영상과 요약 (RSS·공개 자막)
         # 못 받으면 저장소·공개본 목록을 그대로 둡니다(빈 목록을 쓰지 않음). 실패해도 배포는 계속합니다.
         continue-on-error: true
         timeout-minutes: 2

@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-15 07:24 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-15 07:30 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-15 07:24 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1026](https://github.com/uio412-source/my-website/pull/1026) | Pickle | fix(deploy): Cloudflare 빌드에 페이사 해외행사·환율·바이낸스 Earn 단계 추가 | 2026-12-15 07:25 | 4파일 · data/ 2 · docs/ 1 · tools/cloudflare_buil… | 머지 |
 | [#1025](https://github.com/uio412-source/my-website/pull/1025) | ChatGPT | fix(cards): 둘째 달 피킹률에서 혜택 적용 원매출 전액 분리 | 2026-12-15 06:26 | 73파일 · paymorevent/ 55 · data/inbox/card-terms … | 머지 |
 | [#1024](https://github.com/uio412-source/my-website/pull/1024) | Pickle | chore(agent): Pickle 12-15 전 영역 최신화 기록 — NH농협 31건(#1023) · … | 2026-12-15 06:18 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1023](https://github.com/uio412-source/my-website/pull/1023) | Pickle | data(card-events): NH농협카드 12월 이벤트 31건 — 목록 회복 후 전수 대조(신규 16… | 2026-12-15 06:17 | 2파일 · data/inbox/card-events 1 · paymorevent/ 1 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-15 07:24 KST · `python tools/data/agent_sync.py` · 기�
 | [#1003](https://github.com/uio412-source/my-website/pull/1003) | Verify-ci | 배포마다 규칙 감사·검산 | 2026-12-13 16:32 | 1파일 · .github/ 1 | 머지 |
 | [#1002](https://github.com/uio412-source/my-website/pull/1002) | Rules-fill | 실적 규칙 채움·검산 도구 | 2026-12-13 16:29 | 14파일 · paymorevent/ 11 · tools/ai 3 | 머지 |
 | [#1001](https://github.com/uio412-source/my-website/pull/1001) | ChatGPT | 케이뱅크 BUSINESS 현대카드 큐레이션과 표지 추가 | 2026-12-13 16:24 | 5파일 · data/ 2 · paymorevent/ 2 · docs/ 1 | 머지 |
-| [#1000](https://github.com/uio412-source/my-website/pull/1000) | Exclusions | 실적 제외 규칙·전수검사·내 혜택 안내 | 2026-12-13 16:21 | 20파일 · paymorevent/ 18 · tools/ai 2 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -79,7 +79,6 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#1026](https://github.com/uio412-source/my-website/pull/1026) | Pickle | `ai/pickle/build-path-1215` | 2026-12-15 07:10 | 4파일 · data/ 2 · docs/ 1 · tools/cloudfl… | fix(deploy): Cloudflare 빌드에 페이사 해외행사·환율·바이낸스 Earn… |
 | [#1016](https://github.com/uio412-source/my-website/pull/1016) | ChatGPT | `ai/chatgpt/card-benefit-prompt` | 2026-12-14 13:45 | 5파일 · data/ 2 · docs/ 2 · 루트 1 | docs(cards): 내 AI로 카드 혜택 계산하는 공개 프롬프트 |
 | [#959](https://github.com/uio412-source/my-website/pull/959) | Wepoll-insight | `ai/wepoll-insight` | 2026-12-13 07:46 | 4파일 · assets/ 2 · data/ 1 · tools/ungju… | insights: 위폴 WePoll 채널 추가 |
 | [#924](https://github.com/uio412-source/my-website/pull/924) | ChatGPT | `ai/chatgpt/savings-tabs-limit-1212` | 2026-12-12 20:01 | 11파일 · savings/ 5 · data/ 2 · tools/sav… | Mr. Savings 상단 4탭 및 금리·한도순 추가 |
@@ -107,7 +106,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #1025 fix(cards): 둘째 달 피킹률에서 혜택 적용 원매출 … | 2026-12-15 06:26 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 38건 |
-| Pickle | `data/agent-notes/pickle.json` | #1024 chore(agent): Pickle 12-15 전 영역 최… | 2026-12-15 06:18 | 4건 |
+| Pickle | `data/agent-notes/pickle.json` | #1026 fix(deploy): Cloudflare 빌드에 페이사 해… | 2026-12-15 07:25 | 4건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 | Conservative | **없음 — 만들어 주세요** | #993 계산 엔진 보수화(과대계산 방지) | 2026-12-13 15:11 | 0건 |
 | En | **없음 — 만들어 주세요** | #989 AI 계산: 영문 프롬프트·출력 고정·조합 모드·UI | 2026-12-13 14:54 | 0건 |
