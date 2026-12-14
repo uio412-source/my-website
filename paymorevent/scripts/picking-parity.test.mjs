@@ -41,6 +41,40 @@ test('모든 피킹률의 분모·구성액을 검산하고 공개 AI 데이터�
   }
 });
 
+test('전 카드: 실적 제외 구간의 분모는 인정 실적과 혜택 매출을 모두 충당한다', () => {
+  const exported = JSON.parse(readFileSync(new URL('../public/ai/cards.json', import.meta.url)));
+  const flags = new Map(exported.cards.map(c => [c.id,c.benefitSpendExcluded]));
+  for (const c of list) {
+    assert.equal(flags.get(c.id), c.benefitSpendExcluded !== false, c.id);
+    for (const {scenario:s} of pickingOptions(c)) {
+      const min = s.minimumEligibleSpend ?? 0;
+      if (!min || !s.monthlyBenefit) continue;
+      const plan = c.spendingPlans?.find(p=>s.label === p.label || s.label.startsWith(`${p.label} · 해외 결제 수수료 면제`));
+      const rate = c.rewardRates?.find(r=>r.label===s.label && r.minimumSpend===min);
+      const exception = s.spendExcluded === false || c.benefitSpendExcluded === false ||
+        plan?.rules.some(r=>r.spendExcluded === false) || rate?.spendExcluded === false;
+      if (!exception) assert.ok(s.monthlySpend > min, `${c.id}: ${s.label} 실적 재사용`);
+      if (s.benefitSpend > 0 && !exception) assert.ok(s.monthlySpend + .001 >= min + s.benefitSpend, c.id);
+    }
+  }
+  const snapshot = {verified:true,maximumVerified:true,calculation:'tier-cap',basis:'minimum-tier',label:'실적 제외',
+    minimumEligibleSpend:100000,benefitSpend:33334,monthlyBenefit:10000,totalSpend:110000,monthlySpend:110000,assumptions:[]};
+  const result = bestPicking({id:'regression',benefits:[],pickingScenarios:[snapshot]});
+  assert.equal(result.scenario.totalSpend, 133334, '할인액만 더한 기존 분모는 원매출 기준으로 보정');
+});
+
+test('비교·상세: 개이득 원매출 제외 판정과 약관상 포함 예외를 구분한다', async () => {
+  const {paymentCheck} = await createJiti(import.meta.url).import('../lib/card-themes.ts');
+  for (const c of detail.values()) {
+    const result = paymentCheck(c, '할인받은 이용금액');
+    if (c.benefitSpendExcluded != null) assert.equal(result.spend, c.benefitSpendExcluded ? 'excluded' : 'allowed', c.id);
+    if (c.id === 'post-660109442101' || c.id === 'post-660109442401') {
+      assert.equal(result.spend, 'excluded');
+      assert.match(result.spendEvidence, /원매출/);
+    }
+  }
+});
+
 test('개이득 둘째 달: 실적 10만원은 혜택에 다시 쓰지 않고 특화 원매출 전체를 더한다', () => {
   for (const id of ['post-660109442101', 'post-660109442401']) {
     const card = detail.get(id), best = bestPicking(card);

@@ -3,7 +3,7 @@
 > `python3 tools/data/picking_audit.py --md docs/picking-audit.md`가 만든 검사 결과입니다. 손으로 고치지 말고 다시 생성하세요.
 > 화면과 같은 순서(`catalog-snapshot.json` → `verified-card-rules.json.gz` → `terms-rules.json.gz` → `picking-review.json`)로 계산하고, `pickingOptions()`(lib/catalog-model.ts)를 그대로 옮겨 쓴 사본입니다.
 
-- 검사일 2026-12-15 06:15 · 카드 1,579장 · 요율 모델 있음 482장 · 피킹률 계산됨 1,425장 · 상품설명서 정리본 1,554장 · 요율 확인 대기(rewardCoveragePending) 66장
+- 검사일 2026-12-15 06:23 · 카드 1,579장 · 요율 모델 있음 482장 · 피킹률 계산됨 1,425장 · 상품설명서 정리본 1,556장 · 요율 확인 대기(rewardCoveragePending) 66장
 
 ## A1 수수료 면제를 요율에 더한 카드(가정과 원문 확인) — 6건
 
@@ -290,7 +290,7 @@
 
 없음.
 
-## B1 상품설명서 정리본은 있는데 피킹률이 비는 카드 — 139건
+## B1 상품설명서 정리본은 있는데 피킹률이 비는 카드 — 141건
 
 - BC 후불하이패스카드_SIM타입 (`bc-103132`) {"issuer": "BC 바로카드", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
 - BC 후불하이패스카드_카드형 (`bc-103183`) {"issuer": "BC 바로카드", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
@@ -341,9 +341,10 @@
 - LOCA PLATINUM 마일리지형 (`lotte-P13387-A13387`) {"issuer": "롯데카드", "termBenefits": 3, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
 - LOCA X LG전자 (`lotte-P13354-A13354`) {"issuer": "롯데카드", "termBenefits": 2, "minimumSpend": 700000, "rates": 0, "pending": true, "benefits": 1}
 - LOCA 나누기 카드 (`lotte-P14123-A14123`) {"issuer": "롯데카드", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
+- 더케이 손해보험 롯데카드 (`lotte-P11162-A11162`) {"issuer": "롯데카드", "termBenefits": 9, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
 - 디지로카 Golf (`lotte-P15608-A15608`) {"issuer": "롯데카드", "termBenefits": 3, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
-- 롯데 국민행복 체크카드 (`lotte-C10991-A10991`) {"issuer": "롯데카드", "termBenefits": 2, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
-- 롯데 국민행복카드 (`lotte-P10989-A10989`) {"issuer": "롯데카드", "termBenefits": 2, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
+- 롯데 국민행복 체크카드 (`lotte-C10991-A10991`) {"issuer": "롯데카드", "termBenefits": 10, "minimumSpend": 300000, "rates": 0, "pending": false, "benefits": 2}
+- 롯데 국민행복카드 (`lotte-P10989-A10989`) {"issuer": "롯데카드", "termBenefits": 13, "minimumSpend": 300000, "rates": 0, "pending": false, "benefits": 2}
 - 롯데 체크플러스 카드 (`lotte-C02860-A02860`) {"issuer": "롯데카드", "termBenefits": 12, "minimumSpend": 200000, "rates": 0, "pending": false, "benefits": 2}
 - 롯데 포인트플러스 체크카드 (`lotte-C00284-A00284`) {"issuer": "롯데카드", "termBenefits": 3, "minimumSpend": 0, "rates": 1, "pending": false, "benefits": 2}
 - 롯데 포인트플러스 체크카드 은련 (UPI) (`lotte-C00284-B10455`) {"issuer": "롯데카드", "termBenefits": 2, "minimumSpend": 0, "rates": 1, "pending": false, "benefits": 2}
@@ -351,10 +352,9 @@
 - 롯데포인트 플러스 카드 (`lotte-P00276-A00276`) {"issuer": "롯데카드", "termBenefits": 12, "minimumSpend": 0, "rates": 2, "pending": false, "benefits": 12}
 - 롯데포인트플러스 하이브리드카드 (`lotte-P00276-B02573`) {"issuer": "롯데카드", "termBenefits": 3, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
 - 쌍용자동차 AUTO 롯데카드 (`lotte-P02387-A02387`) {"issuer": "롯데카드", "termBenefits": 7, "minimumSpend": 0, "rates": 1, "pending": false, "benefits": 7}
-- 카버스엔로카 (`lotte-P14357-A14357`) {"issuer": "롯데카드", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": true, "benefits": 2}
-- … 외 79건 (--detail 로 전체 표)
+- … 외 81건 (--detail 로 전체 표)
 
-## B2 정리본 혜택 표가 카드 DB보다 자세한 카드 — 735건
+## B2 정리본 혜택 표가 카드 DB보다 자세한 카드 — 738건
 
 - BC 바로 On＆Off 카드 (`bc-102040`) {"cardBenefits": 2, "termBenefits": 5}
 - KaPick (`bc-103862`) {"cardBenefits": 2, "termBenefits": 6}
@@ -416,7 +416,7 @@
 - 가온 Biz카드 (`kb-09176`) {"cardBenefits": 2, "termBenefits": 4}
 - 가온 올포인트 체크카드 (`kb-01998`) {"cardBenefits": 2, "termBenefits": 7}
 - 가온 플래티늄바우처카드 (`kb-09200`) {"cardBenefits": 2, "termBenefits": 13}
-- … 외 675건 (--detail 로 전체 표)
+- … 외 678건 (--detail 로 전체 표)
 
 ## C1 혜택 줄이 추상 문구만 있는 카드(대상 업종·가맹점 없음) — 0건
 

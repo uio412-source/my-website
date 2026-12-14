@@ -220,6 +220,14 @@ class SecondMonthTest(unittest.TestCase):
             {"label": "기타 0.5%", "ratePercent": 0.5, "monthlyCap": 5_000})]})
         self.assertAlmostEqual(best["value"], 2.5)
 
+    def test_original_purchase_beats_discount_only_total(self):
+        s = dict(label='실적 제외', verified=True, maximumVerified=True, calculation='tier-cap', basis='minimum-tier',
+                 minimumEligibleSpend=100000, benefitSpend=33334, monthlyBenefit=10000, totalSpend=110000, monthlySpend=110000)
+        corrected, = picking_options({'pickingScenarios':[s]})
+        self.assertEqual(corrected['spend'], 133334)
+        kept, = picking_options({'pickingScenarios':[dict(s, totalSpend=160000, monthlySpend=160000)]})
+        self.assertEqual(kept['spend'], 160000)
+
     def test_explicit_total_kept(self):
         s = {"label": "통합", "verified": True, "maximumVerified": True, "calculation": "tier-cap", "basis": "minimum-tier",
              "minimumEligibleSpend": 300_000, "monthlySpend": 300_000, "monthlyBenefit": 15_000, "totalSpend": 500_000}

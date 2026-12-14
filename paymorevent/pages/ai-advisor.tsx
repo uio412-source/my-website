@@ -43,7 +43,7 @@ export function advisorPrompt(mode: AdvisorMode = '1'): string {
     '2) Exclude refunds and cancellations. If a card allows a benefit once per day, count only the first transaction per merchant per day.',
     '3) Apply a rate only when the merchant and conditions are eligible. pickingRate, pickingBasis and pickingScenarios are catalog comparisons, never rates for the input transactions.',
     '4) Apply caps exactly as stated (monthly / per-transaction / daily / combined) and truncate the excess.',
-    '5) Apply spend and benefit exclusions separately. For the next calendar month exclude the entire original amount of any rewarded purchase once (including partially capped cashback), not just the reward. Honor documented inclusion or discount-only exceptions. Do not credit rewards on the spend reserved to meet a threshold. Keep unconditional benefits when other thresholds fail.',
+    '5) Apply spend and benefit exclusions separately. For the next calendar month exclude the entire original amount of any rewarded purchase once (including partially capped cashback), not just the reward. Use only eligible turnover from the immediately preceding calendar month, never the current month. When no prior history is provided, do not assume a waiver. Honor documented inclusion or discount-only exceptions. Do not credit rewards on the spend reserved to meet a threshold. Keep unconditional benefits when other thresholds fail.',
     '6) If the input covers 2+ months, split by month, apply caps per month, then sum.',
     '7) benefit_rate = total benefit / total spend * 100. Round to 2 decimals.',
     '',

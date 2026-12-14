@@ -11,6 +11,7 @@ SITE = Path(__file__).resolve().parents[2] / "paymorevent"
 OUT = SITE / "public/ai"
 sys.path.insert(0, str(SITE.parent / "tools/data"))
 import picking_audit as picking
+from terms_to_rules import same_card
 
 
 # 할인액 차감과 할인받은 매출 전액 제외는 다른 조건이다. 할인율 표 안의
@@ -35,7 +36,7 @@ def norm(text: str) -> str:
     return re.sub(r"[^0-9a-z가-힣]", "", (text or "").lower())
 
 
-def compact(card):
+def compact(card, terms=None):
     result = {key: card.get(key) for key in (
         "id", "issuer", "name", "annualFeeMin", "annualFeeText",
         "minimumSpend", "type", "brands", "benefitKinds", "discountExcludedFromSpend",
@@ -53,7 +54,7 @@ def compact(card):
     for row in benefits:
         benefit = {k: row[k] for k in ("category", "title", "rate", "cap", "minimumSpend", "spendExcluded", "shared")
                    if row.get(k) is not None}
-        if card["id"] == "mg-104064" and "자동납부" in row.get("title", ""):
+        if card["id"] == "mg-104064" and ("자동납부" in row.get("title", "") or row.get("category") == "통신"):
             benefit["spendExcluded"] = True  # 라이프핏: 자동납부 매출만 제외
         if row.get("detail"):
             benefit["detail"] = row["detail"][:120]
@@ -61,6 +62,10 @@ def compact(card):
     # 실적·혜택 제외 규칙(엔진이 그대로 쓴다)
     spend = list(card.get("spendExclusions") or [])
     benefit_ex = list(card.get("benefitExclusions") or [])
+    # 상품 ID·이름·종류가 맞는 정리본만 보강한다. 긴 제외 목록의 끝에 있는 원매출 조건도 보존한다.
+    if terms and terms.get("cardId") == card.get("id") and same_card(terms, card):
+        spend = list(dict.fromkeys(spend + (terms.get("spendExclusions") or [])))
+        benefit_ex = list(dict.fromkeys(benefit_ex + (terms.get("benefitExclusions") or [])))
     # 문구만 있고 목록이 비어 있는 카드: 문맥을 보고 자동으로 채운다(전수검사 77장 대응).
     body = " ".join(
         f"{b.get('title', '')} {b.get('cap', '')} {b.get('detail', '')}".strip()
@@ -76,9 +81,9 @@ def compact(card):
         if found:
             benefit_ex = [f"{k} 제외" for k in found]
     if spend:
-        result["spendExclusions"] = spend[:12]
+        result["spendExclusions"] = spend
     if benefit_ex:
-        result["benefitExclusions"] = benefit_ex[:12]
+        result["benefitExclusions"] = benefit_ex
 
     # 목록의 최고 피킹률은 비교용이다. 결제내역 전체에 곱하는 요율이 아니다.
     top = picking.best(picking.picking_options(card))
@@ -96,7 +101,9 @@ def compact(card):
 
 def reviewed_cards():
     cards = picking.apply_verified_rules(picking.load("catalog-snapshot.json")["cards"])
-    return [compact(card) for card in cards]
+    source = SITE / "data/card-terms.json"
+    terms = {row["cardId"]: row for row in picking.load(source.name)["cards"]} if source.is_file() else {}
+    return [compact(card, terms.get(card["id"])) for card in cards]
 
 
 def main():

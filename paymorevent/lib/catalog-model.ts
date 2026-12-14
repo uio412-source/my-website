@@ -187,13 +187,13 @@ function pickingOptionsCore(c:Card){
   // matches the discount exactly. Never apply this assumption over an explicit
   // total or to an unverified scenario, and distinguish it from the actual bill.
   // 둘째 달 기준(Ahn 결정 2026-12-01 08:17): 혜택받은 결제는 전월실적에 안 들어가므로 실적과 따로 써야 합니다.
-  // 총액이 실적보다 크게 적혀 있으면(손 검수한 실제 총액) 그대로 씁니다.
-  if(value!==null&&s.calculation==='tier-cap'&&(s.spendExcluded??c.benefitSpendExcluded??true)&&(s.totalSpend==null||s.totalSpend<=(s.minimumEligibleSpend??0))&&s.monthlyBenefit&&s.minimumEligibleSpend){
+  // 검수 총액은 보존하되, 실적 + 확인된 원매출보다 적으면 할인액만 더한 분모를 바로잡습니다.
+  if(value!==null&&s.calculation==='tier-cap'&&(s.spendExcluded??c.benefitSpendExcluded??true)&&s.monthlyBenefit&&s.minimumEligibleSpend&&(s.totalSpend==null||s.totalSpend<=s.minimumEligibleSpend||s.totalSpend<s.minimumEligibleSpend+(s.benefitSpend??0))){
    // 할인 대상 금액은 원문의 최소 청구액(benefitSpend)이 있으면 그 값, 없으면 실적과 같은 금액으로 봅니다.
    // 렌탈·통신 같은 자동납부 정액도 같습니다(청구액 = 할인액 가정은 쓰지 않음, Ahn 결정 2026-12-01 08:38).
    const extra=s.benefitSpend??s.minimumEligibleSpend,total=s.minimumEligibleSpend+extra;
    const why=s.benefitSpend!=null?`원문 최소 청구액 기준으로 혜택받는 결제를 ${wonText(extra)}로 봤어요`:`혜택 대상 결제(자동납부 청구액 포함)를 실적과 같은 ${wonText(extra)}로 가정했어요`;
-   return {scenario:{...s,totalSpend:total,monthlySpend:total,assumptions:[`할인받은 결제는 전월실적에 안 들어갑니다(둘째 달 기준). ${why}. 실적 ${wonText(s.minimumEligibleSpend)}을 더한 총 결제는 ${wonText(total)}입니다.`,...s.assumptions]},value:s.monthlyBenefit/total*100};
+   return {scenario:{...s,benefitSpend:extra,totalSpend:total,monthlySpend:total,assumptions:[`할인받은 결제는 전월실적에 안 들어갑니다(둘째 달 기준). ${why}. 실적 ${wonText(s.minimumEligibleSpend)}을 더한 총 결제는 ${wonText(total)}입니다.`,...s.assumptions]},value:s.monthlyBenefit/total*100};
   }
   return {scenario:s,value};
  }).filter((x):x is {scenario:PickingScenario;value:number}=>x.value!==null);

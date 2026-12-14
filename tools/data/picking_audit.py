@@ -765,7 +765,7 @@ def _picking_options_core(card: dict):
                 total = minimum
             # 둘째 달 기준(Ahn 결정 2026-12-01 08:17): 혜택받은 결제는 전월실적 밖에서 따로 씀
             if (s.get("calculation") == "tier-cap" and spend_excluded(s, card) and benefit and minimum
-                    and (s.get("totalSpend") is None or s["totalSpend"] <= minimum)):
+                    and (total <= minimum or total < minimum + (s.get("benefitSpend") or 0))):
                 # 할인 대상 금액: 원문 최소 청구액(benefitSpend) 또는 실적과 같은 금액.
                 # 렌탈·통신 같은 자동납부 정액도 같음 (청구액 = 할인액 가정 폐지, Ahn 결정 2026-12-01 08:38)
                 extra = s.get("benefitSpend")
