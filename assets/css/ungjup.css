@@ -344,10 +344,10 @@ body.stocks-onepage .uj-panel { flex: 1 1 auto; min-height: 0; display: flex; fl
 body.stocks-onepage .uj-chart { flex: 1 1 auto; min-height: 140px; height: auto; }
 body.stocks-onepage .stocks-main { padding: 10px 0 16px; }
 /* 명언 칸: 사진 붙은 카드, 7초마다 정적 교체 (HJ 2026-12-13 "칸 2배, 그래프는 줄여") */
-body.stocks-onepage .qroll { margin: 0 0 6px; padding: 4px 40px 4px 10px; min-height: 50px; display: grid; }
-body.stocks-onepage .qroll-photo { width: 40px; height: 40px; }
-body.stocks-onepage .qroll blockquote { font-size: 1.02rem; line-height: 1.45; }
-body.stocks-onepage .qroll figcaption { margin-top: 3px; font-size: .78rem; }
+body.stocks-onepage .qroll { margin: 0 0 6px; padding: 3px 38px 3px 10px; min-height: 50px; display: grid; }
+body.stocks-onepage .qroll-photo { width: 36px; height: 36px; }
+body.stocks-onepage .qroll blockquote { font-size: .95rem; line-height: 1.35; }
+body.stocks-onepage .qroll figcaption { margin-top: 1px; font-size: .72rem; }
 /* 옛날방식: 겹침·페이드 없이 바로 바뀐다 (7초마다 한 장씩) */
 body.stocks-onepage .qroll-item { transition: none; opacity: 0; transform: none; visibility: hidden; }
 body.stocks-onepage .qroll-item.on { transition: none; opacity: 1; transform: none; visibility: visible; }
