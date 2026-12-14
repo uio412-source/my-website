@@ -4,6 +4,7 @@
 
 - 배포 주소: `https://uio412-source.github.io/my-website/`
 - 작업 규칙: [AGENTS.md](AGENTS.md) · 수집 데이터 양식: [docs/data-update.md](docs/data-update.md)
+- [내 AI로 카드 혜택 계산: 복사용 프롬프트](docs/mr-cards-ai-prompt.md)
 
 ## 사이트
 
