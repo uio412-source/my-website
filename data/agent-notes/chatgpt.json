@@ -1,9 +1,23 @@
 {
   "agent": "ChatGPT",
   "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-  "updatedAt": "2026-12-14T19:47:16+09:00",
+  "updatedAt": "2026-12-15T06:24:46+09:00",
   "lock": null,
   "runs": [
+    {
+      "at": "2026-12-15T06:24:46+09:00",
+      "kind": "cards-picking",
+      "summary": "둘째 달 기준: 혜택 적용 원매출 전액과 실적을 분리. 개이득 교통·비교통 10,000원/133,334원, 무한도·통합한도·실적 구간과 실제 내역 이월 점검. 1,579종 중 1,425종 산출, 154종 보류. 전체 표시·산식 검사이며 전 상품 약관 재확인은 아님.",
+      "queueKeys": [],
+      "picking": {
+        "checked": 1579,
+        "source": 10,
+        "compared": 1579,
+        "fixed": 119,
+        "pending": 154,
+        "note": "목록 표시 최고율 변경 119종(소수 두 자리 비교). 3,835개 선택지 대조. 실적·혜택제외 키워드 추가 검토는 data/audit-rules.json needsReview 참조."
+      }
+    },
     {
       "at": "2026-12-14T19:47:16+09:00",
       "kind": "stocks-ui",
