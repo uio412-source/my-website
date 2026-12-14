@@ -344,21 +344,21 @@ body.stocks-onepage .uj-panel { flex: 1 1 auto; min-height: 0; display: flex; fl
 body.stocks-onepage .uj-chart { flex: 1 1 auto; min-height: 140px; height: auto; }
 body.stocks-onepage .stocks-main { padding: 10px 0 16px; }
 /* 명언 칸: 사진 붙은 카드, 7초마다 정적 교체 (HJ 2026-12-13 "칸 2배, 그래프는 줄여") */
-body.stocks-onepage .qroll { margin: 0 0 8px; padding: 6px 44px 6px 14px; min-height: 75px; display: grid; }
-body.stocks-onepage .qroll-photo { width: 58px; height: 58px; }
+body.stocks-onepage .qroll { margin: 0 0 6px; padding: 5px 42px 5px 12px; min-height: 60px; display: grid; }
+body.stocks-onepage .qroll-photo { width: 46px; height: 46px; }
 body.stocks-onepage .qroll blockquote { font-size: 1.02rem; line-height: 1.45; }
 body.stocks-onepage .qroll figcaption { margin-top: 3px; font-size: .78rem; }
 /* 옛날방식: 겹침·페이드 없이 바로 바뀐다 (7초마다 한 장씩) */
 body.stocks-onepage .qroll-item { transition: none; opacity: 0; transform: none; visibility: hidden; }
 body.stocks-onepage .qroll-item.on { transition: none; opacity: 1; transform: none; visibility: visible; }
 @media (max-width: 720px) {
-  body.stocks-onepage .qroll { padding: 7px 32px 7px 12px; min-height: 80px; }
-  body.stocks-onepage .qroll-photo { width: 56px; height: 56px; }
+  body.stocks-onepage .qroll { padding: 5px 30px 5px 10px; min-height: 64px; }
+  body.stocks-onepage .qroll-photo { width: 44px; height: 44px; }
   body.stocks-onepage .qroll blockquote { font-size: .94rem; }
 }
 body.stocks-onepage .uj-carousel-wrap { margin-bottom: 8px; }
 body.stocks-onepage .uj-carousel { padding: 2px 2px 4px; gap: 8px; }
-body.stocks-onepage .uj-card { padding: 9px 9px; border-radius: 12px; min-width: 92px; flex: 1 0 auto; }
+body.stocks-onepage .uj-card { padding: 13px 9px; border-radius: 12px; min-width: 92px; flex: 1 0 auto; }
 body.stocks-onepage .uj-card .nm { font-size: .7rem; }
 body.stocks-onepage .uj-card .lv { font-size: .95rem; margin-top: 2px; }
 body.stocks-onepage .uj-card .bar,
@@ -433,7 +433,7 @@ body.stocks-onepage .uj-legend { margin: 0; }
   body.stocks-onepage .qroll-tby { font-size: .7rem; }
   body.stocks-onepage .uj-carousel-wrap { margin-bottom: 6px; }
   body.stocks-onepage .uj-carousel { padding: 2px 2px 4px; gap: 6px; }
-  body.stocks-onepage .uj-card { padding: 9px 9px; border-radius: 12px; min-width: 92px; flex: 1 0 auto; }
+  body.stocks-onepage .uj-card { padding: 13px 9px; border-radius: 12px; min-width: 92px; flex: 1 0 auto; }
   body.stocks-onepage .uj-card .nm { font-size: .7rem; }
   body.stocks-onepage .uj-card .lv { font-size: .95rem; margin-top: 2px; }
   body.stocks-onepage .uj-updated { display: none; }
