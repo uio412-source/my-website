@@ -343,10 +343,16 @@ body.stocks-onepage :is(.qroll, .uj-carousel-wrap, .uj-updated, .uj-controls, .u
 body.stocks-onepage .uj-panel { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
 body.stocks-onepage .uj-chart { flex: 1 1 auto; min-height: 140px; height: auto; }
 body.stocks-onepage .stocks-main { padding: 10px 0 16px; }
-body.stocks-onepage .qroll { margin: 0 0 8px; padding: 8px 46px 8px 14px; }
-body.stocks-onepage .qroll-photo { width: 38px; height: 38px; }
-body.stocks-onepage .qroll blockquote { font-size: .86rem; line-height: 1.4; }
-body.stocks-onepage .qroll figcaption { margin-top: 2px; font-size: .72rem; }
+/* 명언 칸: 사진 붙은 카드, 7초마다 정적 교체 (HJ 2026-12-13 "칸 2배, 그래프는 줄여") */
+body.stocks-onepage .qroll { margin: 0 0 10px; padding: 18px 48px 18px 20px; min-height: 172px; display: grid; }
+body.stocks-onepage .qroll-photo { width: 96px; height: 96px; }
+body.stocks-onepage .qroll blockquote { font-size: 1.28rem; line-height: 1.5; }
+body.stocks-onepage .qroll figcaption { margin-top: 6px; font-size: .84rem; }
+@media (max-width: 720px) {
+  body.stocks-onepage .qroll { padding: 14px 38px 14px 16px; min-height: 150px; }
+  body.stocks-onepage .qroll-photo { width: 76px; height: 76px; }
+  body.stocks-onepage .qroll blockquote { font-size: 1.06rem; }
+}
 body.stocks-onepage .uj-carousel-wrap { margin-bottom: 8px; }
 body.stocks-onepage .uj-carousel { padding: 2px 2px 4px; gap: 8px; }
 body.stocks-onepage .uj-card { padding: 6px 9px; border-radius: 12px; min-width: 92px; flex: 1 0 auto; }
@@ -419,7 +425,6 @@ body.stocks-onepage .uj-legend { margin: 0; }
 
 @media (max-width: 720px) {
   body.stocks-onepage .stocks-main { padding: 6px 0 0; }
-  body.stocks-onepage .qroll:not(.qroll-ticker) { display: none; }
   body.stocks-onepage .qroll.qroll-ticker { display: flex; height: 32px; min-height: 32px; margin-bottom: 6px; padding: 0 8px 0 12px; }
   body.stocks-onepage .qroll-titem { font-size: .74rem; }
   body.stocks-onepage .qroll-tby { font-size: .7rem; }
