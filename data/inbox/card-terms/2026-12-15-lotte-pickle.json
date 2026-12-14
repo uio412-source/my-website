@@ -1,0 +1,667 @@
+{
+ "type": "card-terms",
+ "issuer": "롯데카드",
+ "collectedAt": "2026-12-15",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "lotte-C10991-A10991",
+   "queueKey": "lotte-C10991-A10991",
+   "name": "롯데 국민행복 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=C10991-A10991",
+   "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/C10991-A10991.pdf",
+   "docDate": "2025-09-09",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "지난달 1일~말일 이용금액(이용일 기준, 본인·가족 합산). 할인받은 이용건·어린이집/유치원·정부지원금 이용건 제외",
+   "grace": "최초 신규회원은 사용등록월 포함 2개월 동안 전월 실적과 관계없이 월 1만 5천원 한도 적용(같은 기간 전월 이용금액 30만원 이상이면 해당 한도 적용)",
+   "spendExclusions": [
+    "롯데국민행복카드로 할인받은 이용건",
+    "어린이집·유치원 이용건(정부지원금·본인부담금 모두)",
+    "정부지원금(보육료·유아학비, 임신출산진료비 등)",
+    "롯데국민행복카드가 아닌 다른 롯데카드 매출",
+    "단기카드대출(현금서비스)·장기카드대출(카드론)",
+    "연회비, 이자, 각종 수수료",
+    "지방세, 고용보험, 산재보험"
+   ],
+   "benefitExclusions": [
+    "정부 지원금액(보육료·유아학비, 임신출산진료비 등)",
+    "가맹점 업종코드 미등록 가맹점",
+    "백화점·대형마트·호텔 내 일부 입점 매장",
+    "알뜰폰(MVNO) 자동이체(이동통신 할인 제외)",
+    "인터넷강의·방문교육 등 학원 업종 일부"
+   ],
+   "benefits": [
+    {
+     "label": "임신·출산 진료비",
+     "place": "건강보험 임신·출산 진료비 지정 의료기관",
+     "value": "100만원",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "건",
+     "conditions": [
+      "건강보험 가입자·피부양자 임신부, 임신 1회당(다태아 140만원)",
+      "국가바우처 지원금으로 카드 혜택(할인·적립)이 아님"
+     ]
+    },
+    {
+     "group": "쇼핑",
+     "label": "쇼핑 5%",
+     "place": "롯데마트(몰)·롯데홈쇼핑(아이몰)·G마켓·인터파크·옥션·베페몰·보리보리·아이맘·파스퇴르몰",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "건당 5천원 · 월 2회",
+     "conditions": [
+      "할인대상업종(비영리단체 제외)은 롯데카드 가맹점업종 등록 기준",
+      "캐시백은 매입 후 3~4영업일 뒤 연결 계좌 입금",
+      "통합할인/캐시백 한도는 지난달 이용금액의 5%(실적 30만원 이상일 때 생성)로 특화서비스에만 적용"
+     ],
+     "shared": "특화서비스 통합한도"
+    },
+    {
+     "group": "헬스",
+     "label": "병원·약국·산후조리원 5%",
+     "place": "병원·약국·산후조리원 업종",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 2500,
+     "capScope": "월",
+     "limits": "월 매출 5만원 내 · 월 2,500원 캐시백 한도",
+     "conditions": [
+      "정부 지원금액은 캐시백 제외",
+      "기타의료기관·비영리단체·동물병원 제외",
+      "통합할인/캐시백 한도는 지난달 이용금액의 5%(실적 30만원 이상일 때 생성)로 특화서비스에만 적용"
+     ],
+     "shared": "특화서비스 통합한도"
+    },
+    {
+     "group": "육아/교육",
+     "label": "보육료·유아학비",
+     "place": "어린이집·유치원",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "월 매출 5만원 내 · 월 5천원 캐시백 한도",
+     "conditions": [
+      "정부 지원금액은 캐시백 제외",
+      "어린이집·유치원 매출은 실적 산정에서도 제외",
+      "통합할인/캐시백 한도는 지난달 이용금액의 5%(실적 30만원 이상일 때 생성)로 특화서비스에만 적용"
+     ],
+     "shared": "특화서비스 통합한도"
+    },
+    {
+     "group": "육아/교육",
+     "label": "학원·학습지 10%",
+     "place": "학원·학습지(교육기자재) 업종",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "월 1회 · 월 매출 10만원 내 · 월 1만원 캐시백 한도",
+     "conditions": [
+      "인터넷강의·방문교육 등은 제외",
+      "통합할인/캐시백 한도는 지난달 이용금액의 5%(실적 30만원 이상일 때 생성)로 특화서비스에만 적용"
+     ],
+     "shared": "특화서비스 통합한도"
+    },
+    {
+     "group": "육아/교육",
+     "label": "유원지·놀이시설 10%",
+     "place": "유원지·놀이시설 업종",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": null,
+     "shared": "특화서비스 통합한도",
+     "conditions": [
+      "통합할인/캐시백 한도는 지난달 이용금액의 5%(실적 30만원 이상일 때 생성)로 특화서비스에만 적용",
+      "통합할인/캐시백 한도 = 지난달 이용금액의 5%(30만원 이상일 때 생성, 특화서비스에만 적용)"
+     ]
+    },
+    {
+     "group": "롯데그룹사 우대서비스",
+     "label": "롯데백화점 문화센터 10%",
+     "place": "롯데백화점 문화센터 정기강좌",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "본인 기준 1인 2강좌"
+    },
+    {
+     "group": "롯데그룹사 우대서비스",
+     "label": "롯데슈퍼 직영점 3%",
+     "place": "롯데슈퍼 직영점",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "5만원 이상 결제 시 · 월 1만원 할인 한도",
+     "conditions": [
+      "체크카드는 캐시백으로 입금"
+     ]
+    },
+    {
+     "group": "롯데그룹사 우대서비스",
+     "label": "세븐일레븐 육아용품 10%",
+     "place": "세븐일레븐 육아용품 카테고리",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": 30000,
+     "capScope": "월",
+     "limits": "월 3만원 할인 한도"
+    },
+    {
+     "group": "외식",
+     "label": "생어거스틴",
+     "place": "생어거스틴(백화점·대형마트·호텔 내 일부 입점 매장 제외)",
+     "value": "퍼보·쌀국수 1천원 상당 제공",
+     "valueType": "제공",
+     "minimumSpend": 30000,
+     "cap": null,
+     "capScope": "건",
+     "limits": "금·토요일, 3만원 이상 결제 시"
+    }
+   ]
+  },
+  {
+   "cardId": "lotte-P10989-A10989",
+   "queueKey": "lotte-P10989-A10989",
+   "name": "롯데 국민행복카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P10989-A10989",
+   "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P10989-A10989.pdf",
+   "docDate": "2025-09-09",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 0
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "지난달 1일~말일 이용금액(이용일 기준, 본인·가족 합산). 할인받은 이용건·어린이집/유치원·정부지원금 이용건 제외",
+   "grace": "최초 신규회원은 사용등록월 포함 2개월 동안 전월 실적과 관계없이 월 1만 5천원 한도 적용(같은 기간 전월 이용금액 30만원 이상이면 해당 한도 적용)",
+   "spendExclusions": [
+    "롯데국민행복카드로 할인받은 이용건",
+    "어린이집·유치원 이용건(정부지원금·본인부담금 모두)",
+    "정부지원금(보육료·유아학비, 임신출산진료비 등)",
+    "롯데국민행복카드가 아닌 다른 롯데카드 매출",
+    "단기카드대출(현금서비스)·장기카드대출(카드론)",
+    "연회비, 이자, 각종 수수료",
+    "지방세, 고용보험, 산재보험"
+   ],
+   "benefitExclusions": [
+    "정부 지원금액(보육료·유아학비, 임신출산진료비 등)",
+    "가맹점 업종코드 미등록 가맹점",
+    "백화점·대형마트·호텔 내 일부 입점 매장",
+    "알뜰폰(MVNO) 자동이체(이동통신 할인 제외)",
+    "인터넷강의·방문교육 등 학원 업종 일부",
+    "고속버스·시외버스·공항리무진(교통 할인 제외)"
+   ],
+   "benefits": [
+    {
+     "label": "임신·출산 진료비",
+     "place": "건강보험 임신·출산 진료비 지정 의료기관",
+     "value": "100만원",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "건",
+     "conditions": [
+      "건강보험 가입자·피부양자 임신부, 임신 1회당(다태아 140만원)",
+      "국가바우처 지원금으로 카드 혜택(할인·적립)이 아님"
+     ]
+    },
+    {
+     "group": "쇼핑",
+     "label": "쇼핑 5%",
+     "place": "롯데마트(몰)·롯데홈쇼핑(아이몰)·G마켓·인터파크·옥션·베페몰·보리보리·아이맘·파스퇴르몰",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "건당 5천원 · 월 2회",
+     "conditions": [
+      "할인대상업종(비영리단체 제외)은 롯데카드 가맹점업종 등록 기준",
+      "통합할인/캐시백 한도는 지난달 이용금액의 5%(실적 30만원 이상일 때 생성)로 특화서비스에만 적용"
+     ],
+     "shared": "특화서비스 통합한도"
+    },
+    {
+     "group": "키즈",
+     "label": "토이저러스·키자니아 30%",
+     "place": "토이저러스 7개점(잠실·중계·평촌·롯데몰수지·대구율하·수완·은평), 키자니아",
+     "value": "30%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": null,
+     "conditions": [
+      "나머지 토이저러스 점포는 롯데마트 할인서비스로 적용",
+      "통합할인/캐시백 한도는 지난달 이용금액의 5%(실적 30만원 이상일 때 생성)로 특화서비스에만 적용",
+      "통합할인/캐시백 한도 = 지난달 이용금액의 5%(30만원 이상일 때 생성, 특화서비스에만 적용)"
+     ],
+     "shared": "특화서비스 통합한도"
+    },
+    {
+     "group": "헬스",
+     "label": "병원·약국·산후조리원 5%",
+     "place": "병원·약국·산후조리원 업종",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "월 매출 10만원 내 · 월 5천원 할인 한도",
+     "conditions": [
+      "정부 지원금액은 청구할인 제외",
+      "기타의료기관·비영리단체·동물병원 제외",
+      "통합할인/캐시백 한도는 지난달 이용금액의 5%(실적 30만원 이상일 때 생성)로 특화서비스에만 적용"
+     ],
+     "shared": "특화서비스 통합한도"
+    },
+    {
+     "group": "육아/교육",
+     "label": "보육료·유아학비",
+     "place": "어린이집·유치원",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "limits": "월 매출 5만원 내 · 월 5천원 할인 한도",
+     "conditions": [
+      "정부 지원금액은 할인 제외",
+      "어린이집·유치원 매출은 실적 산정에서도 제외",
+      "통합할인/캐시백 한도는 지난달 이용금액의 5%(실적 30만원 이상일 때 생성)로 특화서비스에만 적용"
+     ],
+     "shared": "특화서비스 통합한도"
+    },
+    {
+     "group": "육아/교육",
+     "label": "학원·학습지 10%",
+     "place": "학원·학습지(교육기자재) 업종",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "월 1회 · 매출 10만원 초과 시 최대 1만원 할인",
+     "conditions": [
+      "인터넷강의·방문교육 등은 제외",
+      "통합할인/캐시백 한도는 지난달 이용금액의 5%(실적 30만원 이상일 때 생성)로 특화서비스에만 적용"
+     ],
+     "shared": "특화서비스 통합한도"
+    },
+    {
+     "group": "육아/교육",
+     "label": "유원지·놀이시설 10%",
+     "place": "유원지·놀이시설 업종",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": null,
+     "shared": "특화서비스 통합한도",
+     "conditions": [
+      "통합할인/캐시백 한도는 지난달 이용금액의 5%(실적 30만원 이상일 때 생성)로 특화서비스에만 적용",
+      "통합할인/캐시백 한도 = 지난달 이용금액의 5%(30만원 이상일 때 생성, 특화서비스에만 적용)"
+     ]
+    },
+    {
+     "group": "교통",
+     "label": "시내버스·지하철·택시 10%",
+     "place": "시내버스·지하철·택시",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": null,
+     "conditions": [
+      "후불교통카드 서비스 제공 지역만",
+      "고속버스·시외버스·공항리무진 제외",
+      "시내버스·지하철은 매입 후 다음 달 초 확정 금액에 대해 다음 달 한도 내 적용",
+      "통합할인/캐시백 한도는 지난달 이용금액의 5%(실적 30만원 이상일 때 생성)로 특화서비스에만 적용",
+      "통합할인/캐시백 한도 = 지난달 이용금액의 5%(30만원 이상일 때 생성, 특화서비스에만 적용)"
+     ],
+     "shared": "특화서비스 통합한도"
+    },
+    {
+     "group": "통신",
+     "label": "이동통신요금 2천원",
+     "place": "이동통신요금 자동이체",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": 2000,
+     "capScope": "월",
+     "limits": "월 1회 · 자동이체 시",
+     "conditions": [
+      "알뜰폰(MVNO) 자동이체 제외"
+     ]
+    },
+    {
+     "group": "롯데그룹사 우대서비스",
+     "label": "롯데백화점 문화센터 10%",
+     "place": "롯데백화점 문화센터 정기강좌",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "본인 기준 1인 2강좌"
+    },
+    {
+     "group": "롯데그룹사 우대서비스",
+     "label": "롯데슈퍼 직영점 3%",
+     "place": "롯데슈퍼 직영점",
+     "value": "3%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "5만원 이상 결제 시 · 월 1만원 할인 한도"
+    },
+    {
+     "group": "롯데그룹사 우대서비스",
+     "label": "세븐일레븐 육아용품 10%",
+     "place": "세븐일레븐 육아용품 카테고리",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": 30000,
+     "capScope": "월",
+     "limits": "월 3만원 할인 한도"
+    },
+    {
+     "group": "외식",
+     "label": "생어거스틴",
+     "place": "생어거스틴(백화점·대형마트·호텔 내 일부 입점 매장 제외)",
+     "value": "퍼보·쌀국수 1천원 상당 제공",
+     "valueType": "제공",
+     "minimumSpend": 30000,
+     "cap": null,
+     "capScope": "건",
+     "limits": "금·토요일, 3만원 이상 결제 시"
+    }
+   ]
+  },
+  {
+   "cardId": "lotte-P11162-A11162",
+   "queueKey": "lotte-P11162-A11162",
+   "name": "더케이 손해보험 롯데카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P11162-A11162",
+   "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P11162-A11162.pdf",
+   "docDate": "2021-09-30",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 10000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 0,
+   "spendBasis": "전월 1일~말일 더케이손해보험 롯데카드 일시불·할부 이용금액(본인·가족 합산). 단기카드대출·장기카드대출 제외",
+   "grace": "카드 사용등록월 포함 2개월간 이용실적과 관계없이 4천 포인트 적립",
+   "spendExclusions": [
+    "단기카드대출(현금서비스)·장기카드대출(카드론)",
+    "포인트연계할부서비스 신청금액",
+    "무이자할부",
+    "세금납부, 고용보험, 산재보험",
+    "연회비, 할부이자",
+    "오토캐시백·스마트캐시백·오토할부",
+    "포인트로 결제한 금액"
+   ],
+   "benefitExclusions": [
+    "포인트연계할부서비스 미이용 시 기본·추가 적립 없음",
+    "롯데아울렛(백화점 e-쿠폰 할인 대상 아님)",
+    "세일상품·식당·슈퍼·가전·임대매장 등 일부 매장"
+   ],
+   "benefits": [
+    {
+     "group": "보험",
+     "label": "더케이손해보험 보험료 청구할인",
+     "place": "더케이손해보험 보험료 자동이체(포인트연계할부 이용 시)",
+     "value": "1만~2만원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "tiers": [
+      {
+       "spend": 350000,
+       "cap": 10000
+      },
+      {
+       "spend": 500000,
+       "cap": 20000
+      }
+     ],
+     "cap": null,
+     "capScope": "연",
+     "limits": "연 1회 · 보험료 35만~50만원 1만원, 50만원 이상 2만원",
+     "conditions": [
+      "포인트연계할부서비스 이용 시에만 할인",
+      "10만원 포인트연계할부 이용액은 보험료 결제금액에서 제외 후 할인",
+      "본인·가족 통합 적용"
+     ]
+    },
+    {
+     "group": "보험",
+     "label": "추가적립(실적 연동)",
+     "place": "더케이손해보험 롯데카드 이용실적",
+     "value": "4천~6천 포인트",
+     "valueType": "적립",
+     "minimumSpend": 400000,
+     "tiers": [
+      {
+       "spend": 400000,
+       "cap": 4000
+      },
+      {
+       "spend": 600000,
+       "cap": 6000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "limits": "월 1회 · 매월 3영업일 적립",
+     "conditions": [
+      "포인트연계할부서비스 이용 시에만 적립",
+      "포인트는 보험료 상환에만 사용, 잔여분은 L.POINT로 1:1 전환",
+      "40만~60만원 4천P, 60만원 이상 6천P"
+     ]
+    },
+    {
+     "group": "적립",
+     "label": "일반가맹점 0.2%",
+     "place": "일반 가맹점",
+     "value": "0.2%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "포인트연계할부 서비스 이용 시에만 적립"
+    },
+    {
+     "group": "쇼핑",
+     "label": "롯데백화점 5% e-쿠폰",
+     "place": "롯데백화점",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "쿠폰 발행월 직전 6개월간 롯데백화점 30만원 이상 이용 시 매월 2매",
+     "conditions": [
+      "세일상품·식당·슈퍼·가전·임대매장·elLOTTE·롯데아울렛 제외",
+      "현금·임대매장 이용금액은 실적 미포함",
+      "무료주차권 동봉"
+     ]
+    },
+    {
+     "group": "쇼핑",
+     "label": "롯데ON 5% 쿠폰",
+     "place": "롯데ON",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "일부 상품 제외 · 다른 쿠폰과 중복 사용 불가"
+    },
+    {
+     "group": "쇼핑",
+     "label": "롯데면세점 5~10%",
+     "place": "롯데면세점(인터넷점 제외)",
+     "value": "5~10%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "지점별 정책에 따라 할인율 상이 · 세일 기간 중복 적용 불가"
+    },
+    {
+     "group": "여가·문화",
+     "label": "롯데월드 50%",
+     "place": "롯데월드 본인 종합이용권",
+     "value": "50%",
+     "valueType": "할인",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "월 1회 · 연 6회(놀이공원 통합)",
+     "conditions": [
+      "전월 이용금액 20만원 이상",
+      "최초 신규회원은 발급 후 3개월간 실적 무관"
+     ]
+    },
+    {
+     "group": "뷰티",
+     "label": "박준뷰티랩 20%",
+     "place": "박준뷰티랩",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "다른 혜택과 중복 사용 불가"
+    },
+    {
+     "group": "뷰티",
+     "label": "박승철헤어스투디오 15%",
+     "place": "박승철헤어스투디오(프리미엄 매장 제외)",
+     "value": "15%",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "일반 염색·펌에 한함"
+    }
+   ]
+  },
+  {
+   "cardId": "lotte-P10636-A10636",
+   "queueKey": "lotte-P10636-A10636",
+   "name": "현대해상하이카다이렉트 롯데카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P10636-A10636",
+   "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P10636-A10636.pdf",
+   "docDate": "2021-09-30",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 10000
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "지난달 청구서상 신용공여기간 내 현대해상하이카다이렉트 롯데카드 일시불·할부 이용금액(본인·가족 합산)",
+   "grace": "카드 사용등록월 포함 3개월간 실적 30만원 미만이어도 보험료 8천원 청구할인",
+   "spendExclusions": [
+    "보험료 청구할인받은 매출건",
+    "단기카드대출(현금서비스)·장기카드대출(카드론)"
+   ],
+   "benefitExclusions": [
+    "자동이체가 아닌 일반 결제·납부",
+    "자동이체일을 경과한 결제",
+    "보험료 청구금액을 넘는 할인 금액"
+   ],
+   "benefits": [
+    {
+     "group": "보험",
+     "label": "현대해상하이카다이렉트 보험료 청구할인",
+     "place": "현대해상하이카다이렉트 보험료 자동이체",
+     "value": "8천~1만2천원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 8000
+      },
+      {
+       "spend": 600000,
+       "cap": 12000
+      }
+     ],
+     "cap": null,
+     "capScope": "월",
+     "limits": "월 1회 · 30만원 이상 8천원, 60만원 이상 1만2천원",
+     "conditions": [
+      "현대해상하이카다이렉트 보험료 자동이체 시에만 적용",
+      "자동이체 2건 이상이면 최초 매입 건만 대상",
+      "청구할인 금액이 보험료보다 크면 보험료까지만 할인",
+      "본인·가족 합산"
+     ]
+    }
+   ]
+  }
+ ]
+}
