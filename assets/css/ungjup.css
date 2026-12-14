@@ -344,8 +344,8 @@ body.stocks-onepage .uj-panel { flex: 1 1 auto; min-height: 0; display: flex; fl
 body.stocks-onepage .uj-chart { flex: 1 1 auto; min-height: 140px; height: auto; }
 body.stocks-onepage .stocks-main { padding: 10px 0 16px; }
 /* 명언 칸: 사진 붙은 카드, 7초마다 정적 교체 (HJ 2026-12-13 "칸 2배, 그래프는 줄여") */
-body.stocks-onepage .qroll { margin: 0 0 8px; padding: 8px 44px 8px 14px; min-height: 75px; display: grid; }
-body.stocks-onepage .qroll-photo { width: 64px; height: 64px; }
+body.stocks-onepage .qroll { margin: 0 0 8px; padding: 6px 44px 6px 14px; min-height: 75px; display: grid; }
+body.stocks-onepage .qroll-photo { width: 58px; height: 58px; }
 body.stocks-onepage .qroll blockquote { font-size: 1.02rem; line-height: 1.45; }
 body.stocks-onepage .qroll figcaption { margin-top: 3px; font-size: .78rem; }
 /* 옛날방식: 겹침·페이드 없이 바로 바뀐다 (7초마다 한 장씩) */
