@@ -477,6 +477,11 @@ body.stocks-onepage .uj-legend { margin: 0; }
 .yt-dates { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 2px 0; }
 .yt-dates button { font: inherit; font-size: .72rem; font-weight: 600; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--color-border); background: var(--color-bg-alt); color: var(--color-muted); cursor: pointer; font-variant-numeric: tabular-nums; }
 .yt-dates button.on { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.yt-summary { margin: 10px 2px 0; padding: 9px 0 0; border-top: 1px solid var(--glass-line, var(--color-border)); }
+.yt-summary p { margin: 0; white-space: pre-line; font-size: .84rem; line-height: 1.55; letter-spacing: -.015em; color: var(--color-text); word-break: keep-all; overflow-wrap: anywhere; }
+.yt-summary:not(.expanded) p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.yt-more { font: inherit; font-size: .76rem; font-weight: 600; color: var(--color-primary); border: 0; padding: 4px 0; background: none; cursor: pointer; }
+@media (max-width: 390px) { .yt-dates button { padding-inline: 7px; } .yt-summary p { font-size: .8rem; } }
 @media (min-width: 700px) { .yt-row { grid-auto-columns: 62%; gap: 14px; } }
 @media (min-width: 1000px) { .yt-row { grid-auto-columns: calc((100% - 28px) / 2.35); } }
 @media (max-width: 420px) { .yt-tabs button { padding: 4px 9px; font-size: .72rem; } .yt-card { padding: 10px; } }

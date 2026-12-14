@@ -1,4 +1,4 @@
-"""인사이트 '증시상황' 유튜브 3채널(오선·올랜도 킴·이지은) 최신 영상 4개씩 자동 갱신 → data/ungjup/youtube_live.json
+"""인사이트 '증시상황' 유튜브 4채널 최신 영상 4개씩과 요약 자동 갱신 → data/ungjup/youtube_live.json
 
   python tools/ungjup/youtube_live.py            # 배포 때 실행(deploy.yml·cloudflare_build.sh). 결과는 배포본에만, 커밋 안 함
   python tools/ungjup/youtube_live.py --offline  # 네트워크 없이 저장소 파일만 정리(테스트용)
@@ -9,6 +9,8 @@
   · 오선의 미국 증시: 제목에 '오늘의 요약'이 든 영상. 날짜는 제목 끝 날짜, 없으면 게시일.
   · 올랜도 킴 미국주식: 채널 새 영상(쇼츠 제외).
   · 이지은의 이지스탁: '핵심 이슈 요약' 재생목록(쇼츠 제외).
+  · 위폴: 채널 새 영상(쇼츠 제외).
+  요약은 검토본·기존 자료와 RSS 요점/챕터를 합치고, 없는 영상만 자막에서 추립니다. 같은 영상 ID에만 재사용.
   게시일은 한국 날짜로 적습니다.
 - 언제: deploy.yml 일정 '0 1 * * 1-6'(월~토 한국시간 10:00)과 그 밖의 모든 배포 때.
 - 지키는 규칙(채널마다 따로)
@@ -22,6 +24,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+
+from youtube_brief import description_brief, fill_missing
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "data/ungjup/youtube_live.json"
@@ -88,7 +92,8 @@ def parse_feed(xml_bytes, ch):
         date = f"{m.group(1)}-{int(m.group(2)):02d}-{int(m.group(3)):02d}" if m else kst_date(pub)
         if not re.match(r"^\d{4}-\d{2}-\d{2}$", date):
             continue
-        rows.append({"id": vid, "date": date, "title": title})
+        desc = e.findtext('.//{http://search.yahoo.com/mrss/}description') or ''
+        rows.append({"id": vid, "date": date, "title": title, **description_brief(desc)})
     return rows
 
 
@@ -101,15 +106,17 @@ def valid_items(d):
 
 def merge(*lists, keep=KEEP):
     """앞 목록이 우선(같은 id면 앞의 제목·날짜). 날짜 최신순, 같은 날이면 먼저 나온 순."""
-    seen, out = set(), []
+    by_id = {}
+    quality = {"chapters": 1, "captions": 2, "description": 3, "reviewed": 4}
     for lst in lists:
         for i in lst:
-            if i["id"] in seen:
-                continue
-            seen.add(i["id"])
-            out.append({"id": i["id"], "date": i["date"], "title": i["title"]})
-    out.sort(key=lambda i: i["date"], reverse=True)  # 안정 정렬
-    return out[:keep]
+            row = by_id.setdefault(i["id"], {k: i[k] for k in ("id", "date", "title")})
+            source, lines = i.get("summarySource"), i.get("summary")
+            if (isinstance(source, str) and quality.get(source, 0) > quality.get(row.get("summarySource"), 0)
+                    and isinstance(lines, list) and 3 <= len(lines) <= 4
+                    and all(isinstance(s, str) and 0 < len(s.strip()) <= 90 for s in lines)):
+                row.update(summary=lines, summarySource=source)
+    return sorted(by_id.values(), key=lambda i: i["date"], reverse=True)[:keep]
 
 
 def channel_of(d, key):
@@ -196,6 +203,10 @@ def main(argv):
     if not data:
         print("youtube_live: 쓸 영상이 없어 파일을 그대로 둠")
         return 0
+    if not offline:
+        fill_missing(data)
+    items = [v for ch in data['channels'] for v in ch['items']]
+    print(f"youtube_live: 요약 {sum(bool(v.get('summary')) for v in items)}/{len(items)}개")
     if data == repo:
         print("youtube_live: 바뀐 것 없음")
         return 0

@@ -18,7 +18,26 @@
       frame.querySelector(".yt-play").addEventListener("click", () => show(card, items, idx, true));
     }
     card.querySelector(".yt-title").textContent = v.title;
+    if (!play || card.dataset.video !== v.id) {
+      card.dataset.video = v.id;
+      const box = card.querySelector('.yt-summary');
+      const lines = Array.isArray(v.summary) ? v.summary.filter(s => typeof s === 'string' && s.trim()).slice(0, 4) : [];
+      box.hidden = !lines.length;
+      box.setAttribute('aria-label', ({ chapters: '영상 주요 주제', captions: '자막 핵심 문장', description: '채널 요약' })[v.summarySource] || '영상 요약');
+      box.querySelector('p').textContent = lines.join('\n');
+      box.classList.remove('expanded');
+      card.querySelector('.yt-more').setAttribute('aria-expanded', 'false');
+      checkOverflow(box);
+    }
     card.querySelectorAll(".yt-dates button").forEach((b, i) => { b.classList.toggle("on", i === idx); b.setAttribute("aria-pressed", i === idx ? "true" : "false"); });
+  }
+
+  function checkOverflow(box) {
+    const text = box.querySelector('p');
+    const button = box.querySelector('.yt-more');
+    const open = box.classList.contains('expanded');
+    button.hidden = !open && text.scrollHeight <= text.clientHeight + 1;
+    button.textContent = open ? '접기' : '더보기';
   }
 
   fetch("data/ungjup/youtube_live.json?v=" + Date.now()).then((r) => r.json()).then((d) => {
@@ -30,12 +49,21 @@
         ${c.items.length
           ? `<div class="yt-frame"></div>
         <p class="yt-title"></p>
-        <div class="yt-dates" role="group" aria-label="${esc(c.name)} 최근 영상">${c.items.map((v) => `<button type="button">${md(v.date)}</button>`).join("")}</div>`
+        <div class="yt-dates" role="group" aria-label="${esc(c.name)} 최근 영상">${c.items.map((v) => `<button type="button" aria-label="${md(v.date)} ${esc(v.title)}" title="${esc(v.title)}">${md(v.date)}</button>`).join("")}</div>
+        <div class="yt-summary" role="group" hidden><p aria-live="polite" aria-atomic="true"></p><button type="button" class="yt-more" aria-expanded="false" hidden>더보기</button></div>`
           : `<a class="yt-linkcard" href="https://www.youtube.com/${esc(c.handle || "")}" target="_blank" rel="noopener"><span>${esc(c.topic || "라이브 방송")}</span><strong>채널에서 보기 ↗</strong></a>`}
       </article>`).join("");
     const cards = [...row.querySelectorAll(".yt-card")];
     cards.forEach((card, n) => {
       const items = chans[n].items;
+      if (!items.length) return;
+      const box = card.querySelector('.yt-summary');
+      box.querySelector('.yt-more').addEventListener('click', (event) => {
+        const open = box.classList.toggle('expanded');
+        event.currentTarget.setAttribute('aria-expanded', String(open));
+        checkOverflow(box);
+      });
+      if (window.ResizeObserver) new ResizeObserver(() => checkOverflow(box)).observe(box.querySelector('p'));
       card.querySelectorAll(".yt-dates button").forEach((b, i) => b.addEventListener("click", () => show(card, items, i, !!card.querySelector("iframe"))));
       show(card, items, 0, false);
     });
