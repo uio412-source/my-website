@@ -4,6 +4,25 @@ from picking_audit import picking_options
 
 
 class PickingAuditTest(unittest.TestCase):
+    def test_all_verified_tiers_and_shared_tiers(self):
+        from terms_to_plans import spend_tiers
+        rows = [{'tiers': [{'spend': 300000}, {'spend': 700000}],
+                 'sharedTiers': [{'spend': x} for x in (0, 200000, 300000, 1000000)]}]
+        self.assertEqual(spend_tiers(rows, 100000), [100000, 200000, 300000, 700000, 1000000])
+
+    def test_shared_equal_rate_uses_feasible_unrestricted_daily_variant(self):
+        from terms_to_plans import build_plan
+        common = dict(value='20%', valueType='캐시백', minimumSpend=0, cap=100000, capScope='월',
+                      place='군마트', shared='군마트 통합', sharedCap=100000)
+        small = dict(common, label='군마트(3만원 미만)', perPaymentCap=1000, countLimit=1, countScope='일')
+        large = dict(common, label='군마트(3만원 이상)', minPayment=30000)
+        plan = build_plan({'benefits': [small, large], 'url':'https://example.org'}, {}, 500000)
+        assert plan is not None
+        self.assertEqual(len(plan['rules']), 1)
+        self.assertIn('3만원 이상', plan['rules'][0]['label'])
+        self.assertEqual(plan['groups'][0]['cap'], 100000)
+        self.assertTrue(plan['rules'][0]['groupIds'])
+
     def setUp(self):
         self.base = {
             "verified": True, "maximumVerified": True, "calculation": "tier-cap",
@@ -167,6 +186,22 @@ class SecondMonthTest(unittest.TestCase):
         self.assertEqual(best["spend"], 800_000)
         self.assertAlmostEqual(best["value"], 2.5)
 
+    def test_uncapped_purchase_not_reused_as_minimum(self):
+        rate = dict(self.rate, monthlyCapValue=None)
+        plan = self.plan({'label': '생활 5%', 'ratePercent': 5, 'monthlyCap': None})
+        for c in [{'rewardModelComplete': True, 'rewardRates': [rate]}, {'spendingPlans': [plan]}]:
+            result, = picking_options(c)
+            self.assertEqual(result['spend'], 800000)
+            self.assertEqual(result['benefit'], 20000)
+            self.assertAlmostEqual(result['value'], 2.5)
+            allowed, = picking_options(dict(c, benefitSpendExcluded=False))
+            self.assertEqual(allowed['spend'], 400000)
+
+    def test_other_area_qualifying_spend_cannot_also_earn(self):
+        rate = dict(self.rate, minimumSpendArea='국내', minimumSpendAreaRewardUnits=1, monthlyCapValue=None)
+        opt, = picking_options({'rewardModelComplete': True, 'rewardRates': [rate]})
+        self.assertEqual((opt['spend'], opt['benefit']), (800000, 20000))
+
     def test_incomplete_model_capped_rate(self):
         """요율 모델 완성 표시가 없어도 한도 있는 실적 요율은 5%가 아니라 2.5%"""
         free = dict(self.rate, label="기본 0.5%", rewardUnits=0.5, minimumSpend=0, monthlyCapValue=None)
@@ -184,6 +219,14 @@ class SecondMonthTest(unittest.TestCase):
             {"label": "생활 5%", "ratePercent": 5, "monthlyCap": 20_000},
             {"label": "기타 0.5%", "ratePercent": 0.5, "monthlyCap": 5_000})]})
         self.assertAlmostEqual(best["value"], 2.5)
+
+    def test_original_purchase_beats_discount_only_total(self):
+        s = dict(label='실적 제외', verified=True, maximumVerified=True, calculation='tier-cap', basis='minimum-tier',
+                 minimumEligibleSpend=100000, benefitSpend=33334, monthlyBenefit=10000, totalSpend=110000, monthlySpend=110000)
+        corrected, = picking_options({'pickingScenarios':[s]})
+        self.assertEqual(corrected['spend'], 133334)
+        kept, = picking_options({'pickingScenarios':[dict(s, totalSpend=160000, monthlySpend=160000)]})
+        self.assertEqual(kept['spend'], 160000)
 
     def test_explicit_total_kept(self):
         s = {"label": "통합", "verified": True, "maximumVerified": True, "calculation": "tier-cap", "basis": "minimum-tier",

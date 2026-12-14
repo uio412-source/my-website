@@ -1,0 +1,107 @@
+{
+  "type": "card-terms",
+  "issuer": "우체국예금",
+  "collectedAt": "2026-12-14",
+  "collector": "ChatGPT",
+  "cards": [
+    {
+      "cardId": "post-660109442101",
+      "queueKey": "post-660109442101",
+      "name": "우체국 개이득 체크카드(교통)(VISA)",
+      "cardType": "debit",
+      "url": "https://mall.epostbank.go.kr/SPCDCI0000.do?gds_cd=660109442101",
+      "termsUrl": null,
+      "docDate": "2026-05-11",
+      "annualFee": [
+        {
+          "brand": "Visa",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Visa"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월 1일~말일 국내 이용금액(OTT·패션·멤버십 캐시백에만 적용)",
+      "grace": "발급월 포함 다음 달 말일까지 실적 미달이어도 특정업종 캐시백",
+      "spendExclusions": [
+        "선불교통 구매·충전",
+        "대학등록금",
+        "상품권 구입·충전",
+        "현금카드",
+        "해외 이용액",
+        "OTT·패션·멤버십 할인적용 원매출",
+        "제세공과금(온라인·모바일 납부는 포함될 수 있음)"
+      ],
+      "benefitExclusions": [
+        "선불교통 구매·충전",
+        "제세공과금",
+        "대학등록금",
+        "상품권 구입·충전",
+        "현금카드",
+        "해외 이용액"
+      ],
+      "benefits": [
+        {
+          "label": "기본 캐시백",
+          "place": "국내 전 가맹점",
+          "value": "0.3%",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "전월실적·한도 없음",
+          "conditions": [
+            "OTT·패션·멤버십 이용금액 제외(30% 캐시백과 중복 불가)"
+          ]
+        },
+        {
+          "label": "OTT",
+          "place": "유튜브프리미엄·넷플릭스·웨이브·티빙·디즈니플러스",
+          "value": "30%",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "cap": 10000,
+          "capScope": "월",
+          "shared": "OTT·패션·멤버십",
+          "conditions": [
+            "건당 7천원 이상 공식 홈페이지 정기결제",
+            "모바일 앱·앱마켓·통신요금 합산·간편결제 제외"
+          ],
+          "sharedCap": 10000,
+          "minPayment": 7000
+        },
+        {
+          "label": "패션",
+          "place": "무신사·지그재그·W컨셉·브랜디",
+          "value": "30%",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "cap": 10000,
+          "capScope": "월",
+          "shared": "OTT·패션·멤버십",
+          "conditions": [
+            "건당 3만원 이상 공식 홈페이지(앱) 결제",
+            "간편결제 제외, 무신사는 오프라인 매장 포함"
+          ],
+          "sharedCap": 10000,
+          "minPayment": 30000
+        },
+        {
+          "label": "멤버십",
+          "place": "네이버플러스·쿠팡로켓와우",
+          "value": "30%",
+          "valueType": "캐시백",
+          "minimumSpend": 100000,
+          "cap": 10000,
+          "capScope": "월",
+          "shared": "OTT·패션·멤버십",
+          "conditions": [
+            "공식 홈페이지(앱) 정기결제"
+          ],
+          "sharedCap": 10000
+        }
+      ]
+    }
+  ]
+}

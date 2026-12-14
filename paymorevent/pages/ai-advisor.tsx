@@ -41,9 +41,9 @@ export function advisorPrompt(mode: AdvisorMode = '1'): string {
     '[CALCULATION]',
     '1) Use only the amounts in the pasted transactions. Never annualize, extrapolate, or assume.',
     '2) Exclude refunds and cancellations. If a card allows a benefit once per day, count only the first transaction per merchant per day.',
-    '3) Apply a rate only when the merchant category is covered by that benefit.',
+    '3) Apply a rate only when the merchant and conditions are eligible. pickingRate, pickingBasis and pickingScenarios are catalog comparisons, never rates for the input transactions.',
     '4) Apply caps exactly as stated (monthly / per-transaction / daily / combined) and truncate the excess.',
-    '5) Categories the card excludes (gift cards, taxes, utilities, cash advances) earn 0. If the previous-month spend requirement is not met, that card earns 0.',
+    '5) Apply spend and benefit exclusions separately. For the next calendar month exclude the entire original amount of any rewarded purchase once (including partially capped cashback), not just the reward. Use only eligible turnover from the immediately preceding calendar month, never the current month. When no prior history is provided, do not assume a waiver. Honor documented inclusion or discount-only exceptions. Do not credit rewards on the spend reserved to meet a threshold. Keep unconditional benefits when other thresholds fail.',
     '6) If the input covers 2+ months, split by month, apply caps per month, then sum.',
     '7) benefit_rate = total benefit / total spend * 100. Round to 2 decimals.',
     '',
@@ -109,11 +109,13 @@ const SAMPLE_TABLE_B = [
 
 const DB_FIELDS = [
   {name: 'benefits[]', desc: 'category(업종) · rate(할인/적립률) · cap(월/건당 한도) · minimumSpend(혜택별 전월실적)'},
-  {name: 'minimumSpend', desc: '카드 기본 전월실적 기준(원). 미달 시 혜택을 0원으로 판정'},
+  {name: 'minimumSpend', desc: '직전 달 인정액 기준(원). 미달한 조건의 혜택만 제외'},
+  {name: 'benefitSpendExcluded', desc: '둘째 달 비교 시 혜택을 받은 결제 전액을 실적에서 제외. 혜택별 spendExcluded가 우선'},
   {name: 'aliases', desc: '상품명과 함께 대조할 다른 이름'},
   {name: 'spendExclusions (상세)', desc: '전월실적 산정에서 제외되는 결제 항목 목록'},
   {name: 'benefitExclusions (상세)', desc: '할인·적립 혜택에서 제외되는 결제 항목 목록'},
-  {name: 'pickingScenarios[]', desc: '검증된 시나리오: monthlySpend(월 이용액) · monthlyBenefit(월 혜택) · annualFee(연회비)'},
+  {name: 'pickingRate · pickingBasis', desc: '상품 비교용 최고 피킹률(%)과 조건입니다. 실제 결제내역에는 해당 거래의 혜택률과 한도를 적용합니다.'},
+  {name: 'pickingScenarios[]', desc: '최고 피킹률의 금액 근거가 있을 때만 표시: monthlySpend(월 총결제액) · monthlyBenefit(월 혜택) · annualFee(연회비)'},
   {name: 'paymentEligibility (상세)', desc: '상품권(상품권 가능) · 관리비 · 국세 · 지방세 각각의 spend / benefit = allowed | excluded | unknown'},
 ] as const;
 

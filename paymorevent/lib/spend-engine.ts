@@ -112,6 +112,7 @@ function transactionCap(text: string): number | null {
 }
 
 export type SpendRule = {
+  spendExcluded?: boolean;
   label: string;
   scope: RuleScope;
   /** % */
@@ -233,6 +234,7 @@ function fromRewardRate(rate: RewardRate, cardMin: number): SpendRule | null {
     txSpendCap: cond.txSpendCap,
     unchecked: terms.termsMatched === false,
     minSpend: rate.minimumSpend ?? cardMin,
+    spendExcluded: rate.spendExcluded,
     specific: cond.specific,
     conditional: cond.conditional,
     condition: cond.condition,
@@ -277,6 +279,7 @@ function fromPlans(card: Card): SpendRule[] {
         txSpendCap: cond.txSpendCap,
         unchecked: terms.termsMatched === false,
         minSpend: plan.minimumSpend ?? card.minimumSpend ?? 0,
+        spendExcluded: rule.spendExcluded,
         specific: cond.specific,
         conditional: cond.conditional,
         condition: cond.condition,
@@ -500,22 +503,32 @@ export type BenefitRow = {category: SpendCategory; amount: number; benefit: numb
 
 /**
  * 카드 한 장에 월 spend 를 mix 비중대로 쓸 때의 예상 혜택.
- * - 그 spend 가 도달한 실적 구간의 규칙만 씁니다(A9).
+ * - 실적용 매출과 혜택 원매출을 분리한 뒤 충족 가능한 구간별로 비교합니다(A9).
  * - 업종마다 혜택이 가장 큰 규칙을 붙이고, 같은 규칙(한도)에 걸린 금액은 한도를 나눠 씁니다.
  * - 전용 가맹점·시간대·일 회수 조건 혜택은 일반 조합 계산에서 뺍니다.
- * - 카드 전체 전월실적을 못 채우면 그 카드의 혜택은 0입니다.
+ * - 전월실적을 못 채우면 해당 조건이 걸린 혜택만 제외합니다.
  */
 export function cardMonthlyBenefit(profile: CardProfile, spend: number, mix: CategoryMix): {benefit: number; rows: BenefitRow[]} {
   if (!(spend > 0)) return {benefit: 0, rows: []};
+  // 같은 월 예산을 둘째 달에도 유지할 수 있는 구간만 비교한다. 월 합계 모드에서는
+  // 결제 분할이 가능하지만, 단건 원매출의 일부만 실적으로 돌리지는 않는다(calc.js).
   const amounts = mixAmounts(spend, mix);
-  let tier = tierAt(profile, spend);
-  if (tier === null) {
-    // 가장 낮은 구간도 못 채우면 그 구간 규칙으로 0을 계산합니다.
-    tier = baseTier(profile);
-    if (profile.minimumSpend > 0 && spend < profile.minimumSpend) return {benefit: 0, rows: []};
+  const thresholds = new Set([0, ...profile.rules.map(r => r.minSpend), profile.overseasFee?.minSpend ?? 0]);
+  let best: {benefit: number; rows: BenefitRow[]} = {benefit: 0, rows: []};
+  for (const minimum of thresholds) {
+    if (minimum > spend) continue;
+    const option = monthlyAtMinimum(profile, spend, amounts, minimum);
+    if (option.benefit > best.benefit) best = option;
   }
-  const rules = rulesAtTier(profile, tier).filter(r => !r.specific && !r.conditional && r.rate > 0);
-  const fee = profile.overseasFee && (amounts.overseas ?? 0) > 0 && (profile.overseasFee.minSpend <= 0 || spend >= profile.overseasFee.minSpend) ? profile.overseasFee : null;
+  return best;
+}
+
+function monthlyAtMinimum(profile: CardProfile, spend: number, amounts: CategoryMix, minimum: number) {
+  const tier = tierAt(profile, minimum);
+  let available = spend - minimum, excludedAbroad = 0;
+  const excluded = (rule: SpendRule) => rule.spendExcluded ?? profile.card.benefitSpendExcluded ?? true;
+  const rules = rulesAtTier(profile, tier).filter(r => !r.specific && !r.conditional && r.rate > 0 && r.minSpend <= minimum);
+  const fee = profile.overseasFee && (amounts.overseas ?? 0) > 0 && minimum >= profile.overseasFee.minSpend ? profile.overseasFee : null;
   if (!rules.length && !fee) return {benefit: 0, rows: []};
   const left = new Map<SpendRule, number | null>();
   for (const rule of rules) left.set(rule, rule.cap);
@@ -539,9 +552,8 @@ export function cardMonthlyBenefit(profile: CardProfile, spend: number, mix: Cat
     let best: {rule: SpendRule; benefit: number} | null = null;
     for (const rule of rules) {
       if (!ruleApplies(rule, c.id)) continue;
-      if (rule.minSpend > 0 && spend < rule.minSpend) continue;
       const room = roomOf(rule);
-      const benefit = benefitOf(rule, amount, room, false);
+      const benefit = benefitOf(rule, excluded(rule) ? Math.min(available, amount) : amount, room, false);
       if (benefit <= 0) continue;
       if (!best || benefit > best.benefit) best = {rule, benefit};
     }
@@ -552,10 +564,16 @@ export function cardMonthlyBenefit(profile: CardProfile, spend: number, mix: Cat
       const g = groupLeft.get(key);
       if (g !== undefined) groupLeft.set(key, g - best.benefit);
     }
-    rows.push({category: c.id, amount, benefit: best.benefit, label: best.rule.label});
+    // 이 한도를 채우는 데 필요한 결제액만 혜택 거래로 배분하고 나머지는 실적용으로 남긴다.
+    const purchase = Math.min(amount, best.benefit * 100 / best.rule.rate);
+    if (excluded(best.rule)) {
+      available = Math.max(0, available - purchase);
+      if (c.id === 'overseas') excludedAbroad = purchase;
+    }
+    rows.push({category: c.id, amount: purchase, benefit: best.benefit, label: best.rule.label});
   }
   let total = rows.reduce((n, r) => n + r.benefit, 0);
-  let cap = planCapAt(profile, spend);
+  let cap = planCapAt(profile, minimum);
   if (profile.hardCap !== null) cap = cap === null ? profile.hardCap : Math.min(cap, profile.hardCap);
   if (cap !== null && total > cap && total > 0) {
     const scale = cap / total;
@@ -564,7 +582,7 @@ export function cardMonthlyBenefit(profile: CardProfile, spend: number, mix: Cat
   }
   // 해외 결제 수수료 면제: 해외결제 금액 전체에 붙고 카드 혜택 한도와 따로입니다(HJ 2026-12-12).
   if (fee) {
-    const abroad = amounts.overseas ?? 0;
+    const abroad = Math.min(amounts.overseas ?? 0, profile.card.overseasFeeWaiver?.countsTowardMinimumSpend ? spend : available + excludedAbroad);
     const benefit = abroad * fee.rate / 100;
     const row = rows.find(r => r.category === 'overseas');
     if (row) {row.benefit += benefit; row.label = `${row.label} + ${OVERSEAS_FEE_LABEL}`;}

@@ -169,8 +169,8 @@ function Calculator({picks, card}: {picks: ReturnType<typeof pickingOptions>; ca
       <tbody>
         <tr><th scope="row">한 달 혜택</th><td className="cd-t-num">{got ? <><b>{won(monthly)}</b><small>{pickLabel(got.basis)}</small></> : <span className="mute">{start ? `${won(start)}부터 혜택` : '–'}</span>}</td></tr>
         <tr><th scope="row">1년 혜택</th><td className="cd-t-num">{got ? won(yearly) : '–'}</td></tr>
-        <tr><th scope="row">연회비</th><td className="cd-t-num">{fee ? '−' + won(fee) : '없음'}</td></tr>
-        <tr className="cd-calc-net"><th scope="row">1년 남는 돈</th><td className="cd-t-num"><b className={net >= 0 ? 'plus' : 'minus'}>{signedWon(net)}</b></td></tr>
+        <tr><th scope="row">연회비</th><td className="cd-t-num">{fee == null ? '미확인' : fee ? '−' + won(fee) : '없음'}</td></tr>
+        <tr className="cd-calc-net"><th scope="row">1년 남는 돈</th><td className="cd-t-num">{fee == null ? '–' : <b className={net >= 0 ? 'plus' : 'minus'}>{signedWon(net)}</b>}</td></tr>
       </tbody>
     </table></div>
     <p className="cd-foot">한 달 {won(spend)}을 혜택 한도에 맞춰 나눠 쓸 때 받을 수 있는 최대치예요. 현장할인·쿠폰과 바우처·라운지 같은 서비스는 뺐어요.</p>
@@ -340,15 +340,18 @@ export default function CardDetail({card, catalog}: {card: Card; catalog: {cards
             <thead><tr><th scope="col">사용처</th><th scope="col">월 혜택</th><th scope="col">최대 피킹률</th></tr></thead>
             <tbody>{(allPicks ? picks : picks.slice(0, 4)).map((p, i) => {
               const spent = p.scenario.totalSpend ?? p.scenario.minimumEligibleSpend ?? p.scenario.monthlySpend;
+              const minimum = p.scenario.minimumEligibleSpend ?? 0;
+              const outside = p.scenario.benefitSpend ?? 0;
               return <tr key={i} className={i === 0 ? 'best' : undefined}>
-                <th scope="row"><b>{p.scenario.benefitScope ?? pickLabel(p.scenario.label)}</b>{spent ? <small>월 {won(spent)} 사용</small> : null}</th>
+                <th scope="row"><b>{p.scenario.benefitScope ?? pickLabel(p.scenario.label)}</b>{spent ? <small>월 {won(Math.ceil(spent))} 사용</small> : null}
+                  {spent && minimum > 0 && outside > 0 && Math.abs(spent - minimum - outside) < .01 ? <small>인정 실적 {won(minimum)} + 실적 제외 {won(Math.ceil(outside))}</small> : null}</th>
                 <td className="cd-t-num"><span>{p.scenario.monthlyBenefit ? won(Math.round(p.scenario.monthlyBenefit)) : '–'}</span></td>
                 <td className="cd-t-num"><b>{formatPicking(p.value)}%</b></td>
               </tr>;
             })}</tbody>
           </table></div>
           {picks.length > 4 && <button type="button" className="mc-more" onClick={() => setAllPicks(v => !v)}>{allPicks ? '접기' : `${picks.length - 4}개 더 보기`}</button>}
-          <p className="cd-foot">한 달 혜택 ÷ 쓴 금액{dropped.length > 0 && ` · 제외: ${dropped.join(', ')}`}</p>
+          <p className="cd-foot">둘째 달 기준 · 월 혜택 ÷ 총결제액 × 100. 실적 제외 대상은 할인액이 아닌 결제액 전체입니다.{dropped.length > 0 && ` · 제외: ${dropped.join(', ')}`}</p>
         </section>}
 
         {best && !specialPicking && !card.pickingExampleOnly && <Calculator picks={picks} card={card}/>}

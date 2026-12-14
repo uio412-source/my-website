@@ -179,7 +179,7 @@ function CompareSheet({cards, catalog, events, onClose}: {cards: Card[]; catalog
           {section('실적 및 혜택 범위', scope, '실적 인정과 혜택 적용은 별도예요. 밑줄을 누르면 근거가 열려요.')}
           {section('발급 이벤트', issuance, '신규 발급·이용 조건과 중복 적용 여부를 확인하세요.')}
         </table>
-        <p className="cd-foot">피킹률은 월 혜택을 이용금액으로 나눈 값이에요. 미확인은 확인된 자료가 없다는 뜻이에요.</p>
+        <p className="cd-foot">둘째 달 피킹률은 월 혜택을 총결제액으로 나눈 값입니다. 실적에서 빠지는 결제는 원매출 전액을 따로 더합니다. 미확인은 약관 근거가 부족하다는 뜻입니다.</p>
       </div>
     </div>
   </dialog>;

@@ -1,0 +1,474 @@
+{
+  "type": "card-terms",
+  "issuer": "BC 바로카드",
+  "collectedAt": "2026-12-14",
+  "collector": "ChatGPT",
+  "cards": [
+    {
+      "cardId": "bc-101883",
+      "queueKey": "bc-101883",
+      "name": "신세계 BC 바로 SEVEN FLEX",
+      "cardType": "credit",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=101883&mbkNo=050",
+      "termsUrl": "https://www.bccard.com/down/individual/customer/101883.pdf",
+      "docDate": "2026-07-24",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 20000
+        },
+        {
+          "brand": "Visa",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard",
+        "Visa"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "카드 이용시점 기준 전월 1일~말일(매출 승인일) 국내외 가맹점 이용금액(본인·가족카드 합산)",
+      "grace": "최초 카드 사용 등록일부터 다음 달 말일까지 전월 실적 30만원 이상에 해당하는 할인 한도 제공",
+      "spendExclusions": [
+        "FLEX 카테고리 이용금액",
+        "단기카드대출(현금서비스)·장기카드대출(카드론)",
+        "연회비·연체료·각종 수수료/이자",
+        "국세·지방세·관세 등 국가·공공기관 부담금",
+        "건강보험·국민연금·고용보험·산재보험",
+        "상하수도·전기·도시가스 요금, TV수신료",
+        "초·중·고교 납입금, 대학(원) 등록금",
+        "범칙금·벌과금·과태료",
+        "기프트·선불카드 구매 및 충전금액, 상품권 구매금액",
+        "아파트 관리비",
+        "국가·공공기관·공공단체 개설 가맹점 이용금액"
+      ],
+      "benefitExclusions": [
+        "무이자할부 이용금액",
+        "기프트·선불카드 구매 및 충전금액, 상품권 구매금액",
+        "백화점·쇼핑몰·할인점 내 임대매장 이용금액"
+      ],
+      "benefits": [
+        {
+          "label": "FLEX",
+          "place": "신세계백화점(문화센터 포함), 신세계아울렛, 신세계면세점, W Concept",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 20000,
+          "capScope": "월",
+          "shared": "월 통합 할인한도",
+          "limits": "전월 60만 미만 월 1만원·이상 2만원(통합 한도 내)",
+          "conditions": [
+            "신세계백화점은 오프라인 매장 결제만(문화센터는 온라인 포함)"
+          ],
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 600000,
+              "cap": 20000
+            },
+            {
+              "spend": 900000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 600000,
+              "cap": 20000
+            }
+          ]
+        },
+        {
+          "label": "PAY",
+          "place": "네이버페이, 카카오페이, 스마일페이, 삼성페이, SSG PAY",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 15000,
+          "capScope": "월",
+          "shared": "월 통합 할인한도",
+          "limits": "전월 60만 미만 월 1만원·이상 1만5천원(통합 한도 내)",
+          "conditions": [
+            "온라인 가맹점에서 해당 간편결제 이용 시만(오프라인 제외)"
+          ],
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 600000,
+              "cap": 20000
+            },
+            {
+              "spend": 900000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 600000,
+              "cap": 15000
+            }
+          ]
+        },
+        {
+          "label": "HEALTH & BEAUTY",
+          "place": "헬스클럽, 골프연습장·스크린골프·골프경기장, 병원·약국·동물병원, 이·미용원",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 20000,
+          "capScope": "월",
+          "shared": "월 통합 할인한도",
+          "limits": "전월 60만 미만 월 1만원·이상 2만원(통합 한도 내)",
+          "conditions": [
+            "오프라인 매장 결제만",
+            "건강진단·산후조리원 등 기타의료기관 제외"
+          ],
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 600000,
+              "cap": 20000
+            },
+            {
+              "spend": 900000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 600000,
+              "cap": 20000
+            }
+          ]
+        },
+        {
+          "label": "YUMMY",
+          "place": "카페(스타벅스·커피빈·폴바셋·투썸플레이스·이디야·할리스·아티제), 편의점, 제과점",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 20000,
+          "capScope": "월",
+          "shared": "월 통합 할인한도",
+          "limits": "전월 60만 미만 월 1만원·이상 2만원(통합 한도 내)",
+          "conditions": [
+            "편의점은 오프라인 매장 결제만(온라인 제외)"
+          ],
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 600000,
+              "cap": 20000
+            },
+            {
+              "spend": 900000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 600000,
+              "cap": 20000
+            }
+          ]
+        },
+        {
+          "label": "DAILY",
+          "place": "KT·SKT·LGU+ 휴대폰요금 자동이체, 대중교통, 카카오T, 넷플릭스, 유튜브 프리미엄",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 20000,
+          "capScope": "월",
+          "shared": "월 통합 할인한도",
+          "limits": "전월 60만 미만 월 1만원·이상 2만원(통합 한도 내)",
+          "conditions": [
+            "휴대폰요금은 자동납부 신청 후 결제한 건(월 1회)",
+            "카카오T는 앱 카드 등록 후 자동 결제만"
+          ],
+          "sharedTiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 600000,
+              "cap": 20000
+            },
+            {
+              "spend": 900000,
+              "cap": 30000
+            },
+            {
+              "spend": 1200000,
+              "cap": 50000
+            }
+          ],
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 10000
+            },
+            {
+              "spend": 600000,
+              "cap": 20000
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "file": "BC카드 상품 페이지 월 한도표 bc-101883 (2026-12-14 열 병합 대조)",
+          "docDate": "2026-07-24"
+        }
+      ]
+    },
+    {
+      "cardId": "bc-103862",
+      "queueKey": "bc-103862",
+      "name": "KaPick",
+      "cardType": "credit",
+      "url": "https://www.bccard.com/app/card/CreditCardMain.do?gdsno=103862&mbkNo=050",
+      "termsUrl": null,
+      "docDate": "2026-08-07",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 15000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 15000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 150000,
+      "spendBasis": "전월 1일~말일 국내외 일시불·할부",
+      "grace": "최초 사용등록일~다음 달 말일 15만원 구간 한도 제공",
+      "spendExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "연체료",
+        "제수수료·이자",
+        "각종 세금",
+        "4대 보험",
+        "상하수도·전기·도시가스 요금",
+        "범칙금·벌과금·과태료",
+        "국가·공공기관·공공단체 개설 가맹점 이용금액",
+        "아파트 관리비",
+        "초·중·고교납입금, 대학등록금",
+        "상품권 구매금액",
+        "선불카드/선불전자지급수단 구매 및 충전금액"
+      ],
+      "benefitExclusions": [
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "연회비",
+        "연체료",
+        "제수수료·이자",
+        "각종 세금",
+        "4대 보험",
+        "상하수도·전기·도시가스 요금",
+        "범칙금·벌과금·과태료",
+        "국가·공공기관·공공단체 개설 가맹점 이용금액",
+        "아파트 관리비",
+        "초·중·고교납입금, 대학등록금",
+        "상품권 구매금액",
+        "선불카드/선불전자지급수단 구매 및 충전금액",
+        "무이자할부(Light 할부, 부분 무이자할부 포함) 이용금액"
+      ],
+      "benefits": [
+        {
+          "label": "쇼픽",
+          "place": "쿠팡·G마켓·올리브영·오늘의집, 스타필드·다이소(오프라인), 자라·무신사·에이블리·29CM",
+          "value": "7%",
+          "valueType": "적립",
+          "minimumSpend": 150000,
+          "cap": null,
+          "capScope": "월",
+          "group": "바로카드 Pick!",
+          "tiers": [
+            {
+              "spend": 150000,
+              "cap": 1500
+            },
+            {
+              "spend": 300000,
+              "cap": 4000
+            },
+            {
+              "spend": 600000,
+              "cap": 8000
+            },
+            {
+              "spend": 1000000,
+              "cap": 15000
+            }
+          ],
+          "conditions": [
+            "PG·간편결제 가맹점명 결제 제외",
+            "스타필드 임대매장 제외"
+          ]
+        },
+        {
+          "label": "먹픽",
+          "place": "스타벅스·이디야·메가MGC·빽다방·컴포즈·매머드, CU·GS25·이마트24·세븐일레븐, 배달의민족·쿠팡이츠·요기요",
+          "value": "7%",
+          "valueType": "적립",
+          "minimumSpend": 150000,
+          "cap": null,
+          "capScope": "월",
+          "group": "바로카드 Pick!",
+          "tiers": [
+            {
+              "spend": 150000,
+              "cap": 1500
+            },
+            {
+              "spend": 300000,
+              "cap": 4000
+            },
+            {
+              "spend": 600000,
+              "cap": 8000
+            },
+            {
+              "spend": 1000000,
+              "cap": 15000
+            }
+          ],
+          "conditions": [
+            "편의점은 오프라인, 배달은 공식 앱·홈페이지 결제"
+          ]
+        },
+        {
+          "label": "생픽",
+          "place": "SKT·KT·LGU+ 휴대폰요금 자동이체, 시내버스·지하철·카카오T(앱 자동결제), CGV·롯데시네마·메가박스",
+          "value": "7%",
+          "valueType": "적립",
+          "minimumSpend": 150000,
+          "cap": null,
+          "capScope": "월",
+          "group": "바로카드 Pick!",
+          "limits": "전월 15만 이상 3천P·60만 이상 6천P(월)",
+          "conditions": [
+            "시외·고속·공항버스 제외"
+          ],
+          "tiers": [
+            {
+              "spend": 150000,
+              "cap": 3000
+            },
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 600000,
+              "cap": 6000
+            },
+            {
+              "spend": 1000000,
+              "cap": 6000
+            }
+          ]
+        },
+        {
+          "label": "카카오페이",
+          "place": "국내 카카오페이 결제(Pick! 가맹점 제외)",
+          "value": "1%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "실적·한도 없음"
+        },
+        {
+          "label": "해외",
+          "place": "해외 온·오프라인 가맹점",
+          "value": "2%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "실적·한도 없음",
+          "conditions": [
+            "국제브랜드 수수료 1%·해외서비스 수수료 0.2% 별도"
+          ]
+        },
+        {
+          "label": "무이자할부",
+          "place": "전국 모든 가맹점 5만원 이상",
+          "value": "2~3개월",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "conditions": [
+            "무이자할부는 포인트 적립 제외"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "file": "BC카드 상품 페이지 월 한도표 bc-103862 (2026-12-14 열 병합 대조)",
+          "docDate": "2026-08-07"
+        }
+      ]
+    }
+  ]
+}
