@@ -1,0 +1,172 @@
+{
+  "type": "card-terms",
+  "issuer": "롯데카드",
+  "collectedAt": "2026-12-16",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "lotte-P14357-A14357",
+      "queueKey": "lotte-P14357-A14357",
+      "name": "카버스엔로카",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P14357-A14357",
+      "termsUrl": "https://image.lottecard.co.kr/UploadFiles/cardProvisionPath/P14357-A14357.pdf",
+      "docDate": "2026-10-30",
+      "annualFee": [
+        {
+          "brand": "American Express",
+          "amount": 20000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 20000
+        }
+      ],
+      "brands": [
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월(1일~말일) 카버스엔로카 카드 이용금액(승인일 기준)",
+      "grace": "최초 발급 시 카드발급일~다음 달 말일까지 실적과 관계없이 혜택 제공",
+      "spendExclusions": [
+        "카버스 플랜할인 적용매출",
+        "카버스엔로카 카드가 아닌 롯데카드 이용금액",
+        "모든 무이자할부 이용금액",
+        "국세·지방세·공과금·4대 보험료",
+        "초·중·고교 납입금·대학등록금",
+        "LH·SH 공사 공공임대료·부동산 임대료",
+        "아파트관리비",
+        "기프트·선불카드 충전 및 구매·포인트 충전·상품권 구매",
+        "대중교통(버스·지하철)·택시·고속도로 통행요금·고속버스",
+        "무승인 전표·벌금·과태료·관세·인지세·송달료",
+        "단기카드대출(현금서비스)·장기카드대출(카드론)·연회비·이자 및 각종 수수료"
+      ],
+      "benefitExclusions": [
+        "모든 무이자할부 이용금액",
+        "국세·지방세·도시가스비·공과금·4대 보험료",
+        "초·중·고교 납입금·대학등록금",
+        "기프트·선불카드 충전 및 구매·포인트 충전·상품권 구매",
+        "무승인 전표·벌금·과태료·민원발급 수수료·관세·인지세·송달료"
+      ],
+      "benefits": [
+        {
+          "group": "할부",
+          "label": "카버스 플랜할인",
+          "place": "카버스 30만원 이상 결제(롯데카드 앱/웹에서 사후 신청)",
+          "value": "최대 120만원 선할인",
+          "valueType": "제공",
+          "minimumSpend": 0,
+          "limits": "본인카드 1인 1회 · 월 목표금액 미달 시 월 상환금액 청구",
+          "conditions": [
+            "24~48개월 상환 약정형 선할인(목표금액 30~150만원)",
+            "플랜할인 이용 중에는 국내외 가맹점 1% 결제일 할인 미적용"
+          ]
+        },
+        {
+          "group": "국내외",
+          "label": "국내외 가맹점 1% 결제일 할인",
+          "place": "국내외 모든 가맹점(플랜할인 미이용 시)",
+          "value": "1%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": null,
+          "limits": "할인한도 없음 · 전월 30만원 이상",
+          "conditions": [
+            "플랜할인 신청 후 다음 달부터 1% 할인 미적용, 플랜할인 종료 후 다음 달부터 재적용"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "lotte-P15608-A15608",
+      "queueKey": "lotte-P15608-A15608",
+      "name": "디지로카 Golf",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://www.lottecard.co.kr/app/LPCDADB_V100.lc?vtCdKndC=P15608-A15608",
+      "termsUrl": null,
+      "docDate": "2026-07-01",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 30000
+        },
+        {
+          "brand": "American Express",
+          "amount": 30000
+        },
+        {
+          "brand": "국내전용",
+          "amount": 30000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "American Express",
+        "국내전용"
+      ],
+      "minimumSpend": 500000,
+      "spendBasis": "이번 달(1일~말일) 이용금액 기준 — 지난달 실적이 아님. 본인·가족카드 합산",
+      "grace": "최초 발급 시 카드발급일~다음 달 말일까지 실적과 관계없이 50만~100만원 구간 혜택",
+      "spendExclusions": [
+        "골프장·골프연습장 이용금액(혜택 적용 여부와 관계없이 실적 제외)",
+        "디지로카 Golf 카드가 아닌 롯데카드 이용금액",
+        "모든 무이자할부 이용금액",
+        "기프트·선불카드 충전 및 구매·포인트 충전·상품권 구매",
+        "오토·스마트 캐시백 신청 이용금액·오토 할부서비스 이용금액"
+      ],
+      "benefits": [
+        {
+          "group": "골프",
+          "label": "골프장·골프연습장 3%",
+          "place": "골프장·골프연습장(호텔·스포츠센터·백화점·할인점·쇼핑몰·아울렛 입점 매장 제외)",
+          "value": "3%",
+          "valueType": "캐시백",
+          "minimumSpend": 500000,
+          "tiers": [
+            {
+              "spend": 500000,
+              "cap": 30000
+            }
+          ],
+          "capScope": "월",
+          "limits": "이번 달 50만~100만원 · 일 한도 없음 · 월 3만원"
+        },
+        {
+          "group": "골프",
+          "label": "골프장·골프연습장 7%",
+          "place": "골프장·골프연습장(호텔·스포츠센터·백화점·할인점·쇼핑몰·아울렛 입점 매장 제외)",
+          "value": "7%",
+          "valueType": "캐시백",
+          "minimumSpend": 1000000,
+          "tiers": [
+            {
+              "spend": 1000000,
+              "cap": 50000
+            }
+          ],
+          "capScope": "월",
+          "limits": "이번 달 100만원 이상 · 월 5만원"
+        },
+        {
+          "group": "할부",
+          "label": "무이자할부",
+          "place": "국내 가맹점",
+          "value": "무이자",
+          "valueType": "면제",
+          "minimumSpend": null,
+          "cap": null,
+          "capScope": null,
+          "limits": "2~3개월"
+        }
+      ],
+      "benefitExclusions": [
+        "백화점·할인(아울렛)점 입점 매장",
+        "상품권 구매금액"
+      ]
+    }
+  ]
+}

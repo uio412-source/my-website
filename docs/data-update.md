@@ -1149,6 +1149,16 @@ node scripts/label-audit.mjs --card samsung-aap1452 --all    # 카드 하나 · 
 - **혜택별 전월실적이 정리본에 있는데 모델이 `무실적(0)`이면 A13입니다.** 정리본 값으로 요율 `minimumSpend`(또는 배분 계획의 구간)를 맞춥니다. `terms-plans.json.gz`에 자동 변환 패치가 있는 카드는 그 패치의 `rewardRates[].minimumSpend`를 고치고 `note`에 근거를 남깁니다(2026-12-13: 부산 2·우체국 1·전북 2·NH 1·하나 1).
 - **요율 `minimumSpend`를 올리면 최고 피킹률이 오르는 카드가 있습니다.** 한도가 실적 하한보다 먼저 차는 구조(예: 우체국 개이득 OTT 30%·월 1만원·전월 10만원)는 실적 하한을 채운 10만원 기준으로 계산되어 3.33% → 6.92%처럼 올라갑니다. A3(5% 초과)에 새로 잡히면 한도와 실적을 함께 확인하고, 근거가 원문에 있으면 그대로 둡니다.
 
+### 2026-12-16 (15일차) 확인한 원문 경로·규칙
+
+- **검수 전에 `python3 tools/data/inbox.py merge`를 먼저 돌립니다.** `paymorevent/data/card-terms.json`은 커밋본이 아니라 배포 때 merge가 만드는 파일입니다. 이 파일이 낡아 있으면 `picking_audit.py`가 **존재하지 않는 플래그**를 만들어 냅니다(2026-12-16: 낡은 파일 때문에 A15 11건·A14 7건·A13 1건·A18 1건이 생겼고, merge 뒤 모두 0건으로 돌아왔습니다). 없는 플래그를 쫓아 카드를 고치지 마세요.
+- **IBK기업은행·BC 발급 카드는 `www.bccard.com/app/card/{Credit,Check}CardMain.do?gdsno=<번호>&mbkNo=003`이 정적입니다.** 혜택 표(구분·조건·한도)가 HTML에 그대로 있어 `curl` + 태그 제거로 카드당 4~30KB를 받습니다. 19장을 한 번에 확보했습니다(2026-12-16).
+- **카카오뱅크 상품 페이지(`kakaobank.com/products/<슬러그>`)도 정적**입니다. 연회비·브랜드·이용한도·심의필·프로모션 혜택이 본문에 있습니다.
+- **삼성카드는 이 방식으로 부족합니다** — 상세 HTML은 요약만(2~3천 자)이고 혜택 표는 `__NUXT__` 페이로드에 있습니다. 삼성 B1 카드는 NUXT 디코드 경로로 따로 처리합니다.
+- **수집 파일의 `issuer`는 파일 하나에 한 값**이어야 합니다. 여러 발급사 카드를 한 파일에 담으면 `inbox.py validate`가 「issuer는 … 중 하나」로 실패합니다(2026-12-16 롯데·IBK·카카오뱅크를 파일 3개로 분리).
+- **마일리지 카드의 `value`는 단위까지 적습니다.** 기존 정리본 여러 장이 「1,500원」·「원당1마일」처럼 잘려 있었습니다(2026-12-16 `ibk-104506`·`ibk-033103`·`ibk-034721`·`ibk-103039`·`ibk-225018`·`ibk-103401`·`ibk-104084`). 원문 표의 「1,500원당 1마일리지 / 3,000원당 1마일리지(소기업)」를 그대로 적고, 개인·기업 한도는 `limits`·`conditions`로 나눕니다.
+- **IBK 카드의 혜택 표는 '통합할인한도'가 본체인 경우가 많습니다.** 예: 참! 좋은 kt wiz(신용) 30만 1만 / 70만 2만 / 150만 4만, (체크) 20만 5천 / 50만 1만 / 100만 2만 — 줄마다 `shared`(예: `월간 통합할인한도`)를 붙이고 `tiers`로 구간 한도를 적습니다.
+
 ### 2026-12-15 (14일차) 확인한 원문 경로·규칙
 
 - **롯데카드는 상세 페이지가 부르는 API로 상품설명서 없이 표를 받습니다.** `POST https://www.lottecard.co.kr/api/gateway/card-apply/detail-search.lc`, 본문 `{"vtCdKndC": "<코드>"}`, 헤더 `Content-Type: application/json` + `Referer: https://www.lottecard.co.kr/xfront/card/card-detail/?vtCdKndC=<코드>`. 응답 `resVO.cardFavorDetailInfoList[].fvrCn`에 혜택 표 HTML(제외조건·심의필 문구 포함), `resVO.cardDetailInfo`에 상품명·출시일(`cdBgDt`)·심의필(`srnEplCn`), `resVO.baseAnnualFeeDetailList`에 브랜드별 연회비가 있습니다. **신형 코드(`P15xxx`·`P16xxx`)도 이 경로로 열립니다** — 상품설명서 PDF(`cardProvisionPath/<코드>.pdf`)가 404인 카드의 정답 경로입니다.
