@@ -3,7 +3,7 @@ import type {ReactNode} from 'react';
 import type {Offer} from '@/lib/catalog-types';
 import {IssuerTile} from '@/components/mc-ui';
 import {eventPath, rewardValue} from '@/lib/catalog-model';
-import {endBucket, viewOf, type EventView} from '@/lib/event-view';
+import {viewOf, type EventView} from '@/lib/event-view';
 import {dday, today, won, ymd} from '@/lib/mc-text';
 
 /** 이름과 혜택 한 줄. 제목에서 혜택을 못 떼어 냈으면 제목 안의 혜택 부분만 강조(같은 말을 두 번 쓰지 않음) */
@@ -45,19 +45,8 @@ export function EventRow({o, amount, hideField, note}: {o: Offer; amount?: numbe
   </a>;
 }
 
-/** 마감순 목록을 '3일 안에 끝나요 · 일주일 안 · 한 달 안 · 그 뒤'로 나눠 보여 줌 */
-export function EventGroups({list, grouped, hideField, amountOf, counts, noteOf, renderRow}: {list: Offer[]; grouped: boolean; hideField?: boolean; amountOf?: (o: Offer) => number | null; counts?: Record<string, number>; noteOf?: (o: Offer) => ReactNode; renderRow?: (o: Offer) => ReactNode}) {
+/** 한 줄 목록: 마감순·혜택순 모두 한 덩어리로 보여 줌(기간별 묶음 없음) */
+export function EventGroups({list, hideField, amountOf, noteOf, renderRow}: {list: Offer[]; hideField?: boolean; amountOf?: (o: Offer) => number | null; noteOf?: (o: Offer) => ReactNode; renderRow?: (o: Offer) => ReactNode}) {
   const row = renderRow ?? ((o: Offer) => <EventRow key={o.id} o={o} hideField={hideField} amount={amountOf?.(o)} note={noteOf?.(o)}/>);
-  if (!grouped) return <div className="mc-rows">{list.map(row)}</div>;
-  const now = today();
-  const groups: [string, Offer[]][] = [];
-  for (const o of list) {
-    const b = endBucket(o.endsAt, now, o.status === 'active');
-    const last = groups[groups.length - 1];
-    if (last?.[0] === b) last[1].push(o); else groups.push([b, [o]]);
-  }
-  return <>{groups.map(([label, items]) => <section key={label} className="ev-group">
-    <h3 className={label.startsWith('3일') ? 'soon' : undefined}>{label}<span>{counts?.[label] ?? items.length}</span></h3>
-    <div className="mc-rows">{items.map(row)}</div>
-  </section>)}</>;
+  return <div className="mc-rows">{list.map(row)}</div>;
 }

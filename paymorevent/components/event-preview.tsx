@@ -18,6 +18,7 @@ export function EventPreview({o, open, onToggle}: {o: Offer; open: boolean; onTo
   const v = viewOf(o);
   const {name, value} = nameAndValue(v);
   const d = dday(o.endsAt);
+  const soon = !!d && (d === 'D-DAY' || /^D-[1-7]$/.test(d));
   const upcoming = offerStatus(o) === '예정';
   const destination = open ? eventDestination(o) : undefined;
   const link = destination
@@ -36,7 +37,7 @@ export function EventPreview({o, open, onToggle}: {o: Offer; open: boolean; onTo
         <IssuerTile issuer={o.issuer}/>
         <span className="ep-info">
           <span className="ep-meta">{o.issuer}{v.field !== '기타' && ' · ' + v.field}
-            {upcoming ? <strong>시작 예정</strong> : d && /^(오늘 마감|D-[1-7])$/.test(d) && <strong className="ep-soon">{d}</strong>}
+            {upcoming ? <strong>시작 예정</strong> : d && d !== '종료' && <strong className={soon ? 'ep-soon' : 'ep-dday'}>{d}</strong>}
           </span>
           <b>{name}{value && <em> {value}</em>}{open && destination && <ArrowUpRight size={16} aria-hidden/>}</b>
           <span className="ep-period">{eventPeriod(o)}</span>

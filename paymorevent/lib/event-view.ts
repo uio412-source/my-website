@@ -267,10 +267,3 @@ export function conditionLines(o: Offer, lines: (s: string) => string[]) {
   return [...new Set((o.participation?.length ? o.participation : o.requirements).flatMap(lines).map(tidy))]
     .filter(t => t.length > 3 && t.length <= 160 && !DATE_ONLY.test(t) && !BOILER.test(t) && !/^[①-⑳]?\s*$/.test(t)).slice(0, 8);
 }
-
-/** 마감까지 남은 날로 묶기 */
-export function endBucket(end: string | null, now: string, ongoing = false) {
-  if (!end) return ongoing ? '상시' : '기간 확인';
-  const d = Math.round((Date.parse(end) - Date.parse(now)) / 864e5);
-  return d <= 3 ? '3일 안에 끝나요' : d <= 7 ? '일주일 안에 끝나요' : d <= 31 ? '한 달 안에 끝나요' : '한 달 넘게 남았어요';
-}

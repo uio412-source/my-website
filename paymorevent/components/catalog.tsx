@@ -12,7 +12,7 @@ import {
   BENEFIT_KINDS, activeOffer, benefitKinds, bestPicking, cardFamilyKey, currentMonthOffer, dedupeOffers,
   formatPicking, groupCards, issuerGroup, offerApplies, rewardValue, visibleOffer,
 } from '@/lib/catalog-model';
-import {FIELDS, endBucket, viewOf} from '@/lib/event-view';
+import {FIELDS, viewOf} from '@/lib/event-view';
 import {EventGroups} from '@/components/event-row';
 import {IssuanceView} from '@/components/issuance';
 import {ELIGIBILITY_THEMES, hotelTier, useFit} from '@/lib/card-themes';
@@ -386,7 +386,7 @@ function CashbackView({events}: {events: Offer[]}) {
         <span className="mc-count">{list.length}<small>건</small></span>
         <select className="mc-select" aria-label="정렬" value={sort} onChange={e => setSort(e.target.value)}><option value="amount">혜택 큰 순</option><option value="end">마감 임박순</option></select>
       </div>
-      {list.length ? <EventGroups list={list.map(x => x.o)} grouped={false} amountOf={o => list.find(x => x.o === o)?.amount || null}/>
+      {list.length ? <EventGroups list={list.map(x => x.o)} amountOf={o => list.find(x => x.o === o)?.amount || null}/>
         : <Empty title="지금 진행 중인 발급 이벤트가 없어요."/>}
       <p className="mc-note">금액은 공지의 최대치예요. 조건은 이벤트를 눌러 확인하세요.</p>
     </>}
@@ -399,7 +399,6 @@ function EventsView({events, cards}: {events: Offer[]; cards: Card[]}) {
   const query = useDeferredValue(q);
   const [field, setField] = useState('all');
   const [issuer, setIssuer] = useState('all');
-  const [soon, setSoon] = useState(false);
   const [sort, setSort] = useState('end');
   const [more, setMore] = useState(PAGE);
   // 내 카드로 찾기: 이름을 치면 후보가 뜨고, 고르면 그 카드에 해당하는 이벤트만
@@ -424,7 +423,7 @@ function EventsView({events, cards}: {events: Offer[]; cards: Card[]}) {
     const seen = new Set<string>();
     return base
       .filter(o => { const v = viewOf(o); return (field === 'all' || v.field === field) && (issuer === 'all' || groupOf(o.issuer) === issuer) &&
-        (!soon || (!!o.endsAt && (Date.parse(o.endsAt) - Date.parse(now)) / 864e5 <= 7)) && (!mine || mineFamily.some(c => offerApplies(c, o))); })
+        (!mine || mineFamily.some(c => offerApplies(c, o))); })
       .map(o => { const v = viewOf(o); return {o, score: searchScore(query, [[v.title, 100], [(v.merchant ?? '') + ' ' + o.issuer + ' ' + groupOf(o.issuer) + ' ' + (o.cardNames ?? []).join(' '), 60], [v.field + ' ' + (v.value?.text ?? '') + ' ' + (o.channel ?? '') + (v.entry ? ' 응모' : ''), 30], [o.benefitText + ' ' + o.description, 10]])}; })
       .filter(x => x.score)
       // 카드사가 같은 행사를 두 번 올린 경우(같은 제목·마감일) 하나만
@@ -437,19 +436,17 @@ function EventsView({events, cards}: {events: Offer[]; cards: Card[]}) {
       .sort((a, b) => (query ? b.score - a.score : 0) ||
         (sort === 'new' ? (b.o.startsAt ?? '').localeCompare(a.o.startsAt ?? '') : sort === 'amount' ? val(b.o) - val(a.o) : (a.o.endsAt ?? '9').localeCompare(b.o.endsAt ?? '9') || val(b.o) - val(a.o)))
       .map(x => x.o);
-  }, [base, query, field, issuer, soon, mine, mineFamily, sort, now]);
-  useEffect(() => { setMore(PAGE); setOpenId(null); }, [query, field, issuer, soon, mine, sort]);
+  }, [base, query, field, issuer, mine, mineFamily, sort, now]);
+  useEffect(() => { setMore(PAGE); setOpenId(null); }, [query, field, issuer, mine, sort]);
   const fieldCount = useMemo(() => base.reduce((m, o) => { const f = viewOf(o).field; m[f] = (m[f] ?? 0) + 1; return m; }, {} as Record<string, number>), [base]);
   const issCount = useMemo(() => base.reduce((m, o) => { const g = groupOf(o.issuer); m[g] = (m[g] ?? 0) + 1; return m; }, {} as Record<string, number>), [base]);
-  const grouped = sort === 'end' && !query;
-  const bucketCount = useMemo(() => grouped ? list.reduce((m, o) => { const b = endBucket(o.endsAt, now, o.status === 'active'); m[b] = (m[b] ?? 0) + 1; return m; }, {} as Record<string, number>) : undefined, [list, grouped, now]);
   const pickMine = (c: Card | null) => {
     setMine(c); setMq(''); setShowMine(false);
     const u = new URL(location.href); c ? u.searchParams.set('card', c.id) : u.searchParams.delete('card');
     history.replaceState(null, '', u.pathname + u.search + u.hash);
   };
-  const filtered = q || field !== 'all' || issuer !== 'all' || soon || mine;
-  const reset = () => { setQ(''); setField('all'); setIssuer('all'); setSoon(false); pickMine(null); };
+  const filtered = q || field !== 'all' || issuer !== 'all' || mine;
+  const reset = () => { setQ(''); setField('all'); setIssuer('all'); pickMine(null); };
 
   return <div className="ep-browser">
     <div className="ep-tools">
@@ -479,10 +476,9 @@ function EventsView({events, cards}: {events: Offer[]; cards: Card[]}) {
     <div className="ep-bar">
       <span aria-live="polite">{list.length}건</span>
       {filtered && <button type="button" className="mc-link" onClick={reset}>초기화</button>}
-      <label className="mc-check"><input type="checkbox" checked={soon} onChange={e => setSoon(e.target.checked)}/>7일 안 마감</label>
       <select className="mc-select" aria-label="정렬" value={sort} onChange={e => setSort(e.target.value)}><option value="end">마감 임박순</option><option value="amount">혜택 큰 순</option><option value="new">새로 시작한 순</option></select>
     </div>
-    {list.length ? <EventGroups list={list.slice(0, more)} grouped={grouped} counts={bucketCount}
+    {list.length ? <EventGroups list={list.slice(0, more)}
       renderRow={o => <EventPreview key={o.id} o={o} open={openId === o.id} onToggle={() => setOpenId(openId === o.id ? null : o.id)}/>}/>
       : <Empty title={mine ? '이 카드로 참여할 수 있는 이벤트가 없어요.' : '조건에 맞는 이벤트가 없어요.'} action={{label: '조건 초기화', onClick: reset}}/>}
     {list.length > more && <button type="button" className="mc-more" onClick={() => setMore(n => n + PAGE)}>더 보기 ({list.length - more}건 남음)</button>}
