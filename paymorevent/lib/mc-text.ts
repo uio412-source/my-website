@@ -99,7 +99,7 @@ export function eventSummary(o: Offer) {
 export function dday(end: string | null, now = today()) {
   if (!end) return null;
   const d = Math.round((Date.parse(end) - Date.parse(now)) / 864e5);
-  return d < 0 ? '종료' : d === 0 ? '오늘 마감' : `D-${d}`;
+  return d < 0 ? '종료' : d === 0 ? 'D-DAY' : `D-${d}`;
 }
 export const ymd = (s: string | null | undefined) => s ? s.slice(2).replace(/-/g, '.') : '';
 /** 제목·혜택 문구에서 '최대 N만원' 같은 금액을 읽어 정렬에 씀 */
