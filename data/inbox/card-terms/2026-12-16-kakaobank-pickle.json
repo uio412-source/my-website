@@ -1,0 +1,52 @@
+{
+  "type": "card-terms",
+  "issuer": "카카오뱅크",
+  "collectedAt": "2026-12-16",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "internet-1",
+      "queueKey": "internet-1",
+      "name": "모임 체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://kakaobank.com/products/moimcheckcard",
+      "termsUrl": null,
+      "docDate": "2026-12-14",
+      "annualFee": [
+        {
+          "brand": "MasterCard",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "MasterCard"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "카드 전체 실적 조건 없음(프로모션 캐시백은 건당 5만원 이상 결제 시 제공)",
+      "grace": null,
+      "spendExclusions": [],
+      "benefitExclusions": [
+        "가맹점별 1일 1회 초과 결제"
+      ],
+      "benefits": [
+        {
+          "group": "캐시백",
+          "label": "5만원 이상 결제 랜덤 캐시백",
+          "place": "국내외 모든 가맹점(5만원 이상 결제)",
+          "value": "300원 또는 3,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "cap": 3000,
+          "capScope": "건",
+          "limits": "가맹점별 1일 1회",
+          "conditions": [
+            "2026.1.1~12.31 프로모션",
+            "300원 또는 3,000원 무작위 지급이라 확정 금액 아님",
+            "준법감시인 심의필 26-2661(2026.12.14~2028.12.13)"
+          ]
+        }
+      ]
+    }
+  ]
+}
