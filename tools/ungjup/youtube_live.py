@@ -18,6 +18,8 @@
      날짜 최신순 4개만 남깁니다. 그래서 RSS가 하루 실패해도 공개된 최신 목록이 저장소의 옛 목록으로 돌아가지 않습니다.
   2) RSS를 못 받거나(차단·시간 초과·형식 오류) 맞는 영상이 0개면 그 채널은 1)의 목록을 그대로 둡니다. 빈 목록으로 덮지 않습니다.
   3) 채널의 `updated`는 RSS를 실제로 읽어 맞는 영상을 찾았을 때만 바꿉니다.
+  4) 4줄 요약이 없는 영상은 목록에 내보내지 않고 그 채널의 이전 요약 영상 4개를 유지합니다.
+     (GitHub Actions는 YouTube 자막 요청을 차단하므로 요약은 Mac 로컬 동기화가 채워 커밋)
 """
 import json, re, sys
 import urllib.request
@@ -106,6 +108,13 @@ def valid_items(d):
     return [i for i in items if isinstance(i, dict) and ID_OK.match(str(i.get("id", ""))) and i.get("title") and i.get("date")]
 
 
+def has_full_summary(item):
+    """화면에 내보낼 수 있는 4줄 요약인지(빈 줄·90자 초과 없음)."""
+    lines = item.get("summary") if isinstance(item, dict) else None
+    return (isinstance(lines, list) and len(lines) == 4
+            and all(isinstance(s, str) and 0 < len(s.strip()) <= 90 for s in lines))
+
+
 def merge(*lists, keep=KEEP):
     """앞 목록이 우선(같은 id면 앞의 제목·날짜). 날짜 최신순, 같은 날이면 먼저 나온 순."""
     by_id = {}
@@ -119,7 +128,28 @@ def merge(*lists, keep=KEEP):
                     and all(isinstance(s, str) and 0 < len(s.strip()) <= 90 for s in lines)
                     and (len(lines), quality[source]) > (len(row.get('summary', [])), quality.get(row.get('summarySource'), 0))):
                 row.update(summary=lines, summarySource=source)
-    return sorted(by_id.values(), key=lambda i: i["date"], reverse=True)[:keep]
+    out = sorted(by_id.values(), key=lambda i: i["date"], reverse=True)
+    return out if keep is None else out[:keep]
+
+
+def ensure_summaries(data, *sources):
+    """요약 없는 영상은 목록에 내보내지 않는다. 대신 그 채널의 이전 4줄 요약 영상을 남긴다.
+
+    GitHub Actions 러너는 YouTube 자막 요청을 차단(RequestBlocked)해서 배포 때
+    새 영상 요약을 채우지 못한다. 그런 날에도 화면이 빈 요약으로 바뀌지 않도록,
+    새 영상은 요약이 붙기 전까지 공개 목록에서 보류하고 기존 요약 영상 4개를 유지한다.
+    요약이 생기면(로컬 요약 작업·reviewed 커밋) 날짜순으로 다시 앞에 들어온다.
+    """
+    for ch in data.get("channels", []):
+        extra = []
+        for src in sources:
+            other = src if isinstance(src, dict) and "items" in src and "channels" not in src else channel_of(src, ch.get("key"))
+            extra.append(valid_items(other))
+        pool = merge(ch.get("items", []), *extra, keep=None)
+        complete = [i for i in pool if has_full_summary(i)]
+        if complete:
+            ch["items"] = complete[:KEEP]
+    return data
 
 
 def channel_of(d, key):
@@ -208,6 +238,7 @@ def main(argv):
         return 0
     if not offline:
         fill_missing(data)
+    ensure_summaries(data, live, repo)
     items = [v for ch in data['channels'] for v in ch['items']]
     print(f"youtube_live: 요약 {sum(bool(v.get('summary')) for v in items)}/{len(items)}개")
     if data == repo:
