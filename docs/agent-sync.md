@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-15 08:58 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-15 09:33 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,8 @@ _자동 생성 2026-12-15 08:58 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1030](https://github.com/uio412-source/my-website/pull/1030) | Pickle | feat(cards): 같은 상품군·같은 혜택 카드를 묶어 한 줄로 | 2026-12-15 09:24 | 6파일 · paymorevent/ 5 · docs/ 1 | 머지 |
+| [#1029](https://github.com/uio412-source/my-website/pull/1029) | Pickle | chore(agent): Pickle 12-15 추천순 정책 작업(PR #1028) 기록 — 잠금 해제 | 2026-12-15 08:59 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1028](https://github.com/uio412-source/my-website/pull/1028) | Pickle | feat(cards): 추천순을 보편적 사용성·피킹률 정책으로 교체 | 2026-12-15 08:51 | 6파일 · paymorevent/ 5 · docs/ 1 | 머지 |
 | [#1027](https://github.com/uio412-source/my-website/pull/1027) | ChatGPT | feat(stocks): 인사이트에 수페TV 채널·영상 4편과 4줄 요약 추가 | 2026-12-15 08:17 | 12파일 · data/ 3 · assets/ 2 · docs/ 2 외 3곳 | 머지 |
 | [#1026](https://github.com/uio412-source/my-website/pull/1026) | Pickle | fix(deploy): Cloudflare 빌드에 페이사 해외행사·환율·바이낸스 Earn 단계 추가 | 2026-12-15 07:25 | 4파일 · data/ 2 · docs/ 1 · tools/cloudflare_buil… | 머지 |
@@ -60,8 +62,6 @@ _자동 생성 2026-12-15 08:58 KST · `python tools/data/agent_sync.py` · 기�
 | [#1007](https://github.com/uio412-source/my-website/pull/1007) | Quote-big | Stocks 명언 칸 2배·차트 축소 | 2026-12-14 11:28 | 2파일 · assets/ 1 · 루트 1 | 머지 |
 | [#1006](https://github.com/uio412-source/my-website/pull/1006) | Pickle | chore(agent): Pickle 12-14 전 영역 최신화 기록 | 2026-12-14 06:11 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1005](https://github.com/uio412-source/my-website/pull/1005) | Pickle | data(hotels): 12-14 최신화 — IHG 2027 1분기 2X 포인트 신규, 현대 NOL 발급… | 2026-12-14 06:07 | 4파일 · data/ 1 · data/inbox/hotel-events 1 · hot… | 머지 |
-| [#1004](https://github.com/uio412-source/my-website/pull/1004) | Pickle | fix(cards): 카드 13일차 야간 검수 — 롯데 상품설명서 PDF·MG 16장·국민행복 A/B/C | 2026-12-14 03:17 | 9파일 · data/ 3 · data/inbox/card-terms 3 · docs/… | 머지 |
-| [#1003](https://github.com/uio412-source/my-website/pull/1003) | Verify-ci | 배포마다 규칙 감사·검산 | 2026-12-13 16:32 | 1파일 · .github/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -106,10 +106,9 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #1027 feat(stocks): 인사이트에 수페TV 채널·영상 4편… | 2026-12-15 08:17 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 38건 |
-| Pickle | `data/agent-notes/pickle.json` | #1028 feat(cards): 추천순을 보편적 사용성·피킹률 정책으… | 2026-12-15 08:51 | 4건 |
+| Pickle | `data/agent-notes/pickle.json` | #1030 feat(cards): 같은 상품군·같은 혜택 카드를 묶어 … | 2026-12-15 09:24 | 4건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 | Conservative | **없음 — 만들어 주세요** | #993 계산 엔진 보수화(과대계산 방지) | 2026-12-13 15:11 | 0건 |
-| En | **없음 — 만들어 주세요** | #989 AI 계산: 영문 프롬프트·출력 고정·조합 모드·UI | 2026-12-13 14:54 | 0건 |
 | En2 | **없음 — 만들어 주세요** | #991 AI 계산 개편: 엔진·다이제스트·조합 모드 | 2026-12-13 15:03 | 0건 |
 | Engine2 | **없음 — 만들어 주세요** | #992 계산 엔진 보정(한도·전용업종 가드) | 2026-12-13 15:06 | 0건 |
 | Exclusions | **없음 — 만들어 주세요** | #1000 실적 제외 규칙·전수검사·내 혜택 안내 | 2026-12-13 16:21 | 0건 |
