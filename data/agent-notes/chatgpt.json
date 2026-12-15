@@ -1,9 +1,15 @@
 {
   "agent": "ChatGPT",
   "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-  "updatedAt": "2026-12-15T07:28:35+09:00",
+  "updatedAt": "2026-12-15T17:34:00+09:00",
   "lock": null,
   "runs": [
+    {
+      "at": "2026-12-15T17:34:00+09:00",
+      "kind": "cards-ui",
+      "summary": "iM 부자되세요 홈쇼핑 신용·체크 분리. 카드 종류, 실적, 금액 조건을 목록 묶음 판단에 반영. 회귀 11개와 전체 prebuild·사이트 빌드 통과; 카드 DB·엑셀·피킹률 변경 없음.",
+      "queueKeys": []
+    },
     {
       "at": "2026-12-15T07:28:35+09:00",
       "kind": "stocks-ui",
