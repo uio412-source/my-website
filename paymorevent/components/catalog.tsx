@@ -19,6 +19,7 @@ import {ELIGIBILITY_THEMES, hotelTier, useFit} from '@/lib/card-themes';
 import {browseThemes} from '@/lib/customer-copy';
 import {cardPath} from '@/lib/card-presentation';
 import {recommendScore} from '@/lib/recommend-order';
+import {bundleCards, rowCount, type CardBundle} from '@/lib/card-bundles';
 import {valetRules} from '@/lib/hotel-valet';
 import {sitePath} from '@/lib/site-path';
 import {CompareDock, CompareToggle} from '@/components/compare';
@@ -65,6 +66,23 @@ function CardFeatureTicker({features}: {features: string[]}) {
       {segment(false)}{rolling && segment(true)}
     </span>
   </span>;
+}
+/** 묶인 카드(같은 상품군·같은 혜택) 줄의 사실 표시: 카드 종류·연회비·전월실적이 카드마다 다르면 범위로 */
+function bundleFacts(bundle: CardBundle): string[] {
+  const card = bundle.card;
+  const restricted = bundle.members.some(member => RESTRICTED.test(member.name));
+  if (bundle.members.length === 1) {
+    return [typeLabel(card.type), feeLabel(card.annualFeeMin), spendShort(card), card.discontinuedAt !== undefined ? '발급 종료' : '', restricted ? '가입 대상 제한' : ''].filter((v): v is string => !!v);
+  }
+  const types = [...new Set(bundle.members.map(member => typeLabel(member.type)))].join('·');
+  const fees = bundle.members.map(member => member.annualFeeMin).filter((fee): fee is number => fee !== null);
+  const feeText = !fees.length ? null
+    : Math.min(...fees) === Math.max(...fees) ? feeLabel(Math.min(...fees))
+    : `연회비 ${Math.min(...fees) === 0 ? '무료' : won(Math.min(...fees))}~${won(Math.max(...fees))}`;
+  const spends = [...new Set(bundle.members.map(spendShort).filter((v): v is string => !!v))];
+  const spendText = spends.length === 1 ? spends[0] : spends.length ? '전월실적 카드마다 다름' : null;
+  const issuers = new Set(bundle.members.map(member => member.issuer)).size;
+  return [types, feeText, spendText, issuers > 1 ? `발급사 ${issuers}곳` : '', restricted ? '가입 대상 제한' : ''].filter((v): v is string => !!v);
 }
 const groupOf = (issuer: string) => issuerGroup(issuer);
 // 카드사 줄 칩: 카드사 타일을 붙여 혜택 칩과 구분
@@ -137,6 +155,9 @@ function CardsView({cards, events, onOpenCashback}: {cards: Card[]; events: Offe
   const [sort, setSort] = useState('best');
   const [more, setMore] = useState(PAGE);
   const [panel, setPanel] = useState(false);
+  // '외 N종 보기'로 펼친 묶음 (대표 카드 id)
+  const [openBundles, setOpenBundles] = useState<string[]>([]);
+  const toggleBundle = (id: string) => setOpenBundles(prev => prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]);
   const [tickersPaused, setTickersPaused] = useState(() => {
     try { return localStorage.getItem(PAUSE_CARD_TICKERS_KEY) === '1'; } catch { return false; }
   });
@@ -210,19 +231,21 @@ function CardsView({cards, events, onOpenCashback}: {cards: Card[]; events: Offe
     out.sort(by[sort]);
     // 같은 카드의 브랜드·디자인 변형은 하나로
     const seen = new Set<string>();
-    return out.filter(({c}) => { const k = cardFamilyKey(c); if (seen.has(k)) return false; seen.add(k); return true; }).map(x => x.c);
+    const rows = out.filter(({c}) => { const k = cardFamilyKey(c); if (seen.has(k)) return false; seen.add(k); return true; }).map(x => x.c);
+    // 동일 상품군·동일 혜택 카드는 대표 1장으로 묶어 한 줄로 (lib/card-bundles.ts)
+    return bundleCards(rows);
   }, [cards, meta, query, themes, issuer, type, fee, spend, brand, kind, withEvents, mineOnly, wallet, walletKeys, sort]);
-  useEffect(() => setMore(PAGE), [query, themes, issuer, type, fee, spend, brand, kind, withEvents, mineOnly, sort]);
+  useEffect(() => { setMore(PAGE); setOpenBundles([]); }, [query, themes, issuer, type, fee, spend, brand, kind, withEvents, mineOnly, sort]);
 
   const pickTheme = (t: string) => setThemes(p => t === 'all' ? [] : p.includes(t) ? p.filter(x => x !== t) : [...p, t]);
   const advanced = [fee, spend, brand, kind].filter(v => v !== 'all').length + Number(withEvents);
   const anything = !!q || themes.length > 0 || issuer !== 'all' || type !== 'all' || advanced > 0 || mineOnly;
   const reset = () => { setQ(''); setThemes([]); setIssuer('all'); setType('all'); setFee('all'); setSpend('all'); setBrand('all'); setKind('all'); setWithEvents(false); setMineOnly(false); };
-  const families = useMemo(() => new Set(cards.map(cardFamilyKey)).size, [cards]);
+  const families = useMemo(() => rowCount(cards), [cards]);
   const visibleCards = filtered.slice(0, more);
-  const hasRollingTicker = visibleCards.some(card => {
-    const m = meta.get(card.id)!;
-    return cardTickerFeatures(card.id, m.best, m.hl).length > 1;
+  const hasRollingTicker = visibleCards.some(bundle => {
+    const m = meta.get(bundle.card.id)!;
+    return cardTickerFeatures(bundle.card.id, m.best, m.hl).length > 1;
   });
 
   return <>
@@ -260,16 +283,25 @@ function CardsView({cards, events, onOpenCashback}: {cards: Card[]; events: Offe
       </div>
     </div>
     <AdSlot placement="list"/>
-    {filtered.length ? <div className="mc-rows" data-tickers-paused={tickersPaused || undefined}>{visibleCards.map(c => {
+    {filtered.length ? <div className="mc-rows" data-tickers-paused={tickersPaused || undefined}>{visibleCards.map(bundle => {
+      const c = bundle.card;
       const m = meta.get(c.id)!;
+      const others = bundle.members.slice(1);
+      const open = others.length > 0 && openBundles.includes(c.id);
+      const panelId = `mc-bundle-${c.id}`;
       const recommendation = c.discontinuedAt === undefined && Object.hasOwn(COMMUNITY_PICKS, c.id) ? COMMUNITY_PICKS[c.id] : undefined;
       const ticker = cardTickerFeatures(c.id, m.best, m.hl);
       const curated = curatedCardFeatures(c.id);
-      const badge = badgeFor(badges, familyIds.get(cardFamilyKey(c)) ?? [c.id]);
-      const facts = [typeLabel(c.type), feeLabel(c.annualFeeMin), spendShort(c), c.discontinuedAt !== undefined ? '발급 종료' : '', RESTRICTED.test(c.name) ? '가입 대상 제한' : ''].filter(Boolean);
+      // 발급 지원금은 묶인 카드 중 가장 큰 금액(그 카드로 발급할 수 있는 금액)
+      const badge = badgeFor(badges, bundle.members.flatMap(member => familyIds.get(cardFamilyKey(member)) ?? [member.id]));
+      const facts = bundleFacts(bundle);
       const why = [...new Set(themes.filter(t => EXPLAINED.has(t)).map(t => whyFor(c, t)).filter((w): w is string => !!w))];
-      // 줄 전체가 링크(이름의 ::after가 줄을 덮음)이고, 비교 버튼만 따로 눌림
-      return <div key={c.id} className="mc-row mc-cardrow">
+      // 묶인 카드는 카드마다 피킹률이 다를 수 있어 범위로 보여 줌
+      const picks = bundle.members.map(member => meta.get(member.id)!.best).filter((v): v is number => v !== null);
+      const pickMin = picks.length ? Math.min(...picks) : null;
+      const pickMax = picks.length ? Math.max(...picks) : null;
+      // 줄 전체가 링크(이름의 ::after가 줄을 덮음)이고, 묶음 펼치기·비교 버튼만 따로 눌림
+      const row = <div className="mc-row mc-cardrow">
         <CardArt card={c}/>
         <span className="mc-body">
           <span className="mc-card-kicker"><span className="mc-issuer">{c.issuer}</span><CardFeatureTicker features={ticker}/></span>
@@ -278,20 +310,43 @@ function CardsView({cards, events, onOpenCashback}: {cards: Card[]; events: Offe
           {why.map(w => <span key={w} className="mc-why">{w}</span>)}
           {curated.length > 0 && <span className="mc-ticker-transcript">주요 특징: {curated.join(' · ')}</span>}
           {m.hl.length > 0 && <span className="mc-hl">{m.hl.map(h => <i key={h}>{h}</i>)}</span>}
+          {others.length > 0 && <button type="button" className="mc-bundle-btn" aria-expanded={open} aria-controls={panelId} onClick={() => toggleBundle(c.id)}>
+            같은 혜택 {bundle.members.length}종 <small>{open ? '접기' : '펼쳐 보기'}</small>
+          </button>}
           {badge && <button type="button" className="mc-issline" title={`${badge.source} · ${badge.spendCondition ?? '조건 확인'} — 발급이벤트에서 비교`} onClick={onOpenCashback}>
             발급 지원금 최대 {won(badge.amount)}<small>{badge.source}</small>
           </button>}
         </span>
         <span className="mc-side">
-          {m.best !== null && <span className="mc-pick"><small>최대 피킹률</small>{formatPicking(m.best)}%</span>}
+          {pickMax !== null && <span className="mc-pick"><small>최대 피킹률</small>{pickMin === pickMax ? `${formatPicking(pickMax)}%` : `${formatPicking(pickMin!)}~${formatPicking(pickMax)}%`}</span>}
           {m.events > 0 && <span className="mc-pill">이벤트 {m.events}</span>}
           <WalletButton id={c.id} compact/>
           <CompareToggle id={c.id} compact/>
         </span>
       </div>;
+      return <div key={c.id} className="mc-entry">{row}
+        {open && <ul className="mc-bundle-list" id={panelId}>
+          {others.map(member => {
+            const mm = meta.get(member.id)!;
+            const memberFacts = [member.issuer, typeLabel(member.type), feeLabel(member.annualFeeMin), spendShort(member), member.discontinuedAt !== undefined ? '발급 종료' : '', RESTRICTED.test(member.name) ? '가입 대상 제한' : ''].filter((v): v is string => !!v);
+            return <li key={member.id}>
+              <span className="mc-body">
+                <a className="mc-name" href={cardPath(member.id)}>{member.familyName ?? member.name}</a>
+                <span className="mc-facts">{memberFacts.join(' · ')}</span>
+              </span>
+              <span className="mc-side">
+                {mm.best !== null && <span className="mc-pick"><small>최대 피킹률</small>{formatPicking(mm.best)}%</span>}
+                <WalletButton id={member.id} compact/>
+                <CompareToggle id={member.id} compact/>
+              </span>
+            </li>;
+          })}
+        </ul>}
+      </div>;
     })}</div> : <Empty title="조건에 맞는 카드가 없어요. 조건을 줄여 보세요." action={{label: '전체 카드 보기', onClick: reset}}/>}
     {filtered.length > more && <button type="button" className="mc-more" onClick={() => setMore(n => n + PAGE)}>더 보기 ({(filtered.length - more).toLocaleString('ko-KR')}개 남음)</button>}
     <CompareDock cards={cards} events={events}/>
+    {visibleCards.some(bundle => bundle.members.length > 1) && <p className="mc-note">같은 상품군에서 혜택까지 같은 카드는 한 줄로 묶었어요. '같은 혜택 N종 펼쳐 보기'를 누르면 카드 종류·발급사만 다른 카드를 볼 수 있어요.</p>}
     <p className="mc-note">둘째 달 피킹률 = 월 혜택 ÷ 총결제액 × 100. 실적에서 빠지는 혜택 결제는 실적 충족액에 더합니다.</p>
   </>;
 }

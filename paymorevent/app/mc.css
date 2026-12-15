@@ -117,6 +117,9 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
   padding: 12px 14px; color: inherit; text-decoration: none;
 }
 .mc-row + .mc-row { border-top: 1px solid var(--mc-border); }
+/* 목록 한 줄은 .mc-entry 로 감싸므로(묶음 펼치기 목록을 줄 밖에 두기 위해) 구분선은 형제 사이에 그립니다 */
+.mc-rows > * + * { border-top: 1px solid var(--mc-border); }
+.mc-entry > .mc-row + * { border-top: 0; }
 @media (hover: hover) { .mc-row:hover { background: var(--mc-bg-alt); } }
 .mc-row:focus-visible { outline: 2px solid var(--mc-primary); outline-offset: -2px; }
 .mc-body { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -154,6 +157,32 @@ h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
 .mc-dd { font-size: .8rem; font-weight: 800; }
 .mc-dd.soon { color: var(--mc-pink); }
 .mc-end { font-size: .7rem; color: var(--mc-muted); }
+
+/* ----- 동일 상품군 묶음 (2026-12-15) ----- */
+/* 대표 카드 줄 아래에 카드 종류·발급사만 다른 카드를 펼쳐 보여 줍니다 */
+.mc-bundle-btn {
+  position: relative; z-index: 1; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 4px; padding: 2px 9px; border-radius: 8px; cursor: pointer; font: inherit;
+  font-size: .72rem; font-weight: 800; line-height: 1.7;
+  color: var(--mc-primary); border: 1px solid color-mix(in srgb, var(--mc-primary) 38%, transparent);
+  background: color-mix(in srgb, var(--mc-primary) 9%, var(--mc-bg));
+}
+.mc-bundle-btn small { font-size: .66rem; font-weight: 700; color: var(--mc-muted); }
+@media (hover: hover) { .mc-bundle-btn:hover { background: color-mix(in srgb, var(--mc-primary) 17%, var(--mc-bg)); } }
+.mc-bundle-btn:focus-visible { outline: 2px solid var(--mc-primary); outline-offset: 1px; }
+.mc-bundle-list { list-style: none; margin: 0; padding: 2px 14px 10px 90px; background: var(--mc-bg-alt); }
+.mc-bundle-list li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  padding: 8px 0; border-top: 1px dashed var(--mc-border);
+}
+.mc-bundle-list .mc-side { flex-direction: row; align-items: center; gap: 8px; }
+.mc-bundle-list .mc-name { color: inherit; text-decoration: none; font-size: .86rem; font-weight: 700; }
+@media (hover: hover) { .mc-bundle-list .mc-name:hover { color: var(--mc-primary); text-decoration: underline; } }
+.mc-bundle-list .mc-name:focus-visible { outline: 2px solid var(--mc-primary); outline-offset: 1px; border-radius: 4px; }
+.mc-bundle-list .mc-pick { font-size: .92rem; }
+@media (max-width: 520px) {
+  .mc-bundle-list { padding-left: 14px; }
+}
 
 /* ----- 내 카드로 찾기 ----- */
 .mc-mine { position: relative; margin-bottom: 10px; }
