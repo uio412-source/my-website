@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T08:58:37+09:00",
+  "generatedAt": "2026-12-15T09:33:12+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -973,15 +973,31 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-15T09:00:00+09:00",
+      "updatedAt": "2026-12-15T09:45:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1028,
-        "title": "feat(cards): 추천순을 보편적 사용성·피킹률 정책으로 교체",
-        "mergedAt": "2026-12-14T23:51:57Z",
-        "mergedAtKST": "2026-12-15 08:51"
+        "number": 1030,
+        "title": "feat(cards): 같은 상품군·같은 혜택 카드를 묶어 한 줄로",
+        "mergedAt": "2026-12-15T00:24:16Z",
+        "mergedAtKST": "2026-12-15 09:24"
       },
       "runs": [
+        {
+          "at": "2026-12-15T09:45:00+09:00",
+          "kind": "code",
+          "pr": 1030,
+          "summary": "Mr. Cards 목록 '동일 상품군·동일 혜택 묶음'(현정 님 지시: \"동일 상품군(부자되세요) 같은 혜택이면 묶음처리하자\"). 같은 상품군 카드가 발급사·카드 종류·디자인만 다르게 여러 줄을 차지하던 것을, paymorevent/lib/card-bundles.ts에서 ① 상품군 이름(발급사 접두어 BC·BNK·NH·iM·IBK·MG·KB·SC제일은행과 괄호 부가표기 (신용)·(체크)·(비씨)·(캐릭터형) 제거)이 같고 ② 혜택 줄 수·요율이 같으며 혜택마다 이름·설명 토큰 자카드 0.65 이상이고 ③ 같은 issuerGroup일 때만 대표 1장으로 묶도록 판정(부자되세요 하드코딩 없음). 혜택이 다르면 이름이 비슷해도 따로(부자되세요 아파트카드 농협 40/80만원·하나로마트 ↔ iM 30/60만원·병원·약국, 유사도 0.10~0.17), 소개 문구 한 줄뿐인 카드는 판정 제외. 화면(components/catalog.tsx)은 필터·검색·변형 접기 뒤에 묶고, 대표는 정렬에서 가장 앞선 카드(정렬·검색 우선순위 유지), '같은 혜택 N종 펼쳐 보기'로 나머지 카드(발급사·종류·연회비·전월실적·피킹률, 각 카드 상세/내 지갑/비교) 펼침, 대표 줄 사실은 범위(체크·신용 · 연회비 무료~5,000원 · 전월실적 카드마다 다름)·피킹률 최소~최대%, 발급 지원금 배지는 묶인 카드 중 최대. 목록 머리 N/M종의 M은 묶음까지 접은 줄 수(rowCount). 결과: 카드 1,579 → 변형 접기 1,475줄 → 묶음 1,467줄(8묶음 16장: IBK-Syrup 신용·체크, 국민행복카드 신용·체크 각각 IBK·iM, 용인시민카드 신용·체크, KB Pay 챌린지+·챌린지, 부자되세요 홈쇼핑 신용·체크, 우리 화물차유류구매 개인신용·개인체크, 카드의정석 화물복지카드(체크)·카드의정석 화물복지카드+). 부자되세요 계열 6장 → 5줄(홈쇼핑만 묶임). docs/card-bundles.md에 기준·화면·수치 기록.",
+          "tests": "이 환경에 node가 없어 Node 22.24.0(/workspace/.tools)로 실행 — node --test scripts/*.test.mjs 118건 통과(신규 card-bundles 10건 포함: 부자되세요 홈쇼핑 묶임, 아파트카드·소개문구 한 줄·다른 카드사·요율만 같은 남의 상품 안 묶임, 실제 DB 확인), npm run build 성공(prebuild에 picking-parity·recommend-order·card-bundles 등록)",
+          "live": "https://uio412-source.github.io/my-website/paymorevent/#cards · https://mr-series.pages.dev/paymorevent/ — 1,467/1,467종, '부자되세요 홈쇼핑카드(체크)' 한 줄 + '같은 혜택 2종 펼쳐 보기'(펼치면 부자되세요 홈쇼핑카드(신용) iM뱅크 신용 연회비 5,000원 전월 20만원 5.85%), 검색 '부자되세요' 5줄, '신용' 탭에서 묶음이 신용 한 줄로 축소. Cloudflare(mr-series) 반영은 머지 후 약 4~5분",
+          "skipped": [
+            {
+              "target": "ai/pickle 브랜치 PR 단계 CI",
+              "reason": "자동 머지 워크플로가 ai/gemini·claude·codex·updates만 대상이라 ai/pickle은 skipping(기존 알려진 현상)",
+              "retry": "PR CI 대상에 ai/pickle을 넣을지 정한 뒤 반영",
+              "status": "open"
+            }
+          ]
+        },
         {
           "at": "2026-12-15T09:00:00+09:00",
           "kind": "code",
@@ -1980,20 +1996,6 @@
       "runs": [],
       "openIssues": 0
     },
-    "En": {
-      "noteFile": null,
-      "role": "",
-      "updatedAt": null,
-      "lock": null,
-      "lastMergedPR": {
-        "number": 989,
-        "title": "AI 계산: 영문 프롬프트·출력 고정·조합 모드·UI",
-        "mergedAt": "2026-12-13T05:54:09Z",
-        "mergedAtKST": "2026-12-13 14:54"
-      },
-      "runs": [],
-      "openIssues": 0
-    },
     "En2": {
       "noteFile": null,
       "role": "",
@@ -2283,7 +2285,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 289.5,
+      "ageHours": 290.1,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2410,6 +2412,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1030,
+      "title": "feat(cards): 같은 상품군·같은 혜택 카드를 묶어 한 줄로",
+      "agent": "Pickle",
+      "branch": "ai/pickle/cards-bundle-same-series",
+      "state": "MERGED",
+      "mergedAt": "2026-12-15T00:24:16Z",
+      "mergedAtKST": "2026-12-15 09:24",
+      "createdAt": "2026-12-15T00:23:44Z",
+      "createdAtKST": "2026-12-15 09:23",
+      "area": "6파일 · paymorevent/ 5 · docs/ 1",
+      "files": 6,
+      "url": "https://github.com/uio412-source/my-website/pull/1030"
+    },
+    {
+      "number": 1029,
+      "title": "chore(agent): Pickle 12-15 추천순 정책 작업(PR #1028) 기록 — 잠금 해제",
+      "agent": "Pickle",
+      "branch": "ai/pickle/rec-order-record-1215",
+      "state": "MERGED",
+      "mergedAt": "2026-12-14T23:59:12Z",
+      "mergedAtKST": "2026-12-15 08:59",
+      "createdAt": "2026-12-14T23:58:45Z",
+      "createdAtKST": "2026-12-15 08:58",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1029"
+    },
     {
       "number": 1028,
       "title": "feat(cards): 추천순을 보편적 사용성·피킹률 정책으로 교체",
@@ -2927,34 +2957,6 @@
       "area": "6파일 · paymorevent/ 5 · tools/ai 1",
       "files": 6,
       "url": "https://github.com/uio412-source/my-website/pull/991"
-    },
-    {
-      "number": 990,
-      "title": "AI 계산 개편: 엔진·다이제스트·조합 모드",
-      "agent": "En",
-      "branch": "ai/en",
-      "state": "CLOSED",
-      "mergedAt": null,
-      "mergedAtKST": "-",
-      "createdAt": "2026-12-13T06:02:52Z",
-      "createdAtKST": "2026-12-13 15:02",
-      "area": "6파일 · paymorevent/ 5 · tools/ai 1",
-      "files": 6,
-      "url": "https://github.com/uio412-source/my-website/pull/990"
-    },
-    {
-      "number": 989,
-      "title": "AI 계산: 영문 프롬프트·출력 고정·조합 모드·UI",
-      "agent": "En",
-      "branch": "ai/en",
-      "state": "MERGED",
-      "mergedAt": "2026-12-13T05:54:09Z",
-      "mergedAtKST": "2026-12-13 14:54",
-      "createdAt": "2026-12-13T05:54:06Z",
-      "createdAtKST": "2026-12-13 14:54",
-      "area": "2파일 · paymorevent/ 2",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/989"
     }
   ],
   "queue": {
