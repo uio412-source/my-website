@@ -1,0 +1,34 @@
+{
+ "type": "card-events",
+ "issuer": "삼성카드",
+ "collectedAt": "2026-12-16",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://www.samsungcard.com/personal/event/ing/UHPPBE1401M0.jsp"
+ ],
+ "events": [
+  {
+   "id": "samsung-202612-unionpay-usd50",
+   "kind": "card",
+   "title": "UnionPay 이용하면 최대 USD 50 할인",
+   "summary": "해외 오프라인 10% 즉시할인, 카드당 5회 총 USD 50",
+   "category": "해외/여행",
+   "startsAt": "2026-12-10",
+   "endsAt": "2027-02-28",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "UnionPay 브랜드로 표시된 삼성 개인신용카드(가족카드 포함), 카드 승인일 기준",
+    "행사 전 카드번호 사전 등록 필요(등록 화면에서 SMS 인증 후 유효 카드번호 등록)",
+    "중국 본토·홍콩·마카오·대만·일본·태국·베트남 내 오프라인 가맹점에서 건별 USD 30 이상 결제 시 10% 즉시할인",
+    "1회당 할인 한도 USD 10, 카드당 5회 제공으로 총 USD 50",
+    "예산 소진 시 조기 종료, 결제 취소 시 혜택 제공 횟수 차감",
+    "유니온페이 타 할인 프로모션과 중복 적용 불가(더 높은 혜택 자동 적용)"
+   ],
+   "url": "https://www.samsungcard.com/personal/event/ing/UHPPBE1403M0.jsp?cms_id=3765581",
+   "cashbackAmount": null,
+   "cashbackIsMaximum": true,
+   "channel": "카드사 공식"
+  }
+ ]
+}
