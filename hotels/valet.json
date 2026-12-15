@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updatedAt": "2026-12-01",
+ "updatedAt": "2026-12-02",
  "hotels": [
   {
    "id": "pullman",
@@ -8294,6 +8294,322 @@
      "catalogId": null
     }
    ]
+  },
+  {
+   "id": "hana-mastercard-world",
+   "issuer": "하나카드",
+   "provider": "issuer_selection",
+   "brand": "Mastercard",
+   "tier": "World",
+   "minimumSpend": 300000,
+   "spendScope": "전월 이용실적",
+   "spendExclusions": "",
+   "monthlyLimit": null,
+   "quotaScope": "per_hotel",
+   "familyQuota": false,
+   "grace": "최초 카드 사용등록 후 다음 달 말일까지는 전월 30만원 미만에도 제공",
+   "parking": "무료 주차 시간은 호텔별",
+   "visit": "호텔 영업장을 이용하지 않으면 호텔에 따라 발렛·주차요금이 청구될 수 있음",
+   "useRequired": true,
+   "proof": "대상 카드·주차권·당일 호텔 이용 영수증 제시",
+   "notes": [
+    "개인회원 이용 횟수 제한 없음, 법인회원 호텔별 월 10회, 가족회원 호텔별 월 5회",
+    "본인 차량에 한해 제공(타인 차량 불가)",
+    "호텔 영업장을 이용하지 않으면 호텔에 따라 발렛·주차요금이 청구될 수 있음"
+   ],
+   "source": "https://m.hanacard.co.kr/leaflet/MW/MW001_20260209.pdf",
+   "checkedAt": "2026-03-20",
+   "hotelIds": [
+    "pullman",
+    "walkerhill",
+    "grand-hyatt",
+    "swiss",
+    "plaza",
+    "koreana",
+    "park-hyatt",
+    "mayfield",
+    "conrad",
+    "riviera",
+    "lescape",
+    "vista",
+    "jw-ddm",
+    "jw-seoul",
+    "mondrian",
+    "banyan",
+    "garden",
+    "shilla",
+    "dragon-city",
+    "sofitel",
+    "novotel-gangnam",
+    "novotel-ddm",
+    "glad",
+    "courtyard-ts",
+    "meridien",
+    "oakwood",
+    "mea",
+    "naru"
+   ],
+   "hotelOverrides": {
+    "jw-seoul": {
+     "monthlyLimit": null,
+     "note": "당일 호텔 영업장 50,000원 이상 영수증이 있어야 무료예요.",
+     "minReceipt": 50000
+    },
+    "lescape": {
+     "monthlyLimit": null,
+     "note": "당일 호텔 영업장 30,000원 이상 영수증이 있어야 무료예요.",
+     "minReceipt": 30000
+    },
+    "jw-ddm": {
+     "monthlyLimit": null,
+     "note": "당일 호텔 영업장 30,000원 이상 영수증이 있어야 무료예요.",
+     "minReceipt": 30000
+    },
+    "mondrian": {
+     "monthlyLimit": null,
+     "note": "당일 호텔 영업장 25,000원 이상 영수증이 있어야 무료예요.",
+     "minReceipt": 25000
+    },
+    "koreana": {
+     "monthlyLimit": null,
+     "note": "당일 호텔 영업장 25,000원 이상 영수증이 있어야 무료예요.",
+     "minReceipt": 25000
+    },
+    "park-hyatt": {
+     "monthlyLimit": null,
+     "note": "당일 호텔 영업장 20,000원 이상 영수증이 있어야 무료예요.",
+     "minReceipt": 20000
+    }
+   },
+   "cards": [
+    {
+     "key": "c0",
+     "name": "CLUB1 100",
+     "catalogId": null
+    },
+    {
+     "key": "c1",
+     "name": "CLUB1 200",
+     "catalogId": "hana-10764"
+    },
+    {
+     "key": "c2",
+     "name": "하나기업카드",
+     "catalogId": null
+    }
+   ],
+   "validThrough": "2026-12-31"
+  },
+  {
+   "id": "bc-visa-platinum",
+   "issuer": "BC카드",
+   "provider": "issuer_selection",
+   "brand": "Visa",
+   "tier": "Platinum",
+   "minimumSpend": 300000,
+   "spendScope": "전월 이용실적",
+   "spendExclusions": "",
+   "monthlyLimit": 3,
+   "quotaScope": "hotel_airport",
+   "familyQuota": false,
+   "grace": "카드 수령일로부터 다음 달 말까지 실적 무관(안내문 공통 조건)",
+   "parking": "일 3시간 무료 · 초과 유료",
+   "visit": "호텔 객실·식음료업장(연회장 제외) 이용을 위해 내방한 본인에 한해 제공",
+   "useRequired": true,
+   "proof": "대상 카드·주차권·당일 호텔 이용 영수증 제시",
+   "notes": [
+    "호텔·공항(인천 T1/T2·김포·김해) 통합 월 3회",
+    "3개월(이용 시점 기준 3개월 전 1일~전월 말일) 국내 신용판매 금액 합산 30만원 이상 (직전 3개월 기준, 전월 실적 아님)",
+    "본인 차량에 한해 제공(타인 차량 제외)",
+    "호텔 객실·식음료업장(연회장 제외) 이용을 위해 내방한 본인에 한해 제공"
+   ],
+   "source": "https://www.bccard.com/down/individual/customer/46_platinum_261023_brand_choice.pdf",
+   "checkedAt": "2026-10-19",
+   "hotelIds": [
+    "walkerhill",
+    "grand-hyatt",
+    "glad",
+    "novotel-gangnam",
+    "novotel-ddm",
+    "fairmont",
+    "lescape",
+    "meridien",
+    "mea",
+    "mayfield",
+    "mondrian",
+    "banyan",
+    "garden",
+    "vista",
+    "dragon-city",
+    "sofitel",
+    "swiss",
+    "andaz",
+    "pullman",
+    "oakwood",
+    "conrad",
+    "naru",
+    "koreana",
+    "ac-gangnam",
+    "jw-ddm",
+    "mercure-gangnam"
+   ],
+   "hotelOverrides": {
+    "lescape": {
+     "monthlyLimit": 3,
+     "note": "당일 호텔 영업장 30,000원 이상 영수증이 있어야 무료예요. 3만원 이상 호텔 영업장 영수증 제시",
+     "minReceipt": 30000
+    },
+    "mondrian": {
+     "monthlyLimit": 3,
+     "note": "호텔 영업장 영수증 제시(금액 조건 없음)"
+    },
+    "koreana": {
+     "monthlyLimit": 3,
+     "note": "당일 호텔 영업장 25,000원 이상 영수증이 있어야 무료예요. 2만5천원 이상 호텔 영업장 영수증 제시",
+     "minReceipt": 25000
+    },
+    "mercure-gangnam": {
+     "monthlyLimit": 3,
+     "note": "당일 호텔 영업장 20,000원 이상 영수증이 있어야 무료예요. 2만원 이상 호텔 영업장 영수증 제시",
+     "minReceipt": 20000
+    }
+   },
+   "cards": [
+    {
+     "key": "c0",
+     "name": "스카이패스카드",
+     "catalogId": null
+    },
+    {
+     "key": "c1",
+     "name": "아시아나클럽카드",
+     "catalogId": null
+    },
+    {
+     "key": "c2",
+     "name": "비씨TOP포인트카드",
+     "catalogId": null
+    },
+    {
+     "key": "c3",
+     "name": "Nobles카드",
+     "catalogId": null
+    },
+    {
+     "key": "c4",
+     "name": "BC Miles",
+     "catalogId": null
+    }
+   ],
+   "validThrough": "2026-12-31"
+  },
+  {
+   "id": "bc-mastercard-platinum",
+   "issuer": "BC카드",
+   "provider": "issuer_selection",
+   "brand": "Mastercard",
+   "tier": "Platinum",
+   "minimumSpend": 300000,
+   "spendScope": "전월 이용실적",
+   "spendExclusions": "",
+   "monthlyLimit": 3,
+   "quotaScope": "hotel_airport",
+   "familyQuota": false,
+   "grace": "카드 수령일로부터 다음 달 말까지 실적 무관(안내문 공통 조건)",
+   "parking": "일 3시간 무료 · 초과 유료",
+   "visit": "호텔 객실·식음료업장(연회장 제외) 이용을 위해 내방한 본인에 한해 제공",
+   "useRequired": true,
+   "proof": "대상 카드·주차권·당일 호텔 이용 영수증 제시",
+   "notes": [
+    "호텔·공항(인천 T1/T2·김포) 통합 월 3회",
+    "3개월(이용 시점 기준 3개월 전 1일~전월 말일) 국내 신용판매 금액 합산 30만원 이상 (직전 3개월 기준, 전월 실적 아님)",
+    "본인 차량에 한해 제공(타인 차량 제외)",
+    "호텔 객실·식음료업장(연회장 제외) 이용을 위해 내방한 본인에 한해 제공"
+   ],
+   "source": "https://www.bccard.com/down/individual/customer/46_platinum_261023_brand_choice.pdf",
+   "checkedAt": "2026-10-19",
+   "hotelIds": [
+    "pullman",
+    "walkerhill",
+    "grand-hyatt",
+    "glad",
+    "novotel-gangnam",
+    "novotel-ddm",
+    "mercure-gangnam",
+    "lescape",
+    "meridien",
+    "mea",
+    "mayfield",
+    "mondrian",
+    "banyan",
+    "vista",
+    "garden",
+    "dragon-city",
+    "swiss",
+    "courtyard-ts",
+    "conrad",
+    "park-hyatt",
+    "naru",
+    "shilla",
+    "koreana",
+    "jw-seoul",
+    "jw-ddm",
+    "oakwood"
+   ],
+   "hotelOverrides": {
+    "jw-seoul": {
+     "monthlyLimit": 1,
+     "note": "당일 호텔 영업장 50,000원 이상 영수증이 있어야 무료예요. 5만원 이상 호텔 영업장 당일 영수증 제시, 플래티늄 등급은 월 1회 제한",
+     "minReceipt": 50000
+    },
+    "lescape": {
+     "monthlyLimit": 3,
+     "note": "당일 호텔 영업장 30,000원 이상 영수증이 있어야 무료예요. 3만원 이상 호텔 영업장 당일 영수증 제시",
+     "minReceipt": 30000
+    },
+    "mondrian": {
+     "monthlyLimit": 3,
+     "note": "호텔 영업장 당일 영수증 제시(금액 조건 없음)"
+    },
+    "koreana": {
+     "monthlyLimit": 3,
+     "note": "당일 호텔 영업장 25,000원 이상 영수증이 있어야 무료예요. 2만5천원 이상 호텔 영업장 당일 영수증 제시",
+     "minReceipt": 25000
+    },
+    "park-hyatt": {
+     "monthlyLimit": 3,
+     "note": "당일 호텔 영업장 20,000원 이상 영수증이 있어야 무료예요. 2만원 이상 호텔 영업장 당일 영수증 제시",
+     "minReceipt": 20000
+    }
+   },
+   "cards": [
+    {
+     "key": "c0",
+     "name": "스카이패스카드",
+     "catalogId": null
+    },
+    {
+     "key": "c1",
+     "name": "아시아나클럽카드",
+     "catalogId": null
+    },
+    {
+     "key": "c2",
+     "name": "비씨TOP포인트카드",
+     "catalogId": null
+    },
+    {
+     "key": "c3",
+     "name": "Nobles카드",
+     "catalogId": null
+    },
+    {
+     "key": "c4",
+     "name": "BC Miles",
+     "catalogId": null
+    }
+   ],
+   "validThrough": "2026-12-31"
   }
  ],
  "pending": [
