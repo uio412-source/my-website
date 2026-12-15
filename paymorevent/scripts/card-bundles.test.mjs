@@ -19,6 +19,7 @@ const card = (patch = {}) => ({
 });
 const imCredit = card({id: 'im-credit', name: '부자되세요 홈쇼핑카드(신용)', type: 'credit', annualFeeMin: 5000});
 const imDebit = card({id: 'im-debit', name: '부자되세요 홈쇼핑카드(체크)', type: 'debit', annualFeeMin: 0, minimumSpend: 100000});
+const imCreditTwin = card({...imCredit, id: 'im-credit-twin', annualFeeMin: 7000});
 const busan = card({
   id: 'busan-1', issuer: '부산은행', name: 'BNK 부자되세요 홈쇼핑카드', minimumSpend: 200000,
   benefits: [benefit('한 장의 카드로 폭 넓게 즐기는 쇼핑 특화 카드', '한 장의 카드로 폭 넓게 즐기는 쇼핑 특화 카드')],
@@ -56,13 +57,19 @@ test('혜택 비교: 문구만 다르게 적은 같은 혜택은 같고, 요율�
   assert.equal(bundleKey(plain), null);
 });
 
-test('부자되세요 홈쇼핑카드(신용·체크)는 혜택이 같아 한 줄로 묶인다', () => {
-  const bundles = bundleCards([imCredit, imDebit]);
-  assert.equal(bundles.length, 1);
-  assert.equal(bundles[0].card.id, 'im-credit', '정렬에서 앞선 카드가 대표가 된다');
-  assert.deepEqual(bundles[0].members.map(member => member.id), ['im-credit', 'im-debit']);
+test('같은 상품군과 6%여도 신용·체크는 따로, 같은 조건의 신용 변형만 묶는다', () => {
+  const bundles = bundleCards([imCredit, imDebit, imCreditTwin]);
+  assert.deepEqual(bundles.map(bundle => bundle.members.map(member => member.id)), [['im-credit', 'im-credit-twin'], ['im-debit']]);
+  assert.equal(bundleCards([imCredit, {...imDebit, minimumSpend: null}]).length, 2, '요약에 실적이 누락되어도 분리');
 });
-
+test('카드 종류가 같아도 실적·혜택별 실적·정액 한도가 다르면 따로 남긴다', () => {
+  assert.equal(sameBenefits(imCredit, {...imCredit, minimumSpend: 200000}), false);
+  const limit = (detail, cap, minimumSpend) => card({benefits: [{...benefit('6대 홈쇼핑 할인', detail, '6%', minimumSpend), cap}]});
+  const detail = '대상 홈쇼핑 이용액 6% 할인, 월 최대 5만원 한도';
+  assert.equal(sameBenefits(limit(detail, '5만원', 200000), limit(detail, '3만원', 200000)), false);
+  assert.equal(sameBenefits(limit(detail, null, 200000), limit(detail, null, 100000)), false);
+  assert.equal(sameBenefits(limit(detail, null, 200000), limit(detail.replace('5만원', '3만원'), null, 200000)), false);
+});
 test('혜택이 다른 같은 접두어 카드는 묶지 않는다 — 부자되세요 아파트카드(농협 40/80만원 · iM 30/60만원)', () => {
   assert.equal(seriesKey(apartmentNh.name), seriesKey(apartmentIm.name), '상품군 이름은 같다');
   assert.equal(sameBenefits(apartmentNh, apartmentIm), false, '혜택 대상·조건이 달라 같은 혜택이 아니다');
@@ -85,9 +92,9 @@ test('혜택이 같아도 카드사 묶음이 다르면 묶지 않는다', () =>
 });
 
 test('한 상품군 안에서 혜택이 같은 카드만 골라 묶고, 나머지는 따로 남긴다', () => {
-  const bundles = bundleCards([imCredit, apartmentNh, imDebit, busan]);
+  const bundles = bundleCards([imCredit, apartmentNh, imCreditTwin, busan]);
   assert.equal(bundles.length, 3);
-  assert.deepEqual(bundles.map(bundle => bundle.members.map(member => member.id)), [['im-credit', 'im-debit'], ['nh-apt'], ['busan-1']]);
+  assert.deepEqual(bundles.map(bundle => bundle.members.map(member => member.id)), [['im-credit', 'im-credit-twin'], ['nh-apt'], ['busan-1']]);
 });
 
 test('혜택 구조(줄 수·요율)가 같아도 문구가 판이하면 따로 — 요율만 같은 남의 상품을 묶지 않는다', () => {
@@ -102,7 +109,7 @@ test('줄 수: 같은 카드의 변형(카드상품 키)과 묶음까지 접은 
   const variant = card({id: 'kb-1', issuer: 'KB국민카드', issuerGroup: '국민', name: '틴업 체크카드', familyId: 'family-kb-1', familyName: '틴업 체크카드', type: 'debit'});
   const variant2 = card({id: 'kb-2', issuer: 'KB국민카드', issuerGroup: '국민', name: '틴업 체크카드(빛나핑)', familyId: 'family-kb-1', familyName: '틴업 체크카드', type: 'debit'});
   const cards = [imCredit, imDebit, variant, variant2, apartmentNh];
-  assert.equal(rowCount(cards), 3, '부자되세요 홈쇼핑 2장 → 1줄, 틴업 변형 2장 → 1줄, 아파트카드 1줄');
+  assert.equal(rowCount(cards), 4, '부자되세요 홈쇼핑 2장 → 2줄, 틴업 변형 2장 → 1줄, 아파트카드 1줄');
   assert.equal(rowCount([]), 0);
 });
 
@@ -122,9 +129,10 @@ test('실제 카드 DB: 부자되세요 계열은 혜택이 같은 카드만 한
     t.skip('부자되세요 홈쇼핑카드(iM 신용·체크)가 DB에 없어 확인을 건너뜁니다');
     return;
   }
-  // iM 신용·체크는 같은 혜택 → 한 줄. 소개 한 줄뿐인 부산은행 카드는 따로.
-  const imBundle = homeShopping.find(bundle => bundle.members.some(member => member.id === 'im-311621'));
-  assert.deepEqual(imBundle.members.map(member => member.id).sort(), ['im-311621', 'im-311651']);
+  // BC 공시: iM 신용/체크 전월실적 20/10만원, 월 통합 한도 30/18만원.
+  const imCreditRow = homeShopping.find(bundle => bundle.members.some(member => member.id === 'im-311621'));
+  const imDebitRow = homeShopping.find(bundle => bundle.members.some(member => member.id === 'im-311651'));
+  assert.notEqual(imCreditRow, imDebitRow);
   const busanBundle = homeShopping.find(bundle => bundle.members.some(member => member.id === 'busan-0600000031'));
   assert.equal(busanBundle.members.length, 1);
 
