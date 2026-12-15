@@ -121,4 +121,20 @@ upgrade = dict(old)
 b.fill_missing({'channels': [{'items': [upgrade]}]}, fetch_text)
 assert len(upgrade['summary']) == 4
 assert len(pending['summary']) == 4
+
+# 4줄 요약이 없는 새 영상은 배포본 목록에 내보내지 않는다(이전 요약 영상 4개 유지).
+# 요약이 붙으면(로컬 수집·reviewed) 날짜순으로 다시 들어온다.
+def sm(vid, day): return {'id': vid, 'date': day, 'title': vid, 'summary': ['가', '나', '다', '라'], 'summarySource': 'reviewed'}
+old4 = [sm('OLD00000001', '2026-12-04'), sm('OLD00000002', '2026-12-03'), sm('OLD00000003', '2026-12-02'), sm('OLD00000004', '2026-12-01')]
+repo4 = {'channels': [{'key': 'oson', 'items': old4}]}
+fresh = {'id': 'NEW00000001', 'date': '2026-12-12', 'title': 'new'}
+out = {'channels': [{'key': 'oson', 'items': [fresh] + old4[:3]}]}
+y.ensure_summaries(out, repo4, None)
+assert [i['id'] for i in out['channels'][0]['items']] == ['OLD00000001', 'OLD00000002', 'OLD00000003', 'OLD00000004'], out
+out = {'channels': [{'key': 'oson', 'items': [dict(fresh, summary=['하나', '둘', '셋'], summarySource='captions')] + old4[:3]}]}
+y.ensure_summaries(out, repo4, None)
+assert [i['id'] for i in out['channels'][0]['items']] == ['OLD00000001', 'OLD00000002', 'OLD00000003', 'OLD00000004'], '3줄은 미완성'
+out = {'channels': [{'key': 'oson', 'items': [dict(fresh, summary=['하나', '둘', '셋', '넷'], summarySource='captions')] + old4[:3]}]}
+y.ensure_summaries(out, repo4, None)
+assert [i['id'] for i in out['channels'][0]['items']] == ['NEW00000001', 'OLD00000001', 'OLD00000002', 'OLD00000003'], out
 print("youtube_live 테스트 통과")
