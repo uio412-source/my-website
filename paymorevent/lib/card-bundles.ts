@@ -1,15 +1,15 @@
 // 동일 상품군 묶음 처리 — Ahn 2026-12-15 "동일 상품군(부자되세요) 같은 혜택이면 묶음처리하자"
 //
-// 같은 상품군 카드(발급사·카드 종류·디자인만 다른 카드)가 목록에서 여러 줄을 차지하지 않도록,
+// 같은 상품군 카드(발급사·디자인만 다른 카드)가 목록에서 여러 줄을 차지하지 않도록,
 // 아래 세 가지가 모두 맞을 때만 대표 카드 1장으로 묶습니다. 하나라도 다르면 따로 남깁니다.
 //   ① 상품군 이름이 같다 — 발급사 접두어(BC·BNK·NH·iM·IBK…)와 괄호 부가표기((신용)·(체크)·(비씨)·(캐릭터형))를 뗀 이름
-//   ② 혜택이 실질적으로 같다 — 혜택 줄 수와 요율이 같고, 혜택마다 이름·설명의 말이 충분히 겹친다(아래 SIMILARITY)
+//   ② 혜택이 실질적으로 같다 — 카드 종류·전월실적·금액 조건·요율이 같고, 혜택마다 이름·설명의 말이 충분히 겹친다(아래 SIMILARITY)
 //   ③ 같은 카드사 묶음(issuerGroup)이다 — BC 계열 지역은행처럼 한 상품군을 여러 은행이 발급하는 경우
 // ② 덕분에 이름이 비슷해도 혜택이 다른 카드는 묶이지 않습니다. 예: 부자되세요 아파트카드는
 // 농협(전월 40만/80만원, 하나로마트·클럽)과 iM(30만/60만원, 병원·약국)이 달라 각각 남습니다.
 // 반대로 IBK·iM의 국민행복카드처럼 같은 정부 복지카드를 은행별로 문구만 다르게 적은 경우는 묶입니다.
 //
-// 피킹률은 묶음 판정에 쓰지 않습니다. 혜택이 같아도 연회비·전월실적이 달라 피킹률은 다를 수 있고,
+// 피킹률은 묶음 판정에 쓰지 않습니다. 혜택이 같아도 연회비가 달라 피킹률은 다를 수 있고,
 // 화면은 화면이 계산한 bestPicking 값을 그대로 보여 줍니다.
 import type {Card} from './catalog-types';
 import {cardFamilyKey, issuerGroup} from './catalog-model';
@@ -75,12 +75,27 @@ function hasBenefitDetail(card: Pick<Card, 'benefits'>): boolean {
   });
 }
 
+/** 숫자 표기가 다른 금액도 원 단위로 맞추되, 문장 속 금액 순서를 보존합니다. */
+function moneyKey(value: string | null | undefined): string {
+  const normalized = (value ?? '').normalize('NFKC').replace(/(?<=\d),\s*(?=\d{3}\b)/g, '');
+  return [...normalized.matchAll(/(?:(\d+(?:\.\d+)?)\s*만\s*)?(?:(\d+)\s*천\s*)?(\d+\s*)?원/g)]
+    .filter(match => match[1] || match[2] || match[3])
+    .map(match => Number(match[1] ?? 0) * 10000 + Number(match[2] ?? 0) * 1000 + Number(match[3] ?? 0))
+    .join(',');
+}
+
+const capKey = (cap: string | null | undefined) =>
+  (cap ?? '').replace(/(?<=\d),\s*(?=\d{3}\b)/g, '').normalize('NFKC').replace(/\s+/g, '');
+type ComparableCard = Pick<Card, 'benefits' | 'type' | 'minimumSpend'>;
+
 /** 두 카드의 혜택이 실질적으로 같은지: 혜택 줄 수·요율이 같고, 혜택마다 문구가 충분히 겹친다 */
 export function sameBenefits(
-  a: Pick<Card, 'benefits'>,
-  b: Pick<Card, 'benefits'>,
+  a: ComparableCard,
+  b: ComparableCard,
   threshold = SIMILARITY,
 ): boolean {
+  // Different credit/debit products can have identical summary text that omits issuer terms.
+  if (a.type !== b.type || (a.minimumSpend ?? null) !== (b.minimumSpend ?? null)) return false;
   if (!a.benefits.length || !b.benefits.length) return false;
   if (benefitShape(a) !== benefitShape(b)) return false;
   const used = new Set<number>();
@@ -88,8 +103,11 @@ export function sameBenefits(
     let best = -1;
     let bestScore = -1;
     const mineWords = words(mine.title, mine.detail);
+    const mineAmounts = moneyKey(mine.detail);
     b.benefits.forEach((other, index) => {
       if (used.has(index) || rateKey(other.rate) !== rateKey(mine.rate)) return;
+      if ((mine.minimumSpend ?? null) !== (other.minimumSpend ?? null) ||
+          capKey(mine.cap) !== capKey(other.cap) || mineAmounts !== moneyKey(other.detail)) return;
       const score = overlap(mineWords, words(other.title, other.detail));
       if (score > bestScore) { bestScore = score; best = index; }
     });
