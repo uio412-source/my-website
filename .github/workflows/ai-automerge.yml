@@ -62,7 +62,3 @@ jobs:
         run: |
           gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/merge" -f merge_method=squash -f sha="$HEAD_SHA"
           gh api -X POST "repos/$GITHUB_REPOSITORY/actions/workflows/deploy.yml/dispatches" -f ref=main
-name: AI 작업 PR 자동 머지
-
-on:
-  pull_request:
