@@ -1,0 +1,35 @@
+{
+ "type": "card-events",
+ "issuer": "KB국민카드",
+ "collectedAt": "2026-12-16",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card.kbcard.com/SVC/DVIEW/HBBMCXCRVZZC0026",
+  "https://card.kbcard.com/SVC/DVIEW/HBBMCXCRVNEC0002?mainCC=a&eventNum=8049"
+ ],
+ "events": [
+  {
+   "id": "kb-202612-trinity-air-80000-8049",
+   "kind": "card",
+   "title": "트리니티항공 국제선 항공권 및 사전좌석 즉시할인",
+   "summary": "국제선 50/100만원 결제 시 3/8만원, 사전좌석 3,000원 즉시할인",
+   "category": "해외/여행",
+   "startsAt": "2026-12-15",
+   "endsAt": "2027-01-06",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "KB국민카드 전 회원(기업·비씨·선불카드 제외)",
+    "트리니티항공에서 'KB국민카드 할인쿠폰'을 받아 결제 단계에서 적용",
+    "국제선 50만원 이상 3만원, 100만원 이상 8만원 즉시할인(ID당 1회)",
+    "사전좌석(프론트 존 이상) 3,000원 할인, 항공권 예매 후 별도 구매 시만",
+    "쿠폰은 매일 선착순, 1인 1일 1회, 다운로드 당일만 사용",
+    "결제 2026-12-15~2027-01-06, 탑승 2026-12-15~2027-02-28, 공동운항·단체 제외"
+   ],
+   "url": "https://card.kbcard.com/SVC/DVIEW/HBBMCXCRVNEC0002?mainCC=a&eventNum=8049",
+   "cashbackAmount": 80000,
+   "cashbackIsMaximum": true,
+   "channel": "카드사 공식"
+  }
+ ]
+}
