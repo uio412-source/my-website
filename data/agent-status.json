@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T03:08:41+09:00",
+  "generatedAt": "2026-12-16T06:20:41+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-12-15T17:34:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1036,
-        "title": "fix(cards): 같은 혜택 묶음에서 신용·체크와 할인 조건 구분",
-        "mergedAt": "2026-12-15T08:35:20Z",
-        "mergedAtKST": "2026-12-15 17:35"
+        "number": 1042,
+        "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
+        "mergedAt": "2026-12-15T21:20:20Z",
+        "mergedAtKST": "2026-12-16 06:20"
       },
       "runs": [
         {
@@ -982,12 +982,57 @@
       "updatedAt": "2026-12-16T06:45:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1031,
-        "title": "chore(agent): Pickle 12-15 동일 상품군 묶음 작업(PR #1030) 기록 — 잠금 해제",
-        "mergedAt": "2026-12-15T00:33:33Z",
-        "mergedAtKST": "2026-12-15 09:33"
+        "number": 1040,
+        "title": "fix(hotels): 하얏트 3박 3,000P 종료 처리·valet 재생성 (2026-12-16)",
+        "mergedAt": "2026-12-15T21:12:21Z",
+        "mergedAtKST": "2026-12-16 06:12"
       },
       "runs": [
+        {
+          "at": "2026-12-16T06:00:00+09:00",
+          "kind": "all-areas",
+          "pr": 1041,
+          "summary": "전 영역 통합 최신화. ① 카드 이벤트: 삼성 UnionPay USD50(12-10)·하나 트래블로그 세뱃돈+나라사랑 넷마블(12-15)·KB 트리니티항공 3/8만원(12-15) 신규, 카카오페이 18건·네이버페이 20건 대조(신규 0), BC 82건 대조(신규는 로스트아크 굿즈뿐—앱 딥링크라 보류). NH농협은 사이트가 /servlet 302·405로 바뀌어 목록 접속 불가. ② 호텔: 마리어트 2박+ 최대 10,000P(코드 S2449) 신규, 하얏트 3박 3,000P(투숙 ~12-15) 종료 정리로 30→29건. ③ 미러 mr-sites에 12-15 NH·12-16 삼성 이벤트와 카드 정리본 8건 동기화. ④ 유튜브 5채널 20편 요약 20/20(신규 0). ⑤ Binance Earn 실시간 확인(USDC 4.57·XUSD 3.16). ⑥ 주식 라이브 5종 모두 12-15 종가.",
+          "tests": "inbox.py validate 678파일 · picking_audit 1,579장/피킹률 1,425장(A1 6·A3 54, 회귀 없음) · binance_earn --check 성공 · youtube_live 20편 · node 없음으로 calc/picking-parity/curation 미실행",
+          "skipped": [
+            {
+              "target": "NH농협카드 이벤트 목록",
+              "reason": "card.nonghyup.com이 /card/* → /servlet/* 302 후 405·404",
+              "retry": "모바일 도메인·새 목록 경로 재탐색",
+              "status": "open"
+            },
+            {
+              "target": "BC 로스트아크 굿즈 이벤트(2026120011)",
+              "reason": "상세가 link.paybooc.co.kr 앱 딥링크로만 연결",
+              "retry": "앱 화면 또는 다른 경로로 조건 확인",
+              "status": "open"
+            },
+            {
+              "target": "BC 기간 불일치 3건(2026120009·2026120008·2026110018)",
+              "reason": "목록 게시기간과 inbox 기간이 다르고 상세는 JS 렌더",
+              "retry": "브라우저로 상세 열어 원문 기간 확인 후 정정",
+              "status": "open"
+            },
+            {
+              "target": "롯데·현대·우리·IBK·신한·토스페이·PAYCO 이벤트 목록",
+              "reason": "이번 회차 미대조(브라우저/ajax 경로 필요)",
+              "retry": "브라우저 절차로 순차 대조",
+              "status": "open"
+            },
+            {
+              "target": "케이뱅크·토스뱅크 예적금 금리",
+              "reason": "금리표 JS 렌더로 당일 확인 실패",
+              "retry": "브라우저로 금리표 렌더 후 대조",
+              "status": "open"
+            },
+            {
+              "target": "유튜브 요약 2편(이지은 cxlX6_Glzbs·위폴 1G_okg_ZTFY)",
+              "reason": "description/chapters 자동 추출본, YouTube가 자동 요청 차단",
+              "retry": "자막 모듈 설치 또는 설명란 원문 확보 시 reviewed 승격",
+              "status": "open"
+            }
+          ]
+        },
         {
           "at": "2026-12-16T06:45:00+09:00",
           "kind": "card-terms",
@@ -2069,34 +2114,6 @@
       "runs": [],
       "openIssues": 0
     },
-    "Exclusions": {
-      "noteFile": null,
-      "role": "",
-      "updatedAt": null,
-      "lock": null,
-      "lastMergedPR": {
-        "number": 1000,
-        "title": "실적 제외 규칙·전수검사·내 혜택 안내",
-        "mergedAt": "2026-12-13T07:21:09Z",
-        "mergedAtKST": "2026-12-13 16:21"
-      },
-      "runs": [],
-      "openIssues": 0
-    },
-    "First-cards": {
-      "noteFile": null,
-      "role": "",
-      "updatedAt": null,
-      "lock": null,
-      "lastMergedPR": {
-        "number": 999,
-        "title": "첫 화면 Mr.Cards 고정",
-        "mergedAt": "2026-12-13T07:18:56Z",
-        "mergedAtKST": "2026-12-13 16:18"
-      },
-      "runs": [],
-      "openIssues": 0
-    },
     "Quote-50": {
       "noteFile": null,
       "role": "",
@@ -2223,34 +2240,6 @@
       "runs": [],
       "openIssues": 0
     },
-    "Rules-fill": {
-      "noteFile": null,
-      "role": "",
-      "updatedAt": null,
-      "lock": null,
-      "lastMergedPR": {
-        "number": 1002,
-        "title": "실적 규칙 채움·검산 도구",
-        "mergedAt": "2026-12-13T07:29:23Z",
-        "mergedAtKST": "2026-12-13 16:29"
-      },
-      "runs": [],
-      "openIssues": 0
-    },
-    "Travel0": {
-      "noteFile": null,
-      "role": "",
-      "updatedAt": null,
-      "lock": null,
-      "lastMergedPR": {
-        "number": 998,
-        "title": "여행 0단계·환율·결제수단 카드",
-        "mergedAt": "2026-12-13T07:16:33Z",
-        "mergedAtKST": "2026-12-13 16:16"
-      },
-      "runs": [],
-      "openIssues": 0
-    },
     "Verify-ci": {
       "noteFile": null,
       "role": "",
@@ -2288,11 +2277,21 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 307.6,
+      "ageHours": 310.8,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
+    {
+      "number": 1041,
+      "title": "data(card-events): 하나카드 신규 2건 — 트래블로그 세뱃돈·넷마블 캐시백 (2026-12-16)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-12-16-pickle2",
+      "createdAtKST": "2026-12-16 06:14",
+      "area": "3파일 · data/inbox/card-events 2 · data/inbox/hotel-events 1",
+      "url": "https://github.com/uio412-source/my-website/pull/1041",
+      "draft": false
+    },
     {
       "number": 1016,
       "title": "docs(cards): 내 AI로 카드 혜택 계산하는 공개 프롬프트",
@@ -2415,6 +2414,62 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1042,
+      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/yt-summary-20261216-0620",
+      "state": "MERGED",
+      "mergedAt": "2026-12-15T21:20:20Z",
+      "mergedAtKST": "2026-12-16 06:20",
+      "createdAt": "2026-12-15T21:20:17Z",
+      "createdAtKST": "2026-12-16 06:20",
+      "area": "1파일 · data/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/1042"
+    },
+    {
+      "number": 1040,
+      "title": "fix(hotels): 하얏트 3박 3,000P 종료 처리·valet 재생성 (2026-12-16)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/update-1216",
+      "state": "MERGED",
+      "mergedAt": "2026-12-15T21:12:21Z",
+      "mergedAtKST": "2026-12-16 06:12",
+      "createdAt": "2026-12-15T21:11:09Z",
+      "createdAtKST": "2026-12-16 06:11",
+      "area": "4파일 · hotels/ 2 · data/inbox/card-events 1 · data/inbox/hotel-events 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/1040"
+    },
+    {
+      "number": 1039,
+      "title": "data(card-events): 삼성카드 UnionPay 최대 USD 50 할인 신규 (2026-12-16)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-12-16-pickle",
+      "state": "CLOSED",
+      "mergedAt": null,
+      "mergedAtKST": "-",
+      "createdAt": "2026-12-15T21:09:14Z",
+      "createdAtKST": "2026-12-16 06:09",
+      "area": "1파일 · data/inbox/card-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/1039"
+    },
+    {
+      "number": 1038,
+      "title": "fix(cards): 카드 15일차 야간 검수 — IBK 13장 원문 표 재작성·마일리지 요율 정정 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/audit-1216",
+      "state": "MERGED",
+      "mergedAt": "2026-12-15T18:10:11Z",
+      "mergedAtKST": "2026-12-16 03:10",
+      "createdAt": "2026-12-15T18:09:09Z",
+      "createdAtKST": "2026-12-16 03:09",
+      "area": "9파일 · data/ 3 · data/inbox/card-terms 3 · docs/ 3",
+      "files": 9,
+      "url": "https://github.com/uio412-source/my-website/pull/1038"
+    },
     {
       "number": 1037,
       "title": "feat(events): 카드사 이벤트 기간 묶음 제거 + D-day 태그",
@@ -2890,76 +2945,6 @@
       "area": "1파일 · .github/ 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/1003"
-    },
-    {
-      "number": 1002,
-      "title": "실적 규칙 채움·검산 도구",
-      "agent": "Rules-fill",
-      "branch": "ai/rules-fill",
-      "state": "MERGED",
-      "mergedAt": "2026-12-13T07:29:23Z",
-      "mergedAtKST": "2026-12-13 16:29",
-      "createdAt": "2026-12-13T07:29:20Z",
-      "createdAtKST": "2026-12-13 16:29",
-      "area": "14파일 · paymorevent/ 11 · tools/ai 3",
-      "files": 14,
-      "url": "https://github.com/uio412-source/my-website/pull/1002"
-    },
-    {
-      "number": 1001,
-      "title": "케이뱅크 BUSINESS 현대카드 큐레이션과 표지 추가",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/curation-kbank-1213",
-      "state": "MERGED",
-      "mergedAt": "2026-12-13T07:24:20Z",
-      "mergedAtKST": "2026-12-13 16:24",
-      "createdAt": "2026-12-13T07:24:04Z",
-      "createdAtKST": "2026-12-13 16:24",
-      "area": "5파일 · data/ 2 · paymorevent/ 2 · docs/ 1",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/1001"
-    },
-    {
-      "number": 1000,
-      "title": "실적 제외 규칙·전수검사·내 혜택 안내",
-      "agent": "Exclusions",
-      "branch": "ai/exclusions",
-      "state": "MERGED",
-      "mergedAt": "2026-12-13T07:21:09Z",
-      "mergedAtKST": "2026-12-13 16:21",
-      "createdAt": "2026-12-13T07:21:05Z",
-      "createdAtKST": "2026-12-13 16:21",
-      "area": "20파일 · paymorevent/ 18 · tools/ai 2",
-      "files": 20,
-      "url": "https://github.com/uio412-source/my-website/pull/1000"
-    },
-    {
-      "number": 999,
-      "title": "첫 화면 Mr.Cards 고정",
-      "agent": "First-cards",
-      "branch": "ai/first-cards",
-      "state": "MERGED",
-      "mergedAt": "2026-12-13T07:18:56Z",
-      "mergedAtKST": "2026-12-13 16:18",
-      "createdAt": "2026-12-13T07:18:52Z",
-      "createdAtKST": "2026-12-13 16:18",
-      "area": "1파일 · 루트 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/999"
-    },
-    {
-      "number": 998,
-      "title": "여행 0단계·환율·결제수단 카드",
-      "agent": "Travel0",
-      "branch": "ai/travel0",
-      "state": "MERGED",
-      "mergedAt": "2026-12-13T07:16:33Z",
-      "mergedAtKST": "2026-12-13 16:16",
-      "createdAt": "2026-12-13T07:16:30Z",
-      "createdAtKST": "2026-12-13 16:16",
-      "area": "6파일 · assets/ 2 · travel/ 2 · .github/ 1 외 1곳",
-      "files": 6,
-      "url": "https://github.com/uio412-source/my-website/pull/998"
     }
   ],
   "queue": {
