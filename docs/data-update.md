@@ -25,10 +25,11 @@
 5. **수집 PR** — 브랜치는 에이전트 상관없이 **`ai/chatgpt/data-YYYY-MM-DD[-<에이전트>]`**(9장 표). inbox 새 파일만 담고, **커밋을 다 올린 뒤** PR을 엽니다(12장 양식). 직접 머지하지 않습니다 — 워크플로가 10분 뒤 검사·머지·배포합니다.
 6. **기록 PR(따로)** — `data/agent-notes/<내 파일>.json`에 한 일·실패(`skipped`)를 적고 `python tools/data/agent_sync.py`(gh가 안 되면 `--no-gh`)로 현황판을 갱신해 **`ai/<에이전트>/…` 브랜치의 별도 PR**로 올립니다. 수집 PR에 섞으면 자동 머지가 멈춥니다.
 
-### 최근 바뀐 규칙 (2026-12-01 ~ 12-12, 자세한 건 해당 장)
+### 최근 바뀐 규칙 (2026-12-01 ~ 12-16, 자세한 건 해당 장)
 
 | 날짜 | 바뀐 것 | 장 |
 |---|---|---|
+| 12-16 | **Mr. Savings 상품별 확인일**: `products.json` 상품마다 `checked`(마지막 확인일)와 `source`(금리 근거, 금융상품 한눈에 포함), 한도를 못 찾으면 '한도 미확인' · 우대 이벤트 종료일은 detail, 판매 종료 상품은 삭제(`tools/savings/README.md`) | 0장 |
 | 12-12 | **인사이트 '증시상황' 유튜브 3채널 자동 갱신**(오선·올랜도 킴·이지은, `youtube_live.json`, 배포 때 RSS, 채널마다 최신 4개, 월~토 10:00 KST, 실패 시 그 채널 기존 유지) · **Mr. Hotel & Travel 여행지 탭 해외결제 이벤트**(`travel/pay-events.json`, 배포 때 생성) | 0장 |
 | 12-12 | **0장 데이터 지도**: 영역(Cards & Pay·Stocks·Savings·Hotels·Travel)별 화면 파일·고치는 길·근거·검사·주기와 전 영역 공통 규칙 | 0장 |
 | 12-12 | **해외 결제 수수료 면제는 해외 결제에 더함**(`picking-review.json` `overseasFeeWaivers`, 국제브랜드·해외서비스 수수료 % 합) · 환율 우대·ATM·호텔 할인은 계속 제외 | 14장 |
@@ -61,7 +62,7 @@
 | Stocks · 인사이트 증시상황 유튜브 | `data/ungjup/youtube_live.json`(배포 때 갱신) | `tools/ungjup/youtube_live.py`·`youtube_brief.py`(5채널, 각 최신 4개, 쇼츠 제외). `summary`는 영상 ID별 4줄, 검토본은 `summarySource: reviewed`. 전체 자막은 저장하지 않음 | 오선(오늘의 요약)·올랜도 킴·이지은(핵심 이슈 요약)·위폴·수페TV의 RSS 요점·챕터, 없으면 공개 한국어 자막(`youtube-transcript-api==1.2.6`) | `python3 tools/ungjup/test_youtube_live.py` | 월~토 10:00 KST와 모든 배포 때. RSS 실패 시 기존 목록 유지. GitHub Actions는 자막 차단(RequestBlocked) → 요약 없는 새 영상은 목록에서 보류하고 기존 요약 4개 유지. Mac 로컬 요약 동기화가 `youtube_live.json`을 갱신하면 다음 배포에 노출 | `AGENTS.md` 줍줍 지표 |
 | Stocks · 줍줍LV 기준표 | `data/ungjup/lv_model.json` | `build.py --fit`만, PR에 이유 | 위와 같음 | 다시 만든 전후 LV 비교 | 바꿀 때만 | `AGENTS.md` 줍줍 지표 |
 | Stocks · 배당·커버드콜 | `dividends.py` 결과, `data/dividend-profiles.json`, `data/dividend_extra.json`, `covered.json`(생성) | 종목 추가는 `dividend_extra.json`·`US_DIV`, 묶음은 `covered.py`의 `GROUPS` | Yahoo 배당 이력, 세법 상수는 국세청 고시 | `build.py --dividends` | 배당은 하루 1번 | `AGENTS.md` 배당·커버드콜 |
-| Savings · 예적금·파킹 | `savings/products.json`(직접 고침) | 직접 고침, 확인하지 않은 기간은 넣지 않음 | 금융상품 한눈에, 금융사 공식 금리표(기사·뽐뿌는 후보 찾기용) | `node --test tools/savings/test.mjs`, 360px 확인 | 수시 | `tools/savings/README.md` |
+| Savings · 예적금·파킹 | `savings/products.json`(직접 고침) | 직접 고침, 확인하지 않은 기간은 넣지 않음, 상품마다 확인일 `checked`·근거 `source` | 금융상품 한눈에, 금융사 공식 금리표(기사·뽐뿌는 후보 찾기용) | `node --test tools/savings/test.mjs`, 360px 확인 | 수시 | `tools/savings/README.md` |
 | Savings · Binance Earn | `savings/earn.json`(직접 고침) | 직접 고침, 조회 실패를 0%로 쓰지 않음 | Binance 공식 상품·공지 | `node --test tools/savings/test.mjs` | 매일 09:00 UTC 예약 작업 | `tools/savings/README.md` |
 | Hotels · 호텔 목록·지도 | `hotels/directory.json`, `hotels/areas.json`, `hotels/images.json`(배포 때 생성) | 목록·좌표는 직접 고침, 사진은 `tools/hotels/images.py` | 호텔 체인 공식 페이지 | 지도·목록 화면 확인 | 수시, 사진은 배포 때 | `AGENTS.md` Mr. Hotels |
 | Hotels · 이벤트 | `hotels/events.json` | `data/inbox/hotel-events/` | 호텔 체인 공식 프로모션 | `inbox.py validate` | 매일 아침 모니터링(아코르는 빠짐없이) | 4장 |
