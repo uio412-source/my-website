@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T06:33:24+09:00",
+  "generatedAt": "2026-12-17T07:59:15+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -150,7 +150,7 @@
     "Claude": {
       "noteFile": "data/agent-notes/claude.json",
       "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
-      "updatedAt": "2026-12-12T16:10:00+09:00",
+      "updatedAt": "2026-12-17T08:10:00+09:00",
       "lock": null,
       "lastMergedPR": {
         "number": 1047,
@@ -977,9 +977,14 @@
           "date": "2026-12-12",
           "kind": "feature",
           "summary": "Cards 계산기 '월 조합'에 이용내역 파일 올리기: 카드사·카카오페이·토스 엑셀(xlsx·xls·HTML 표)·CSV(암호 xlsx 포함)를 브라우저 안에서 읽어 한 달 소비·업종 비중 채움, 페이 내역↔카드 결제대행사 줄 맞추기, 취소·송금·카드대금 제외. 검사 statement-import 13건 포함 57건 통과, 360px 가로 스크롤 없음. 사진 인식은 다음 PR."
+        },
+        {
+          "date": "2026-12-17",
+          "kind": "data",
+          "summary": "신한카드 The ACE Elite(2026-12-14 출시) 카드 DB 추가(shinhan-202612140001, 임시 ID) — 공식 페이지가 이 환경에서 안 열려 출시 기사로 연회비·적립률·5% 할인 한도(월 5만·연 30만, 전월 50만)를 넣고 요율 5개 모델, 피킹률 최대 3.33%. 마감된 아코르 오퍼 2개(MEAPAC 2배 12-13 마감, 카타르항공 연동 12-14 마감)를 hotels/events.json과 수집 원본에서 삭제."
         }
       ],
-      "openIssues": 38
+      "openIssues": 39
     },
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
@@ -987,10 +992,10 @@
       "updatedAt": "2026-12-17T06:33:20+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1053,
-        "title": "data(card-products): 신한카드 일부 상품 발급 중단(12-22) — RPM+ Platinum#·모두의카드(이응패스)·에스원 안심 등 8종",
-        "mergedAt": "2026-12-16T21:32:54Z",
-        "mergedAtKST": "2026-12-17 06:32"
+        "number": 1054,
+        "title": "chore(agent): Pickle 12-17 2차 보완·운영검증 기록 — 잠금 해제",
+        "mergedAt": "2026-12-16T21:33:52Z",
+        "mergedAtKST": "2026-12-17 06:33"
       },
       "runs": [
         {
@@ -2215,20 +2220,6 @@
       "runs": [],
       "openIssues": 0
     },
-    "Quote-50": {
-      "noteFile": null,
-      "role": "",
-      "updatedAt": null,
-      "lock": null,
-      "lastMergedPR": {
-        "number": 1014,
-        "title": "명언 50px·박스/차트 추가 확보",
-        "mergedAt": "2026-12-14T04:01:17Z",
-        "mergedAtKST": "2026-12-14 13:01"
-      },
-      "runs": [],
-      "openIssues": 0
-    },
     "Quote-50b": {
       "noteFile": null,
       "role": "",
@@ -2280,7 +2271,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 335.1,
+      "ageHours": 336.5,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2407,6 +2398,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1054,
+      "title": "chore(agent): Pickle 12-17 2차 보완·운영검증 기록 — 잠금 해제",
+      "agent": "Pickle",
+      "branch": "ai/pickle/1217b-record",
+      "state": "MERGED",
+      "mergedAt": "2026-12-16T21:33:52Z",
+      "mergedAtKST": "2026-12-17 06:33",
+      "createdAt": "2026-12-16T21:33:31Z",
+      "createdAtKST": "2026-12-17 06:33",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1054"
+    },
     {
       "number": 1053,
       "title": "data(card-products): 신한카드 일부 상품 발급 중단(12-22) — RPM+ Platinum#·모두의카드(이응패스)·에스원 안심 등 8종",
@@ -2938,24 +2943,10 @@
       "area": "2파일 · assets/ 1 · 루트 1",
       "files": 2,
       "url": "https://github.com/uio412-source/my-website/pull/1015"
-    },
-    {
-      "number": 1014,
-      "title": "명언 50px·박스/차트 추가 확보",
-      "agent": "Quote-50",
-      "branch": "ai/quote-50",
-      "state": "MERGED",
-      "mergedAt": "2026-12-14T04:01:17Z",
-      "mergedAtKST": "2026-12-14 13:01",
-      "createdAt": "2026-12-14T04:01:13Z",
-      "createdAtKST": "2026-12-14 13:01",
-      "area": "2파일 · assets/ 1 · 루트 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/1014"
     }
   ],
   "queue": {
-    "built": "2026-12-16",
+    "built": "2026-12-17",
     "nextStart": {
       "cards": "hana-16798",
       "brandPrograms": "shinhan-mastercard-titanium"
@@ -2963,8 +2954,8 @@
     "counts": {
       "cards": {
         "done": 1453,
-        "todo": 10,
-        "total": 1463
+        "todo": 11,
+        "total": 1464
       },
       "brandPrograms": {
         "done": 63,
@@ -2980,10 +2971,10 @@
     "lastCollected": {
       "card-terms": "2026-12-16",
       "brand-services": "2026-12-02",
-      "card-events": "2026-12-15",
-      "hotel-events": "2026-12-14",
+      "card-events": "2026-12-17",
+      "hotel-events": "2026-12-17",
       "travel-events": "2026-12-05",
-      "card-products": "2026-12-11"
+      "card-products": "2026-12-17"
     }
   },
   "skipped": [
@@ -3408,6 +3399,15 @@
       "status": "open",
       "reason": "상세 주소(2014054·1216829)가 shinhancard.com 검색 결과에 안 나와 WebFetch 권한(PROVENANCE) 확보 실패",
       "retry": "브라우저가 있는 에이전트가 카드 DB sourceUrl로 직접 열기, 또는 검색 색인이 생기면 다시",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Claude",
+      "target": "shinhan-202612140001 신한카드 The ACE Elite 공식 상품 페이지·상품설명서",
+      "status": "open",
+      "reason": "www.shinhancard.com이 Claude 클라우드 환경에서 열리지 않음(프록시 접속 거부, 클라우드 브라우저 연결 오류). 신상품 상세 주소도 목록이 스크립트로 그려져 못 찾음",
+      "retry": "신한카드 상품공시실 또는 카드 상세(premium/<번호>_2205.html)에서 상품설명서로 한도·제외 조건 대조 후 sourceUrl을 공식 주소로 바꾸고 카드 ID를 신한 상품번호 기준으로 정정",
       "ref": ""
     },
     {
