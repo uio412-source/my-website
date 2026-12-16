@@ -1,0 +1,34 @@
+{
+  "type": "card-events",
+  "issuer": "롯데카드",
+  "collectedAt": "2026-12-17",
+  "collector": "Pickle",
+  "listUrls": [
+    "https://www.lottecard.co.kr/app/LPBNFDA_V100.lc"
+  ],
+  "events": [
+    {
+      "id": "lotte-202612-mobile-plan-family",
+      "kind": "card",
+      "title": "SKT KT LGU+ 알뜰폰 요금 월 최대 3만원, 최대 72만원 할인혜택!",
+      "summary": "통신·알뜰폰 자동납부 월 최대 3만원 할인(최대 24개월)",
+      "category": "통신사 등 제휴",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": false,
+      "cards": [
+        "Toss Mobile x LOCA"
+      ],
+      "conditions": [
+        "Toss Mobile x LOCA 카드로 통신요금 자동이체 최초 등록(등록월 기준 직전 6개월 롯데 개인 신용카드 결제이력 없는 고객)",
+        "전월실적 30만원 2.5만원·70만원 2.8만원·150만원 3만원 결제일 할인(월 최대 3만원)",
+        "최대 24개월간 월 최대 3만원(총 72만원), 25개월 이후 전월 30만원 이상 7,000원",
+        "통신요금 자동납부 건만 할인, 1회성 즉시결제 제외",
+        "다른 결제일 할인과 중복 시 큰 혜택만 적용"
+      ],
+      "url": "https://www.lottecard.co.kr/app/LPBNFDA_V300.lc?evnBultSeq=11414&evnCtgSeq=9999&bigTabGubun=2",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    }
+  ]
+}

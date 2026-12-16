@@ -1,0 +1,35 @@
+{
+  "type": "card-events",
+  "issuer": "우리카드",
+  "collectedAt": "2026-12-17",
+  "collector": "Pickle",
+  "listUrls": [
+    "https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/H1BNF202S00.do"
+  ],
+  "events": [
+    {
+      "id": "woori-202612-gangnam-unni-50k",
+      "kind": "card",
+      "title": "강남언니X우리카드 최대 5만원 즉시할인!",
+      "summary": "우리WON페이로 15/20/30/40/50만원 결제 시 9천~5만원 즉시할인",
+      "category": "기타",
+      "startsAt": "2026-12-14",
+      "endsAt": "2026-12-31",
+      "entryRequired": false,
+      "cards": [
+        "우리카드 개인 신용·체크카드"
+      ],
+      "conditions": [
+        "우리카드 개인 신용·체크카드 고객(법인·선불/기프트카드 제외)",
+        "강남언니에서 신용·체크카드 선택 후 우리카드 앱 우리WON페이로 결제",
+        "15/20/30/40/50만원 이상 결제 시 9천/1만4천/2만4천/3만6천/5만원 즉시할인(구간별 기간 내 1인 1회)",
+        "우리WON페이 외 간편결제(네이버페이·카카오페이·토스페이 등) 제외",
+        "부분취소 시 하위 구간 적용 불가, 예산 소진 시 조기 종료"
+      ],
+      "url": "https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/H1BNF202S01.do",
+      "cashbackAmount": 50000,
+      "cashbackIsMaximum": true,
+      "channel": "카드사 공식"
+    }
+  ]
+}

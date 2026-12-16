@@ -1,0 +1,35 @@
+{
+  "type": "card-events",
+  "issuer": "현대카드",
+  "collectedAt": "2026-12-17",
+  "collector": "Pickle",
+  "listUrls": [
+    "https://www.hyundaicard.com/cpb/ev/CPBEV0101_01.hc"
+  ],
+  "events": [
+    {
+      "id": "hyundai-202612-december-total",
+      "kind": "card",
+      "title": "12월 종합 혜택 안내",
+      "summary": "온라인홈쇼핑 5~10%·GS홈쇼핑 5~7%·가전 7~15% 할인 등 12월 혜택",
+      "category": "기타",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "entryRequired": false,
+      "cards": [
+        "현대카드"
+      ],
+      "conditions": [
+        "모든 현대카드 기소지 회원(법인·체크·하이브리드·Gift카드 제외)",
+        "온라인홈쇼핑 '현대카드 할인가' 상품 5만원 이상 결제 시 5~10% 즉시할인(지정일별, 1일 1인 20~30만원 한도)",
+        "GS홈쇼핑 5만원 이상 결제 시 5~7% 즉시할인(지정일별, 1일 1인 20~28만원 한도)",
+        "가전 50만원 이상 결제 시 7% 청구할인(월 100만원 한도), 행사상품 최대 15% 즉시할인",
+        "카카오페이·토스페이·GS Pay 5만원 이상 결제 시 7% 즉시할인(지정일별)",
+        "대상점별 기간·한도 상이, 간편결제 이용 시 혜택 제외되는 상품 있음"
+      ],
+      "url": "https://www.hyundaicard.com/cpb/ev/CPBEV0101_06.hc?bnftWebEvntCd=XV1005",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    }
+  ]
+}
