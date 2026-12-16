@@ -69,6 +69,8 @@ def fetch(symbol):
     for ts, c in zip(res.get("timestamp") or [], res["indicators"]["quote"][0]["close"]):
         if c and c > 0:
             closes[day(ts)] = c
+    import recent  # Yahoo가 마지막 거래일을 빼고 줄 때 지난 배포의 종가로 채움
+    closes = recent.patch(symbol, closes)
     divs = {}
     for ev in ((res.get("events") or {}).get("dividends") or {}).values():
         if ev.get("amount"):

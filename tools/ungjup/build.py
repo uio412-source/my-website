@@ -59,7 +59,13 @@ def fetch(symbol):
     df.index = df.index.normalize()
     df = df.dropna()
     df = df[df["close"] > 0]
-    return df[~df.index.duplicated(keep="last")].sort_index()
+    df = df[~df.index.duplicated(keep="last")].sort_index()
+    # Yahoo가 마지막 거래일을 빼고 줄 때 지난 배포의 종가로 채움 (recent.py)
+    import recent
+    closes = recent.patch(symbol, {d.strftime("%Y-%m-%d"): float(c) for d, c in df["close"].items()})
+    if len(closes) > len(df):
+        df = pd.DataFrame({"close": list(closes.values())}, index=pd.to_datetime(list(closes.keys()))).sort_index()
+    return df
 
 
 def indicators(df, year, sma_min=200):
