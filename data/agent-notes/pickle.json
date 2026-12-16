@@ -1,9 +1,54 @@
 {
   "agent": "Pickle",
   "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-  "updatedAt": "2026-12-16T06:45:00+09:00",
+  "updatedAt": "2026-12-17T07:45:00+09:00",
   "lock": null,
   "runs": [
+    {
+      "at": "2026-12-17T06:00:00+09:00",
+      "kind": "all-areas",
+      "pr": 1048,
+      "summary": "전 영역 통합 최신화. ① 카드 이벤트: NH농협 목록을 POST(/servlet/IpCb2001R.act, pageNum·pageSize=12·menu_id=IPCB010501) 8쪽 순회로 70건 전수 대조해 신규 2건(유니온페이 해외 10개국 10% 즉시할인 12-16~2027-03-15 / 베트남 롯데마트 8% 12-15~2027-02-20) 반영. 하나는 새 정적 경로 MKEVT1000M.ajax 1~5쪽으로 94건 전수 대조(신규 0), 카카오페이 18건·네이버페이 19건 전수 일치(0), BC lst-evnt-data 95건 전부와 대조(신규 카드혜택은 로스트아크뿐—딥링크 보류). 삼성 진행중 12건 대조로 신규 1건(진에어 최대 3만원, 12-16~12-31) 추가. ② 호텔: 29건·오늘 종료 0, 신규 없음(체인 페이지 정적 차단). ③ 여행 44건 만료 0, ④ 주식 5종 모두 12-16 종가, ⑤ Earn 실시간 확인(USDT 4.27·USDC 4.75·USD1 0.52 등). ⑥ 유튜브 5채널 20편·신규 4편 — 이지은 J3iDYcCNM6g만 설명란 근거로 4줄 reviewed, 나머지 3편은 자동 자막요약이 깨져 보류(#1050).",
+      "tests": "inbox.py validate 680파일 통과 · test_youtube_live 통과 · binance_earn --check 성공 · 유료 모델 0회",
+      "skipped": [
+        {
+          "target": "KB국민·롯데·현대·우리·IBK·신한·토스페이·PAYCO 카드 이벤트 목록",
+          "reason": "목록이 ajax/브라우저 렌더 — 이번 회차 미대조(삼성·하나·NH·BC·카카오·네이버만 전수)",
+          "retry": "브라우저 절차로 순차 대조(롯데 LPBNFDA_V100·현대 CPBEV0101_01)",
+          "status": "open"
+        },
+        {
+          "target": "카드사 상품공시실 목록",
+          "reason": "이번 회차 미확인",
+          "retry": "익일 목록·공지 대조, 하나 페이워치·NH 이응패스 여민전은 cardId 없어 계속 보류",
+          "status": "open"
+        },
+        {
+          "target": "호텔 체인 신규 프로모(하얏트·IHG·아코르·메리어트)",
+          "reason": "정적 접근 차단(hyatt 403·ihg Access Denied·accor/marriott 404)",
+          "retry": "브라우저로 각 체인 offers 페이지 확인",
+          "status": "open"
+        },
+        {
+          "target": "유튜브 요약 3편(atlWZJD0IHM·TUKdwFfjaGI·yPdy5w1z5hU)",
+          "reason": "설명란에 내용 없음 + ASR 자막 숫자 신뢰 불가",
+          "retry": "자막 모듈 또는 설명 확보 시 reviewed 승격",
+          "status": "open"
+        },
+        {
+          "target": "BC 로스트아크 굿즈(2026120011)·기간 불일치 3건",
+          "reason": "상세가 앱 딥링크/JS 렌더",
+          "retry": "브라우저 상세 확인 후 정정",
+          "status": "open"
+        },
+        {
+          "target": "케이뱅크·토스뱅크·카카오뱅크 정기예금 금리",
+          "reason": "금리표 SPA 렌더로 당일 확인 실패",
+          "retry": "브라우저로 금리표 렌더 후 대조",
+          "status": "open"
+        }
+      ]
+    },
     {
       "at": "2026-12-16T06:00:00+09:00",
       "kind": "all-areas",
