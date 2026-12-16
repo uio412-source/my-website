@@ -1,79 +1,109 @@
 {
-  "checked": "2026-12-12",
+  "checked": "2026-12-16",
   "deposit": [
     {
       "bank": "케이뱅크", "name": "내맘대로 이자받는 정기예금", "limit": "100만원 이상",
-      "rates": {"12개월": 3.91}, "terms": "100만원 이상 · 한도 없음", "detail": "이자를 받을 시점을 고를 수 있고, 가입 후 추가 입금 가능",
-      "url": "https://www.kbanknow.com/web/product/deposit/flexible-interest-fixed"
+      "rates": {"3개월": 3.55, "6개월": 3.65, "12개월": 3.85}, "terms": "100만원 이상 · 한도 없음", "detail": "이자를 받을 시점을 고를 수 있고, 가입 후 추가 입금 가능",
+      "url": "https://www.kbanknow.com/web/product/deposit/flexible-interest-fixed", "source": "https://finlife.fss.or.kr/finlife/svings/fdrmDpst/list.do?menuNo=700002", "checked": "2026-12-16"
     },
     {
       "bank": "카카오뱅크", "name": "정기예금", "limit": "100만원 이상",
       "rates": {"3개월": 3.5, "6개월": 3.6, "12개월": 3.8}, "terms": "1~36개월 · 긴급출금 최대 2회", "detail": "만기 지급 기준. 개인별 금리 쿠폰 제외",
-      "url": "https://www.kakaobank.com/products/deposit"
+      "url": "https://www.kakaobank.com/products/deposit", "source": "https://finlife.fss.or.kr/finlife/svings/fdrmDpst/list.do?menuNo=700002", "checked": "2026-12-16"
     },
     {
       "bank": "토스뱅크", "name": "원하는 날 만기되는 정기예금", "limit": "100만원~10억원",
       "rates": {"3개월": 3.3, "6개월": 3.4, "12개월": 3.8}, "terms": "100만원~10억원 · 1만원 단위", "detail": "원하는 날짜를 만기일로 지정",
-      "url": "https://www.tossbank.com/product-service/savings/dday-deposit",
-      "source": "https://tossbank.com/customer/guide?category=INTEREST"
+      "url": "https://www.tossbank.com/product-service/savings/dday-deposit", "source": "https://tossbank.com/customer/guide?category=INTEREST", "checked": "2026-12-16"
     },
     {
       "bank": "토스뱅크", "name": "먼저 이자 받는 정기예금", "limit": "100만원~10억원",
       "rates": {"3개월": 3.1, "6개월": 3.3, "12개월": 3.6}, "terms": "100만원~10억원 · 이자 선지급", "detail": "토스뱅크 통장 또는 서브 통장 보유 개인",
-      "url": "https://www.tossbank.com/product-service/savings/time-deposit",
-      "source": "https://tossbank.com/customer/guide?category=INTEREST"
+      "url": "https://www.tossbank.com/product-service/savings/time-deposit", "source": "https://tossbank.com/customer/guide?category=INTEREST", "checked": "2026-12-16"
+    },
+    {
+      "bank": "SC제일은행", "name": "e-그린세이브예금", "limit": "한도 미확인",
+      "rates": {"12개월": 4.05}, "max": 4.25, "terms": "12개월 · 인터넷·모바일 전용 · 개인", "detail": "SC제일은행 첫 거래 고객 +0.2%p. 6~12개월 만기일시지급으로 5천만원 이상 맡기고 펀드 3천만원 이상 보유하면 만기 때 +0.1%p",
+      "url": "https://www.standardchartered.co.kr/np/kr/pl/se/SavingDetail.jsp?id=2345", "source": "https://finlife.fss.or.kr/finlife/svings/fdrmDpst/list.do?menuNo=700002", "checked": "2026-12-16"
+    },
+    {
+      "bank": "부산은행", "name": "더(The) 특판 정기예금", "limit": "한도 미확인",
+      "rates": {"12개월": 2.1}, "max": 4.2, "special": true, "terms": "12개월 · 인터넷·스마트폰 · 실명 개인", "detail": "신규 고객 또는 정기예금 중도해지 고객 +1.40%p, 특판 우대 +0.60%p, 모바일뱅킹 알림 동의 +0.10%p (최대 +2.10%p)",
+      "url": "https://www.busanbank.co.kr/ib20/mnu/FPMPDTDT0000001?FPCD=0010100160", "source": "https://finlife.fss.or.kr/finlife/svings/fdrmDpst/list.do?menuNo=700002", "checked": "2026-12-16"
+    },
+    {
+      "bank": "전북은행", "name": "JB 123 정기예금", "limit": "100만원 이상 · 상한 없음",
+      "rates": {"12개월": 3.6}, "max": 4.2, "terms": "1·3·6·12·24·36개월 · 만기일시지급 · 개인·개인사업자", "detail": "최근 6개월간 전북은행 원화 정기예금이 없으면 +0.50%p, 개인정보 동의 전체 +0.10%p (우대 이벤트 2026-12-31까지). 재예치 시 +0.1~0.3%p",
+      "url": "https://www.jbbank.co.kr/EFINANCE_MAIN.act", "source": "https://finlife.fss.or.kr/finlife/svings/fdrmDpst/list.do?menuNo=700002", "checked": "2026-12-16"
+    },
+    {
+      "bank": "청주저축은행", "name": "E-정기예금", "limit": "한도 공시 없음",
+      "rates": {"12개월": 4.3}, "terms": "12개월 · 인터넷·스마트폰 · 단리·복리 선택", "detail": "우대금리 없이 기본 4.30%. 2026-12-01부터 적용된 금리",
+      "url": "https://www.cheongjubank.com/DepDein0100.act", "source": "https://finlife.fss.or.kr/finlife/svings/fdrmDpst/list.do?menuNo=700002", "checked": "2026-12-16"
+    },
+    {
+      "bank": "애큐온저축은행", "name": "처음만난예금(모바일전용)", "limit": "한도 미확인",
+      "rates": {"12개월": 3.9}, "max": 4.3, "terms": "12개월 · 모바일 전용 · 복리", "detail": "애큐온저축은행 정기예금 첫 거래 고객 +0.3%p, 마케팅(SMS) 수신 동의 유지 +0.1%p",
+      "url": "https://www.acuonsb.co.kr", "source": "https://finlife.fss.or.kr/finlife/svings/fdrmDpst/list.do?menuNo=700002", "checked": "2026-12-16"
     }
   ],
   "saving": [
     {
       "bank": "케이뱅크", "name": "주거래우대 자유적금", "limit": "월 300만원",
       "rates": {"12개월": 3.7}, "max": 4.3, "terms": "월 1천원~300만원", "detail": "급여 이체(건당 50만원 이상) 또는 통신 3사 자동이체 3개월 이상 +0.3%p. 케이뱅크 체크카드 월 20만원 이상 3개월 +0.3%p",
-      "url": "https://www.kbanknow.com/web/product/deposit/primary-saving"
+      "url": "https://www.kbanknow.com/web/product/deposit/primary-saving", "source": "https://finlife.fss.or.kr/finlife/svings/fdrmEnty/list.do?menuNo=700003", "checked": "2026-12-16"
     },
     {
       "bank": "카카오뱅크", "name": "자유적금", "limit": "월 300만원",
       "rates": {"12개월": 3.85}, "max": 4.05, "terms": "월 1천원~300만원 · 6~36개월", "detail": "계약 월수의 절반 이상 자동이체하면 +0.2%p",
-      "url": "https://www.kakaobank.com/products/savings"
+      "url": "https://www.kakaobank.com/products/savings", "source": "https://finlife.fss.or.kr/finlife/svings/fdrmEnty/list.do?menuNo=700003", "checked": "2026-12-16"
     },
     {
       "bank": "토스뱅크", "name": "자유적금", "limit": "월 300만원",
       "rates": {"12개월": 3.25}, "max": 3.75, "terms": "월 최대 300만원", "detail": "계약 월수의 절반 이상 자동이체하면 +0.5%p",
-      "url": "https://www.tossbank.com/product-service/savings/savings-freedom"
+      "url": "https://www.tossbank.com/product-service/savings/savings-freedom", "source": "https://finlife.fss.or.kr/finlife/svings/fdrmEnty/list.do?menuNo=700003", "checked": "2026-12-16"
     },
     {
       "bank": "카카오뱅크", "name": "26주적금", "limit": "주당 최대 1만원씩 증액",
       "rates": {"6개월": 2}, "max": 5, "terms": "매주 1·2·3·5천원 또는 1만원씩 증액", "detail": "자동이체 연속 성공 시 7주 +1%p, 26주 추가 +2%p",
-      "url": "https://www.kakaobank.com/products/26weeks"
+      "url": "https://www.kakaobank.com/products/26weeks", "checked": "2026-12-12"
     },
     {
       "bank": "카카오뱅크", "name": "한달적금", "limit": "하루 3만원",
       "rates": {"31일": 0.5}, "max": 6, "terms": "하루 1회 · 최대 3만원", "detail": "매일 직접 납입 시 회당 +0.1%p. 31회 모두 납입하면 보너스 6회를 포함해 총 +5.5%p",
-      "url": "https://www.kakaobank.com/products/m1savings"
+      "url": "https://www.kakaobank.com/products/m1savings", "checked": "2026-12-12"
+    },
+    {
+      "bank": "청주저축은행", "name": "단비 정기적금", "limit": "월 한도 공시 없음",
+      "rates": {"12개월": 6.0}, "max": 6.0, "terms": "12개월 · 정액적립식 · 단리", "detail": "우대금리 없이 기본 6.00%. 영업점·인터넷·스마트폰 가입",
+      "url": "https://www.cheongjubank.com/DepDein0100.act", "source": "https://finlife.fss.or.kr/finlife/svings/fdrmEnty/list.do?menuNo=700003", "checked": "2026-12-16"
+    },
+    {
+      "bank": "카카오뱅크", "name": "AI 목표적금", "limit": "한도 미확인",
+      "rates": {"12개월": 3.0}, "max": 5.0, "terms": "12개월 · 자유적립식", "detail": "만기 전달까지 매달 1회 이상 입금 +1.00%p, 만기일 잔액이 목표금액 이상이면 +1.00%p (만기 해지 때만)",
+      "url": "https://www.kakaobank.com/products/AiGoalSavings", "source": "https://finlife.fss.or.kr/finlife/svings/fdrmEnty/list.do?menuNo=700003", "checked": "2026-12-16"
     }
   ],
   "parking": [
     {
       "bank": "케이뱅크", "name": "플러스박스", "limit": "5천만원 이하",
       "rates": {"파킹": 1.81}, "tier": 2.5, "terms": "5천만원 이하", "detail": "5천만원 초과분에만 적용 · 보관 한도 없음",
-      "url": "https://www.kbanknow.com/web/product/deposit/plusbox"
+      "url": "https://www.kbanknow.com/web/product/deposit/plusbox", "checked": "2026-12-16"
     },
     {
       "bank": "카카오뱅크", "name": "세이프박스", "limit": "1억원 이하",
       "rates": {"파킹": 1.8}, "tier": 2.7, "terms": "1억원 이하", "detail": "1억원 초과분에만 적용 · 보관 한도 없음",
-      "url": "https://www.kakaobank.com/products/safeboxes",
-      "source": "https://m.kakaobank.com/Notices/view/20446"
+      "url": "https://www.kakaobank.com/products/safeboxes", "source": "https://m.kakaobank.com/Notices/view/20446", "checked": "2026-12-12"
     },
     {
       "bank": "토스뱅크", "name": "나눠모으기 통장", "limit": "—",
       "rates": {"파킹": 1.4}, "terms": "매일 이자 지급", "detail": "목적별로 분리해 보관",
-      "url": "https://www.tossbank.com/product-service/savings/space-account",
-      "source": "https://tossbank.com/customer/guide?category=INTEREST"
+      "url": "https://www.tossbank.com/product-service/savings/space-account", "source": "https://tossbank.com/customer/guide?category=INTEREST", "checked": "2026-12-12"
     },
     {
       "bank": "미래에셋증권", "name": "CMA RP형", "limit": "—",
       "rates": {"CMA": 2.25}, "terms": "개인 · RP 자동투자", "detail": "개인용 고시 수익률 기준. 재투자 시 수익률 변동 가능",
-      "url": "https://securities.miraeasset.com/mw/mks/mks4113/n02.do",
-      "source": "https://securities.miraeasset.com/hks/hks4033/n01.do"
+      "url": "https://securities.miraeasset.com/mw/mks/mks4113/n02.do", "source": "https://securities.miraeasset.com/hks/hks4033/n01.do", "checked": "2026-12-12"
     }
   ]
 }
