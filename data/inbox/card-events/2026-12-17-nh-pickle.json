@@ -1,0 +1,59 @@
+{
+  "type": "card-events",
+  "issuer": "NH농협카드",
+  "collectedAt": "2026-12-17",
+  "collector": "Pickle",
+  "listUrls": [
+    "https://card.nonghyup.com/servlet/IPCB010501.menu",
+    "https://card.nonghyup.com/servlet/IpCb2001R.act"
+  ],
+  "events": [
+    {
+      "id": "nh-202612-unionpay-overseas-10pct-6385",
+      "kind": "card",
+      "title": "[유니온페이] 해외 특정 국가 10% 즉시할인 이벤트",
+      "summary": "10개국 오프라인·온라인 10% 즉시할인, 카드당 총 5회",
+      "category": "해외/여행",
+      "startsAt": "2026-12-16",
+      "endsAt": "2027-03-15",
+      "entryRequired": true,
+      "cards": [
+        "NH농협 유니온페이 개인카드"
+      ],
+      "conditions": [
+        "중국 본토·미국·영국·일본·홍콩·마카오·대만·싱가포르·베트남·태국 온·오프라인 결제 시 10% 즉시할인",
+        "국가별 최소 결제·회당 한도: 중국 300CNY/100CNY, 미국 50USD/10USD, 일본 5,000JPY/2,000JPY",
+        "베트남 950,000VND/300,000VND, 태국 1,300THB/400THB, 홍콩 300HKD/100HKD, 마카오 300MOP/100MOP",
+        "대만 1,500TWD/300TWD, 싱가포르 50SGD/15SGD, 영국 30GBP/10GBP",
+        "카드당 대상 국가 통합 총 5회, 유니온페이 카드 정보 사전 등록 필수",
+        "비씨·선불·기프트카드 제외, 선착순·예산 소진 시 조기 종료"
+      ],
+      "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6385",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "nh-202612-unionpay-vietnam-lottemart-6669",
+      "kind": "card",
+      "title": "[NH농협카드x유니온페이] 베트남 롯데마트 8% 할인",
+      "summary": "베트남 롯데마트 VND 1,500,000 이상 결제 시 8% 즉시할인",
+      "category": "해외/여행",
+      "startsAt": "2026-12-15",
+      "endsAt": "2027-02-20",
+      "entryRequired": false,
+      "cards": [
+        "NH농협 유니온페이 개인카드"
+      ],
+      "conditions": [
+        "베트남 전 지역 롯데마트에서 VND 1,500,000 이상 결제 시 8% 즉시할인",
+        "결제 건당 최대 VND 300,000 할인",
+        "행사 기간 중 카드당 3회, 월 최대 1회",
+        "비씨·선불·기프트카드 제외, 유니온페이 타 프로모션과 중복 불가",
+        "한국 발급 유니온페이 카드 한정, 선착순 조기 종료 가능"
+      ],
+      "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6669",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    }
+  ]
+}
