@@ -204,6 +204,18 @@ jobs:
         if: github.event_name == 'schedule'
         with:
           python-version: "3.12"
+      - name: 지난 배포의 줍줍 데이터 불러오기 (최근 종가 보관 포함)
+        # build 단계와 같은 캐시. Yahoo가 마지막 거래일을 빼고 줘도 recent_closes.json으로 이어 붙입니다.
+        if: github.event_name == 'schedule'
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            data/ungjup/*.json
+            data/ungjup/holdings
+            !data/ungjup/lv_model.json
+            !data/ungjup/youtube_live.json
+          key: ungjup-data-${{ github.run_id }}
+          restore-keys: ungjup-data-
       - name: 정기 실행이면 줍줍 지표 데이터 갱신 후 커밋 (cf-public에만)
         if: github.event_name == 'schedule'
         continue-on-error: true
