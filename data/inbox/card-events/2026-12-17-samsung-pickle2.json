@@ -1,0 +1,34 @@
+{
+  "type": "card-events",
+  "issuer": "삼성카드",
+  "collectedAt": "2026-12-17",
+  "collector": "Pickle",
+  "listUrls": [
+    "https://www.samsungcard.com/personal/event/ing/UHPPBE1401M0.jsp"
+  ],
+  "events": [
+    {
+      "id": "samsung-202612-jinair-30k",
+      "kind": "card",
+      "title": "중복할인을 곁들인 진에어 최대 3만원 할인",
+      "summary": "진에어페이 결제 20만원 이상 3% 즉시할인, 최대 3만원",
+      "category": "해외/여행",
+      "startsAt": "2026-12-16",
+      "endsAt": "2026-12-31",
+      "entryRequired": false,
+      "cards": [],
+      "conditions": [
+        "행사기간 2026-12-16~2026-12-31(카드 승인일 기준), 탑승기간 2026-12-16~2027-03-27",
+        "삼성 개인신용카드(가족카드 포함) — 법인·선불·체크·기프트·충전카드 제외",
+        "진에어페이에 등록된 대상카드로 건별 최종결제금액 20만원 이상 결제 시 3% 즉시할인, 최대 3만원",
+        "지니쿠폰·프로모션 코드 할인과 중복 적용 가능",
+        "진에어페이 가입 ID당 1회만 적용, 타인 명의 카드 불가",
+        "예산 소진 시 결제 화면에서 할인금액이 보이지 않으니 결제 전 최종금액 확인"
+      ],
+      "url": "https://www.samsungcard.com/personal/event/ing/UHPPBE1403M0.jsp?cms_id=3765947",
+      "cashbackAmount": null,
+      "cashbackIsMaximum": true,
+      "channel": "카드사 공식"
+    }
+  ]
+}
