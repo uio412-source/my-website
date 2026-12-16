@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-17 06:33 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-17 07:59 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-17 06:33 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1054](https://github.com/uio412-source/my-website/pull/1054) | Pickle | chore(agent): Pickle 12-17 2차 보완·운영검증 기록 — 잠금 해제 | 2026-12-17 06:33 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1053](https://github.com/uio412-source/my-website/pull/1053) | Pickle | data(card-products): 신한카드 일부 상품 발급 중단(12-22) — RPM+ Platinu… | 2026-12-17 06:32 | 1파일 · data/inbox/card-products 1 | 머지 |
 | [#1052](https://github.com/uio412-source/my-website/pull/1052) | Pickle | data(2026-12-17 2차): KB·현대·롯데·우리 이벤트 누락분 17건 + 하얏트 Homes & … | 2026-12-17 06:29 | 5파일 · data/inbox/card-events 4 · data/inbox/hot… | 머지 |
 | [#1051](https://github.com/uio412-source/my-website/pull/1051) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-17 06:20 | 1파일 · data/ 1 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-17 06:33 KST · `python tools/data/agent_sync.py` · 기�
 | [#1032](https://github.com/uio412-source/my-website/pull/1032) | ChatGPT | fix(insights): 유튜브 새 영상 4줄 요약 누락 수정 + 요약 없으면 이전 4개 유지 | 2026-12-15 15:29 | 5파일 · tools/ungjup 2 · data/ 1 · docs/ 1 외 1곳 | 머지 |
 | [#1031](https://github.com/uio412-source/my-website/pull/1031) | Pickle | chore(agent): Pickle 12-15 동일 상품군 묶음 작업(PR #1030) 기록 — 잠금 해제 | 2026-12-15 09:33 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1030](https://github.com/uio412-source/my-website/pull/1030) | Pickle | feat(cards): 같은 상품군·같은 혜택 카드를 묶어 한 줄로 | 2026-12-15 09:24 | 6파일 · paymorevent/ 5 · docs/ 1 | 머지 |
-| [#1029](https://github.com/uio412-source/my-website/pull/1029) | Pickle | chore(agent): Pickle 12-15 추천순 정책 작업(PR #1028) 기록 — 잠금 해제 | 2026-12-15 08:59 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 335시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 336시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -92,24 +92,23 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | [#286](https://github.com/uio412-source/my-website/pull/286) | ChatGPT | `ai/chatgpt/fix-terms-reward-conve…` | 2026-11-28 11:39 | 4파일 · tools/data 3 · paymorevent/ 1 | fix(cards): 피킹률 자동 변환의 조건 누락과 오래된 요율 재사용 방지 |
 | [#173](https://github.com/uio412-source/my-website/pull/173) | ChatGPT | `ai/chatgpt/fix-accor-meapac-booki…` | 2026-11-27 08:46 | 1파일 · hotels/ 1 | fix(hotels): 아코르 아태 세일 예약 마감 정정 |
 
-### 수집 대기열 (`data/collect-queue.json`, built 2026-12-16)
+### 수집 대기열 (`data/collect-queue.json`, built 2026-12-17)
 
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
 - **다음 시작점** — cards `hana-16798` · brandPrograms `shinhan-mastercard-titanium`
-- **남은 카드** 10 / 1463종 · **브랜드 프로그램** todo 24 · valet-only 1 / 88개 · **이벤트 출처** 한 번이라도 모은 곳 26 / 30곳
-- **최근 수집일** — card-terms 2026-12-16 · brand-services 2026-12-02 · card-events 2026-12-15 · hotel-events 2026-12-14 · travel-events 2026-12-05 · card-products 2026-12-11
+- **남은 카드** 11 / 1464종 · **브랜드 프로그램** todo 24 · valet-only 1 / 88개 · **이벤트 출처** 한 번이라도 모은 곳 26 / 30곳
+- **최근 수집일** — card-terms 2026-12-16 · brand-services 2026-12-02 · card-events 2026-12-17 · hotel-events 2026-12-17 · travel-events 2026-12-05 · card-products 2026-12-17
 
 ### 에이전트별 마지막 반영
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #1051 data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-17 06:20 | 0건 |
-| Claude | `data/agent-notes/claude.json` | #1047 data(savings): 2026-12-16 금리 갱신, … | 2026-12-16 16:18 | 38건 |
-| Pickle | `data/agent-notes/pickle.json` | #1053 data(card-products): 신한카드 일부 상품 발… | 2026-12-17 06:32 | 4건 |
+| Claude | `data/agent-notes/claude.json` | #1047 data(savings): 2026-12-16 금리 갱신, … | 2026-12-16 16:18 | 39건 |
+| Pickle | `data/agent-notes/pickle.json` | #1054 chore(agent): Pickle 12-17 2차 보완·… | 2026-12-17 06:33 | 4건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 | Codex | **없음 — 만들어 주세요** | #1045 fix(ci): 저축 검증의 자산 기호 대소문자 통일 | 2026-12-16 16:00 | 0건 |
-| Quote-50 | **없음 — 만들어 주세요** | #1014 명언 50px·박스/차트 추가 확보 | 2026-12-14 13:01 | 0건 |
 | Quote-50b | **없음 — 만들어 주세요** | #1015 명언 50px 정확히 | 2026-12-14 13:03 | 0건 |
 | Wepoll-insight | **없음 — 만들어 주세요** | - | - | 0건 |
 | 기타 | **없음 — 만들어 주세요** | #1046 fix(stocks): 미국 종가가 하루 전으로 되돌아가지 … | 2026-12-16 16:09 | 0건 |
@@ -118,7 +117,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 87건
+### 다시 볼 것 (open) — 88건
 
 - **2026-12-12 · Claude · **
   - 사유: 변환기가 새 정리본을 옮기지 못함(무실적 기본과 조건부 혜택 구분·혼합 실적 기간·구간별 통합 한도 근거 부족·옮길 줄 없음) — 예전 계획 유지, 정리본 원문 재검수 필요
@@ -257,6 +256,9 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 - **- · Claude · shinhan-202608120001 나라사랑카드 체크(유나) · shinhan-202205190001 신한카드 플리**
   - 사유: 상세 주소(2014054·1216829)가 shinhancard.com 검색 결과에 안 나와 WebFetch 권한(PROVENANCE) 확보 실패
   - 재시도: 브라우저가 있는 에이전트가 카드 DB sourceUrl로 직접 열기, 또는 검색 색인이 생기면 다시
+- **- · Claude · shinhan-202612140001 신한카드 The ACE Elite 공식 상품 페이지·상품설명서**
+  - 사유: www.shinhancard.com이 Claude 클라우드 환경에서 열리지 않음(프록시 접속 거부, 클라우드 브라우저 연결 오류). 신상품 상세 주소도 목록이 스크립트로 그려져 못 찾음
+  - 재시도: 신한카드 상품공시실 또는 카드 상세(premium/<번호>_2205.html)에서 상품설명서로 한도·제외 조건 대조 후 sourceUrl을 공식 주소로 바꾸고 카드 ID를 신한 상품번호 기준으로 정정
 - **- · Claude · terms_to_plans.py 변환 note의 '월 None회'(횟수를 못 읽은 줄에 None이 그대로 찍힘)**
   - 사유: ChatGPT 열린 PR #695·#688·#286이 같은 파일을 고치는 중이라 손대지 않음
   - 재시도: 그 PR들이 정리되면 times_per_month가 None일 때 문구를 빼기

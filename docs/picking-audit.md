@@ -3,7 +3,7 @@
 > `python3 tools/data/picking_audit.py --md docs/picking-audit.md`가 만든 검사 결과입니다. 손으로 고치지 말고 다시 생성하세요.
 > 화면과 같은 순서(`catalog-snapshot.json` → `verified-card-rules.json.gz` → `terms-rules.json.gz` → `picking-review.json`)로 계산하고, `pickingOptions()`(lib/catalog-model.ts)를 그대로 옮겨 쓴 사본입니다.
 
-- 검사일 2026-12-15 06:23 · 카드 1,579장 · 요율 모델 있음 482장 · 피킹률 계산됨 1,425장 · 상품설명서 정리본 1,556장 · 요율 확인 대기(rewardCoveragePending) 66장
+- 검사일 2026-12-17 07:58 · 카드 1,580장 · 요율 모델 있음 483장 · 피킹률 계산됨 1,426장 · 상품설명서 정리본 1,557장 · 요율 확인 대기(rewardCoveragePending) 66장
 
 ## A1 수수료 면제를 요율에 더한 카드(가정과 원문 확인) — 6건
 
@@ -290,26 +290,26 @@
 
 없음.
 
-## B1 상품설명서 정리본은 있는데 피킹률이 비는 카드 — 141건
+## B1 상품설명서 정리본은 있는데 피킹률이 비는 카드 — 142건
 
 - BC 후불하이패스카드_SIM타입 (`bc-103132`) {"issuer": "BC 바로카드", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
 - BC 후불하이패스카드_카드형 (`bc-103183`) {"issuer": "BC 바로카드", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
 - BLISS Mileage (`ibk-104506`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
 - BLISS.5 (IBK) SKYPASS (`ibk-033103`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
 - BLISS.5 (IBK) TOP (`ibk-034721`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
-- I-Campus(일상생활형) (`ibk-104311`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 300000, "rates": 0, "pending": true, "benefits": 2}
+- I-Campus(일상생활형) (`ibk-104311`) {"issuer": "IBK기업은행", "termBenefits": 6, "minimumSpend": 300000, "rates": 0, "pending": true, "benefits": 2}
 - I-Mileage(대한항공마일리지) (`ibk-103401`) {"issuer": "IBK기업은행", "termBenefits": 4, "minimumSpend": 500000, "rates": 0, "pending": true, "benefits": 2}
 - I-Travel (`ibk-104084`) {"issuer": "IBK기업은행", "termBenefits": 1, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
 - IBK-Syrup카드(신용) (`ibk-037086`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 300000, "rates": 0, "pending": false, "benefits": 2}
 - IBK-Syrup카드(체크) (`ibk-038357`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 300000, "rates": 0, "pending": false, "benefits": 2}
 - K22 Mileage SKYPASS (`ibk-103039`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
-- Olleh Super DC카드 (`ibk-755847`) {"issuer": "IBK기업은행", "termBenefits": 1, "minimumSpend": 300000, "rates": 0, "pending": true, "benefits": 2}
-- 부자되세요 더 마일리지(체크) (`ibk-756228`) {"issuer": "IBK기업은행", "termBenefits": 1, "minimumSpend": 300000, "rates": 0, "pending": true, "benefits": 2}
+- Olleh Super DC카드 (`ibk-755847`) {"issuer": "IBK기업은행", "termBenefits": 3, "minimumSpend": 300000, "rates": 0, "pending": true, "benefits": 2}
+- 부자되세요 더 마일리지(체크) (`ibk-756228`) {"issuer": "IBK기업은행", "termBenefits": 5, "minimumSpend": 300000, "rates": 0, "pending": true, "benefits": 2}
 - 인피니트 스카이패스 카드 (`ibk-225018`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
 - 일년의 설렘 (`ibk-927248`) {"issuer": "IBK기업은행", "termBenefits": 3, "minimumSpend": 500000, "rates": 0, "pending": true, "benefits": 2}
-- 참! 좋은 kt wiz카드(신용) (`ibk-755889`) {"issuer": "IBK기업은행", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
-- 참! 좋은 kt wiz카드(체크) (`ibk-755892`) {"issuer": "IBK기업은행", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
-- 하이틴즈(Hi TEENS Check) (`ibk-100026`) {"issuer": "IBK기업은행", "termBenefits": 1, "minimumSpend": 100000, "rates": 0, "pending": true, "benefits": 2}
+- 참! 좋은 kt wiz카드(신용) (`ibk-755889`) {"issuer": "IBK기업은행", "termBenefits": 11, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
+- 참! 좋은 kt wiz카드(체크) (`ibk-755892`) {"issuer": "IBK기업은행", "termBenefits": 8, "minimumSpend": 200000, "rates": 0, "pending": false, "benefits": 2}
+- 하이틴즈(Hi TEENS Check) (`ibk-100026`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 100000, "rates": 0, "pending": true, "benefits": 2}
 - 후불 하이패스카드 (`ibk-737263`) {"issuer": "IBK기업은행", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": true, "benefits": 1}
 - HERITAGE Reserve[스카이패스형] (`kb-09128`) {"issuer": "KB국민카드", "termBenefits": 12, "minimumSpend": 500000, "rates": 5, "pending": true, "benefits": 12}
 - KB Pay 챌린지+카드 (`kb-09114`) {"issuer": "KB국민카드", "termBenefits": 3, "minimumSpend": 800000, "rates": 0, "pending": false, "benefits": 2}
@@ -352,9 +352,9 @@
 - 롯데포인트 플러스 카드 (`lotte-P00276-A00276`) {"issuer": "롯데카드", "termBenefits": 12, "minimumSpend": 0, "rates": 2, "pending": false, "benefits": 12}
 - 롯데포인트플러스 하이브리드카드 (`lotte-P00276-B02573`) {"issuer": "롯데카드", "termBenefits": 3, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
 - 쌍용자동차 AUTO 롯데카드 (`lotte-P02387-A02387`) {"issuer": "롯데카드", "termBenefits": 7, "minimumSpend": 0, "rates": 1, "pending": false, "benefits": 7}
-- … 외 81건 (--detail 로 전체 표)
+- … 외 82건 (--detail 로 전체 표)
 
-## B2 정리본 혜택 표가 카드 DB보다 자세한 카드 — 738건
+## B2 정리본 혜택 표가 카드 DB보다 자세한 카드 — 742건
 
 - BC 바로 On＆Off 카드 (`bc-102040`) {"cardBenefits": 2, "termBenefits": 5}
 - KaPick (`bc-103862`) {"cardBenefits": 2, "termBenefits": 6}
@@ -368,6 +368,7 @@
 - AK IBK 체크카드 (`ibk-756118`) {"cardBenefits": 2, "termBenefits": 7}
 - BOC(福) (`ibk-104417`) {"cardBenefits": 1, "termBenefits": 7}
 - I-ALL 체크 (`ibk-103947`) {"cardBenefits": 2, "termBenefits": 4}
+- I-Campus(일상생활형) (`ibk-104311`) {"cardBenefits": 2, "termBenefits": 6}
 - I-Campus(자기개발형) (`ibk-104310`) {"cardBenefits": 2, "termBenefits": 6}
 - I-Mileage(대한항공마일리지) (`ibk-103401`) {"cardBenefits": 2, "termBenefits": 4}
 - I-Pet (`ibk-103118`) {"cardBenefits": 2, "termBenefits": 6}
@@ -377,11 +378,14 @@
 - Shopping & Joy (쇼핑앤조이) (`ibk-756545`) {"cardBenefits": 2, "termBenefits": 6}
 - 국민행복카드(신용) (`ibk-755999`) {"cardBenefits": 2, "termBenefits": 17}
 - 국민행복카드(체크) (`ibk-756008`) {"cardBenefits": 2, "termBenefits": 20}
+- 부자되세요 더 마일리지(체크) (`ibk-756228`) {"cardBenefits": 2, "termBenefits": 5}
 - 알토스카드 (`ibk-101642`) {"cardBenefits": 2, "termBenefits": 7}
 - 용인시민카드(신용) (`ibk-756176`) {"cardBenefits": 2, "termBenefits": 9}
 - 용인시민카드(체크) (`ibk-756189`) {"cardBenefits": 2, "termBenefits": 9}
 - 일상의 기쁨(신용) (`ibk-927222`) {"cardBenefits": 2, "termBenefits": 8}
 - 일상의 기쁨(체크) (`ibk-927235`) {"cardBenefits": 2, "termBenefits": 6}
+- 참! 좋은 kt wiz카드(신용) (`ibk-755889`) {"cardBenefits": 2, "termBenefits": 11}
+- 참! 좋은 kt wiz카드(체크) (`ibk-755892`) {"cardBenefits": 2, "termBenefits": 8}
 - 참! 좋은 다이소카드(신용) (`ibk-756299`) {"cardBenefits": 2, "termBenefits": 7}
 - 참! 좋은 다이소카드(체크) (`ibk-756309`) {"cardBenefits": 2, "termBenefits": 7}
 - ALL 카드 (`kb-09922`) {"cardBenefits": 2, "termBenefits": 5}
@@ -412,11 +416,7 @@
 - WE:SH All+ 카드 (`kb-09297`) {"cardBenefits": 2, "termBenefits": 6}
 - WE:SH Daily 카드 (`kb-09570`) {"cardBenefits": 2, "termBenefits": 7}
 - Wavve 카드 (`kb-04287`) {"cardBenefits": 2, "termBenefits": 4}
-- YOU With 카드 (`kb-09924`) {"cardBenefits": 2, "termBenefits": 7}
-- 가온 Biz카드 (`kb-09176`) {"cardBenefits": 2, "termBenefits": 4}
-- 가온 올포인트 체크카드 (`kb-01998`) {"cardBenefits": 2, "termBenefits": 7}
-- 가온 플래티늄바우처카드 (`kb-09200`) {"cardBenefits": 2, "termBenefits": 13}
-- … 외 678건 (--detail 로 전체 표)
+- … 외 682건 (--detail 로 전체 표)
 
 ## C1 혜택 줄이 추상 문구만 있는 카드(대상 업종·가맹점 없음) — 0건
 
