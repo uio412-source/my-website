@@ -33,9 +33,9 @@ test("선택 기간 없는 상품 제외 및 기본·최고금리 분리", () =>
 
 test("필수 자산, 출처, APR 공지일과 UTC 기간", () => {
   assert.ok(isUTC(earn.checkedAt));
-  const symbols = new Set(earn.assets.map(a => a.symbol));
+  const symbols = new Set(earn.assets.map(a => a.symbol.toUpperCase()));
   assert.equal(symbols.size, earn.assets.length);
-  for (const s of ["U", "USDT", "USDC", "USD1", "USDe"]) assert.ok(symbols.has(s));
+  for (const s of ["U", "USDT", "USDC", "USD1", "USDE"]) assert.ok(symbols.has(s));
   for (const a of earn.assets) {
     binance(a.url);
     if (a.apr !== null) {
