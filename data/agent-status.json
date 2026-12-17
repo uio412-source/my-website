@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-18T06:42:37+09:00",
+  "generatedAt": "2026-12-18T07:49:05+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
-  "prFresh": true,
+  "prFresh": false,
   "agents": {
     "ChatGPT": {
       "noteFile": "data/agent-notes/chatgpt.json",
@@ -150,7 +150,7 @@
     "Claude": {
       "noteFile": "data/agent-notes/claude.json",
       "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
-      "updatedAt": "2026-12-17T08:10:00+09:00",
+      "updatedAt": "2026-12-18T07:50:00+09:00",
       "lock": null,
       "lastMergedPR": {
         "number": 1057,
@@ -982,9 +982,14 @@
           "date": "2026-12-17",
           "kind": "data",
           "summary": "신한카드 The ACE Elite(2026-12-14 출시) 카드 DB 추가(shinhan-202612140001, 임시 ID) — 공식 페이지가 이 환경에서 안 열려 출시 기사로 연회비·적립률·5% 할인 한도(월 5만·연 30만, 전월 50만)를 넣고 요율 5개 모델, 피킹률 최대 3.33%. 마감된 아코르 오퍼 2개(MEAPAC 2배 12-13 마감, 카타르항공 연동 12-14 마감)를 hotels/events.json과 수집 원본에서 삭제."
+        },
+        {
+          "date": "2026-12-18",
+          "kind": "data",
+          "summary": "NOL 현대카드(리뉴얼, hyundai-nol202612)·NOL 현대카드 Reserve(신상품, hyundai-nolrsv202612) 카드 DB 추가 — 옛 NOL 카드(hyundai-nolhc)는 12-14 발급 종료라 그대로 두고 후속 상품 2장으로 넣음. NOL 공식 카드 안내 페이지(심의필)로 연회비·전월실적·적립률·한도, 출시 기사로 Reserve 영역별 한도·기본 1% 확인. 배분 계획 피킹률 2.94%·3.95%. 검사 A 항목 변화 없음."
         }
       ],
-      "openIssues": 39
+      "openIssues": 40
     },
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
@@ -2269,7 +2274,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 359.2,
+      "ageHours": 360.3,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -3312,6 +3317,15 @@
       "status": "open",
       "reason": "현재 판 가이드북 본문을 못 읽어 사업성 경비 대상점 이름(대형마트·온라인 쇼핑 등)과 통합 한도를 확인 못 함. 상품 목록 페이지에는 영역 이름만 있음(X는 1%/3% 할인, M은 1.5%/5% 적립). hyundaicard.com은 WebFetch가 robots로 막힘",
       "retry": "가이드북 PDF(현대카드 upload/card/T_A3W-2026…_MB_M F&B·E-seller·X …)를 브라우저로 열거나 첨부받아 대상점·한도를 옮기기",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Claude",
+      "target": "hyundai-nol202612·hyundai-nolrsv202612 현대카드 공식 상품 페이지·상품설명서",
+      "status": "open",
+      "reason": "www.hyundaicard.com이 Claude 클라우드 환경에서 열리지 않음(프록시 접속 거부). 실적 제외 목록, 기본 적립 결제의 실적 포함 여부, Reserve 영역별 한도·기본 1%·발레파킹 조건은 기사 기준",
+      "retry": "현대카드 상품공시실 가이드북(NOL 현대카드·Reserve)으로 실적 제외·한도 대조 후 카드 ID를 현대카드 cardWcd 기준으로 정정",
       "ref": ""
     },
     {
