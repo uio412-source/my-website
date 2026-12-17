@@ -28,6 +28,9 @@ test('원화 환산과 숫자 경계', () => {
   assert.equal(calculate('1,000원당 2P', '', {point: 2}).value, 200);
   assert.equal(calculate('호텔 1,000원당 2P').value, 800);
   assert.equal(calculate('항공 1,500원당 1마일', '', {airline: 20}).value, 660);
+  // 아시아나 제휴카드는 2026-12-17 결제분부터 스카이패스 1:0.82 적립 → 100마일 × 15원 × 0.82
+  assert.equal(calculate('아시아나 1,000원당 1마일', '', {amount: 100000}).value, 1230);
+  assert.equal(calculate('대한항공 1,500원당 1마일 또는 아시아나 1,000원당 1마일', '', {amount: 100000}).value, 990);
   assert.equal(calculate('월 5천원').value, 5000);
   assert.equal(calculate('최대 8,000원').value, 8000);
   assert.equal(calculate('GS25 10% 캐시백').value, 5000);

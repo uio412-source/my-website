@@ -11,10 +11,11 @@ def card(name, *benefits):
 
 
 class MileageWonTest(unittest.TestCase):
-    """항공 마일리지 원 가치(2026-12-11 HJ 결정): 스카이패스 20원, 아시아나 15원."""
+    """항공 마일리지 원 가치(2026-12-11 HJ 결정): 스카이패스 20원. 아시아나 제휴카드는 2026-12-17 결제분부터
+    스카이패스로 1:0.82 적립되어 아시아나 1마일 = 0.82 × 20원 = 16.4원."""
 
     def test_values(self):
-        self.assertEqual(MILE_WON, {"대한항공 스카이패스": 20, "아시아나클럽": 15, "싱가포르항공 크리스플라이어": 18})
+        self.assertEqual(MILE_WON, {"대한항공 스카이패스": 20, "아시아나클럽": 16.4, "싱가포르항공 크리스플라이어": 18})
 
     def test_skypass_rate_and_cap(self):
         c = card("대한항공SKYPASS카드", {"label": "기본", "value": "1,500원당 1마일", "valueType": "적립",
@@ -27,9 +28,13 @@ class MileageWonTest(unittest.TestCase):
         self.assertEqual(b["limits"], "월 40,000원")
 
     def test_asiana_by_row_program(self):
-        c = card("어떤 카드", {"label": "아시아나 마일리지", "value": "1천원당 1마일", "valueType": "적립"})
-        pct, _, _ = benefit_rate(mileage_to_won(c)["benefits"][0])
-        self.assertAlmostEqual(pct, 1.5)
+        c = card("어떤 카드", {"label": "아시아나 마일리지", "value": "1천원당 1마일", "valueType": "적립",
+                             "cap": 2000, "limits": "월 2천 마일"})
+        b = mileage_to_won(c)["benefits"][0]
+        pct, note, _ = benefit_rate(b)
+        self.assertAlmostEqual(pct, 1.64)
+        self.assertIn("스카이패스 0.82마일", note)
+        self.assertEqual(b["cap"], 32800)
 
     def test_airline_in_place_is_not_program(self):
         # 적용처의 '대한항공/아시아나'는 가맹점이라 항공사를 정하지 않음 → 카드 이름으로 정함
@@ -51,7 +56,7 @@ class MileageWonTest(unittest.TestCase):
                  {"label": "아시아나 마일", "value": "1,000원당 1마일", "valueType": "적립", "conditions": cond})
         rows = mileage_to_won(c)["benefits"]
         self.assertAlmostEqual(benefit_rate(rows[0])[0], 1.3333, places=3)
-        self.assertAlmostEqual(benefit_rate(rows[1])[0], 1.5)
+        self.assertAlmostEqual(benefit_rate(rows[1])[0], 1.64)
 
     def test_krisflyer_card_18won(self):
         c = card("싱가포르항공 크리스플라이어 더 베스트 신한카드",

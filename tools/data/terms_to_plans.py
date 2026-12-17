@@ -61,7 +61,14 @@ LITER_LIMIT = re.compile(r"(?:월|1개월)\s*(?:최대\s*)?([\d,]+)\s*(?:리터|
 # 평가값의 가운데 값을 씁니다: 싱가포르항공 크리스플라이어 1마일 = 18원(One Mile at a Time 2026-09: 크리스플라이어·
 # 스카이패스 모두 1.3센트 → 20원, AwardWallet 2026-04: 2.58센트 vs 스카이패스 2.86센트 → 18원, 낮은 쪽 18원).
 # 항공사를 알 수 없는 줄은 예전처럼 뺍니다.
-MILE_WON = {"대한항공 스카이패스": 20, "아시아나클럽": 15, "싱가포르항공 크리스플라이어": 18}
+# 아시아나 제휴카드는 2026-12-17 결제(이용)분부터 아시아나 마일 대신 대한항공 스카이패스로 1:0.82 적립됩니다
+# (아시아나항공 2026-11-20 안내, KB국민카드 2026-12-15 약관 개정 안내). 그래서 카드에 적힌 '아시아나 1마일'은
+# 스카이패스 0.82마일 = 0.82 × 20원 = 16.4원으로 계산합니다(옛 아시아나 1마일 15원은 12-16 결제분까지).
+ASIANA_TO_SKYPASS = 0.82
+SKYPASS_WON = 20
+MILE_WON = {"대한항공 스카이패스": SKYPASS_WON, "아시아나클럽": round(SKYPASS_WON * ASIANA_TO_SKYPASS, 2),
+            "싱가포르항공 크리스플라이어": 18}
+ASIANA_NOTE = f"2026-12-17 결제분부터 스카이패스 {ASIANA_TO_SKYPASS}마일 × {SKYPASS_WON}원"
 KRISFLYER = re.compile(r"크리스\s*플라이어|KRIS\s*FLYER", re.I)
 SKYPASS = re.compile(r"스카이패스|SKY\s*PASS|대한항공", re.I)
 ASIANA = re.compile(r"아시아나|ASIANA", re.I)
@@ -334,21 +341,22 @@ def mileage_to_won(card: dict) -> dict:
             if m:
                 unit = float(m.group(1).replace(",", "")) * UNIT[m.group(2)]
                 miles = float(m.group(3))
-                shown = f"{program} {m.group(0)} × 1마일 {won_per_mile}원 가정"
+                shown = f"{program} {m.group(0)} × 1마일 {won_per_mile:g}원 가정"
             else:
                 miles = float(bare.group(1))
                 per = bare_mile_unit(benefit, program, miles)
                 if not per:
                     continue
                 unit = per[0]
-                shown = f"{program} {per[1]} {bare.group(1)}마일(같은 줄 기준 금액) × 1마일 {won_per_mile}원 가정"
+                shown = f"{program} {per[1]} {bare.group(1)}마일(같은 줄 기준 금액) × 1마일 {won_per_mile:g}원 가정"
         if unit <= 0 or miles <= 0:
             continue
         pct = miles * won_per_mile / unit * 100
         b = dict(benefit)
         b["value"] = f"{pct:g}%"
         b["_mile"] = (f"{shown} = {pct:.2f}%"
-                      + (" (대한항공·아시아나 중 고르는 줄이라 스카이패스 기준)" if choice else ""))
+                      + (" (대한항공·아시아나 중 고르는 줄이라 스카이패스 기준)" if choice else "")
+                      + (f" ({ASIANA_NOTE})" if program == "아시아나클럽" else ""))
 
         def won(x):
             return int(round(x * won_per_mile)) if isinstance(x, (int, float)) else x
@@ -822,7 +830,11 @@ def build_plan(card: dict, db_card: dict, spend: int) -> dict | None:
         plan["notes"].append(f"주유 리터당 할인은 휘발유 리터당 {FUEL_PRICE_PER_LITER:,}원으로 가정해 비율로 바꿨어요(리터당 60원 = 3%).")
     for program, won_per_mile in MILE_WON.items():
         if any(program in rule["note"] and "1마일" in rule["note"] for rule in final_rules):
-            plan["notes"].append(f"{program} 마일리지는 1마일 {won_per_mile}원으로 가정해 비율로 바꿨어요.")
+            plan["notes"].append(
+                f"아시아나 마일리지는 2026-12-17 결제분부터 대한항공 스카이패스로 1:{ASIANA_TO_SKYPASS} 적립되어 "
+                f"1마일 {won_per_mile:g}원({ASIANA_TO_SKYPASS} × 스카이패스 {SKYPASS_WON}원)으로 계산했어요."
+                if program == "아시아나클럽" else
+                f"{program} 마일리지는 1마일 {won_per_mile:g}원으로 가정해 비율로 바꿨어요.")
     if skipped:
         plan["notes"].append("옮기지 않은 줄: " + ", ".join(skipped[:8]))
     return plan
