@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-17T07:59:15+09:00",
+  "generatedAt": "2026-12-18T06:12:17+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-12-15T17:34:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1051,
+        "number": 1059,
         "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
-        "mergedAt": "2026-12-16T21:20:22Z",
-        "mergedAtKST": "2026-12-17 06:20"
+        "mergedAt": "2026-12-17T07:20:18Z",
+        "mergedAtKST": "2026-12-17 16:20"
       },
       "runs": [
         {
@@ -153,10 +153,10 @@
       "updatedAt": "2026-12-17T08:10:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1047,
-        "title": "data(savings): 2026-12-16 금리 갱신, 예금 5·적금 2 추가",
-        "mergedAt": "2026-12-16T07:18:40Z",
-        "mergedAtKST": "2026-12-16 16:18"
+        "number": 1057,
+        "title": "아시아나 제휴카드 적립을 스카이패스 1:0.82 기준으로 계산",
+        "mergedAt": "2026-12-17T05:12:18Z",
+        "mergedAtKST": "2026-12-17 14:12"
       },
       "runs": [
         {
@@ -1898,9 +1898,14 @@
           "kind": "code",
           "pr": 797,
           "summary": "Mr. Cards 3개 업그레이드(Ahn 요청) — ① 검색 유입·수익화: 카드 목록·상세에 '발급 지원금 최대 N원' 배지(issuance-events.json을 카드 ID로 줄인 issuance-badges.json 빌드 생성, 83장) + 카드 상세 제안 CTA, 카드·이벤트 상세 HTML에 카드별 title·description·canonical·OG·JSON-LD(FinancialProduct·Event·BreadcrumbList) 정적 생성, sitemap.xml 2,604주소·robots.txt Sitemap, 광고 자리 컴포넌트(비면 안 그림) ② 내 지갑 버튼(목록·상세, 내 혜택과 같은 localStorage)·'내 지갑 카드만' 필터 + 카드 계산기 탭의 실전 결제 계산기(금액·업종 9종 → 카드별 예상 혜택·실효율·근거) ③ 월 소비 조합 추천(총액+업종 비중 프리셋 3종 → 1·2·3장 조합, 카드별 사용처, 결과 복사·공유). 엔진 lib/spend-engine.ts. '최대 피킹률' 표기 유지. claude-fable-5-2 UI/UX 리뷰(모바일·데스크톱) 반영 — 모바일 행 그리드·5탭 라벨 단축·터치 영역·대비·가정 칩·빈 상태·추천 라벨 모순 제거. 테스트 6종 추가."
+        },
+        {
+          "at": "2026-12-18T06:05:00+09:00",
+          "kind": "collect",
+          "summary": "12-18 전 영역 점검. 카드 이벤트: 하나 94건(최신 게시 12-07) 신규 0, 카카오페이 18건·네이버페이 19건 전수 일치 신규 0, BC 82건 대조 신규 0(베트남 롯데마트 건은 11-29 등록분과 조건 일치 확인, 로스트아크는 앱 딥링크만 확인돼 계속 보류). BC 목록 날짜(evntBltn*)는 게시 기간이고 상세의 '기간'이 행사 기간임을 브라우저로 확인(12-17 기간 불일치 3건은 오류 아님). 호텔 29건 오늘 종료 0. 신규 수집 파일 없음."
         }
       ],
-      "openIssues": 4
+      "openIssues": 8
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -2220,20 +2225,6 @@
       "runs": [],
       "openIssues": 0
     },
-    "Quote-50b": {
-      "noteFile": null,
-      "role": "",
-      "updatedAt": null,
-      "lock": null,
-      "lastMergedPR": {
-        "number": 1015,
-        "title": "명언 50px 정확히",
-        "mergedAt": "2026-12-14T04:03:57Z",
-        "mergedAtKST": "2026-12-14 13:03"
-      },
-      "runs": [],
-      "openIssues": 0
-    },
     "Wepoll-insight": {
       "noteFile": null,
       "role": "",
@@ -2249,10 +2240,10 @@
       "updatedAt": null,
       "lock": null,
       "lastMergedPR": {
-        "number": 1046,
-        "title": "fix(stocks): 미국 종가가 하루 전으로 되돌아가지 않게 최근 종가 보관",
-        "mergedAt": "2026-12-16T07:09:07Z",
-        "mergedAtKST": "2026-12-16 16:09"
+        "number": 1058,
+        "title": "단종 카드 22장 반영하고 목록·순위에서 빼기",
+        "mergedAt": "2026-12-17T05:34:13Z",
+        "mergedAtKST": "2026-12-17 14:34"
       },
       "runs": [],
       "openIssues": 0
@@ -2271,7 +2262,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 336.5,
+      "ageHours": 358.7,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2398,6 +2389,76 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1059,
+      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/yt-summary-20261217-1620",
+      "state": "MERGED",
+      "mergedAt": "2026-12-17T07:20:18Z",
+      "mergedAtKST": "2026-12-17 16:20",
+      "createdAt": "2026-12-17T07:20:14Z",
+      "createdAtKST": "2026-12-17 16:20",
+      "area": "1파일 · data/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/1059"
+    },
+    {
+      "number": 1058,
+      "title": "단종 카드 22장 반영하고 목록·순위에서 빼기",
+      "agent": "기타",
+      "branch": "claude/discontinued-cards-cleanup",
+      "state": "MERGED",
+      "mergedAt": "2026-12-17T05:34:13Z",
+      "mergedAtKST": "2026-12-17 14:34",
+      "createdAt": "2026-12-17T05:32:47Z",
+      "createdAtKST": "2026-12-17 14:32",
+      "area": "8파일 · paymorevent/ 6 · docs/ 1 · 루트 1",
+      "files": 8,
+      "url": "https://github.com/uio412-source/my-website/pull/1058"
+    },
+    {
+      "number": 1057,
+      "title": "아시아나 제휴카드 적립을 스카이패스 1:0.82 기준으로 계산",
+      "agent": "Claude",
+      "branch": "ai/claude/asiana-skypass-0.82",
+      "state": "MERGED",
+      "mergedAt": "2026-12-17T05:12:18Z",
+      "mergedAtKST": "2026-12-17 14:12",
+      "createdAt": "2026-12-17T05:09:09Z",
+      "createdAtKST": "2026-12-17 14:09",
+      "area": "18파일 · paymorevent/ 13 · tools/data 3 · docs/ 1 외 1곳",
+      "files": 18,
+      "url": "https://github.com/uio412-source/my-website/pull/1057"
+    },
+    {
+      "number": 1056,
+      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/yt-summary-20261217-0950",
+      "state": "MERGED",
+      "mergedAt": "2026-12-17T00:50:22Z",
+      "mergedAtKST": "2026-12-17 09:50",
+      "createdAt": "2026-12-17T00:50:19Z",
+      "createdAtKST": "2026-12-17 09:50",
+      "area": "1파일 · data/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/1056"
+    },
+    {
+      "number": 1055,
+      "title": "data: 신한 The ACE Elite 카드 DB 추가 + 마감된 아코르 오퍼 2개 내림",
+      "agent": "Claude",
+      "branch": "ai/claude/ace-elite-accor-ended",
+      "state": "MERGED",
+      "mergedAt": "2026-12-16T23:00:22Z",
+      "mergedAtKST": "2026-12-17 08:00",
+      "createdAt": "2026-12-16T22:59:43Z",
+      "createdAtKST": "2026-12-17 07:59",
+      "area": "46파일 · paymorevent/ 38 · data/ 3 · data/inbox/hotel-events 2 외 2곳",
+      "files": 46,
+      "url": "https://github.com/uio412-source/my-website/pull/1055"
+    },
     {
       "number": 1054,
       "title": "chore(agent): Pickle 12-17 2차 보완·운영검증 기록 — 잠금 해제",
@@ -2887,62 +2948,6 @@
       "area": "8파일 · data/ 3 · docs/ 3 · data/inbox/card-terms 2",
       "files": 8,
       "url": "https://github.com/uio412-source/my-website/pull/1020"
-    },
-    {
-      "number": 1019,
-      "title": "Stocks: 인사이트 본문 제목·갱신 시각 영역 제거",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/insights-drop-stamp",
-      "state": "MERGED",
-      "mergedAt": "2026-12-14T10:47:51Z",
-      "mergedAtKST": "2026-12-14 19:47",
-      "createdAt": "2026-12-14T10:47:47Z",
-      "createdAtKST": "2026-12-14 19:47",
-      "area": "5파일 · data/ 2 · assets/ 1 · docs/ 1 외 1곳",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/1019"
-    },
-    {
-      "number": 1018,
-      "title": "Stocks: 증시상황 제목 통합 및 16편·신규 영상 4줄 요약",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/insights-heading",
-      "state": "MERGED",
-      "mergedAt": "2026-12-14T10:39:35Z",
-      "mergedAtKST": "2026-12-14 19:39",
-      "createdAt": "2026-12-14T10:39:08Z",
-      "createdAtKST": "2026-12-14 19:39",
-      "area": "12파일 · data/ 3 · tools/ungjup 3 · assets/ 2 외 2곳",
-      "files": 12,
-      "url": "https://github.com/uio412-source/my-website/pull/1018"
-    },
-    {
-      "number": 1017,
-      "title": "Stocks: 증시상황 영상 16편 요약과 새 영상 요약 자동화",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/insights-video-brief",
-      "state": "MERGED",
-      "mergedAt": "2026-12-14T10:32:21Z",
-      "mergedAtKST": "2026-12-14 19:32",
-      "createdAt": "2026-12-14T10:31:55Z",
-      "createdAtKST": "2026-12-14 19:31",
-      "area": "14파일 · data/ 3 · tools/ungjup 3 · assets/ 2 외 4곳",
-      "files": 14,
-      "url": "https://github.com/uio412-source/my-website/pull/1017"
-    },
-    {
-      "number": 1015,
-      "title": "명언 50px 정확히",
-      "agent": "Quote-50b",
-      "branch": "ai/quote-50b",
-      "state": "MERGED",
-      "mergedAt": "2026-12-14T04:03:57Z",
-      "mergedAtKST": "2026-12-14 13:03",
-      "createdAt": "2026-12-14T04:03:54Z",
-      "createdAtKST": "2026-12-14 13:03",
-      "area": "2파일 · assets/ 1 · 루트 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/1015"
     }
   ],
   "queue": {
@@ -3741,6 +3746,42 @@
       "status": "open",
       "reason": "card.nonghyup.com curl 000 연결 실패(점검 지속)",
       "retry": "점검 종료 후 재시도",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "cards:bc-lostark-2026120011",
+      "status": "open",
+      "reason": "상세가 link.paybooc.co.kr/lostark 앱 설치 유도로 넘어가 조건 미노출 — 브라우저로도 동일",
+      "retry": "카드 조건이 노출되는 페이지가 생기면 등록",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "cards:shinhan/samsung/kb/lotte/hyundai/nh lists 12-18",
+      "status": "open",
+      "reason": "이번 회차 미점검(신한 SPA 빈 목록, 삼성·KB·롯데·현대는 브라우저 필요, NH는 12-17 70건 반영분 최신)",
+      "retry": "12-19 회차에서 브라우저 절차로 전수 대조",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "mirror:hotels/events.json",
+      "status": "open",
+      "reason": "미러 라이브 31건(개발·운영 29건). 예약 마감된 accor-2x-stay-dine-festive-2026(bookBy 12-13)·accor-qatar-link-1000-2026(bookBy 12-14)이 미러에서만 남음",
+      "retry": "미러 병합 코드가 bookBy 지난 항목을 제외하도록 맞춘 뒤 재생성",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "youtube:captions",
+      "status": "open",
+      "reason": "12-18 자막 요청 ReadTimeout·watch 페이지 LOGIN_REQUIRED — 캡션 기반 자동 요약 6편(오선 eSBa7CLx9Z4·atlWZJD0IHM, 올랜도 FUqfvFPR1cc·UijBPkEptDI·TUKdwFfjaGI, 위폴 47jqTJNO2Ew·E7CmQwehC8Y·yPdy5w1z5hU, 수페TV cSfDvFbQLwg)의 reviewed 승격 불가",
+      "retry": "Mac 로컬 요약 동기화 또는 자막 허용 러너에서 재시도",
       "ref": ""
     },
     {
