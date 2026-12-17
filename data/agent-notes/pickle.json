@@ -908,10 +908,23 @@
     {
       "at": "2026-12-18T06:05:00+09:00",
       "kind": "collect",
-      "summary": "12-18 전 영역 점검. 카드 이벤트: 하나 94건(최신 게시 12-07) 신규 0, 카카오페이 18건·네이버페이 19건 전수 일치 신규 0, BC 82건 대조 신규 0(베트남 롯데마트 건은 11-29 등록분과 조건 일치 확인, 로스트아크는 앱 딥링크만 확인돼 계속 보류). BC 목록 날짜(evntBltn*)는 게시 기간이고 상세의 '기간'이 행사 기간임을 브라우저로 확인(12-17 기간 불일치 3건은 오류 아님). 호텔 29건 오늘 종료 0. 신규 수집 파일 없음."
+      "summary": "12-18 전 영역 점검 + 카드 이벤트 5건 수집(PR #1062). 하나 94건(최신 게시 12-07) 신규 0, 카카오페이 18·네이버페이 19 전수 일치, BC 82건 신규 0(베트남 롯데마트는 11-29 등록분과 조건 일치 확인, 로스트아크는 앱 딥링크만). 삼성 비스터 컬렉션·미쓰이 아울렛, KB 롯데마트 행사상품, 우리 해외 커피·해외 택시 5건 등록. 우리 진행중 30건 대조(나머지는 기존 등록분), NH 71건(신규 게시 6670 박지훈 응모 — 조건 JS 렌더로 보류). 현대카드 사이트 점검 페이지로 목록 미확인, 롯데 목록 로딩 실패, 신한 SPA. 호텔 29건 오늘 종료 0, Hyatt 오퍼 신규 없음, Accor Access Denied. 유튜브 5채널 20편 신규 0·자막 차단으로 reviewed 승격 불가. BC 목록 날짜는 게시 기간, 상세가 행사 기간임을 확인(12-17 불일치 3건은 오류 아님).",
+      "pr": 1062
     }
   ],
   "skipped": [
+    {
+      "target": "cards:hyundai/lotte/shinhan lists 12-18",
+      "reason": "현대카드 이벤트 페이지가 '일시적으로 이용 어려움' 안내(점검), 롯데 목록(LPBNFDA_V100.lc) 로딩 실패, 신한은 SPA 빈 목록 — 오늘 전수 대조 불가",
+      "retry": "12-19 회차 브라우저로 재시도",
+      "status": "open"
+    },
+    {
+      "target": "cards:nh-6670",
+      "reason": "박지훈의 ACTION을 CATCH!(2026-12-03~12-23, 응모) — 상세 조건이 JS 렌더로 노출되지 않아 등록 보류",
+      "retry": "브라우저로 IpCb2002R.act 상세 렌더 후 조건 확인",
+      "status": "open"
+    },
     {
       "target": "신한카드 진행중 이벤트 목록",
       "reason": "PC pconts 목록 302→404, 모바일 MOBFW11011C02.shc는 총 건수 빈 렌더(서버 데이터 누락)",
@@ -936,12 +949,6 @@
       "target": "youtube:captions",
       "reason": "12-18 자막 요청 ReadTimeout·watch 페이지 LOGIN_REQUIRED — 캡션 기반 자동 요약 6편(오선 eSBa7CLx9Z4·atlWZJD0IHM, 올랜도 FUqfvFPR1cc·UijBPkEptDI·TUKdwFfjaGI, 위폴 47jqTJNO2Ew·E7CmQwehC8Y·yPdy5w1z5hU, 수페TV cSfDvFbQLwg)의 reviewed 승격 불가",
       "retry": "Mac 로컬 요약 동기화 또는 자막 허용 러너에서 재시도",
-      "status": "open"
-    },
-    {
-      "target": "cards:shinhan/samsung/kb/lotte/hyundai/nh lists 12-18",
-      "reason": "이번 회차 미점검(신한 SPA 빈 목록, 삼성·KB·롯데·현대는 브라우저 필요, NH는 12-17 70건 반영분 최신)",
-      "retry": "12-19 회차에서 브라우저 절차로 전수 대조",
       "status": "open"
     },
     {

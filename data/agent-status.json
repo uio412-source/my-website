@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T06:12:17+09:00",
+  "generatedAt": "2026-12-18T06:25:44+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-12-15T17:34:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1059,
+        "number": 1061,
         "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
-        "mergedAt": "2026-12-17T07:20:18Z",
-        "mergedAtKST": "2026-12-17 16:20"
+        "mergedAt": "2026-12-17T21:20:19Z",
+        "mergedAtKST": "2026-12-18 06:20"
       },
       "runs": [
         {
@@ -1902,10 +1902,11 @@
         {
           "at": "2026-12-18T06:05:00+09:00",
           "kind": "collect",
-          "summary": "12-18 전 영역 점검. 카드 이벤트: 하나 94건(최신 게시 12-07) 신규 0, 카카오페이 18건·네이버페이 19건 전수 일치 신규 0, BC 82건 대조 신규 0(베트남 롯데마트 건은 11-29 등록분과 조건 일치 확인, 로스트아크는 앱 딥링크만 확인돼 계속 보류). BC 목록 날짜(evntBltn*)는 게시 기간이고 상세의 '기간'이 행사 기간임을 브라우저로 확인(12-17 기간 불일치 3건은 오류 아님). 호텔 29건 오늘 종료 0. 신규 수집 파일 없음."
+          "summary": "12-18 전 영역 점검 + 카드 이벤트 5건 수집(PR #1062). 하나 94건(최신 게시 12-07) 신규 0, 카카오페이 18·네이버페이 19 전수 일치, BC 82건 신규 0(베트남 롯데마트는 11-29 등록분과 조건 일치 확인, 로스트아크는 앱 딥링크만). 삼성 비스터 컬렉션·미쓰이 아울렛, KB 롯데마트 행사상품, 우리 해외 커피·해외 택시 5건 등록. 우리 진행중 30건 대조(나머지는 기존 등록분), NH 71건(신규 게시 6670 박지훈 응모 — 조건 JS 렌더로 보류). 현대카드 사이트 점검 페이지로 목록 미확인, 롯데 목록 로딩 실패, 신한 SPA. 호텔 29건 오늘 종료 0, Hyatt 오퍼 신규 없음, Accor Access Denied. 유튜브 5채널 20편 신규 0·자막 차단으로 reviewed 승격 불가. BC 목록 날짜는 게시 기간, 상세가 행사 기간임을 확인(12-17 불일치 3건은 오류 아님).",
+          "pr": 1062
         }
       ],
-      "openIssues": 8
+      "openIssues": 9
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -2262,11 +2263,31 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 358.7,
+      "ageHours": 358.9,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
+    {
+      "number": 1062,
+      "title": "data(2026-12-18): 카드 이벤트 5건 — 삼성 2·KB 1·우리 2",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-12-18-pickle",
+      "createdAtKST": "2026-12-18 06:24",
+      "area": "3파일 · data/inbox/card-events 3",
+      "url": "https://github.com/uio412-source/my-website/pull/1062",
+      "draft": false
+    },
+    {
+      "number": 1060,
+      "title": "chore(agent): Pickle 12-18 전 영역 최신화 점검 기록 — 신규 수집 0",
+      "agent": "Pickle",
+      "branch": "ai/pickle/1218-check",
+      "createdAtKST": "2026-12-18 06:12",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/1060",
+      "draft": false
+    },
     {
       "number": 1016,
       "title": "docs(cards): 내 AI로 카드 혜택 계산하는 공개 프롬프트",
@@ -2389,6 +2410,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1061,
+      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/yt-summary-20261218-0620",
+      "state": "MERGED",
+      "mergedAt": "2026-12-17T21:20:19Z",
+      "mergedAtKST": "2026-12-18 06:20",
+      "createdAt": "2026-12-17T21:20:16Z",
+      "createdAtKST": "2026-12-18 06:20",
+      "area": "1파일 · data/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/1061"
+    },
     {
       "number": 1059,
       "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
@@ -2906,48 +2941,6 @@
       "area": "2파일 · data/inbox/card-events 1 · paymorevent/ 1",
       "files": 2,
       "url": "https://github.com/uio412-source/my-website/pull/1023"
-    },
-    {
-      "number": 1022,
-      "title": "fix(cards): 위클리 체크카드 정리본 이름 정정 — 혜택 표가 안 붙던 카드",
-      "agent": "Pickle",
-      "branch": "ai/pickle/fix-lotte-weekly-name",
-      "state": "MERGED",
-      "mergedAt": "2026-12-14T18:18:21Z",
-      "mergedAtKST": "2026-12-15 03:18",
-      "createdAt": "2026-12-14T18:17:01Z",
-      "createdAtKST": "2026-12-15 03:17",
-      "area": "2파일 · data/inbox/card-terms 1 · docs/ 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/1022"
-    },
-    {
-      "number": 1021,
-      "title": "chore(agent): Pickle 14일차 검수 기록 마감(PR #1020) · 잠금 해제",
-      "agent": "Pickle",
-      "branch": "ai/pickle/records-2026-12-15",
-      "state": "MERGED",
-      "mergedAt": "2026-12-14T18:15:42Z",
-      "mergedAtKST": "2026-12-15 03:15",
-      "createdAt": "2026-12-14T18:14:21Z",
-      "createdAtKST": "2026-12-15 03:14",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/1021"
-    },
-    {
-      "number": 1020,
-      "title": "fix(cards): 카드 14일차 야간 검수 — 롯데 상세 API 143장·국민행복 2장 재작성·정리본 2장 신설",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-15-pickle",
-      "state": "MERGED",
-      "mergedAt": "2026-12-14T18:09:31Z",
-      "mergedAtKST": "2026-12-15 03:09",
-      "createdAt": "2026-12-14T18:03:25Z",
-      "createdAtKST": "2026-12-15 03:03",
-      "area": "8파일 · data/ 3 · docs/ 3 · data/inbox/card-terms 2",
-      "files": 8,
-      "url": "https://github.com/uio412-source/my-website/pull/1020"
     }
   ],
   "queue": {
@@ -3760,10 +3753,19 @@
     {
       "date": "",
       "agent": "Pickle",
-      "target": "cards:shinhan/samsung/kb/lotte/hyundai/nh lists 12-18",
+      "target": "cards:hyundai/lotte/shinhan lists 12-18",
       "status": "open",
-      "reason": "이번 회차 미점검(신한 SPA 빈 목록, 삼성·KB·롯데·현대는 브라우저 필요, NH는 12-17 70건 반영분 최신)",
-      "retry": "12-19 회차에서 브라우저 절차로 전수 대조",
+      "reason": "현대카드 이벤트 페이지가 '일시적으로 이용 어려움' 안내(점검), 롯데 목록(LPBNFDA_V100.lc) 로딩 실패, 신한은 SPA 빈 목록 — 오늘 전수 대조 불가",
+      "retry": "12-19 회차 브라우저로 재시도",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "cards:nh-6670",
+      "status": "open",
+      "reason": "박지훈의 ACTION을 CATCH!(2026-12-03~12-23, 응모) — 상세 조건이 JS 렌더로 노출되지 않아 등록 보류",
+      "retry": "브라우저로 IpCb2002R.act 상세 렌더 후 조건 확인",
       "ref": ""
     },
     {
