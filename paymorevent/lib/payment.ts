@@ -18,6 +18,13 @@ export const defaults = {
   airline: 15,
 };
 export type Query = typeof defaults;
+// 아시아나 제휴카드는 2026-12-17 결제(이용)분부터 아시아나 마일 대신 대한항공 스카이패스로 1:0.82 적립됩니다
+// (아시아나항공 2026-11-20 안내·KB국민카드 약관 개정). 아시아나 마일로 적힌 혜택은 항공마일 값 × 0.82로 계산합니다.
+export const ASIANA_TO_SKYPASS = 0.82;
+const ASIANA = /아시아나|ASIANA/i,
+  SKYPASS = /스카이패스|SKY\s*PASS|대한항공/i;
+/** 아시아나 마일만 적립하는 줄·카드인지(대한항공과 함께 적힌 택1 줄은 스카이패스 기준이라 아님) */
+export const asianaOnly = (text: string) => ASIANA.test(text) && !SKYPASS.test(text);
 export const clean = (s: string) => s.toLowerCase().replace(/\s/g, '');
 const money = String.raw`(\d+(?:\.\d+)?(?:천만|만(?:\d+천?)?|천)?)원`;
 const rx = (s: string) => new RegExp(s.replaceAll('#', money), 'g');
@@ -119,6 +126,7 @@ export function parseBenefit(b: Pick<Benefit, 'category' | 'title' | 'detail'>) 
     range: /\d%?[~∼-]\d+(?:\.\d+)?%/.test(title),
     unit: unit && numberKR(unit[1]) > 0 ? [numberKR(unit[1]), numberKR(unit[2])] : null,
     kind,
+    asiana: kind === 'airline' && asianaOnly(s),
     fixed: flat ? numberKR(flat) : points ? numberKR(points[1]) : 0,
     extra:
       /리터당|L당|안내$/.test(title) ||
@@ -139,7 +147,7 @@ export function evaluate(r: Rule, q: Query) {
   const amount = Math.min(q.amount, spend);
   const tier = r.tiers.find((t) => q.amount >= t.from && q.amount < t.to);
   const rate = tier?.rate ?? (r.tiers.length ? Math.min(...r.tiers.map((t) => t.rate)) : Math.min(...r.rates));
-  const factor = r.kind ? q[r.kind] : 1;
+  const factor = r.kind ? q[r.kind] * (r.asiana ? ASIANA_TO_SKYPASS : 1) : 1;
   const raw = r.flatTiers.length
     ? (r.flatTiers.find((t) => amount >= t.from)?.value ?? 0)
     : r.unit
@@ -187,6 +195,9 @@ function rateBenefit(rate: RewardRate, card: Card) {
         : /호텔|힐튼|본보이/.test(card.name + rate.rewardUnit)
           ? 'hotel'
           : 'point';
+  r.asiana =
+    r.kind === 'airline' &&
+    (asianaOnly(rate.rewardUnit) || (!ASIANA.test(rate.rewardUnit) && !SKYPASS.test(rate.rewardUnit) && asianaOnly(card.name)));
   r.rates = rate.spendUnit === 100 ? [rate.rewardUnits] : [];
   r.unit = rate.spendUnit === 100 ? null : [rate.spendUnit, rate.rewardUnits];
   return {b, r};
@@ -198,6 +209,11 @@ export function buildIndex(cards: Card[]) {
     card.benefits.map((b) => {
       categories.add(b.category);
       const r = parseBenefit(b);
+      // 아시아나 카드의 '1,000원당 1마일'처럼 항공사 이름이 줄에 없으면 카드 이름으로 정합니다.
+      if ((r.kind === 'airline' || r.kind === 'mile') && !SKYPASS.test(b.title + b.detail) && asianaOnly(card.name)) {
+        r.kind = 'airline';
+        r.asiana = true;
+      }
       const missing = !r.extra && !r.unit && !r.rates.length && !r.fixed && !r.flatTiers.length;
       if (missing) {
         const rates = card.rewardRates?.filter((x) => x.verified && x.serviceTitle === b.title && x.spendUnit > 0);
@@ -208,6 +224,7 @@ export function buildIndex(cards: Card[]) {
             unit: fallback.r.unit,
             rates: fallback.r.rates,
             kind: fallback.r.kind,
+            asiana: fallback.r.asiana,
             unitCap: fallback.r.unitCap,
             source: x.label,
             minimum: x.minimumSpend,

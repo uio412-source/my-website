@@ -12,6 +12,8 @@ export function rewardProgram(unit:string,context=''){
  if(/현금성\s*포인트|NH\s*(?:포인트|머니)|마이신한포인트|우리WON꿀머니|페이북\s*머니|IBK\s*포인트|트래블포인트|TOP\s*포인트|하나머니|KB\s*포인트리|포인트리|L\.POINT|엘포인트|OK캐쉬백|GS.*포인트/i.test(u))return 'cash';
  if(/유니마일|UNI[ -]?MILE/i.test(t))return 'unimile';
  if(/대한항공|스카이패스|SKYPASS/i.test(t)&&/마일|mile|포인트/i.test(u))return 'skypass';
+ // 아시아나 제휴카드는 2026-12-17 결제분부터 스카이패스로 1:0.82 적립(규칙서 14장) — 대한항공과 함께 적힌 택1은 위에서 스카이패스
+ if(/아시아나|ASIANA/i.test(t)&&/마일|mile/i.test(u))return 'asiana';
  if(/힐튼|Hilton|Honors/i.test(t)&&/포인트|point|점/i.test(u))return 'hilton';
  if(/매리어트|메리어트|Marriott|Bonvoy|본보이/i.test(t)&&/포인트|point|점/i.test(u))return 'marriott';
  if(/아코르|Accor|ALL\s*(?:리워드|Reward|우리)/i.test(t)&&/포인트|point|점/i.test(u))return 'accor';

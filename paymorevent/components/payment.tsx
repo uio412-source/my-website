@@ -1,6 +1,6 @@
 import {useMemo, useState} from 'react';
 import type {Card, Offer} from '@/lib/catalog-types';
-import {defaults, rank, type Query} from '@/lib/payment';
+import {ASIANA_TO_SKYPASS, defaults, rank, type Query} from '@/lib/payment';
 import {matchEvents} from '@/lib/payment-events';
 import {paymentIndex} from '@/pages/data';
 import {MINE_KEY, useStoredIds} from '@/lib/my-cards';
@@ -217,6 +217,8 @@ export default function Payment({cards, events, loading}: {cards: Card[]; events
                       {rule.kind && (
                         <p>
                           1{units[rule.kind]} = {won(q[rule.kind])}
+                          {rule.asiana &&
+                            ` · 아시아나 마일은 12-17 결제분부터 스카이패스 ${ASIANA_TO_SKYPASS}마일로 적립돼 ${won(q[rule.kind] * ASIANA_TO_SKYPASS)}로 계산`}
                         </p>
                       )}
                       {Number.isFinite(rule.limit.cap) && <p>적용 한도 {won(rule.limit.cap)}</p>}
