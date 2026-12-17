@@ -215,6 +215,8 @@ function CardsView({cards, events, onOpenCashback}: {cards: Card[]; events: Offe
       if (kind !== 'all' && !benefitKinds(c).includes(kind)) continue;
       if (withEvents && !m.events) continue;
       if (mineOnly && !walletKeys.has(cardFamilyKey(c)) && !wallet.includes(c.id)) continue;
+      // 발급이 끝난 카드는 기본 목록에서 빼고, 이름으로 찾거나 내 지갑으로 볼 때만 보여 줍니다(docs/data-update.md §8).
+      if (c.discontinuedAt !== undefined && !query && !mineOnly) continue;
       if (!themes.every(t => t === '호텔 발레' ? valetRules(c.id).length > 0 : EXPLAINED.has(t) ? whyFor(c, t) : m.themes.includes(t))) continue;
       const score = searchScore(query, m.text);
       if (!score) continue;
@@ -228,7 +230,9 @@ function CardsView({cards, events, onOpenCashback}: {cards: Card[]; events: Offe
       events: (a, b) => meta.get(b.c.id)!.events - meta.get(a.c.id)!.events,
       name: (a, b) => a.c.name.localeCompare(b.c.name, 'ko'),
     };
-    out.sort(by[sort]);
+    // 발급이 끝난 카드는 어느 정렬에서든 맨 뒤로
+    const ended = (x: {c: Card}) => Number(x.c.discontinuedAt !== undefined);
+    out.sort((a, b) => ended(a) - ended(b) || by[sort](a, b));
     // 같은 카드의 브랜드·디자인 변형은 하나로
     const seen = new Set<string>();
     const rows = out.filter(({c}) => { const k = cardFamilyKey(c); if (seen.has(k)) return false; seen.add(k); return true; }).map(x => x.c);

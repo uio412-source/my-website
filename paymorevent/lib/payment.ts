@@ -288,6 +288,8 @@ export function rank(cards: Card[], index: Index, q: Query, wallet: string[], de
   const rows = cards.flatMap((card, i) => {
     const fee = card.annualFeeMin;
     if (
+      // 발급이 끝난 카드(discontinuedAt가 null이어도)는 내 지갑으로 볼 때만 둡니다.
+      (!q.mine && card.discontinuedAt !== undefined) ||
       (q.confirmed && card.issuanceStatus !== 'confirmed') ||
       (q.mine && !wallet.includes(card.id)) ||
       (q.issuer && card.issuer !== q.issuer) ||

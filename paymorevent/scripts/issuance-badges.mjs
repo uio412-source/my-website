@@ -49,7 +49,7 @@ export function buildIssuanceBadges(snapshot, events, today) {
     if (event.status === 'expired' || event.status === 'needs_review') continue;
     for (const card of matchCards(cards, event)) {
       if (issuerKey(card.issuer) !== issuerKey(event.issuer)) continue;
-      if (card.discontinuedAt) continue;
+      if (card.discontinuedAt !== undefined) continue;
       const prior = best.get(card.id);
       if (prior && prior.amount >= event.benefitAmount) continue;
       best.set(card.id, {

@@ -422,7 +422,7 @@ function picksFor(cards: Card[], amount: number, category: SpendCategory, genera
   if (!(amount > 0)) return out;
   const seen = new Set<string>();
   for (const card of cards) {
-    if (card.discontinuedAt) continue;
+    if (card.discontinuedAt !== undefined) continue;
     const profile = cardProfile(card);
     // 해외결제는 수수료 면제를 같은 결제의 혜택에 더합니다(규칙이 없어도 면제만으로 순위에 듭니다).
     const fee = general && category === 'overseas' ? profile.overseasFee : null;
@@ -610,7 +610,7 @@ function comboOf(profiles: CardProfile[], total: number, mix: CategoryMix, split
 /** 조합 후보: 한 장·두 장·세 장의 최적 배분을 찾습니다. */
 export function recommendCombos(cards: Card[], total: number, mix: CategoryMix) {
   const ranked = cards
-    .filter(c => !c.discontinuedAt && !c.issueTarget)
+    .filter(c => c.discontinuedAt === undefined && !c.issueTarget)
     .map(card => ({card, single: cardMonthlyBenefit(cardProfile(card), total, mix).benefit}))
     .filter(x => x.single > 0)
     .sort((a, b) => b.single - a.single);

@@ -15,7 +15,7 @@ const {cards, stats} = attachRuleTerms(attachTerms(withRules, terms).cards);
 const groups = {'완전 계산': [], '확인 필요': [], '한도미상': [], '모델없음': []};
 let restricted = 0, perPayment = 0;
 for (const card of cards) {
-  if (card.discontinuedAt) continue;
+  if (card.discontinuedAt !== undefined) continue;
   if (card.issueTarget) restricted++;
   const verified = (card.spendingPlans ?? []).some(p => p.verified) || (card.rewardRates ?? []).some(r => r.verified);
   if (!verified) { groups['모델없음'].push(card); continue; }
