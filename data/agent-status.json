@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T06:25:44+09:00",
+  "generatedAt": "2026-12-18T06:42:37+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -992,10 +992,10 @@
       "updatedAt": "2026-12-17T06:33:20+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1054,
-        "title": "chore(agent): Pickle 12-17 2차 보완·운영검증 기록 — 잠금 해제",
-        "mergedAt": "2026-12-16T21:33:52Z",
-        "mergedAtKST": "2026-12-17 06:33"
+        "number": 1062,
+        "title": "data(2026-12-18): 카드 이벤트 5건 — 삼성 2·KB 1·우리 2",
+        "mergedAt": "2026-12-17T21:34:33Z",
+        "mergedAtKST": "2026-12-18 06:34"
       },
       "runs": [
         {
@@ -1904,6 +1904,12 @@
           "kind": "collect",
           "summary": "12-18 전 영역 점검 + 카드 이벤트 5건 수집(PR #1062). 하나 94건(최신 게시 12-07) 신규 0, 카카오페이 18·네이버페이 19 전수 일치, BC 82건 신규 0(베트남 롯데마트는 11-29 등록분과 조건 일치 확인, 로스트아크는 앱 딥링크만). 삼성 비스터 컬렉션·미쓰이 아울렛, KB 롯데마트 행사상품, 우리 해외 커피·해외 택시 5건 등록. 우리 진행중 30건 대조(나머지는 기존 등록분), NH 71건(신규 게시 6670 박지훈 응모 — 조건 JS 렌더로 보류). 현대카드 사이트 점검 페이지로 목록 미확인, 롯데 목록 로딩 실패, 신한 SPA. 호텔 29건 오늘 종료 0, Hyatt 오퍼 신규 없음, Accor Access Denied. 유튜브 5채널 20편 신규 0·자막 차단으로 reviewed 승격 불가. BC 목록 날짜는 게시 기간, 상세가 행사 기간임을 확인(12-17 불일치 3건은 오류 아님).",
           "pr": 1062
+        },
+        {
+          "at": "2026-12-18T06:45:00+09:00",
+          "kind": "collect",
+          "pr": 1062,
+          "summary": "12-18 수집 마무리 — 카드 이벤트 5건 PR #1062 머지·배포 성공(개발·운영 동일 청크 events-BBZmWWZc.js에서 5건 확인), 미러 #67 동기화. 미러 생성본 hotels/events.json에만 남아 있던 예약 마감 아코르 2건을 정리(31→29, #68·#69). 롯데 공지 확인: 'All my Shopping 카드(교통·점심) 갱신 발급 중단' 2026-12-30 18시(카드 DB에 해당 변형 없음 → card-products 등록 보류), '대한항공 제휴카드 일시 중단'은 12-16 17:00~12-17 10:00 시스템 작업으로 단종 아님. 신한 발급 중단 공지 최신 12-15 그대로(신규 없음). Hyatt 오퍼 4건 기등록·Marriott 국내 프로모 3종 기등록과 겹침 → 호텔 신규 0. Accor/IHG 접근 차단. picking_audit 0건 유지 항목 모두 0(A1 6·A3 54 기존값). 재현: [상태] 완료"
         }
       ],
       "openIssues": 9
@@ -2263,31 +2269,11 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 358.9,
+      "ageHours": 359.2,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
-    {
-      "number": 1062,
-      "title": "data(2026-12-18): 카드 이벤트 5건 — 삼성 2·KB 1·우리 2",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-18-pickle",
-      "createdAtKST": "2026-12-18 06:24",
-      "area": "3파일 · data/inbox/card-events 3",
-      "url": "https://github.com/uio412-source/my-website/pull/1062",
-      "draft": false
-    },
-    {
-      "number": 1060,
-      "title": "chore(agent): Pickle 12-18 전 영역 최신화 점검 기록 — 신규 수집 0",
-      "agent": "Pickle",
-      "branch": "ai/pickle/1218-check",
-      "createdAtKST": "2026-12-18 06:12",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "url": "https://github.com/uio412-source/my-website/pull/1060",
-      "draft": false
-    },
     {
       "number": 1016,
       "title": "docs(cards): 내 AI로 카드 혜택 계산하는 공개 프롬프트",
@@ -2410,6 +2396,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1062,
+      "title": "data(2026-12-18): 카드 이벤트 5건 — 삼성 2·KB 1·우리 2",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-12-18-pickle",
+      "state": "MERGED",
+      "mergedAt": "2026-12-17T21:34:33Z",
+      "mergedAtKST": "2026-12-18 06:34",
+      "createdAt": "2026-12-17T21:24:06Z",
+      "createdAtKST": "2026-12-18 06:24",
+      "area": "3파일 · data/inbox/card-events 3",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1062"
+    },
+    {
+      "number": 1060,
+      "title": "chore(agent): Pickle 12-18 전 영역 최신화 점검 기록 — 신규 수집 0",
+      "agent": "Pickle",
+      "branch": "ai/pickle/1218-check",
+      "state": "MERGED",
+      "mergedAt": "2026-12-17T21:26:02Z",
+      "mergedAtKST": "2026-12-18 06:26",
+      "createdAt": "2026-12-17T21:12:40Z",
+      "createdAtKST": "2026-12-18 06:12",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1060"
+    },
     {
       "number": 1061,
       "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
