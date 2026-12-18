@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T13:19:16+09:00",
+  "generatedAt": "2026-12-19T06:45:41+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-12-15T17:34:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1065,
+        "number": 1068,
         "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
-        "mergedAt": "2026-12-18T00:50:20Z",
-        "mergedAtKST": "2026-12-18 09:50"
+        "mergedAt": "2026-12-18T07:20:20Z",
+        "mergedAtKST": "2026-12-18 16:20"
       },
       "runs": [
         {
@@ -153,10 +153,10 @@
       "updatedAt": "2026-12-18",
       "lock": null,
       "lastMergedPR": {
-        "number": 1066,
-        "title": "docs: Pickle 매일 수집 때 줍줍LV 데이터 점검 규칙",
-        "mergedAt": "2026-12-18T02:05:15Z",
-        "mergedAtKST": "2026-12-18 11:05"
+        "number": 1067,
+        "title": "fix(ai): AI 상담 데이터에서 단종 카드 표시·추천 제외",
+        "mergedAt": "2026-12-18T04:20:14Z",
+        "mergedAtKST": "2026-12-18 13:20"
       },
       "runs": [
         {
@@ -999,13 +999,13 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-17T06:33:20+09:00",
+      "updatedAt": "2026-12-19T06:50:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1063,
-        "title": "chore(agent): 12-18 마무리 기록 — 배포·미러 확인·상품공시실 판정",
-        "mergedAt": "2026-12-17T21:42:46Z",
-        "mergedAtKST": "2026-12-18 06:42"
+        "number": 1069,
+        "title": "data(2026-12-19): 카드 이벤트 4건·하나 트래블로그 단종 2건·여행 이벤트 12건",
+        "mergedAt": "2026-12-18T21:33:36Z",
+        "mergedAtKST": "2026-12-19 06:33"
       },
       "runs": [
         {
@@ -1920,6 +1920,70 @@
           "kind": "collect",
           "pr": 1062,
           "summary": "12-18 수집 마무리 — 카드 이벤트 5건 PR #1062 머지·배포 성공(개발·운영 동일 청크 events-BBZmWWZc.js에서 5건 확인), 미러 #67 동기화. 미러 생성본 hotels/events.json에만 남아 있던 예약 마감 아코르 2건을 정리(31→29, #68·#69). 롯데 공지 확인: 'All my Shopping 카드(교통·점심) 갱신 발급 중단' 2026-12-30 18시(카드 DB에 해당 변형 없음 → card-products 등록 보류), '대한항공 제휴카드 일시 중단'은 12-16 17:00~12-17 10:00 시스템 작업으로 단종 아님. 신한 발급 중단 공지 최신 12-15 그대로(신규 없음). Hyatt 오퍼 4건 기등록·Marriott 국내 프로모 3종 기등록과 겹침 → 호텔 신규 0. Accor/IHG 접근 차단. picking_audit 0건 유지 항목 모두 0(A1 6·A3 54 기존값). 재현: [상태] 완료"
+        },
+        {
+          "at": "2026-12-19T06:00:00+09:00",
+          "kind": "all-areas",
+          "pr": 1069,
+          "summary": "12-19(토) 전 영역 통합 최신화. ① 카드 이벤트: 삼성 신규 1건(승차권 결제하면 5,000 포인트 찬스, 12-18~12-31, 코레일+ 건별 3만원 이상 결제 추첨 4,000명 5,000P), 카카오페이 신규 2건(롯데전용관 2차 — 라이킷/2차 최대 91만원·365/2차 최대 88만원, 12-21~12-31), NH 6670 박지훈 ACTION 퀴즈(12-03~12-23)를 상세 이미지 판독으로 해소. 현대(어제 접속 불가) 4쪽 85건 전수 대조 신규 0, 롯데 58건·우리 30건·하나 92건·KB 96건·IBK 24건·네이버 19건·BC 81건 신규 카드 혜택 0, 신한 SPA 미확인. ② 상품공시실: 하나카드 12-16 공지로 트래블로그 SKYPASS·PRESTIGE 신용카드 신규 발급 중단(12-17) → card-products + verified-issuance-status 반영. 현대 최신 상품출시일 2026-10-01(신규 없음), NH 발급중단 PDF 203종 catalog 일치 0. ③ 호텔: 29건 종료 0, Hyatt·Marriott·Accor·IHG·Hilton 신규 없음. ④ 여행(토요일): 제주항공 8건·에어서울 4건 등록(vendor-events 44→53), 나머지 항공사·면세점·공항은 403/JS 렌더. brand-services 미실시. ⑤ 주식 줍줍LV: 06:00 KST 뒤 배포 성공(50392954756), 개발·미러·운영 모두 index 2026-12-18 21:34~21:36 UTC·5종 12-18 종가(미국 금요일 종가 포함)·LV qqq 705 spy 668 gld 976 ks200 972 btc 912(운영 913), 멈춤 없음. fx 12-18 USD 1345.05·JPY100 832.85 3곳 동일. ⑥ Earn 실시간 확인 USDT 4.42·USDC 5.07·XUSD 3.14 등 → 배포 21:39Z 반영. 예적금 카카오뱅크 3.80·케이뱅크 3.85·토스뱅크(3.3·3.4·3.8) 일치. ⑦ 유튜브 5채널 20편 신규 0, 미완료 3편 자막 403·설명란 근거 없음 → 보류 유지.",
+          "tests": "inbox.py validate 695파일 통과 · 유료 모델 0회 · 빈 라인 없음(node 없음)",
+          "live": "https://uio412-source.github.io/my-website/ · https://uio412-source.github.io/mr-sites/ · https://mr-series.pages.dev/ — PR #1069(06:33 자동 머지)·미러 #73 머지 후 3곳 대조, events 청크 events-BaySgVEd.js에 신규 4건 확인",
+          "skipped": [
+            {
+              "target": "신한카드 진행중 이벤트 목록",
+              "reason": "모바일·PC 목록이 SPA/빈 응답 — 목록 API 미확보",
+              "retry": "신한 이벤트 목록 API 재탐색 또는 브라우저 다른 경로",
+              "status": "open"
+            },
+            {
+              "target": "KB 고양하프마라톤(1002807) 상세",
+              "reason": "상세 페이지 JS 렌더 — 마라톤 출전 기회 응모형 이벤트로 카드 혜택 조건 미확인",
+              "retry": "브라우저로 HBBMCXCRVNEC0002?eventNum=1002807 상세 확인",
+              "status": "open"
+            },
+            {
+              "target": "BC 로스트아크 굿즈(2026120011)",
+              "reason": "상세가 link.paybooc.co.kr 앱 딥링크 — 조건 미노출",
+              "retry": "앱 화면 또는 다른 경로로 조건 확인",
+              "status": "open"
+            },
+            {
+              "target": "토스페이·PAYCO 공개 목록",
+              "reason": "공개 카드 이벤트 목록 없음(앱 전용)",
+              "retry": "카드사 공식 이벤트에서 '토스페이' 행사로 대체 확인",
+              "status": "open"
+            },
+            {
+              "target": "상품공시실 KB·우리·BC 목록",
+              "reason": "이번 회차 미점검",
+              "retry": "상품공시실 목록 주소 확인 후 대조",
+              "status": "open"
+            },
+            {
+              "target": "여행 이벤트 토요일 수집(대한항공·아시아나·진에어·에어부산·티웨이·에어프레미아·신라·신세계 면세점·인천공항·롯데·현대 면세점)",
+              "reason": "403 차단 또는 JS 렌더로 목록 미확보",
+              "retry": "브라우저로 각 공식 이벤트 페이지 렌더 확인",
+              "status": "open"
+            },
+            {
+              "target": "brand-services 토요일 6~8개",
+              "reason": "이번 회차 미실시(시간 배분) — todo 24",
+              "retry": "다음 토요일 또는 주중 queue.py nextStart(shinhan-mastercard-titanium)부터",
+              "status": "open"
+            },
+            {
+              "target": "유튜브 요약 3편(atlWZJD0IHM·TUKdwFfjaGI·yPdy5w1z5hU)",
+              "reason": "youtube-transcript-api 403, RSS 설명란에 내용 없음(앱 홍보·제휴 링크·챕터만)",
+              "retry": "자막 모듈 또는 설명 확보 시 reviewed 승격",
+              "status": "open"
+            },
+            {
+              "target": "card-terms 대기열 10종(hana-16798 등)",
+              "reason": "야간 검수 트랙 소관 — 이번 회차 미실시",
+              "retry": "야간 검수 또는 다음 회차",
+              "status": "open"
+            }
+          ]
         }
       ],
       "openIssues": 9
@@ -2279,7 +2343,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 365.8,
+      "ageHours": 383.3,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2406,6 +2470,48 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1069,
+      "title": "data(2026-12-19): 카드 이벤트 4건·하나 트래블로그 단종 2건·여행 이벤트 12건",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-12-19-pickle",
+      "state": "MERGED",
+      "mergedAt": "2026-12-18T21:33:36Z",
+      "mergedAtKST": "2026-12-19 06:33",
+      "createdAt": "2026-12-18T21:14:22Z",
+      "createdAtKST": "2026-12-19 06:14",
+      "area": "6파일 · data/inbox/card-events 3 · data/inbox/travel-events 2 · data/inbox/card-products 1",
+      "files": 6,
+      "url": "https://github.com/uio412-source/my-website/pull/1069"
+    },
+    {
+      "number": 1068,
+      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/yt-summary-20261218-1620",
+      "state": "MERGED",
+      "mergedAt": "2026-12-18T07:20:20Z",
+      "mergedAtKST": "2026-12-18 16:20",
+      "createdAt": "2026-12-18T07:20:17Z",
+      "createdAtKST": "2026-12-18 16:20",
+      "area": "1파일 · data/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/1068"
+    },
+    {
+      "number": 1067,
+      "title": "fix(ai): AI 상담 데이터에서 단종 카드 표시·추천 제외",
+      "agent": "Claude",
+      "branch": "ai/claude/ai-data-discontinued",
+      "state": "MERGED",
+      "mergedAt": "2026-12-18T04:20:14Z",
+      "mergedAtKST": "2026-12-18 13:20",
+      "createdAt": "2026-12-18T04:19:42Z",
+      "createdAtKST": "2026-12-18 13:19",
+      "area": "43파일 · paymorevent/ 35 · data/ 2 · docs/ 2 외 3곳",
+      "files": 43,
+      "url": "https://github.com/uio412-source/my-website/pull/1067"
+    },
     {
       "number": 1066,
       "title": "docs: Pickle 매일 수집 때 줍줍LV 데이터 점검 규칙",
@@ -2923,48 +3029,6 @@
       "area": "6파일 · paymorevent/ 5 · docs/ 1",
       "files": 6,
       "url": "https://github.com/uio412-source/my-website/pull/1030"
-    },
-    {
-      "number": 1029,
-      "title": "chore(agent): Pickle 12-15 추천순 정책 작업(PR #1028) 기록 — 잠금 해제",
-      "agent": "Pickle",
-      "branch": "ai/pickle/rec-order-record-1215",
-      "state": "MERGED",
-      "mergedAt": "2026-12-14T23:59:12Z",
-      "mergedAtKST": "2026-12-15 08:59",
-      "createdAt": "2026-12-14T23:58:45Z",
-      "createdAtKST": "2026-12-15 08:58",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/1029"
-    },
-    {
-      "number": 1028,
-      "title": "feat(cards): 추천순을 보편적 사용성·피킹률 정책으로 교체",
-      "agent": "Pickle",
-      "branch": "ai/pickle/recommend-order-1215",
-      "state": "MERGED",
-      "mergedAt": "2026-12-14T23:51:57Z",
-      "mergedAtKST": "2026-12-15 08:51",
-      "createdAt": "2026-12-14T23:51:21Z",
-      "createdAtKST": "2026-12-15 08:51",
-      "area": "6파일 · paymorevent/ 5 · docs/ 1",
-      "files": 6,
-      "url": "https://github.com/uio412-source/my-website/pull/1028"
-    },
-    {
-      "number": 1027,
-      "title": "feat(stocks): 인사이트에 수페TV 채널·영상 4편과 4줄 요약 추가",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/insights-supe-publish",
-      "state": "MERGED",
-      "mergedAt": "2026-12-14T23:17:03Z",
-      "mergedAtKST": "2026-12-15 08:17",
-      "createdAt": "2026-12-14T22:31:12Z",
-      "createdAtKST": "2026-12-15 07:31",
-      "area": "12파일 · data/ 3 · assets/ 2 · docs/ 2 외 3곳",
-      "files": 12,
-      "url": "https://github.com/uio412-source/my-website/pull/1027"
     }
   ],
   "queue": {
