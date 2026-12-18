@@ -1,0 +1,65 @@
+{
+ "type": "card-events",
+ "issuer": "롯데카드",
+ "collectedAt": "2026-12-19",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card-hub.kakaopay.com/events/current/credit"
+ ],
+ "events": [
+  {
+   "id": "lotte-202612-kakaopay-02fcff",
+   "kind": "cashback",
+   "title": "[26년12월-라이킷/2차] 롯데전용관 최대 91만원 이벤트",
+   "summary": "30만원 이상 이용 시 최대 18만원 캐시백",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-21",
+   "endsAt": "2026-12-31",
+   "entryRequired": true,
+   "cards": [
+    "롯데카드 LOCA LIKIT 2.0",
+    "롯데카드 LOCA LIKIT 1.5",
+    "롯데카드 LOCA LIKIT Eat",
+    "롯데카드 LOCA LIKIT Play",
+    "롯데카드 LOCA LIKIT Shop"
+   ],
+   "conditions": [
+    "30만원 이상 이용 시 최대 18만원 캐시백(AMEX 17만원, MASTER·VISA·국내전용 10만원)",
+    "리볼빙 신청 시 추가 1만원 캐시백(단독 참여 불가, 27.1.10까지 신청·유지)",
+    "이용기간 2026.12.21~2027.1.10, 혜택 지급일 2027.1.31까지",
+    "해외 가맹점 이용 시 최대 60만원 캐시백(2027.1.11~1.31)",
+    "롯데 백화점몰 쿠폰 3종(12% 즉시할인 최대 10만원·무료배송·무료반품)",
+    "직전 6개월 롯데 개인 신용카드 결제 이력 없는 회원 등, 응모 필수·선택동의 4항목 모두 동의"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b24dd907d2aa3667f02fcff?cardCorp=LOTTE",
+   "cashbackAmount": 910000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  },
+  {
+   "id": "lotte-202612-kakaopay-02fd01",
+   "kind": "cashback",
+   "title": "[26년12월-365/2차] 롯데전용관 최대 88만원 이벤트",
+   "summary": "30만원 이상 이용 시 최대 18만원 캐시백",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-21",
+   "endsAt": "2026-12-31",
+   "entryRequired": true,
+   "cards": [
+    "디지로카 365 카드"
+   ],
+   "conditions": [
+    "30만원 이상 이용 시 최대 18만원 캐시백(AMEX 17만원, MASTER·VISA·국내전용 10만원)",
+    "리볼빙 신청 시 추가 1만원 캐시백(단독 참여 불가, 27.1.10까지 신청·유지)",
+    "이용기간 2026.12.21~2027.1.10, 혜택 지급일 2027.1.31까지",
+    "해외 가맹점 이용 시 최대 60만원 캐시백(2027.1.11~1.31)",
+    "롯데 백화점몰 쿠폰 3종(12% 즉시할인 최대 10만원·무료배송·무료반품)",
+    "직전 6개월 롯데 개인 신용카드 결제 이력 없는 회원 등, 응모 필수·선택동의 4항목 모두 동의"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b24de6f7d2aa3667f02fd01?cardCorp=LOTTE",
+   "cashbackAmount": 880000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  }
+ ]
+}
