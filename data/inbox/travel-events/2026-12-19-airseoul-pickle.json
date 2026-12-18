@@ -1,0 +1,64 @@
+{
+ "type": "travel-events",
+ "vendorType": "airline",
+ "vendor": "에어서울",
+ "collectedAt": "2026-12-19",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://flyairseoul.com/CW/ko/ingEvent.do"
+ ],
+ "events": [
+  {
+   "id": "airseoul-202612-yonago-daily-sale",
+   "title": "요나고 데일리 운항 기념 단독 특가 프로모션!",
+   "summary": "요나고 데일리 운항 기념 단독 특가, 겨울 요나고 여행 혜택",
+   "startsAt": "2026-12-15",
+   "endsAt": "2026-12-31",
+   "conditions": [
+    "에어서울 온라인(홈페이지·모바일) 전용, 예약센터 예약 불가",
+    "선착순 진행으로 사전 고지 없이 조기 마감될 수 있음",
+    "유류할증료·공항시설사용료는 발권일·환율에 따라 변동"
+   ],
+   "url": "https://flyairseoul.com/CW/ko/eventView.do?seq=2292&type=I"
+  },
+  {
+   "id": "airseoul-202612-jeju-yearend-hotel",
+   "title": "연말연시 제주여행은 에어서울이 책임진다!",
+   "summary": "겨울 제주 여행 혜택과 무료 호텔권 제공",
+   "startsAt": "2026-12-10",
+   "endsAt": "2026-12-31",
+   "conditions": [
+    "에어서울 온라인 전용 이벤트, 예약센터 예약 불가",
+    "제휴 관련 문의는 각 제휴사에 문의",
+    "선착순 진행, 사전 고지 없이 조기 마감될 수 있음"
+   ],
+   "url": "https://flyairseoul.com/CW/ko/eventView.do?seq=2290&type=I"
+  },
+  {
+   "id": "airseoul-202612-takamatsu-xmas",
+   "title": "크리스'마스'와 함께하는 다카'마쓰'!",
+   "summary": "다카마쓰 여행과 크리스마스 마켓 혜택",
+   "startsAt": "2026-12-08",
+   "endsAt": "2026-12-25",
+   "conditions": [
+    "에어서울 온라인 전용 이벤트, 예약센터 예약 불가",
+    "선착순 진행, 사전 고지 없이 조기 마감될 수 있음",
+    "유류할증료·공항시설사용료는 발권일·환율에 따라 변동"
+   ],
+   "url": "https://flyairseoul.com/CW/ko/eventView.do?seq=2288&type=I"
+  },
+  {
+   "id": "airseoul-202612-westin-guam",
+   "title": "에어서울 X 웨스틴리조트 괌 제휴 프로모션!",
+   "summary": "에어서울에서만 누릴 수 있는 웨스틴리조트 괌 제휴 혜택",
+   "startsAt": "2026-12-04",
+   "endsAt": "2026-12-31",
+   "conditions": [
+    "에어서울 온라인 전용 이벤트, 예약센터 예약 불가",
+    "제휴 관련 문의는 각 제휴사에 문의",
+    "선착순 진행, 사전 고지 없이 조기 마감될 수 있음"
+   ],
+   "url": "https://flyairseoul.com/CW/ko/eventView.do?seq=2286&type=I"
+  }
+ ]
+}
