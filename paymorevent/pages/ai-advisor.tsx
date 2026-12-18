@@ -56,6 +56,7 @@ export function advisorPrompt(mode: AdvisorMode = '1'): string {
     digest,
     `- full DB: ${CARD_LIST_URL}`,
     `- aliases: ${ALIAS_URL}`,
+    '- Cards with "discontinued": true are no longer issued (단종). Never recommend them as new cards; include them only when marked "(보유)".',
     '- If a cap text mentions conditions like "once per day", obey them.',
     '- If a card has no numeric data in the digest and the URL is unreadable, do NOT list it with "확인 필요".',
     '- If nothing can be computed at all, output exactly: DATA_UNAVAILABLE',
@@ -124,6 +125,7 @@ type AdvisorCard = {
   issuer: string;
   name: string;
   aliases: string[];
+  discontinued?: boolean;
   benefits: {category: string; title?: string; detail?: string}[];
 };
 
@@ -338,7 +340,7 @@ export default function AiAdvisor() {
                   return <label key={card.id}>
                     <input type="checkbox" checked={checked} disabled={!checked && selected.length >= 12}
                       onChange={e => toggle(card, e.target.checked)} />
-                    <span>{card.name} <small>{card.issuer}</small></span>
+                    <span>{card.name} <small>{card.issuer}{card.discontinued ? ' · 단종' : ''}</small></span>
                   </label>;
                 })}
               </div> : <p role="status">일치하는 카드가 없습니다. 다른 이름으로 검색해 보세요.</p>

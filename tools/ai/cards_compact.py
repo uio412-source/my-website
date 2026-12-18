@@ -32,6 +32,63 @@ EXTRA_ALIASES = {
 }
 
 
+ISSUANCE_JS = SITE / "scripts/issuance-status.mjs"
+
+
+def kst_today() -> str:
+    return datetime.now(timezone(timedelta(hours=9))).date().isoformat()
+
+
+def official_hosts() -> set[str]:
+    """사이트 판정(issuance-status.mjs)의 공식 발급사 도메인 목록을 그대로 읽는다."""
+    m = re.search(r"officialHosts\s*=\s*new Set\(\[(.*?)\]\)", ISSUANCE_JS.read_text(encoding="utf-8"), re.S)
+    if not m:
+        raise SystemExit("issuance-status.mjs의 officialHosts를 찾지 못함")
+    return set(re.findall(r"'([^']+)'", m.group(1)))
+
+
+def stopped_issuance(record, today, hosts):
+    """사이트 stoppedIssuance()와 같은 기준. 시행일이 지났거나 날짜 없는 확정 단종만."""
+    if (record or {}).get("status") != "discontinued":
+        return None
+    url = record.get("discontinuationSourceUrl")
+    if not isinstance(url, str):
+        return None
+    from urllib.parse import urlsplit
+    parts = urlsplit(url)
+    host = parts.hostname or ""
+    if parts.scheme != "https" or parts.username or parts.password or not any(
+            host == h or host.endswith("." + h) for h in hosts):
+        return None
+    ended = record.get("discontinuedAt")
+    if ended is not None:
+        try:
+            ok = datetime.strptime(ended, "%Y-%m-%d").date().isoformat() == ended
+        except (TypeError, ValueError):
+            ok = False
+        if not ok or ended > today:
+            return None
+    return {"discontinuedAt": ended}
+
+
+def apply_issuance(cards, reviewed=None, today=None):
+    """정확히 같은 상품(이름·종류·발급사)에만 단종 근거를 붙인다(applyReviewedIssuance와 동일)."""
+    if reviewed is None:
+        reviewed = json.loads((SITE / "data/verified-issuance-status.json").read_text(encoding="utf-8"))
+    today = today or kst_today()
+    hosts = official_hosts()
+    out = []
+    for card in cards:
+        record = reviewed.get(card.get("id"))
+        if record and record.get("name") == card.get("name") and record.get("cardType") == card.get("type") \
+                and record.get("issuer") == card.get("issuer"):
+            fields = stopped_issuance(record, today, hosts)
+            if fields:
+                card = {**card, **fields}
+        out.append(card)
+    return out
+
+
 def norm(text: str) -> str:
     return re.sub(r"[^0-9a-z가-힣]", "", (text or "").lower())
 
@@ -43,6 +100,11 @@ def compact(card, terms=None):
     )}
     # 둘째 달 비교의 기본값을 공개본에도 명시한다. 실제 거래내역과 별도 사용.
     result["benefitSpendExcluded"] = card.get("benefitSpendExcluded") is not False
+    # 단종(신규 발급 종료): 이름 검색·보유 카드 계산용으로만 남기고 추천 후보에서는 뺀다.
+    # 판정은 사이트와 같이 키 존재 여부(날짜 미상 null도 단종).
+    if "discontinuedAt" in card:
+        result["discontinued"] = True
+        result["discontinuedAt"] = card["discontinuedAt"]
     aliases = list(card.get("searchAliases") or [])
     for extra in EXTRA_ALIASES.get(card.get("id"), []):
         if extra not in aliases:
@@ -100,16 +162,20 @@ def compact(card, terms=None):
 
 
 def reviewed_cards():
-    cards = picking.apply_verified_rules(picking.load("catalog-snapshot.json")["cards"])
+    cards = apply_issuance(picking.apply_verified_rules(picking.load("catalog-snapshot.json")["cards"]))
     source = SITE / "data/card-terms.json"
     terms = {row["cardId"]: row for row in picking.load(source.name)["cards"]} if source.is_file() else {}
-    return [compact(card, terms.get(card["id"])) for card in cards]
+    rows = [compact(card, terms.get(card["id"])) for card in cards]
+    # 단종 카드는 목록 끝에 둔다(사이트 정렬과 같음).
+    return sorted(rows, key=lambda c: bool(c.get("discontinued")))
 
 
 def main():
     cards = reviewed_cards()
     built = datetime.now(timezone(timedelta(hours=9))).date().isoformat()
-    meta = {"built": built, "count": len(cards)}
+    active = [c for c in cards if not c.get("discontinued")]
+    meta = {"built": built, "count": len(cards), "active": len(active),
+            "discontinued": len(cards) - len(active)}
     # 요율이 없는 행은 설명이 유일한 근거일 수 있어 목록에도 남긴다.
     details = {}
     for card in cards:
@@ -150,7 +216,8 @@ def main():
     alias_map = {k: next(iter(v)) for k, v in name_sets.items() if len(v) == 1}
     # 별칭은 상품명과 겹치지 않고, 한 카드에만 걸릴 때만 넣는다.
     # 프롬프트에 그대로 넣을 요약(상위 300장): 파일을 못 읽는 AI도 계산할 수 있게.
-    ranked = sorted(cards, key=lambda c: (-len(c.get("benefits") or []), c["id"]))[:300]
+    # 단종 카드는 요약(추천 후보)에 넣지 않는다.
+    ranked = sorted(active, key=lambda c: (-len(c.get("benefits") or []), c["id"]))[:300]
     lines = []
     for c in ranked:
         perks = []
@@ -181,7 +248,9 @@ def main():
         ("details", {"details": details}),
         ("index", {"urls": {"cards": "ai/cards.json", "details": "ai/details.json"},
                    "total": len(cards), "issuers": issuers,
-                   "guide": "발급사 파일을 차례로 읽어 전체 카드를 훑은 뒤 후보를 좁힌다."}),
+                   "guide": "발급사 파일을 차례로 읽어 전체 카드를 훑은 뒤 후보를 좁힌다. "
+                            "discontinued:true 카드는 신규 발급이 끝난 단종 카드다. 새 카드로 추천하지 말고 "
+                            "사용자가 보유한 카드로 지목할 때만 계산한다."}),
     ):
         path = OUT / f"{name}.json"
         path.write_text(json.dumps({**meta, **data}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

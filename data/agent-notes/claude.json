@@ -1,7 +1,7 @@
 {
   "agent": "Claude",
   "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
-  "updatedAt": "2026-12-18T07:50:00+09:00",
+  "updatedAt": "2026-12-18",
   "lock": null,
   "runs": [
     {
@@ -832,6 +832,11 @@
       "date": "2026-12-18",
       "kind": "data",
       "summary": "NOL 현대카드(리뉴얼, hyundai-nol202612)·NOL 현대카드 Reserve(신상품, hyundai-nolrsv202612) 카드 DB 추가 — 옛 NOL 카드(hyundai-nolhc)는 12-14 발급 종료라 그대로 두고 후속 상품 2장으로 넣음. NOL 공식 카드 안내 페이지(심의필)로 연회비·전월실적·적립률·한도, 출시 기사로 Reserve 영역별 한도·기본 1% 확인. 배분 계획 피킹률 2.94%·3.95%. 검사 A 항목 변화 없음."
+    },
+    {
+      "date": "2026-12-18",
+      "kind": "fix",
+      "summary": "AI 상담 데이터(tools/ai/cards_compact.py → paymorevent/public/ai)에 단종 표시 추가 — 사이트와 같은 판정(verified-issuance-status.json, 같은 상품명·종류·발급사, 공식 도메인, 시행일 경과 또는 날짜 미상)으로 discontinued:true·discontinuedAt을 붙이고 목록 맨 뒤로. 프롬프트 요약(digest.txt)·여행 해외결제 추천에서 제외, AI 상담 검색에 '단종' 표시, 프롬프트에 보유 카드일 때만 계산 규칙. 오늘 기준 단종 19장(사이트와 동일), 활성 1,563장. 시행일 미래 15장(신한 12-22, 롯데 12-31)은 그날 이후 빌드부터 반영."
     }
   ],
   "skipped": [
