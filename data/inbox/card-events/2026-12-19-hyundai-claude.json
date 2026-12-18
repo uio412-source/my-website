@@ -1,0 +1,30 @@
+{
+ "type": "card-events",
+ "issuer": "현대카드",
+ "collectedAt": "2026-12-19",
+ "collector": "Claude",
+ "listUrls": ["https://nol.yanolja.com/promotions/nol-card"],
+ "events": [
+  {
+   "id": "hyundai-202612-nol-welcome-coupon-pack",
+   "kind": "card",
+   "title": "NOL 현대카드 전용 웰컴 50% 할인 쿠폰팩",
+   "summary": "50% 할인 쿠폰 5장 · 최대 20.5만원 상당",
+   "category": "해외/여행",
+   "startsAt": "2026-12-14",
+   "endsAt": "2027-02-15",
+   "entryRequired": false,
+   "cards": ["NOL 현대카드"],
+   "conditions": [
+    "국내숙소 2장(7만원 이상 결제, 최대 7만원)·해외숙소 1장(최대 5만원)·레저 1장(최대 1만원)·고속버스 1장(최대 5천원)",
+    "NOL 카드 페이에 NOL 현대카드를 처음 등록하고 30일 안에 NOL 회원 가입하면 자동 지급, 본인 회원 1회",
+    "NOL 앱·웹에서 NOL 카드 페이에 등록한 NOL 현대카드로 결제할 때만, 쿠폰은 발급일부터 30일",
+    "카드 교체·해지 후 재발급 재등록, 기존 NOL 카드로 웰컴 쿠폰을 받은 회원 제외, 다른 쿠폰과 중복 불가",
+    "최근 12개월 내 현대카드 다른 이벤트 혜택 수혜 시 제외, 카드 해지 시 쿠폰 회수"
+   ],
+   "url": "https://nol.yanolja.com/promotions/nol-card",
+   "cashbackAmount": null,
+   "channel": "NOL"
+  }
+ ]
+}

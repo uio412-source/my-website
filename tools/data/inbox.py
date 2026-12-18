@@ -82,6 +82,9 @@ CARD_DOMAINS = (
     "standardchartered.co.kr", "imbank.co.kr", "knbank.co.kr", "kjbank.com", "busanbank.co.kr", "suhyup-bank.com", "cu.co.kr",
     "epostbank.go.kr", "jbbank.co.kr", "kakaobank.com", "kbanknow.com", "kfcc.co.kr",
 )
+# PLCC 제휴사 공식 카드 페이지: 카드사 사이트에 없는 PLCC 전용 이벤트(제휴사 앱 쿠폰팩 등)만 card-events 근거로 인정
+# (2026-12-19, NOL 현대카드 웰컴 쿠폰팩. 규칙서 3장 'PLCC 제휴사 카드 페이지')
+PLCC_PARTNER_DOMAINS = ("nol.yanolja.com",)
 # 호텔 체인·국내 호텔 공식 도메인
 HOTEL_DOMAINS = (
     "marriott.com", "hilton.com", "ihg.com", "accor.com", "hyatt.com", "hotelux.com",
@@ -196,7 +199,7 @@ def check_card_events(doc: dict, where: str, p: Problems):
     got = doc.get("collectedAt")
     if not _day(got):
         p.add(where, "collectedAt은 YYYY-MM-DD")
-    if not isinstance(doc.get("listUrls"), list) or not doc["listUrls"] or not all(_url(u, CARD_DOMAINS) for u in doc["listUrls"]):
+    if not isinstance(doc.get("listUrls"), list) or not doc["listUrls"] or not all(_url(u, CARD_DOMAINS + PLCC_PARTNER_DOMAINS) for u in doc["listUrls"]):
         p.add(where, "listUrls는 실제로 확인한 공식 목록 주소(https) 배열")
     events = doc.get("events")
     if not isinstance(events, list):
@@ -239,7 +242,7 @@ def check_card_events(doc: dict, where: str, p: Problems):
         cond = e.get("conditions")
         if not isinstance(cond, list) or len(cond) > 6 or not all(_text(c, 2, 100) for c in cond or []):
             p.add(w, "conditions는 0~6개, 각 100자 이내 문장 배열")
-        if not _url(e.get("url"), CARD_DOMAINS):
+        if not _url(e.get("url"), CARD_DOMAINS + PLCC_PARTNER_DOMAINS):
             p.add(w, "url은 이벤트 상세(또는 목록) 공식 주소 https")
         amt = e.get("cashbackAmount")
         if amt is not None and (not isinstance(amt, int) or isinstance(amt, bool) or amt < 0 or amt > 5_000_000):

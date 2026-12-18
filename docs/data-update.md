@@ -25,10 +25,11 @@
 5. **수집 PR** — 브랜치는 에이전트 상관없이 **`ai/chatgpt/data-YYYY-MM-DD[-<에이전트>]`**(9장 표). inbox 새 파일만 담고, **커밋을 다 올린 뒤** PR을 엽니다(12장 양식). 직접 머지하지 않습니다 — 워크플로가 10분 뒤 검사·머지·배포합니다.
 6. **기록 PR(따로)** — `data/agent-notes/<내 파일>.json`에 한 일·실패(`skipped`)를 적고 `python tools/data/agent_sync.py`(gh가 안 되면 `--no-gh`)로 현황판을 갱신해 **`ai/<에이전트>/…` 브랜치의 별도 PR**로 올립니다. 수집 PR에 섞으면 자동 머지가 멈춥니다.
 
-### 최근 바뀐 규칙 (2026-12-01 ~ 12-18, 자세한 건 해당 장)
+### 최근 바뀐 규칙 (2026-12-01 ~ 12-19, 자세한 건 해당 장)
 
 | 날짜 | 바뀐 것 | 장 |
 |---|---|---|
+| 12-19 | **PLCC 제휴사 카드 페이지**: 카드사 사이트에 없는 PLCC 전용 이벤트(NOL 현대카드 웰컴 쿠폰팩처럼 제휴사 앱에서만 주는 혜택)는 제휴사 공식 카드 페이지(`nol.yanolja.com`)를 `card-events` 근거로 인정, `channel`은 제휴사 이름(`inbox.py` `PLCC_PARTNER_DOMAINS`) | 3장 |
 | 12-18 | **Pickle 매일 줍줍LV 점검**: 아침 수집 때 개발·미러·운영의 `data/ungjup/index.json`·`holdings_lv.json`·`holdings/index.json` 기준일·LV를 시장별 최근 거래일과 대조, 07:10까지 06:00 뒤 배포가 없으면 `deploy.yml` 한 번 수동 실행, 코드 원인은 `ai/pickle/ungjup-lv-MMDD` PR, 08:00 보고에 한 줄 | 10장 |
 | 12-17 | **아시아나 제휴카드는 스카이패스로 1:0.82 적립**(2026-12-17 결제분부터, 아시아나 공식 안내 11-20·KB국민카드 약관 변경 안내 12-15) → 아시아나 1마일 = 0.82 × 20원 = **16.4원**(`terms_to_plans.py` `ASIANA_TO_SKYPASS`·`MILE_WON`, 결제 계산기 `payment.ts` `ASIANA_TO_SKYPASS`, `reward-valuations.json` `asiana`) · 택1 줄은 그대로 스카이패스 기준 | 14장 |
 | 12-16 | **Mr. Savings 상품별 확인일**: `products.json` 상품마다 `checked`(마지막 확인일)와 `source`(금리 근거, 금융상품 한눈에 포함), 한도를 못 찾으면 '한도 미확인' · 우대 이벤트 종료일은 detail, 판매 종료 상품은 삭제(`tools/savings/README.md`) | 0장 |
@@ -180,6 +181,8 @@
 - 목록 일부만 봤거나 페이지가 안 열렸으면 `complete: false`로 `stillListed`만 적고 `delisted`는 비워 둡니다.
 
 인정 도메인: shinhancard.com kbcard.com samsungcard.com hyundaicard.com wooricard.com hanacard.co.kr lottecard.co.kr nonghyup.com bccard.com paybooc.co.kr ibk.co.kr pay.naver.com kakaopay.com card-gorilla.com toss.im tossbank.com banksalad.com
+
+**PLCC 제휴사 카드 페이지**(2026-12-19): 카드사 공식 사이트에 없는 **PLCC 전용** 이벤트(제휴사 앱에서만 주는 쿠폰팩·즉시할인 등)는 제휴사의 공식 카드 안내 페이지를 근거로 담습니다. 지금 인정하는 곳은 `nol.yanolja.com`(NOL 현대카드, `https://nol.yanolja.com/promotions/nol-card`)뿐이고, 늘릴 때는 `inbox.py`의 `PLCC_PARTNER_DOMAINS`와 이 줄을 함께 고칩니다. `issuer`는 발급 카드사, `cards`는 PLCC 카드 이름, `channel`은 제휴사 이름(`NOL`), `listUrls`·`url`은 그 카드 페이지. 쿠폰은 현금이 아니라 `cashbackAmount: null`이고 쿠폰 구성·금액은 `summary`·`conditions`에 적습니다. 같은 행사가 카드사 공식 페이지에도 있으면 카드사 것을 씁니다.
 
 ### 간편결제사 카드 이벤트 (네이버페이·카카오페이·토스페이) — 매일 수집
 
