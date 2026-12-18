@@ -25,10 +25,11 @@
 5. **수집 PR** — 브랜치는 에이전트 상관없이 **`ai/chatgpt/data-YYYY-MM-DD[-<에이전트>]`**(9장 표). inbox 새 파일만 담고, **커밋을 다 올린 뒤** PR을 엽니다(12장 양식). 직접 머지하지 않습니다 — 워크플로가 10분 뒤 검사·머지·배포합니다.
 6. **기록 PR(따로)** — `data/agent-notes/<내 파일>.json`에 한 일·실패(`skipped`)를 적고 `python tools/data/agent_sync.py`(gh가 안 되면 `--no-gh`)로 현황판을 갱신해 **`ai/<에이전트>/…` 브랜치의 별도 PR**로 올립니다. 수집 PR에 섞으면 자동 머지가 멈춥니다.
 
-### 최근 바뀐 규칙 (2026-12-01 ~ 12-16, 자세한 건 해당 장)
+### 최근 바뀐 규칙 (2026-12-01 ~ 12-18, 자세한 건 해당 장)
 
 | 날짜 | 바뀐 것 | 장 |
 |---|---|---|
+| 12-18 | **Pickle 매일 줍줍LV 점검**: 아침 수집 때 개발·미러·운영의 `data/ungjup/index.json`·`holdings_lv.json`·`holdings/index.json` 기준일·LV를 시장별 최근 거래일과 대조, 07:10까지 06:00 뒤 배포가 없으면 `deploy.yml` 한 번 수동 실행, 코드 원인은 `ai/pickle/ungjup-lv-MMDD` PR, 08:00 보고에 한 줄 | 10장 |
 | 12-17 | **아시아나 제휴카드는 스카이패스로 1:0.82 적립**(2026-12-17 결제분부터, 아시아나 공식 안내 11-20·KB국민카드 약관 변경 안내 12-15) → 아시아나 1마일 = 0.82 × 20원 = **16.4원**(`terms_to_plans.py` `ASIANA_TO_SKYPASS`·`MILE_WON`, 결제 계산기 `payment.ts` `ASIANA_TO_SKYPASS`, `reward-valuations.json` `asiana`) · 택1 줄은 그대로 스카이패스 기준 | 14장 |
 | 12-16 | **Mr. Savings 상품별 확인일**: `products.json` 상품마다 `checked`(마지막 확인일)와 `source`(금리 근거, 금융상품 한눈에 포함), 한도를 못 찾으면 '한도 미확인' · 우대 이벤트 종료일은 detail, 판매 종료 상품은 삭제(`tools/savings/README.md`) | 0장 |
 | 12-12 | **인사이트 '증시상황' 유튜브 3채널 자동 갱신**(오선·올랜도 킴·이지은, `youtube_live.json`, 배포 때 RSS, 채널마다 최신 4개, 월~토 10:00 KST, 실패 시 그 채널 기존 유지) · **Mr. Hotel & Travel 여행지 탭 해외결제 이벤트**(`travel/pay-events.json`, 배포 때 생성) | 0장 |
@@ -59,7 +60,7 @@
 | Cards · 신상품·단종 | 검토 대기열, `verified-issuance-status.json` | `data/inbox/card-products/` | 카드사 공지·상품공시실 | `inbox.py validate` | 매일 상품공시실(10장) | 8장 |
 | Cards · 발급 지원금 비교 | `paymorevent/data/issuance-events.json` | `python3 tools/data/fetch_issuance_events.py`만(손으로 고치지 않음) | 네이버페이·카카오페이·아정당·뽐뿌 | `--dry-run`으로 미리보기 | 매월 1일 09:00 예약 작업 | `AGENTS.md` 발급 지원금 비교 |
 | Cards · 브랜드·선택 서비스(라운지·발레 등) | `paymorevent/data/brand-services.json`, `hotels/valet.json` | `data/inbox/brand-services/` | 국제브랜드·카드사 공식 안내 | `inbox.py validate` | 토요일(10장) | 6장 |
-| Stocks · 관심종목·줍줍 지표 | `data/watchlist.json`(직접 고침), `data/ungjup/*.json`(배포 때 생성) | 종목은 `watchlist.json`, 자산은 `tools/ungjup/build.py`의 `ASSETS` | Yahoo Finance 일봉, Google 뉴스, Nasdaq Trader·네이버 증권 목록 | `python tools/ungjup/build.py` 로컬 실행 후 `python tools/ungjup/check_deploy.py`(마켓뷰 종목·7일 이내·차트 5종이 아니면 배포 중단) | 배포 때 하루 2번(06:40·16:40 KST), 받지 못한 종목은 지난 배포 값 유지(Actions 캐시). Yahoo가 마지막 거래일을 빼고 주면 `recent_closes.json`(최근 10거래일 종가, `tools/ungjup/recent.py`)으로 이어 붙여 날짜가 뒤로 가지 않게 함 | `AGENTS.md` 관심종목 데이터·줍줍 지표 |
+| Stocks · 관심종목·줍줍 지표 | `data/watchlist.json`(직접 고침), `data/ungjup/*.json`(배포 때 생성) | 종목은 `watchlist.json`, 자산은 `tools/ungjup/build.py`의 `ASSETS` | Yahoo Finance 일봉, Google 뉴스, Nasdaq Trader·네이버 증권 목록 | `python tools/ungjup/build.py` 로컬 실행 후 `python tools/ungjup/check_deploy.py`(마켓뷰 종목·7일 이내·차트 5종이 아니면 배포 중단) | 배포 때 하루 2번(06:40·16:40 KST), 받지 못한 종목은 지난 배포 값 유지(Actions 캐시). Yahoo가 마지막 거래일을 빼고 주면 `recent_closes.json`(최근 10거래일 종가, `tools/ungjup/recent.py`)으로 이어 붙여 날짜가 뒤로 가지 않게 함. **Pickle이 매일 아침 세 곳 기준일·LV 점검**(10장 '줍줍LV 데이터 점검') | `AGENTS.md` 관심종목 데이터·줍줍 지표 |
 | Stocks · 인사이트 증시상황 유튜브 | `data/ungjup/youtube_live.json`(배포 때 갱신) | `tools/ungjup/youtube_live.py`·`youtube_brief.py`(5채널, 각 최신 4개, 쇼츠 제외). `summary`는 영상 ID별 4줄, 검토본은 `summarySource: reviewed`. 전체 자막은 저장하지 않음 | 오선(오늘의 요약)·올랜도 킴·이지은(핵심 이슈 요약)·위폴·수페TV의 RSS 요점·챕터, 없으면 공개 한국어 자막(`youtube-transcript-api==1.2.6`) | `python3 tools/ungjup/test_youtube_live.py` | 월~토 10:00 KST와 모든 배포 때. RSS 실패 시 기존 목록 유지. GitHub Actions는 자막 차단(RequestBlocked) → 요약 없는 새 영상은 목록에서 보류하고 기존 요약 4개 유지. Mac 로컬 요약 동기화가 `youtube_live.json`을 갱신하면 다음 배포에 노출 | `AGENTS.md` 줍줍 지표 |
 | Stocks · 줍줍LV 기준표 | `data/ungjup/lv_model.json` | `build.py --fit`만, PR에 이유 | 위와 같음 | 다시 만든 전후 LV 비교 | 바꿀 때만 | `AGENTS.md` 줍줍 지표 |
 | Stocks · 배당·커버드콜 | `dividends.py` 결과, `data/dividend-profiles.json`, `data/dividend_extra.json`, `covered.json`(생성) | 종목 추가는 `dividend_extra.json`·`US_DIV`, 묶음은 `covered.py`의 `GROUPS` | Yahoo 배당 이력, 세법 상수는 국세청 고시 | `build.py --dividends` | 배당은 하루 1번 | `AGENTS.md` 배당·커버드콜 |
@@ -588,6 +589,7 @@
 | 3 | 매일 | `card-terms`: status가 `todo`인 카드를 위에서부터 **10종**(같은 카드사끼리 한 파일) | `cards` |
 | 4 | 토요일만 | `travel-events`: 항공사 8곳·면세점 4곳·인천공항 | `eventSources` (travel-events) |
 | 5 | 토요일만 | `brand-services`: status가 `todo`인 프로그램을 위에서부터, 같은 카드사끼리 묶어 **6~8개**. 남으면 `hotel-events` 5곳 | `brandPrograms` (todo → valet-only 순) |
+| 6 | 매일(Pickle) | **Stocks 줍줍LV 점검**: 아래 '줍줍LV 데이터 점검'대로 개발·미러·운영 세 곳의 기준일·LV를 보고, 멈췄으면 원인을 찾아 다시 돌리거나 고침 PR. 수집 예산과 별개, 08:00 보고에 포함 | — (inbox 수집 아님) |
 
 **한 번 실행 예산** (넘지 않게 스스로 세면서 진행)
 
@@ -605,6 +607,27 @@
 - `card-terms`의 `cardId`·`queueKey`, `brand-services`의 `queueKey`는 **대기열 key 그대로** 적습니다. 빠뜨리면 다음 날 같은 걸 또 수집합니다.
 - `valet-only`는 발레파킹만 손으로 넣어 둔 프로그램이라, 라운지·공항 서비스까지 채우러 다시 봐야 합니다.
 - PR은 커밋을 다 올린 뒤에 엽니다(검사를 통과하면 10분 뒤 자동 머지).
+
+**줍줍LV 데이터 점검** (매일, Pickle 담당 · 2026-12-18 HJ "증시 줍줍 LV 데이터 멈췄대, 피클이 수집할 때 이것도 같이")
+
+줍줍LV는 inbox 수집이 아니라 배포 때 `tools/ungjup/build.py`가 만듭니다. 그런데 ① `build.py`가 실패해도 배포는 `줍줍 지표 갱신 실패` 한 줄만 남기고 지난 캐시 값으로 **성공** 처리되고, ② `check_deploy.py`는 **가장 최근 종가가 7일 안인지**만 봐서 한 시장·한 종목이 며칠 멈춰도 초록불이며, ③ GitHub 예약 실행(`deploy.yml`의 06:40·16:40 KST)은 몇 시간씩 늦거나 빠집니다(2026-12-17은 03:19~10:53 KST 사이 예약 실행이 한 번도 없어 아침 내내 전날 미국 종가·LV였음). 그래서 매일 아침 수집하는 Pickle이 같은 실행 안에서 아래를 확인합니다.
+
+1. **세 곳 열기** — 개발 `https://uio412-source.github.io/my-website/` · 미러 `https://uio412-source.github.io/mr-sites/` · 운영 `https://mr-series.pages.dev/`에서 각각 `data/ungjup/index.json`(마켓뷰), `data/ungjup/holdings_lv.json`(관심종목), `data/ungjup/holdings/index.json`(차트모드)을 `?v=<지금 시각>`을 붙여(캐시 회피) 받습니다.
+2. **볼 값** — 파일의 `updated`(UTC → KST로 바꿔 적음), 마켓뷰 자산마다 `last.date`·`last.lv`, 관심종목마다 `date`·`lv`·`zone`.
+3. **멈춤 판정** — 하나라도 맞으면 멈춤입니다.
+   - 종목 `date`가 그 시장의 최근 거래일보다 늦음: 국내(`.KS`)는 KRX 최근 거래일(15:30 장 마감 전이면 전 거래일), 미국은 미국 최근 거래일(한국 아침이면 미국 날짜로 어제), `BTC-USD`는 어제 또는 오늘. **휴장(주말·공휴일)은 멈춤이 아닙니다** — 그 시장 휴장일인지 확인하고 보고에 '휴장'으로 적습니다.
+   - `updated`가 오늘 06:00 KST 이전(16:40 뒤에 보면 16:00 이전).
+   - `lv`가 `null`인데 예외가 아님. 예외는 상장 60거래일 전 종목(ANT 등, `AGENTS.md` 관심종목 데이터)뿐입니다.
+   - 종가·LV가 직전 거래일과 소수점까지 같아 이전 값을 다시 쓴 것으로 보임(새 거래일 날짜가 붙었는데 값이 그대로).
+   - 세 곳의 `updated`·기준일·LV가 서로 다름(한 곳만 늦으면 그곳만 '배포 대기').
+   - `ndx.json`·`qld.json`은 2026-11-17에 멈춘 옛 파일이고 화면이 쓰지 않으므로(`ungjup.js`가 qqq가 있으면 숨김) 멈춤으로 세지 않습니다.
+4. **원인 찾기** — `gh api "repos/uio412-source/my-website/actions/workflows/deploy.yml/runs?per_page=8" --jq '.workflow_runs[] | "\(.created_at) \(.event) \(.conclusion) \(.id)"'`로 오늘 06:00 KST 뒤 실행이 있는지 봅니다. 있으면 그 실행 로그(`gh run view <id> --repo uio412-source/my-website --log`)에서 `줍줍 지표 갱신 실패`·`[배포 중단]`·종목별 `줍줍LV` 줄을 찾습니다. 미러는 `uio412-source/mr-sites`의 같은 워크플로, 운영(Cloudflare)은 `cf-public` 브랜치 마지막 커밋 시각과 `tools/cloudflare_build.sh` 결과를 봅니다.
+5. **조치**
+   - **07:10까지 06:00 KST 뒤 배포 실행이 없으면**(예약이 늦거나 빠짐) `gh workflow run deploy.yml --repo uio412-source/my-website`(미러가 늦으면 `--repo uio412-source/mr-sites`)로 한 번만 수동 실행하고, 끝난 뒤 1~3번을 다시 봅니다. 권한이 없으면 보고에 'HJ가 Actions에서 Run workflow 눌러 줄 것'으로 적습니다.
+   - 실행은 있었는데 Yahoo 응답 없음 같은 일시 실패면 한 번만 다시 실행합니다. 두 번째도 같으면 반복하지 말고 기록합니다.
+   - 코드 원인(Yahoo 응답 형식·티커 변경, 캐시 경로 누락, 점검 누락 등)이면 `tools/ungjup/`·`deploy.yml`·`cloudflare_build.sh`를 고치는 **`ai/pickle/ungjup-lv-MMDD` PR**을 따로 올립니다(수집 PR에 섞지 않음, 사람이 머지). 미러에도 필요하면 mr-sites 미러 PR까지.
+   - `data/ungjup/*.json`·`lv_model.json`은 **손으로 고치지 않고**(배포 때 생성), `build.py --fit`도 돌리지 않습니다.
+6. **기록·보고** — `data/agent-notes/pickle.json` `runs`에 `kind: "stocks-lv-check"`로 세 곳 `updated`(KST)·국내/미국/BTC 기준일·멈춘 종목을 남깁니다. 멈췄으면 `skipped`에 `target: "stocks:ungjup-lv"`·`reason`·`retry`(다음에 볼 로그·명령)를 `open`으로, 해결되면 `resolved`와 `ref`. 08:00 보고 '주식' 줄에 `줍줍LV: 개발/미러/운영 갱신 HH:MM KST · 국내 MM-DD · 미국 MM-DD · 멈춘 종목(없으면 정상)`을 씁니다. 확인 못 했으면 '미점검', 고쳤지만 운영에 안 보이면 '배포 대기'입니다.
 
 **상품공시실** (`card-products`)
 - 각 카드사 홈페이지 고객센터의 '상품공시실'(신용·체크카드 상품 목록, 판매 중단 상품, 상품설명서 개정 내역)을 엽니다. 실제로 연 주소는 PR 본문에 적습니다.
