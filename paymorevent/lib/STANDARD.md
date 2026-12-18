@@ -30,6 +30,7 @@
 | `minimumSpend` | 전월실적 기준(원). 미달이면 그 조건이 걸린 혜택만 0 |
 | `benefitSpendExcluded` | 혜택을 받은 원매출 전액을 직전 달 인정액에서 제외. 실적 포함 근거가 있으면 false. 개별 혜택의 `spendExcluded`가 우선 |
 | `benefits[]` | `category`, `title`, `rate`, `cap`, `minimumSpend` |
+| `discontinued`, `discontinuedAt` | 신규 발급이 끝난 단종 카드(사이트와 같은 판정). 새 카드로 추천하지 않고 사용자가 보유로 지목할 때만 계산. 목록 맨 뒤, 요약(`digest.txt`)에서 제외 |
 
 ## 3. 계산 규칙 (엔진 고정)
 

@@ -63,5 +63,27 @@ class PickingTest(unittest.TestCase):
             self.assertEqual(verify_top.best_rate(c), c.get('pickingRate', 0))
 
 
+    def test_discontinued_cards_flagged_and_out_of_digest(self):
+        # 사이트 판정(applyReviewedIssuance)과 같은 단종만 표시하고, 추천 요약에서는 뺀다.
+        card = {'id': 'x', 'name': '아름다운', 'type': 'credit', 'issuer': '신한카드'}
+        rec = {'name': '아름다운', 'cardType': 'credit', 'issuer': '신한카드', 'status': 'discontinued',
+               'discontinuationSourceUrl': 'https://www.shinhancard.com/notice'}
+        today = '2026-12-18'
+        apply = lambda r, c=card: bundle.apply_issuance([c], {'x': r}, today)[0]
+        self.assertEqual(apply(dict(rec, discontinuedAt='2026-12-01'))['discontinuedAt'], '2026-12-01')
+        self.assertIsNone(apply(dict(rec, discontinuedAt=None))['discontinuedAt'])
+        self.assertNotIn('discontinuedAt', apply(dict(rec, discontinuedAt='2026-12-22')))  # 시행 전
+        self.assertNotIn('discontinuedAt', apply(dict(rec, discontinuedAt='2026-02-30')))
+        self.assertNotIn('discontinuedAt', apply(dict(rec, discontinuationSourceUrl='https://shinhancard.com.example.org/n')))
+        self.assertNotIn('discontinuedAt', apply(rec, dict(card, type='debit')))
+        flagged = bundle.compact(dict(card, benefits=[], discontinuedAt=None))
+        self.assertTrue(flagged['discontinued'])
+        self.assertNotIn('discontinued', bundle.compact(dict(card, benefits=[])))
+        disc = [c for c in self.cards if c.get('discontinued')]
+        self.assertTrue(disc)
+        self.assertTrue(self.data['hyundai-nolhc'].get('discontinued'))
+        self.assertTrue(all(c.get('discontinued') for c in self.cards[len(self.cards) - len(disc):]))
+
+
 if __name__ == '__main__':
     unittest.main()

@@ -1190,6 +1190,7 @@
             const cards = (data && data.cards) || [];
             const rows = [];
             for (const c of cards) {
+              if (c.discontinued) continue; // 단종 카드는 추천하지 않는다.
               const overseas = (c.benefits || []).filter((b) => /해외/.test(`${b.category || ''} ${b.title || ''}`));
               const best = overseas.map((b) => ({ b, rate: rateNum(b.rate || b.title) })).sort((x, y) => y.rate - x.rate)[0];
               if (best && best.rate > 0) rows.push({ id: c.id, name: c.name, issuer: c.issuer, rate: best.rate, cap: best.b.cap || '' });
