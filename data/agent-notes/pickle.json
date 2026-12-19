@@ -1,14 +1,14 @@
 {
   "agent": "Pickle",
   "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-  "updatedAt": "2026-12-20T06:25:00+09:00",
+  "updatedAt": "2026-12-20T06:52:00+09:00",
   "lock": null,
   "runs": [
     {
       "at": "2026-12-20T06:25:00+09:00",
       "kind": "all-areas",
       "pr": 1077,
-      "summary": "12-20(일) 전 영역 통합 최신화. ① 카드 이벤트: 하나 MKEVT1000M.ajax 1~5쪽 92건(최신 게시 2026.12.07 → 신규 0)·카카오페이 19건·네이버페이 19건·BC(페이북) 81건 전수 대조 신규 0. 삼성 목록 12건·현대 목록 1쪽·롯데 목록 1쪽·우리 목록 1쪽·KB 진행중 1쪽 12건 신규 없음. KB 브랜드 할인 목록 24건 대조에서 미보유 「롯데인터넷면세점 최대 8만원 청구할인」(8026, 12-24~12-31 진행 예정, 20만원 이상 8% 최대 8만원·일반결제·기간 내 1회·타 간편결제 제외)을 찾아 수집 PR #1077로 등록(삼성전자 파트너·현대백화점·LG전자·롯데백화점·LGE.COM·SAMSUNG.COM 등 가전 제휴 7건은 12-17 기준대로 광고 제외). IBK 신규 103662(보증부대출)·103660(적금)은 카드 혜택 아님. NH농협 카드 홈페이지가 error.html(서비스 일시 중단 안내)로 넘어가 목록 대조 불가(12-19 수집분 유지), 신한 목록 SPA 미확인. ② 상품공시실: 신한 '일부 상품 발급 중단 안내' 최신 2026-12-15 변동 없음, 하나 공지 AN_NO=14601(12-16) 이후 변동 없음. 현대 상품공시실 연결 실패(000), KB·우리·BC·NH·삼성·롯데 상품공시실 목록 오늘 미확인. ③ 피킹률: picking_audit A2·A4·A8·A9·A10·A11·A13·A14·A15·A16·A17·A18·C1·C2 0건 유지(A1 6·A3 54 기존값, A5 25·A6 50·A7 226·A12 24·B1 142·B2 744), tools/data unittest 63건·test_youtube_live 통과. ④ 유튜브: 5채널 20편. 06:20 KST Mac 로컬 동기화 PR #1079가 신규 3편(이지은 6-0ZeSCQc7s, 올랜도 xkJQWGHbNqs, 수페TV T45Igsm_yNo — 모두 12-19)을 이미 반영 → 이지은 6-0ZeSCQc7s만 제작자 설명 [핵심요약] 4개 항목과 대조해 reviewed로 승격(올랜도·수페TV 2편은 자막 ASR 기반 captions 요약, reviewed 아님). 이월 4편(atlWZJD0IHM·TUKdwFfjaGI·yPdy5w1z5hU·5Z9sBype0i0) 자막은 ReadTimeout·설명란은 홍보만 → 보류 유지. ⑤ 주식: 일요일 휴장, index 5종 12-18 종가·LV 유지. ⑥ Earn: Binance Earn 실시간 확인(USDT 4.46·USDC 5.09·USDE 4.75·XUSD 3.13·TUSD 2.28·USD1 0.55·FDUSD 0.45·BFUSD 1.46·U 3.80·RWUSD 3.70). 예적금: 카카오뱅크 정기예금 3.50/3.60/3.80·자유적금 3.85(최대 4.05) 공식 페이지 일치, 케이뱅크·토스뱅크는 SPA 렌더로 미확인(12-16 저장값 유지). ⑦ 호텔·여행: hotels 30건·오늘 종료 0(가장 이른 12-25 Santa's Knock), Hyatt 403·IHG 403·Marriott JS 렌더·Accor 미확인으로 체인 신규 미확인. pay_events_pay 생성 시 네이버페이 신라면세점 12월 프로모션(npay-200022330, 12-16~) 1건 추가 확인 → 5건(배포 생성). fx 12-18 기준 USD 1,345.05. ⑧ 미러: mr-sites가 12-19 수집 6파일·오늘 수집분·youtube_live 갱신이 빠져 있어 미러 PR로 동기화.",
+      "summary": "12-20(일) 전 영역 통합 최신화. ① 카드 이벤트: 하나 MKEVT1000M.ajax 1~5쪽 92건(최신 게시 2026.12.07 → 신규 0)·카카오페이 19건·네이버페이 19건·BC(페이북) 81건 전수 대조 신규 0. 삼성 목록 12건·현대 목록 1쪽·롯데 목록 1쪽·우리 목록 1쪽·KB 진행중 1쪽 12건 신규 없음. KB 브랜드 할인 목록 24건 대조에서 미보유 「롯데인터넷면세점 최대 8만원 청구할인」(8026, 12-24~12-31 진행 예정, 20만원 이상 8% 최대 8만원·일반결제·기간 내 1회·타 간편결제 제외)을 찾아 수집 PR #1077로 등록(삼성전자 파트너·현대백화점·LG전자·롯데백화점·LGE.COM·SAMSUNG.COM 등 가전 제휴 7건은 12-17 기준대로 광고 제외). IBK 신규 103662(보증부대출)·103660(적금)은 카드 혜택 아님. NH농협 카드 홈페이지가 error.html(서비스 일시 중단 안내)로 넘어가 목록 대조 불가(12-19 수집분 유지), 신한 목록 SPA 미확인. ② 상품공시실: 신한 '일부 상품 발급 중단 안내' 최신 2026-12-15 변동 없음, 하나 공지 AN_NO=14601(12-16) 이후 변동 없음. 현대 상품공시실 연결 실패(000), KB·우리·BC·NH·삼성·롯데 상품공시실 목록 오늘 미확인. ③ 피킹률: picking_audit A2·A4·A8·A9·A10·A11·A13·A14·A15·A16·A17·A18·C1·C2 0건 유지(A1 6·A3 54 기존값, A5 25·A6 50·A7 226·A12 24·B1 142·B2 744), tools/data unittest 63건·test_youtube_live 통과. ④ 유튜브: 5채널 20편. 06:20 KST Mac 로컬 동기화 PR #1079가 신규 3편(이지은 6-0ZeSCQc7s, 올랜도 xkJQWGHbNqs, 수페TV T45Igsm_yNo — 모두 12-19)을 이미 반영 → 이지은 6-0ZeSCQc7s만 제작자 설명 [핵심요약] 4개 항목과 대조해 reviewed로 승격(올랜도·수페TV 2편은 자막 ASR 기반 captions 요약, reviewed 아님). 이월 4편(atlWZJD0IHM·TUKdwFfjaGI·yPdy5w1z5hU·5Z9sBype0i0) 자막은 ReadTimeout·설명란은 홍보만 → 보류 유지. ⑤ 주식: 일요일 휴장, index 5종 12-18 종가·LV 유지. ⑥ Earn: Binance Earn 실시간 확인(USDT 4.46·USDC 5.09·USDE 4.75·XUSD 3.13·TUSD 2.28·USD1 0.55·FDUSD 0.45·BFUSD 1.46·U 3.80·RWUSD 3.70). 예적금: 카카오뱅크 정기예금 3.50/3.60/3.80·자유적금 3.85(최대 4.05) 공식 페이지 일치, 케이뱅크·토스뱅크는 SPA 렌더로 미확인(12-16 저장값 유지). ⑦ 호텔·여행: hotels 30건·오늘 종료 0(가장 이른 12-25 Santa's Knock), Hyatt 403·IHG 403·Marriott JS 렌더·Accor 미확인으로 체인 신규 미확인. pay_events_pay 생성 시 네이버페이 신라면세점 12월 프로모션(npay-200022330, 12-16~) 1건 추가 확인 → 5건(배포 생성). fx 12-18 기준 USD 1,345.05. ⑧ 미러: mr-sites가 12-19 수집 6파일·오늘 수집분·youtube_live 갱신이 빠져 있어 미러 PR로 동기화. ⑨ 머지·3곳 대조(06:33~06:50): 개발·운영 이벤트 청크 `events-DN6GdoKK.js` md5 동일(6d9e48f0…), 미러 `events-B4cl8q9R.js`에 신규 3건(KB 8026·하나 휘닉스·NOL 현대카드 웰컴) 반영. 미러에서 NOL 웰컴이 빠진 원인은 미러 `tools/data/inbox.py`에 PLCC 도메인(nol.yanolja.com) 규칙이 없어 파일이 거부된 것 → 미러 PR #80 동기화·재배포로 해결. 미러 첫 재배포(06:35) 때 PAYCO 조회 0건으로 pay-events-pay가 3건으로 줄어 재실행(06:45)으로 5건 복구. 3곳 공통: pay-events-pay 5건 / fx 12-18 USD 1,345.05·JPY 832.85 / earn 21:28~21:45Z / hotels 12-19·30건 / vendor 53 / index 5종 12-18 / youtube 5채널 동일(이지은 reviewed). 미러 card-list는 1,579로 개발·운영(1,582)보다 3장 적음 — 미러 catalog-snapshot이 12-13 이후 그대로(#1055 신한 The ACE Elite·#1064 NOL 현대카드 2종 누락, 기존 미러 지연).",
       "tests": "inbox.py validate 702파일 통과 · inbox.py merge 시험 통과 · picking_audit 0건 유지 항목 회귀 없음 · tools/data unittest 63건 OK · test_youtube_live 통과 · binance_earn --check 성공 · 유료 모델 0회 · node 없음(calc·picking-parity·curation·savings/test·news-dedupe 미실행)",
       "skipped": [
         {
@@ -57,6 +57,12 @@
           "target": "케이뱅크·토스뱅크 정기예금 금리",
           "reason": "금리표 SPA 렌더로 당일 확인 실패",
           "retry": "브라우저로 금리표 렌더 후 대조",
+          "status": "open"
+        },
+        {
+          "target": "미러 mr-sites 카드 DB 3장 누락(#1055 신한 The ACE Elite·#1064 NOL 현대카드·Reserve)",
+          "reason": "미러 paymorevent/data/catalog-snapshot.json이 12-13 이후 동기화되지 않음(12.8MB 파일 동기화 이력 없음)",
+          "retry": "미러 카드 DB 스냅샷 동기화 정책 확인 후 필요 시 별도 미러 PR",
           "status": "open"
         }
       ]
