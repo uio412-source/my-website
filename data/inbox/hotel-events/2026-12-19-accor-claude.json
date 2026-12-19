@@ -1,0 +1,28 @@
+{
+ "type": "hotel-events",
+ "collectedAt": "2026-12-19",
+ "collector": "Claude",
+ "events": [
+  {
+   "id": "accor-push-to-upgrade-2026",
+   "program": "accor",
+   "brand": "ALL Accor",
+   "title": "Push to Upgrade 리워드 포인트로 다음 등급",
+   "benefit": "모자란 상태 포인트를 리워드 포인트로 채워 다음 등급(2027-12-31까지)",
+   "kind": "기타",
+   "register": true,
+   "bookBy": "2026-12-31",
+   "stayFrom": null,
+   "stayTo": null,
+   "endsAt": "2026-12-31",
+   "region": "전 세계 (초대받은 회원)",
+   "points": [
+    "아코르 안내를 받은 회원만. 다음 등급까지 모자란 상태 포인트가 기준의 10% 이내",
+    "아코르 고객센터로만 신청(12-31까지), 리워드 포인트로만 결제(2,000P = 40유로 기준)",
+    "비용은 모자란 상태 포인트 × 현재 등급별 단가, 정확한 포인트는 고객센터가 안내",
+    "결제 후 7일 안에 등급 부여, 2027-12-31까지 유지. 회원 1인 1회, 양도 불가"
+   ],
+   "url": "https://all.accor.com/a/en/information/push-to-upgrade-clause.html"
+  }
+ ]
+}
