@@ -1,0 +1,475 @@
+{
+ "type": "card-terms",
+ "issuer": "삼성카드",
+ "collectedAt": "2026-12-20",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "samsung-aap1724",
+   "queueKey": "samsung-aap1724",
+   "name": "삼성 모바일플러스카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1724",
+   "termsUrl": null,
+   "docDate": "2021-08-04",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 15000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 15000
+    }
+   ],
+   "brands": [
+    "Mastercard",
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "초·중·고 학교납입금",
+    "대학 등록금",
+    "대중교통",
+    "택시",
+    "고속버스(차내 단말기·앱)",
+    "고속도로 통행요금",
+    "부동산 임대료",
+    "기프트·선불카드 구매·충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "갤럭시 스토어",
+     "place": "갤럭시 스토어",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "적립한도 없음"
+    },
+    {
+     "label": "삼성닷컴",
+     "place": "삼성닷컴(10만원 이상 결제)",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 20000,
+     "capScope": "월",
+     "limits": "연 10만P"
+    },
+    {
+     "label": "이동통신요금",
+     "place": "SKT·KT·LG U+ 이동통신요금 정기결제",
+     "value": "10%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 600000,
+       "cap": 7000
+      },
+      {
+       "spend": 900000,
+       "cap": 10000
+      }
+     ],
+     "limits": "통합 월 5천P(30만)·7천P(60만)·1만P(90만)",
+     "conditions": [
+      "SKT·KT·LG U+ 이동통신요금 정기결제",
+      "결합상품요금·단말기 구매금액·대리점 카드 결제 제외",
+      "발급월+1개월까지 30만원 미만도 30만원 구간 혜택"
+     ]
+    },
+    {
+     "label": "배달앱·편의점·주유",
+     "place": "배달의민족·요기요, CU·GS25·세븐일레븐·이마트24, 주유소",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 7000
+      },
+      {
+       "spend": 600000,
+       "cap": 13000
+      },
+      {
+       "spend": 900000,
+       "cap": 20000
+      }
+     ],
+     "limits": "통합 월 7천P(30만)·1.3만P(60만)·2만P(90만)",
+     "conditions": [
+      "배달의민족·요기요(공식 홈페이지·앱, 가맹점 직접 결제 제외)",
+      "CU·GS25·세븐일레븐·이마트24(임대매장 제외)",
+      "SK에너지·GS칼텍스·S-OIL(LPG 충전소 제외)",
+      "발급월+1개월까지 30만원 미만도 30만원 구간 혜택"
+     ]
+    },
+    {
+     "label": "온라인 간편결제",
+     "place": "삼성페이·네이버페이·카카오페이·PAYCO·스마일페이·coupay·SSGPAY·L.PAY",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "적립한도 없음"
+    },
+    {
+     "label": "스트리밍",
+     "place": "넷플릭스, 웨이브, 티빙, 왓챠, 멜론, FLO",
+     "value": "50%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 5000,
+     "capScope": "월",
+     "conditions": [
+      "넷플릭스·웨이브·티빙·왓챠·멜론·FLO 정기결제",
+      "간편결제·앱스토어 인앱 결제 제외",
+      "발급월+1개월까지 30만원 미만도 제공"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-aap1450",
+   "queueKey": "samsung-aap1450",
+   "name": "THE 1 (스카이패스)",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=AAP1450",
+   "termsUrl": null,
+   "docDate": "2026-03-10",
+   "annualFee": [
+    {
+     "brand": "American Express",
+     "amount": 250000
+    },
+    {
+     "brand": "국내전용",
+     "amount": 245000
+    }
+   ],
+   "brands": [
+    "American Express",
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "기본·특별 적립은 전월 이용금액 조건 없음. 기프트는 발급 첫 해 50만원·2차년도부터 전년도 600만원 이용 시",
+   "grace": null,
+   "spendExclusions": [
+    "법인공용카드",
+    "무이자할부·다이어트할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "고용·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "대학 등록금",
+    "대중교통",
+    "택시",
+    "고속버스(차내 단말기·앱 결제)",
+    "고속도로 통행요금",
+    "선불카드 충전",
+    "휴대폰알림서비스(S.InfoCare)",
+    "스마트오토서비스",
+    "이마트 이클럽"
+   ],
+   "benefitExclusions": [
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "무이자할부·다이어트할부",
+    "일부 의약품·유류 구매한도 대금결제",
+    "페이백서비스 이용금액",
+    "상품권·선불카드 구매·충전"
+   ],
+   "benefits": [
+    {
+     "group": "기본 적립",
+     "label": "스카이패스 기본",
+     "place": "국내외 가맹점",
+     "value": "1,000원당 1마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "적립한도 없음",
+     "conditions": [
+      "결제건당 1,000원 기준, 소수점 반올림"
+     ]
+    },
+    {
+     "group": "특별 적립(해외형·국내형 택1)",
+     "label": "해외형",
+     "place": "해외 가맹점 및 해외 직접구매",
+     "value": "1,000원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "shared": "특별 리워드 통합 한도",
+     "limits": "통합 월 2,000마일",
+     "conditions": [
+      "기본 1마일+추가 1마일",
+      "해외겸용카드만",
+      "해외형 또는 국내형 중 택1(매월 변경 가능)",
+      "해외겸용카드만",
+      "국내 가맹점번호 승인 해외 온라인 거래 제외",
+      "한도 초과 시 기본 적립"
+     ]
+    },
+    {
+     "group": "특별 적립(해외형·국내형 택1)",
+     "label": "국내형 백화점",
+     "place": "신세계·롯데·현대·갤러리아·동아·대구백화점, AK플라자, NC 대전유성점",
+     "value": "1,000원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "shared": "특별 리워드 통합 한도",
+     "limits": "통합 월 2,000마일",
+     "conditions": [
+      "기본 1,000원당 1마일 + 추가 1,000원당 1마일",
+      "해외형 또는 국내형 중 택1(국내형 선택 시 백화점·여행·호텔·골프 모두 적립 가능, 매월 변경 가능)",
+      "한도 초과 시 기본 적립",
+      "백화점 내 일부 임대매장·식품매장 제외"
+     ]
+    },
+    {
+     "group": "특별 적립(해외형·국내형 택1)",
+     "label": "국내형 여행·호텔",
+     "place": "호텔·항공·철도·여객선·렌터카·관광여행사",
+     "value": "1,000원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "shared": "특별 리워드 통합 한도",
+     "limits": "통합 월 2,000마일",
+     "conditions": [
+      "기본 1,000원당 1마일 + 추가 1,000원당 1마일",
+      "해외형 또는 국내형 중 택1(국내형 선택 시 백화점·여행·호텔·골프 모두 적립 가능, 매월 변경 가능)",
+      "한도 초과 시 기본 적립",
+      "백화점 내 일부 임대매장·식품매장 제외"
+     ]
+    },
+    {
+     "group": "특별 적립(해외형·국내형 택1)",
+     "label": "국내형 골프",
+     "place": "골프장·골프연습장",
+     "value": "1,000원당 2마일",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "shared": "특별 리워드 통합 한도",
+     "limits": "통합 월 2,000마일",
+     "conditions": [
+      "기본 1,000원당 1마일 + 추가 1,000원당 1마일",
+      "해외형 또는 국내형 중 택1(국내형 선택 시 백화점·여행·호텔·골프 모두 적립 가능, 매월 변경 가능)",
+      "한도 초과 시 기본 적립",
+      "백화점 내 일부 임대매장·식품매장 제외"
+     ]
+    },
+    {
+     "group": "기프트 옵션",
+     "label": "기프트 택1",
+     "place": "신세계상품권 15만원·대한항공 국내선 본인 왕복항공권·호텔 식사권·삼성카드 여행 15만원 할인",
+     "value": "15만원",
+     "valueType": "제공",
+     "minimumSpend": null,
+     "cap": null,
+     "capScope": "연",
+     "limits": "매년 1회 신청",
+     "conditions": [
+      "발급 첫 해: 신청 직전 3개월 이내 일시불·할부 이용금액이 있고 50만원 이상 / 2차년도부터: 신청 직전 3개월 이내 이용금액이 있고 전년도 600만원 이상"
+     ]
+    },
+    {
+     "group": "결제일할인",
+     "label": "택시",
+     "place": "택시",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "1만원 이상 결제, 월 1회·연 6회",
+     "conditions": [
+      "결제일할인(청구할인)",
+      "전월 일시불·할부 30만원 이상",
+      "발급월+1개월까지 이용금액 관계없이 제공",
+      "할인 적용 이용금액은 마일리지 미적립",
+      "무이자할부 제외"
+     ]
+    },
+    {
+     "group": "결제일할인",
+     "label": "스타벅스",
+     "place": "스타벅스",
+     "value": "2,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "1만원 이상 결제, 월 2회·연 12회",
+     "conditions": [
+      "결제일할인(청구할인)",
+      "전월 일시불·할부 30만원 이상",
+      "발급월+1개월까지 이용금액 관계없이 제공",
+      "할인 적용 이용금액은 마일리지 미적립",
+      "무이자할부 제외",
+      "상품권 구매·선불카드 충전 제외"
+     ]
+    },
+    {
+     "group": "결제일할인",
+     "label": "인천공항 주차",
+     "place": "인천공항 주차요금",
+     "value": "10,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "3만원 이상 결제, 월 1회·연 4회",
+     "conditions": [
+      "결제일할인(청구할인)",
+      "전월 일시불·할부 30만원 이상",
+      "발급월+1개월까지 이용금액 관계없이 제공",
+      "할인 적용 이용금액은 마일리지 미적립",
+      "무이자할부 제외"
+     ]
+    }
+   ]
+  },
+  {
+   "cardId": "samsung-abp0508",
+   "queueKey": "samsung-abp0508",
+   "name": "삼성오토캐시백체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=ABP0508",
+   "termsUrl": null,
+   "docDate": "2026-10-26",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 200000,
+   "spendBasis": "전월 1일~말일 일시불 및 할부 이용금액",
+   "grace": null,
+   "spendExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "건강보험·국민연금·고용보험·산재보험 및 장애인 고용부담금",
+    "국세·지방세·공과금",
+    "초·중·고 학교납입금",
+    "대학 등록금",
+    "대중교통",
+    "택시",
+    "고속버스(차내 단말기·앱)",
+    "고속도로 통행요금",
+    "부동산 임대료",
+    "기프트·선불카드 구매·충전"
+   ],
+   "benefitExclusions": [
+    "무이자할부",
+    "삼성카드 할인이 적용된 일시불·할부 이용금액",
+    "기프트·선불카드 구매·충전",
+    "상품권 구매"
+   ],
+   "benefits": [
+    {
+     "label": "주유 캐시백",
+     "place": "주유소",
+     "value": "리터당 50~100원",
+     "valueType": "캐시백",
+     "minimumSpend": 200000,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 주유금액 20만원까지",
+     "conditions": [
+      "전월 이용금액(주유금액 제외) 20만원 이상 50원, 50만원 이상+금~일요일 주유 시 100원",
+      "발급월+1개월까지는 전월 이용금액 관계없이 50원",
+      "휘발유·경유만(일부 주유소·LPG 제외)"
+     ]
+    },
+    {
+     "label": "CGV",
+     "place": "CGV 현장·온라인 예매",
+     "value": "1,500~3,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "직전 3개월 월평균 일시불·할부 30만원 이상",
+      "오프라인 결제 시 1,500원 현장할인, 온라인 예매 시 8,500원 이하 1,500원·초과 3,000원 결제일할인"
+     ],
+     "limits": "일 1회, 월 5회, 연 12회(CGV 현장할인 연 6회 포함)"
+    },
+    {
+     "label": "메가박스",
+     "place": "메가박스 예매",
+     "value": "1,500~3,000원",
+     "valueType": "할인",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "conditions": [
+      "직전 3개월 월평균 일시불·할부 30만원 이상",
+      "8,500원 이하 1,500원·초과 3,000원 결제일할인"
+     ],
+     "limits": "일 1회, 월 5회, 연 12회"
+    },
+    {
+     "label": "커피",
+     "place": "스타벅스, 커피빈",
+     "value": "1,000원",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 3회",
+     "conditions": [
+      "1만원 이상 결제 시",
+      "백화점·할인점 내 입점매장·일부 매장 제외",
+      "상품권 구매·선불카드 충전 제외"
+     ],
+     "merchants": [
+      "스타벅스",
+      "커피빈"
+     ]
+    }
+   ]
+  }
+ ]
+}
