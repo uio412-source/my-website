@@ -1181,6 +1181,17 @@ node scripts/label-audit.mjs --card samsung-aap1452 --all    # 카드 하나 · 
 - **혜택별 전월실적이 정리본에 있는데 모델이 `무실적(0)`이면 A13입니다.** 정리본 값으로 요율 `minimumSpend`(또는 배분 계획의 구간)를 맞춥니다. `terms-plans.json.gz`에 자동 변환 패치가 있는 카드는 그 패치의 `rewardRates[].minimumSpend`를 고치고 `note`에 근거를 남깁니다(2026-12-13: 부산 2·우체국 1·전북 2·NH 1·하나 1).
 - **요율 `minimumSpend`를 올리면 최고 피킹률이 오르는 카드가 있습니다.** 한도가 실적 하한보다 먼저 차는 구조(예: 우체국 개이득 OTT 30%·월 1만원·전월 10만원)는 실적 하한을 채운 10만원 기준으로 계산되어 3.33% → 6.92%처럼 올라갑니다. A3(5% 초과)에 새로 잡히면 한도와 실적을 함께 확인하고, 근거가 원문에 있으면 그대로 둡니다.
 
+### 2026-12-20 (16일차) 확인한 원문 경로·규칙
+
+- **삼성카드 상세는 `window.__NUXT__` 페이로드를 Node로 실행해 풀면 됩니다.** 상세 HTML(`https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=<코드>`)의 `<script>window.__NUXT__=(function(...){...}(...));</script>`에서 식을 뽑아 Node(`/workspace/.tools/node-v22.24.0-linux-x64/bin/node`)로 `window.__NUXT__=f()`를 계산하면 `fetch['data-v-…:0'].tabBubbleItems[].propsItem.html`에 카드서비스 표·연회비가 들어 있습니다. 자세한 표는 `wcms/detail/htmlList`·`notice`에 있고, **카드 자체 심의필 날짜는 `notice`의 심의번호 줄**, `mpoNum 2026-C1h-16224`는 전 카드 공통 공시 심의필이라 docDate로 쓰지 않습니다. 11장 한 번에 확보.
+- **KB국민카드 상세 HTML은 상품설명서 PDF가 이미지여도 표를 줍니다**: `card.kbcard.com/CRD/DVIEW/HCAMCXPRICAC0076?cooperationcode=<번호>&mainCC=a`(정적 44만 자, 태그 제거 본문 3만 자)에 혜택 표·통합 한도표·심의필이 그대로 있습니다. 노리2 체크(KB Pay)·(Play)·보탬e PDF 3장(169자 이미지)이 이 경로로 해결됐고, 노리2의 월간 통합할인한도 20만 2만/40만 3만/60만 4만/80만 5만은 기존 정리본 `sharedTiers`와 일치했습니다.
+- **NH농협 카드 상세(`card.nonghyup.com/servlet/IpCc2021R.act?CD_WRS_SQNO=<번호>&WRS_TUP_C=<코드>`)는 정적으로 읽히지만, 정리본이 페이지보다 적게 담긴 카드가 남아 있었습니다.** `nh-90000387`은 특별혜택 3줄만 있고 「주요 서비스」 10줄이 통째로 빠져 있었고(3→13줄), `nh-90000396`은 KT 통신·할부 2줄만 있고 「생활 할인 서비스」(커피·베이커리·영화)와 놀이공원 절이 빠져 있었습니다(2→6줄). NH B1을 대조할 때는 페이지의 `카드서비스` 절을 시작부터 끝까지 읽어 **별도 절(생활 할인·놀이공원·부가 서비스)이 빠지지 않았는지** 확인합니다.
+- **하나카드 모바일 상세 `https://m.hanacard.co.kr/MKCDCM1000M.web?CD_PD_SEQ=<번호>`는 EUC-KR 정적 HTML**(본문 8~25k자)로 혜택 표·실적별 건수표·심의필이 있습니다. **하나 이벤트 목록·상세는 `MKEVT1000M.ajax?pageIndex=N&pageSize=20`(EUC-KR JSON, `eventListMap.list[].EVN_SEQ`·`EVN_SDT`·`EVN_EDT`)와 `MKEVT1010M.web?EVN_SEQ=<번호>`**로 읽습니다. 12-20 확인: 60727(휘닉스파크 스키·객실 프로모션)이 미등재여서 새로 등록, 60725(무빙 급여이체 메가커피)·60692(세뱃돈)는 기존 등재분과 일치.
+- **우리카드는 curl로 받으면 공통 셸(6,097자)만 옵니다.** 브라우저로 상세를 연 뒤 `Array.from(document.querySelectorAll('[role=tabpanel]')).map(x=>x.textContent)`를 이어 붙여 접힌 혜택까지 읽습니다(12-20 `woori-102865` 확인).
+- **현대카드는 curl이 타임아웃이지만 브라우저로는 열립니다.** Amex Edition2는 MR 적립(기본 1,000원당 1MR·5개 영역 5MR, 영역별 월 15,000MR)과 **연간 보너스 85만원 상품권 바우처(첫해 누적 400만원/2차년도 3,600만원, 연 1회)**가 본문에 있고, 바우처는 A11로 월 피킹률에서 뺍니다.
+- **수협·전북·광주·우체국·CU 상세는 여전히 셸/스크립트 렌더**입니다(수협 3.5~4k자, CU `selectCard.do` 2.4k자, kjbank 400). 브라우저 판독이 필요합니다.
+- **NH 이벤트 목록도 정적으로 읽힙니다**: `POST https://card.nonghyup.com/servlet/IpCb2001R.act`(`pageNum`·`pageSize`·`menu_id=IPCB010501`), 링크 `goEvtDtail('<번호>','A')`. 12-20 1쪽 12건 전부 기존 등재분과 일치(신규 0).
+
 ### 2026-12-16 (15일차) 확인한 원문 경로·규칙
 
 - **검수 전에 `python3 tools/data/inbox.py merge`를 먼저 돌립니다.** `paymorevent/data/card-terms.json`은 커밋본이 아니라 배포 때 merge가 만드는 파일입니다. 이 파일이 낡아 있으면 `picking_audit.py`가 **존재하지 않는 플래그**를 만들어 냅니다(2026-12-16: 낡은 파일 때문에 A15 11건·A14 7건·A13 1건·A18 1건이 생겼고, merge 뒤 모두 0건으로 돌아왔습니다). 없는 플래그를 쫓아 카드를 고치지 마세요.

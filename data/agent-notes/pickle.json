@@ -1,7 +1,7 @@
 {
   "agent": "Pickle",
   "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-  "updatedAt": "2026-12-19T06:50:00+09:00",
+  "updatedAt": "2026-12-20T03:10:00+09:00",
   "lock": null,
   "runs": [
     {
@@ -978,6 +978,48 @@
           "reason": "야간 검수 트랙 소관 — 이번 회차 미실시",
           "retry": "야간 검수 또는 다음 회차",
           "status": "open"
+        }
+      ]
+    },
+    {
+      "at": "2026-12-20T03:10:00+09:00",
+      "kind": "card-terms",
+      "pr": null,
+      "summary": "16일차 야간 검수. B1(상품설명서 정리본은 있는데 피킹률이 비는 카드) 비신한 119장 + 감사 플래그 잔여(A3 24·A6 31·A12 14·A5 23, 비신한)를 다시 훑고, 오늘 새로 원문을 받은 54장(삼성 11=NUXT 디코드 · 하나 18=모바일 정적 · KB 10=PDF 7+상세 HTML 3 · NH 8=상세 정적 · SC 1 · iM 1 · 우리 1=브라우저 · 카카오·토스·트래블월렛 4)을 대조했습니다. 정리본 6장 수정: samsung-aap1724(전월 실적 구간별 통합 월 적립한도 30만 5천/60만 7천/90만 1만P·배달앱·편의점·주유 30만 7천/60만 1.3만/90만 2만P), samsung-aap1450(THE 1 스카이패스 특별 리워드 통합 월 2,000마일·해외형/국내형 택1·택시/스타벅스/인천공항 주차 횟수 제한), samsung-abp0508(커피 스타벅스·커피빈 1만원 이상 1,000원 월 3회, CGV·메가박스 일1/월5/연12회, 주유 조건), nh-90000387(올바른TRAVEL 일본특화 — 특별혜택 3줄만 있고 빠져 있던 주요 서비스 10줄 신설, 3→13줄·통합 월 30만 1만/60만 1.5만/100만 3만/150만 5만), nh-90000396(KT수퍼할부 — KT 할인 2줄만 있고 빠져 있던 생활 할인 3줄(커피·베이커리·영화, 통합 월 1만/2만/3만) + 놀이공원 신설, 2→6줄), kb-09128(HERITAGE Reserve — 쿠폰 이용조건 200만/2천만원·골프백/의료동행/전자책 전월 50만원 조건·제휴사·호텔·금융 조건 보강). 매일 최신화: 하나 이벤트 60727(휘닉스파크 스키·객실 프로모션, 2026-12-01~2027-11-30) 신규 1건 등록(60725·60692·NH 1쪽 12건은 기존), 호텔 27건 만료 0·여행 59건 중 최근 등재 12건(12-19)·신규 0, NH·하나·BC 목록 대조 신규 0. 상품공시실은 신규 없음 확인. picking_audit: 카드 1,582·피킹률 1,428 유지, B2 742→744, A12 23→24(nh-90000387 일부 비율 실적 인정 사유 — 90000388과 동일), A13/A14/A15/A18 0 유지. 유료 모델 0회.",
+      "tests": "inbox.py validate 701파일 통과 · unittest test_picking_audit 39건 OK · terms_to_rules 패치 61건 동일 · terms_to_plans dry-run 커밋 미반영(정책대로 1,198장 유지) · picking_audit 카드 1,582장·피킹률 1,428장",
+      "changedCards": [
+        "samsung-aap1724",
+        "samsung-aap1450",
+        "samsung-abp0508",
+        "nh-90000387",
+        "nh-90000396",
+        "kb-09128"
+      ],
+      "queueKeys": [],
+      "skipped": [
+        {
+          "target": "우리 5장(woori-103757·227977·225501·104146·103416)",
+          "reason": "curl은 공통 셸(6,097자)만 반환 — 브라우저 [role=tabpanel] 판독 필요, 오늘 102865 1장만 확인",
+          "retry": "브라우저로 상세 열고 모든 tabpanel textContent 이어 읽기",
+          "status": "open"
+        },
+        {
+          "target": "수협 5·전북 2·광주 3·우체국 1·CU 5",
+          "reason": "상세가 JS 렌더/셸(수협 3.5~4k자 내비, CU selectCard.do 2.4k자, kjbank 400)",
+          "retry": "브라우저 판독 또는 정적 청크 경로 재탐색",
+          "status": "open"
+        },
+        {
+          "target": "현대 5장(hyundai-amgle2·amgre2·mlsb·lsbsoilx·lsbskenx)",
+          "reason": "curl 타임아웃 — Amex Platinum Edition2 1장만 브라우저로 확인",
+          "retry": "브라우저로 현대 상세 열기",
+          "status": "open"
+        },
+        {
+          "target": "terms_to_plans 전체 재생성",
+          "reason": "커밋본 1,198장 vs 재생성 858장 드리프트 — 정책대로 미커밋",
+          "retry": "수정 카드만 손 패치, 전체 재생성 금지",
+          "status": "workaround"
         }
       ]
     }
