@@ -1,0 +1,36 @@
+{
+ "type": "card-events",
+ "issuer": "KB국민카드",
+ "collectedAt": "2026-12-20",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card.kbcard.com/SVC/DVIEW/HBBMCXCRVNEC0002?mainCC=a&eventNum=8026"
+ ],
+ "events": [
+  {
+   "id": "kb-202612-lotte-internet-dutyfree-8026",
+   "kind": "card",
+   "title": "롯데인터넷면세점 최대 8만원 청구할인",
+   "summary": "20만원 이상 결제 시 8% 청구할인(최대 8만원), 기간 내 1회",
+   "category": "해외/여행",
+   "startsAt": "2026-12-24",
+   "endsAt": "2026-12-31",
+   "entryRequired": false,
+   "cards": [
+    "KB국민카드 개인 신용·체크카드"
+   ],
+   "conditions": [
+    "KB국민카드 전 회원(KB국민 기업·비씨·선불카드 제외), 개인 신용·체크카드(KB Pay 가능)",
+    "롯데인터넷면세점 주문결제 페이지에서 일반결제를 선택해 KB국민 개인신용·체크카드로 결제해야 적용",
+    "20만원 이상 결제 시 8% 청구할인, 최대 8만원",
+    "삼성페이·네이버페이 등 타 간편결제 이용 시 혜택 제외",
+    "행사기간 내 1회, 최종 결제금액 기준(가족회원 이용분 포함)",
+    "예산 소진·제휴사 사정으로 조기 종료될 수 있음, 취소 후 재결제 시 취소전표 매입 후 재결제해야 할인 적용"
+   ],
+   "url": "https://card.kbcard.com/BON/DVIEW/HBBMCXCRVNEC0002?mainCC=a&eventNum=8026",
+   "cashbackAmount": 80000,
+   "cashbackIsMaximum": true,
+   "channel": "카드사 공식"
+  }
+ ]
+}
