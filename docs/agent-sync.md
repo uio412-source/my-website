@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-21 06:26 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-21 06:46 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-21 06:26 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1085](https://github.com/uio412-source/my-website/pull/1085) | Pickle | chore(agent): 12-21 전 영역 최신화 기록 — 카드 4건·미러 동기화·피킹률 0건 유지 | 2026-12-21 06:29 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1083](https://github.com/uio412-source/my-website/pull/1083) | Pickle | data(2026-12-21): 카드 이벤트 4건 — 롯데 2차 캠페인 3건·NH농협 롯데월드 할인 | 2026-12-21 06:25 | 2파일 · data/inbox/card-events 2 | 머지 |
 | [#1084](https://github.com/uio412-source/my-website/pull/1084) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-21 06:20 | 1파일 · data/ 1 | 머지 |
 | [#1082](https://github.com/uio412-source/my-website/pull/1082) | Pickle | docs(agent): 17일차 검수 수정 장수 표기 정정(14→18장) | 2026-12-21 02:54 | 2파일 · data/ 1 · docs/ 1 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-21 06:26 KST · `python tools/data/agent_sync.py` · 기�
 | [#1060](https://github.com/uio412-source/my-website/pull/1060) | Pickle | chore(agent): Pickle 12-18 전 영역 최신화 점검 기록 — 신규 수집 0 | 2026-12-18 06:26 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1061](https://github.com/uio412-source/my-website/pull/1061) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-18 06:20 | 1파일 · data/ 1 | 머지 |
 | [#1059](https://github.com/uio412-source/my-website/pull/1059) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-17 16:20 | 1파일 · data/ 1 | 머지 |
-| [#1058](https://github.com/uio412-source/my-website/pull/1058) | 기타 | 단종 카드 22장 반영하고 목록·순위에서 빼기 | 2026-12-17 14:34 | 8파일 · paymorevent/ 6 · docs/ 1 · 루트 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -109,9 +109,8 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | ChatGPT | `data/agent-notes/chatgpt.json` | #1084 data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-21 06:20 | 0건 |
 | ChatGPT Dot | **없음 — 만들어 주세요** | - | - | 0건 |
 | Claude | `data/agent-notes/claude.json` | #1071 아코르 Push to Upgrade·NOL 현대카드 웰컴 쿠… | 2026-12-19 11:11 | 40건 |
-| Pickle | `data/agent-notes/pickle.json` | #1083 data(2026-12-21): 카드 이벤트 4건 — 롯데 … | 2026-12-21 06:25 | 5건 |
+| Pickle | `data/agent-notes/pickle.json` | #1085 chore(agent): 12-21 전 영역 최신화 기록 —… | 2026-12-21 06:29 | 5건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
-| Codex | **없음 — 만들어 주세요** | #1045 fix(ci): 저축 검증의 자산 기호 대소문자 통일 | 2026-12-16 16:00 | 0건 |
 | Wepoll-insight | **없음 — 만들어 주세요** | - | - | 0건 |
 | 기타 | **없음 — 만들어 주세요** | #1058 단종 카드 22장 반영하고 목록·순위에서 빼기 | 2026-12-17 14:34 | 0건 |
 
