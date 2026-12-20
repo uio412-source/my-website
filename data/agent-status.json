@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T06:26:01+09:00",
+  "generatedAt": "2026-12-21T06:46:38+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -1008,13 +1008,13 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-21T06:45:00+09:00",
+      "updatedAt": "2026-12-21T06:47:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1083,
-        "title": "data(2026-12-21): 카드 이벤트 4건 — 롯데 2차 캠페인 3건·NH농협 롯데월드 할인",
-        "mergedAt": "2026-12-20T21:25:06Z",
-        "mergedAtKST": "2026-12-21 06:25"
+        "number": 1085,
+        "title": "chore(agent): 12-21 전 영역 최신화 기록 — 카드 4건·미러 동기화·피킹률 0건 유지",
+        "mergedAt": "2026-12-20T21:29:00Z",
+        "mergedAtKST": "2026-12-21 06:29"
       },
       "runs": [
         {
@@ -2151,7 +2151,7 @@
           "at": "2026-12-21T06:30:00+09:00",
           "kind": "all-areas",
           "pr": 1083,
-          "summary": "12-21(월) 전 영역 통합 최신화. ① 카드 이벤트: 수집 PR #1083으로 4건 등록 — 롯데 12-21 신규 2차 캠페인 3건(디지로카 365 '최대 77만원' 11461, LOCA LIKIT 1.5·2.0 '최대 80만원' 11458, 디지로카 London·Las Vegas '최대 80만원' 11457; 12-31까지 응모, 30만원 이상 AMEX 16만/MASTER·국내전용 10만 캐시백), NH농협 '롯데월드 NH농협카드 할인 프로모션'(6660, 12-01~12-31, 종일권 35,500원·오후권 29,150원+동반 1인 47%). NH농협 목록 POST IpCb2001R.act 70건 회복·전수 대조(상세 6660 이미지 판독). 하나 92건(최신 게시 12-07)→0, 카카오페이 19→0, 네이버페이 19→0, BC 80→0, KB 96→0, 현대 1쪽 28건(자동차보험 5건 광고)→0, 삼성 12건(브라우저)→0, 우리 노출 3건·배너 8건 기등록→0. 신한 목록 SPA 미확인. ② 상품공시실: 신한 '일부 상품 발급 중단 안내' 최신 2026-12-15 그대로(변동 없음), 현대 상품공시실 최신 출시 2026-10-01 세스코 그대로, 롯데 공지 목록 변동 없음, 삼성 상품공시실은 약관·공시 18건 목록(신상품 없음). KB·우리·BC·NH·하나는 미점검. ③ 피킹률: picking_audit 카드 1,582·요율 모델 483·피킹률 1,428, A1 6·A3 54·A5 25·A6 50·A7 226·A12 24·B1 142·B2 748 유지, 0건 유지 항목 전부 0 · tools/data unittest 136건 OK. ④ 유튜브: 5채널 20편, 신규 1편 올랜도 킴 DJ0j1JtwoU8(12-20, captions 4줄 — Mac 동기화 #1084) → 개발·운영 반영 확인, 미러 PR #83 동기화. 이월 4편(atlWZJD0IHM·TUKdwFfjaGI·yPdy5w1z5hU·5Z9sBype0i0) 자막 IpBlocked·설명란 홍보 링크뿐 → 보류 유지. test_youtube_live 통과. ⑤ 주식 줍줍LV: 02:55·02:57 KST 배포 기준 index 5종(12-18 종가, BTC 12-20) LV qqq 705·spy 668·gld 976·ks200 972·btc 893~894, 3곳 동일(미러 13:45 UTC·BTC 891). ⑤ fx 12-18 USD 1,345.05·JPY100 832.85. ⑥ Earn 실시간(06:05): USDT 4.43·USDC 4.99·USDE 4.75·XUSD 3.13·TUSD 2.28·USD1 0.56·FDUSD 0.45·BFUSD 1.46·U 3.80·RWUSD 3.70. 예적금: 카카오뱅크 정기예금 3.10/3.50/3.60/3.80 확인(일치), 케이뱅크·토스뱅크는 JS 렌더로 당일 미확인. ⑦ 호텔: 라이브 30건·종료 0. Hyatt(브라우저) 오퍼 페이지 델타 1박·하우스/스튜디오 5박 5,000P·신규 호텔 2배·브랜드 익스플로러·HYROX — 기간 있는 신규 없음(신규 호텔 2배는 계속 보류). IHG(브라우저)·Marriott·Accor·Hilton 공식 페이지 상시 안내뿐, 신규 없음. 여행 pay-events-pay 6건(PAYCO 클룩 8% 신규 포함)·vendor 53건 만료 0. ⑧ 미러: PR #81로 카드 DB 3장(The ACE Elite·NOL 현대카드 2종) 누락 동기화 → card-list 1,579→1,582, card-terms 7·card-events 2·AI 자료·savings/products 12-16 동기화. 유료 모델 0회.",
+          "summary": "12-21(월) 전 영역 통합 최신화. ① 카드 이벤트: 수집 PR #1083으로 4건 등록 — 롯데 12-21 신규 2차 캠페인 3건(디지로카 365 '최대 77만원' 11461, LOCA LIKIT 1.5·2.0 '최대 80만원' 11458, 디지로카 London·Las Vegas '최대 80만원' 11457; 12-31까지 응모, 30만원 이상 AMEX 16만/MASTER·국내전용 10만 캐시백), NH농협 '롯데월드 NH농협카드 할인 프로모션'(6660, 12-01~12-31, 종일권 35,500원·오후권 29,150원+동반 1인 47%). NH농협 목록 POST IpCb2001R.act 70건 회복·전수 대조(상세 6660 이미지 판독). 하나 92건(최신 게시 12-07)→0, 카카오페이 19→0, 네이버페이 19→0, BC 80→0, KB 96→0, 현대 1쪽 28건(자동차보험 5건 광고)→0, 삼성 12건(브라우저)→0, 우리 노출 3건·배너 8건 기등록→0. 신한 목록 SPA 미확인. ② 상품공시실: 신한 '일부 상품 발급 중단 안내' 최신 2026-12-15 그대로(변동 없음), 현대 상품공시실 최신 출시 2026-10-01 세스코 그대로, 롯데 공지 목록 변동 없음, 삼성 상품공시실은 약관·공시 18건 목록(신상품 없음). KB·우리·BC·NH·하나는 미점검. ③ 피킹률: picking_audit 카드 1,582·요율 모델 483·피킹률 1,428, A1 6·A3 54·A5 25·A6 50·A7 226·A12 24·B1 142·B2 748 유지, 0건 유지 항목 전부 0 · tools/data unittest 136건 OK. ④ 유튜브: 5채널 20편, 신규 1편 올랜도 킴 DJ0j1JtwoU8(12-20, captions 4줄 — Mac 동기화 #1084) → 개발·운영 반영 확인, 미러 PR #83 동기화. 이월 4편(atlWZJD0IHM·TUKdwFfjaGI·yPdy5w1z5hU·5Z9sBype0i0) 자막 IpBlocked·설명란 홍보 링크뿐 → 보류 유지. test_youtube_live 통과. ⑤ 주식 줍줍LV: 02:55·02:57 KST 배포 기준 index 5종(12-18 종가, BTC 12-20) LV qqq 705·spy 668·gld 976·ks200 972·btc 893~894, 3곳 동일(미러 13:45 UTC·BTC 891). ⑤ fx 12-18 USD 1,345.05·JPY100 832.85. ⑥ Earn 실시간(06:05): USDT 4.43·USDC 4.99·USDE 4.75·XUSD 3.13·TUSD 2.28·USD1 0.56·FDUSD 0.45·BFUSD 1.46·U 3.80·RWUSD 3.70. 예적금: 카카오뱅크 정기예금 3.10/3.50/3.60/3.80 확인(일치), 케이뱅크·토스뱅크는 JS 렌더로 당일 미확인. ⑦ 호텔: 라이브 30건·종료 0. Hyatt(브라우저) 오퍼 페이지 델타 1박·하우스/스튜디오 5박 5,000P·신규 호텔 2배·브랜드 익스플로러·HYROX — 기간 있는 신규 없음(신규 호텔 2배는 계속 보류). IHG(브라우저)·Marriott·Accor·Hilton 공식 페이지 상시 안내뿐, 신규 없음. 여행 pay-events-pay 6건(PAYCO 클룩 8% 신규 포함)·vendor 53건 만료 0. ⑧ 미러: PR #81로 카드 DB 3장(The ACE Elite·NOL 현대카드 2종) 누락 동기화 → card-list 1,579→1,582, card-terms 7·card-events 2·AI 자료·savings/products 12-16 동기화. 유료 모델 0회. ⑨ 최종 3곳 대조(06:45 KST): 개발 index 21:29 UTC·미러 21:25 UTC·운영 21:32 UTC 모두 5종 12-18 종가·BTC 12-20·LV qqq 705·spy 668·gld 976·ks200 972·btc 894, youtube 5채널(올랜도 DJ0j1JtwoU8 12-20), hotels 30, fx 12-18 USD 1,345.05·JPY100 832.85, earn 21:25~33Z, savings 12-16, pay-events 102, vendor 53, card-list 1,582. 이벤트 청크에 신규 4건 확인(개발·운영 events-uuUyOXJx.js md5 4459cac1 동일, 미러 events-Cc0X0Phr.js). 운영 pay-events-pay가 06:33 Cloudflare 빌드에서 PAYCO 조회 0건으로 3건으로 줄어 06:42 deploy.yml 수동 실행 후 재빌드 확인.",
           "tests": "inbox.py validate 711파일 통과 · tools/data unittest 136건 OK · picking_audit 0건 유지 항목 전부 0(A1 6·A3 54·A5 25·A6 50·A7 226·A12 24·B1 142·B2 748) · test_youtube_live 통과 · binance_earn --check 실시간 성공 · 유료 모델 0회 · node 없음(calc·picking-parity·curation·savings/test·news-dedupe·label-audit 미실행)",
           "live": "https://uio412-source.github.io/my-website/ · https://uio412-source.github.io/mr-sites/ · https://mr-series.pages.dev/ — PR #1083(06:25 자동 머지) 배포 후 3곳 대조, 미러 PR #81·#83 머지",
           "skipped": [
@@ -2500,20 +2500,6 @@
       ],
       "openIssues": 50
     },
-    "Codex": {
-      "noteFile": null,
-      "role": "",
-      "updatedAt": null,
-      "lock": null,
-      "lastMergedPR": {
-        "number": 1045,
-        "title": "fix(ci): 저축 검증의 자산 기호 대소문자 통일",
-        "mergedAt": "2026-12-16T07:00:35Z",
-        "mergedAtKST": "2026-12-16 16:00"
-      },
-      "runs": [],
-      "openIssues": 0
-    },
     "Wepoll-insight": {
       "noteFile": null,
       "role": "",
@@ -2551,7 +2537,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 430.9,
+      "ageHours": 431.3,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2698,6 +2684,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1085,
+      "title": "chore(agent): 12-21 전 영역 최신화 기록 — 카드 4건·미러 동기화·피킹률 0건 유지",
+      "agent": "Pickle",
+      "branch": "ai/pickle/record-1221",
+      "state": "MERGED",
+      "mergedAt": "2026-12-20T21:29:00Z",
+      "mergedAtKST": "2026-12-21 06:29",
+      "createdAt": "2026-12-20T21:28:02Z",
+      "createdAtKST": "2026-12-21 06:28",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1085"
+    },
     {
       "number": 1083,
       "title": "data(2026-12-21): 카드 이벤트 4건 — 롯데 2차 캠페인 3건·NH농협 롯데월드 할인",
@@ -3215,20 +3215,6 @@
       "area": "7파일 · tools/ungjup 3 · 루트 2 · .github/ 1 외 1곳",
       "files": 7,
       "url": "https://github.com/uio412-source/my-website/pull/1046"
-    },
-    {
-      "number": 1045,
-      "title": "fix(ci): 저축 검증의 자산 기호 대소문자 통일",
-      "agent": "Codex",
-      "branch": "ai/codex/savings-symbol-regression",
-      "state": "MERGED",
-      "mergedAt": "2026-12-16T07:00:35Z",
-      "mergedAtKST": "2026-12-16 16:00",
-      "createdAt": "2026-12-16T07:00:18Z",
-      "createdAtKST": "2026-12-16 16:00",
-      "area": "1파일 · tools/savings 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/1045"
     }
   ],
   "queue": {
