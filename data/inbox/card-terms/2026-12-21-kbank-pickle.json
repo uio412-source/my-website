@@ -1,0 +1,78 @@
+{
+  "type": "card-terms",
+  "issuer": "케이뱅크",
+  "collectedAt": "2026-12-21",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "internet-11",
+      "queueKey": "internet-11",
+      "name": "알파카드 (ALPHA카드)",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://www.kbanknow.com/web/product/card/alpha-card",
+      "termsUrl": null,
+      "docDate": "2026-12-14",
+      "annualFee": [
+        {
+          "brand": "Visa",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "Visa"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월 1일~말일 이용금액(승인시점 기준)",
+      "grace": null,
+      "spendExclusions": [
+        "국세·지방세·공과금",
+        "상품권·선불카드 구매·충전",
+        "아파트관리비",
+        "대학 등록금",
+        "단기·장기카드대출",
+        "각종 수수료·이자",
+        "매출취소금액"
+      ],
+      "benefitExclusions": [
+        "무이자할부 이용금액"
+      ],
+      "brandPrograms": [],
+      "benefits": [
+        {
+          "group": "캐시백",
+          "label": "별모아캐시백",
+          "place": "매달 선정 가맹점(온·오프라인)",
+          "value": "최대 1만원",
+          "valueType": "캐시백",
+          "minimumSpend": 0,
+          "tiers": null,
+          "cap": 10000,
+          "capScope": "월",
+          "shared": null,
+          "limits": "월 최대 1만원",
+          "conditions": [
+            "온라인·오프라인 어디서나 3천원 이상 결제 시",
+            "3천원 이상 3번 결제 시 별 1개 생성 → 별 1개로 쿠폰 1개 교환",
+            "쿠폰은 알파카드 결제 시 자동 사용, 매월 최대 1만원 혜택"
+          ]
+        },
+        {
+          "group": "서비스",
+          "label": "ATM 수수료",
+          "place": "전국 모든 은행·편의점 CD/ATM",
+          "value": "무료",
+          "valueType": "면제",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": "월",
+          "limits": "월 30회",
+          "conditions": [
+            "자동화기기(CD/ATM) 입출금 수수료 무료"
+          ]
+        }
+      ],
+      "issueTarget": "만 14세~19세 미만 알파(ALPHA) 고객"
+    }
+  ]
+}

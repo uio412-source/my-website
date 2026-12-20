@@ -1,0 +1,1143 @@
+{
+  "type": "card-terms",
+  "issuer": "현대카드",
+  "collectedAt": "2026-12-21",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "hyundai-mlsb",
+      "queueKey": "hyundai-mlsb",
+      "name": "현대카드M-화물차유가보조금카드",
+      "cardType": "credit",
+      "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=MLSB",
+      "termsUrl": null,
+      "brands": [
+        "국내전용"
+      ],
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        }
+      ],
+      "variantGroup": "현대카드M-화물차유가보조금카드",
+      "docDate": "2026-11-25",
+      "minimumSpend": 0,
+      "spendBasis": "전월 1일~말일 일시불·할부 이용금액",
+      "grace": "발급월 포함 2개월간 전월실적 무관 30만원 이상 구간 서비스 제공",
+      "spendInclusions": [],
+      "spendExclusions": [
+        "주유소·충전소 업종 이용금액",
+        "하이패스 이용금액",
+        "카드론·현금서비스",
+        "연회비·제수수료·이자",
+        "지방세·국세 등 세금",
+        "도시가스요금",
+        "대학·대학원 등록금",
+        "자동납부 서비스 이용수수료",
+        "당사 모든 할인서비스 이용금액",
+        "무이자할부 이용금액"
+      ],
+      "benefitInclusions": [],
+      "benefitExclusions": [
+        "주유소·충전소 업종 이용금액(M포인트)",
+        "카드론·현금서비스",
+        "연회비·제수수료·이자",
+        "지방세·국세 등 세금",
+        "도시가스요금",
+        "대학·대학원 등록금",
+        "자동납부 서비스 이용수수료",
+        "당사 모든 할인서비스 이용금액",
+        "무이자할부 이용금액"
+      ],
+      "issueTarget": "화물차운송사업자",
+      "sources": [
+        {
+          "fileId": "1SDpMQkkXNhcfXl3I_BPGe5lr06Qlu5zD",
+          "file": "현대카드M-화물차유가보조금카드__0bb0cbd9734e.pdf",
+          "page": null,
+          "docDate": null
+        }
+      ],
+      "unverified": [
+        "리터당 할인은 경유 주유만 적용(LPG 충전은 유가보조금 환급만)"
+      ],
+      "benefits": [
+        {
+          "group": "유가보조금",
+          "label": "유가보조금 환급",
+          "place": "전국 모든 주유소·충전소(경유·LPG)",
+          "value": "유가보조금",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "limits": "정부 지급 한도·지원단가",
+          "conditions": [
+            "사업용 화물차 최대 적재량·유종에 따라 환급, 청구 할인",
+            "카드에 등록된 차량번호·유종 동일 시에만",
+            "보조금 한도·단가는 정부정책에 따라 변동"
+          ],
+          "source": {
+            "page": null
+          },
+          "spendCounted": null,
+          "cap": null,
+          "capScope": null
+        },
+        {
+          "group": "주유",
+          "label": "화물차 우대 주유소",
+          "place": "현대오일뱅크·GS칼텍스 화물차 우대 주유소 경유 주유",
+          "value": "리터당 15~95원",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "capScope": "월",
+          "shared": "주유 할인 월간 통합",
+          "merchants": [
+            "현대오일뱅크",
+            "GS칼텍스"
+          ],
+          "limits": "전월 이용금액별 추가 할인 월간 통합한도",
+          "conditions": [
+            "HD현대오일뱅크 30만 미만 15원 · 30~70만 35원 · 70~100만 45원 · 100~150만 65원 · 150만↑ 85원",
+            "GS칼텍스 30만 미만 24원 · 30~70만 35원 · 70~100만 55원 · 100~150만 75원 · 150만↑ 95원",
+            "정유사 포인트 별도 적립",
+            "전월 이용금액별 추가 할인은 정유사·우대/일반 무관 월간 통합한도"
+          ],
+          "source": {
+            "page": null
+          },
+          "spendCounted": null,
+          "cap": null,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 40000
+            },
+            {
+              "spend": 700000,
+              "cap": 120000
+            },
+            {
+              "spend": 1000000,
+              "cap": 200000
+            },
+            {
+              "spend": 1500000,
+              "cap": 280000
+            }
+          ]
+        },
+        {
+          "group": "주유",
+          "label": "일반 주유소",
+          "place": "현대오일뱅크·GS칼텍스 일반 주유소 경유 주유",
+          "value": "리터당 5~35원",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "capScope": "월",
+          "shared": "주유 할인 월간 통합",
+          "merchants": [
+            "현대오일뱅크",
+            "GS칼텍스"
+          ],
+          "limits": "전월 이용금액별 추가 할인 월간 통합한도",
+          "conditions": [
+            "30만~70만 5원 · 70~100만 15원 · 100~150만 25원 · 150만↑ 35원",
+            "정유사 포인트 별도 적립",
+            "경유 주유만 적용(LPG 충전은 유가보조금만)"
+          ],
+          "source": {
+            "page": null
+          },
+          "spendCounted": null,
+          "cap": null,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 40000
+            },
+            {
+              "spend": 700000,
+              "cap": 120000
+            },
+            {
+              "spend": 1000000,
+              "cap": 200000
+            },
+            {
+              "spend": 1500000,
+              "cap": 280000
+            }
+          ]
+        },
+        {
+          "group": "M포인트",
+          "label": "기본 적립",
+          "place": "모든 가맹점(국내)",
+          "value": "0.5%",
+          "valueType": "적립",
+          "minimumSpend": null,
+          "conditions": [
+            "1회 이용금액 1,000원 미만 절사 후 적립"
+          ],
+          "source": {
+            "page": null
+          },
+          "spendCounted": null,
+          "cap": null,
+          "capScope": null
+        },
+        {
+          "group": "M포인트",
+          "label": "신차 구매",
+          "place": "현대자동차·기아 신차 구매",
+          "value": "1.5%",
+          "valueType": "적립",
+          "minimumSpend": null,
+          "merchants": [
+            "현대자동차",
+            "기아"
+          ],
+          "limits": "특별 적립",
+          "source": {
+            "page": null
+          },
+          "conditions": [],
+          "spendCounted": null,
+          "cap": null,
+          "capScope": null
+        },
+        {
+          "group": "M포인트",
+          "label": "제휴 온라인쇼핑몰",
+          "place": "현대카드 홈페이지 경유 제휴 온라인쇼핑몰 결제",
+          "value": "추가 적립",
+          "valueType": "적립",
+          "minimumSpend": null,
+          "conditions": [
+            "적립률 원문에 없음"
+          ],
+          "source": {
+            "page": null
+          },
+          "spendCounted": null,
+          "cap": null,
+          "capScope": null
+        }
+      ]
+    },
+    {
+      "cardId": "hyundai-lsbsoilx",
+      "queueKey": "hyundai-lsbsoilx",
+      "name": "현대카드X-화물차유가보조금카드(S-OIL)",
+      "cardType": "credit",
+      "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=LSBSOILX",
+      "termsUrl": null,
+      "brands": [
+        "국내전용"
+      ],
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        }
+      ],
+      "variantGroup": "현대카드X-화물차유가보조금카드(S-OIL)",
+      "docDate": "2026-06-10",
+      "minimumSpend": 0,
+      "spendBasis": "전월 1일~말일 일시불·할부 이용금액",
+      "grace": "발급월 포함 2개월간 전월실적 무관 30만원 이상 구간 서비스 제공",
+      "spendInclusions": [],
+      "spendExclusions": [
+        "주유소·충전소 업종 이용금액",
+        "하이패스 이용금액",
+        "카드론·현금서비스",
+        "연회비·제수수료·이자",
+        "지방세·국세 등 세금",
+        "도시가스요금",
+        "대학·대학원 등록금",
+        "자동납부 서비스 이용수수료",
+        "당사 모든 할인서비스 이용금액",
+        "무이자할부 이용금액"
+      ],
+      "benefitInclusions": [],
+      "benefitExclusions": [
+        "주유소·충전소 업종 이용금액(0.2% 할인)",
+        "카드론·현금서비스",
+        "연회비·제수수료·이자",
+        "지방세·국세 등 세금",
+        "도시가스요금",
+        "대학·대학원 등록금",
+        "자동납부 서비스 이용수수료",
+        "당사 할인서비스(PRIVIA 할인·플래티넘서비스 제외)",
+        "무이자할부 이용금액"
+      ],
+      "issueTarget": "화물차운송사업자",
+      "sources": [
+        {
+          "fileId": "12ibZAlSgP1iGvqaLtnPnCeQIPGgsrY4Z",
+          "file": "현대카드X-화물차유가보조금카드S-OIL__7211f21830bc.pdf",
+          "page": null,
+          "docDate": null
+        }
+      ],
+      "unverified": [
+        "리터당 할인은 경유 주유만 적용(LPG 충전은 유가보조금 환급만)"
+      ],
+      "benefits": [
+        {
+          "group": "유가보조금",
+          "label": "유가보조금 환급",
+          "place": "전국 모든 주유소·충전소(경유·LPG)",
+          "value": "유가보조금",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "limits": "정부 지급 한도·지원단가",
+          "conditions": [
+            "사업용 화물차 최대 적재량·유종에 따라 환급, 청구 할인",
+            "카드에 등록된 차량번호·유종 동일 시에만",
+            "보조금 한도·단가는 정부정책에 따라 변동"
+          ],
+          "cap": null,
+          "capScope": null,
+          "spendCounted": null,
+          "source": {
+            "page": null
+          }
+        },
+        {
+          "group": "주유",
+          "label": "화물차 우대 주유소",
+          "place": "S-OIL 화물차 우대 주유소 경유 주유",
+          "value": "리터당 35~105원",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "capScope": "월",
+          "shared": "주유 할인 월간 통합",
+          "merchants": [
+            "S-OIL"
+          ],
+          "limits": "전월 이용금액별 추가 할인 월간 통합한도",
+          "conditions": [
+            "30만 미만 35원 · 30~70만 45원 · 70~100만 65원 · 100~150만 85원 · 150만↑ 105원",
+            "전월 이용금액별 추가 할인은 우대/일반 주유소 무관 월간 통합한도"
+          ],
+          "cap": null,
+          "spendCounted": null,
+          "source": {
+            "page": null
+          },
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 40000
+            },
+            {
+              "spend": 700000,
+              "cap": 120000
+            },
+            {
+              "spend": 1000000,
+              "cap": 200000
+            },
+            {
+              "spend": 1500000,
+              "cap": 280000
+            }
+          ]
+        },
+        {
+          "group": "주유",
+          "label": "일반 주유소",
+          "place": "S-OIL 일반 주유소 경유 주유",
+          "value": "리터당 5~35원",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "capScope": "월",
+          "shared": "주유 할인 월간 통합",
+          "merchants": [
+            "S-OIL"
+          ],
+          "limits": "전월 이용금액별 추가 할인 월간 통합한도",
+          "conditions": [
+            "30만~70만 5원 · 70~100만 15원 · 100~150만 25원 · 150만↑ 35원",
+            "정유사 포인트 별도 적립"
+          ],
+          "cap": null,
+          "spendCounted": null,
+          "source": {
+            "page": null
+          },
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 40000
+            },
+            {
+              "spend": 700000,
+              "cap": 120000
+            },
+            {
+              "spend": 1000000,
+              "cap": 200000
+            },
+            {
+              "spend": 1500000,
+              "cap": 280000
+            }
+          ]
+        },
+        {
+          "group": "할인",
+          "label": "기본 할인",
+          "place": "모든 가맹점",
+          "value": "0.2%",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "conditions": [
+            "시즌 스페셜 할인 제외"
+          ],
+          "cap": null,
+          "capScope": null,
+          "spendCounted": null,
+          "source": {
+            "page": null
+          }
+        }
+      ]
+    },
+    {
+      "cardId": "hyundai-lsbskenx",
+      "queueKey": "hyundai-lsbskenx",
+      "name": "현대카드X-화물차유가보조금카드(SK에너지)",
+      "cardType": "credit",
+      "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=LSBSKENX",
+      "termsUrl": null,
+      "brands": [
+        "국내전용"
+      ],
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        }
+      ],
+      "variantGroup": "현대카드X-화물차유가보조금카드(SK에너지)",
+      "docDate": "2026-06-11",
+      "minimumSpend": 0,
+      "spendBasis": "전월 1일~말일 일시불·할부 이용금액",
+      "grace": "발급월 포함 2개월간 전월실적 무관 30만원 이상 구간 서비스 제공",
+      "spendInclusions": [],
+      "spendExclusions": [
+        "주유소·충전소 업종 이용금액",
+        "하이패스 이용금액",
+        "카드론·현금서비스",
+        "연회비·제수수료·이자",
+        "지방세·국세 등 세금",
+        "도시가스요금",
+        "대학·대학원 등록금",
+        "자동납부 서비스 이용수수료",
+        "당사 모든 할인서비스 이용금액",
+        "무이자할부 이용금액"
+      ],
+      "benefitInclusions": [],
+      "benefitExclusions": [
+        "주유소·충전소 업종 이용금액(0.2% 할인)",
+        "카드론·현금서비스",
+        "연회비·제수수료·이자",
+        "지방세·국세 등 세금",
+        "도시가스요금",
+        "대학·대학원 등록금",
+        "자동납부 서비스 이용수수료",
+        "당사 할인서비스(PRIVIA 할인·플래티넘서비스 제외)",
+        "무이자할부 이용금액"
+      ],
+      "issueTarget": "화물차운송사업자",
+      "sources": [
+        {
+          "fileId": "16zbRl_uwwu9VX26iUlVJzpju2sXlO5se",
+          "file": "현대카드X-화물차유가보조금카드SK에너지__22afaf83cfde.pdf",
+          "page": null,
+          "docDate": null
+        }
+      ],
+      "unverified": [
+        "리터당 할인은 경유 주유만 적용(LPG 충전은 유가보조금 환급만)"
+      ],
+      "benefits": [
+        {
+          "group": "유가보조금",
+          "label": "유가보조금 환급",
+          "place": "전국 모든 주유소·충전소(경유·LPG)",
+          "value": "유가보조금",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "limits": "정부 지급 한도·지원단가",
+          "conditions": [
+            "사업용 화물차 최대 적재량·유종에 따라 환급, 청구 할인",
+            "카드에 등록된 차량번호·유종 동일 시에만",
+            "보조금 한도·단가는 정부정책에 따라 변동"
+          ],
+          "cap": null,
+          "capScope": null,
+          "spendCounted": null,
+          "source": {
+            "page": null
+          }
+        },
+        {
+          "group": "주유",
+          "label": "화물차 우대 주유소",
+          "place": "SK에너지 화물차 우대 주유소(내트럭플러스) 경유 주유",
+          "value": "리터당 25~100원",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "capScope": "월",
+          "shared": "주유 할인 월간 통합",
+          "merchants": [
+            "SK에너지"
+          ],
+          "limits": "전월 이용금액별 추가 할인 월간 통합한도",
+          "conditions": [
+            "30만 미만 25원 · 30~70만 45원 · 70~100만 55원 · 100~150만 75원 · 150만↑ 100원",
+            "전월 이용금액별 추가 할인은 우대/일반 주유소 무관 월간 통합한도"
+          ],
+          "cap": null,
+          "spendCounted": null,
+          "source": {
+            "page": null
+          },
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 40000
+            },
+            {
+              "spend": 700000,
+              "cap": 120000
+            },
+            {
+              "spend": 1000000,
+              "cap": 200000
+            },
+            {
+              "spend": 1500000,
+              "cap": 280000
+            }
+          ]
+        },
+        {
+          "group": "주유",
+          "label": "일반 주유소",
+          "place": "SK에너지 일반 주유소 경유 주유",
+          "value": "리터당 5~35원",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "capScope": "월",
+          "shared": "주유 할인 월간 통합",
+          "merchants": [
+            "SK에너지"
+          ],
+          "limits": "전월 이용금액별 추가 할인 월간 통합한도",
+          "conditions": [
+            "30만~70만 5원 · 70~100만 15원 · 100~150만 25원 · 150만↑ 35원"
+          ],
+          "cap": null,
+          "spendCounted": null,
+          "source": {
+            "page": null
+          },
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 40000
+            },
+            {
+              "spend": 700000,
+              "cap": 120000
+            },
+            {
+              "spend": 1000000,
+              "cap": 200000
+            },
+            {
+              "spend": 1500000,
+              "cap": 280000
+            }
+          ]
+        },
+        {
+          "group": "할인",
+          "label": "기본 할인",
+          "place": "모든 가맹점",
+          "value": "0.2%",
+          "valueType": "할인",
+          "minimumSpend": null,
+          "conditions": [
+            "시즌 스페셜 할인 제외"
+          ],
+          "cap": null,
+          "capScope": null,
+          "spendCounted": null,
+          "source": {
+            "page": null
+          }
+        }
+      ]
+    },
+    {
+      "cardId": "hyundai-amgle2",
+      "queueKey": "hyundai-amgle2",
+      "name": "American Express® Gold Card Edition2",
+      "cardType": "credit",
+      "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=AMGLE2",
+      "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03185",
+      "brands": [
+        "American Express"
+      ],
+      "annualFee": [
+        {
+          "brand": "American Express",
+          "amount": 300000
+        }
+      ],
+      "variantGroup": "American Express® Gold Card Edition2",
+      "docDate": "2026-10-26",
+      "minimumSpend": 500000,
+      "spendBasis": "전월 1일~말일 본인+가족 카드 일시불·할부 이용 금액(할부·리볼빙은 최초 승인일 기준)",
+      "grace": null,
+      "spendInclusions": [
+        "대중교통 등 사후 승인 가맹점: 매출전표 접수일 기준 해당월 포함"
+      ],
+      "spendExclusions": [
+        "장기카드대출(카드론)",
+        "단기카드대출(현금서비스)",
+        "연회비",
+        "제수수료",
+        "이자",
+        "공과금(국세·관세·지방세·상하수도요금·벌과금·과태료 등)",
+        "상품권 등 현금성 유가증권·선불카드 충전"
+      ],
+      "benefitInclusions": [],
+      "benefitExclusions": [
+        "장기카드대출(카드론)",
+        "단기카드대출(현금서비스)",
+        "연회비",
+        "제수수료",
+        "이자",
+        "공과금(국세·관세·지방세·상하수도요금·벌과금·과태료 등)",
+        "전기요금",
+        "도시가스요금",
+        "아파트관리비",
+        "사립유치원 교육비",
+        "초·중·고교 학교납입금",
+        "대학·대학원 등록금",
+        "자동납부서비스 이용수수료",
+        "상품권 등 현금성 유가증권·선불카드 충전",
+        "건강보험·국민연금·고용보험·산재보험·장애인고용부담금",
+        "고속도로 통행요금",
+        "후불하이패스 카드 이용금액",
+        "고속버스(차내 단말기·고속버스 앱 결제 포함)",
+        "당사의 모든 할인 서비스 이용금액",
+        "무이자할부 이용금액"
+      ],
+      "vouchers": [
+        {
+          "name": "연간 보너스 바우처",
+          "value": "25만원 상당 (국내 트래블·패션/뷰티)",
+          "minimumSpend": 24000000,
+          "spendPeriod": "전년도(카드 발급 확정월 포함 12개월) 이용 금액, 산정 시작월부터 13개월 차 제공",
+          "spendInclusions": [],
+          "spendExclusions": [
+            "장기카드대출(카드론)",
+            "단기카드대출(현금서비스)",
+            "연회비",
+            "제수수료",
+            "이자",
+            "공과금",
+            "상품권 등 현금성 유가증권·선불카드 충전"
+          ],
+          "conditions": [
+            "발급 첫해: 누적 이용 금액 250만원 이상 시 실적 달성일 2영업일 후 제공",
+            "연 1회",
+            "연간 이용 금액은 본인+가족 카드 일시불·할부"
+          ],
+          "source": {
+            "page": null
+          }
+        }
+      ],
+      "sources": [
+        {
+          "fileId": "1a-QlychSH6skA6vmqmIzUGYzYy0r3DFr",
+          "file": "American_Expresssupsup_Gold__Card_Edition2__11acbaff679a.pdf",
+          "page": null,
+          "docDate": null
+        }
+      ],
+      "unverified": [
+        "기존 정리본은 바우처 구성(호텔·면세점·여행사권, 한섬)이 다른 판 — 차용 docDate가 이 판과 다를 수 있음",
+        "MR 한도는 포인트 단위(1MR=10원은 연회비 환불 기준 문구)라 cap(원)은 비움",
+        "docDate: 안내장에 심의필·표지 날짜가 없어 Drive 파일 날짜(2026-12-08)를 씀"
+      ],
+      "benefits": [
+        {
+          "group": "멤버십 리워즈",
+          "tiers": [],
+          "cap": null,
+          "capScope": "월",
+          "annualCap": null,
+          "perPaymentCap": null,
+          "perPaymentSpendCap": null,
+          "minPayment": null,
+          "spendCounted": null,
+          "conditions": [
+            "전월 이용 금액 50만원 이상 시",
+            "가족 카드 적립분은 본인 회원에 통합"
+          ],
+          "source": {
+            "page": null
+          },
+          "label": "국내외 기본 적립",
+          "place": "국내외 가맹점",
+          "value": "1,000원당 1MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "limits": "적립 한도 제한 없음"
+        },
+        {
+          "group": "멤버십 리워즈",
+          "tiers": [],
+          "cap": null,
+          "capScope": "월",
+          "annualCap": null,
+          "perPaymentCap": null,
+          "perPaymentSpendCap": null,
+          "minPayment": null,
+          "spendCounted": null,
+          "conditions": [
+            "5개 영역(해외가맹점·국내 특급호텔·여행·항공사·골프·골프연습장·면세점) 추가 혜택",
+            "영역별 한도 초과 시 1,000원당 1MR",
+            "전월 이용 금액 50만원 이상 시"
+          ],
+          "source": {
+            "page": null
+          },
+          "label": "해외 가맹점 추가 적립",
+          "place": "해외가맹점",
+          "value": "1,000원당 3MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "limits": "영역별 월 4,500MR 한도"
+        },
+        {
+          "group": "멤버십 리워즈",
+          "tiers": [],
+          "cap": null,
+          "capScope": "월",
+          "annualCap": null,
+          "perPaymentCap": null,
+          "perPaymentSpendCap": null,
+          "minPayment": null,
+          "spendCounted": null,
+          "conditions": [
+            "5개 영역(해외가맹점·국내 특급호텔·여행·항공사·골프·골프연습장·면세점) 추가 혜택",
+            "영역별 한도 초과 시 1,000원당 1MR",
+            "전월 이용 금액 50만원 이상 시"
+          ],
+          "source": {
+            "page": null
+          },
+          "label": "국내 특급호텔 추가 적립",
+          "place": "국내 특급호텔",
+          "value": "1,000원당 3MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "limits": "영역별 월 4,500MR 한도"
+        },
+        {
+          "group": "멤버십 리워즈",
+          "tiers": [],
+          "cap": null,
+          "capScope": "월",
+          "annualCap": null,
+          "perPaymentCap": null,
+          "perPaymentSpendCap": null,
+          "minPayment": null,
+          "spendCounted": null,
+          "conditions": [
+            "5개 영역(해외가맹점·국내 특급호텔·여행·항공사·골프·골프연습장·면세점) 추가 혜택",
+            "영역별 한도 초과 시 1,000원당 1MR",
+            "전월 이용 금액 50만원 이상 시"
+          ],
+          "source": {
+            "page": null
+          },
+          "label": "여행·항공사 추가 적립",
+          "place": "여행·항공사",
+          "value": "1,000원당 3MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "limits": "영역별 월 4,500MR 한도"
+        },
+        {
+          "group": "멤버십 리워즈",
+          "tiers": [],
+          "cap": null,
+          "capScope": "월",
+          "annualCap": null,
+          "perPaymentCap": null,
+          "perPaymentSpendCap": null,
+          "minPayment": null,
+          "spendCounted": null,
+          "conditions": [
+            "5개 영역(해외가맹점·국내 특급호텔·여행·항공사·골프·골프연습장·면세점) 추가 혜택",
+            "영역별 한도 초과 시 1,000원당 1MR",
+            "전월 이용 금액 50만원 이상 시"
+          ],
+          "source": {
+            "page": null
+          },
+          "label": "골프·골프연습장 추가 적립",
+          "place": "골프·골프연습장",
+          "value": "1,000원당 3MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "limits": "영역별 월 4,500MR 한도"
+        },
+        {
+          "group": "멤버십 리워즈",
+          "tiers": [],
+          "cap": null,
+          "capScope": "월",
+          "annualCap": null,
+          "perPaymentCap": null,
+          "perPaymentSpendCap": null,
+          "minPayment": null,
+          "spendCounted": null,
+          "conditions": [
+            "5개 영역(해외가맹점·국내 특급호텔·여행·항공사·골프·골프연습장·면세점) 추가 혜택",
+            "영역별 한도 초과 시 1,000원당 1MR",
+            "전월 이용 금액 50만원 이상 시"
+          ],
+          "source": {
+            "page": null
+          },
+          "label": "면세점 추가 적립",
+          "place": "면세점",
+          "value": "1,000원당 3MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "limits": "영역별 월 4,500MR 한도"
+        },
+        {
+          "group": "우대 서비스",
+          "tiers": [],
+          "cap": null,
+          "capScope": "건",
+          "annualCap": null,
+          "perPaymentCap": null,
+          "perPaymentSpendCap": null,
+          "minPayment": null,
+          "spendCounted": null,
+          "conditions": [
+            "플라스틱 플레이트 미제공",
+            "재발급·가족 회원 메탈 플레이트 발급수수료 10만원 별도"
+          ],
+          "source": {
+            "page": null
+          },
+          "label": "메탈 플레이트",
+          "place": "본인 회원 카드 플레이트",
+          "value": "무료",
+          "valueType": "제공",
+          "minimumSpend": null,
+          "limits": null
+        },
+        {
+          "group": "Amex 특화",
+          "label": "호텔 컬렉션",
+          "place": "The Hotel Collection(2박 이상 예약)",
+          "value": "크레딧 $100",
+          "valueType": "제공",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "limits": "객실 업그레이드(잔여 객실 시)+호텔 크레딧 US$100",
+          "conditions": [
+            "전월 이용금액 50만원 이상 시"
+          ]
+        },
+        {
+          "group": "Amex 특화",
+          "label": "프리미엄 서비스",
+          "place": "호텔 레스토랑·패밀리 레스토랑·호텔 델리 할인, 공항·호텔 발레파킹, 공항 라운지·리무진·공항철도",
+          "value": "제공",
+          "valueType": "제공",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "limits": "전월 이용금액 50만원 이상 시"
+        }
+      ]
+    },
+    {
+      "cardId": "hyundai-amgre2",
+      "queueKey": "hyundai-amgre2",
+      "name": "American Express® Green Card Edition2",
+      "cardType": "credit",
+      "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=AMGRE2",
+      "termsUrl": "https://www.hyundaicard.com/cpu/ug/CPUUG2001_0405.hc?cDS=00&c=03184",
+      "brands": [
+        "American Express"
+      ],
+      "annualFee": [
+        {
+          "brand": "American Express",
+          "amount": 150000
+        }
+      ],
+      "variantGroup": "American Express® Green Card Edition2",
+      "docDate": "2026-10-26",
+      "minimumSpend": 500000,
+      "spendBasis": "전월 1일~말일 본인+가족 카드 일시불·할부 이용 금액(할부·리볼빙은 최초 승인일 기준)",
+      "grace": null,
+      "spendInclusions": [
+        "대중교통 등 사후 승인 가맹점: 매출전표 접수일 기준 해당월 포함"
+      ],
+      "spendExclusions": [
+        "장기카드대출(카드론)",
+        "단기카드대출(현금서비스)",
+        "연회비",
+        "제수수료",
+        "이자",
+        "공과금(국세·관세·지방세·상하수도요금·벌과금·과태료 등)",
+        "상품권 등 현금성 유가증권·선불카드 충전"
+      ],
+      "benefitInclusions": [],
+      "benefitExclusions": [
+        "장기카드대출(카드론)",
+        "단기카드대출(현금서비스)",
+        "연회비",
+        "제수수료",
+        "이자",
+        "공과금(국세·관세·지방세·상하수도요금·벌과금·과태료 등)",
+        "전기요금",
+        "도시가스요금",
+        "아파트관리비",
+        "사립유치원 교육비",
+        "초·중·고교 학교납입금",
+        "대학·대학원 등록금",
+        "자동납부서비스 이용수수료",
+        "상품권 등 현금성 유가증권·선불카드 충전",
+        "건강보험·국민연금·고용보험·산재보험·장애인고용부담금",
+        "고속도로 통행요금",
+        "후불하이패스 카드 이용금액",
+        "고속버스(차내 단말기·고속버스 앱 결제 포함)",
+        "당사의 모든 할인 서비스 이용금액",
+        "무이자할부 이용금액"
+      ],
+      "vouchers": [
+        {
+          "name": "연간 보너스 바우처",
+          "value": "12만원 상당",
+          "minimumSpend": 12000000,
+          "spendPeriod": "전년도(카드 발급 확정월 포함 12개월) 이용 금액, 산정 시작월부터 13개월 차 제공",
+          "spendInclusions": [],
+          "spendExclusions": [
+            "장기카드대출(카드론)",
+            "단기카드대출(현금서비스)",
+            "연회비",
+            "제수수료",
+            "이자",
+            "공과금",
+            "상품권 등 현금성 유가증권·선불카드 충전"
+          ],
+          "conditions": [
+            "발급 첫해: 누적 이용 금액 100만원 이상 시 실적 달성일 2영업일 후 제공",
+            "연 1회",
+            "연간 이용 금액은 본인+가족 카드 일시불·할부"
+          ],
+          "source": {
+            "page": null
+          }
+        }
+      ],
+      "sources": [
+        {
+          "fileId": "10N4Zmtyf9oaxBubwNkYqTjtQdEAnGk0r",
+          "file": "American_Expresssupsup_Green_Card_Edition2__1023d39688f4.pdf",
+          "page": null,
+          "docDate": null
+        }
+      ],
+      "unverified": [
+        "기존 정리본은 바우처 구성(호텔·면세점·여행사권, 한섬)이 다른 판 — 차용 docDate가 이 판과 다를 수 있음",
+        "MR 한도는 포인트 단위(1MR=10원은 연회비 환불 기준 문구)라 cap(원)은 비움",
+        "docDate: 안내장에 심의필·표지 날짜가 없어 Drive 파일 날짜(2026-12-08)를 씀"
+      ],
+      "benefits": [
+        {
+          "group": "멤버십 리워즈",
+          "tiers": [],
+          "cap": null,
+          "capScope": "월",
+          "annualCap": null,
+          "perPaymentCap": null,
+          "perPaymentSpendCap": null,
+          "minPayment": null,
+          "spendCounted": null,
+          "conditions": [
+            "전월 이용 금액 50만원 이상 시",
+            "가족 카드 적립분은 본인 회원에 통합"
+          ],
+          "source": {
+            "page": null
+          },
+          "label": "국내외 기본 적립",
+          "place": "국내외 가맹점",
+          "value": "1,000원당 1MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "limits": "적립 한도 제한 없음"
+        },
+        {
+          "group": "멤버십 리워즈",
+          "tiers": [],
+          "cap": null,
+          "capScope": "월",
+          "annualCap": null,
+          "perPaymentCap": null,
+          "perPaymentSpendCap": null,
+          "minPayment": null,
+          "spendCounted": null,
+          "conditions": [
+            "5개 영역(해외가맹점·국내 특급호텔·여행·항공사·골프·골프연습장·면세점) 추가 혜택",
+            "영역별 한도 초과 시 1,000원당 1MR",
+            "전월 이용 금액 50만원 이상 시"
+          ],
+          "source": {
+            "page": null
+          },
+          "label": "해외 가맹점 추가 적립",
+          "place": "해외가맹점",
+          "value": "1,000원당 2MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "limits": "영역별 월 2,000MR 한도"
+        },
+        {
+          "group": "멤버십 리워즈",
+          "tiers": [],
+          "cap": null,
+          "capScope": "월",
+          "annualCap": null,
+          "perPaymentCap": null,
+          "perPaymentSpendCap": null,
+          "minPayment": null,
+          "spendCounted": null,
+          "conditions": [
+            "5개 영역(해외가맹점·국내 특급호텔·여행·항공사·골프·골프연습장·면세점) 추가 혜택",
+            "영역별 한도 초과 시 1,000원당 1MR",
+            "전월 이용 금액 50만원 이상 시"
+          ],
+          "source": {
+            "page": null
+          },
+          "label": "국내 특급호텔 추가 적립",
+          "place": "국내 특급호텔",
+          "value": "1,000원당 2MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "limits": "영역별 월 2,000MR 한도"
+        },
+        {
+          "group": "멤버십 리워즈",
+          "tiers": [],
+          "cap": null,
+          "capScope": "월",
+          "annualCap": null,
+          "perPaymentCap": null,
+          "perPaymentSpendCap": null,
+          "minPayment": null,
+          "spendCounted": null,
+          "conditions": [
+            "5개 영역(해외가맹점·국내 특급호텔·여행·항공사·골프·골프연습장·면세점) 추가 혜택",
+            "영역별 한도 초과 시 1,000원당 1MR",
+            "전월 이용 금액 50만원 이상 시"
+          ],
+          "source": {
+            "page": null
+          },
+          "label": "여행·항공사 추가 적립",
+          "place": "여행·항공사",
+          "value": "1,000원당 2MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "limits": "영역별 월 2,000MR 한도"
+        },
+        {
+          "group": "멤버십 리워즈",
+          "tiers": [],
+          "cap": null,
+          "capScope": "월",
+          "annualCap": null,
+          "perPaymentCap": null,
+          "perPaymentSpendCap": null,
+          "minPayment": null,
+          "spendCounted": null,
+          "conditions": [
+            "5개 영역(해외가맹점·국내 특급호텔·여행·항공사·골프·골프연습장·면세점) 추가 혜택",
+            "영역별 한도 초과 시 1,000원당 1MR",
+            "전월 이용 금액 50만원 이상 시"
+          ],
+          "source": {
+            "page": null
+          },
+          "label": "골프·골프연습장 추가 적립",
+          "place": "골프·골프연습장",
+          "value": "1,000원당 2MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "limits": "영역별 월 2,000MR 한도"
+        },
+        {
+          "group": "멤버십 리워즈",
+          "tiers": [],
+          "cap": null,
+          "capScope": "월",
+          "annualCap": null,
+          "perPaymentCap": null,
+          "perPaymentSpendCap": null,
+          "minPayment": null,
+          "spendCounted": null,
+          "conditions": [
+            "5개 영역(해외가맹점·국내 특급호텔·여행·항공사·골프·골프연습장·면세점) 추가 혜택",
+            "영역별 한도 초과 시 1,000원당 1MR",
+            "전월 이용 금액 50만원 이상 시"
+          ],
+          "source": {
+            "page": null
+          },
+          "label": "면세점 추가 적립",
+          "place": "면세점",
+          "value": "1,000원당 2MR",
+          "valueType": "적립",
+          "minimumSpend": 500000,
+          "limits": "영역별 월 2,000MR 한도"
+        },
+        {
+          "group": "Amex 특화",
+          "label": "프리미엄 서비스",
+          "place": "호텔 레스토랑·패밀리 레스토랑·호텔 델리 할인, 공항·호텔 발레파킹, 공항 라운지·리무진·공항철도",
+          "value": "제공",
+          "valueType": "제공",
+          "minimumSpend": 500000,
+          "cap": null,
+          "capScope": null,
+          "limits": "전월 이용금액 50만원 이상 시"
+        }
+      ]
+    }
+  ]
+}

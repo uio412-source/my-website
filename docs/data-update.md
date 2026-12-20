@@ -1181,6 +1181,18 @@ node scripts/label-audit.mjs --card samsung-aap1452 --all    # 카드 하나 · 
 - **혜택별 전월실적이 정리본에 있는데 모델이 `무실적(0)`이면 A13입니다.** 정리본 값으로 요율 `minimumSpend`(또는 배분 계획의 구간)를 맞춥니다. `terms-plans.json.gz`에 자동 변환 패치가 있는 카드는 그 패치의 `rewardRates[].minimumSpend`를 고치고 `note`에 근거를 남깁니다(2026-12-13: 부산 2·우체국 1·전북 2·NH 1·하나 1).
 - **요율 `minimumSpend`를 올리면 최고 피킹률이 오르는 카드가 있습니다.** 한도가 실적 하한보다 먼저 차는 구조(예: 우체국 개이득 OTT 30%·월 1만원·전월 10만원)는 실적 하한을 채운 10만원 기준으로 계산되어 3.33% → 6.92%처럼 올라갑니다. A3(5% 초과)에 새로 잡히면 한도와 실적을 함께 확인하고, 근거가 원문에 있으면 그대로 둡니다.
 
+### 2026-12-21 (17일차) 확인한 원문 경로·규칙
+
+- **현대카드 제휴서비스 상세표는 `#popAffiService` 팝업 안에 있습니다.** 페이지 요약에는 「리터당 15~95원」 같은 범위만 있고 **전월 이용금액 구간별 리터당 할인액·추가 할인 월간 통합한도(4/12/20/28만원) 표**는 「제휴서비스 바로가기」 팝업(`document.getElementById('popAffiService').innerText`, 또는 `tr` 셀 — rowspan 주의)에 있습니다. 페이지 맨 아래 「준법감시심의필 / 여신금융협회 심의필」 줄이 docDate 근거입니다(2026-12-21: `hyundai-mlsb` 2026-11-25, `hyundai-lsbsoilx` 2026-06-10, `hyundai-lsbskenx` 2026-06-11, `hyundai-amgle2`·`amgre2` 2026-10-26). Amex Edition2는 MR 적립 표 밖에 The Hotel Collection(2박↑ 크레딧 US$100)·프리미엄 서비스(전월 50만↑)가 따로 있습니다.
+- **신협(`cu.co.kr`) `selectCard.do?cardSn=<번호>&mi=100253`은 브라우저에서 전부 렌더됩니다.** 주요서비스 표·전월실적 구간별 캐시백 한도·심의필이 한 번에 나옵니다. 다만 **「상품설명서 다운로드」 링크의 fileKey가 바뀝니다**(12-21: cu-5 82883→83005, cu-6 82882→83004; 옛 fileKey는 404 HTML). 현재 페이지 HTML에서 `fileDownload.do?fileKey=`를 찾아 받고 이미지 PDF는 PyMuPDF 110dpi PNG로 렌더합니다. **신용카드 목록(`selectCardList.do?searchCardTyCode=credit`)의 카드 링크는 `javascript:;`** 라 상세 URL을 못 얻습니다(`cu-credit-2` 보류).
+- **구간표의 첫 칸을 한 칸 밀어 적지 마세요.** `cu-5` 정리본은 「30만 미만 0원」을 `{spend:300000, cap:0}`으로 적어 30~50만 구간 한도가 0원으로 남아 있었습니다 — 표대로 `{spend:300000, cap:5000} … {spend:3000000, cap:30000}`입니다. 그리고 cu-5의 특화서비스(주유·의료·이·미용)는 원문 「전월 실적에 관계없이」라 `minimumSpend` 0입니다.
+- **토스뱅크 상품 페이지는 정적 HTML + `<script id="__NEXT_DATA__">`** 입니다. 상단 subtitle이 최신 준법감시인 심의필(`2026-3834`, 2026.12.14~), 상세(연회비·K-패스·해외 이용·기타 유의사항)는 `__NEXT_DATA__`의 `plain_text` 블록에 있습니다. 모임카드 혜택 유의사항(온라인 결제·상품권·이마트 에브리데이·해외 결제·입점 임대매장 제외)도 이 데이터에 있습니다.
+- **케이뱅크 알파카드**는 정적 HTML 본문 요약 + JSON-LD `additionalProperty`의 `혜택 - 별모아캐시백`(3천원 이상 결제 시, 3천원 이상 3번 결제 → 별 1개 → 쿠폰, 매월 최대 1만원). docDate는 본문 하단 `준법감시인 심의필 2026-2840 (2026.12.14)`.
+- **수협은행 상세는 프레임셋(`window.frames[1]`)** 이라 목록(`FPD00040` 신용 / `FPD00041` 체크)에서 **카드 링크를 클릭해야** 상세가 렌더됩니다. 상세 하단 「여신금융협회 심의필 제2026-C1h-08576호(2026.06.10기준)」로 docDate를 확인합니다.
+- **우체국 금융상품몰(`mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=<코드>`)은 탭을 눌러야** 상품안내·공통서비스(그린 멤버스)·월캐시백한도·유의사항 각각의 본문이 DOM에 붙습니다. 월 캐시백 한도는 일반 5천/1만/2만 + 우체국서비스 1만2천(전월 30·50·100만).
+- **우리카드**는 브라우저 `[role=tabpanel]`의 **`textContent`**(innerText는 접힌 혜택이 빠짐)를 이어 붙여 읽습니다(12-21 5장). 그랑블루 체크카드는 기프트 바우처 1줄만 있어 **모아포인트 적립(0.3~1.0%)과 프리미엄 서비스 8종이 통째로 빠진** 카드였습니다.
+- **광주은행 카카오페이 체크카드(`kj-CDR20171202013`)는 월간 통합 할인한도(20만 5천/50만 1만/100만 2만)와 통합 월 2회**를 원문 표에서 확인해 「구간표 재확인 중」을 해소했습니다.
+
 ### 2026-12-20 (16일차) 확인한 원문 경로·규칙
 
 - **삼성카드 상세는 `window.__NUXT__` 페이로드를 Node로 실행해 풀면 됩니다.** 상세 HTML(`https://www.samsungcard.com/home/card/cardinfo/PGHPPCCCardCardinfoDetails001?code=<코드>`)의 `<script>window.__NUXT__=(function(...){...}(...));</script>`에서 식을 뽑아 Node(`/workspace/.tools/node-v22.24.0-linux-x64/bin/node`)로 `window.__NUXT__=f()`를 계산하면 `fetch['data-v-…:0'].tabBubbleItems[].propsItem.html`에 카드서비스 표·연회비가 들어 있습니다. 자세한 표는 `wcms/detail/htmlList`·`notice`에 있고, **카드 자체 심의필 날짜는 `notice`의 심의번호 줄**, `mpoNum 2026-C1h-16224`는 전 카드 공통 공시 심의필이라 docDate로 쓰지 않습니다. 11장 한 번에 확보.

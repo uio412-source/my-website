@@ -1,0 +1,606 @@
+{
+  "type": "card-terms",
+  "issuer": "수협은행",
+  "collectedAt": "2026-12-21",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "suhyup-236",
+      "queueKey": "suhyup-236",
+      "name": "S1카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://m.suhyup-bank.com/ib20/mnu/WBK00333",
+      "termsUrl": null,
+      "docDate": "2026-06-10",
+      "annualFee": [
+        {
+          "brand": "UnionPay",
+          "amount": 10000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 12000
+        }
+      ],
+      "brands": [
+        "UnionPay",
+        "Mastercard"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 승인실적(가족카드 합산)",
+      "grace": "신규 발급일~익월 말일 실적 미달에도 한도 3천원",
+      "spendExclusions": [
+        "제세공과금",
+        "교통카드 이용액",
+        "상품권 구매",
+        "할인 원매출금액"
+      ],
+      "benefitExclusions": [
+        "상품권 구매",
+        "입점 식당 등 업종이 다른 가맹점"
+      ],
+      "benefits": [
+        {
+          "label": "마트",
+          "place": "마트·슈퍼·편의점 업종(오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "외식",
+          "place": "음식점·패스트푸드·커피전문점·주점(유흥·단란 제외)·제과점(오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "쇼핑",
+          "place": "백화점·면세점·홈쇼핑·온라인쇼핑(온·오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "여가",
+          "place": "골프장·골프연습장·스포츠센터·놀이공원·영화관·여행사·숙박·항공사·철도·여객선·해외가맹점(온·오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "교육",
+          "place": "학원(온라인 강의 제외)(오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "의료",
+          "place": "병원(동물병원 제외)·의원·한의원·약국·산후조리원(오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "주유",
+          "place": "주유소·가스충전소(오프라인)",
+          "value": "리터당 60원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원",
+            "SK주유소 휘발유 고시가 기준"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "suhyup-786",
+      "queueKey": "suhyup-786",
+      "name": "휴먼라이프 S1 수협카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://m.suhyup-bank.com/ib20/mnu/WBK00312",
+      "termsUrl": null,
+      "docDate": "2026-06-10",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 10000
+        },
+        {
+          "brand": "Mastercard",
+          "amount": 12000
+        }
+      ],
+      "brands": [
+        "국내전용",
+        "Mastercard"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "전월 1일~말일 국내 가맹점 승인실적(가족카드 합산)",
+      "grace": "신규 발급일~익월 말일 실적 미달에도 한도 3천원",
+      "spendExclusions": [
+        "제세공과금",
+        "교통카드 이용액",
+        "상품권 구매",
+        "할인 원매출금액"
+      ],
+      "benefitExclusions": [
+        "상품권 구매",
+        "입점 식당 등 업종이 다른 가맹점"
+      ],
+      "benefits": [
+        {
+          "label": "마트",
+          "place": "마트·슈퍼·편의점 업종(오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "외식",
+          "place": "음식점·패스트푸드·커피전문점·주점(유흥·단란 제외)·제과점(오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "쇼핑",
+          "place": "백화점·면세점·홈쇼핑·온라인쇼핑(온·오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "여가",
+          "place": "골프장·골프연습장·스포츠센터·놀이공원·영화관·여행사·숙박·항공사·철도·여객선·해외가맹점(온·오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "교육",
+          "place": "학원(온라인 강의 제외)(오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "의료",
+          "place": "병원(동물병원 제외)·의원·한의원·약국·산후조리원(오프라인)",
+          "value": "7%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원"
+          ]
+        },
+        {
+          "label": "주유",
+          "place": "주유소·가스충전소(오프라인)",
+          "value": "리터당 60원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "tiers": [
+            {
+              "spend": 300000,
+              "cap": 3000
+            },
+            {
+              "spend": 500000,
+              "cap": 5000
+            },
+            {
+              "spend": 1000000,
+              "cap": 10000
+            },
+            {
+              "spend": 1500000,
+              "cap": 15000
+            },
+            {
+              "spend": 2000000,
+              "cap": 20000
+            }
+          ],
+          "cap": null,
+          "capScope": null,
+          "shared": "선택 업종 한도",
+          "limits": null,
+          "conditions": [
+            "7개 업종 중 1개 선택(연 2회 변경)",
+            "Step-up: 5개월 연속 30만원↑ 시 한도 1만~3만원",
+            "SK주유소 휘발유 고시가 기준"
+          ]
+        }
+      ]
+    }
+  ]
+}

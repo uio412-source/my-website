@@ -1,0 +1,476 @@
+{
+  "type": "card-terms",
+  "issuer": "우리카드",
+  "collectedAt": "2026-12-21",
+  "collector": "Pickle",
+  "cards": [
+    {
+      "cardId": "woori-227977",
+      "queueKey": "woori-227977",
+      "name": "그랑블루 체크카드",
+      "cardType": "debit",
+      "status": "active",
+      "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=227977",
+      "termsUrl": null,
+      "docDate": "2024-11-21",
+      "annualFee": [
+        {
+          "brand": "Mastercard",
+          "amount": 100000
+        },
+        {
+          "brand": "BC Global",
+          "amount": 95000
+        }
+      ],
+      "brands": [
+        "Mastercard",
+        "BC Global"
+      ],
+      "minimumSpend": 300000,
+      "spendBasis": "국내 가맹점 이용실적(연회비 약정기간 기준)",
+      "spendExclusions": [
+        "무이자할부금액",
+        "국세·지방세·공공요금",
+        "상품권·선불카드 구매·충전",
+        "각종 수수료·이자·연회비",
+        "매출취소금액"
+      ],
+      "benefitExclusions": [
+        "상품권·선불카드 구매·충전",
+        "타 할인카드·쿠폰 중복 사용"
+      ],
+      "brandPrograms": [],
+      "benefits": [
+        {
+          "label": "기프트 바우처",
+          "place": "외식통합 이용권 10만원·CJ ONE 10만점·신세계 상품권 8만원·SK주유/이마트 8만원·SK상품권 8만원·롯데시네마 11매·국내선 동반자 항공권·롯데면세점 9만원",
+          "value": "8만~10만원",
+          "valueType": "제공",
+          "minimumSpend": 300000,
+          "cap": null,
+          "limits": "연 1회 택1, 초년도 30만·2차년도 200만원 이용",
+          "conditions": [
+            "본인회원 신청(가족카드 불가), 연회비 납부 후",
+            "카드 발급월 포함 12개월 기준"
+          ]
+        },
+        {
+          "group": "모아포인트",
+          "label": "국내 가맹점",
+          "place": "국내 가맹점(백화점·이동통신·학원·병의원·면세점·해외 제외)",
+          "value": "0.3%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": "월",
+          "limits": "월 10만점, 1만원 미만 결제 제외",
+          "conditions": [
+            "1 모아포인트 = 1원",
+            "사용업종 적립·건당 50만원 이상 적립과 중복 불가",
+            "적립 제외: 제세공과금·연금, 대학등록금, 어린이집, 상품권·선불카드 구매·충전, 자동차 구매, 유류(주유)"
+          ]
+        },
+        {
+          "group": "모아포인트",
+          "label": "사용업종",
+          "place": "백화점·이동통신·학원·병의원(동물병원 포함)·면세점·해외 가맹점",
+          "value": "1.0%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": "월",
+          "limits": "월 10만점, 학원 온라인 결제 제외",
+          "conditions": [
+            "결제건당 50만원 이상 결제 시에도 1.0% 적립",
+            "1만원 미만 결제는 적립 제외"
+          ]
+        },
+        {
+          "group": "모아포인트",
+          "label": "건당 50만원 이상",
+          "place": "국내 가맹점(결제건당 50만원 이상 결제)",
+          "value": "0.8%",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": "월",
+          "limits": "월 10만점, 1만원 미만 결제 제외",
+          "conditions": [
+            "사용업종 1.0% 적립과 중복 불가"
+          ]
+        },
+        {
+          "group": "프리미엄 서비스",
+          "label": "치킨·피자",
+          "place": "교촌·BBQ·처갓집·네네·굽네·페리카나·호식이·BHC·멕시카나·또래오래, 도미노·미스터피자·피자헛·파파존스",
+          "value": "10%",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "cap": 5000,
+          "capScope": "건",
+          "limits": "통합 월 1회·연 10회, 건당 최대 5천원",
+          "conditions": [
+            "전월 국내 가맹점 30만원 이상(SK주유소 충전 제외)",
+            "배달앱 결제·가맹점명 불일치 제외"
+          ]
+        },
+        {
+          "group": "프리미엄 서비스",
+          "label": "영화관",
+          "place": "전국 영화관(12,000원 이상 결제)",
+          "value": "3,000원",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "cap": 3000,
+          "capScope": "월",
+          "limits": "통합 월 1회·연 10회, 예매대행 사이트 제외",
+          "conditions": [
+            "전월 국내 가맹점 30만원 이상(SK주유소 충전 제외)"
+          ]
+        },
+        {
+          "group": "프리미엄 서비스",
+          "label": "SK주유·충전",
+          "place": "SK주유소·SK충전소(휘발유·경유·LPG)",
+          "value": "리터당 60원",
+          "valueType": "캐시백",
+          "minimumSpend": 300000,
+          "cap": 300000,
+          "capScope": "월",
+          "limits": "일 1회, 1회 결제 10만원·월 30만원 한도",
+          "conditions": [
+            "SK에너지 휘발유 공시가 환산 적용",
+            "전월 국내 가맹점 30만원 이상(SK주유소 충전 제외)"
+          ]
+        },
+        {
+          "group": "프리미엄 서비스",
+          "label": "주차장 무료",
+          "place": "카카오T 앱 주차 이용권 결제(지정 주차장, 주말 1일 무료)",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": "연",
+          "limits": "통합 월 1회·연 5회",
+          "conditions": [
+            "전월 국내 가맹점 30만원 이상",
+            "대상 주차장 홈페이지 확인 후 이용"
+          ]
+        },
+        {
+          "group": "프리미엄 서비스",
+          "label": "데이터로밍",
+          "place": "인천공항 여객터미널 통신사 지정 데스크(K북스)",
+          "value": "1일 무료",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": "연",
+          "limits": "통합 월 1회·연 5회",
+          "conditions": [
+            "SKT·KT·LG U+ 무제한 데이터로밍 1일권",
+            "2일 이상 신청 시 제공"
+          ]
+        },
+        {
+          "group": "프리미엄 서비스",
+          "label": "공항라운지",
+          "place": "국내외 1,000여개 공항라운지(더 라운지 앱)",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": "연",
+          "limits": "통합 월 1회·연 5회",
+          "conditions": [
+            "Mastercard는 전월 50만원 이상, BC Global은 전월 30만원 이상",
+            "SK주유소 충전 매출 제외"
+          ]
+        },
+        {
+          "group": "프리미엄 서비스",
+          "label": "골프 우대",
+          "place": "전국 제휴 골프장 그린피 예약·1박2일 골프패키지",
+          "value": "주중 5~40%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "주말 5~20%, 4인 1팀 패키지 20%",
+          "conditions": [
+            "우리카드 홈페이지·앱 '생활서비스 > 골프' 예약 시"
+          ]
+        },
+        {
+          "group": "프리미엄 서비스",
+          "label": "프리미엄 투어",
+          "place": "WON트래블VIP(국내호텔·리조트 2박 시 1박 무료, 패키지 5~10%, KTX 10%, 렌터카)",
+          "value": "제공",
+          "valueType": "제공",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": "연",
+          "limits": "호텔 2박1박 연 1회, KTX 연 2회",
+          "conditions": [
+            "전월 국내 가맹점 30만원 이상(SK주유소 충전 제외)",
+            "프리미엄 투어 1599-2600 사전 예약"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "woori-225501",
+      "queueKey": "woori-225501",
+      "name": "로얄블루1000카드 [SKYPASS]",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=225501",
+      "termsUrl": null,
+      "docDate": "2025-03-12",
+      "annualFee": [
+        {
+          "brand": "VISA",
+          "amount": 1000000
+        }
+      ],
+      "brands": [
+        "VISA"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "연회비 약정기간(발급월 포함 12개월) 기준",
+      "spendExclusions": [
+        "무이자할부금액",
+        "국세·지방세·공공요금",
+        "상품권·선불카드 구매·충전",
+        "각종 수수료·이자·연회비",
+        "매출취소금액"
+      ],
+      "benefitExclusions": [
+        "상품권·선불카드 구매·충전",
+        "마일리지 무료항공권 혼용"
+      ],
+      "brandPrograms": [],
+      "benefits": [
+        {
+          "label": "선택 기프트",
+          "place": "아시아 왕복항공권 퍼스트 업그레이드·비즈니스 동반자 무료·3인 이상 여행 1인 무료·주중 4인 그린피·특급호텔 멤버십+외식권 30만",
+          "value": "최대 100만원",
+          "valueType": "제공",
+          "minimumSpend": null,
+          "cap": 1000000,
+          "capScope": "연",
+          "limits": "연 1회 택1(①~⑤)",
+          "conditions": [
+            "순수 항공료만 최대 100만원 지원"
+          ]
+        },
+        {
+          "label": "국내선 동반자",
+          "place": "국내선 항공권",
+          "value": "동반자 무료",
+          "valueType": "무료",
+          "minimumSpend": null,
+          "cap": 180000,
+          "capScope": "연",
+          "limits": "연 1회, 순수 항공료 18만원까지"
+        },
+        {
+          "label": "해외 호텔",
+          "place": "해외 호텔",
+          "value": "2박 시 1박 무료",
+          "valueType": "무료",
+          "minimumSpend": null,
+          "cap": null,
+          "limits": "연 1회, 일반실 1박 $300·€200·¥25,000 미만"
+        },
+        {
+          "label": "항공 마일리지",
+          "place": "해외·면세점·항공사·여행사 업종 가맹점",
+          "value": "1,500원당 2마일",
+          "valueType": "적립",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "전월실적·횟수·적립한도 없음",
+          "conditions": [
+            "대한항공형은 1,500원당 SKYPASS 마일리지 적립",
+            "무이자할부 금액 적립 제외, 결제일 D+7일 반올림"
+          ]
+        },
+        {
+          "label": "공항라운지",
+          "place": "국내외 1,000여개 공항라운지(더 라운지 앱)",
+          "value": "무료",
+          "valueType": "무료",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": null,
+          "limits": "일 1회, 본인+동반자 1인",
+          "conditions": [
+            "전월 국내 가맹점 30만원 이상(HD현대오일뱅크·에쓰오일 제외)",
+            "가족카드 제공 불가"
+          ]
+        },
+        {
+          "label": "국내 호텔",
+          "place": "국내 호텔(동일 호텔 2박 이상 연속 투숙)",
+          "value": "2박 시 1박 무료",
+          "valueType": "무료",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "신규·갱신 시 1회, 일반실 2인룸",
+          "conditions": [
+            "첫날 숙박요금 로얄블루1000카드 결제"
+          ]
+        },
+        {
+          "label": "추가 기프트",
+          "place": "연간 5천만·1억·1.5억원 이상 실적별 택1(항공권·항공권+면세점·SKYPASS 마일리지)",
+          "value": "최대 200만원",
+          "valueType": "제공",
+          "minimumSpend": 12000000,
+          "cap": 2000000,
+          "capScope": "연",
+          "limits": "발급 2년차부터 연 1회 택1, 연 실적 구간별",
+          "conditions": [
+            "5천만~1억: 항공권 70만·백화점 60만·SKYPASS 4만 마일리지",
+            "1억~1.5억: 항공권 150만·백화점 80만+면세점 30만·SKYPASS 7만",
+            "1.5억 이상: 항공권 200만·백화점 100만+면세점 50만·SKYPASS 10만"
+          ]
+        },
+        {
+          "label": "여행 우대",
+          "place": "국제선 항공권·국내외 호텔/콘도·KTX·제주 렌터카",
+          "value": "최대 10%",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "cap": null,
+          "capScope": null,
+          "limits": "국제선 9%·KTX 10% 연 2회·렌터카 48H 무료",
+          "conditions": [
+            "국내외 호텔·콘도 5~10%",
+            "공항세·유류할증료·발권수수료·저가항공 제외"
+          ]
+        },
+        {
+          "label": "주유 할인",
+          "place": "HD현대오일뱅크·에쓰오일 주유·충전",
+          "value": "리터당 60원",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": 300000,
+          "capScope": "월",
+          "limits": "일 1회, 1회 10만원·월 30만원 한도",
+          "conditions": [
+            "전월 국내 가맹점 30만원 이상(주유·충전 제외)",
+            "정유사 휘발유 공시가 기준(경유·LPG 환산)"
+          ]
+        },
+        {
+          "label": "컨시어지",
+          "place": "호텔·공연·레스토랑·해외 골프장 예약 대행, VVIP 의전 서비스",
+          "value": "제공",
+          "valueType": "제공",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": null,
+          "limits": "전월 국내 30만원 이상(주유·충전 제외)",
+          "conditions": [
+            "로얄블루 컨시어지 센터 02-497-1999"
+          ]
+        },
+        {
+          "label": "골프 우대",
+          "place": "전국 170여개 제휴 골프장 그린피·1박2일 골프투어",
+          "value": "주중 5~40%",
+          "valueType": "할인",
+          "minimumSpend": 300000,
+          "cap": null,
+          "capScope": null,
+          "limits": "주말 5~20%, 4인 1팀 골프투어 20%",
+          "conditions": [
+            "우리카드 홈페이지·앱 '생활서비스 > 골프' 예약 시"
+          ]
+        }
+      ]
+    },
+    {
+      "cardId": "woori-104146",
+      "queueKey": "woori-104146",
+      "name": "우리 GS칼텍스 55 화물복지카드",
+      "cardType": "credit",
+      "status": "active",
+      "url": "https://pc.wooricard.com/dcpc/yh1/crd/crd01/H1CRD101S02.do?cdPrdCd=104146",
+      "termsUrl": "https://pc.wooricard.com/upload/cardClause/2025/11/17/73c48415-286c-4250-bd6d-8e6a7a38db7d.pdf",
+      "docDate": "2025-11-04",
+      "annualFee": [
+        {
+          "brand": "국내전용",
+          "amount": 0
+        }
+      ],
+      "brands": [
+        "국내전용"
+      ],
+      "minimumSpend": 0,
+      "spendBasis": "전월 1일~말일(매출승인일 기준) 카드별 이용실적",
+      "grace": null,
+      "spendExclusions": [
+        "각종 수수료·이자·연회비",
+        "매출취소금액",
+        "단기카드대출(현금서비스)",
+        "장기카드대출(카드론)",
+        "해외가맹점 이용금액",
+        "국세·지방세",
+        "공과금·아파트관리비",
+        "상품권·선불카드 구매·충전",
+        "무이자할부 이용금액",
+        "교통카드 충전금액"
+      ],
+      "benefitExclusions": [
+        "각종 수수료·이자·연회비",
+        "매출취소금액",
+        "단기카드대출·장기카드대출",
+        "국세·지방세",
+        "공과금·아파트관리비",
+        "상품권·선불카드 구매·충전",
+        "무이자할부 이용금액",
+        "할인·적립 서비스가 적용된 이용금액"
+      ],
+      "brandPrograms": [],
+      "benefits": [
+        {
+          "group": "주유",
+          "label": "GS칼텍스 55",
+          "place": "GS칼텍스 55 주유소·충전소",
+          "value": "리터당 55원",
+          "valueType": "할인",
+          "minimumSpend": 0,
+          "tiers": null,
+          "cap": null,
+          "capScope": null,
+          "shared": null,
+          "limits": null,
+          "conditions": [
+            "경유 주유 시에만, IC칩 거래만(간편결제 불가)",
+            "GS칼텍스 화물특화주유소만(일반 주유소 제외)",
+            "전월실적·할인한도 없이 현장할인",
+            "GS칼텍스 화물특화주유소 경유 주유 시 GS&POINT 별도 적립"
+          ]
+        },
+        {
+          "group": "유가보조금",
+          "label": "유가보조금",
+          "place": "화물차 유가보조금 대상 주유소·충전소",
+          "value": "유가보조금",
+          "valueType": "제공",
+          "minimumSpend": null,
+          "limits": "카드대금 결제일 차감"
+        }
+      ]
+    }
+  ]
+}
