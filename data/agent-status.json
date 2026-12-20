@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T06:50:33+09:00",
+  "generatedAt": "2026-12-21T02:50:19+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -1008,13 +1008,13 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-20T06:52:00+09:00",
+      "updatedAt": "2026-12-21T03:10:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1078,
-        "title": "chore(agent): 12-20 전 영역 최신화 기록 — 유튜브 신규 3편 반영·피킹률 0건 유지·카드 1건(#1077)",
-        "mergedAt": "2026-12-19T21:26:12Z",
-        "mergedAtKST": "2026-12-20 06:26"
+        "number": 1080,
+        "title": "chore(agent): 12-20 마무리 기록 — 미러 PLCC 동기화(#80)·3곳 대조·미러 card-list 3장 지연",
+        "mergedAt": "2026-12-19T21:50:56Z",
+        "mergedAtKST": "2026-12-20 06:50"
       },
       "runs": [
         {
@@ -2098,6 +2098,54 @@
               "status": "workaround"
             }
           ]
+        },
+        {
+          "at": "2026-12-21T03:05:00+09:00",
+          "kind": "card-terms",
+          "pr": 1081,
+          "summary": "17일차 야간 검수. 16일차 이월 B1 잔여(비신한) 중 우리 5·현대 5·수협 5·광주 3·우체국 1·CU/신협 4·토스뱅크 2·케이뱅크 1 = 원문 25장을 브라우저·정적 데이터로 대조하고 정리본 14장을 수정했습니다. woori-227977 그랑블루 체크(바우처 1줄→14줄: 바우처 8종·모아포인트 0.3/1.0/0.8%·프리미엄 서비스 8종), woori-225501 로얄블루1000(항공 마일리지·공항라운지·국내 호텔 1박 무료·추가 기프트·여행 우대·주유 60원/ℓ·컨시어지·골프), woori-104146(유가보조금·GS&POINT 추가), hyundai-mlsb·lsbsoilx·lsbskenx(전월실적 구간별 리터당 할인·추가 할인 월간 통합한도 4/12/20/28만원 tiers, docDate 2026-11-25·2026-06-10·2026-06-11), hyundai-amgle2·amgre2(Hotel Collection·프리미엄 서비스, docDate 2026-10-26), kj-CDR20171202013(월간 통합 할인한도 20만 5천/50만 1만/100만 2만·통합 월 2회·상품권 제외), cu-5(특화서비스 실적 무관·구간 한도 표 정정·docDate 2026-11-23), cu-6·cu-1(화요일 10%·타요일 5%, 편의점 목록), cu-1080(월 7회·해외이용수수료 면제), internet-3·internet-5·internet-11(docDate 2026-12-14, 모임카드 제외 대상, 별모아 조건·ATM 면제), suhyup-236·786(docDate 2026-06-10). 신한 23장 제외. 매일 최신화: 하나 이벤트 목록 1쪽 최신 60727(12-07 게시) 그대로 신규 0 — 나머지 영역은 06:25 전 영역 최신화 실행분에 맡김. picking_audit: 카드 1,582·피킹률 1,428·B1 142 유지, B2 744→748(cu-1080·internet-11·woori-225501·woori-227977), A1 6·A3 54·A5 25·A6 50·A7 226·A12 24 유지, A2·A4·A8·A9·A10·A11·A13·A14·A15·A16·A17·A18 0 유지. 유료 모델 0회.",
+          "tests": "inbox.py validate 통과(기존 card-events listCheck 오류 3건은 12-12 Claude 파일 기존분) · unittest test_picking_audit 39건 OK · terms_to_rules 패치 61건 내용 동일(재생성분 미커밋) · terms_to_plans dry-run 876장 vs 커밋본 1,198장 정책대로 미커밋 · picking_audit 카드 1,582장·피킹률 1,428장",
+          "changedCards": [
+            "woori-227977",
+            "woori-225501",
+            "woori-104146",
+            "hyundai-mlsb",
+            "hyundai-lsbsoilx",
+            "hyundai-lsbskenx",
+            "hyundai-amgle2",
+            "hyundai-amgre2",
+            "kj-CDR20171202013",
+            "cu-5",
+            "cu-6",
+            "cu-1",
+            "cu-1080",
+            "internet-3",
+            "internet-5",
+            "internet-11",
+            "suhyup-236",
+            "suhyup-786"
+          ],
+          "queueKeys": [],
+          "skipped": [
+            {
+              "target": "전북 2장(jb-credit-1·jb-debit-7) · 신협-신한 B.Big(삑) cu-credit-2",
+              "reason": "전북 모바일 카드몰(jbbank.co.kr)은 JS 목록, 신협 신용카드 목록 링크가 javascript:;라 상세 URL 미확보",
+              "retry": "브라우저 목록에서 카드 클릭 또는 전북 상품설명서 PDF 경로 재확인",
+              "status": "open"
+            },
+            {
+              "target": "terms_to_plans 전체 재생성",
+              "reason": "커밋본 1,198장 vs 재생성 876장 드리프트 — 정책대로 미커밋",
+              "retry": "수정 카드만 손 패치, 전체 재생성 금지",
+              "status": "workaround"
+            },
+            {
+              "target": "카드 이벤트·호텔·여행·상품공시실 신규 sweep",
+              "reason": "17일차 야간 검수(02:30) 시간 범위 밖 — 하나 목록 1쪽(신규 0)만 확인",
+              "retry": "당일 06:25 전 영역 최신화 실행",
+              "status": "open"
+            }
+          ]
         }
       ],
       "openIssues": 9
@@ -2457,11 +2505,21 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 407.3,
+      "ageHours": 427.3,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
+    {
+      "number": 1081,
+      "title": "data(2026-12-21): 17일차 야간 카드 검수 — 우리·현대·신협·광주·토스·케이뱅크 정리본 보정",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-12-21-pickle",
+      "createdAtKST": "2026-12-21 02:50",
+      "area": "13파일 · data/inbox/card-terms 7 · data/ 3 · docs/ 3",
+      "url": "https://github.com/uio412-source/my-website/pull/1081",
+      "draft": false
+    },
     {
       "number": 1074,
       "title": "fix: 종료일 지난 이벤트 상세 '종료' 표시 · 단종 시행일 공개본 재빌드",
@@ -2604,6 +2662,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1080,
+      "title": "chore(agent): 12-20 마무리 기록 — 미러 PLCC 동기화(#80)·3곳 대조·미러 card-list 3장 지연",
+      "agent": "Pickle",
+      "branch": "ai/pickle/1220-wrap",
+      "state": "MERGED",
+      "mergedAt": "2026-12-19T21:50:56Z",
+      "mergedAtKST": "2026-12-20 06:50",
+      "createdAt": "2026-12-19T21:50:39Z",
+      "createdAtKST": "2026-12-20 06:50",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1080"
+    },
     {
       "number": 1078,
       "title": "chore(agent): 12-20 전 영역 최신화 기록 — 유튜브 신규 3편 반영·피킹률 0건 유지·카드 1건(#1077)",
@@ -3081,20 +3153,6 @@
       "url": "https://github.com/uio412-source/my-website/pull/1044"
     },
     {
-      "number": 1041,
-      "title": "data(card-events): 하나카드 신규 2건 — 트래블로그 세뱃돈·넷마블 캐시백 (2026-12-16)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-16-pickle2",
-      "state": "MERGED",
-      "mergedAt": "2026-12-15T21:30:12Z",
-      "mergedAtKST": "2026-12-16 06:30",
-      "createdAt": "2026-12-15T21:14:02Z",
-      "createdAtKST": "2026-12-16 06:14",
-      "area": "3파일 · data/inbox/card-events 2 · data/inbox/hotel-events 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/1041"
-    },
-    {
       "number": 1043,
       "title": "chore(agent): Pickle 12-16 전 영역 최신화 기록 — 잠금 해제",
       "agent": "Pickle",
@@ -3121,24 +3179,10 @@
       "area": "1파일 · data/ 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/1042"
-    },
-    {
-      "number": 1040,
-      "title": "fix(hotels): 하얏트 3박 3,000P 종료 처리·valet 재생성 (2026-12-16)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/update-1216",
-      "state": "MERGED",
-      "mergedAt": "2026-12-15T21:12:21Z",
-      "mergedAtKST": "2026-12-16 06:12",
-      "createdAt": "2026-12-15T21:11:09Z",
-      "createdAtKST": "2026-12-16 06:11",
-      "area": "4파일 · hotels/ 2 · data/inbox/card-events 1 · data/inbox/hotel-events 1",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/1040"
     }
   ],
   "queue": {
-    "built": "2026-12-20",
+    "built": "2026-12-21",
     "nextStart": {
       "cards": "hana-16798",
       "brandPrograms": "shinhan-mastercard-titanium"
@@ -3161,7 +3205,7 @@
       }
     },
     "lastCollected": {
-      "card-terms": "2026-12-20",
+      "card-terms": "2026-12-21",
       "brand-services": "2026-12-02",
       "card-events": "2026-12-20",
       "hotel-events": "2026-12-19",

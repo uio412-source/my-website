@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-20 06:50 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-21 02:50 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-20 06:50 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1080](https://github.com/uio412-source/my-website/pull/1080) | Pickle | chore(agent): 12-20 마무리 기록 — 미러 PLCC 동기화(#80)·3곳 대조·미러 card… | 2026-12-20 06:50 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1078](https://github.com/uio412-source/my-website/pull/1078) | Pickle | chore(agent): 12-20 전 영역 최신화 기록 — 유튜브 신규 3편 반영·피킹률 0건 유지·카드… | 2026-12-20 06:26 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#1077](https://github.com/uio412-source/my-website/pull/1077) | Pickle | data(2026-12-20): KB국민카드 롯데인터넷면세점 최대 8만원 청구할인(8026) | 2026-12-20 06:25 | 1파일 · data/inbox/card-events 1 | 머지 |
 | [#1079](https://github.com/uio412-source/my-website/pull/1079) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-20 06:20 | 1파일 · data/ 1 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-20 06:50 KST · `python tools/data/agent_sync.py` · 기�
 | [#1056](https://github.com/uio412-source/my-website/pull/1056) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-17 09:50 | 1파일 · data/ 1 | 머지 |
 | [#1055](https://github.com/uio412-source/my-website/pull/1055) | Claude | data: 신한 The ACE Elite 카드 DB 추가 + 마감된 아코르 오퍼 2개 내림 | 2026-12-17 08:00 | 46파일 · paymorevent/ 38 · data/ 3 · data/inbox/h… | 머지 |
 | [#1054](https://github.com/uio412-source/my-website/pull/1054) | Pickle | chore(agent): Pickle 12-17 2차 보완·운영검증 기록 — 잠금 해제 | 2026-12-17 06:33 | 3파일 · data/ 2 · docs/ 1 | 머지 |
-| [#1053](https://github.com/uio412-source/my-website/pull/1053) | Pickle | data(card-products): 신한카드 일부 상품 발급 중단(12-22) — RPM+ Platinu… | 2026-12-17 06:32 | 1파일 · data/inbox/card-products 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 407시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 427시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -79,6 +79,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
+| [#1081](https://github.com/uio412-source/my-website/pull/1081) | Pickle | `ai/chatgpt/data-2026-12-21-pickle` | 2026-12-21 02:50 | 13파일 · data/inbox/card-terms 7 · data/ … | data(2026-12-21): 17일차 야간 카드 검수 — 우리·현대·신협·광주·토스·… |
 | [#1074](https://github.com/uio412-source/my-website/pull/1074) | 기타 | `claude/event-ended-status-and-dis…` | 2026-12-19 13:21 | 6파일 · paymorevent/ 2 · .github/ 1 · doc… | fix: 종료일 지난 이벤트 상세 '종료' 표시 · 단종 시행일 공개본 재빌드 |
 | [#1073](https://github.com/uio412-source/my-website/pull/1073) | ChatGPT Dot | `ai/dot/kbank-december-event-1219` | 2026-12-19 10:09 | 1파일 · data/inbox/card-events 1 | 케이뱅크 BUSINESS 12월 캐시백 응모·이용 조건 정정 |
 | [#1016](https://github.com/uio412-source/my-website/pull/1016) | ChatGPT | `ai/chatgpt/card-benefit-prompt` | 2026-12-14 13:45 | 5파일 · data/ 2 · docs/ 2 · 루트 1 | docs(cards): 내 AI로 카드 혜택 계산하는 공개 프롬프트 |
@@ -94,13 +95,13 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | [#286](https://github.com/uio412-source/my-website/pull/286) | ChatGPT | `ai/chatgpt/fix-terms-reward-conve…` | 2026-11-28 11:39 | 4파일 · tools/data 3 · paymorevent/ 1 | fix(cards): 피킹률 자동 변환의 조건 누락과 오래된 요율 재사용 방지 |
 | [#173](https://github.com/uio412-source/my-website/pull/173) | ChatGPT | `ai/chatgpt/fix-accor-meapac-booki…` | 2026-11-27 08:46 | 1파일 · hotels/ 1 | fix(hotels): 아코르 아태 세일 예약 마감 정정 |
 
-### 수집 대기열 (`data/collect-queue.json`, built 2026-12-20)
+### 수집 대기열 (`data/collect-queue.json`, built 2026-12-21)
 
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
 - **다음 시작점** — cards `hana-16798` · brandPrograms `shinhan-mastercard-titanium`
 - **남은 카드** 13 / 1466종 · **브랜드 프로그램** todo 24 · valet-only 1 / 88개 · **이벤트 출처** 한 번이라도 모은 곳 26 / 30곳
-- **최근 수집일** — card-terms 2026-12-20 · brand-services 2026-12-02 · card-events 2026-12-20 · hotel-events 2026-12-19 · travel-events 2026-12-19 · card-products 2026-12-19
+- **최근 수집일** — card-terms 2026-12-21 · brand-services 2026-12-02 · card-events 2026-12-20 · hotel-events 2026-12-19 · travel-events 2026-12-19 · card-products 2026-12-19
 
 ### 에이전트별 마지막 반영
 
@@ -109,7 +110,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | ChatGPT | `data/agent-notes/chatgpt.json` | #1079 data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-20 06:20 | 0건 |
 | ChatGPT Dot | **없음 — 만들어 주세요** | - | - | 0건 |
 | Claude | `data/agent-notes/claude.json` | #1071 아코르 Push to Upgrade·NOL 현대카드 웰컴 쿠… | 2026-12-19 11:11 | 40건 |
-| Pickle | `data/agent-notes/pickle.json` | #1078 chore(agent): 12-20 전 영역 최신화 기록 —… | 2026-12-20 06:26 | 9건 |
+| Pickle | `data/agent-notes/pickle.json` | #1080 chore(agent): 12-20 마무리 기록 — 미러 P… | 2026-12-20 06:50 | 9건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 | Codex | **없음 — 만들어 주세요** | #1045 fix(ci): 저축 검증의 자산 기호 대소문자 통일 | 2026-12-16 16:00 | 0건 |
 | Wepoll-insight | **없음 — 만들어 주세요** | - | - | 0건 |
