@@ -4,7 +4,7 @@
 
 오늘 원문을 새로 열어 대조한 카드 **25장** = 우리 5(브라우저 `[role=tabpanel]`) · 현대 5(브라우저 + `#popAffiService` 팝업) · 수협 5(브라우저 프레임셋) · 광주 3(브라우저 정적 렌더) · 우체국 1(브라우저 탭) · CU/신협 4(`selectCard.do` 브라우저 렌더 + 상품설명서 PDF 이미지) · 토스뱅크 2·케이뱅크 1(정적 HTML + `__NEXT_DATA__`·JSON-LD).
 
-수정: **정리본 14장** — `data/inbox/card-terms/2026-12-21-{woori,hyundai,kj,cu,tossbank,kbank,suhyup}-pickle.json`
+수정: **정리본 18장** — `data/inbox/card-terms/2026-12-21-{woori,hyundai,kj,cu,tossbank,kbank,suhyup}-pickle.json`
 
 ## 1. 수정한 카드 (수정 전 → 수정 후)
 
