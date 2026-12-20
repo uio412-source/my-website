@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T02:50:19+09:00",
+  "generatedAt": "2026-12-21T06:26:01+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-12-15T17:34:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1079,
+        "number": 1084,
         "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
-        "mergedAt": "2026-12-19T21:20:57Z",
-        "mergedAtKST": "2026-12-20 06:20"
+        "mergedAt": "2026-12-20T21:20:57Z",
+        "mergedAtKST": "2026-12-21 06:20"
       },
       "runs": [
         {
@@ -1008,13 +1008,13 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-21T03:10:00+09:00",
+      "updatedAt": "2026-12-21T06:45:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1080,
-        "title": "chore(agent): 12-20 마무리 기록 — 미러 PLCC 동기화(#80)·3곳 대조·미러 card-list 3장 지연",
-        "mergedAt": "2026-12-19T21:50:56Z",
-        "mergedAtKST": "2026-12-20 06:50"
+        "number": 1083,
+        "title": "data(2026-12-21): 카드 이벤트 4건 — 롯데 2차 캠페인 3건·NH농협 롯데월드 할인",
+        "mergedAt": "2026-12-20T21:25:06Z",
+        "mergedAtKST": "2026-12-21 06:25"
       },
       "runs": [
         {
@@ -2103,7 +2103,7 @@
           "at": "2026-12-21T03:05:00+09:00",
           "kind": "card-terms",
           "pr": 1081,
-          "summary": "17일차 야간 검수. 16일차 이월 B1 잔여(비신한) 중 우리 5·현대 5·수협 5·광주 3·우체국 1·CU/신협 4·토스뱅크 2·케이뱅크 1 = 원문 25장을 브라우저·정적 데이터로 대조하고 정리본 14장을 수정했습니다. woori-227977 그랑블루 체크(바우처 1줄→14줄: 바우처 8종·모아포인트 0.3/1.0/0.8%·프리미엄 서비스 8종), woori-225501 로얄블루1000(항공 마일리지·공항라운지·국내 호텔 1박 무료·추가 기프트·여행 우대·주유 60원/ℓ·컨시어지·골프), woori-104146(유가보조금·GS&POINT 추가), hyundai-mlsb·lsbsoilx·lsbskenx(전월실적 구간별 리터당 할인·추가 할인 월간 통합한도 4/12/20/28만원 tiers, docDate 2026-11-25·2026-06-10·2026-06-11), hyundai-amgle2·amgre2(Hotel Collection·프리미엄 서비스, docDate 2026-10-26), kj-CDR20171202013(월간 통합 할인한도 20만 5천/50만 1만/100만 2만·통합 월 2회·상품권 제외), cu-5(특화서비스 실적 무관·구간 한도 표 정정·docDate 2026-11-23), cu-6·cu-1(화요일 10%·타요일 5%, 편의점 목록), cu-1080(월 7회·해외이용수수료 면제), internet-3·internet-5·internet-11(docDate 2026-12-14, 모임카드 제외 대상, 별모아 조건·ATM 면제), suhyup-236·786(docDate 2026-06-10). 신한 23장 제외. 매일 최신화: 하나 이벤트 목록 1쪽 최신 60727(12-07 게시) 그대로 신규 0 — 나머지 영역은 06:25 전 영역 최신화 실행분에 맡김. picking_audit: 카드 1,582·피킹률 1,428·B1 142 유지, B2 744→748(cu-1080·internet-11·woori-225501·woori-227977), A1 6·A3 54·A5 25·A6 50·A7 226·A12 24 유지, A2·A4·A8·A9·A10·A11·A13·A14·A15·A16·A17·A18 0 유지. 유료 모델 0회.",
+          "summary": "17일차 야간 검수. 16일차 이월 B1 잔여(비신한) 중 우리 5·현대 5·수협 5·광주 3·우체국 1·CU/신협 4·토스뱅크 2·케이뱅크 1 = 원문 25장을 브라우저·정적 데이터로 대조하고 정리본 18장을 수정했습니다. woori-227977 그랑블루 체크(바우처 1줄→14줄: 바우처 8종·모아포인트 0.3/1.0/0.8%·프리미엄 서비스 8종), woori-225501 로얄블루1000(항공 마일리지·공항라운지·국내 호텔 1박 무료·추가 기프트·여행 우대·주유 60원/ℓ·컨시어지·골프), woori-104146(유가보조금·GS&POINT 추가), hyundai-mlsb·lsbsoilx·lsbskenx(전월실적 구간별 리터당 할인·추가 할인 월간 통합한도 4/12/20/28만원 tiers, docDate 2026-11-25·2026-06-10·2026-06-11), hyundai-amgle2·amgre2(Hotel Collection·프리미엄 서비스, docDate 2026-10-26), kj-CDR20171202013(월간 통합 할인한도 20만 5천/50만 1만/100만 2만·통합 월 2회·상품권 제외), cu-5(특화서비스 실적 무관·구간 한도 표 정정·docDate 2026-11-23), cu-6·cu-1(화요일 10%·타요일 5%, 편의점 목록), cu-1080(월 7회·해외이용수수료 면제), internet-3·internet-5·internet-11(docDate 2026-12-14, 모임카드 제외 대상, 별모아 조건·ATM 면제), suhyup-236·786(docDate 2026-06-10). 신한 23장 제외. 매일 최신화: 하나 이벤트 목록 1쪽 최신 60727(12-07 게시) 그대로 신규 0 — 나머지 영역은 06:25 전 영역 최신화 실행분에 맡김. picking_audit: 카드 1,582·피킹률 1,428·B1 142 유지, B2 744→748(cu-1080·internet-11·woori-225501·woori-227977), A1 6·A3 54·A5 25·A6 50·A7 226·A12 24 유지, A2·A4·A8·A9·A10·A11·A13·A14·A15·A16·A17·A18 0 유지. 유료 모델 0회.",
           "tests": "inbox.py validate 통과(기존 card-events listCheck 오류 3건은 12-12 Claude 파일 기존분) · unittest test_picking_audit 39건 OK · terms_to_rules 패치 61건 내용 동일(재생성분 미커밋) · terms_to_plans dry-run 876장 vs 커밋본 1,198장 정책대로 미커밋 · picking_audit 카드 1,582장·피킹률 1,428장",
           "changedCards": [
             "woori-227977",
@@ -2146,9 +2146,55 @@
               "status": "open"
             }
           ]
+        },
+        {
+          "at": "2026-12-21T06:30:00+09:00",
+          "kind": "all-areas",
+          "pr": 1083,
+          "summary": "12-21(월) 전 영역 통합 최신화. ① 카드 이벤트: 수집 PR #1083으로 4건 등록 — 롯데 12-21 신규 2차 캠페인 3건(디지로카 365 '최대 77만원' 11461, LOCA LIKIT 1.5·2.0 '최대 80만원' 11458, 디지로카 London·Las Vegas '최대 80만원' 11457; 12-31까지 응모, 30만원 이상 AMEX 16만/MASTER·국내전용 10만 캐시백), NH농협 '롯데월드 NH농협카드 할인 프로모션'(6660, 12-01~12-31, 종일권 35,500원·오후권 29,150원+동반 1인 47%). NH농협 목록 POST IpCb2001R.act 70건 회복·전수 대조(상세 6660 이미지 판독). 하나 92건(최신 게시 12-07)→0, 카카오페이 19→0, 네이버페이 19→0, BC 80→0, KB 96→0, 현대 1쪽 28건(자동차보험 5건 광고)→0, 삼성 12건(브라우저)→0, 우리 노출 3건·배너 8건 기등록→0. 신한 목록 SPA 미확인. ② 상품공시실: 신한 '일부 상품 발급 중단 안내' 최신 2026-12-15 그대로(변동 없음), 현대 상품공시실 최신 출시 2026-10-01 세스코 그대로, 롯데 공지 목록 변동 없음, 삼성 상품공시실은 약관·공시 18건 목록(신상품 없음). KB·우리·BC·NH·하나는 미점검. ③ 피킹률: picking_audit 카드 1,582·요율 모델 483·피킹률 1,428, A1 6·A3 54·A5 25·A6 50·A7 226·A12 24·B1 142·B2 748 유지, 0건 유지 항목 전부 0 · tools/data unittest 136건 OK. ④ 유튜브: 5채널 20편, 신규 1편 올랜도 킴 DJ0j1JtwoU8(12-20, captions 4줄 — Mac 동기화 #1084) → 개발·운영 반영 확인, 미러 PR #83 동기화. 이월 4편(atlWZJD0IHM·TUKdwFfjaGI·yPdy5w1z5hU·5Z9sBype0i0) 자막 IpBlocked·설명란 홍보 링크뿐 → 보류 유지. test_youtube_live 통과. ⑤ 주식 줍줍LV: 02:55·02:57 KST 배포 기준 index 5종(12-18 종가, BTC 12-20) LV qqq 705·spy 668·gld 976·ks200 972·btc 893~894, 3곳 동일(미러 13:45 UTC·BTC 891). ⑤ fx 12-18 USD 1,345.05·JPY100 832.85. ⑥ Earn 실시간(06:05): USDT 4.43·USDC 4.99·USDE 4.75·XUSD 3.13·TUSD 2.28·USD1 0.56·FDUSD 0.45·BFUSD 1.46·U 3.80·RWUSD 3.70. 예적금: 카카오뱅크 정기예금 3.10/3.50/3.60/3.80 확인(일치), 케이뱅크·토스뱅크는 JS 렌더로 당일 미확인. ⑦ 호텔: 라이브 30건·종료 0. Hyatt(브라우저) 오퍼 페이지 델타 1박·하우스/스튜디오 5박 5,000P·신규 호텔 2배·브랜드 익스플로러·HYROX — 기간 있는 신규 없음(신규 호텔 2배는 계속 보류). IHG(브라우저)·Marriott·Accor·Hilton 공식 페이지 상시 안내뿐, 신규 없음. 여행 pay-events-pay 6건(PAYCO 클룩 8% 신규 포함)·vendor 53건 만료 0. ⑧ 미러: PR #81로 카드 DB 3장(The ACE Elite·NOL 현대카드 2종) 누락 동기화 → card-list 1,579→1,582, card-terms 7·card-events 2·AI 자료·savings/products 12-16 동기화. 유료 모델 0회.",
+          "tests": "inbox.py validate 711파일 통과 · tools/data unittest 136건 OK · picking_audit 0건 유지 항목 전부 0(A1 6·A3 54·A5 25·A6 50·A7 226·A12 24·B1 142·B2 748) · test_youtube_live 통과 · binance_earn --check 실시간 성공 · 유료 모델 0회 · node 없음(calc·picking-parity·curation·savings/test·news-dedupe·label-audit 미실행)",
+          "live": "https://uio412-source.github.io/my-website/ · https://uio412-source.github.io/mr-sites/ · https://mr-series.pages.dev/ — PR #1083(06:25 자동 머지) 배포 후 3곳 대조, 미러 PR #81·#83 머지",
+          "skipped": [
+            {
+              "target": "신한카드 진행중 이벤트 목록",
+              "reason": "PC pconts 404·모바일 MOBFW11011C02.shc 목록 SPA 빈 목록",
+              "retry": "신한 이벤트 목록 API 재탐색 또는 검색 리드로 상세 ID 검증",
+              "status": "open"
+            },
+            {
+              "target": "KB 고양하프마라톤(1002807) 상세",
+              "reason": "상세 HBBMCXCRVNEC0002 JS 렌더 — 조건 미확인",
+              "retry": "브라우저로 ?eventNum=1002807 상세 확인",
+              "status": "open"
+            },
+            {
+              "target": "BC 로스트아크 굿즈(2026120011)",
+              "reason": "상세 link.paybooc.co.kr/lostark 앱 딥링크 — 조건 미노출",
+              "retry": "조건 노출 페이지 생기면 등록",
+              "status": "open"
+            },
+            {
+              "target": "상품공시실 KB·우리·BC·NH·하나",
+              "reason": "12-21 이번 회차 미점검(신한·현대·롯데·삼성만 확인)",
+              "retry": "각 발급사 상품공시실 목록 주소로 대조",
+              "status": "open"
+            },
+            {
+              "target": "예적금 케이뱅크·토스뱅크 당일 금리",
+              "reason": "kbanknow.com·tossbank.com JS 렌더(서버 HTML에 금리 없음), finlife API 타임아웃",
+              "retry": "브라우저 또는 finlife API로 재확인(저장값 12-16 유지)",
+              "status": "open"
+            },
+            {
+              "target": "youtube:미완료 4편",
+              "reason": "atlWZJD0IHM·TUKdwFfjaGI·yPdy5w1z5hU·5Z9sBype0i0 자막 요청 IpBlocked·RSS 설명란 홍보·제휴 링크뿐 — reviewed 승격 근거 없음",
+              "retry": "Mac 로컬 자막·요약 동기화 또는 자막 허용 러너",
+              "status": "open"
+            }
+          ]
         }
       ],
-      "openIssues": 9
+      "openIssues": 5
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -2505,21 +2551,11 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 427.3,
+      "ageHours": 430.9,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
-    {
-      "number": 1081,
-      "title": "data(2026-12-21): 17일차 야간 카드 검수 — 우리·현대·신협·광주·토스·케이뱅크 정리본 보정",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-21-pickle",
-      "createdAtKST": "2026-12-21 02:50",
-      "area": "13파일 · data/inbox/card-terms 7 · data/ 3 · docs/ 3",
-      "url": "https://github.com/uio412-source/my-website/pull/1081",
-      "draft": false
-    },
     {
       "number": 1074,
       "title": "fix: 종료일 지난 이벤트 상세 '종료' 표시 · 단종 시행일 공개본 재빌드",
@@ -2662,6 +2698,62 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1083,
+      "title": "data(2026-12-21): 카드 이벤트 4건 — 롯데 2차 캠페인 3건·NH농협 롯데월드 할인",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-12-21-pickle",
+      "state": "MERGED",
+      "mergedAt": "2026-12-20T21:25:06Z",
+      "mergedAtKST": "2026-12-21 06:25",
+      "createdAt": "2026-12-20T21:14:39Z",
+      "createdAtKST": "2026-12-21 06:14",
+      "area": "2파일 · data/inbox/card-events 2",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/1083"
+    },
+    {
+      "number": 1084,
+      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/yt-summary-20261221-0620",
+      "state": "MERGED",
+      "mergedAt": "2026-12-20T21:20:57Z",
+      "mergedAtKST": "2026-12-21 06:20",
+      "createdAt": "2026-12-20T21:20:53Z",
+      "createdAtKST": "2026-12-21 06:20",
+      "area": "1파일 · data/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/1084"
+    },
+    {
+      "number": 1082,
+      "title": "docs(agent): 17일차 검수 수정 장수 표기 정정(14→18장)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/1221-note-fix",
+      "state": "MERGED",
+      "mergedAt": "2026-12-20T17:54:40Z",
+      "mergedAtKST": "2026-12-21 02:54",
+      "createdAt": "2026-12-20T17:54:04Z",
+      "createdAtKST": "2026-12-21 02:54",
+      "area": "2파일 · data/ 1 · docs/ 1",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/1082"
+    },
+    {
+      "number": 1081,
+      "title": "data(2026-12-21): 17일차 야간 카드 검수 — 우리·현대·신협·광주·토스·케이뱅크 정리본 보정",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-12-21-pickle",
+      "state": "MERGED",
+      "mergedAt": "2026-12-20T17:50:58Z",
+      "mergedAtKST": "2026-12-21 02:50",
+      "createdAt": "2026-12-20T17:50:12Z",
+      "createdAtKST": "2026-12-21 02:50",
+      "area": "13파일 · data/inbox/card-terms 7 · data/ 3 · docs/ 3",
+      "files": 13,
+      "url": "https://github.com/uio412-source/my-website/pull/1081"
+    },
     {
       "number": 1080,
       "title": "chore(agent): 12-20 마무리 기록 — 미러 PLCC 동기화(#80)·3곳 대조·미러 card-list 3장 지연",
@@ -3137,48 +3229,6 @@
       "area": "1파일 · tools/savings 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/1045"
-    },
-    {
-      "number": 1044,
-      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/yt-summary-20261216-0950",
-      "state": "MERGED",
-      "mergedAt": "2026-12-16T00:50:22Z",
-      "mergedAtKST": "2026-12-16 09:50",
-      "createdAt": "2026-12-16T00:50:19Z",
-      "createdAtKST": "2026-12-16 09:50",
-      "area": "1파일 · data/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/1044"
-    },
-    {
-      "number": 1043,
-      "title": "chore(agent): Pickle 12-16 전 영역 최신화 기록 — 잠금 해제",
-      "agent": "Pickle",
-      "branch": "ai/pickle/record-1216",
-      "state": "MERGED",
-      "mergedAt": "2026-12-15T21:23:25Z",
-      "mergedAtKST": "2026-12-16 06:23",
-      "createdAt": "2026-12-15T21:20:53Z",
-      "createdAtKST": "2026-12-16 06:20",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/1043"
-    },
-    {
-      "number": 1042,
-      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/yt-summary-20261216-0620",
-      "state": "MERGED",
-      "mergedAt": "2026-12-15T21:20:20Z",
-      "mergedAtKST": "2026-12-16 06:20",
-      "createdAt": "2026-12-15T21:20:17Z",
-      "createdAtKST": "2026-12-16 06:20",
-      "area": "1파일 · data/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/1042"
     }
   ],
   "queue": {
@@ -3982,46 +4032,10 @@
     {
       "date": "",
       "agent": "Pickle",
-      "target": "NH농협카드 이벤트 목록",
-      "status": "open",
-      "reason": "card.nonghyup.com curl 000 연결 실패(점검 지속)",
-      "retry": "점검 종료 후 재시도",
-      "ref": ""
-    },
-    {
-      "date": "",
-      "agent": "Pickle",
       "target": "cards:bc-lostark-2026120011",
       "status": "open",
       "reason": "상세가 link.paybooc.co.kr/lostark 앱 설치 유도로 넘어가 조건 미노출 — 브라우저로도 동일",
       "retry": "카드 조건이 노출되는 페이지가 생기면 등록",
-      "ref": ""
-    },
-    {
-      "date": "",
-      "agent": "Pickle",
-      "target": "cards:hyundai/lotte/shinhan lists 12-18",
-      "status": "open",
-      "reason": "현대카드 이벤트 페이지가 '일시적으로 이용 어려움' 안내(점검), 롯데 목록(LPBNFDA_V100.lc) 로딩 실패, 신한은 SPA 빈 목록 — 오늘 전수 대조 불가",
-      "retry": "12-19 회차 브라우저로 재시도",
-      "ref": ""
-    },
-    {
-      "date": "",
-      "agent": "Pickle",
-      "target": "cards:nh-6670",
-      "status": "open",
-      "reason": "박지훈의 ACTION을 CATCH!(2026-12-03~12-23, 응모) — 상세 조건이 JS 렌더로 노출되지 않아 등록 보류",
-      "retry": "브라우저로 IpCb2002R.act 상세 렌더 후 조건 확인",
-      "ref": ""
-    },
-    {
-      "date": "",
-      "agent": "Pickle",
-      "target": "mirror:hotels/events.json",
-      "status": "open",
-      "reason": "미러 라이브 31건(개발·운영 29건). 예약 마감된 accor-2x-stay-dine-festive-2026(bookBy 12-13)·accor-qatar-link-1000-2026(bookBy 12-14)이 미러에서만 남음",
-      "retry": "미러 병합 코드가 bookBy 지난 항목을 제외하도록 맞춘 뒤 재생성",
       "ref": ""
     },
     {
@@ -4194,6 +4208,42 @@
       "reason": "Claude 세션에서 shinhancard.com은 Bash curl 프록시 403, WebFetch는 권한 요청 시간 초과. 신한 프리미엄 카드 상세에는 상품설명서 PDF 링크가 없고 브랜드 가이드 PDF(pconts/download/card/MO_26_*)만 있음",
       "retry": "브라우저가 있는 에이전트(Pickle)가 상세 페이지 본문(심의필 날짜)으로 옮기거나, 상품공시실에서 상품설명서 PDF 확인",
       "ref": "2026-11-27 Claude 2차 — shinhancard.com 상세 페이지 WebFetch로 읽힘(심의필 2026.09.17·2026.08.21)"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "NH농협카드 이벤트 목록",
+      "status": "resolved",
+      "reason": "card.nonghyup.com curl 000 연결 실패(점검 지속)",
+      "retry": "점검 종료 후 재시도",
+      "ref": "PR #1083 (12-21): 롯데 58건·현대 1쪽·신한 상세·NH 목록 70건 전수 대조 완료"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "cards:hyundai/lotte/shinhan lists 12-18",
+      "status": "resolved",
+      "reason": "현대카드 이벤트 페이지가 '일시적으로 이용 어려움' 안내(점검), 롯데 목록(LPBNFDA_V100.lc) 로딩 실패, 신한은 SPA 빈 목록 — 오늘 전수 대조 불가",
+      "retry": "12-19 회차 브라우저로 재시도",
+      "ref": "PR #1083 (12-21): 롯데 58건·현대 1쪽·신한 상세·NH 목록 70건 전수 대조 완료"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "cards:nh-6670",
+      "status": "resolved",
+      "reason": "박지훈의 ACTION을 CATCH!(2026-12-03~12-23, 응모) — 상세 조건이 JS 렌더로 노출되지 않아 등록 보류",
+      "retry": "브라우저로 IpCb2002R.act 상세 렌더 후 조건 확인",
+      "ref": "PR #1083 (12-21): 롯데 58건·현대 1쪽·신한 상세·NH 목록 70건 전수 대조 완료"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "mirror:hotels/events.json",
+      "status": "resolved",
+      "reason": "미러 라이브 31건(개발·운영 29건). 예약 마감된 accor-2x-stay-dine-festive-2026(bookBy 12-13)·accor-qatar-link-1000-2026(bookBy 12-14)이 미러에서만 남음",
+      "retry": "미러 병합 코드가 bookBy 지난 항목을 제외하도록 맞춘 뒤 재생성",
+      "ref": "미러 라이브 30건(12-19)·개발·운영과 동일 (PR #81 배포 후 확인)"
     },
     {
       "date": "2026-11-30",
