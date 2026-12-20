@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-21 02:50 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-21 06:26 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,10 @@ _자동 생성 2026-12-21 02:50 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1083](https://github.com/uio412-source/my-website/pull/1083) | Pickle | data(2026-12-21): 카드 이벤트 4건 — 롯데 2차 캠페인 3건·NH농협 롯데월드 할인 | 2026-12-21 06:25 | 2파일 · data/inbox/card-events 2 | 머지 |
+| [#1084](https://github.com/uio412-source/my-website/pull/1084) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-21 06:20 | 1파일 · data/ 1 | 머지 |
+| [#1082](https://github.com/uio412-source/my-website/pull/1082) | Pickle | docs(agent): 17일차 검수 수정 장수 표기 정정(14→18장) | 2026-12-21 02:54 | 2파일 · data/ 1 · docs/ 1 | 머지 |
+| [#1081](https://github.com/uio412-source/my-website/pull/1081) | Pickle | data(2026-12-21): 17일차 야간 카드 검수 — 우리·현대·신협·광주·토스·케이뱅크 정리본 보정 | 2026-12-21 02:50 | 13파일 · data/inbox/card-terms 7 · data/ 3 · docs… | 머지 |
 | [#1080](https://github.com/uio412-source/my-website/pull/1080) | Pickle | chore(agent): 12-20 마무리 기록 — 미러 PLCC 동기화(#80)·3곳 대조·미러 card… | 2026-12-20 06:50 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1078](https://github.com/uio412-source/my-website/pull/1078) | Pickle | chore(agent): 12-20 전 영역 최신화 기록 — 유튜브 신규 3편 반영·피킹률 0건 유지·카드… | 2026-12-20 06:26 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#1077](https://github.com/uio412-source/my-website/pull/1077) | Pickle | data(2026-12-20): KB국민카드 롯데인터넷면세점 최대 8만원 청구할인(8026) | 2026-12-20 06:25 | 1파일 · data/inbox/card-events 1 | 머지 |
@@ -58,10 +62,6 @@ _자동 생성 2026-12-21 02:50 KST · `python tools/data/agent_sync.py` · 기�
 | [#1061](https://github.com/uio412-source/my-website/pull/1061) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-18 06:20 | 1파일 · data/ 1 | 머지 |
 | [#1059](https://github.com/uio412-source/my-website/pull/1059) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-17 16:20 | 1파일 · data/ 1 | 머지 |
 | [#1058](https://github.com/uio412-source/my-website/pull/1058) | 기타 | 단종 카드 22장 반영하고 목록·순위에서 빼기 | 2026-12-17 14:34 | 8파일 · paymorevent/ 6 · docs/ 1 · 루트 1 | 머지 |
-| [#1057](https://github.com/uio412-source/my-website/pull/1057) | Claude | 아시아나 제휴카드 적립을 스카이패스 1:0.82 기준으로 계산 | 2026-12-17 14:12 | 18파일 · paymorevent/ 13 · tools/data 3 · docs/ 1… | 머지 |
-| [#1056](https://github.com/uio412-source/my-website/pull/1056) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-17 09:50 | 1파일 · data/ 1 | 머지 |
-| [#1055](https://github.com/uio412-source/my-website/pull/1055) | Claude | data: 신한 The ACE Elite 카드 DB 추가 + 마감된 아코르 오퍼 2개 내림 | 2026-12-17 08:00 | 46파일 · paymorevent/ 38 · data/ 3 · data/inbox/h… | 머지 |
-| [#1054](https://github.com/uio412-source/my-website/pull/1054) | Pickle | chore(agent): Pickle 12-17 2차 보완·운영검증 기록 — 잠금 해제 | 2026-12-17 06:33 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 427시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 431시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -79,7 +79,6 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
-| [#1081](https://github.com/uio412-source/my-website/pull/1081) | Pickle | `ai/chatgpt/data-2026-12-21-pickle` | 2026-12-21 02:50 | 13파일 · data/inbox/card-terms 7 · data/ … | data(2026-12-21): 17일차 야간 카드 검수 — 우리·현대·신협·광주·토스·… |
 | [#1074](https://github.com/uio412-source/my-website/pull/1074) | 기타 | `claude/event-ended-status-and-dis…` | 2026-12-19 13:21 | 6파일 · paymorevent/ 2 · .github/ 1 · doc… | fix: 종료일 지난 이벤트 상세 '종료' 표시 · 단종 시행일 공개본 재빌드 |
 | [#1073](https://github.com/uio412-source/my-website/pull/1073) | ChatGPT Dot | `ai/dot/kbank-december-event-1219` | 2026-12-19 10:09 | 1파일 · data/inbox/card-events 1 | 케이뱅크 BUSINESS 12월 캐시백 응모·이용 조건 정정 |
 | [#1016](https://github.com/uio412-source/my-website/pull/1016) | ChatGPT | `ai/chatgpt/card-benefit-prompt` | 2026-12-14 13:45 | 5파일 · data/ 2 · docs/ 2 · 루트 1 | docs(cards): 내 AI로 카드 혜택 계산하는 공개 프롬프트 |
@@ -107,10 +106,10 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
-| ChatGPT | `data/agent-notes/chatgpt.json` | #1079 data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-20 06:20 | 0건 |
+| ChatGPT | `data/agent-notes/chatgpt.json` | #1084 data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-21 06:20 | 0건 |
 | ChatGPT Dot | **없음 — 만들어 주세요** | - | - | 0건 |
 | Claude | `data/agent-notes/claude.json` | #1071 아코르 Push to Upgrade·NOL 현대카드 웰컴 쿠… | 2026-12-19 11:11 | 40건 |
-| Pickle | `data/agent-notes/pickle.json` | #1080 chore(agent): 12-20 마무리 기록 — 미러 P… | 2026-12-20 06:50 | 9건 |
+| Pickle | `data/agent-notes/pickle.json` | #1083 data(2026-12-21): 카드 이벤트 4건 — 롯데 … | 2026-12-21 06:25 | 5건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 | Codex | **없음 — 만들어 주세요** | #1045 fix(ci): 저축 검증의 자산 기호 대소문자 통일 | 2026-12-16 16:00 | 0건 |
 | Wepoll-insight | **없음 — 만들어 주세요** | - | - | 0건 |
@@ -120,7 +119,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 94건
+### 다시 볼 것 (open) — 90건
 
 - **2026-12-12 · Claude · **
   - 사유: 변환기가 새 정리본을 옮기지 못함(무실적 기본과 조건부 혜택 구분·혼합 실적 기간·구간별 통합 한도 근거 부족·옮길 줄 없음) — 예전 계획 유지, 정리본 원문 재검수 필요
@@ -399,21 +398,9 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
   - 사유: www.hyundaicard.com ERR_CONNECTION_CLOSED(curl·브라우저 각 1회)
   - 재시도: 다음 런에서 재시도
   - 참고: #708
-- **- · Pickle · NH농협카드 이벤트 목록**
-  - 사유: card.nonghyup.com curl 000 연결 실패(점검 지속)
-  - 재시도: 점검 종료 후 재시도
 - **- · Pickle · cards:bc-lostark-2026120011**
   - 사유: 상세가 link.paybooc.co.kr/lostark 앱 설치 유도로 넘어가 조건 미노출 — 브라우저로도 동일
   - 재시도: 카드 조건이 노출되는 페이지가 생기면 등록
-- **- · Pickle · cards:hyundai/lotte/shinhan lists 12-18**
-  - 사유: 현대카드 이벤트 페이지가 '일시적으로 이용 어려움' 안내(점검), 롯데 목록(LPBNFDA_V100.lc) 로딩 실패, 신한은 SPA 빈 목록 — 오늘 전수 대조 불가
-  - 재시도: 12-19 회차 브라우저로 재시도
-- **- · Pickle · cards:nh-6670**
-  - 사유: 박지훈의 ACTION을 CATCH!(2026-12-03~12-23, 응모) — 상세 조건이 JS 렌더로 노출되지 않아 등록 보류
-  - 재시도: 브라우저로 IpCb2002R.act 상세 렌더 후 조건 확인
-- **- · Pickle · mirror:hotels/events.json**
-  - 사유: 미러 라이브 31건(개발·운영 29건). 예약 마감된 accor-2x-stay-dine-festive-2026(bookBy 12-13)·accor-qatar-link-1000-2026(bookBy 12-14)이 미러에서만 남음
-  - 재시도: 미러 병합 코드가 bookBy 지난 항목을 제외하도록 맞춘 뒤 재생성
 - **- · Pickle · youtube:captions**
   - 사유: 12-18 자막 요청 ReadTimeout·watch 페이지 LOGIN_REQUIRED — 캡션 기반 자동 요약 6편(오선 eSBa7CLx9Z4·atlWZJD0IHM, 올랜도 FUqfvFPR1cc·UijBPkEptDI·TUKdwFfjaGI, 위폴 47jqTJNO2Ew·E7CmQwehC8Y·yPdy5w1z5hU, 수페TV cSfDvFbQLwg)의 reviewed 승격 불가
   - 재시도: Mac 로컬 요약 동기화 또는 자막 허용 러너에서 재시도
@@ -446,7 +433,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
   - 대신 이렇게: HJ가 여신협회 심의필만 인정하면 2026-11-28-hana-claude.json에서 CLUB SK(2025-03-26) 외 29종을 빼면 됨
   - 참고: docs/data-update.md 7장 docDate 줄
 
-### 해결됨 (resolved) — 10건
+### 해결됨 (resolved) — 14건
 
 - **2026-11-29 · Grok · G마켓 상품 페이지 최종가 확인(쿤룬 L5 등)**
   - 사유: item.gmarket.co.kr 상품 페이지가 curl 403이라 뽐뿌에 올라온 전자기기 후보의 공식 최종가(카드·쿠폰 차감 전후)를 확인하지 못함
@@ -488,6 +475,22 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
   - 사유: Claude 세션에서 shinhancard.com은 Bash curl 프록시 403, WebFetch는 권한 요청 시간 초과. 신한 프리미엄 카드 상세에는 상품설명서 PDF 링크가 없고 브랜드 가이드 PDF(pconts/download/card/MO_26_*)만 있음
   - 해결 방법: 브라우저가 있는 에이전트(Pickle)가 상세 페이지 본문(심의필 날짜)으로 옮기거나, 상품공시실에서 상품설명서 PDF 확인
   - 참고: 2026-11-27 Claude 2차 — shinhancard.com 상세 페이지 WebFetch로 읽힘(심의필 2026.09.17·2026.08.21)
+- **- · Pickle · NH농협카드 이벤트 목록**
+  - 사유: card.nonghyup.com curl 000 연결 실패(점검 지속)
+  - 해결 방법: 점검 종료 후 재시도
+  - 참고: PR #1083 (12-21): 롯데 58건·현대 1쪽·신한 상세·NH 목록 70건 전수 대조 완료
+- **- · Pickle · cards:hyundai/lotte/shinhan lists 12-18**
+  - 사유: 현대카드 이벤트 페이지가 '일시적으로 이용 어려움' 안내(점검), 롯데 목록(LPBNFDA_V100.lc) 로딩 실패, 신한은 SPA 빈 목록 — 오늘 전수 대조 불가
+  - 해결 방법: 12-19 회차 브라우저로 재시도
+  - 참고: PR #1083 (12-21): 롯데 58건·현대 1쪽·신한 상세·NH 목록 70건 전수 대조 완료
+- **- · Pickle · cards:nh-6670**
+  - 사유: 박지훈의 ACTION을 CATCH!(2026-12-03~12-23, 응모) — 상세 조건이 JS 렌더로 노출되지 않아 등록 보류
+  - 해결 방법: 브라우저로 IpCb2002R.act 상세 렌더 후 조건 확인
+  - 참고: PR #1083 (12-21): 롯데 58건·현대 1쪽·신한 상세·NH 목록 70건 전수 대조 완료
+- **- · Pickle · mirror:hotels/events.json**
+  - 사유: 미러 라이브 31건(개발·운영 29건). 예약 마감된 accor-2x-stay-dine-festive-2026(bookBy 12-13)·accor-qatar-link-1000-2026(bookBy 12-14)이 미러에서만 남음
+  - 해결 방법: 미러 병합 코드가 bookBy 지난 항목을 제외하도록 맞춘 뒤 재생성
+  - 참고: 미러 라이브 30건(12-19)·개발·운영과 동일 (PR #81 배포 후 확인)
 
 ## 5. 기록하는 법 — `data/agent-notes/<내 파일>.json`
 
