@@ -1,0 +1,154 @@
+{
+ "type": "card-terms",
+ "issuer": "전북은행",
+ "collectedAt": "2026-12-22",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "jb-credit-1",
+   "queueKey": "jb-credit-1",
+   "name": "1st플래티늄+",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.jbbank.co.kr/CRCD_PREM_CARD_05.act",
+   "termsUrl": null,
+   "docDate": "2019-03-04",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 118000
+    },
+    {
+     "brand": "Mastercard",
+     "amount": 120000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Mastercard"
+   ],
+   "minimumSpend": 100000,
+   "spendBasis": "전월 1일~말일 일시불·할부 이용금액(가족카드 포함). 기본 적립·바우처는 실적 무관",
+   "grace": "카드사용 등록일로부터 2개월간 전월 실적 미달시에도 기본서비스 제공",
+   "spendExclusions": [
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "(부분)무이자할부 이용건",
+    "제세공과금",
+    "등록금",
+    "각종 수수료",
+    "상품권 및 선불카드 구매건",
+    "거래 취소건",
+    "부가서비스 혜택을 받은 이용 건"
+   ],
+   "benefitExclusions": [
+    "단기카드대출(현금서비스)",
+    "장기카드대출(카드론)",
+    "(부분)무이자할부 이용건",
+    "제세공과금",
+    "등록금",
+    "각종 수수료",
+    "상품권 및 선불카드 구매건",
+    "거래 취소건",
+    "골프장·영화관 등 부가서비스 혜택을 받은 이용건"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "기프트 바우처",
+     "place": "외식 통합 상품권 10만원·롯데시네마 관람권 10만원·BC카드 여행상품권 12만원·SK주유상품권 10만원·롯데상품권 10만원·신세계상품권 10만원",
+     "value": "10만~12만원",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "연 1회 택1, 초년도 50만·차년도 전년도 500만원 이용",
+     "conditions": [
+      "당해연도 연회비 정상 납부 고객",
+      "전용 콜센터(1899-8116) 직접 신청",
+      "본인회원 한정, 발급월 익월부터 1년"
+     ]
+    },
+    {
+     "label": "기본 적립",
+     "place": "모든 가맹점",
+     "value": "0.7%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "한도 없음, 실적 무관",
+     "conditions": [
+      "전월 이용금액 관계없이 한도 없이 적립/캐시백",
+      "캐시백형 또는 J Money 적립형 선택"
+     ]
+    },
+    {
+     "label": "건당 10만원 이상",
+     "place": "모든 가맹점(건당 10만원 이상 결제)",
+     "value": "추가 0.5%",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "월",
+     "limits": "한도 없음, 실적 무관",
+     "conditions": [
+      "건당 10만원 이상 결제 시 기본 0.7%에 추가 0.5%"
+     ]
+    },
+    {
+     "label": "골프장",
+     "place": "전국 모든 골프장",
+     "value": "건당 10만원당 5천원",
+     "valueType": "적립",
+     "minimumSpend": 100000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "월 1회, 1회 최대 1만원",
+     "conditions": [
+      "건당 10만~20만원 미만 5천원, 20만원 이상 1만원",
+      "기본 적립과 중복 제공 제외"
+     ]
+    },
+    {
+     "label": "영화관",
+     "place": "전국 영화관(건당 8천원 이상)",
+     "value": "3,000원",
+     "valueType": "할인",
+     "minimumSpend": 100000,
+     "cap": null,
+     "capScope": null,
+     "limits": "건당 8천원 이상 이용 시",
+     "conditions": [
+      "롯데시네마 전주·군산·평화, 메가박스 전주고사·송천, 전주시네마 3천원 현장할인",
+      "CGV 전주효자·군산 1천원 현장할인+2천원 적립",
+      "그 외 전국 영화관 3천원 적립, 예매대행사 제외"
+     ]
+    },
+    {
+     "label": "ATM 출금 수수료",
+     "place": "전북은행 ATM",
+     "value": "면제",
+     "valueType": "면제",
+     "minimumSpend": 100000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "월 5회 면제",
+     "conditions": [
+      "전월실적 10만원 이상 시 제공"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "file": "전북은행 1st 플래티늄+ 상품 페이지(CRCD_PREM_CARD_05.act), 여신금융협회 심의필 제2019-C1a-02010호(2019.03.04)",
+     "docDate": "2019-03-04"
+    }
+   ],
+   "unverified": [
+    "전북은행 상품 페이지 기준(상품설명서 PDF 미확보)",
+    "연회비·바우처·적립 내용은 페이지 원문 그대로"
+   ]
+  }
+ ]
+}

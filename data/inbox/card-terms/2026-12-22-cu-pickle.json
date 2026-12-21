@@ -1,0 +1,254 @@
+{
+ "type": "card-terms",
+ "issuer": "신협",
+ "collectedAt": "2026-12-22",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "cu-credit-2",
+   "queueKey": "cu-credit-2",
+   "name": "신협-신한카드 B.Big(삑)",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1192661_2207.html",
+   "termsUrl": null,
+   "docDate": "2020-03-09",
+   "annualFee": [
+    {
+     "brand": "Visa",
+     "amount": 13000
+    }
+   ],
+   "brands": [
+    "Visa"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 일시불·할부 이용금액",
+   "grace": "신규 발급 회원은 카드사용 등록월 익월말까지 전월 실적 무관 최소 한도 적용",
+   "spendExclusions": [
+    "단기카드대출·장기카드대출",
+    "연회비·수수료·이자",
+    "선불카드 충전·기프트카드 구매",
+    "거래취소금액",
+    "무이자할부"
+   ],
+   "benefitExclusions": [
+    "단기카드대출·장기카드대출",
+    "연회비·수수료·이자",
+    "선불카드 충전·기프트카드 구매",
+    "거래취소금액",
+    "무이자할부"
+   ],
+   "benefits": [
+    {
+     "label": "대중교통",
+     "place": "버스, 지하철(후불교통)",
+     "value": "일 200~600원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "이용일 기준",
+     "conditions": [
+      "30만 200원·50만 400원·100만원 이상 600원",
+      "교통카드 이용금액은 전전월 이용금액 기준"
+     ]
+    },
+    {
+     "label": "택시·KTX",
+     "place": "택시, KTX",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 8000
+      },
+      {
+       "spend": 1000000,
+       "cap": 12000
+      },
+      {
+       "spend": 1500000,
+       "cap": 15000
+      }
+     ],
+     "limits": "일 1회 · 건당 5만원까지",
+     "conditions": [
+      "교통카드 이용금액은 전전월 이용금액 기준"
+     ]
+    },
+    {
+     "label": "영화(CGV)",
+     "place": "CGV",
+     "value": "4,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 1회, 최대 4천원",
+     "conditions": [
+      "총 결제금액 4천원 미만이면 해당 금액만 할인",
+      "전월 이용실적 30만원 이상"
+     ]
+    },
+    {
+     "label": "영화 온라인 예매",
+     "place": "CGV, 메가박스 온라인",
+     "value": "1,500~3,000원",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "limits": "1일 2회·월 4회·연 12회",
+     "conditions": [
+      "9천원 이상 1,500원, 1만 8천원 이상 3,000원 할인",
+      "공식 홈페이지·앱 예매 시 제공",
+      "전월 이용실적 30만원 이상"
+     ]
+    },
+    {
+     "label": "이용금액 캐시백",
+     "place": "전기요금, 통신요금, 해외이용금액",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 0,
+     "cap": 50000,
+     "capScope": "연",
+     "conditions": [
+      "전년도 이용금액 1천만원 이상 · 연 1회"
+     ]
+    },
+    {
+     "label": "백화점",
+     "place": "롯데·현대·신세계·갤러리아",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 12000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      },
+      {
+       "spend": 1500000,
+       "cap": 20000
+      }
+     ],
+     "shared": "통합할인한도",
+     "limits": "일 1회, 월 2회 · 건당 10만원까지"
+    },
+    {
+     "label": "편의점",
+     "place": "편의점",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 12000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      },
+      {
+       "spend": 1500000,
+       "cap": 20000
+      }
+     ],
+     "shared": "통합할인한도",
+     "limits": "일 1회, 월 5회 · 건당 1만원까지"
+    },
+    {
+     "label": "커피전문점",
+     "place": "스타벅스, 커피빈, 엔젤리너스, 카페베네",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 12000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      },
+      {
+       "spend": 1500000,
+       "cap": 20000
+      }
+     ],
+     "shared": "통합할인한도",
+     "limits": "일 1회, 월 8회 · 건당 1만원까지"
+    },
+    {
+     "label": "통신요금",
+     "place": "SKT, KT, LG U+ 이동통신요금(결합상품 제외)",
+     "value": "5%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "tiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 12000
+      },
+      {
+       "spend": 1000000,
+       "cap": 15000
+      },
+      {
+       "spend": 1500000,
+       "cap": 20000
+      }
+     ],
+     "shared": "통합할인한도",
+     "limits": "월 2건 · 건당 5만원까지"
+    }
+   ],
+   "sources": [
+    {
+     "file": "신한카드 B.Big(삑) 상품 페이지(1192661_2207.html), 여신금융협회 심의필 제2020-C1a-01847호(2020.03.09)",
+     "docDate": "2020-03-09"
+    }
+   ]
+  }
+ ]
+}

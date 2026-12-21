@@ -1,0 +1,328 @@
+{
+ "type": "card-terms",
+ "issuer": "현대카드",
+ "collectedAt": "2026-12-22",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "hyundai-nol202612",
+   "queueKey": "hyundai-nol202612",
+   "name": "NOL 현대카드",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=NOLE2",
+   "termsUrl": "https://www.hyundaicard.com/upload/card/%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9_NOL%20%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9C_261214.pdf",
+   "docDate": "2026-11-12",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 20000
+    },
+    {
+     "brand": "American Express",
+     "amount": 20000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "American Express"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 본인+가족 카드 일시불·할부 이용금액(리볼빙은 최초 승인일)",
+   "grace": "신규 발급 시 카드 수령 등록월 다음 달 이용 건까지 전월 이용금액 미만도 혜택 제공",
+   "spendExclusions": [
+    "장기카드대출(카드론)",
+    "단기카드대출(현금서비스)",
+    "연회비",
+    "각종 수수료 및 이자",
+    "국제브랜드 수수료",
+    "해외서비스 수수료",
+    "세금 및 공과금(국세·지방세·수도·전기·도시가스 등)",
+    "상품권 등 현금성 유가증권·선불카드 구매·충전",
+    "아파트 관리비",
+    "자동납부 서비스 이용 수수료",
+    "유치원·초·중·고·대학·대학원 등록금",
+    "건강보험·국민연금·고용보험·산재보험",
+    "고속도로 통행 요금·후불하이패스",
+    "고속버스 이용 금액",
+    "무이자 할부 이용 금액"
+   ],
+   "benefitExclusions": [
+    "장기카드대출·단기카드대출",
+    "연회비·각종 수수료 및 이자",
+    "국제브랜드 수수료·해외서비스 수수료",
+    "세금 및 공과금",
+    "상품권 등 현금성 유가증권·선불카드 구매·충전",
+    "아파트 관리비·부동산 임대료(월세)",
+    "유치원·초·중·고·대학·대학원 등록금",
+    "건강보험·국민연금·고용보험·산재보험",
+    "고속도로 통행 요금·후불하이패스·고속버스",
+    "현대카드 다른 할인·무이자 할부 적용 결제 건"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "기본 적립",
+     "place": "국내외 가맹점(추가 혜택 대상점 제외)",
+     "value": "0.7%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "한도 없음",
+     "conditions": [
+      "전월 이용 금액 30만원 이상 시",
+      "추가 혜택 적용 시 기본 혜택 중복 미제공"
+     ]
+    },
+    {
+     "label": "NOL",
+     "place": "NOL 홈페이지·앱(기차·렌터카·MD샵·항공 국내선 제외)",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 15000,
+     "capScope": "월",
+     "limits": "월 최대 1만 5천 NOL 포인트",
+     "conditions": [
+      "전월 이용 금액 30만원 이상 시",
+      "기본 혜택 중복 미제공",
+      "NOL 카드 페이 결제 시 추가 혜택 적용"
+     ]
+    },
+    {
+     "label": "배달앱",
+     "place": "배달의민족, 요기요, 쿠팡이츠",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "영역별 월 1만 NOL 포인트",
+     "conditions": [
+      "대상점 공식 홈페이지·앱 내 결제 건",
+      "배달원·가맹점 직접 결제는 기본 혜택"
+     ]
+    },
+    {
+     "label": "편의점",
+     "place": "GS25, CU, 세븐일레븐, 이마트24",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "영역별 월 1만 NOL 포인트",
+     "conditions": [
+      "현장 결제 건에 한해 추가 혜택"
+     ]
+    },
+    {
+     "label": "해외 가맹점",
+     "place": "해외 온·오프라인 가맹점",
+     "value": "3%",
+     "valueType": "적립",
+     "minimumSpend": 300000,
+     "cap": 10000,
+     "capScope": "월",
+     "limits": "월 1만 NOL 포인트",
+     "conditions": [
+      "원화 결제 시 기본 혜택 적용"
+     ]
+    },
+    {
+     "label": "공항 라운지",
+     "place": "인천국제공항·김포국제공항·김해국제공항 제휴 라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": null,
+     "limits": "월 1회, 연 2회",
+     "conditions": [
+      "직전 3개월간 NOL 해외여행 상품 100만원 이상 이용",
+      "본인 회원 한정(THE LOUNGE 앱)"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "file": "현대카드 NOL 현대카드 가이드북(공시실용, 261214).pdf, 여신금융협회 심의필 제2026-C1a-17169호(2026.11.12)",
+     "docDate": "2026-11-12"
+    }
+   ],
+   "unverified": [
+    "NOL 현대카드 가이드북(2026-12-14 공시본) 기준"
+   ]
+  },
+  {
+   "cardId": "hyundai-nolrsv202612",
+   "queueKey": "hyundai-nolrsv202612",
+   "name": "NOL 현대카드 Reserve",
+   "cardType": "credit",
+   "status": "active",
+   "url": "https://www.hyundaicard.com/cpc/cr/CPCCR0201_01.hc?cardWcd=NOLE2P",
+   "termsUrl": "https://www.hyundaicard.com/upload/card/%EA%B0%80%EC%9D%B4%EB%93%9C%EB%B6%81_%EA%B3%B5%EC%8B%9C%EC%8B%A4%EC%9A%A9_NOL%20%ED%98%84%EB%8C%80%EC%B9%B4%EB%93%9C%20Reserve_261214.pdf",
+   "docDate": "2026-10-07",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 200000
+    },
+    {
+     "brand": "Visa",
+     "amount": 200000
+    }
+   ],
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "minimumSpend": 500000,
+   "spendBasis": "전월 1일~말일 본인+가족 카드 일시불·할부 이용금액(리볼빙은 최초 승인일)",
+   "grace": "신규 발급 시 카드 수령 등록월 다음 달 이용 건까지 전월 이용금액 미만도 혜택 제공",
+   "spendExclusions": [
+    "장기카드대출(카드론)",
+    "단기카드대출(현금서비스)",
+    "연회비",
+    "각종 수수료 및 이자",
+    "국제브랜드 수수료",
+    "해외서비스 수수료",
+    "세금 및 공과금(국세·지방세·수도·전기·도시가스 등)",
+    "상품권 등 현금성 유가증권·선불카드 구매·충전",
+    "아파트 관리비",
+    "자동납부 서비스 이용 수수료",
+    "유치원·초·중·고·대학·대학원 등록금",
+    "건강보험·국민연금·고용보험·산재보험",
+    "고속도로 통행 요금·후불하이패스",
+    "고속버스 이용 금액",
+    "무이자 할부 이용 금액"
+   ],
+   "benefitExclusions": [
+    "장기카드대출·단기카드대출",
+    "연회비·각종 수수료 및 이자",
+    "국제브랜드 수수료·해외서비스 수수료",
+    "세금 및 공과금",
+    "상품권 등 현금성 유가증권·선불카드 구매·충전",
+    "아파트 관리비·부동산 임대료(월세)",
+    "유치원·초·중·고·대학·대학원 등록금",
+    "건강보험·국민연금·고용보험·산재보험",
+    "고속도로 통행 요금·후불하이패스·고속버스",
+    "현대카드 다른 할인·무이자 할부 적용 결제 건"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "기본 적립",
+     "place": "국내외 가맹점(추가 혜택 대상점 제외)",
+     "value": "1%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "한도 없음",
+     "conditions": [
+      "전월 이용 금액 50만원 이상 시",
+      "추가 혜택 적용 시 기본 혜택 중복 미제공",
+      "추가 혜택 한도 초과 시 1% 적립"
+     ]
+    },
+    {
+     "label": "NOL",
+     "place": "NOL 홈페이지·앱(기차·렌터카·MD샵·항공 국내선 제외)",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 40000,
+     "capScope": "월",
+     "limits": "월 최대 4만 NOL 포인트",
+     "conditions": [
+      "전월 이용 금액 50만원 이상 시",
+      "기본 혜택 중복 미제공",
+      "NOL 카드 페이 결제 시 추가 혜택 적용"
+     ]
+    },
+    {
+     "label": "해외 가맹점",
+     "place": "해외 온·오프라인 가맹점",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 15000,
+     "capScope": "월",
+     "limits": "월 최대 1만 5천 NOL 포인트",
+     "conditions": [
+      "원화 결제 시 기본 혜택 적용"
+     ]
+    },
+    {
+     "label": "온라인몰",
+     "place": "네이버플러스 스토어, 쿠팡, G마켓, 옥션, SSG.COM, CJ온스타일, 현대Hmall, GS SHOP, 롯데ON, 컬리",
+     "value": "5%",
+     "valueType": "적립",
+     "minimumSpend": 500000,
+     "cap": 15000,
+     "capScope": "월",
+     "limits": "월 최대 1만 5천 NOL 포인트",
+     "conditions": [
+      "공식 홈페이지·앱 내 결제 건",
+      "쿠팡이츠 결제는 기본 혜택 적용"
+     ]
+    },
+    {
+     "label": "연간 보너스",
+     "place": "NOL 포인트 적립(연 1회)",
+     "value": "15만 NOL 포인트",
+     "valueType": "적립",
+     "minimumSpend": 0,
+     "cap": null,
+     "capScope": "연",
+     "limits": "연 1회, 첫해 100만·2차년도 1,200만원",
+     "conditions": [
+      "발급 첫해 누적 이용 금액 100만원 이상",
+      "2차년도 이후 전년도 이용 금액 1,200만원 이상",
+      "본인 회원 한정"
+     ]
+    },
+    {
+     "label": "공항 라운지",
+     "place": "국내외 1,000여 개 공항 라운지",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "연",
+     "limits": "연 5회",
+     "conditions": [
+      "전월 이용 금액 50만원 이상 시",
+      "본인 회원 한정(THE LOUNGE 앱)"
+     ]
+    },
+    {
+     "label": "발레파킹",
+     "place": "인천국제공항(제1·2여객터미널), 소피텔 앰버서더 서울, 그랜드 워커힐 서울, 비스타 워커힐 서울",
+     "value": "무료",
+     "valueType": "무료",
+     "minimumSpend": 500000,
+     "cap": null,
+     "capScope": "월",
+     "limits": "공항·호텔 통합 월 5회",
+     "conditions": [
+      "전월 이용 금액 50만원 이상 시",
+      "본인 회원 및 본인 탑승 차량 한정",
+      "호텔 이용 영수증 지참 필수"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "file": "현대카드 NOL 현대카드 Reserve 가이드북(공시실용, 261214).pdf, 여신금융협회 심의필 제2026-C1a-15298호(2026.10.07)",
+     "docDate": "2026-10-07"
+    }
+   ],
+   "unverified": [
+    "NOL 현대카드 Reserve 가이드북(2026-12-14 공시본) 기준"
+   ]
+  }
+ ]
+}
