@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T06:46:38+09:00",
+  "generatedAt": "2026-12-21T23:37:30+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -7,15 +7,21 @@
     "ChatGPT": {
       "noteFile": "data/agent-notes/chatgpt.json",
       "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-      "updatedAt": "2026-12-15T17:34:00+09:00",
+      "updatedAt": "2026-12-21T23:37:26+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1084,
+        "number": 1087,
         "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
-        "mergedAt": "2026-12-20T21:20:57Z",
-        "mergedAtKST": "2026-12-21 06:20"
+        "mergedAt": "2026-12-21T00:50:56Z",
+        "mergedAtKST": "2026-12-21 09:50"
       },
       "runs": [
+        {
+          "at": "2026-12-21T23:37:26+09:00",
+          "kind": "stocks-ui",
+          "summary": "증시상황 디벨롭몽 채널 추가. 로컬 RSS 접근 차단으로 첫 수집은 배포에서 확인. 수집·보존 테스트 및 360·1440px 탭과 링크 확인.",
+          "queueKeys": []
+        },
         {
           "at": "2026-12-15T17:34:00+09:00",
           "kind": "cards-ui",
@@ -1011,10 +1017,10 @@
       "updatedAt": "2026-12-21T06:47:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1085,
-        "title": "chore(agent): 12-21 전 영역 최신화 기록 — 카드 4건·미러 동기화·피킹률 0건 유지",
-        "mergedAt": "2026-12-20T21:29:00Z",
-        "mergedAtKST": "2026-12-21 06:29"
+        "number": 1086,
+        "title": "chore(agent): 12-21 최종 3곳 대조 기록",
+        "mergedAt": "2026-12-20T21:46:58Z",
+        "mergedAtKST": "2026-12-21 06:46"
       },
       "runs": [
         {
@@ -2537,7 +2543,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 431.3,
+      "ageHours": 448.1,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2684,6 +2690,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1087,
+      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/yt-summary-20261221-0950",
+      "state": "MERGED",
+      "mergedAt": "2026-12-21T00:50:56Z",
+      "mergedAtKST": "2026-12-21 09:50",
+      "createdAt": "2026-12-21T00:50:53Z",
+      "createdAtKST": "2026-12-21 09:50",
+      "area": "1파일 · data/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/1087"
+    },
+    {
+      "number": 1086,
+      "title": "chore(agent): 12-21 최종 3곳 대조 기록",
+      "agent": "Pickle",
+      "branch": "ai/pickle/record-1221b",
+      "state": "MERGED",
+      "mergedAt": "2026-12-20T21:46:58Z",
+      "mergedAtKST": "2026-12-21 06:46",
+      "createdAt": "2026-12-20T21:46:41Z",
+      "createdAtKST": "2026-12-21 06:46",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1086"
+    },
     {
       "number": 1085,
       "title": "chore(agent): 12-21 전 영역 최신화 기록 — 카드 4건·미러 동기화·피킹률 0건 유지",
@@ -3187,34 +3221,6 @@
       "area": "1파일 · data/ 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/1049"
-    },
-    {
-      "number": 1047,
-      "title": "data(savings): 2026-12-16 금리 갱신, 예금 5·적금 2 추가",
-      "agent": "Claude",
-      "branch": "ai/claude/savings-2026-12-16",
-      "state": "MERGED",
-      "mergedAt": "2026-12-16T07:18:40Z",
-      "mergedAtKST": "2026-12-16 16:18",
-      "createdAt": "2026-12-16T07:18:12Z",
-      "createdAtKST": "2026-12-16 16:18",
-      "area": "4파일 · docs/ 1 · savings/ 1 · tools/savings 1 외 1곳",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/1047"
-    },
-    {
-      "number": 1046,
-      "title": "fix(stocks): 미국 종가가 하루 전으로 되돌아가지 않게 최근 종가 보관",
-      "agent": "기타",
-      "branch": "fix/us-close-rollback",
-      "state": "MERGED",
-      "mergedAt": "2026-12-16T07:09:07Z",
-      "mergedAtKST": "2026-12-16 16:09",
-      "createdAt": "2026-12-16T07:08:03Z",
-      "createdAtKST": "2026-12-16 16:08",
-      "area": "7파일 · tools/ungjup 3 · 루트 2 · .github/ 1 외 1곳",
-      "files": 7,
-      "url": "https://github.com/uio412-source/my-website/pull/1046"
     }
   ],
   "queue": {

@@ -1,9 +1,9 @@
 /* 인사이트 '증시상황' — data/ungjup/youtube_live.json(배포 때 tools/ungjup/youtube_live.py가 갱신)의 채널 카드를 가로로 넘겨 봄.
-   카드마다 최신 영상 썸네일 → 누르면 그 자리에서 재생, 날짜 칩으로 최근 4개 중 고름. 영상이 없는 채널은 숨김. */
+   카드마다 최신 영상 썸네일 → 누르면 그 자리에서 재생, 날짜 칩으로 최근 4개 중 고름. 영상이 없으면 link_only 채널만 바로가기 표시. */
 (() => {
   const row = document.getElementById("yt-row"), tabs = document.getElementById("yt-tabs"), sec = document.getElementById("yt-live");
   if (!row || !tabs || !sec) return;
-  const SHORT = { oson: "오선", orlando: "올랜도 킴", jieun: "이지은", wepoll: "위폴", supe: "수페TV" };
+  const SHORT = { oson: "오선", orlando: "올랜도 킴", jieun: "이지은", wepoll: "위폴", supe: "수페TV", developmong: "디벨롭몽" };
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const md = (d) => (d || "").slice(5).replace("-", ".");
   const ID = /^[A-Za-z0-9_-]{11}$/;

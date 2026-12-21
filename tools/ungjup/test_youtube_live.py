@@ -37,7 +37,14 @@ REPO = {"updated": "2026-12-12 01:00 UTC", "channels": [
 
 d = y.build(REPO, None, {"oson": rows}, NOW)
 o = d["channels"][0]
-assert [c["key"] for c in d["channels"]] == ["oson", "orlando", "jieun", "wepoll", "supe"]
+assert [c["key"] for c in d["channels"]] == ["oson", "orlando", "jieun", "wepoll", "supe", "developmong"]
+mong = y.channel_of(d, "developmong")
+assert (mong["handle"], mong["channel_id"]) == ("@developmong", "UCvrOll07bwpNzGhBHRB5_yw")
+assert mong["link_only"] and not mong["items"]
+loaded = y.build(REPO, None, {"developmong": rows2}, NOW)
+assert y.channel_of(loaded, "developmong")["items"] == rows2
+assert not y.channel_of(loaded, "developmong").get("link_only")
+assert y.channel_of(y.build(REPO, loaded, {}, NOW), "developmong")["items"] == rows2
 supe = y.build(REPO, None, {'supe': rows2}, NOW)
 assert y.channel_of(supe, 'supe')['items'] == rows2
 assert y.channel_of(y.build(REPO, supe, {}, NOW), 'supe')['items'] == rows2

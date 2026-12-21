@@ -1,4 +1,4 @@
-"""인사이트 '증시상황' 유튜브 5채널 최신 영상 4개씩과 요약 자동 갱신 → data/ungjup/youtube_live.json
+"""인사이트 '증시상황' 유튜브 6채널 최신 영상 4개씩과 요약 자동 갱신 → data/ungjup/youtube_live.json
 
   python tools/ungjup/youtube_live.py            # 배포 때 실행(deploy.yml·cloudflare_build.sh). 결과는 배포본에만, 커밋 안 함
   python tools/ungjup/youtube_live.py --offline  # 네트워크 없이 저장소 파일만 정리(테스트용)
@@ -9,7 +9,7 @@
   · 오선의 미국 증시: 제목에 '오늘의 요약'이 든 영상. 날짜는 제목 끝 날짜, 없으면 게시일.
   · 올랜도 킴 미국주식: 채널 새 영상(쇼츠 제외).
   · 이지은의 이지스탁: '핵심 이슈 요약' 재생목록(쇼츠 제외).
-  · 위폴·수페TV: 채널 새 영상(쇼츠 제외).
+  · 위폴·수페TV·디벨롭몽: 채널 새 영상(쇼츠 제외).
   요약은 검토본·기존 자료와 RSS 요점/챕터를 합치고, 없는 영상만 자막에서 추립니다. 같은 영상 ID에만 재사용.
   게시일은 한국 날짜로 적습니다.
 - 언제: deploy.yml 일정 '0 1 * * 1-6'(월~토 한국시간 10:00)과 그 밖의 모든 배포 때.
@@ -51,6 +51,8 @@ CHANNELS = [
      "topic": "라이브 방송"},
     {"key": "supe", "name": "수페TV", "handle": "@supe-tv", "channel_id": "UCfnqgWlC5IvJEAPTmyjaixA",
      "topic": "미국주식·ETF·배당"},
+    {"key": "developmong", "name": "웅덩이매매법 디벨롭몽 - 미국주식", "handle": "@developmong",
+     "channel_id": "UCvrOll07bwpNzGhBHRB5_yw", "topic": "미국주식·웅덩이매매법", "link_only": True},
 ]
 
 
@@ -172,7 +174,7 @@ def build_channel(ch, repo_c, live_c, feed_rows, now):
            "updated": updated, "items": items}
     if ch.get("playlist"):
         out["playlist"] = ch["playlist"]
-    if ch.get("link_only"):
+    if ch.get("link_only") and not items:
         out["link_only"] = True
     return out
 
