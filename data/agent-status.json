@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T02:48:12+09:00",
+  "generatedAt": "2026-12-22T06:43:37+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-12-21T23:37:26+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1088,
-        "title": "Mr. Stocks 인사이트에 디벨롭몽 추가",
-        "mergedAt": "2026-12-21T14:37:54Z",
-        "mergedAtKST": "2026-12-21 23:37"
+        "number": 1092,
+        "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
+        "mergedAt": "2026-12-21T21:21:02Z",
+        "mergedAtKST": "2026-12-22 06:21"
       },
       "runs": [
         {
@@ -1014,15 +1014,67 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-22T02:48:07+09:00",
+      "updatedAt": "2026-12-22T06:45:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1089,
-        "title": "data(2026-12-22): 18일차 야간 카드 검수 — 전북 1st플래티늄+·NOL 현대카드 2종·우체국 남원사랑 신설, 삼성·신협 보정",
-        "mergedAt": "2026-12-21T17:47:42Z",
-        "mergedAtKST": "2026-12-22 02:47"
+        "number": 1091,
+        "title": "data(2026-12-22): KB국민카드 트래블러스 체크카드X클룩 할인쿠폰(1002910)",
+        "mergedAt": "2026-12-21T21:29:12Z",
+        "mergedAtKST": "2026-12-22 06:29"
       },
       "runs": [
+        {
+          "at": "2026-12-22T06:45:00+09:00",
+          "kind": "all-areas",
+          "pr": 1091,
+          "summary": "12-22(화) 전 영역 통합 최신화. ① 카드 이벤트: 하나 MKEVT1000M.ajax 1~5쪽 92건(최신 게시 2026.12.07 → 신규 0)·KB 진행중 105건(9쪽)+브랜드 할인 24건 전수 → 신규 1건 KB국민 트래블러스체크카드X클룩 할인쿠폰(1002910, 12-21~2027-03-31, USD 결제 최대 390달러 쿠폰)·NH농협 POST 70건(삼성화재 자동차보험 6464·홀인원보험 6377 광고 제외)·카카오페이 19·네이버페이 19 전수 일치·BC 페이북 94건 신규 카드혜택 0(로스트아크 2026120011 보류 유지)·현대 85건(4쪽)·삼성 12건(하나투어 밍글링 투어 3766475 isAd·K Car 3764344 할부금융 제외) 신규 0. 우리카드 진행중 목록 45건 전수(더보기 끝까지) 중 inbox에 없던 구 여행·제휴 이벤트 17건(아고다 10%·호텔스닷컴 10%·Hertz 10%·Avis 최대 35%·돈키호테·신라면세점·공항 라운지·공항 식당·트립닷컴·자유의 여신상 크루즈·해외 여행자보험·H Mart 6만원·Grab 트래블패스·HoteLux Elite·마이아트뮤지엄 30%·V클럽 무이자·더중앙플러스) 상세 원문까지 확인해 등록 → 수집 PR #1091(2026-12-22-kb-pickle·2026-12-22-woori-pickle) 06:29 자동 머지 → 06:31 배포. 롯데 최신순 상단 9건 12-21 수집분 3건·기등록 6건과 동일(12-22 신규 게시 없음)·신한 목록 SPA 미확인. ② 상품공시실: 신한 '일부 상품 발급 중단 안내'(12-15, 12-22 16:20 시행) 변동 없음·현대 CPUUG2001_04.hc 최신 출시 2026-10-01 세스코 그대로·BC 금융상품약관 상품공시실 최근 발급중단 없음(최신 2026.09.30) — 우리 상품공시실 H1CCT211S00.do 타임아웃·하나 공지목록 파라미터 필요·NH 공지 PDF 서비스 점검 HTML·KB 상품공시실 목록 미확인. ③ 피킹률: picking_audit 카드 1,582·요율 모델 483·피킹률 1,430·정리본 1,560, 0건 유지 항목 모두 0(A2·A4·A8·A9·A10·A11·A13~A18·C1·C2), A1 6·A3 54·A5 25·A6 50·A7 226·A12 24·B1 141·B2 751 — 18일차 야간 검수(#1089)와 동일(회귀 없음). ④ 유튜브: 6채널 24편. 06:21 Mac/ChatGPT 동기화 PR #1092로 위폴 h-D8ACnzXmI(12-21)·디벨롭몽 4편 캡션 요약 반영 → 24/24 요약. 신규 1편 올랜도 킴 bOMw1I1uuOw 「(아이온큐,실스큐) 두 종목 매매전략은 어떻게?」(2026-12-21 10:28 KST) 자막 RequestBlocked·설명란 제휴링크뿐 → 요약 보류(목록 미노출). 이월 4편(atlWZJD0IHM·TUKdwFfjaGI·yPdy5w1z5hU·5Z9sBype0i0)도 설명란에 근거 없음(자막 차단) → 보류 유지. ⑤ 주식: 3곳 index qqq 668·spy 603·gld 981·ks200 964·btc 902~903 모두 12-21 종가(06:29~06:40 UTC 갱신), hlv 11종·hindex 11종(개발 국내 12-21, 미러·운영 005930·000660 12-18 — 미러 빌드 구버전). ⑥ Earn: 실시간 USDT 4.51·USDC 4.94~4.96·USDE 4.75·XUSD 2.93·USD1 0.63·TUSD 2.21·FDUSD 0.45·BFUSD 1.46·U 3.80·RWUSD 3.70. 예적금: 케이뱅크 주거래우대 자유적금 3.70/4.30·플러스박스 1.81/2.50(12-17 조회기준) 페이지 일치, 케이뱅크 내맘대로 정기예금·토스뱅크 SPA 미확인(12-16 저장값). ⑦ 호텔·여행: hotels 30건(12-19)·만료 0; Accor deals-corner 8개 오퍼 신규 없음·Hyatt 오퍼 페이지 신규 없음(신규 호텔 2배 보류 유지)·Marriott·IHG 미확인; pay-events-pay 7건·pay-events 103건(신규 반영)·vendor 51건·prep 12-22; fx 12-21 USD 1,333.26·JPY100 824.92. ⑧ 미러 #86 동기화(18일차 card-terms 5·카드 이벤트 2·terms-plans) → 미러 배포 06:33에서 PAYCO 0건으로 pay-events-pay 4건 → 재실행 2회(06:40·06:42)로 7건 복구. 미러 card-list 1,582·단종 동일. ⑨ 3곳 대조: 이벤트 청크에 KB 1002910·우리 17건 포함(개발=운영 md5 bd909e7a, 미러 길이 동일), hotels 30·fx 12-21·earn 21:30~21:41Z·savings 12-16·card-list 1,582 3곳 일치. 차이: 미러 youtube 5채널(디벨롭몽 코드 미반영)·미러/운영 hindex 삼성전자·SK하이닉스 12-18.",
+          "tests": "inbox.py validate 718파일 통과 · picking_audit 0건 유지 항목 회귀 없음(카드 1,582·피킹률 1,430) · tools/data unittest 136건 OK · test_youtube_live 통과 · 유료 모델 0회 · node 없음(calc·picking-parity·curation·savings/test·news-dedupe 미실행)",
+          "skipped": [
+            {
+              "target": "유튜브 신규 영상 bOMw1I1uuOw 요약",
+              "reason": "올랜도 킴 「(아이온큐,실스큐) 두 종목 매매전략은 어떻게?」(2026-12-21 10:28 KST) — youtube-transcript-api RequestBlocked, RSS 설명란은 앱 홍보·제휴링크뿐. 근거 없어 요약 보류(목록 미노출)",
+              "retry": "Mac 로컬 자막 요약 동기화 또는 자막 허용 러너에서 재시도",
+              "status": "open"
+            },
+            {
+              "target": "케이뱅크 내맘대로 정기예금·토스뱅크 예적금 금리",
+              "reason": "SPA/JS 렌더로 당일 수치 미확인(12-16 저장값 유지). 케이뱅크 주거래우대 자유적금 3.70/4.30·플러스박스 1.81/2.50은 12-17 조회기준 페이지 일치 확인",
+              "retry": "브라우저 또는 finlife API로 재확인",
+              "status": "open"
+            },
+            {
+              "target": "우리카드 상품공시실·하나카드 공지목록·NH농협 공지 PDF·KB 상품공시실",
+              "reason": "우리 H1CCT211S00.do 브라우저 타임아웃, 하나 MKANNC0020M.web 파라미터 필요, NH 공지 PDF가 '홈페이지 제공서비스 일시 중단 안내' HTML 반환, KB 상품공시실은 정적 공시 안내만",
+              "retry": "사이트 복구·파라미터 확보 후 재확인",
+              "status": "open"
+            },
+            {
+              "target": "호텔 체인 프로모 페이지(Marriott·IHG) 12-22",
+              "reason": "IHG 403, Marriott JS 렌더로 미확인 — Accor deals-corner 8개 오퍼·Hyatt 오퍼 페이지는 신규 없음 확인",
+              "retry": "브라우저로 IHG·Marriott 확인",
+              "status": "open"
+            },
+            {
+              "target": "미러·운영 holdings/index 삼성전자·SK하이닉스 12-18 스테일",
+              "reason": "미러 build.py가 최신 recent.py 패치 이전 버전이라 KRX 마지막 거래일 보충 누락(개발은 12-21)",
+              "retry": "미러 tools/ungjup/build.py·recent.py 동기화(코드 동기화 PR)",
+              "status": "open"
+            },
+            {
+              "target": "미러 유튜브 5채널(디벨롭몽 누락)",
+              "reason": "미러 youtube_live.py 구버전이라 developmong 채널 미포함(개발·운영 6채널)",
+              "retry": "미러 tools/ungjup/youtube_live.py 동기화",
+              "status": "open"
+            },
+            {
+              "target": "우리카드 진행중 목록 구 이벤트 17건 누락",
+              "reason": "이전 회차 목록 상단 30건까지만 확인해 31~45번째 구 여행·제휴 이벤트가 inbox에 없었음",
+              "retry": "—",
+              "status": "resolved",
+              "ref": "PR #1091 (12-22): 상세 원문 movePrgEvntDtl.do 확인 후 17건 등록"
+            }
+          ]
+        },
         {
           "at": "2026-12-22T02:48:07+09:00",
           "kind": "card-terms",
@@ -2263,7 +2315,7 @@
           ]
         }
       ],
-      "openIssues": 5
+      "openIssues": 11
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -2606,7 +2658,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 451.3,
+      "ageHours": 455.2,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2753,6 +2805,48 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1091,
+      "title": "data(2026-12-22): KB국민카드 트래블러스 체크카드X클룩 할인쿠폰(1002910)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-12-22-pickle2",
+      "state": "MERGED",
+      "mergedAt": "2026-12-21T21:29:12Z",
+      "mergedAtKST": "2026-12-22 06:29",
+      "createdAt": "2026-12-21T21:08:18Z",
+      "createdAtKST": "2026-12-22 06:08",
+      "area": "2파일 · data/inbox/card-events 2",
+      "files": 2,
+      "url": "https://github.com/uio412-source/my-website/pull/1091"
+    },
+    {
+      "number": 1092,
+      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/yt-summary-20261222-0620",
+      "state": "MERGED",
+      "mergedAt": "2026-12-21T21:21:02Z",
+      "mergedAtKST": "2026-12-22 06:21",
+      "createdAt": "2026-12-21T21:20:58Z",
+      "createdAtKST": "2026-12-22 06:20",
+      "area": "1파일 · data/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/1092"
+    },
+    {
+      "number": 1090,
+      "title": "chore(agent): 12-22 18일차 검수 기록 — 대기열 3항목 완료·현황판 동기화 (#1089)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/record-2026-12-22",
+      "state": "MERGED",
+      "mergedAt": "2026-12-21T17:48:52Z",
+      "mergedAtKST": "2026-12-22 02:48",
+      "createdAt": "2026-12-21T17:48:21Z",
+      "createdAtKST": "2026-12-22 02:48",
+      "area": "4파일 · data/ 3 · docs/ 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/1090"
+    },
     {
       "number": 1089,
       "title": "data(2026-12-22): 18일차 야간 카드 검수 — 전북 1st플래티늄+·NOL 현대카드 2종·우체국 남원사랑 신설, 삼성·신협 보정",
@@ -3242,48 +3336,6 @@
       "area": "1파일 · data/inbox/card-products 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/1053"
-    },
-    {
-      "number": 1052,
-      "title": "data(2026-12-17 2차): KB·현대·롯데·우리 이벤트 누락분 17건 + 하얏트 Homes & Hideaways 2X",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-17-pickle2",
-      "state": "MERGED",
-      "mergedAt": "2026-12-16T21:29:59Z",
-      "mergedAtKST": "2026-12-17 06:29",
-      "createdAt": "2026-12-16T21:29:18Z",
-      "createdAtKST": "2026-12-17 06:29",
-      "area": "5파일 · data/inbox/card-events 4 · data/inbox/hotel-events 1",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/1052"
-    },
-    {
-      "number": 1051,
-      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/yt-summary-20261217-0620",
-      "state": "MERGED",
-      "mergedAt": "2026-12-16T21:20:22Z",
-      "mergedAtKST": "2026-12-17 06:20",
-      "createdAt": "2026-12-16T21:20:18Z",
-      "createdAtKST": "2026-12-17 06:20",
-      "area": "1파일 · data/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/1051"
-    },
-    {
-      "number": 1050,
-      "title": "insights: 12-17 신규 4편 요약 — 이지은 4줄 reviewed, 3편 자동 자막요약 보류",
-      "agent": "Pickle",
-      "branch": "ai/pickle/youtube-1217b",
-      "state": "MERGED",
-      "mergedAt": "2026-12-16T21:11:03Z",
-      "mergedAtKST": "2026-12-17 06:11",
-      "createdAt": "2026-12-16T21:07:07Z",
-      "createdAtKST": "2026-12-17 06:07",
-      "area": "2파일 · data/ 2",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/1050"
     }
   ],
   "queue": {
@@ -4105,10 +4157,55 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "미러 유튜브 5채널(디벨롭몽 누락)",
+      "status": "open",
+      "reason": "미러 youtube_live.py 구버전이라 developmong 채널 미포함(개발·운영 6채널)",
+      "retry": "미러 tools/ungjup/youtube_live.py 동기화",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "미러·운영 holdings/index 삼성전자·SK하이닉스 12-18 스테일",
+      "status": "open",
+      "reason": "미러 build.py가 최신 recent.py 패치 이전 버전이라 KRX 마지막 거래일 보충 누락(개발은 12-21)",
+      "retry": "미러 tools/ungjup/build.py·recent.py 동기화(코드 동기화 PR)",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "신한카드 진행중 이벤트 목록",
       "status": "open",
       "reason": "PC pconts 목록 302→404, 모바일 MOBFW11011C02.shc는 총 건수 빈 렌더(서버 데이터 누락)",
       "retry": "상세 페이지(/pconts/html/benefit/event/<id>_2239.html)는 정상 — 검색 리드로 신규 ID 찾아 상세 검증",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "우리카드 상품공시실·하나카드 공지목록·NH농협 공지 PDF·KB 상품공시실",
+      "status": "open",
+      "reason": "우리 H1CCT211S00.do 브라우저 타임아웃, 하나 MKANNC0020M.web 파라미터 필요, NH 공지 PDF가 '홈페이지 제공서비스 일시 중단 안내' HTML 반환, KB 상품공시실은 정적 공시 안내만",
+      "retry": "사이트 복구·파라미터 확보 후 재확인",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "유튜브 신규 영상 bOMw1I1uuOw 요약",
+      "status": "open",
+      "reason": "올랜도 킴 「(아이온큐,실스큐) 두 종목 매매전략은 어떻게?」(2026-12-21 10:28 KST) — youtube-transcript-api RequestBlocked, RSS 설명란은 앱 홍보·제휴링크뿐. 근거 없어 요약 보류(목록 미노출)",
+      "retry": "Mac 로컬 자막 요약 동기화 또는 자막 허용 러너에서 재시도",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "케이뱅크 내맘대로 정기예금·토스뱅크 예적금 금리",
+      "status": "open",
+      "reason": "SPA/JS 렌더로 당일 수치 미확인(12-16 저장값 유지). 케이뱅크 주거래우대 자유적금 3.70/4.30·플러스박스 1.81/2.50은 12-17 조회기준 페이지 일치 확인",
+      "retry": "브라우저 또는 finlife API로 재확인",
       "ref": ""
     },
     {
@@ -4127,6 +4224,15 @@
       "status": "open",
       "reason": "DB cardId 없음/발급사 불일치",
       "retry": "카드 DB에 해당 상품이 생기면 등록",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "호텔 체인 프로모 페이지(Marriott·IHG) 12-22",
+      "status": "open",
+      "reason": "IHG 403, Marriott JS 렌더로 미확인 — Accor deals-corner 8개 오퍼·Hyatt 오퍼 페이지는 신규 없음 확인",
+      "retry": "브라우저로 IHG·Marriott 확인",
       "ref": ""
     },
     {
@@ -4299,6 +4405,15 @@
       "reason": "미러 라이브 31건(개발·운영 29건). 예약 마감된 accor-2x-stay-dine-festive-2026(bookBy 12-13)·accor-qatar-link-1000-2026(bookBy 12-14)이 미러에서만 남음",
       "retry": "미러 병합 코드가 bookBy 지난 항목을 제외하도록 맞춘 뒤 재생성",
       "ref": "미러 라이브 30건(12-19)·개발·운영과 동일 (PR #81 배포 후 확인)"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "우리카드 진행중 목록 구 이벤트 17건 누락",
+      "status": "resolved",
+      "reason": "이전 회차 목록 상단 30건까지만 확인해 31~45번째 구 여행·제휴 이벤트가 inbox에 없었음",
+      "retry": "—",
+      "ref": "PR #1091 (12-22): 상세 원문 movePrgEvntDtl.do 확인 후 17건 등록"
     },
     {
       "date": "2026-11-30",
