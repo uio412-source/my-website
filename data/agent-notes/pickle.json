@@ -1,9 +1,72 @@
 {
   "agent": "Pickle",
   "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-  "updatedAt": "2026-12-21T06:47:00+09:00",
+  "updatedAt": "2026-12-22T02:48:07+09:00",
   "lock": null,
   "runs": [
+    {
+      "at": "2026-12-22T02:48:07+09:00",
+      "kind": "card-terms",
+      "pr": 1089,
+      "summary": "18일차 야간 검수. 17일차 이월분(전북 2·신협 cu-credit-2) + 삼성 B1 8장(__NUXT__) + collect-queue todo(NOL 현대카드 2·우체국 남원사랑 체크) = 원문 대조 14장, 정리본 11장 수정. jb-credit-1 1st플래티늄+: 바우처 1줄→6줄(기본 0.7%·건당 10만원 이상 0.5%·골프장·영화관 3,000원·ATM 월 5회 면제·바우처 6종), docDate 2024-12-11→2019-03-04 → terms_to_plans 패치로 B1 해소(0.4%). cu-credit-2 B.Big(삑): 온라인 영화 예매 할인·grace·전전월 기준 보완. 삼성 6장 docDate 정정(aap1451 2026-03-26·aap1894 2026-02-13·aap1870 2026-07-10·abp1517 2025-02-27·abp1542 2017-08-29·abp0508 2016-03-25; abp1871·aap1450 기존 일치). 신설: hyundai-nol202612 NOL 현대카드(6줄, 2026-11-12)·hyundai-nolrsv202612 NOL 현대카드 Reserve(7줄, 2026-10-07)·post-600107330301 우체국 남원사랑 체크카드(7줄, 2023-05-03, 피킹률 1.67%). 수정 없음 확인: jb-debit-7(스마트캐시백체크, 2018-05-31)·abp1871·aap1450. 매일 최신화: 하나 이벤트 1쪽 20건 신규 0(최신 60727)·NH 목록 1쪽 12건 전부 기존분. 유료 모델 0회.",
+      "tests": "inbox.py validate 새 파일 오류 0(기존 12-12 Claude card-events listCheck 3건만) · unittest test_picking_audit 39건 OK · terms_to_rules 61장 내용 동일(미커밋) · terms_to_plans 전체 재생성 878장 vs 커밋 1,198장 → 대상 2장(jb-credit-1·post-600107330301)만 패치 · picking_audit 카드 1,582·피킹률 1,428→1,430·B1 142→141·B2 748→751·정리본 1,557→1,560·A3 54·A6 50·A12 24·A13~A18 0 유지",
+      "changedCards": [
+        "jb-credit-1",
+        "cu-credit-2",
+        "samsung-aap1451",
+        "samsung-aap1894",
+        "samsung-aap1870",
+        "samsung-abp1517",
+        "samsung-abp1542",
+        "samsung-abp0508",
+        "hyundai-nol202612",
+        "hyundai-nolrsv202612",
+        "post-600107330301"
+      ],
+      "queueKeys": [
+        "hyundai-nol202612",
+        "hyundai-nolrsv202612",
+        "post-600107330301"
+      ],
+      "skipped": [
+        {
+          "target": "hana-16798 대구로 카드",
+          "reason": "모바일 CD_PD_SEQ=16798/16797 → 내게 맞는 카드 찾기, PC OPI41000000D → 카드 한눈에 보기 목록(현재 카드 목록에 없음) — 상세 원문 미확보",
+          "retry": "하나카드 상품공시실·카드 목록에서 상세/판매중지 여부 재확인",
+          "status": "open"
+        },
+        {
+          "target": "lotte-P11162-A11162 더케이 손해보험 롯데카드",
+          "reason": "롯데 상세 API detail-search.lc가 「존재하지 않는 상품입니다」 반환",
+          "retry": "롯데 상품공시실·다른 코드로 재확인",
+          "status": "open"
+        },
+        {
+          "target": "suhyup-244 비자플래티늄(개인)",
+          "reason": "수협 목록에 「판매중지상품」 표시 — 단종 공지 시행일 미확인",
+          "retry": "수협 공지에서 신규 발급 중단 시행일 확인 후 card-products 검토",
+          "status": "open"
+        },
+        {
+          "target": "jb-debit-1~4 전북 체크 4종 · suhyup-403/976/496 전용카드 · shinhan-202612140001",
+          "reason": "전북 모바일 카드몰 JS · 수협 e나라도움·보탬e 전용 · 신한은 Grok 담당",
+          "retry": "다음 회차 전북 카드몰 상세 URL 확보",
+          "status": "open"
+        },
+        {
+          "target": "terms_to_plans 전체 재생성",
+          "reason": "커밋본 1,200장 vs 재생성 863장 드리프트 — 정책대로 대상 2장만 패치",
+          "retry": "수정 카드만 손 패치, 전체 재생성 금지",
+          "status": "workaround"
+        },
+        {
+          "target": "카드 이벤트·호텔·여행·상품공시실 신규 sweep",
+          "reason": "18일차 야간 검수 시간 범위 — 하나 1쪽·NH 1쪽(신규 0)만 확인",
+          "retry": "당일 06:25 전 영역 최신화 실행",
+          "status": "open"
+        }
+      ]
+    },
     {
       "at": "2026-12-20T06:25:00+09:00",
       "kind": "all-areas",
