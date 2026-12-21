@@ -1,0 +1,248 @@
+{
+ "type": "card-terms",
+ "issuer": "우체국예금",
+ "collectedAt": "2026-12-22",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "post-600107330301",
+   "queueKey": "post-600107330301",
+   "name": "우체국 남원사랑 체크카드",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=600107330301",
+   "termsUrl": null,
+   "docDate": "2023-05-03",
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": null
+    }
+   ],
+   "brands": [
+    "국내전용"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 국내 이용금액(지역화폐 체크카드 이용금액 포함)",
+   "grace": "신규발급 시 발급월 포함 다음 월말까지 실적 미달에도 최소 기준 한도 적용",
+   "spendExclusions": [
+    "제세공과금",
+    "대학등록금",
+    "상품권 구매금액",
+    "현금카드 이용액"
+   ],
+   "benefitExclusions": [
+    "상품권·선불카드·기프트카드 구매 및 충전금액(지역화폐 체크카드 이용금액 제외)",
+    "간편결제 등록 이용 시 혜택 제외될 수 있음"
+   ],
+   "brandPrograms": [],
+   "benefits": [
+    {
+     "label": "온라인 쇼핑",
+     "place": "G마켓, 옥션, 11번가, 쿠팡",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "건당 이용금액 3만원 이상",
+     "conditions": [
+      "월 캐시백 한도 내 제공"
+     ]
+    },
+    {
+     "label": "홈쇼핑",
+     "place": "CJ오쇼핑, GS SHOP, 현대홈쇼핑, 롯데홈쇼핑, NS홈쇼핑, 홈앤쇼핑, 공영홈쇼핑",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "건당 이용금액 5만원 이상",
+     "conditions": [
+      "온라인·모바일앱 이용건 포함"
+     ]
+    },
+    {
+     "label": "대형마트",
+     "place": "이마트, 롯데마트, 홈플러스, 농협하나로마트/클럽",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "건당 3만원 이상, 월 2회",
+     "conditions": [
+      "기업형 슈퍼마켓 및 온라인몰·모바일앱 제외"
+     ]
+    },
+    {
+     "label": "편의점",
+     "place": "GS25, CU, 이마트24",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "월 2회",
+     "conditions": [
+      "월 캐시백 한도 내 제공"
+     ]
+    },
+    {
+     "label": "반려동물",
+     "place": "동물병원, 애완동물 관련",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "BC카드 가맹점 업종 기준",
+     "conditions": [
+      "해당 업종 미등록 가맹점은 미제공"
+     ]
+    },
+    {
+     "label": "레저/스포츠",
+     "place": "골프경기장, 골프연습장, 스크린골프, 볼링장, 테니스장, 수영장, 당구장, 헬스클럽",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "BC카드 가맹점 업종 기준",
+     "conditions": [
+      "해당 업종 미등록 가맹점은 미제공"
+     ]
+    },
+    {
+     "label": "우체국 이용",
+     "place": "우편, 소포, EMS, 우표구매, 우체국쇼핑",
+     "value": "5%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": "월",
+     "shared": "월 캐시백 한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ],
+     "limits": "월 캐시백 한도 내 제공",
+     "conditions": [
+      "우체국 서비스"
+     ]
+    }
+   ],
+   "sources": [
+    {
+     "file": "우체국 금융상품몰 상품상세(IPCDCI00R01·IPDGDI00R02) 및 상품설명서(지역화폐 체크카드, 전자문서 등록일 2023-05-03)",
+     "docDate": "2023-05-03"
+    }
+   ],
+   "unverified": [
+    "상품설명서에 심의필 날짜가 없어 전자문서 등록일(2023-05-03)을 docDate로 둠"
+   ]
+  }
+ ]
+}
