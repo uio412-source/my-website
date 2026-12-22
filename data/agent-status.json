@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-23T03:00:39+09:00",
+  "generatedAt": "2026-12-23T06:02:23+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
-  "prFresh": true,
+  "prFresh": false,
   "agents": {
     "ChatGPT": {
       "noteFile": "data/agent-notes/chatgpt.json",
@@ -1014,8 +1014,15 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-23T04:20:00+09:00",
-      "lock": null,
+      "updatedAt": "2026-12-23T06:05:00+09:00",
+      "lock": {
+        "areas": [
+          "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
+        ],
+        "branch": "ai/pickle/record-2026-12-23-all",
+        "since": "2026-12-23T06:05:00+09:00",
+        "memo": "12-23 06:00 전 영역 통합 최신화 — 신한 PR #1095 파일(data/inbox/card-events/2026-12-22-shinhan-claude.json)과 중복 회피"
+      },
       "lastMergedPR": {
         "number": 1098,
         "title": "data(2026-12-23): 19일차 추가 — 수협 S1·휴먼라이프 S1 sharedTiers 보완으로 B1 2장 해소(0.88%), '연 2회 변경' 문구 정리",
@@ -2681,6 +2688,18 @@
   },
   "locks": [
     {
+      "agent": "Pickle",
+      "areas": [
+        "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
+      ],
+      "branch": "ai/pickle/record-2026-12-23-all",
+      "pr": null,
+      "since": "2026-12-23 06:05",
+      "sinceRaw": "2026-12-23T06:05:00+09:00",
+      "ageHours": -0.0,
+      "note": ""
+    },
+    {
       "agent": "Grok",
       "areas": [
         "paymorevent/data/picking-review.json(삼성 카드만)",
@@ -2692,7 +2711,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 475.5,
+      "ageHours": 478.5,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
