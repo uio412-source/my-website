@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-23 02:48 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-23 03:00 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,8 @@ _자동 생성 2026-12-23 02:48 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1098](https://github.com/uio412-source/my-website/pull/1098) | Pickle | data(2026-12-23): 19일차 추가 — 수협 S1·휴먼라이프 S1 sharedTiers 보완으로… | 2026-12-23 03:00 | 4파일 · docs/ 2 · data/inbox/card-terms 1 · paymo… | 머지 |
+| [#1097](https://github.com/uio412-source/my-website/pull/1097) | Pickle | chore(agent): 12-23 19일차 검수 기록 — B1 13장 해소·대기열·현황판 동기화 (#10… | 2026-12-23 02:51 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#1096](https://github.com/uio412-source/my-website/pull/1096) | Pickle | data(2026-12-23): 19일차 야간 카드 검수 — B1 잔여 13장 배분 계획 패치로 피킹률 신… | 2026-12-23 02:48 | 4파일 · docs/ 2 · paymorevent/ 2 | 머지 |
 | [#1094](https://github.com/uio412-source/my-website/pull/1094) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-22 09:51 | 1파일 · data/ 1 | 머지 |
 | [#1093](https://github.com/uio412-source/my-website/pull/1093) | Pickle | chore(agent): 12-22 전 영역 최신화 기록 — 카드 이벤트 18건·피킹률 0건 유지·미러 #… | 2026-12-22 06:43 | 3파일 · data/ 2 · docs/ 1 | 머지 |
@@ -60,8 +62,6 @@ _자동 생성 2026-12-23 02:48 KST · `python tools/data/agent_sync.py` · 기�
 | [#1075](https://github.com/uio412-source/my-website/pull/1075) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-19 16:20 | 1파일 · data/ 1 | 머지 |
 | [#1071](https://github.com/uio412-source/my-website/pull/1071) | Claude | 아코르 Push to Upgrade·NOL 현대카드 웰컴 쿠폰팩 반영 | 2026-12-19 11:11 | 6파일 · tools/data 2 · data/inbox/card-events 1 ·… | 머지 |
 | [#1072](https://github.com/uio412-source/my-website/pull/1072) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-19 09:50 | 1파일 · data/ 1 | 머지 |
-| [#1070](https://github.com/uio412-source/my-website/pull/1070) | Pickle | chore(agent): 12-19 기록 + 하나 트래블로그 SKYPASS·PRESTIGE 단종(12-17… | 2026-12-19 06:47 | 4파일 · data/ 2 · docs/ 1 · paymorevent/ 1 | 머지 |
-| [#1069](https://github.com/uio412-source/my-website/pull/1069) | Pickle | data(2026-12-19): 카드 이벤트 4건·하나 트래블로그 단종 2건·여행 이벤트 12건 | 2026-12-19 06:33 | 6파일 · data/inbox/card-events 3 · data/inbox/tra… | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 475시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 476시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -110,10 +110,10 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | ChatGPT | `data/agent-notes/chatgpt.json` | #1094 data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-22 09:51 | 0건 |
 | ChatGPT Dot | **없음 — 만들어 주세요** | - | - | 0건 |
 | Claude | `data/agent-notes/claude.json` | #1071 아코르 Push to Upgrade·NOL 현대카드 웰컴 쿠… | 2026-12-19 11:11 | 40건 |
-| Pickle | `data/agent-notes/pickle.json` | #1096 data(2026-12-23): 19일차 야간 카드 검수 —… | 2026-12-23 02:48 | 13건 |
+| Pickle | `data/agent-notes/pickle.json` | #1098 data(2026-12-23): 19일차 추가 — 수협 S1… | 2026-12-23 03:00 | 13건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 | Wepoll-insight | **없음 — 만들어 주세요** | - | - | 0건 |
-| 기타 | **없음 — 만들어 주세요** | #1058 단종 카드 22장 반영하고 목록·순위에서 빼기 | 2026-12-17 14:34 | 0건 |
+| 기타 | **없음 — 만들어 주세요** | - | - | 0건 |
 
 ## 4. 실패 · 보류 · 제외 로그 (같은 삽질 금지)
 
@@ -398,8 +398,8 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
   - 사유: www.hyundaicard.com ERR_CONNECTION_CLOSED(curl·브라우저 각 1회)
   - 재시도: 다음 런에서 재시도
   - 참고: #708
-- **- · Pickle · cards:b1-remaining-128**
-  - 사유: B1 잔여 128장 — 대부분 구조상 요율 없는 카드(마일리지·플랜할인·후불하이패스·화물 유가보조금·정액 캐시백) 또는 상세 닫힘. 19일차에 변환 가능 잔여 13장을 terms-plans에 넣어 B1 141→128
+- **- · Pickle · cards:b1-remaining-126**
+  - 사유: B1 잔여 126장 — 대부분 구조상 요율 없는 카드(마일리지·플랜할인·후불하이패스·화물 유가보조금·정액 캐시백) 또는 상세 닫힘. 19일차에 변환 가능 잔여 15장을 terms-plans에 넣어 B1 141→126
   - 재시도: 신규 정리본·원문 경로가 열리면 재검토
 - **- · Pickle · cards:bc-lostark-2026120011**
   - 사유: 상세가 link.paybooc.co.kr/lostark 앱 설치 유도로 넘어가 조건 미노출 — 브라우저로도 동일
