@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-23 06:36 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-23 06:48 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-23 06:36 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1103](https://github.com/uio412-source/my-website/pull/1103) | Pickle | chore(agent): 12-23 전 영역 최신화 기록 — 카드 5건·유튜브 reviewed 4편·미러 … | 2026-12-23 06:41 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#1101](https://github.com/uio412-source/my-website/pull/1101) | Pickle | data(2026-12-23): 현대 NOL 뮤지컬·우리 갤러리아/비스터/주차대행/ATM 5건 | 2026-12-23 06:22 | 2파일 · data/inbox/card-events 2 | 머지 |
 | [#1102](https://github.com/uio412-source/my-website/pull/1102) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-23 06:20 | 1파일 · data/ 1 | 머지 |
 | [#1100](https://github.com/uio412-source/my-website/pull/1100) | Pickle | chore(agent): 12-23 전 영역 최신화 작업 잠금 (Pickle) | 2026-12-23 06:16 | 3파일 · data/ 2 · docs/ 1 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-23 06:36 KST · `python tools/data/agent_sync.py` · 기�
 | [#1080](https://github.com/uio412-source/my-website/pull/1080) | Pickle | chore(agent): 12-20 마무리 기록 — 미러 PLCC 동기화(#80)·3곳 대조·미러 card… | 2026-12-20 06:50 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1078](https://github.com/uio412-source/my-website/pull/1078) | Pickle | chore(agent): 12-20 전 영역 최신화 기록 — 유튜브 신규 3편 반영·피킹률 0건 유지·카드… | 2026-12-20 06:26 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#1077](https://github.com/uio412-source/my-website/pull/1077) | Pickle | data(2026-12-20): KB국민카드 롯데인터넷면세점 최대 8만원 청구할인(8026) | 2026-12-20 06:25 | 1파일 · data/inbox/card-events 1 | 머지 |
-| [#1079](https://github.com/uio412-source/my-website/pull/1079) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-20 06:20 | 1파일 · data/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -110,7 +110,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | ChatGPT | `data/agent-notes/chatgpt.json` | #1102 data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-23 06:20 | 0건 |
 | ChatGPT Dot | **없음 — 만들어 주세요** | - | - | 0건 |
 | Claude | `data/agent-notes/claude.json` | #1071 아코르 Push to Upgrade·NOL 현대카드 웰컴 쿠… | 2026-12-19 11:11 | 40건 |
-| Pickle | `data/agent-notes/pickle.json` | #1101 data(2026-12-23): 현대 NOL 뮤지컬·우리 갤… | 2026-12-23 06:22 | 18건 |
+| Pickle | `data/agent-notes/pickle.json` | #1103 chore(agent): 12-23 전 영역 최신화 기록 —… | 2026-12-23 06:41 | 17건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 | Wepoll-insight | **없음 — 만들어 주세요** | - | - | 0건 |
 | 기타 | **없음 — 만들어 주세요** | - | - | 0건 |
@@ -119,7 +119,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 101건
+### 다시 볼 것 (open) — 100건
 
 - **2026-12-12 · Claude · **
   - 사유: 변환기가 새 정리본을 옮기지 못함(무실적 기본과 조건부 혜택 구분·혼합 실적 기간·구간별 통합 한도 근거 부족·옮길 줄 없음) — 예전 계획 유지, 정리본 원문 재검수 필요
@@ -428,9 +428,6 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 - **- · Pickle · youtube:new-captions-1223**
   - 사유: 12-23 새 영상 3편(올랜도 SfbihIKeBmU·수페TV 8YXmEm2wQbo·디벨롭몽 8WjN50tX1AM)은 자막 기반 captions 자동 요약 — 제작자 설명에 요약 근거 없어 reviewed 승격 보류
   - 재시도: Mac 로컬 자막 요약 동기화 또는 설명·캡션 대조 후 reviewed
-- **- · Pickle · 미러·운영 holdings/index 삼성전자·SK하이닉스 12-18 스테일**
-  - 사유: 12-23 미러 코드 동기화(PR #88) 후에도 미러·운영 holdings/index.json 005930·000660이 12-21 유지(개발 12-22·971/924). 미러 빌드 로그의 관심종목 출력에서 두 종목이 빠짐 — KRX 종목 Yahoo 응답 누락/캐시 문제로 보임
-  - 재시도: 다음 배포 로그의 관심종목 출력과 recent_closes.json 확인
 - **- · Pickle · 신한카드 진행중 이벤트 목록**
   - 사유: PC pconts 목록 302→404, 모바일 MOBFW11011C02.shc는 총 건수 빈 렌더(서버 데이터 누락). 2026-12-23 열린 PR #1095(claude/shinhan-event-dates-2026-12-22, 기간 연장 6건)와 중복을 피해 미수집
   - 재시도: PR #1095 머지 후 신한 상세(/pconts/html/benefit/event/<id>_2239.html) 검색 리드·목록 재확인
@@ -472,7 +469,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
   - 사유: 우리 T1 체크카드 신청 증정·카드의정석2 SPIKE 배구팬 혜택 — 카드 발급 홍보라 제외
   - 대신 이렇게: —
 
-### 해결됨 (resolved) — 18건
+### 해결됨 (resolved) — 19건
 
 - **2026-11-29 · Grok · G마켓 상품 페이지 최종가 확인(쿤룬 L5 등)**
   - 사유: item.gmarket.co.kr 상품 페이지가 curl 403이라 뽐뿌에 올라온 전자기기 후보의 공식 최종가(카드·쿠폰 차감 전후)를 확인하지 못함
@@ -534,6 +531,10 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
   - 사유: 미러 youtube_live.py 구버전이라 developmong 채널 미포함(개발·운영 6채널)
   - 해결 방법: 미러 tools/ungjup/youtube_live.py 동기화
   - 참고: PR #88 (12-23): 미러 youtube_live.py·test_youtube_live.py 6채널 동기화, 라이브 6채널 확인
+- **- · Pickle · 미러·운영 holdings/index 삼성전자·SK하이닉스 12-18 스테일**
+  - 사유: 12-23 06:16·06:28 배포에서는 미러·운영 005930·000660이 12-21이었으나 06:41~06:43 배포에서 3곳 모두 12-22로 정상화(11종 전체 12-22). 코드 동기화(PR #88) 후 재현 없음
+  - 해결 방법: 다음 배포 로그의 관심종목 출력과 recent_closes.json 확인
+  - 참고: 2026-12-23 06:41~06:43 배포(기록 PR #1103 전파 후) 후 3곳 holdings/index.json 005930·000660 모두 12-22(971·924) 확인 — 일시적 Yahoo KRX 응답 누락이었음
 - **- · Pickle · 우리카드 진행중 목록 구 이벤트 17건 누락**
   - 사유: 이전 회차 목록 상단 30건까지만 확인해 31~45번째 구 여행·제휴 이벤트가 inbox에 없었음
   - 해결 방법: —
