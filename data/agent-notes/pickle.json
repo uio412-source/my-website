@@ -1,9 +1,46 @@
 {
   "agent": "Pickle",
   "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-  "updatedAt": "2026-12-22T06:45:00+09:00",
+  "updatedAt": "2026-12-23T03:25:00+09:00",
   "lock": null,
   "runs": [
+    {
+      "at": "2026-12-23T03:25:00+09:00",
+      "kind": "card-terms",
+      "pr": 1096,
+      "summary": "19일차 야간 검수. B1(정리본 있음·피킹률 빈칸) 잔여 141장 중 terms_to_plans.py --dry-run 생성 패치와 커밋본 terms-plans.json.gz를 대조해 비신한 13장에 배분 계획을 선별 패치했다. 신규 피킹률: ibk-033103 BLISS.5(IBK) SKYPASS 1.33% · ibk-103401 I-Mileage 3.00% · ibk-104084 I-Travel 0.67% · ibk-103039 K22 Mileage SKYPASS 2.67% · ibk-755847 Olleh Super DC 1.20% · ibk-756228 부자되세요 더 마일리지(체크) 0.45% · ibk-225018 인피니트 스카이패스 1.33% · kb-09128 HERITAGE Reserve[스카이패스형] 4.00% · nh-90000396 KT수퍼할부카드(비씨) 2.50% · lotte-P10636-A10636 현대해상하이카다이렉트 롯데카드 1.33% · woori-102865 우리 모두의카드(체크) 1.43% · woori-227977 그랑블루 체크카드 1.50% · mg-101353 미타임 체크카드 0.25%. picking-review.json termsExclusions에 kb-09128 호텔F&B(정액·입장형 업종 — flat_place가 &로 쪼개 자동 제외 안 되던 것) 1건 추가. 보류: im-311692·kj-CDR20171202013·lotte-P14426-A14426·hana-2572(cardOverrides rewardCoveragePending:true) · shinhan-201507300001(Grok 담당 신한 제외). 매일 최신화: 하나 이벤트 목록 1쪽 20건(최신 EVT_SEQ 60727, 게시 2026.12.07) 신규 0 · NH농협 이벤트 목록 1쪽 12건(3625·6670·6385·6669…) 전부 기등재분 신규 0. collect-queue todo 10건 재확인: jb-debit-1~4는 전북은행 체크카드 정적 상세 GDS_GDNC_CHCR_01~16.act 16장에도 없음. 유료 모델 0회.",
+      "tests": "inbox.py validate 718파일 양식 통과 · unittest test_picking_audit 39건 OK · terms_to_rules 61장 내용 동일(미커밋) · terms_to_plans --dry-run 878장(전체 재생성 미커밋, 대상 13장 선별 패치) · picking_audit 카드 1,582·피킹률 1,430→1,443·B1 141→128·A3 54 유지·A7 226→230·A1 6·A5 25·A6 50·A12 24 유지·A2·A4·A8~A11·A13~A18 0 유지·유료 모델 0회",
+      "changedCards": [
+        "ibk-033103",
+        "ibk-103401",
+        "ibk-104084",
+        "ibk-103039",
+        "ibk-755847",
+        "ibk-756228",
+        "ibk-225018",
+        "kb-09128",
+        "nh-90000396",
+        "lotte-P10636-A10636",
+        "woori-102865",
+        "woori-227977",
+        "mg-101353"
+      ],
+      "queueKeys": [],
+      "skipped": [
+        {
+          "target": "cards:b1-remaining-128",
+          "reason": "B1 잔여 128장 — 대부분 구조상 요율 없는 카드(마일리지·플랜할인·후불하이패스·화물 유가보조금·정액 캐시백) 또는 상세 닫힘. 19일차에 변환 가능 잔여 13장을 terms-plans에 넣어 B1 141→128",
+          "retry": "신규 정리본·원문 경로가 열리면 재검토",
+          "status": "open"
+        },
+        {
+          "target": "cards:jb-debit-1~4",
+          "reason": "전북은행 체크카드 정적 상세 GDS_GDNC_CHCR_01~16.act 16장에도 군산교육·K패스·원프렌즈·PLUS YOUNG 없음(검색어 0건)",
+          "retry": "전북은행 모바일 카드몰 JS 또는 목록 갱신 후 재확인",
+          "status": "open"
+        }
+      ]
+    },
     {
       "at": "2026-12-22T06:45:00+09:00",
       "kind": "all-areas",
@@ -1394,6 +1431,18 @@
       "retry": "—",
       "status": "resolved",
       "ref": "PR #1091 (12-22): 상세 원문 movePrgEvntDtl.do 확인 후 17건 등록"
+    },
+    {
+      "target": "cards:b1-remaining-128",
+      "reason": "B1 잔여 128장 — 대부분 구조상 요율 없는 카드(마일리지·플랜할인·후불하이패스·화물 유가보조금·정액 캐시백) 또는 상세 닫힘. 19일차에 변환 가능 잔여 13장을 terms-plans에 넣어 B1 141→128",
+      "retry": "신규 정리본·원문 경로가 열리면 재검토",
+      "status": "open"
+    },
+    {
+      "target": "cards:jb-debit-1~4",
+      "reason": "전북은행 체크카드 정적 상세 GDS_GDNC_CHCR_01~16.act 16장에도 군산교육·K패스·원프렌즈·PLUS YOUNG 없음(검색어 0건)",
+      "retry": "전북은행 모바일 카드몰 JS 또는 목록 갱신 후 재확인",
+      "status": "open"
     }
   ]
 }
