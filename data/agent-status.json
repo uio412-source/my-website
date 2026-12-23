@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T06:48:04+09:00",
+  "generatedAt": "2026-12-24T06:01:36+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-12-21T23:37:26+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1102,
+        "number": 1106,
         "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
-        "mergedAt": "2026-12-22T21:20:59Z",
-        "mergedAtKST": "2026-12-23 06:20"
+        "mergedAt": "2026-12-23T07:20:58Z",
+        "mergedAtKST": "2026-12-23 16:20"
       },
       "runs": [
         {
@@ -1014,13 +1014,20 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-23T06:50:00+09:00",
-      "lock": null,
+      "updatedAt": "2026-12-24T06:05:00+09:00",
+      "lock": {
+        "areas": [
+          "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
+        ],
+        "branch": "ai/pickle/record-2026-12-24-all",
+        "since": "2026-12-24T06:05:00+09:00",
+        "memo": "12-24 06:00 전 영역 통합 최신화 — 열린 PR #1095(신한 파일)·#1074·#1073 등과 파일 충돌 회피"
+      },
       "lastMergedPR": {
-        "number": 1103,
-        "title": "chore(agent): 12-23 전 영역 최신화 기록 — 카드 5건·유튜브 reviewed 4편·미러 동기화·3곳 대조",
-        "mergedAt": "2026-12-22T21:41:17Z",
-        "mergedAtKST": "2026-12-23 06:41"
+        "number": 1104,
+        "title": "chore(agent): 12-23 마무리 기록 — 3곳 hindex 12-22 정상화·운영 유튜브 새 영상 1편",
+        "mergedAt": "2026-12-22T21:48:20Z",
+        "mergedAtKST": "2026-12-23 06:48"
       },
       "runs": [
         {
@@ -2688,6 +2695,18 @@
   },
   "locks": [
     {
+      "agent": "Pickle",
+      "areas": [
+        "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
+      ],
+      "branch": "ai/pickle/record-2026-12-24-all",
+      "pr": null,
+      "since": "2026-12-24 06:05",
+      "sinceRaw": "2026-12-24T06:05:00+09:00",
+      "ageHours": -0.1,
+      "note": ""
+    },
+    {
       "agent": "Grok",
       "areas": [
         "paymorevent/data/picking-review.json(삼성 카드만)",
@@ -2699,7 +2718,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 479.3,
+      "ageHours": 502.5,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2856,6 +2875,48 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1106,
+      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/yt-summary-20261223-1620",
+      "state": "MERGED",
+      "mergedAt": "2026-12-23T07:20:58Z",
+      "mergedAtKST": "2026-12-23 16:20",
+      "createdAt": "2026-12-23T07:20:55Z",
+      "createdAtKST": "2026-12-23 16:20",
+      "area": "1파일 · data/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/1106"
+    },
+    {
+      "number": 1105,
+      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/yt-summary-20261223-0950",
+      "state": "MERGED",
+      "mergedAt": "2026-12-23T00:50:59Z",
+      "mergedAtKST": "2026-12-23 09:50",
+      "createdAt": "2026-12-23T00:50:56Z",
+      "createdAtKST": "2026-12-23 09:50",
+      "area": "1파일 · data/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/1105"
+    },
+    {
+      "number": 1104,
+      "title": "chore(agent): 12-23 마무리 기록 — 3곳 hindex 12-22 정상화·운영 유튜브 새 영상 1편",
+      "agent": "Pickle",
+      "branch": "ai/pickle/record-2026-12-23-final",
+      "state": "MERGED",
+      "mergedAt": "2026-12-22T21:48:20Z",
+      "mergedAtKST": "2026-12-23 06:48",
+      "createdAt": "2026-12-22T21:48:12Z",
+      "createdAtKST": "2026-12-23 06:48",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1104"
+    },
     {
       "number": 1103,
       "title": "chore(agent): 12-23 전 영역 최신화 기록 — 카드 5건·유튜브 reviewed 4편·미러 동기화·3곳 대조",
@@ -3331,48 +3392,6 @@
       "area": "43파일 · paymorevent/ 35 · data/ 2 · docs/ 2 외 3곳",
       "files": 43,
       "url": "https://github.com/uio412-source/my-website/pull/1067"
-    },
-    {
-      "number": 1066,
-      "title": "docs: Pickle 매일 수집 때 줍줍LV 데이터 점검 규칙",
-      "agent": "Claude",
-      "branch": "ai/claude/pickle-ungjup-lv-rule",
-      "state": "MERGED",
-      "mergedAt": "2026-12-18T02:05:15Z",
-      "mergedAtKST": "2026-12-18 11:05",
-      "createdAt": "2026-12-18T01:59:05Z",
-      "createdAtKST": "2026-12-18 10:59",
-      "area": "2파일 · docs/ 1 · 루트 1",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/1066"
-    },
-    {
-      "number": 1065,
-      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/yt-summary-20261218-0950",
-      "state": "MERGED",
-      "mergedAt": "2026-12-18T00:50:20Z",
-      "mergedAtKST": "2026-12-18 09:50",
-      "createdAt": "2026-12-18T00:50:17Z",
-      "createdAtKST": "2026-12-18 09:50",
-      "area": "1파일 · data/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/1065"
-    },
-    {
-      "number": 1064,
-      "title": "data: NOL 현대카드(리뉴얼)·NOL 현대카드 Reserve 카드 DB 추가",
-      "agent": "Claude",
-      "branch": "ai/claude/hyundai-nol-2612",
-      "state": "MERGED",
-      "mergedAt": "2026-12-17T22:50:30Z",
-      "mergedAtKST": "2026-12-18 07:50",
-      "createdAt": "2026-12-17T22:49:30Z",
-      "createdAtKST": "2026-12-18 07:49",
-      "area": "40파일 · paymorevent/ 36 · data/ 2 · docs/ 2",
-      "files": 40,
-      "url": "https://github.com/uio412-source/my-website/pull/1064"
     }
   ],
   "queue": {
