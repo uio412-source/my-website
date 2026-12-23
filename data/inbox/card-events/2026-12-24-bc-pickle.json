@@ -1,0 +1,32 @@
+{
+ "type": "card-events",
+ "issuer": "BC카드",
+ "collectedAt": "2026-12-24",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://web.paybooc.co.kr/web/evnt/main"
+ ],
+ "events": [
+  {
+   "id": "bc-202612-2026120021",
+   "kind": "card",
+   "title": "쇼핑적립 쿠팡 3만원 장보고 1천원 추가적립",
+   "summary": "쇼핑적립 경유 쿠팡 식품·로켓프레시 3만원 이상 결제 시 1천원 추가적립",
+   "category": "포인트/캐시백",
+   "startsAt": "2026-12-23",
+   "endsAt": "2027-01-25",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "페이북 회원 — 참여 신청 2026.12.23~2027.01.18, 쿠팡 장보기 2027.01.19~01.25",
+    "쇼핑적립 경유 쿠팡에서 식품(로켓배송 포함)·로켓프레시 1건당 3만원 이상 결제 시 1천원 추가적립(기본 2.5% 별도)",
+    "하단 '참여하기' 응모 필수, 1인 1회, 선착순 예산 소진 시 마감, 쿠폰·포인트·배송비·할인·부가세 제외 실결제액 기준·합산 불가",
+    "쇼핑적립 쿠팡머니는 2027.02.10(수) 이내 일괄 적립, 취소·반품·교환 시 제외·회수",
+    "준법감시인 2026-3281호(2026.12.18~2027.12.17)"
+   ],
+   "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026120021",
+   "cashbackAmount": null,
+   "channel": "페이북"
+  }
+ ]
+}
