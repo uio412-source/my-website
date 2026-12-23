@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-24 06:38 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-24 06:45 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-24 06:38 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1111](https://github.com/uio412-source/my-website/pull/1111) | Pickle | chore(agent): 12-24 전 영역 최신화 기록 — 카드 7건·유튜브 reviewed 1편·피킹률… | 2026-12-24 06:39 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#1110](https://github.com/uio412-source/my-website/pull/1110) | Pickle | data(2026-12-24): 카드 이벤트 7건 — 하나 설맞이 마트 선물세트·BC 쿠팡 쇼핑적립·KB … | 2026-12-24 06:34 | 3파일 · data/inbox/card-events 3 | 머지 |
 | [#1109](https://github.com/uio412-source/my-website/pull/1109) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-24 06:20 | 1파일 · data/ 1 | 머지 |
 | [#1108](https://github.com/uio412-source/my-website/pull/1108) | Pickle | data(2026-12-24): 카드 이벤트 7건 — 하나 설맞이 마트 선물세트·BC 쿠팡 쇼핑적립·KB … | 2026-12-24 06:12 | 6파일 · data/inbox/card-events 3 · data/ 2 · docs… | 닫힘 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-24 06:38 KST · `python tools/data/agent_sync.py` · 기�
 | [#1088](https://github.com/uio412-source/my-website/pull/1088) | ChatGPT | Mr. Stocks 인사이트에 디벨롭몽 추가 | 2026-12-21 23:37 | 10파일 · data/ 3 · docs/ 2 · tools/ungjup 2 외 2곳 | 머지 |
 | [#1087](https://github.com/uio412-source/my-website/pull/1087) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-21 09:50 | 1파일 · data/ 1 | 머지 |
 | [#1086](https://github.com/uio412-source/my-website/pull/1086) | Pickle | chore(agent): 12-21 최종 3곳 대조 기록 | 2026-12-21 06:46 | 3파일 · data/ 2 · docs/ 1 | 머지 |
-| [#1085](https://github.com/uio412-source/my-website/pull/1085) | Pickle | chore(agent): 12-21 전 영역 최신화 기록 — 카드 4건·미러 동기화·피킹률 0건 유지 | 2026-12-21 06:29 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -109,8 +109,8 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #1109 data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-24 06:20 | 0건 |
 | ChatGPT Dot | **없음 — 만들어 주세요** | - | - | 0건 |
-| Claude | `data/agent-notes/claude.json` | #1071 아코르 Push to Upgrade·NOL 현대카드 웰컴 쿠… | 2026-12-19 11:11 | 40건 |
-| Pickle | `data/agent-notes/pickle.json` | #1110 data(2026-12-24): 카드 이벤트 7건 — 하나 … | 2026-12-24 06:34 | 20건 |
+| Claude | `data/agent-notes/claude.json` | - | - | 40건 |
+| Pickle | `data/agent-notes/pickle.json` | #1111 chore(agent): 12-24 전 영역 최신화 기록 —… | 2026-12-24 06:39 | 19건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 | Wepoll-insight | **없음 — 만들어 주세요** | - | - | 0건 |
 | 기타 | **없음 — 만들어 주세요** | - | - | 0건 |
@@ -119,7 +119,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 103건
+### 다시 볼 것 (open) — 102건
 
 - **2026-12-12 · Claude · **
   - 사유: 변환기가 새 정리본을 옮기지 못함(무실적 기본과 조건부 혜택 구분·혼합 실적 기간·구간별 통합 한도 근거 부족·옮길 줄 없음) — 예전 계획 유지, 정리본 원문 재검수 필요
@@ -428,9 +428,6 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 - **- · Pickle · mirror:deploy.yml cache-restore sync**
   - 사유: 미러 deploy.yml의 Actions 캐시 복원 hunk — GitHub App에 workflows 권한 없어 푸시 거부(refusing to allow a GitHub App to create or update workflow)
   - 재시도: 저장소 소유자가 직접 반영하거나 workflows 권한 부여
-- **- · Pickle · stocks:prod-hindex-kr-1224**
-  - 사유: 운영(mr-series.pages.dev) holdings/index.json 005930·000660이 12-22로 하루 뒤처짐(dev·mir는 12-23) — Cloudflare 빌드의 recent.py 경로 확인 필요
-  - 재시도: 다음 배포에서 재확인, 계속 뒤처지면 cloudflare_build.sh 최근 종가 보관 경로 점검 PR
 - **- · Pickle · youtube:captions**
   - 사유: 12-18 자막 요청 ReadTimeout·watch 페이지 LOGIN_REQUIRED — 캡션 기반 자동 요약 6편(오선 eSBa7CLx9Z4·atlWZJD0IHM, 올랜도 FUqfvFPR1cc·UijBPkEptDI·TUKdwFfjaGI, 위폴 47jqTJNO2Ew·E7CmQwehC8Y·yPdy5w1z5hU, 수페TV cSfDvFbQLwg)의 reviewed 승격 불가
   - 재시도: Mac 로컬 요약 동기화 또는 자막 허용 러너에서 재시도
@@ -478,7 +475,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
   - 사유: 우리 T1 체크카드 신청 증정·카드의정석2 SPIKE 배구팬 혜택 — 카드 발급 홍보라 제외
   - 대신 이렇게: —
 
-### 해결됨 (resolved) — 20건
+### 해결됨 (resolved) — 21건
 
 - **2026-11-29 · Grok · G마켓 상품 페이지 최종가 확인(쿤룬 L5 등)**
   - 사유: item.gmarket.co.kr 상품 페이지가 curl 403이라 뽐뿌에 올라온 전자기기 후보의 공식 최종가(카드·쿠폰 차감 전후)를 확인하지 못함
@@ -536,6 +533,10 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
   - 사유: 미러 라이브 31건(개발·운영 29건). 예약 마감된 accor-2x-stay-dine-festive-2026(bookBy 12-13)·accor-qatar-link-1000-2026(bookBy 12-14)이 미러에서만 남음
   - 해결 방법: 미러 병합 코드가 bookBy 지난 항목을 제외하도록 맞춘 뒤 재생성
   - 참고: 미러 라이브 30건(12-19)·개발·운영과 동일 (PR #81 배포 후 확인)
+- **- · Pickle · stocks:prod-hindex-kr-1224**
+  - 사유: 운영(mr-series.pages.dev) holdings/index.json 005930·000660이 12-22로 하루 뒤처짐(dev·mir는 12-23) — Cloudflare 빌드의 recent.py 경로 확인 필요
+  - 해결 방법: 다음 배포에서 재확인, 계속 뒤처지면 cloudflare_build.sh 최근 종가 보관 경로 점검 PR
+  - 참고: 06:42 운영 빌드에서 005930·000660 12-23(969·932) 정상화 — 3곳 hindex 11종 12-23
 - **- · Pickle · 미러 유튜브 5채널(디벨롭몽 누락)**
   - 사유: 미러 youtube_live.py 구버전이라 developmong 채널 미포함(개발·운영 6채널)
   - 해결 방법: 미러 tools/ungjup/youtube_live.py 동기화
