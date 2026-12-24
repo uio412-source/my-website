@@ -1,0 +1,32 @@
+{
+  "type": "card-events",
+  "issuer": "BC카드",
+  "collectedAt": "2026-12-25",
+  "collector": "Pickle",
+  "listUrls": [
+    "https://web.paybooc.co.kr/web/evnt/main"
+  ],
+  "events": [
+    {
+      "id": "bc-202612-2026120022",
+      "kind": "card",
+      "title": "BC카드 전용 무주덕유산리조트 최대 50% 할인",
+      "summary": "리프트 주중 25%·주말 20%·장비렌탈 50%·사우나 10% 등 현장 할인",
+      "category": "해외/여행",
+      "startsAt": "2026-12-21",
+      "endsAt": "2027-11-30",
+      "entryRequired": false,
+      "cards": [],
+      "conditions": [
+        "BC카드 신용·체크카드(선불·기프트 제외), BC로고 포함 카드(Sh수협은행·광주은행은 BC로고 없는 카드도 적용), 2026.12.21~2027.11.30",
+        "혜택1 스키장 현장 할인(본인+동반 3인): 리프트권 주중 25%·주말 20%, 장비렌탈 50%, 의류렌탈 10%, 강습 10%",
+        "혜택2 레저·부대시설: 세인트휴클럽 사우나&찜질방 10%, 세솔동 야외노천탕 10%",
+        "현장 BC카드 제시·결제 필수(타 카드 결제 시 추가요금), 타 쿠폰·제휴카드 할인 중복 불가",
+        "영업장 정보·휴장일은 리조트 홈페이지 확인"
+      ],
+      "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2026120022",
+      "cashbackAmount": null,
+      "channel": "페이북"
+    }
+  ]
+}
