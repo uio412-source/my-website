@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-25 06:01 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-25 06:42 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,8 @@ _자동 생성 2026-12-25 06:01 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1115](https://github.com/uio412-source/my-website/pull/1115) | Pickle | data: 수집 2026-12-25 (하나 VVIP 바우처·NH 2건·KB 고양하프마라톤·BC 무주덕유산리… | 2026-12-25 06:25 | 5파일 · data/inbox/card-events 5 | 머지 |
+| [#1114](https://github.com/uio412-source/my-website/pull/1114) | Pickle | chore(agent): 12-25 전 영역 최신화 작업 잠금 (Pickle) | 2026-12-25 06:19 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1113](https://github.com/uio412-source/my-website/pull/1113) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-24 20:39 | 1파일 · data/ 1 | 머지 |
 | [#1112](https://github.com/uio412-source/my-website/pull/1112) | Pickle | chore(agent): 12-24 최종 3곳 대조 기록 — 미러 #95·운영 빌드 정상화·유튜브 revi… | 2026-12-24 06:46 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1111](https://github.com/uio412-source/my-website/pull/1111) | Pickle | chore(agent): 12-24 전 영역 최신화 기록 — 카드 7건·유튜브 reviewed 1편·피킹률… | 2026-12-24 06:39 | 4파일 · data/ 3 · docs/ 1 | 머지 |
@@ -60,8 +62,6 @@ _자동 생성 2026-12-25 06:01 KST · `python tools/data/agent_sync.py` · 기�
 | [#1091](https://github.com/uio412-source/my-website/pull/1091) | Pickle | data(2026-12-22): KB국민카드 트래블러스 체크카드X클룩 할인쿠폰(1002910) | 2026-12-22 06:29 | 2파일 · data/inbox/card-events 2 | 머지 |
 | [#1092](https://github.com/uio412-source/my-website/pull/1092) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-22 06:21 | 1파일 · data/ 1 | 머지 |
 | [#1090](https://github.com/uio412-source/my-website/pull/1090) | Pickle | chore(agent): 12-22 18일차 검수 기록 — 대기열 3항목 완료·현황판 동기화 (#1089) | 2026-12-22 02:48 | 4파일 · data/ 3 · docs/ 1 | 머지 |
-| [#1089](https://github.com/uio412-source/my-website/pull/1089) | Pickle | data(2026-12-22): 18일차 야간 카드 검수 — 전북 1st플래티늄+·NOL 현대카드 2종·우… | 2026-12-22 02:47 | 8파일 · data/inbox/card-terms 5 · docs/ 2 · paymo… | 머지 |
-| [#1088](https://github.com/uio412-source/my-website/pull/1088) | ChatGPT | Mr. Stocks 인사이트에 디벨롭몽 추가 | 2026-12-21 23:37 | 10파일 · data/ 3 · docs/ 2 · tools/ungjup 2 외 2곳 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,8 +71,7 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Pickle | `전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)` | `ai/pickle/record-2026-12-25-all` | - | 2026-12-25 06:05 | 1시간 안 |  |
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 526시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 527시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -111,7 +110,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | ChatGPT | `data/agent-notes/chatgpt.json` | #1113 data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-24 20:39 | 0건 |
 | ChatGPT Dot | **없음 — 만들어 주세요** | - | - | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 40건 |
-| Pickle | `data/agent-notes/pickle.json` | #1112 chore(agent): 12-24 최종 3곳 대조 기록 —… | 2026-12-24 06:46 | 19건 |
+| Pickle | `data/agent-notes/pickle.json` | #1115 data: 수집 2026-12-25 (하나 VVIP 바우처·… | 2026-12-25 06:25 | 19건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 | Wepoll-insight | **없음 — 만들어 주세요** | - | - | 0건 |
 | 기타 | **없음 — 만들어 주세요** | - | - | 0건 |
