@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T06:45:49+09:00",
+  "generatedAt": "2026-12-25T06:01:31+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-12-21T23:37:26+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1109,
+        "number": 1113,
         "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
-        "mergedAt": "2026-12-23T21:20:56Z",
-        "mergedAtKST": "2026-12-24 06:20"
+        "mergedAt": "2026-12-24T11:39:08Z",
+        "mergedAtKST": "2026-12-24 20:39"
       },
       "runs": [
         {
@@ -1009,13 +1009,20 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-24T06:50:00+09:00",
-      "lock": null,
+      "updatedAt": "2026-12-25T06:05:00+09:00",
+      "lock": {
+        "areas": [
+          "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
+        ],
+        "branch": "ai/pickle/record-2026-12-25-all",
+        "since": "2026-12-25T06:05:00+09:00",
+        "memo": "12-25 06:00 전 영역 통합 최신화 — 열린 PR #1095(신한 파일)·#1074·#1073 등과 파일 충돌 회피"
+      },
       "lastMergedPR": {
-        "number": 1111,
-        "title": "chore(agent): 12-24 전 영역 최신화 기록 — 카드 7건·유튜브 reviewed 1편·피킹률 0건 유지·미러 동기화·3곳 대조",
-        "mergedAt": "2026-12-23T21:39:43Z",
-        "mergedAtKST": "2026-12-24 06:39"
+        "number": 1112,
+        "title": "chore(agent): 12-24 최종 3곳 대조 기록 — 미러 #95·운영 빌드 정상화·유튜브 reviewed 3곳 확인",
+        "mergedAt": "2026-12-23T21:46:16Z",
+        "mergedAtKST": "2026-12-24 06:46"
       },
       "runs": [
         {
@@ -2697,6 +2704,18 @@
   },
   "locks": [
     {
+      "agent": "Pickle",
+      "areas": [
+        "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
+      ],
+      "branch": "ai/pickle/record-2026-12-25-all",
+      "pr": null,
+      "since": "2026-12-25 06:05",
+      "sinceRaw": "2026-12-25T06:05:00+09:00",
+      "ageHours": -0.1,
+      "note": ""
+    },
+    {
       "agent": "Grok",
       "areas": [
         "paymorevent/data/picking-review.json(삼성 카드만)",
@@ -2708,7 +2727,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 503.3,
+      "ageHours": 526.5,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2865,6 +2884,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1113,
+      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/yt-summary-20261224-2038",
+      "state": "MERGED",
+      "mergedAt": "2026-12-24T11:39:08Z",
+      "mergedAtKST": "2026-12-24 20:39",
+      "createdAt": "2026-12-24T11:39:03Z",
+      "createdAtKST": "2026-12-24 20:39",
+      "area": "1파일 · data/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/1113"
+    },
+    {
+      "number": 1112,
+      "title": "chore(agent): 12-24 최종 3곳 대조 기록 — 미러 #95·운영 빌드 정상화·유튜브 reviewed 3곳 확인",
+      "agent": "Pickle",
+      "branch": "ai/pickle/final-2026-12-24",
+      "state": "MERGED",
+      "mergedAt": "2026-12-23T21:46:16Z",
+      "mergedAtKST": "2026-12-24 06:46",
+      "createdAt": "2026-12-23T21:45:52Z",
+      "createdAtKST": "2026-12-24 06:45",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1112"
+    },
     {
       "number": 1111,
       "title": "chore(agent): 12-24 전 영역 최신화 기록 — 카드 7건·유튜브 reviewed 1편·피킹률 0건 유지·미러 동기화·3곳 대조",
@@ -3368,20 +3415,6 @@
       "area": "1파일 · data/ 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/1075"
-    },
-    {
-      "number": 1072,
-      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/yt-summary-20261219-0950",
-      "state": "MERGED",
-      "mergedAt": "2026-12-19T00:50:21Z",
-      "mergedAtKST": "2026-12-19 09:50",
-      "createdAt": "2026-12-19T00:50:17Z",
-      "createdAtKST": "2026-12-19 09:50",
-      "area": "1파일 · data/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/1072"
     }
   ],
   "queue": {
