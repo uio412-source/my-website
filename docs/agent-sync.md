@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-25 06:42 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-25 06:49 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-25 06:42 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1116](https://github.com/uio412-source/my-website/pull/1116) | Pickle | chore(agent): 12-25 전 영역 최신화 기록 — 카드 이벤트 6건(하나·NH 2·KB·BC·현… | 2026-12-25 06:43 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#1115](https://github.com/uio412-source/my-website/pull/1115) | Pickle | data: 수집 2026-12-25 (하나 VVIP 바우처·NH 2건·KB 고양하프마라톤·BC 무주덕유산리… | 2026-12-25 06:25 | 5파일 · data/inbox/card-events 5 | 머지 |
 | [#1114](https://github.com/uio412-source/my-website/pull/1114) | Pickle | chore(agent): 12-25 전 영역 최신화 작업 잠금 (Pickle) | 2026-12-25 06:19 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1113](https://github.com/uio412-source/my-website/pull/1113) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-24 20:39 | 1파일 · data/ 1 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-25 06:42 KST · `python tools/data/agent_sync.py` · 기�
 | [#1093](https://github.com/uio412-source/my-website/pull/1093) | Pickle | chore(agent): 12-22 전 영역 최신화 기록 — 카드 이벤트 18건·피킹률 0건 유지·미러 #… | 2026-12-22 06:43 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1091](https://github.com/uio412-source/my-website/pull/1091) | Pickle | data(2026-12-22): KB국민카드 트래블러스 체크카드X클룩 할인쿠폰(1002910) | 2026-12-22 06:29 | 2파일 · data/inbox/card-events 2 | 머지 |
 | [#1092](https://github.com/uio412-source/my-website/pull/1092) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-22 06:21 | 1파일 · data/ 1 | 머지 |
-| [#1090](https://github.com/uio412-source/my-website/pull/1090) | Pickle | chore(agent): 12-22 18일차 검수 기록 — 대기열 3항목 완료·현황판 동기화 (#1089) | 2026-12-22 02:48 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -110,7 +110,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | ChatGPT | `data/agent-notes/chatgpt.json` | #1113 data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-24 20:39 | 0건 |
 | ChatGPT Dot | **없음 — 만들어 주세요** | - | - | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 40건 |
-| Pickle | `data/agent-notes/pickle.json` | #1115 data: 수집 2026-12-25 (하나 VVIP 바우처·… | 2026-12-25 06:25 | 19건 |
+| Pickle | `data/agent-notes/pickle.json` | #1116 chore(agent): 12-25 전 영역 최신화 기록 —… | 2026-12-25 06:43 | 19건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 | Wepoll-insight | **없음 — 만들어 주세요** | - | - | 0건 |
 | 기타 | **없음 — 만들어 주세요** | - | - | 0건 |
