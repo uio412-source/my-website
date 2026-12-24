@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T06:42:19+09:00",
+  "generatedAt": "2026-12-25T06:49:39+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -1009,20 +1009,27 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-25T06:45:00+09:00",
+      "updatedAt": "2026-12-25T06:50:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1115,
-        "title": "data: 수집 2026-12-25 (하나 VVIP 바우처·NH 2건·KB 고양하프마라톤·BC 무주덕유산리조트·현대 호텔 다이닝)",
-        "mergedAt": "2026-12-24T21:25:27Z",
-        "mergedAtKST": "2026-12-25 06:25"
+        "number": 1116,
+        "title": "chore(agent): 12-25 전 영역 최신화 기록 — 카드 이벤트 6건(하나·NH 2·KB·BC·현대)·피킹률 0건 유지·미러 #97·3곳 대조",
+        "mergedAt": "2026-12-24T21:43:08Z",
+        "mergedAtKST": "2026-12-25 06:43"
       },
       "runs": [
+        {
+          "at": "2026-12-25T06:48:00+09:00",
+          "kind": "final-3site-check",
+          "pr": 1116,
+          "summary": "12-25 최종 3곳 대조(06:48): 이벤트 청크 dev/prod events-rsIwmTvJ.js(2,384,415B·md5 c64cc361)·미러 events-WhupACOt.js(2,384,415B·md5 894e3946) 모두 신규 6건 포함. index 5종 12-24 LV 635·504·982·960·854~855(dev 21:43 / mir 21:29 / prod 21:45 UTC), hindex·hlv 11종 12-24, earn 21:29~21:46Z 3곳 동일값(USDT 4.63·USDC 4.90·USDE 4.75·XUSD 2.94·TUSD 2.25·USD1 0.70·FDUSD 0.44·BFUSD 1.46·U 3.80·RWUSD 3.70), pay-events-pay 7건 3곳 동일(운영은 06:29 Cloudflare 빌드에서 PAYCO 누락 5건이던 것을 기록 PR #1116 머지 배포 → 21:45 UTC 재빌드로 06:46:46·7건 복구), fx 12-24(USD 1,334.75·JPY100 824.16·EUR 1,427.52·CNY 199.84), hotels 30건 updated 12-19, cards 1,582, pay-events 103, vendor 50, yt 6채널 24편 21:43~21:46 UTC. 06:40 예약 cron은 06:48까지 큐에 뜨지 않음(지연) — 06:19·06:25·06:33·06:43 push/workflow_dispatch 배포 모두 성공해 06:00 KST 뒤 배포 조건 충족. 잠금 #1114·수집 #1115·기록 #1116·미러 #97 머지 완료.",
+          "tests": "3곳 index·hindex·hlv·earn·pay-events-pay·fx·hotels·card-list·events 청크 md5 대조 · 06:00 KST 이후 배포 4회 성공(51668873371·51669737525·51670805663·51672180197)"
+        },
         {
           "at": "2026-12-25T06:40:00+09:00",
           "kind": "all-areas",
           "pr": 1115,
-          "summary": "12-25(목·성탄절) 전 영역 통합 최신화. ① 카드 이벤트 6건 신규·갱신: **하나카드** 60742 「2027년 VVIP 스페셜 바우처 서비스」(2026-12-31~2027-01-31, VVIP 선정 고객 신세계·이마트 상품권 5만원, 수령지 자택·직장·모바일 택1, 2027년 3월 발송). **NH농협카드** 6691 「농협하나로마트 '2027 어서와辛'」(2026-12-24~2027-01-06, 행사상품 400~3,000원 할인, 기존 id nh-202612-hanaromart-daily-dec 기간·조건 갱신) · 6673 「12월 온오프라인 제휴가맹점 혜택 총집합!」(2026-12-01~12-31, 컬리 5~15%·교보문고 4.5%·무신사 5천원·올리브영 1천원·지그재그 5천원·네이버쇼핑 5~10%). **KB국민카드** 1002807 「선착순 1천명 한정 고양하프마라톤 출전 기회」(이월 해소, 2026-12-16~2027-01-22, KB 마라톤카드 발급 시 출전권 선착순 1,000매·보유 고객 5만원 이용 시 추가 응모권·발급 후 1회 이용 시 연회비 100% 캐시백, POST 상세 본문 확인). **BC(페이북)** 2026120022 「BC카드 전용 무주덕유산리조트 최대 50% 할인」(2026-12-21~2027-11-30, 리프트 주중 25%·주말 20%, 장비렌탈 50%, 의류렌탈 10%, 강습 10%, 사우나·노천탕 10%, 본인+동반 3인, evnt-dts `eventData` JSON으로 원문 확인). **현대카드 회복**: hyundaicard.com 복구(200) → POST apiCPBEV0101_05s.hc(rnum·index·evntCtgrVl=06)로 진행중 87건 전수, 신규 3D1062 「국내 제휴 호텔 26.12~27.1 추가 이벤트 혜택 안내」(2026-12-24~2027-01-31, 그랜드 조선 부산 딸기빙수세트 50%·롯데호텔 라세느 30%·시그니엘 부산 더 뷰 30%). 삼성(브라우저 12건 — 신규 3건은 롯데관광·모두투어 여행사 광고로 제외)·롯데 ajax 58건·우리 브라우저 49건(T1·SPIKE 발급 홍보 제외)·카카오페이 19·네이버페이 22 모두 신규 0. 신한 목록 SPA·PR #1095 대기로 보류, IBK 목록 URL 미확보, 토스페이·PAYCO 공개 목록 없음. 수집 PR #1115 06:25 자동 머지 → 06:25:32 Deploy 성공. ② 상품공시실: 신한 '일부 상품 발급 중단'(2015108_1119, 최신 2026-12-15) 변동 없음 · 현대 CPUUG2001_04.hc 최신 출시 2026-10-01 세스코 그대로 · 삼성 JS 렌더 · 롯데 공지 변동 없음 · KB·우리·하나·NH 목록 미확인. ③ 피킹률: picking_audit 06:16 카드 1,582·요율 모델 485·피킹률 1,445·정리본 1,560·B1 126·B2 751, 0건 유지 항목(A2·A4·A8~A11·A13~A18·C1·C2) 전부 0, A1 6·A3 54·A5 25·A6 50·A7 230·A12 24 — 12-24 야간 검수와 동일(회귀 없음). tools/data unittest 136건 OK. 원문 재대조·전수 산식 별도 검사는 야간 검수 트랙 소관으로 오늘 미실시. ④ 유튜브: 06:01 6채널 24편 24/24. 05:39 Mac 동기화 #1113이 새 4편(오선 pkS_BvoeW8Y 12-23, 올랜도 JScY-Wi4EDE·위폴 ryhVtt-jedo·디벨롭몽 7PAXWb1NelQ 12-24)과 이월분(TzJdoOi9Kvg·tJMX7egZU9A·kRXrVBUfZ_4 등) captions/chapters 요약을 반영해 24/24 → 재실행 변동 없음. reviewed 승격 없음(로컬 자막 IpBlocked, 설명란은 앱 홍보뿐). 오선 12-24 '오늘의 요약'은 미게시(RSS 최신은 뉴스 영상 OjMM6vwhr9Q). test_youtube_live 통과. ⑤ 주식(줍줍LV): 3곳 index 21:25~21:29 UTC · 5종 12-24 종가 QQQ 680.84(LV 635)·SPY 740.23(504)·GLD 332.44(982)·KOSPI200 81,495(960)·BTC 48,412~48,475(854~855, 실시간 차), 12-25 성탄절 휴장. hindex·hlv 11종 3곳 12-24(06:15 운영 ks200 12-23 스테일 → 06:21 Cloudflare 빌드에서 정상화). ⑥ Earn 실시간(06:05): USDT 4.61·USDC 4.88·USDE 4.75·XUSD 2.92·TUSD 2.25·USD1 0.70·FDUSD 0.44·BFUSD 1.46·U 3.80·RWUSD 3.70 → 배포 earn checkedAt 21:26~21:29Z(USDT 4.63·USDC 4.90·XUSD 2.94). 예적금(2026-12-25 공식 페이지): 카카오뱅크 정기예금 3.10/3.50/3.60/3.80·자유적금 3.85(+0.20→4.05), 케이뱅크 주거래우대 자유적금 3.70/4.30·플러스박스 1.81/2.50 저장값과 일치(변동 없음); 케이뱅크 내맘대로 정기예금·토스뱅크 3종 JS 미확인(12-23 저장값 유지). ⑦ 호텔·여행: hotels 30건 updated 12-19·오늘 종료 1건 shilla-santas-knock(당일 유효). Accor deals-corner 10제목·Hilton offers 17링크·Marriott offers.mi 국내 3종·Hyatt(브라우저)·IHG(브라우저) 모두 기등록/상시 안내 → 신규 0. travel: pay-events-pay 7건(네이버 5·토스 1·PAYCO 2)·pay-events 103건·vendor-events 50건(만료 0)·fx 12-24(USD 1,334.75·JPY100 824.16·EUR 1,427.52·CNY 199.84) 3곳 동일. 로컬 pay_events_pay/fx 생성값이 배포본과 같은 목록 확인 후 스냅샷 되돌림. ⑧ 미러: PR #97(수집 5파일 6건) 06:29 머지 → 06:32 미러 배포 성공, events-WhupACOt.js(2,384,415B·신규 6건)·index 21:29 UTC·earn 21:29:55Z·pe 06:29:45·7건 확인. ⑨ 3곳 대조: dev events-rsIwmTvJ.js(md5 c64cc361)·prod 동일 md5·미러 events-WhupACOt.js(md5 894e3946) 모두 6건 포함. index·hindex·hlv·fx·hotels 30·cards 1,582·pay 103·vendor 50·yt 6채널 3곳 일치. 운영 pay-events-pay가 06:29 Cloudflare 빌드에서 PAYCO 조회 0건으로 5건이 되었으나 workflow_dispatch(51670805663) 후 재빌드로 복구 확인(최종 상태는 마무리 기록 참조).",
+          "summary": "12-25(목·성탄절) 전 영역 통합 최신화. ① 카드 이벤트 6건 신규·갱신: **하나카드** 60742 「2027년 VVIP 스페셜 바우처 서비스」(2026-12-31~2027-01-31, VVIP 선정 고객 신세계·이마트 상품권 5만원, 수령지 자택·직장·모바일 택1, 2027년 3월 발송). **NH농협카드** 6691 「농협하나로마트 '2027 어서와辛'」(2026-12-24~2027-01-06, 행사상품 400~3,000원 할인, 기존 id nh-202612-hanaromart-daily-dec 기간·조건 갱신) · 6673 「12월 온오프라인 제휴가맹점 혜택 총집합!」(2026-12-01~12-31, 컬리 5~15%·교보문고 4.5%·무신사 5천원·올리브영 1천원·지그재그 5천원·네이버쇼핑 5~10%). **KB국민카드** 1002807 「선착순 1천명 한정 고양하프마라톤 출전 기회」(이월 해소, 2026-12-16~2027-01-22, KB 마라톤카드 발급 시 출전권 선착순 1,000매·보유 고객 5만원 이용 시 추가 응모권·발급 후 1회 이용 시 연회비 100% 캐시백, POST 상세 본문 확인). **BC(페이북)** 2026120022 「BC카드 전용 무주덕유산리조트 최대 50% 할인」(2026-12-21~2027-11-30, 리프트 주중 25%·주말 20%, 장비렌탈 50%, 의류렌탈 10%, 강습 10%, 사우나·노천탕 10%, 본인+동반 3인, evnt-dts `eventData` JSON으로 원문 확인). **현대카드 회복**: hyundaicard.com 복구(200) → POST apiCPBEV0101_05s.hc(rnum·index·evntCtgrVl=06)로 진행중 87건 전수, 신규 3D1062 「국내 제휴 호텔 26.12~27.1 추가 이벤트 혜택 안내」(2026-12-24~2027-01-31, 그랜드 조선 부산 딸기빙수세트 50%·롯데호텔 라세느 30%·시그니엘 부산 더 뷰 30%). 삼성(브라우저 12건 — 신규 3건은 롯데관광·모두투어 여행사 광고로 제외)·롯데 ajax 58건·우리 브라우저 49건(T1·SPIKE 발급 홍보 제외)·카카오페이 19·네이버페이 22 모두 신규 0. 신한 목록 SPA·PR #1095 대기로 보류, IBK 목록 URL 미확보, 토스페이·PAYCO 공개 목록 없음. 수집 PR #1115 06:25 자동 머지 → 06:25:32 Deploy 성공. ② 상품공시실: 신한 '일부 상품 발급 중단'(2015108_1119, 최신 2026-12-15) 변동 없음 · 현대 CPUUG2001_04.hc 최신 출시 2026-10-01 세스코 그대로 · 삼성 JS 렌더 · 롯데 공지 변동 없음 · KB·우리·하나·NH 목록 미확인. ③ 피킹률: picking_audit 06:16 카드 1,582·요율 모델 485·피킹률 1,445·정리본 1,560·B1 126·B2 751, 0건 유지 항목(A2·A4·A8~A11·A13~A18·C1·C2) 전부 0, A1 6·A3 54·A5 25·A6 50·A7 230·A12 24 — 12-24 야간 검수와 동일(회귀 없음). tools/data unittest 136건 OK. 원문 재대조·전수 산식 별도 검사는 야간 검수 트랙 소관으로 오늘 미실시. ④ 유튜브: 06:01 6채널 24편 24/24. 05:39 Mac 동기화 #1113이 새 4편(오선 pkS_BvoeW8Y 12-23, 올랜도 JScY-Wi4EDE·위폴 ryhVtt-jedo·디벨롭몽 7PAXWb1NelQ 12-24)과 이월분(TzJdoOi9Kvg·tJMX7egZU9A·kRXrVBUfZ_4 등) captions/chapters 요약을 반영해 24/24 → 재실행 변동 없음. reviewed 승격 없음(로컬 자막 IpBlocked, 설명란은 앱 홍보뿐). 오선 12-24 '오늘의 요약'은 미게시(RSS 최신은 뉴스 영상 OjMM6vwhr9Q). test_youtube_live 통과. ⑤ 주식(줍줍LV): 3곳 index 21:25~21:29 UTC · 5종 12-24 종가 QQQ 680.84(LV 635)·SPY 740.23(504)·GLD 332.44(982)·KOSPI200 81,495(960)·BTC 48,412~48,475(854~855, 실시간 차), 12-25 성탄절 휴장. hindex·hlv 11종 3곳 12-24(06:15 운영 ks200 12-23 스테일 → 06:21 Cloudflare 빌드에서 정상화). ⑥ Earn 실시간(06:05): USDT 4.61·USDC 4.88·USDE 4.75·XUSD 2.92·TUSD 2.25·USD1 0.70·FDUSD 0.44·BFUSD 1.46·U 3.80·RWUSD 3.70 → 배포 earn checkedAt 21:26~21:29Z(USDT 4.63·USDC 4.90·XUSD 2.94). 예적금(2026-12-25 공식 페이지): 카카오뱅크 정기예금 3.10/3.50/3.60/3.80·자유적금 3.85(+0.20→4.05), 케이뱅크 주거래우대 자유적금 3.70/4.30·플러스박스 1.81/2.50 저장값과 일치(변동 없음); 케이뱅크 내맘대로 정기예금·토스뱅크 3종 JS 미확인(12-23 저장값 유지). ⑦ 호텔·여행: hotels 30건 updated 12-19·오늘 종료 1건 shilla-santas-knock(당일 유효). Accor deals-corner 10제목·Hilton offers 17링크·Marriott offers.mi 국내 3종·Hyatt(브라우저)·IHG(브라우저) 모두 기등록/상시 안내 → 신규 0. travel: pay-events-pay 7건(네이버 5·토스 1·PAYCO 2)·pay-events 103건·vendor-events 50건(만료 0)·fx 12-24(USD 1,334.75·JPY100 824.16·EUR 1,427.52·CNY 199.84) 3곳 동일. 로컬 pay_events_pay/fx 생성값이 배포본과 같은 목록 확인 후 스냅샷 되돌림. ⑧ 미러: PR #97(수집 5파일 6건) 06:29 머지 → 06:32 미러 배포 성공, events-WhupACOt.js(2,384,415B·신규 6건)·index 21:29 UTC·earn 21:29:55Z·pe 06:29:45·7건 확인. ⑨ 3곳 대조: dev events-rsIwmTvJ.js(md5 c64cc361)·prod 동일 md5·미러 events-WhupACOt.js(md5 894e3946) 모두 6건 포함. index·hindex·hlv·fx·hotels 30·cards 1,582·pay 103·vendor 50·yt 6채널 3곳 일치. 운영 pay-events-pay가 06:29 Cloudflare 빌드에서 PAYCO 조회 0건으로 5건이 되었으나 기록 PR #1116 머지 배포(51672180197, cf-public 새 커밋) 뒤 21:45 UTC Cloudflare 재빌드로 운영 pe 06:46:46·7건 복구(네이버 5·토스 1·PAYCO 2).",
           "tests": "inbox.py validate 728파일 통과 · picking_audit 0건 유지(A1 6·A3 54·B1 126·피킹률 1,445) · tools/data unittest 136건 OK · test_youtube_live 통과 · binance_earn --check 성공 · 격리 워크트리 inbox.py merge(이벤트 1,437건·신규 6건 확인, 호텔 30건·updated 12-19 라이브와 일치) · pay_events_pay/fx 로컬 생성 확인 후 스냅샷 되돌림 · 유료 모델 0회 · node 없음(calc·picking-parity·curation·savings/test·news-dedupe·label-audit 미실행)"
         },
         {
@@ -2715,7 +2722,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 527.2,
+      "ageHours": 527.3,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2872,6 +2879,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1116,
+      "title": "chore(agent): 12-25 전 영역 최신화 기록 — 카드 이벤트 6건(하나·NH 2·KB·BC·현대)·피킹률 0건 유지·미러 #97·3곳 대조",
+      "agent": "Pickle",
+      "branch": "ai/pickle/record-2026-12-25-all",
+      "state": "MERGED",
+      "mergedAt": "2026-12-24T21:43:08Z",
+      "mergedAtKST": "2026-12-25 06:43",
+      "createdAt": "2026-12-24T21:42:28Z",
+      "createdAtKST": "2026-12-25 06:42",
+      "area": "4파일 · data/ 3 · docs/ 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/1116"
+    },
     {
       "number": 1115,
       "title": "data: 수집 2026-12-25 (하나 VVIP 바우처·NH 2건·KB 고양하프마라톤·BC 무주덕유산리조트·현대 호텔 다이닝)",
@@ -3403,20 +3424,6 @@
       "area": "1파일 · data/ 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/1079"
-    },
-    {
-      "number": 1076,
-      "title": "data(2026-12-20): 16일차 야간 카드 검수 — 삼성 3·NH 2·KB 1 정리본 보정 + 하나 이벤트 1건",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-20-pickle",
-      "state": "MERGED",
-      "mergedAt": "2026-12-19T17:59:06Z",
-      "mergedAtKST": "2026-12-20 02:59",
-      "createdAt": "2026-12-19T17:57:55Z",
-      "createdAtKST": "2026-12-20 02:57",
-      "area": "10파일 · data/ 3 · data/inbox/card-terms 3 · docs/ 3 외 1곳",
-      "files": 10,
-      "url": "https://github.com/uio412-source/my-website/pull/1076"
     }
   ],
   "queue": {
