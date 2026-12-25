@@ -1,0 +1,27 @@
+{
+  "type": "travel-events",
+  "vendorType": "airline",
+  "vendor": "에어서울",
+  "collectedAt": "2026-12-26",
+  "collector": "Pickle",
+  "listUrls": [
+    "https://flyairseoul.com/CW/ko/ingEvent.do"
+  ],
+  "events": [
+    {
+      "id": "airseoul-202612-payco-15",
+      "title": "에어서울 X 페이코 지금 결제하면 1.5% 즉시 할인!",
+      "summary": "에어서울 공식 홈페이지·앱에서 PAYCO 결제 시 결제 금액 1.5% 즉시 할인(최대 3만원)",
+      "startsAt": "2026-12-01",
+      "endsAt": "2026-12-31",
+      "conditions": [
+        "이벤트 기간 2026.12.01~12.31, PAYCO로 결제하는 에어서울 전 고객 대상",
+        "에어서울 공식 홈페이지·모바일 웹·앱 PAYCO 결제 시 자동 적용, 1.5% 즉시 할인(최대 3만원)",
+        "PAYCO ID당 1회 참여, 선착순 진행으로 예산 소진 시 조기 종료",
+        "본문에 프로모션 05.01~05.31·탑승 05.01~08.31 표기가 남아 있음(기간 불일치, 상단 이벤트 기간 기준)",
+        "결제 취소 시 할인 재사용 불가, PAYCO 리워드 적립 제외, 다른 PAYCO 혜택과 중복 불가"
+      ],
+      "url": "https://flyairseoul.com/CW/ko/eventView.do?seq=2165&type=I"
+    }
+  ]
+}
