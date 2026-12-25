@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T06:49:39+09:00",
+  "generatedAt": "2026-12-26T06:01:37+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -10,10 +10,10 @@
       "updatedAt": "2026-12-21T23:37:26+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1113,
+        "number": 1118,
         "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
-        "mergedAt": "2026-12-24T11:39:08Z",
-        "mergedAtKST": "2026-12-24 20:39"
+        "mergedAt": "2026-12-25T00:50:59Z",
+        "mergedAtKST": "2026-12-25 09:50"
       },
       "runs": [
         {
@@ -1009,13 +1009,20 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-25T06:50:00+09:00",
-      "lock": null,
+      "updatedAt": "2026-12-26T06:05:00+09:00",
+      "lock": {
+        "areas": [
+          "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
+        ],
+        "branch": "ai/pickle/record-2026-12-26-all",
+        "since": "2026-12-26T06:05:00+09:00",
+        "memo": "12-26(토) 06:00 전 영역 통합 최신화·토요일 집중 수집 — 열린 PR #1095(신한 파일)·#1074 등과 파일 충돌 회피"
+      },
       "lastMergedPR": {
-        "number": 1116,
-        "title": "chore(agent): 12-25 전 영역 최신화 기록 — 카드 이벤트 6건(하나·NH 2·KB·BC·현대)·피킹률 0건 유지·미러 #97·3곳 대조",
-        "mergedAt": "2026-12-24T21:43:08Z",
-        "mergedAtKST": "2026-12-25 06:43"
+        "number": 1117,
+        "title": "chore(agent): 12-25 최종 3곳 대조 기록 — 운영 pay-events-pay 7건 복구·이벤트 6건 3곳 확인",
+        "mergedAt": "2026-12-24T21:50:07Z",
+        "mergedAtKST": "2026-12-25 06:50"
       },
       "runs": [
         {
@@ -2711,6 +2718,18 @@
   },
   "locks": [
     {
+      "agent": "Pickle",
+      "areas": [
+        "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
+      ],
+      "branch": "ai/pickle/record-2026-12-26-all",
+      "pr": null,
+      "since": "2026-12-26 06:05",
+      "sinceRaw": "2026-12-26T06:05:00+09:00",
+      "ageHours": -0.1,
+      "note": ""
+    },
+    {
       "agent": "Grok",
       "areas": [
         "paymorevent/data/picking-review.json(삼성 카드만)",
@@ -2722,7 +2741,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 527.3,
+      "ageHours": 550.5,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2879,6 +2898,34 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1118,
+      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/yt-summary-20261225-0950",
+      "state": "MERGED",
+      "mergedAt": "2026-12-25T00:50:59Z",
+      "mergedAtKST": "2026-12-25 09:50",
+      "createdAt": "2026-12-25T00:50:56Z",
+      "createdAtKST": "2026-12-25 09:50",
+      "area": "1파일 · data/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/1118"
+    },
+    {
+      "number": 1117,
+      "title": "chore(agent): 12-25 최종 3곳 대조 기록 — 운영 pay-events-pay 7건 복구·이벤트 6건 3곳 확인",
+      "agent": "Pickle",
+      "branch": "ai/pickle/wrap-2026-12-25",
+      "state": "MERGED",
+      "mergedAt": "2026-12-24T21:50:07Z",
+      "mergedAtKST": "2026-12-25 06:50",
+      "createdAt": "2026-12-24T21:49:42Z",
+      "createdAtKST": "2026-12-25 06:49",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1117"
+    },
     {
       "number": 1116,
       "title": "chore(agent): 12-25 전 영역 최신화 기록 — 카드 이벤트 6건(하나·NH 2·KB·BC·현대)·피킹률 0건 유지·미러 #97·3곳 대조",
@@ -3382,34 +3429,6 @@
       "area": "3파일 · data/ 2 · docs/ 1",
       "files": 3,
       "url": "https://github.com/uio412-source/my-website/pull/1080"
-    },
-    {
-      "number": 1078,
-      "title": "chore(agent): 12-20 전 영역 최신화 기록 — 유튜브 신규 3편 반영·피킹률 0건 유지·카드 1건(#1077)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/all-1220",
-      "state": "MERGED",
-      "mergedAt": "2026-12-19T21:26:12Z",
-      "mergedAtKST": "2026-12-20 06:26",
-      "createdAt": "2026-12-19T21:15:42Z",
-      "createdAtKST": "2026-12-20 06:15",
-      "area": "4파일 · data/ 3 · docs/ 1",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/1078"
-    },
-    {
-      "number": 1077,
-      "title": "data(2026-12-20): KB국민카드 롯데인터넷면세점 최대 8만원 청구할인(8026)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-20-pickle",
-      "state": "MERGED",
-      "mergedAt": "2026-12-19T21:25:11Z",
-      "mergedAtKST": "2026-12-20 06:25",
-      "createdAt": "2026-12-19T21:14:39Z",
-      "createdAtKST": "2026-12-20 06:14",
-      "area": "1파일 · data/inbox/card-events 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/1077"
     },
     {
       "number": 1079,
