@@ -228,5 +228,19 @@ jobs:
           if git diff --cached --quiet; then echo "데이터 변화 없음 — 커밋 안 함"; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
             commit --quiet -m "data: 정기 갱신 (공개본 재빌드용, $(date -u +%Y-%m-%dT%H:%MZ))"
+      # 카드 단종은 빌드할 때 날짜로 판정하므로(사이트 issuance-status.mjs·AI 상담 cards_compact.py), 시행일에 공개본 빌드가 없으면
+      # 그 카드가 계속 발급 중으로 남습니다. 그날 첫 정기 실행(06:40)에서 줍줍 데이터가 그대로라 커밋이 없으면, 표시 커밋 하나를 얹어
+      # Cloudflare도 다시 빌드하게 합니다. 시행일 하루에 한 번뿐이라 빌드 수는 거의 늘지 않습니다(2026-12-19 전수검사, HJ "PR로 고쳐").
+      - name: 단종 시행일이면 공개본 다시 빌드 (06:40 정기 실행, 데이터 커밋이 없을 때만)
+        if: github.event_name == 'schedule' && github.event.schedule == '40 21 * * *'
+        continue-on-error: true
+        run: |
+          if [ "$(git rev-parse HEAD)" != "$GITHUB_SHA" ]; then echo "줍줍 데이터 커밋이 있어 공개본이 어차피 다시 빌드됨"; exit 0; fi
+          reason=$(python3 tools/rebuild_day.py) || { echo "오늘은 날짜로 바뀌는 데이터 없음"; exit 0; }
+          echo "$reason" > data/rebuild-stamp.txt
+          git add data/rebuild-stamp.txt
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit --quiet -m "data: 공개본 재빌드 ($reason)"
+          echo "$reason — 공개본 재빌드 커밋 추가"
       - name: 공개본 브랜치(cf-public)로 보내기
         run: git push --force origin HEAD:refs/heads/cf-public
