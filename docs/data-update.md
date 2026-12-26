@@ -61,6 +61,7 @@
 | Cards · 신상품·단종 | 검토 대기열, `verified-issuance-status.json` | `data/inbox/card-products/` | 카드사 공지·상품공시실 | `inbox.py validate` | 매일 상품공시실(10장) | 8장 |
 | Cards · 발급 지원금 비교 | `paymorevent/data/issuance-events.json` | `python3 tools/data/fetch_issuance_events.py`만(손으로 고치지 않음) | 네이버페이·카카오페이·아정당·뽐뿌 | `--dry-run`으로 미리보기 | 매월 1일 09:00 예약 작업 | `AGENTS.md` 발급 지원금 비교 |
 | Cards · 브랜드·선택 서비스(라운지·발레 등) | `paymorevent/data/brand-services.json`, `hotels/valet.json` | `data/inbox/brand-services/` | 국제브랜드·카드사 공식 안내 | `inbox.py validate` | 토요일(10장) | 6장 |
+| Stocks · 미국 구성종목 | `data/stock-universe.json` | 기준일과 티커별 소속 직접 갱신 | Slickcharts 지수 표, Schwab 보유 내역 | 중복·편출·주식 수 대조 | 구성 변경 시 | 10장 |
 | Stocks · 관심종목·줍줍 지표 | `data/watchlist.json`(직접 고침), `data/ungjup/*.json`(배포 때 생성) | 종목은 `watchlist.json`, 자산은 `tools/ungjup/build.py`의 `ASSETS` | Yahoo Finance 일봉, Google 뉴스, Nasdaq Trader·네이버 증권 목록 | `python tools/ungjup/build.py` 로컬 실행 후 `python tools/ungjup/check_deploy.py`(마켓뷰 종목·7일 이내·차트 5종이 아니면 배포 중단) | 배포 때 하루 2번(06:40·16:40 KST), 받지 못한 종목은 지난 배포 값 유지(Actions 캐시). Yahoo가 마지막 거래일을 빼고 주면 `recent_closes.json`(최근 10거래일 종가, `tools/ungjup/recent.py`)으로 이어 붙여 날짜가 뒤로 가지 않게 함. **Pickle이 매일 아침 세 곳 기준일·LV 점검**(10장 '줍줍LV 데이터 점검') | `AGENTS.md` 관심종목 데이터·줍줍 지표 |
 | Stocks · 인사이트 증시상황 유튜브 | `data/ungjup/youtube_live.json`(배포 때 갱신) | `tools/ungjup/youtube_live.py`·`youtube_brief.py`(6채널, 각 최신 4개, 쇼츠 제외). `summary`는 영상 ID별 4줄, 검토본은 `summarySource: reviewed`. 전체 자막은 저장하지 않음 | 오선(오늘의 요약)·올랜도 킴·이지은(핵심 이슈 요약)·위폴·수페TV의 RSS 요점·챕터, 없으면 공개 한국어 자막(`youtube-transcript-api==1.2.6`) | `python3 tools/ungjup/test_youtube_live.py` | 월~토 10:00 KST와 모든 배포 때. RSS 실패 시 기존 목록 유지. GitHub Actions는 자막 차단(RequestBlocked) → 요약 없는 새 영상은 목록에서 보류하고 기존 요약 4개 유지. Mac 로컬 요약 동기화가 `youtube_live.json`을 갱신하면 다음 배포에 노출 | `AGENTS.md` 줍줍 지표 |
 | Stocks · 줍줍LV 기준표 | `data/ungjup/lv_model.json` | `build.py --fit`만, PR에 이유 | 위와 같음 | 다시 만든 전후 LV 비교 | 바꿀 때만 | `AGENTS.md` 줍줍 지표 |
@@ -636,6 +637,10 @@
 - 각 카드사 홈페이지 고객센터의 '상품공시실'(신용·체크카드 상품 목록, 판매 중단 상품, 상품설명서 개정 내역)을 엽니다. 실제로 연 주소는 PR 본문에 적습니다.
 - `paymorevent/data/catalog-snapshot.json`에 없는 이름이면 `new`, 공시실에 '판매중단'으로 표시되고 DB에 있으면 `discontinued`, 상품설명서 개정으로 혜택·연회비·전월실적이 바뀌었으면 `changed`.
 - 카드사: 신한카드 KB국민카드 삼성카드 현대카드 우리카드 하나카드 롯데카드 NH농협카드 BC카드
+
+### Mr. Stocks 미국 구성종목
+
+관심종목 화면의 ‘지수의 구성종목’은 `data/stock-universe.json`의 기준일 목록입니다. 구성 변경 때 `sources`의 두 지수 표와 Schwab 전체 보유 내역을 다시 대조합니다. 현금·머니마켓펀드·선물은 빼고 주식 종류별 Yahoo 티커로 합칩니다. 티커가 중복되면 `groups`에 소속을 모두 남깁니다. 세 표의 기준일과 추가·편출 내역, 그룹별 개수, 중복 티커가 없는지 확인한 뒤 `asOf`와 `items`를 함께 갱신합니다. 자료가 불완전하면 이전 기준일을 유지합니다. 종목을 선택하면 해당 브라우저의 관심종목에 저장되며 기본 일봉 생성 대상은 그대로입니다.
 
 ## 11. 찾는 요령
 

@@ -129,6 +129,7 @@
       getJSON("ungjup/news").catch(() => ({ items: [] })),
     ]);
     groups = base.groups;
+    $("universe-open").disabled = false;
     updated = [levels.updated, charts.updated].map(updatedAt).filter(Boolean).sort((a, b) => b - a)[0] || null;
     quotes = { ...levels.items };
     for (const { symbol, last } of charts.assets) {
@@ -384,7 +385,68 @@
       .slice(0, 30).map(({ item }) => item);
   }
 
+  // 구성종목은 별도 목록으로 읽고 사용자가 고른 종목만 기존 관심종목에 저장합니다.
+  function setupUniverse() {
+    const dlg = $("universe"), input = $("universe-search"), result = $("universe-list");
+    const status = $("universe-status"), tabs = $("universe-groups");
+    const labels = { all: "전체", SP500: "S&P 500", NDX: "나스닥 100", SCHD: "SCHD" };
+    let data, group = "all";
+    function show() {
+      if (!data) return;
+      const query = input.value.trim().toLowerCase(), watching = new Set(items().map(x => x.symbol));
+      const subset = g => data.items.filter(x => g === "all" || x.groups.includes(g));
+      const rows = subset(group).filter(x => (x.symbol + " " + x.name).toLowerCase().includes(query));
+      tabs.innerHTML = Object.entries(labels).map(([id, name]) =>
+        `<button type="button" data-group="${id}" aria-pressed="${group === id}">${esc(name)} <b>${subset(id).length}</b></button>`).join("");
+      status.textContent = `${data.asOf} 기준 · ${rows.length}종목 · 주식만 집계`;
+      result.innerHTML = rows.map(x => {
+        const active = watching.has(x.symbol);
+        return `<li><div><strong>${esc(x.symbol)}</strong> <small>${esc(x.groups.map(g => labels[g]).join(" · "))}</small>
+          <span>${esc(x.name)}</span></div><button type="button" data-symbol="${esc(x.symbol)}"
+          aria-label="${esc(x.symbol)} ${active ? "관심종목에 있음" : "관심종목 추가"}" ${active ? "disabled" : ""}>${active ? "관심 중" : "＋ 추가"}</button></li>`;
+      }).join("") || '<li>검색 결과가 없어요.</li>';
+    }
+    $("universe-open").addEventListener("click", async () => {
+      dlg.showModal();
+      if (!data) {
+        status.textContent = "목록을 확인하고 있어요.";
+        try { data = await getJSON("stock-universe"); }
+        catch { status.textContent = "목록을 불러오지 못했어요. 잠시 후 다시 열어 주세요."; return; }
+      }
+      show();
+    });
+    $("universe-close").addEventListener("click", () => dlg.close());
+    input.addEventListener("input", () => { show(); result.scrollTop = 0; });
+    tabs.addEventListener("click", event => {
+      const btn = event.target.closest("button[data-group]");
+      if (!btn) return;
+      group = btn.dataset.group;
+      show();
+      tabs.querySelector('[aria-pressed="true"]').focus();
+      result.scrollTop = 0;
+    });
+    result.addEventListener("click", event => {
+      const btn = event.target.closest("button[data-symbol]");
+      if (!btn || btn.disabled) return;
+      const item = data.items.find(x => x.symbol === btn.dataset.symbol);
+      if (!item) return;
+      const known = groups.some(g => g.items.some(x => x.symbol === item.symbol));
+      const added = known || list.added.some(x => x.symbol === item.symbol) ? list.added :
+        [...list.added, { symbol: item.symbol, name: item.name }];
+      if (!saveList({ added, hidden: list.hidden.filter(s => s !== item.symbol) })) {
+        status.textContent = "이 브라우저에 저장할 수 없어요.";
+        return;
+      }
+      render();
+      btn.disabled = true;
+      btn.textContent = "관심 중";
+      btn.setAttribute("aria-label", item.symbol + " 관심종목에 있음");
+      status.textContent = item.symbol + " 종목을 관심종목에 추가했어요.";
+    });
+  }
+
   function setup() {
+    setupUniverse();
     const dialog = $("add-dlg");
     const field = $("q");
     const matches = $("sym-list");

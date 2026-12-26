@@ -488,3 +488,23 @@ body.wl-onepage .cm-plot { flex: 1 1 auto; min-height: 140px; height: auto; }
   body.wl-onepage .wl-breadth { margin-bottom: 12px; }
   body.wl-onepage .news-card { min-height: 112px; }
 }
+
+/* 미국 구성종목 목록 */
+.universe-open { display:flex; width:100%; align-items:center; flex-wrap:wrap; gap:2px 10px; margin-bottom:12px; padding:10px 14px; border:1px solid var(--color-border); background:var(--color-bg); color:var(--color-text); border-radius:14px; font-size:.86rem; cursor:pointer; }
+.universe-open span, .universe li span { color:var(--color-muted); font-size:.8rem; }
+.universe-open b { margin-left:auto; font-size:1.2rem; color:var(--color-primary); }
+.cm-on .universe-open { display:none; }
+.sheet.universe { width:min(560px,100%); height:min(78dvh,720px); }
+.universe .sheet-step { flex:1; overflow:hidden; }
+.universe .sheet-input { flex:none; width:100%; }
+#universe-groups { display:grid; grid-template-columns:repeat(4,1fr); gap:4px; }
+.universe [data-group], .universe [data-symbol] { color:var(--color-text); background:var(--color-bg-alt); border-radius:10px; border:1px solid var(--color-border); font-size:.78rem; padding:7px 2px; cursor:pointer; }
+.universe [data-group] b { display:block; margin-top:3px; font-variant-numeric:tabular-nums; }
+.universe [aria-pressed="true"] { background:var(--color-primary); color:var(--color-action-text); border-color:transparent; }
+#universe-list { list-style:none; overflow:auto; flex:1; min-height:0; margin:0; padding:0; overscroll-behavior:contain; }
+.universe li { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:11px 0; border-top:1px solid var(--color-border); overflow-wrap:anywhere; }
+.universe li span { display:block; margin-top:3px; }
+.universe small { color:var(--color-primary); font-size:.72rem; }
+.universe [data-symbol] { min-width:62px; color:var(--color-primary); min-height:38px; }
+.universe [data-symbol]:disabled { color:var(--color-muted); cursor:default; border-color:transparent; }
+@media(max-width:390px) { .universe [data-group] { font-size:.68rem; } .universe-open span { font-size:.72rem; } }
