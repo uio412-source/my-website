@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://uio412-source.github.io/my-website/holdings.html">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="assets/css/style.css?v=4">
-  <link rel="stylesheet" href="assets/css/portfolio.css?v=6">
+  <link rel="stylesheet" href="assets/css/portfolio.css?v=7">
   <script>try{var d=localStorage.getItem("theme")==="dark";document.documentElement.dataset.theme=d?"dark":"light";if(d){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#11151c";}}catch(e){document.documentElement.dataset.theme="light";}</script>
 </head>
 <body class="wl-onepage">
@@ -59,6 +59,9 @@
         </div>
       </div>
 
+      <button id="universe-open" class="universe-open" type="button" aria-haspopup="dialog" disabled>
+        <strong>지수의 구성종목</strong><span>S&amp;P 500 · 나스닥 100 · SCHD</span><b aria-hidden="true">›</b>
+      </button>
       <div class="wl-breadth" id="wl-breadth" hidden></div>
 
       <div class="wl-layout">
@@ -159,6 +162,19 @@
     </div>
   </dialog>
 
+  <dialog class="sheet universe" id="universe" aria-labelledby="universe-title">
+    <div class="sheet-head">
+      <h2 id="universe-title">지수의 구성종목</h2>
+      <button class="sheet-x" type="button" id="universe-close" aria-label="구성종목 닫기">✕</button>
+    </div>
+    <div class="sheet-step">
+      <input class="sheet-input" id="universe-search" type="search" aria-label="구성종목 검색" placeholder="티커 또는 영문 종목명" autocomplete="off">
+      <div id="universe-groups" role="group" aria-label="소속별 보기"></div>
+      <p class="sheet-hint" id="universe-status" role="status"></p>
+      <ul id="universe-list" aria-label="구성종목 목록"></ul>
+    </div>
+  </dialog>
+
   <dialog class="sheet" id="add-dlg" aria-labelledby="add-title">
     <div class="sheet-head">
       <h2 id="add-title">종목 추가</h2>
@@ -181,7 +197,7 @@
     <a href="ungjup.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg><span>마켓뷰</span></a>
     <a href="holdings.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>관심종목 &amp; 뉴스</span></a>
   </nav>
-  <script src="assets/js/watchlist.js"></script>
+  <script src="assets/js/watchlist.js?v=2"></script>
   <script src="assets/js/holdings-chart.js?v=2"></script>
   <script src="assets/js/main.js"></script>
 </body>

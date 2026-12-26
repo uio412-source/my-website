@@ -191,6 +191,7 @@ assets/img/           이미지
 - 엔진·브로커를 고치면 `cd tools/autotrade && python3 -m unittest -v`.
 
 ## 관심종목 데이터
+- 구성종목 탐색은 `data/stock-universe.json`에 기준일·출처·티커·이름·소속을 보관합니다. 기본 관심종목과 구분하고, 갱신은 `docs/data-update.md` 10장을 따릅니다.
 - 기본 목록은 `data/watchlist.json`에서 수정합니다. `name`에 종목명, `symbol`에 Yahoo Finance 티커(국내는 `005930.KS` 형식)를 넣으면 다음 배포 때 최근 일봉 기준 가격과 전일 대비 등락률, 줍줍LV가 계산됩니다.
   - **기본 종목**(2026-12-13 HJ): 국내 코스피(KODEX 200)·삼성전자·SK하이닉스, 해외 QQQ·SPY·GLD·비트코인·엔비디아(NVDA)·앤트로픽(ANT, 2026-11 나스닥 상장)·스페이스X(SPCX, 2026-06 나스닥 상장)·구글(GOOGL). QQQ·SPY·GLD·KODEX 200·BTC 다섯은 빼지 마세요(마켓뷰·점검과 연결).
   - 상장한 지 얼마 안 된 종목(ANT 등)은 20거래일 전엔 차트모드 그래프가, 60거래일 전엔 줍줍LV가 비어 있다가 이력이 쌓이면 자동으로 채워집니다. 변동성을 아직 못 잰 종목(NaN)은 `lv_model.json`에 저장하지 않고 배포 때마다 다시 잽니다(`build.py`).

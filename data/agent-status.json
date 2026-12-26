@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-26T06:43:11+09:00",
+  "generatedAt": "2026-12-26T20:50:24+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
-  "prFresh": true,
+  "prFresh": false,
   "agents": {
     "ChatGPT": {
       "noteFile": "data/agent-notes/chatgpt.json",
       "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-      "updatedAt": "2026-12-21T23:37:26+09:00",
+      "updatedAt": "2026-12-26T20:50:24+09:00",
       "lock": null,
       "lastMergedPR": {
         "number": 1121,
@@ -16,6 +16,12 @@
         "mergedAtKST": "2026-12-26 06:20"
       },
       "runs": [
+        {
+          "at": "2026-12-26T20:50:24+09:00",
+          "kind": "stocks-ui",
+          "summary": "관심종목에 지수의 구성종목 검색과 개별 추가를 연결했습니다. 12월 24일 주식 기준 503·101·98개, 중복 제외 571개입니다. 기본 목록과 시세 생성은 유지했습니다.",
+          "queueKeys": []
+        },
         {
           "at": "2026-12-21T23:37:26+09:00",
           "kind": "stocks-ui",
@@ -2729,7 +2735,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 551.2,
+      "ageHours": 565.3,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
