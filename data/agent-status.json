@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-27T06:02:26+09:00",
+  "generatedAt": "2026-12-27T06:44:43+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
-  "prFresh": false,
+  "prFresh": true,
   "agents": {
     "ChatGPT": {
       "noteFile": "data/agent-notes/chatgpt.json",
@@ -10,10 +10,10 @@
       "updatedAt": "2026-12-21T23:37:26+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1121,
+        "number": 1124,
         "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
-        "mergedAt": "2026-12-25T21:20:59Z",
-        "mergedAtKST": "2026-12-26 06:20"
+        "mergedAt": "2026-12-26T07:20:57Z",
+        "mergedAtKST": "2026-12-26 16:20"
       },
       "runs": [
         {
@@ -1009,22 +1009,22 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-27T06:05:00+09:00",
-      "lock": {
-        "areas": [
-          "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
-        ],
-        "branch": "ai/pickle/record-2026-12-27-all",
-        "since": "2026-12-27T06:05:00+09:00",
-        "memo": "12-27(일) 06:00 전 영역 통합 최신화 — 열린 PR #1125(#1095 등)와 파일 충돌 회피"
-      },
+      "updatedAt": "2026-12-27T06:46:00+09:00",
+      "lock": null,
       "lastMergedPR": {
-        "number": 1122,
-        "title": "chore(agent): 12-26 전 영역 최신화 기록 — 항공사 3건·카드 신규 0·피킹률 0건 유지·3곳 대조",
-        "mergedAt": "2026-12-25T21:34:11Z",
-        "mergedAtKST": "2026-12-26 06:34"
+        "number": 1127,
+        "title": "data(insights): 올랜도 킴 새 영상 2편 4줄 요약 반영 (12-26)",
+        "mergedAt": "2026-12-26T21:16:11Z",
+        "mergedAtKST": "2026-12-27 06:16"
       },
       "runs": [
+        {
+          "at": "2026-12-27T06:45:00+09:00",
+          "kind": "all-areas",
+          "pr": 1126,
+          "summary": "12-27(일) 전 영역 통합 최신화. ① 카드 이벤트 신규 0: 정적 — 하나 MKEVT1000M.ajax 92건(어제 94→92, 60653·60705 12-25 종료 후 유지)·NH 69(브라우저 6쪽 전수)·KB 110건(10쪽)·BC lst-evnt-data 81·롯데 ajax 58·카카오페이 19·네이버페이 22 모두 어제 스냅샷과 같은 집합(신규 0). 현대 POST apiCPBEV0101_05s.hc(evntCtgrVl=06, 1쪽 87건) 어제와 동일. 삼성(브라우저 UHPPBE1401M0.jsp) 12건 — 여행사 패키지 광고 4건(롯데관광 1·모두투어 2·하나투어 밍글링 1) 제외, 신규 0. 우리(브라우저 H1BNF202S00.do 자바스크립트 목록) 더보기 끝까지 48건(어제 49에서 1건 감소) 신규 0; 갤러리아 이벤트(30006590) 목록 제목·상세 모두 '최대 10개월 무이자' 유지(목록 aria-label에만 12개월로 표기된 사이트 측 오류). NH농협 card.nonghyup.com이 curl Errno 111 연결 거부 → 브라우저 IpCb2001R.act 1~6쪽 69건 전수, 어제와 동일. 신한 진행중 목록 SPA·PR #1095 대기, IBK 목록 URL 미확보, 토스페이·PAYCO 공개 목록 없음. ② 상품공시실: 신한 '일부 상품 발급 중단 안내'(2015108_1119.html, 2026-12-15·12-22 16:20 시행) 어제 원문과 동일. 현대 CPUUG2001_04.hc는 curl·브라우저 모두 '일시적으로 이용 어려움' 안내 → 미확인. KB·우리·하나·NH·삼성·롯데·BC 미확인. ③ 피킹률: picking_audit(06:02) 카드 1,582·요율 모델 485·피킹률 1,445·정리본 1,560·B1 126·B2 751, 0건 유지 항목(A2·A4·A8~A11·A13~A18·C1·C2) 전부 0, A1 6·A3 54·A5 25·A6 50·A7 230·A12 24 — 12-26과 동일(회귀 없음). tools/data unittest 136건 OK, inbox.py validate 730파일 통과. 원문 재대조·전수 산식 별도 검사는 야간 검수 소관으로 오늘 미실시. ④ 유튜브: 06:02·06:12 youtube_live 6채널 24편 요약 24/24. 로컬 자막 요청 ReadTimeout(Z5Yl8UaPbps·CmOoglBEU_8·COPtdXP1Z9o)으로 GitHub Actions가 새 영상 2편을 못 붙였으나, 운영 Cloudflare 빌드(14:29Z)가 생성해 노출하던 올랜도 킴 신규 2편 — Z5Yl8UaPbps 「(관심종목) 영업활동을 통해서 돈을 버는 회사와 재무활동을 통해서 돈을 버는 회사는 구분해서 투자하자」·CmOoglBEU_8 「(관심종목) 2027에 관심가져야 할 종목들은?」(둘 다 12-26, 공개 한국어 자막 4줄, summarySource captions) — 을 저장소 youtube_live.json에 동기화(PR #1127 06:15 머지 → 06:16 dev 배포). 미러 #102 머지(06:16) → 06:17 배포 → 3곳 모두 올랜도 채널 최신 4편 동일(Z5Yl8UaPbps·CmOoglBEU_8·SrwKvVXPIuc·wkGv9Zf3IYA). 오선 COPtdXP1Z9o 자막 보류 유지(목록 미노출). reviewed 승격 없음, 24편 모두 4줄·빈 요약·중복 없음 확인. ⑤ 주식(줍줍LV): 12-25(금) 성탄절·12-26(토)·12-27(일) 휴장 → 최근 거래일 12-24. dev 21:16 UTC(06:16 KST)·mir 21:42 UTC(06:42 KST)·prod 21:19 UTC(06:19 KST) — 5종 모두 12-24(QQQ 680.84 LV 635·SPY 740.23 504·GLD 332.44 982·KOSPI200 81,495 960), BTC 12-26 실시간 LV 816~817(49,313~49,354). holdings_lv·hindex 11종 12-24(005930 963·000660 936·NVDA 859·SPCX 460·GOOGL 858·ANT null 예외). ⑥ Earn 실시간(06:05): USDT 4.54(base 3.34)·USDC 4.94(3.8)·USDE 4.75·XUSD 2.91·TUSD 2.25·USD1 0.81·FDUSD 0.42·BFUSD 1.46·U 3.80(0.55)·RWUSD 3.70 → 배포 earn 3곳 동일값(USDT 4.53). 예적금(2026-12-27 공식 페이지): 카카오뱅크 정기예금 1~3m 3.10·3~6m 3.50·6~12m 3.60·12~24m 3.80, 자유적금 6~12m 3.70·12~24m 3.85·24~36m 3.20(12-27 기준), 케이뱅크 주거래우대 자유적금 3.70/4.30·플러스박스 1.81/2.50, 토스뱅크 원하는 날 만기 1.8/3.3/3.4/3.5/3.8/3%·먼저 이자 받는 정기예금 3.1/3.3/3.6%(12-27 기준) → 저장값과 모두 일치(변동 없음). 케이뱅크 내맘대로 정기예금·토스 자유적금·나눠모으기 미확인. ⑦ 호텔·여행: hotels 30건 updated 12-19. Accor deals-corner·Hilton offers·Marriott offers.mi 오늘 HTML이 어제와 같은 크기·제목 diff 0(Accor 10오퍼), Hyatt offers(브라우저: 델타 1박 크레딧·5박 5,000P·신규 호텔 2배·브랜드 익스플로러·회원 전용 할인·최적가 보장·HYROX)·IHG 2X NO LIMITS(2x27, 기등록 ihg-2x-2027q1) 모두 기등록 → 신규 0. travel: pay-events-pay 7건·pay-events 103·vendor-events 50·fx 12-24(USD 1,334.75·JPY100 824.16·EUR 1,427.52·CNY 199.84) 3곳 동일. 일요일이라 토요일 전용 travel-events·brand-services 수집 없음. ⑧ 미러: #102 머지·06:17 배포에서 PAYCO 조회 일시 0건 → pay-events-pay 5건(네이버 5·토스 1)으로 줄어든 것을 확인 → deploy.yml workflow_dispatch(52012778251) 06:41 재실행 → 06:42:17 pe 7건(네이버 5·토스 1·PAYCO 2: 클룩 3.5%·휴그랩 9%) 복구, mir 21:42 UTC. ⑨ 3곳 최종 대조(06:45): dev(idx/hlv/hi/yt 21:16 UTC·earn 21:17:01Z·pe 06:16:48·7) / mir(21:42 UTC·earn 21:42:29Z·pe 06:42:17·7) / prod(21:19~21:20 UTC·earn 21:21:11Z·pe 06:20:59·7) — index 5종 12-24 LV 635·504·982·960·BTC 816~817, hlv·hindex 11종 12-24, earn 10종 동일값, fx 12-24, hotels 30, cards 1,582, pay-events 103, vendor 50, yt 6채널 24편(올랜도 4편 3곳 동일). 06:40 예약 cron은 06:45까지 큐에 뜨지 않음(지연) — 06:00 KST 뒤 배포 성공: #1126 push 06:03 · #1127 merge 06:16 · mir #102 merge 06:17 · cf-public→Cloudflare prod 06:19~06:20 · mir workflow_dispatch 06:42.",
+          "tests": "inbox.py validate 730파일 통과 · picking_audit 0건 유지(A1 6·A3 54·B1 126·피킹률 1,445) · tools/data unittest 136건 OK · test_youtube_live 통과 · binance_earn --check 성공 · 3곳 index·hlv·hindex·earn·pay-events-pay·fx·hotels·yt·card-list 대조 · 유료 모델 0회 · node 없음(calc·picking-parity·curation·savings/test·news-dedupe 미실행)"
+        },
         {
           "at": "2026-12-26T06:34:00+09:00",
           "kind": "all-areas",
@@ -2398,7 +2398,7 @@
           ]
         }
       ],
-      "openIssues": 19
+      "openIssues": 20
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -2725,18 +2725,6 @@
   },
   "locks": [
     {
-      "agent": "Pickle",
-      "areas": [
-        "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
-      ],
-      "branch": "ai/pickle/record-2026-12-27-all",
-      "pr": null,
-      "since": "2026-12-27 06:05",
-      "sinceRaw": "2026-12-27T06:05:00+09:00",
-      "ageHours": -0.0,
-      "note": ""
-    },
-    {
       "agent": "Grok",
       "areas": [
         "paymorevent/data/picking-review.json(삼성 카드만)",
@@ -2748,11 +2736,21 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 574.5,
+      "ageHours": 575.2,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
+    {
+      "number": 1125,
+      "title": "Mr. Stocks 관심종목에 미국 지수·SCHD 구성종목 571개 추가",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/stocks-universe-1226",
+      "createdAtKST": "2026-12-26 20:54",
+      "area": "10파일 · data/ 3 · docs/ 3 · assets/ 2 외 1곳",
+      "url": "https://github.com/uio412-source/my-website/pull/1125",
+      "draft": false
+    },
     {
       "number": 1095,
       "title": "신한카드 이벤트 6건 기간 연장 반영",
@@ -2905,6 +2903,62 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1127,
+      "title": "data(insights): 올랜도 킴 새 영상 2편 4줄 요약 반영 (12-26)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/youtube-sync-1227",
+      "state": "MERGED",
+      "mergedAt": "2026-12-26T21:16:11Z",
+      "mergedAtKST": "2026-12-27 06:16",
+      "createdAt": "2026-12-26T21:15:46Z",
+      "createdAtKST": "2026-12-27 06:15",
+      "area": "1파일 · data/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/1127"
+    },
+    {
+      "number": 1126,
+      "title": "chore(agent): 12-27 전 영역 최신화 작업 잠금 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/record-2026-12-27-all",
+      "state": "MERGED",
+      "mergedAt": "2026-12-26T21:03:00Z",
+      "mergedAtKST": "2026-12-27 06:03",
+      "createdAt": "2026-12-26T21:02:32Z",
+      "createdAtKST": "2026-12-27 06:02",
+      "area": "4파일 · data/ 3 · docs/ 1",
+      "files": 4,
+      "url": "https://github.com/uio412-source/my-website/pull/1126"
+    },
+    {
+      "number": 1124,
+      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/yt-summary-20261226-1620",
+      "state": "MERGED",
+      "mergedAt": "2026-12-26T07:20:57Z",
+      "mergedAtKST": "2026-12-26 16:20",
+      "createdAt": "2026-12-26T07:20:54Z",
+      "createdAtKST": "2026-12-26 16:20",
+      "area": "1파일 · data/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/1124"
+    },
+    {
+      "number": 1123,
+      "title": "chore(agent): 12-26 운영 pay-events-pay Cloudflare 재빌드 회귀 기록",
+      "agent": "Pickle",
+      "branch": "ai/pickle/record-2026-12-26-cf",
+      "state": "MERGED",
+      "mergedAt": "2026-12-25T21:43:28Z",
+      "mergedAtKST": "2026-12-26 06:43",
+      "createdAt": "2026-12-25T21:43:14Z",
+      "createdAtKST": "2026-12-26 06:43",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1123"
+    },
     {
       "number": 1122,
       "title": "chore(agent): 12-26 전 영역 최신화 기록 — 항공사 3건·카드 신규 0·피킹률 0건 유지·3곳 대조",
@@ -3380,76 +3434,6 @@
       "area": "10파일 · data/ 3 · docs/ 2 · tools/ungjup 2 외 2곳",
       "files": 10,
       "url": "https://github.com/uio412-source/my-website/pull/1088"
-    },
-    {
-      "number": 1087,
-      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/yt-summary-20261221-0950",
-      "state": "MERGED",
-      "mergedAt": "2026-12-21T00:50:56Z",
-      "mergedAtKST": "2026-12-21 09:50",
-      "createdAt": "2026-12-21T00:50:53Z",
-      "createdAtKST": "2026-12-21 09:50",
-      "area": "1파일 · data/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/1087"
-    },
-    {
-      "number": 1086,
-      "title": "chore(agent): 12-21 최종 3곳 대조 기록",
-      "agent": "Pickle",
-      "branch": "ai/pickle/record-1221b",
-      "state": "MERGED",
-      "mergedAt": "2026-12-20T21:46:58Z",
-      "mergedAtKST": "2026-12-21 06:46",
-      "createdAt": "2026-12-20T21:46:41Z",
-      "createdAtKST": "2026-12-21 06:46",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/1086"
-    },
-    {
-      "number": 1085,
-      "title": "chore(agent): 12-21 전 영역 최신화 기록 — 카드 4건·미러 동기화·피킹률 0건 유지",
-      "agent": "Pickle",
-      "branch": "ai/pickle/record-1221",
-      "state": "MERGED",
-      "mergedAt": "2026-12-20T21:29:00Z",
-      "mergedAtKST": "2026-12-21 06:29",
-      "createdAt": "2026-12-20T21:28:02Z",
-      "createdAtKST": "2026-12-21 06:28",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/1085"
-    },
-    {
-      "number": 1083,
-      "title": "data(2026-12-21): 카드 이벤트 4건 — 롯데 2차 캠페인 3건·NH농협 롯데월드 할인",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-21-pickle",
-      "state": "MERGED",
-      "mergedAt": "2026-12-20T21:25:06Z",
-      "mergedAtKST": "2026-12-21 06:25",
-      "createdAt": "2026-12-20T21:14:39Z",
-      "createdAtKST": "2026-12-21 06:14",
-      "area": "2파일 · data/inbox/card-events 2",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/1083"
-    },
-    {
-      "number": 1084,
-      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/yt-summary-20261221-0620",
-      "state": "MERGED",
-      "mergedAt": "2026-12-20T21:20:57Z",
-      "mergedAtKST": "2026-12-21 06:20",
-      "createdAt": "2026-12-20T21:20:53Z",
-      "createdAtKST": "2026-12-21 06:20",
-      "area": "1파일 · data/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/1084"
     }
   ],
   "queue": {
@@ -4302,6 +4286,15 @@
       "status": "open",
       "reason": "현대 상품공시실(CPUUG2001_04.hc) 접속 장애, 삼성 상품공시실(UHPPCI0141M0.jsp)은 JS 렌더(검색 0건) — KB·우리·하나·NH·롯데·BC 상품공시실 오늘 미점검. 신한 '일부 상품 발급 중단'(12-15)만 변동 없음 확인",
       "retry": "평일 상품공시실 회차에 브라우저/정적 경로로 순차 확인",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "cards:products-1227",
+      "status": "open",
+      "reason": "현대 상품공시실(CPUUG2001_04.hc)이 curl·브라우저 모두 '일시적으로 이용 어려움' 안내(06:10), KB·우리·하나·NH·삼성·롯데·BC 상품공시실 미점검, 신한 '일부 상품 발급 중단'(12-15)·변동 없음만 확인",
+      "retry": "현대 접속 회복 후 CPUUG2001_04.hc 최신 상품출시일 대조, 평일 상품공시실 회차에 나머지 7개사 순차 확인",
       "ref": ""
     },
     {
