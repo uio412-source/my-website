@@ -55,7 +55,11 @@
   async function loadIndex() {
     try {
       const idx = await getJSON(SRC + "index.json");
-      state.avail = new Map((idx.items || []).map((it) => [it.symbol, it]));
+      const extra = await getJSON(SRC + "universe.json").catch(() => ({items: []}));
+      state.avail = new Map((extra.items || []).map((it) => [it.symbol, it]));
+      for (const it of idx.items || []) {
+        if (!state.avail.has(it.symbol) || it.date >= state.avail.get(it.symbol).date) state.avail.set(it.symbol, it);
+      }
     } catch (e) {
       state.avail = new Map();
       if (indexTries++ < 10) setTimeout(retryIndex, 30000);
@@ -67,7 +71,11 @@
         if (!r.ok) throw new Error(r.status);
         return r.json();
       });
-      state.avail = new Map((idx.items || []).map((it) => [it.symbol, it]));
+      const extra = await getJSON(SRC + "universe.json").catch(() => ({items: []}));
+      state.avail = new Map((extra.items || []).map((it) => [it.symbol, it]));
+      for (const it of idx.items || []) {
+        if (!state.avail.has(it.symbol) || it.date >= state.avail.get(it.symbol).date) state.avail.set(it.symbol, it);
+      }
       state.cache.clear();
       if (state.on && state.cur) { state.pack = null; await select(state.cur); } else renderHead();
     } catch (e) {
@@ -458,6 +466,7 @@
     if (!symbol) return;
     const item = state.items.find((i) => i.symbol === symbol);
     if (!item) return;
+    if (state.cur !== symbol) state.pack = null;
     state.cur = symbol;
     saveStore();
     renderHead();

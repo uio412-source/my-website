@@ -39,6 +39,8 @@ jobs:
           path: |
             data/ungjup/*.json
             data/ungjup/holdings
+            .ungjup-cache
+            !data/ungjup/constituents.json
             !data/ungjup/lv_model.json
             !data/ungjup/youtube_live.json
           key: ungjup-data-${{ github.run_id }}
@@ -52,12 +54,23 @@ jobs:
       - name: 줍줍 데이터 점검 (QQQ 등 마켓뷰 종목·관심종목 차트가 빠졌거나 7일 넘게 오래되면 배포 중단)
         # 중단되면 GitHub Pages에는 이전 배포본이 그대로 남습니다. (2026-12-13 "qqq 또 사라졌네")
         run: python tools/ungjup/check_deploy.py
+      - name: 기본 공개본 구성종목 스냅샷 복원 (복제 저장소만)
+        if: github.repository == 'uio412-source/mr-sites'
+        continue-on-error: true
+        timeout-minutes: 4
+        run: python tools/ungjup/universe_snapshot.py
+      - name: 구성종목 일봉 및 줍줍 차트 갱신
+        continue-on-error: true
+        timeout-minutes: 17
+        run: python tools/ungjup/universe.py --budget 900
       - name: 점검을 통과한 줍줍 데이터 저장 (다음 배포용)
         uses: actions/cache/save@v4
         with:
           path: |
             data/ungjup/*.json
             data/ungjup/holdings
+            .ungjup-cache
+            !data/ungjup/constituents.json
             !data/ungjup/lv_model.json
             !data/ungjup/youtube_live.json
           key: ungjup-data-${{ github.run_id }}
@@ -212,6 +225,8 @@ jobs:
           path: |
             data/ungjup/*.json
             data/ungjup/holdings
+            .ungjup-cache
+            !data/ungjup/constituents.json
             !data/ungjup/lv_model.json
             !data/ungjup/youtube_live.json
           key: ungjup-data-${{ github.run_id }}

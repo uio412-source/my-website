@@ -14,7 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 GH_BASE = "/my-website/"
 GH_URL = "https://uio412-source.github.io/my-website/"
-SKIP_TOP = {".git", ".github", "paymorevent", "node_modules"}
+SKIP_TOP = {".git", ".github", "paymorevent", "node_modules", ".ungjup-cache", "_site"}
 TEXT_SUFFIX = {".html", ".xml", ".txt"}
 GA_ID = re.compile(r"^G-[A-Z0-9]{4,20}$")
 

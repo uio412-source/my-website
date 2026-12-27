@@ -19,3 +19,6 @@ autotrade.json
 
 # Cloudflare Pages 빌드 출력(tools/cloudflare_build.sh)
 _site/
+
+# 구성종목 Yahoo 원본 압축 캐시 (배포 캐시 전용)
+.ungjup-cache/
