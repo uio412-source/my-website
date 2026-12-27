@@ -45,7 +45,8 @@ def fetch(symbol):
            f"{urllib.parse.quote(symbol)}?period1=0&period2=9999999999&interval=1d")
     for attempt in range(4):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            endpoint = url if attempt % 2 == 0 else url.replace("query1.finance.yahoo.com", "query2.finance.yahoo.com")
+            req = urllib.request.Request(endpoint, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=30) as r:
                 res = json.load(r)["chart"]["result"][0]
             break
@@ -53,18 +54,22 @@ def fetch(symbol):
             if attempt == 3:
                 raise
             time.sleep(2 ** attempt)
+    from sessions import session_dates, completed_cutoff
     q = res["indicators"]["quote"][0]
-    df = pd.DataFrame({"close": q["close"]},
-                      index=pd.to_datetime(res["timestamp"], unit="s") + pd.Timedelta(seconds=res["meta"].get("gmtoffset", 0)))
+    df = pd.DataFrame({k: q.get(k, [None] * len(q["close"])) for k in ("close", "open", "high", "low")},
+                      index=session_dates(symbol, res["timestamp"], res["meta"]))
     df.index = df.index.normalize()
-    df = df.dropna()
-    df = df[df["close"] > 0]
+    df = df.dropna(subset=["close"])
+    df = df[np.isfinite(df["close"]) & (df["close"] > 0)]
     df = df[~df.index.duplicated(keep="last")].sort_index()
+    df = df[df.index <= pd.Timestamp(completed_cutoff(symbol))]
     # Yahoo가 마지막 거래일을 빼고 줄 때 지난 배포의 종가로 채움 (recent.py)
     import recent
     closes = recent.patch(symbol, {d.strftime("%Y-%m-%d"): float(c) for d, c in df["close"].items()})
     if len(closes) > len(df):
-        df = pd.DataFrame({"close": list(closes.values())}, index=pd.to_datetime(list(closes.keys()))).sort_index()
+        df = df.reindex(pd.to_datetime(list(closes.keys()))).sort_index()
+        # 보관 종가는 OHLC가 아님: 실제 Yahoo 시·고·저가가 없는 날은 null.
+        df["close"] = pd.Series(closes, dtype=float).set_axis(pd.to_datetime(list(closes.keys())))
     return df
 
 
@@ -129,7 +134,13 @@ def long_vol(df, year):
     return float((lr.rolling(year, min_periods=60).std() * np.sqrt(year)).median())
 
 
+def valid_vol(vol):
+    return isinstance(vol, (int, float)) and math.isfinite(vol) and vol > 0
+
+
 def raw_features(df, vol):
+    if not valid_vol(vol):
+        return pd.DataFrame(np.nan, index=df.index, columns=list(WEIGHTS))
     return pd.DataFrame({
         "depth": df["dd52"] / vol,
         "below": (-df["gap200"]).clip(lower=0) / vol,
@@ -167,7 +178,7 @@ def fit_model(series):
         if len(f):
             scores.append(score(f, model).values)
     model["tables"]["score"] = np.quantile(np.concatenate(scores), GRID).tolist()
-    model["vol"] = {s: round(v, 4) for s, (_, v) in series.items()}
+    model["vol"] = {s: round(v, 4) for s, (_, v) in series.items() if valid_vol(v) and valid_vol(round(v, 4))}
     return model
 
 
@@ -200,7 +211,20 @@ def daily_change(df):
     return r(close.iloc[-1] / close.iloc[-2] - 1, 6) if len(close) >= 2 else None
 
 
+def candle_rows(df):
+    """실제 같은 원천 일봉의 OHLC만 보관. 없는 날짜는 절대로 종가로 대체하지 않음."""
+    result = {"o": [], "h": [], "l": [], "oc": []}
+    for row in df.itertuples():
+        o, h, l, c = (getattr(row, k, None) for k in ("open", "high", "low", "close"))
+        valid = all(v is not None and math.isfinite(v) and v > 0 for v in (o, h, l, c)) and l <= min(o, c) <= max(o, c) <= h
+        # 종가선의 기존 반올림 방식과 별도로 실제 봉 가격을 원래 정밀도로 보존.
+        for key, value in zip(result, (o, h, l, c)):
+            result[key].append(float(value) if valid else None)
+    return result
+
+
 def index_json(asset, df, eps):
+    from sessions import completed_cutoff
     last = df["close"].iloc[-1]
     nd = 0 if last >= 1000 else 2
     out = df.dropna(subset=["sma20"])
@@ -214,10 +238,11 @@ def index_json(asset, df, eps):
         "lv": [None if math.isnan(v) else int(round(v)) for v in out["lv"]],
         "z": [int(v) for v in out["zone"]],
     }
+    rec.update(candle_rows(out))
     lt = df.iloc[-1]
     meta = {k: asset[k] for k in ("id", "symbol", "name", "desc", "unit")}
     meta.update({
-        "last": {"date": df.index[-1].strftime("%Y-%m-%d"), "close": r(lt.close, 2), "change": daily_change(df), "sma20": r(lt.sma20, 2),
+        "last": {"date": df.index[-1].strftime("%Y-%m-%d"), "expectedDate": completed_cutoff(asset["symbol"]), "close": r(lt.close, 2), "change": daily_change(df), "sma20": r(lt.sma20, 2),
                  "sma200": r(lt.sma200, 2), "rsi": r(lt.rsi, 1), "ujline": r(lt.ujline, 2),
                  "lv": None if math.isnan(lt.lv) else int(round(lt.lv)), "zone": int(lt.zone),
                  "dd52": r(lt.dd52, 4), "gap200": r(lt.gap200, 4)},
@@ -242,6 +267,7 @@ def write_chart_series(series, plan, symbols):
 
     배포할 때마다 새로 만들어지며 저장소에는 커밋하지 않습니다(covered.json과 같음).
     """
+    from sessions import completed_cutoff
     names = {item["symbol"]: item["name"] for group in json.loads(WATCHLIST.read_text())["groups"]
              for item in group["items"]}
     CHART_DIR.mkdir(parents=True, exist_ok=True)
@@ -264,7 +290,7 @@ def write_chart_series(series, plan, symbols):
         nd = 0 if lt.close >= 1000 else 2
         unit = plan[s]["asset"]["unit"] if plan[s].get("asset") else ("₩" if s.endswith((".KS", ".KQ")) else "$")
         meta = {"symbol": s, "name": names.get(s, s), "unit": unit,
-                "date": lt.name.strftime("%Y-%m-%d"), "close": r(lt.close, 2), "change": daily_change(df),
+                "date": lt.name.strftime("%Y-%m-%d"), "expectedDate": completed_cutoff(s), "close": r(lt.close, 2), "change": daily_change(df),
                 "lv": None if math.isnan(lt.lv) else int(round(lt.lv)), "zone": int(lt.zone),
                 "short": plan[s]["short"]}
         rows = {
@@ -275,6 +301,7 @@ def write_chart_series(series, plan, symbols):
             "lv": [None if math.isnan(v) else int(round(v)) for v in out["lv"]],
             "z": [int(v) for v in out["zone"]],
         }
+        rows.update(candle_rows(out))
         (CHART_DIR / f"{chart_slug(s)}.json").write_text(
             json.dumps({"meta": meta, "rows": rows}, ensure_ascii=False, separators=(",", ":")))
         index.append({**meta, "id": chart_slug(s)})
@@ -282,7 +309,8 @@ def write_chart_series(series, plan, symbols):
         made += 1
     for s, it in old.items():
         if s not in seen and (CHART_DIR / f"{it.get('id', chart_slug(s))}.json").exists():
-            index.append(it)
+            if it.get("date", "") <= completed_cutoff(s):
+                index.append({**it, "expectedDate": completed_cutoff(s)})
     order = {s: k for k, s in enumerate(symbols)}
     index.sort(key=lambda it: order.get(it["symbol"], 10_000))
     ipath.write_text(json.dumps(
@@ -304,6 +332,8 @@ def main():
     args = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
 
+    from sessions import completed_cutoff
+
     # 1) 모든 자산(지수 + 관심종목) 받아서 지표 계산
     plan = {a["symbol"]: {"year": a["year"], "asset": a} for a in ASSETS}
     symbols = watch_symbols()
@@ -323,8 +353,12 @@ def main():
         p["short"] = len(raw) < 200
         df = indicators(raw, p["year"], sma_min=60 if p["short"] else 200)
         vol = (model or {}).get("vol", {}).get(s) if not args.fit else None
-        if vol is None or not math.isfinite(vol):  # 상장 직후(60거래일 미만)엔 변동성이 비어 있어 매번 다시 잼
+        if not valid_vol(vol):  # 상장 직후(60거래일 미만)엔 변동성이 비어 있어 매번 다시 잼
             vol = long_vol(df, p["year"])
+            if valid_vol(vol):
+                vol = round(vol, 4)
+            if not valid_vol(vol):
+                vol = float("nan")
         series[s] = (df, vol)
     if not series:
         sys.exit(1)
@@ -333,8 +367,11 @@ def main():
     if model is None or args.fit:
         model = fit_model(series)
     for s, (df, v) in series.items():
-        if math.isfinite(v):  # 아직 못 잰 변동성(NaN)은 저장하지 않아야 이력이 쌓인 뒤 다시 계산됨
-            model["vol"].setdefault(s, round(v, 4))
+        if valid_vol(v):  # 이미 고정한 유효 변동성은 유지
+            if not valid_vol(model["vol"].get(s)):
+                model["vol"][s] = v
+        elif not valid_vol(model["vol"].get(s)):
+            model["vol"].pop(s, None)
     MODEL.write_text(json.dumps(model, separators=(",", ":")))
 
     for s, (df, v) in series.items():
@@ -359,6 +396,8 @@ def main():
         index += [old[a["id"]] for a in ASSETS if a["id"] not in have and a["id"] in old]
         order = [a["id"] for a in ASSETS]
         index.sort(key=lambda m: order.index(m["id"]))
+    for item in index:
+        item["last"]["expectedDate"] = completed_cutoff(item["symbol"])
     ipath.write_text(json.dumps({"updated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC"),
                                  "assets": index}, ensure_ascii=False, indent=1))
 
@@ -366,7 +405,7 @@ def main():
     hpath = OUT / "holdings_lv.json"
     old = json.loads(hpath.read_text()) if hpath.exists() else {}
     previous = old.get("items", {})
-    items = {s: previous[s] for s in symbols if s in previous}
+    items = {s: {**previous[s],"expectedDate": completed_cutoff(s)} for s in symbols if s in previous and previous[s].get("date","") <= completed_cutoff(s)}
     print("관심종목")
     updated = old.get("updated")
     for s in symbols:
@@ -377,7 +416,7 @@ def main():
         date = df.index[-1].strftime("%Y-%m-%d")
         if date < items.get(s, {}).get("date", ""):
             continue
-        items[s] = {"date": date, "close": r(lt.close, 2),
+        items[s] = {"date": date, "expectedDate": completed_cutoff(s), "close": r(lt.close, 2),
                     "change": daily_change(df), "rsi": r(lt.rsi, 1),
                     "lv": None if math.isnan(lt.lv) else int(round(lt.lv)), "zone": int(lt.zone),
                     "dd52": r(lt.dd52, 4), "gap200": r(lt.gap200, 4), "short": plan[s]["short"]}

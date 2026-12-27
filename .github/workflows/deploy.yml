@@ -47,7 +47,7 @@ jobs:
         # 실패해도 위에서 불러온 지난 데이터로 계속하고, 바로 아래 점검에서 최종 판단합니다.
         continue-on-error: true
         run: |
-          pip install --quiet numpy pandas
+          pip install --quiet numpy pandas exchange-calendars==4.13.4
           python tools/ungjup/build.py
       - name: 줍줍 데이터 점검 (QQQ 등 마켓뷰 종목·관심종목 차트가 빠졌거나 7일 넘게 오래되면 배포 중단)
         # 중단되면 GitHub Pages에는 이전 배포본이 그대로 남습니다. (2026-12-13 "qqq 또 사라졌네")
@@ -220,7 +220,7 @@ jobs:
         if: github.event_name == 'schedule'
         continue-on-error: true
         run: |
-          pip install --quiet numpy pandas
+          pip install --quiet numpy pandas exchange-calendars==4.13.4
           python tools/ungjup/build.py || echo "줍줍 지표 갱신 실패: 저장소 데이터 그대로"
           python -m pip install -q --retries 1 --timeout 8 youtube-transcript-api==1.2.6 || echo '자막 모듈 설치 실패: RSS·기존 요약 사용'
           timeout 120 python tools/ungjup/youtube_live.py || true

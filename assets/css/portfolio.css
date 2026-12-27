@@ -488,3 +488,7 @@ body.wl-onepage .cm-plot { flex: 1 1 auto; min-height: 140px; height: auto; }
   body.wl-onepage .wl-breadth { margin-bottom: 12px; }
   body.wl-onepage .news-card { min-height: 112px; }
 }
+.cm-candle-note { color: var(--color-muted); font-size: .73rem; }
+.cm-candle-note[hidden] { display:none; }
+.cm-formula-note { color:var(--color-muted); font-size:.70rem; flex-basis:100%; margin:0; }
+#cm-chg { overflow-wrap:anywhere; }

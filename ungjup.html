@@ -50,6 +50,11 @@
       <div class="uj-panel" id="uj-panel">
         <p class="uj-err" id="uj-error" role="status" hidden>데이터를 불러오지 못했습니다. 새로고침 버튼으로 다시 시도해 주세요.</p>
         <div class="uj-controls">
+          <div class="uj-seg" id="uj-price-mode" role="group" aria-label="가격 표시">
+            <button type="button" data-mode="line" class="on" aria-pressed="true">종가선</button>
+            <button type="button" data-mode="candle" aria-pressed="false">캔들</button>
+          </div>
+          <span id="uj-candle-note" class="uj-candle-note" role="status" hidden></span>
           <div class="uj-seg" id="uj-interval" role="group" aria-label="봉 단위">
             <button data-interval="d" class="on">일봉</button>
             <button data-interval="w">주봉</button>
@@ -64,6 +69,7 @@
           </div>
           <ul class="uj-legend" id="uj-legend"></ul>
         </div>
+        <p class="uj-formula-note">줍줍LV는 Mr. Stocks 자체 추정 지표입니다. 음영은 200일선·RSI 기준으로 별도 계산합니다.</p>
         <div class="uj-chart" id="uj-chart">
           <canvas id="uj-canvas"></canvas>
           <canvas id="uj-overlay"></canvas>
@@ -80,6 +86,7 @@
   </nav>
   <script src="assets/js/quotes.js?v=2"></script>
   <script src="assets/js/main.js?v=4"></script>
+  <script src="assets/js/ohlc-chart.js"></script>
   <script src="assets/js/ungjup.js?v=6"></script>
 </body>
 </html>

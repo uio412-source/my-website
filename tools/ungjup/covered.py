@@ -56,15 +56,17 @@ def fetch(symbol):
            f"{urllib.parse.quote(symbol)}?period1=0&period2=9999999999&interval=1d&events=div")
     for attempt in range(4):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+            endpoint = url if attempt % 2 == 0 else url.replace("query1.finance.yahoo.com", "query2.finance.yahoo.com")
+            with urllib.request.urlopen(urllib.request.Request(endpoint, headers=UA), timeout=30) as r:
                 res = json.load(r)["chart"]["result"][0]
             break
         except Exception:
             if attempt == 3:
                 raise
             time.sleep(2 ** attempt)
-    off = res["meta"].get("gmtoffset", 0)
-    day = lambda ts: datetime.fromtimestamp(ts + off, timezone.utc).strftime("%Y-%m-%d")
+    from sessions import session_dates, completed_cutoff
+    cutoff = completed_cutoff(symbol)
+    day = lambda ts: session_dates(symbol, [ts], res["meta"])[0].strftime("%Y-%m-%d")
     closes = {}
     for ts, c in zip(res.get("timestamp") or [], res["indicators"]["quote"][0]["close"]):
         if c and c > 0:
@@ -75,6 +77,7 @@ def fetch(symbol):
     for ev in ((res.get("events") or {}).get("dividends") or {}).values():
         if ev.get("amount"):
             d = day(ev["date"])
+            if d > cutoff: continue
             divs[d] = divs.get(d, 0) + ev["amount"]
     return closes, divs
 
