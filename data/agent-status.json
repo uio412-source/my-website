@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T06:01:21+09:00",
+  "generatedAt": "2026-12-28T06:36:40+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -1014,22 +1014,22 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-28T06:08:00+09:00",
-      "lock": {
-        "areas": [
-          "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
-        ],
-        "branch": "ai/pickle/record-2026-12-28-all",
-        "since": "2026-12-28T06:05:00+09:00",
-        "memo": "12-28(월) 06:00 전 영역 통합 최신화 — 열린 PR #1125·#1095·#1074·#1073 등과 파일 충돌 회피"
-      },
+      "updatedAt": "2026-12-28T06:40:00+09:00",
+      "lock": null,
       "lastMergedPR": {
-        "number": 1128,
-        "title": "chore(agent): 12-27 전 영역 최신화 기록 — 카드 신규 0·유튜브 2편 동기화·3곳 대조",
-        "mergedAt": "2026-12-26T21:45:22Z",
-        "mergedAtKST": "2026-12-27 06:45"
+        "number": 1132,
+        "title": "data(cards): BC카드 이벤트 3건 기간 연장 — KT SUPER DC·마이알뜰폰·DC PLUS (2026-12-28)",
+        "mergedAt": "2026-12-27T21:29:12Z",
+        "mergedAtKST": "2026-12-28 06:29"
       },
       "runs": [
+        {
+          "at": "2026-12-28T06:40:00+09:00",
+          "kind": "all-areas",
+          "pr": 1132,
+          "summary": "12-28(월) 전 영역 통합 최신화. ① 카드 이벤트: 정적 — 하나 MKEVT1000M.ajax 91건(어제 92 → 12-27 종료 '랜덤박스 100% 당첨' 1건 감소)·NH농협 POST IpCb2001R.act 6쪽 69건(어제와 동일, 광고 2건 삼성화재 자동차보험·홀인원보험 제외)·KB POST 1~10쪽 110건(어제와 동일, 자동차보험·신차할부·네이버+·삼성화재 광고 5건 제외)·BC lst-evnt-data 81건(어제와 동일, 신규 카드혜택 0·로스트아크 굿즈 2026120011 보류 유지)·롯데 ajax 58건(어제와 동일, 알리익스프레스·띵크어스 광고 제외)·카카오페이 19건·네이버페이 22건 전수 일치 → 신규 0. 브라우저 — 삼성 UHPPBE1401M0.jsp 12건(여행사 패키지 광고 4건 제외 신규 0)·우리 H1BNF202S00.do 더보기 끝까지 48건(어제와 동일; T1·SPIKE 발급 홍보 제외)·현대 CPBEV0101_01.hc는 브라우저도 '일시적으로 이용 어려움' → 미확인(12-25 수집분 87건 최신). 신한 진행중 목록 SPA·PR #1095 대기 보류, IBK 목록 URL 미확보, 토스페이·PAYCO 공개 목록 없음. **BC 기간 연장 3건(수집 PR #1132 06:29 자동 머지)**: BC 상세 API evnt-dts에서 evntEndDtm·evntBltnEndDtm 20270131235959 확인 — bc-202504-2025030014 KT SUPER DC 카드 통신요금 추가할인·bc-202410-2024050010 KT 마이알뜰폰 카드 통신요금 추가할인·bc-202410-2023090043 kt DC PLUS BC바로카드 통신비 할인: 종료일 2026-12-31 → 2027-01-31. BC 상세로 기존 목록 불일치 3건(2026120009·2026120008·2026110018)이 inbox 값과 일치함도 확인(수정 없음). ② 상품공시실: 신한 '일부 상품 발급 중단 안내'(2015108_1119.html, 2026-12-15·12-22 16:20 시행) 원문 변동 없음. 현대 CPUUG2001_04.hc 접속 불가, KB·우리·하나·NH·삼성·롯데·BC 상품공시실 미확인(전일과 동일). ③ 피킹률: picking_audit 06:22 카드 1,582·요율 모델 485·피킹률 1,445·정리본 1,560·B1 126·B2 751, 0건 유지 항목(A2·A4·A8~A11·A13~A18·C1·C2) 전부 0, A1 6·A3 54·A5 25·A6 50·A7 230·A12 24 — 12-27과 동일(회귀 없음). tools/data unittest 136건 OK, inbox.py validate 731파일 통과. 원문 재대조·전수 산식은 야간 검수 소관으로 미실시. ④ 유튜브: 06:02 youtube_live.py 6채널 24편 요약 24/24, 변동 없음(updated만). 운영 Cloudflare 빌드(21:07 UTC)가 생성해 노출 중이던 올랜도 킴 새 영상 bRlqgs0jLDw 「(주간시황) S&P 기준으로 7400과 7500사이의 변곡점에 와 있다!!!」(2026-12-27, 공개 한국어 자막 4줄, summarySource captions)를 저장소에 동기화(PR #1133 06:19 머지 → 06:22 dev 배포), 미러 PR #105 머지(06:20 → 06:21 미러 배포) → 3곳 올랜도 최신 4편 = bRlqgs0jLDw·Z5Yl8UaPbps·CmOoglBEU_8·SrwKvVXPIuc. reviewed 승격 없음, 빈 요약·3줄·중복 0, test_youtube_live 통과. 오선 COPtdXP1Z9o(12-24 '오늘의 요약')·bRlqgs0jLDw 로컬 자막은 ReadTimeout 보류. ⑤ 주식(줍줍LV): 12-25 성탄절·12-26(토)·12-27(일) 휴장 → 최근 거래일 12-24. dev 21:02 UTC·mir 14:47 UTC·prod 21:04 UTC — 5종 모두 12-24: QQQ 680.84(LV 635)·SPY 740.23(504)·GLD 332.44(982)·KOSPI200 81,495(960), BTC 12-26 실시간 LV 817(49,297.64). hindex 13종(069500.KS·005930.KS·000660.KS·QQQ·SPY·VOO·SCHD·GLD·BTC-USD·NVDA·ANT·SPCX·GOOGL) 12-24(BTC-USD 12-26), holdings_lv 13종. qqq.json OHLC(o/h/l/oc) 12-24 포함, holdings/universe.json 771종목 3곳 정상. news updated 21:20~21:23 UTC·dividends updated(USDKRW 1,332.78). ⑥ Earn 실시간(06:04): USDT 4.52(base 3.34)·USDC 4.90(3.8)·USDE 4.75·XUSD 2.92·TUSD 2.25·USD1 0.81·FDUSD 0.42·BFUSD 1.46·U 3.80(0.57)·RWUSD 3.70 → 배포 earn 3곳 동일값(checkedAt dev 21:03:58Z·mir 14:47:59Z·prod 21:07:23Z; USDC 4.90~4.92·FDUSD 0.42~0.43·U 0.56~0.57 미세 차). 예적금(2026-12-28 공식 페이지): 카카오뱅크 정기예금 1~3m 3.10·3~6m 3.50·6~12m 3.60·12~24m 3.80, 자유적금 6~12m 3.70·12~24m 3.85·24~36m 3.20·36m 3.20 + 자동이체 우대 0.20(12-28 기준), 토스뱅크 원하는 날 만기 1.80/3.30/3.40/3.50/3.80/3.00%·먼저 이자 받는 정기예금 3.10/3.30/3.60%·나눠모으기 1.40%·자유적금 12~23m 기본 3.25(최대 3.75)(12-28 기준) → 저장값과 일치(변동 없음). 케이뱅크 kbanknow.com 상품 경로 404·SPA로 당일 미확인(저장값 12-16 유지). ⑦ 호텔·여행: hotels 30건 updated 12-19·종료 0. Accor deals-corner(all.accor.com/a/ko/deals-corner.html) 570,476B·10오퍼 제목 전일 파일과 동일 → 신규 0. Hilton offers 16링크 동일. Hyatt offers(브라우저) 델타 1박 크레딧·5박 5,000P·Homes&Hideaways 2X·신규 호텔 2배·브랜드 익스플로러·HYROX 등 기간 있는 신규 없음. IHG member-offers는 tier-benefits로 리다이렉트(2X NO LIMITS=기등록 ihg-2x-2027q1). travel: pay-events-pay 7건(네이버 5·토스 1·PAYCO 2; dev 06:03:48·mir 23:47:49·prod 06:07:14)·pay-events 103·vendor-events 50·fx 12-24(USD 1,334.75·JPY100 824.16) 3곳 동일. 월요일이라 토요일 전용 travel-events·brand-services 수집 없음. ⑧ 미러 #105(유튜브 동기화+BC 수집 파일) 머지 06:20 → 06:21 미러 배포(youtube 21:21 UTC). ⑨ 3곳 대조: dev·mir 이벤트 청크에 BC 3건 endsAt 2027-01-31 반영 확인, 운영은 Cloudflare 재빌드 대기(21:33·21:35 시점 구 청크 events-rsIwmTvJ.js). 잠금 PR #1131, 수집 PR #1132, 유튜브 동기화 PR #1133, 미러 PR #105.",
+          "tests": "inbox.py validate 731파일 통과 · picking_audit 0건 유지(A1 6·A3 54·B1 126·피킹률 1,445) · tools/data unittest 136건 OK · test_youtube_live 통과 · binance_earn --check 성공 · inbox.py merge로 BC 3건 2027-01-31 반영 확인(이벤트 1,437건) · 3곳 dev·mir 이벤트 청크 endsAt 2027-01-31 확인 · 유료 모델 0회 · node 없음(calc·picking-parity·curation·savings/test·news-dedupe 미실행)"
+        },
         {
           "at": "2026-12-27T06:45:00+09:00",
           "kind": "all-areas",
@@ -2410,7 +2410,7 @@
           ]
         }
       ],
-      "openIssues": 20
+      "openIssues": 21
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -2737,18 +2737,6 @@
   },
   "locks": [
     {
-      "agent": "Pickle",
-      "areas": [
-        "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
-      ],
-      "branch": "ai/pickle/record-2026-12-28-all",
-      "pr": null,
-      "since": "2026-12-28 06:05",
-      "sinceRaw": "2026-12-28T06:05:00+09:00",
-      "ageHours": -0.1,
-      "note": ""
-    },
-    {
       "agent": "Grok",
       "areas": [
         "paymorevent/data/picking-review.json(삼성 카드만)",
@@ -2760,7 +2748,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 598.5,
+      "ageHours": 599.1,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2927,6 +2915,48 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1132,
+      "title": "data(cards): BC카드 이벤트 3건 기간 연장 — KT SUPER DC·마이알뜰폰·DC PLUS (2026-12-28)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2026-12-28-pickle",
+      "state": "MERGED",
+      "mergedAt": "2026-12-27T21:29:12Z",
+      "mergedAtKST": "2026-12-28 06:29",
+      "createdAt": "2026-12-27T21:18:43Z",
+      "createdAtKST": "2026-12-28 06:18",
+      "area": "1파일 · data/inbox/card-events 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/1132"
+    },
+    {
+      "number": 1133,
+      "title": "data(insights): 유튜브 새 영상 동기화 — 올랜도 킴 「(주간시황) S&P 기준으로 7400과 7500사이의 변곡점에 와 있다!!!」(12-27)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/youtube-sync-1228",
+      "state": "MERGED",
+      "mergedAt": "2026-12-27T21:19:40Z",
+      "mergedAtKST": "2026-12-28 06:19",
+      "createdAt": "2026-12-27T21:18:52Z",
+      "createdAtKST": "2026-12-28 06:18",
+      "area": "1파일 · data/ 1",
+      "files": 1,
+      "url": "https://github.com/uio412-source/my-website/pull/1133"
+    },
+    {
+      "number": 1131,
+      "title": "chore(agent): 12-28 전 영역 최신화 작업 잠금 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/record-2026-12-28-all",
+      "state": "MERGED",
+      "mergedAt": "2026-12-27T21:01:32Z",
+      "mergedAtKST": "2026-12-28 06:01",
+      "createdAt": "2026-12-27T21:01:25Z",
+      "createdAtKST": "2026-12-28 06:01",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1131"
+    },
     {
       "number": 1130,
       "title": "Stocks: enable watchlist charts for 771 ETF/index constituents",
@@ -3416,48 +3446,6 @@
       "area": "1파일 · data/ 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/1094"
-    },
-    {
-      "number": 1093,
-      "title": "chore(agent): 12-22 전 영역 최신화 기록 — 카드 이벤트 18건·피킹률 0건 유지·미러 #86·3곳 대조",
-      "agent": "Pickle",
-      "branch": "ai/pickle/record-1222",
-      "state": "MERGED",
-      "mergedAt": "2026-12-21T21:43:52Z",
-      "mergedAtKST": "2026-12-22 06:43",
-      "createdAt": "2026-12-21T21:43:44Z",
-      "createdAtKST": "2026-12-22 06:43",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/1093"
-    },
-    {
-      "number": 1091,
-      "title": "data(2026-12-22): KB국민카드 트래블러스 체크카드X클룩 할인쿠폰(1002910)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-22-pickle2",
-      "state": "MERGED",
-      "mergedAt": "2026-12-21T21:29:12Z",
-      "mergedAtKST": "2026-12-22 06:29",
-      "createdAt": "2026-12-21T21:08:18Z",
-      "createdAtKST": "2026-12-22 06:08",
-      "area": "2파일 · data/inbox/card-events 2",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/1091"
-    },
-    {
-      "number": 1092,
-      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/yt-summary-20261222-0620",
-      "state": "MERGED",
-      "mergedAt": "2026-12-21T21:21:02Z",
-      "mergedAtKST": "2026-12-22 06:21",
-      "createdAt": "2026-12-21T21:20:58Z",
-      "createdAtKST": "2026-12-22 06:20",
-      "area": "1파일 · data/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/1092"
     }
   ],
   "queue": {
@@ -4281,8 +4269,8 @@
       "agent": "Pickle",
       "target": "cards:hyundai-list-1224",
       "status": "open",
-      "reason": "현대카드 이벤트 페이지(CPBEV0101_01.hc)와 홈이 '일시적으로 이용 어려움' 안내(06:15·06:25), curl 타임아웃 — 오늘 목록 전수 대조 불가(12-23 수집분 1건이 최신)",
-      "retry": "현대 접속 회복 후 CPBEV0101_01.hc 1쪽 제목 대조(브라우저)",
+      "reason": "12-25 수집분(3D1062 등 87건)이 최신. 12-28 06:12 CPBEV0101_01.hc 브라우저도 '일시적으로 이용 어려움' 안내, curl apiCPBEV0101_05s.hc 000 — 오늘 전수 대조 불가",
+      "retry": "사이트 복구 후 POST apiCPBEV0101_05s.hc(rnum=1·index=0·evntCtgrVl=06)로 1쪽 87건 대조",
       "ref": ""
     },
     {
@@ -4317,7 +4305,7 @@
       "agent": "Pickle",
       "target": "cards:products-1227",
       "status": "open",
-      "reason": "현대 상품공시실(CPUUG2001_04.hc)이 curl·브라우저 모두 '일시적으로 이용 어려움' 안내(06:10), KB·우리·하나·NH·삼성·롯데·BC 상품공시실 미점검, 신한 '일부 상품 발급 중단'(12-15)·변동 없음만 확인",
+      "reason": "12-28 현대 CPUUG2001_04.hc 접속 불가, 신한 '일부 상품 발급 중단'(2015108_1119.html, 2026-12-15·12-22 16:20 시행) 변동 없음, KB·우리·하나·NH·삼성·롯데·BC 상품공시실 미점검",
       "retry": "현대 접속 회복 후 CPUUG2001_04.hc 최신 상품출시일 대조, 평일 상품공시실 회차에 나머지 7개사 순차 확인",
       "ref": ""
     },
@@ -4335,7 +4323,7 @@
       "agent": "Pickle",
       "target": "cards:shinhan-list-1223",
       "status": "open",
-      "reason": "신한 진행중 목록 SPA 빈 목록 — 열린 PR #1095(기간 연장 6건)와 중복 회피 위해 미수집",
+      "reason": "신한 진행중 목록 SPA 빈 목록 — 열린 PR #1095(기간 연장 6건)와 중복 회피 위해 12-28도 미수집",
       "retry": "PR #1095 머지 후 재확인",
       "ref": ""
     },
@@ -4344,7 +4332,7 @@
       "agent": "Pickle",
       "target": "hotels:ihg-offers-1223",
       "status": "open",
-      "reason": "IHG member-offers URL이 onerewards tier-benefits로 리다이렉트 — 오퍼 목록 미확인",
+      "reason": "IHG member-offers URL이 onerewards tier-benefits로 리다이렉트 — 오퍼 목록 미확인(2X NO LIMITS는 기등록 ihg-2x-2027q1)",
       "retry": "IHG offers 페이지에서 신규 프로모 직접 확인",
       "ref": ""
     },
@@ -4355,6 +4343,15 @@
       "status": "open",
       "reason": "미러 deploy.yml의 Actions 캐시 복원 hunk — GitHub App에 workflows 권한 없어 푸시 거부(refusing to allow a GitHub App to create or update workflow)",
       "retry": "저장소 소유자가 직접 반영하거나 workflows 권한 부여",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "savings:kbank-1228",
+      "status": "open",
+      "reason": "케이뱅크 내맘대로 정기예금·주거래우대 자유적금·플러스박스 — kbanknow.com 상품 경로 404·SPA로 12-28 당일 미확인(저장값 12-16 유지)",
+      "retry": "케이뱅크 예적금 페이지 JS 렌더 경로 확보 후 대조",
       "ref": ""
     },
     {
@@ -4585,6 +4582,15 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "cards:bc-kt-enddates-1228",
+      "status": "resolved",
+      "reason": "BC KT 제휴카드 3건 종료일 2026-12-31 → 2027-01-31 (상세 API evntEndDtm 20270131235959 확인)",
+      "retry": "—",
+      "ref": "PR #1132 (12-28)"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "cards:hyundai/lotte/shinhan lists 12-18",
       "status": "resolved",
       "reason": "현대카드 이벤트 페이지가 '일시적으로 이용 어려움' 안내(점검), 롯데 목록(LPBNFDA_V100.lc) 로딩 실패, 신한은 SPA 빈 목록 — 오늘 전수 대조 불가",
@@ -4617,6 +4623,15 @@
       "reason": "운영(mr-series.pages.dev) holdings/index.json 005930·000660이 12-22로 하루 뒤처짐(dev·mir는 12-23) — Cloudflare 빌드의 recent.py 경로 확인 필요",
       "retry": "다음 배포에서 재확인, 계속 뒤처지면 cloudflare_build.sh 최근 종가 보관 경로 점검 PR",
       "ref": "06:42 운영 빌드에서 005930·000660 12-23(969·932) 정상화 — 3곳 hindex 11종 12-23"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "youtube:orlando-bRlqgs0jLDw",
+      "status": "resolved",
+      "reason": "올랜도 킴 주간시황(2026-12-27) — 로컬 자막 ReadTimeout, 운영 Cloudflare 빌드가 생성한 자막 4줄 요약을 저장소·미러에 동기화",
+      "retry": "—",
+      "ref": "PR #1133·미러 #105 (12-28)"
     },
     {
       "date": "",
