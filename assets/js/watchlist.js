@@ -107,7 +107,7 @@
   const initial = (Array.isArray(previous) ? previous : []).flatMap((item) =>
     item?.symbol && item?.name ? [{ symbol: item.symbol, name: item.name }] : []);
   let list = readList(KEY, { added: initial, hidden: [] });
-  let groups = [], quotes = {}, news = new Map(), allNews = [], updated = null, sort = "default", filter = "all", pendingSymbols, openSymbol = null;
+  let groups = [], groupSources = {}, quotes = {}, news = new Map(), allNews = [], updated = null, sort = "default", filter = "all", pendingSymbols, openSymbol = null;
 
   function saveList(next) {
     try { localStorage.setItem(KEY, JSON.stringify(next)); }
@@ -122,19 +122,27 @@
 
   // ---------- 데이터 ----------
   async function load() {
-    const [base, levels, charts, headlines] = await Promise.all([
+    const [base, levels, charts, headlines, universe, chartIndex] = await Promise.all([
       getJSON("watchlist"),
       getJSON("ungjup/holdings_lv").catch(() => ({ items: {} })),
       getJSON("ungjup/index").catch(() => ({ assets: [] })),
       getJSON("ungjup/news").catch(() => ({ items: [] })),
+      getJSON("ungjup/holdings/universe").catch(() => ({ items: [] })),
+      getJSON("ungjup/holdings/index").catch(() => ({ items: [] })),
     ]);
     groups = base.groups;
     updated = [levels.updated, charts.updated].map(updatedAt).filter(Boolean).sort((a, b) => b - a)[0] || null;
-    quotes = { ...levels.items };
+    quotes = Object.fromEntries((universe.items || []).map((item) => [item.symbol, item]));
+    for (const [symbol, item] of Object.entries(levels.items || {})) {
+      if (!quotes[symbol] || item.date >= quotes[symbol].date) quotes[symbol] = {...quotes[symbol], ...item};
+    }
+    for (const item of chartIndex.items || []) {
+      if (!quotes[item.symbol] || item.date >= quotes[item.symbol].date) quotes[item.symbol] = {...quotes[item.symbol], ...item};
+    }
     for (const { symbol, last } of charts.assets) {
       const existing = quotes[symbol];
       if (!existing || last.date > existing.date || (last.date === existing.date && existing.change == null)) {
-        quotes[symbol] = last;
+        quotes[symbol] = {...existing, ...last};
       }
     }
     news = new Map();
@@ -308,7 +316,7 @@
       <div class="dt-price">
         ${Number.isFinite(q?.close)
           ? `<b>${priceText(symbol, q.close)}</b><em class="chg ${dirOf(chg)}">${chgText(chg)}</em><span>${date} 종가${q.expectedDate && q.date < q.expectedDate ? " · 최신 종가 대기" : ""}</span>`
-          : `<b class="muted">시세 준비 중</b><span>다음 데이터 갱신 때 계산돼요</span>`}
+          : `<b class="muted">시세 준비 중</b><span>완결 일봉 수집 대기 중이에요</span>`}
       </div>
 
       ${lv != null ? `
@@ -338,7 +346,7 @@
       </div>
 
       <div class="dt-actions">
-        ${CHART[symbol] ? `<a class="btn-soft" href="ungjup.html#${CHART[symbol]}">차트 보기</a>` : ""}
+        ${CHART[symbol] ? `<a class="btn-soft" href="ungjup.html#${CHART[symbol]}">차트 보기</a>` : q?.id ? `<button class="btn-soft" type="button" data-chart="${esc(symbol)}">차트 보기</button>` : ""}
         <a class="btn-soft" href="${esc(marketUrl)}" target="_blank" rel="noopener">시세 자세히 ↗</a>
         <button type="button" class="btn-danger" data-remove="${esc(symbol)}">관심종목에서 삭제</button>
       </div>`;
@@ -363,25 +371,47 @@
 
   // ---------- 종목 검색 · 추가 ----------
   async function symbols() {
-    pendingSymbols ??= getJSON("ungjup/symbols").then((data) => data.rows.map(([symbol, ko, en, market, etf]) =>
-      ({ symbol, ko, en, market, etf, k: norm(ko), e: norm(en), s: norm(symbol), code: norm(ticker(symbol)) })),
-    ).catch((error) => { pendingSymbols = null; throw error; });
+    pendingSymbols ??= Promise.all([
+      getJSON("ungjup/symbols").catch(() => ({ rows: [] })),
+      getJSON("ungjup/constituents").catch(() => ({ groups: [] })),
+    ]).then(([data, universe]) => {
+      const rows = new Map((data.rows || []).map(([symbol, ko, en, market, etf]) => [symbol, {symbol, ko, en, market, etf, groups: []}]));
+      const groups = Array.isArray(universe.groups) ? universe.groups : Object.entries(universe.groups || {}).map(([id,group]) => ({id:id.toLowerCase(),items:group.members || [],source_type:group.source_type}));
+      for (const group of groups) {
+        groupSources[group.id] = group.source_type || "";
+        for (const member of group.items || []) {
+          const symbol = member.symbol;
+          const korean = isKorean(symbol);
+          const item = rows.get(symbol) || {symbol, ko: "", en: "", market: korean ? "KOSPI" : "US", etf: 0, groups: []};
+          if (korean) item.ko ||= member.name || symbol;
+          else item.en ||= member.name || symbol;
+          if (!item.groups.includes(group.id)) item.groups.push(group.id);
+          item.aliases = [...(item.aliases || []), norm(member.name)];
+          rows.set(symbol, item);
+        }
+      }
+      return [...rows.values()].map((item) => ({...item, k: norm(item.ko), e: norm(item.en), s: norm(item.symbol), code: norm(ticker(item.symbol))}));
+    }).catch((error) => { pendingSymbols = null; throw error; });
     return pendingSymbols;
   }
 
   function search(catalog, query) {
     const n = norm(query);
+    const groupId = n === "코스피200" ? "kospi200" : n;
+    const groupQuery = ["voo","qqq","schd","kospi200"].includes(groupId);
     return catalog.flatMap((item) => {
       let rank;
       if (item.s === n || item.code === n) rank = 0;
-      else if (item.k === n) rank = 1;
+      else if (groupQuery) rank = item.groups.includes(groupId) ? 1 : undefined;
+      else if (item.k === n || item.aliases?.includes(n)) rank = 1;
       else if (item.s.startsWith(n)) rank = 2;
       else if (item.k.startsWith(n)) rank = 3;
       else if (item.e.startsWith(n)) rank = 4;
       else if (item.k.includes(n) || (n.length >= 3 && item.e.includes(n))) rank = 5;
+      else if (item.aliases?.some(alias => alias.includes(n))) rank = 6;
       return rank === undefined ? [] : [{ rank, item }];
     }).sort((a, b) => a.rank - b.rank || title(a.item).length - title(b.item).length)
-      .slice(0, 30).map(({ item }) => item);
+      .slice(0, groupQuery ? undefined : 30).map(({ item }) => item);
   }
 
   function setup() {
@@ -392,7 +422,7 @@
     $("add-btn").addEventListener("click", () => {
       field.value = "";
       matches.replaceChildren();
-      hint.textContent = "미국·한국 상장 종목과 ETF를 찾을 수 있어요.";
+      hint.textContent = "종목명·티커 또는 VOO·QQQ·SCHD·코스피200으로 찾으세요.";
       hint.hidden = false;
       dialog.showModal();
       field.focus();
@@ -417,13 +447,21 @@
         if (id !== request || !dialog.open || field.value.trim() !== query) return;
         const results = search(catalog, query);
         const watching = new Set(items().map((i) => i.symbol));
-        hint.hidden = results.length > 0;
-        hint.textContent = "검색 결과가 없어요.";
-        matches.innerHTML = results.map((item, i) => `<li><button type="button" data-index="${i}">
+        const groupId = norm(query) === "코스피200" ? "kospi200" : norm(query);
+        const groupQuery = ["voo","qqq","schd","kospi200"].includes(groupId);
+        let limit = 30;
+        function renderMatches() {
+        hint.hidden = results.length > 0 && !groupQuery;
+        hint.textContent = groupQuery
+          ? `${groupId.toUpperCase()} 구성종목 ${results.filter(i=>i.groups.includes(groupId)).length}개 · ${Math.min(limit,results.length)}/${results.length} 표시${groupSources[groupId]?.includes("proxy") ? " · 동일지수 ETF 기준" : ""}`
+          : "검색 결과가 없어요.";
+        matches.innerHTML = results.slice(0,limit).map((item, i) => `<li><button type="button" data-index="${i}">
           <span class="sym-nm">${esc(title(item))}${item.etf ? "<em>ETF</em>" : ""}</span>
-          <span class="sym-sub">${esc(ticker(item.symbol))} · ${MKT[item.market]}${watching.has(item.symbol) ? " · 이미 관심종목" : ""}</span>
+          <span class="sym-sub">${esc(ticker(item.symbol))} · ${MKT[item.market]}${item.groups.length ? " · " + esc(item.groups.map(g => g.toUpperCase() + (groupSources[g]?.includes("proxy") ? "(동일지수)" : "")).join(" / ")) : ""}${item.groups.length ? (quotes[item.symbol]?.id ? (quotes[item.symbol].date < quotes[item.symbol].expectedDate ? " · 최신 종가 대기" : " · 차트 가능") : " · 차트 수집 대기") : ""}${watching.has(item.symbol) ? " · 이미 관심종목" : ""}</span>
         </button></li>`).join("");
-        matches.querySelectorAll("button").forEach((button) => button.addEventListener("click", () => {
+        if (results.length > limit) matches.insertAdjacentHTML("beforeend", `<li><button type="button" data-more>구성종목 더 보기 (${results.length-limit}개)</button></li>`);
+        matches.querySelector("[data-more]")?.addEventListener("click", () => { limit += 100; renderMatches(); });
+        matches.querySelectorAll("[data-index]").forEach((button) => button.addEventListener("click", () => {
           const item = results[Number(button.dataset.index)];
           const known = groups.some((group) => group.items.some((entry) => entry.symbol === item.symbol));
           const added = known || list.added.some((entry) => entry.symbol === item.symbol) ? list.added :
@@ -437,6 +475,8 @@
           render();
           $("watch-status").textContent = title(item) + " 관심종목에 등록됨";
         }));
+        }
+        renderMatches();
       } catch {
         if (id === request) hint.textContent = "종목 목록을 불러오지 못했어요.";
       }
@@ -464,6 +504,8 @@
 
     const detail = $("detail-dlg");
     detail.addEventListener("click", (event) => {
+      const chart = event.target.closest("[data-chart]");
+      if (chart && window.MSChartMode) { detail.close(); window.MSChartMode.open(chart.dataset.chart); return; }
       if (event.target === detail || event.target.closest("[data-close]")) { detail.close(); return; }
       const del = event.target.closest("[data-remove]");
       if (del) remove(del.dataset.remove);
