@@ -1,0 +1,53 @@
+{
+ "type": "card-events",
+ "issuer": "BC카드",
+ "collectedAt": "2026-12-28",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://web.paybooc.co.kr/web/evnt/main"
+ ],
+ "events": [
+  {
+   "id": "bc-202504-2025030014",
+   "kind": "card",
+   "title": "KT SUPER DC 카드 통신요금 추가할인",
+   "summary": "KT 통신요금 24개월 추가 할인",
+   "category": "통신사 등 제휴",
+   "startsAt": "2025-04-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [],
+   "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2025030014",
+   "channel": "페이북"
+  },
+  {
+   "id": "bc-202410-2024050010",
+   "kind": "card",
+   "title": "KT 마이알뜰폰 카드 통신요금 추가할인",
+   "summary": "알뜰폰 통신요금 24개월 추가 할인",
+   "category": "통신사 등 제휴",
+   "startsAt": "2024-10-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [],
+   "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2024050010",
+   "channel": "페이북"
+  },
+  {
+   "id": "bc-202410-2023090043",
+   "kind": "card",
+   "title": "kt DC PLUS BC바로카드 통신비 할인",
+   "summary": "통신비 추가 할인 프로모션",
+   "category": "통신사 등 제휴",
+   "startsAt": "2024-10-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [],
+   "url": "https://web.paybooc.co.kr/web/evnt/evnt-dts?pybcUnifEvntNo=2023090043",
+   "channel": "페이북"
+  }
+ ]
+}
