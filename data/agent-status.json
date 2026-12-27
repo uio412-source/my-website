@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T06:36:40+09:00",
+  "generatedAt": "2026-12-28T06:43:01+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -1014,15 +1014,22 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-28T06:40:00+09:00",
+      "updatedAt": "2026-12-28T06:43:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1132,
-        "title": "data(cards): BC카드 이벤트 3건 기간 연장 — KT SUPER DC·마이알뜰폰·DC PLUS (2026-12-28)",
-        "mergedAt": "2026-12-27T21:29:12Z",
-        "mergedAtKST": "2026-12-28 06:29"
+        "number": 1134,
+        "title": "chore(agent): 12-28 전 영역 최신화 기록 — BC KT 3건 기간 연장·올랜도 유튜브 1편 동기화·3곳 대조",
+        "mergedAt": "2026-12-27T21:37:21Z",
+        "mergedAtKST": "2026-12-28 06:37"
       },
       "runs": [
+        {
+          "at": "2026-12-28T06:43:00+09:00",
+          "kind": "final-3site-check",
+          "pr": 1134,
+          "summary": "12-28 최종 3곳 대조(06:42): dev(idx/hlv/hi/yt 21:37~21:38 UTC·earn 21:38:20Z·pe 06:38:10) / mir(21:20~21:21 UTC·earn 21:21:24Z·pe 06:21:16) / prod(21:31~21:33 UTC·earn 21:33:36Z·pe 06:33:24) — index 5종 12-24 LV 635·504·982·960 + BTC 12-26 실시간 LV 817(49,297.64), hlv·hindex 13종 12-24(BTC-USD 12-26), yt 6채널 24편(올랜도 최신 4편 bRlqgs0jLDw·Z5Yl8UaPbps·CmOoglBEU_8·SrwKvVXPIuc 3곳 동일), earn 10종 동일값(USDT 4.52·USDC 4.89~4.90·USDE 4.75·XUSD 2.92·TUSD 2.25·USD1 0.81·FDUSD 0.42·BFUSD 1.46·U 3.80·RWUSD 3.70), fx 12-24(USD 1,334.75·JPY100 824.16), pay-events-pay 7건·pay-events 103·vendor-events 50·hotels 30건(updated 12-19)·savings products 12-16. 이벤트 청크: dev/prod events-DL7JMaRg.js(2,384,379B·md5 6112177e), 미러 events-F-lvcQBh.js(2,384,379B·md5 0b45ba29) — 3곳 모두 BC KT 3건 endsAt 2027-01-31 확인. 운영은 Cloudflare 재빌드 21:31 UTC에서 반영됐고 기록 PR #1134 머지(06:37) 후 배포 52175229766 성공(06:42). 06:00 KST 뒤 배포 성공: 잠금 #1131 06:02 · 유튜브 #1133 06:22 · 수집 #1132 06:32 · 기록 #1134 06:42 · 미러 #105 06:21. 06:40 예약 cron은 06:43까지 큐에 뜨지 않음(지연).",
+          "tests": "3곳 index·hindex·hlv·earn·pay-events-pay·fx·hotels·yt·이벤트 청크 md5 대조 · BC 3건 endsAt 2027-01-31 dev/mir/prod 확인 · 06:00 KST 이후 배포 성공 5회"
+        },
         {
           "at": "2026-12-28T06:40:00+09:00",
           "kind": "all-areas",
@@ -2748,7 +2755,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 599.1,
+      "ageHours": 599.2,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2915,6 +2922,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1134,
+      "title": "chore(agent): 12-28 전 영역 최신화 기록 — BC KT 3건 기간 연장·올랜도 유튜브 1편 동기화·3곳 대조",
+      "agent": "Pickle",
+      "branch": "ai/pickle/record-2026-12-28-final",
+      "state": "MERGED",
+      "mergedAt": "2026-12-27T21:37:21Z",
+      "mergedAtKST": "2026-12-28 06:37",
+      "createdAt": "2026-12-27T21:36:53Z",
+      "createdAtKST": "2026-12-28 06:36",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1134"
+    },
     {
       "number": 1132,
       "title": "data(cards): BC카드 이벤트 3건 기간 연장 — KT SUPER DC·마이알뜰폰·DC PLUS (2026-12-28)",
@@ -3432,20 +3453,6 @@
       "area": "4파일 · docs/ 2 · paymorevent/ 2",
       "files": 4,
       "url": "https://github.com/uio412-source/my-website/pull/1096"
-    },
-    {
-      "number": 1094,
-      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/yt-summary-20261222-0950",
-      "state": "MERGED",
-      "mergedAt": "2026-12-22T00:51:00Z",
-      "mergedAtKST": "2026-12-22 09:51",
-      "createdAt": "2026-12-22T00:50:56Z",
-      "createdAtKST": "2026-12-22 09:50",
-      "area": "1파일 · data/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/1094"
     }
   ],
   "queue": {
