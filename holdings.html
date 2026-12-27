@@ -113,7 +113,8 @@
               <b class="cm-price" id="cm-price">—</b>
               <em class="cm-chg" id="cm-chg"></em>
               <span class="cm-date" id="cm-date"></span>
-              <span class="cm-zone" id="cm-zone" hidden>줍줍권</span>
+              <span class="cm-zone" id="cm-zone" hidden>LV 줍줍권</span>
+              <span class="cm-date" id="cm-lv-detail"></span>
             </div>
             <div class="cm-meter" id="cm-meter" role="img" aria-label="줍줍LV 단계"></div>
           </div>
@@ -123,7 +124,12 @@
             <p class="cm-empty" id="cm-empty" hidden></p>
           </div>
           <div class="cm-foot">
-            <div class="cm-seg" id="cm-interval" role="group" aria-label="봉 단위">
+            <div class="cm-seg" id="cm-price-mode" role="group" aria-label="가격 표시">
+            <button type="button" data-mode="line" class="on" aria-pressed="true">종가선</button>
+            <button type="button" data-mode="candle" aria-pressed="false">캔들</button>
+          </div>
+          <span id="cm-candle-note" class="cm-candle-note" role="status" hidden></span>
+          <div class="cm-seg" id="cm-interval" role="group" aria-label="봉 단위">
               <button type="button" data-interval="d" class="on">일봉</button>
               <button type="button" data-interval="w">주봉</button>
               <button type="button" data-interval="m">월봉</button>
@@ -135,6 +141,7 @@
               <button type="button" data-range="5">5년</button>
               <button type="button" data-range="0">전체</button>
             </div>
+            <p class="cm-formula-note">줍줍LV는 Mr. Stocks 자체 추정 지표입니다. 음영은 200일선·RSI 기준으로 별도 계산합니다.</p>
             <ul class="cm-leg" id="cm-leg" aria-hidden="true">
               <li><i style="--c:var(--chart-price)"></i>종가</li>
               <li><i style="--c:var(--chart-s200)"></i>200일</li>
@@ -182,6 +189,7 @@
     <a href="holdings.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1"/><circle cx="3.5" cy="12" r="1"/><circle cx="3.5" cy="18" r="1"/></svg><span>관심종목 &amp; 뉴스</span></a>
   </nav>
   <script src="assets/js/watchlist.js"></script>
+  <script src="assets/js/ohlc-chart.js"></script>
   <script src="assets/js/holdings-chart.js?v=2"></script>
   <script src="assets/js/main.js"></script>
 </body>

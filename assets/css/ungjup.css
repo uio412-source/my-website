@@ -495,3 +495,6 @@ body.stocks-onepage .uj-legend { margin: 0; }
 .crash-ft .lab small { font-weight: 600; font-size: .66rem; color: var(--color-muted); }
 /* 커버드콜 그래프: 세로 눈금 글자를 그래프 안쪽에 — 선과 겹쳐도 읽히게 테두리 */
 .cc-ax.in { paint-order: stroke; stroke: var(--color-bg); stroke-width: 3px; stroke-linejoin: round; }
+.uj-candle-note { color: var(--color-muted); font-size: .73rem; }
+.uj-candle-note[hidden] { display:none; }
+.uj-formula-note { color:var(--color-muted); font-size:.70rem; margin:2px 0 5px; flex:none; }

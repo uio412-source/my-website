@@ -185,7 +185,7 @@
       : `<b class="px muted">—</b><em class="chg flat">시세 대기</em>`;
     return `<button type="button" class="wl-row" data-symbol="${esc(item.symbol)}" aria-label="${esc(item.name)} 상세 보기">
       ${logo(item)}
-      <span class="wl-id"><b class="nm">${esc(item.name)}</b><small>${esc(ticker(item.symbol))}${lvChip}</small></span>
+      <span class="wl-id"><b class="nm">${esc(item.name)}</b><small>${esc(ticker(item.symbol))}${lvChip}${q?.expectedDate && q.date < q.expectedDate ? ` <span class="muted" title="최신 종가 대기">· ${esc(q.date.slice(5))}</span>` : ""}</small></span>
       <span class="wl-px">${price}</span>
     </button>`;
   }
@@ -307,14 +307,14 @@
 
       <div class="dt-price">
         ${Number.isFinite(q?.close)
-          ? `<b>${priceText(symbol, q.close)}</b><em class="chg ${dirOf(chg)}">${chgText(chg)}</em><span>${date} 종가</span>`
+          ? `<b>${priceText(symbol, q.close)}</b><em class="chg ${dirOf(chg)}">${chgText(chg)}</em><span>${date} 종가${q.expectedDate && q.date < q.expectedDate ? " · 최신 종가 대기" : ""}</span>`
           : `<b class="muted">시세 준비 중</b><span>다음 데이터 갱신 때 계산돼요</span>`}
       </div>
 
       ${lv != null ? `
       <div class="dt-lv">
         <div class="dt-lv-top">
-          <span>줍줍LV</span>
+          <span title="Mr. Stocks 자체 추정 지표">줍줍LV</span>
           <b class="lv-${b.cls}">${lv}</b>
           <span class="lv-chip ${b.cls}">${b.name}${q.short ? " (추정)" : ""}</span>
         </div>

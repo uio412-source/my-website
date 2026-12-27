@@ -12,7 +12,7 @@ const disp = (a) => DISPLAY_NAME[(a && (a.id || a.symbol)) || ""] || DISPLAY_NAM
   const getData = (file) => window.MS.getJSON(DATA + file + "?schema=2");
   const isInsights = !!$("cc");
   const CC_HASH_ASSET = { k200: "ks200", ndx: "qqq", spx: "spy", gold: "gld" };
-  const state = { assets: [], allIds: new Set(), cache: {}, cur: null, loadingId: null, pendingAsset: null, range: 1, interval: "d", log: false, view: null, crashBase: "trough" };
+  const state = { assets: [], allIds: new Set(), cache: {}, cur: null, loadingId: null, pendingAsset: null, range: 1, interval: "d", mode: "line", log: false, view: null, crashBase: "trough" };
 
   // covered.js(인사이트)에서 보내는 자산 id를 현재 index.json 기준으로 해석한다.
   // 배포본엔 qqq가 있고(ndx·qld 제외), 로컬 스냅샷엔 qqq 없이 ndx.json만 있어 둘 다 호환.
@@ -99,7 +99,7 @@ const disp = (a) => DISPLAY_NAME[(a && (a.id || a.symbol)) || ""] || DISPLAY_NAM
         <div class="nm">${disp(a)}<span class="uj-chip z${L.zone}">${ZONE_SHORT[L.zone]}</span></div>
         <div class="lv"><small>LV</small>${L.lv ?? "-"}</div>
         <div class="bar"><i style="width:${(L.lv ?? 0) / LV_MAX * 100}%;background:${lvColor(L.lv)}"></i></div>
-        <div class="uj-quote" title="${a.desc} · 전일 대비"><span>${fmtPrice(L.close, a.unit)}</span>${changeLabel(L.change)}</div>`;
+        <div class="uj-quote" title="${a.desc} · ${L.date || "날짜 미확인"} 종가 · 전일 대비"><span>${fmtPrice(L.close, a.unit)}</span>${changeLabel(L.change)}</div>${L.expectedDate && L.date < L.expectedDate ? `<small class="uj-candle-note">최신 종가 대기 · ${L.date.slice(5)}</small>` : ""}`;
       b.addEventListener("click", () => select(a.id, true));
       box.appendChild(b);
     });
@@ -465,20 +465,22 @@ const disp = (a) => DISPLAY_NAME[(a && (a.id || a.symbol)) || ""] || DISPLAY_NAM
     el.addEventListener("click", (e) => {
       const b = e.target.closest("button");
       if (!b) return;
-      $(id).querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+      $(id).querySelectorAll("button").forEach((x) => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
       state[key] = parse(b.dataset[key]);
       if (state.cur && state.cache[state.cur]) draw();
     });
   }
   seg("uj-range", "range", Number);
   seg("uj-interval", "interval", String);
+  seg("uj-price-mode", "mode", String);
 
-  function renderLegend() {
+  function renderLegend(candle) {
     $("uj-legend").innerHTML = `
-      <li>종가 LV</li>
+      ${candle ? '<li><span class="box" style="background:var(--color-up)"></span>양봉</li><li><span class="box" style="background:var(--color-down)"></span>음봉</li>' :
+      `<li>종가 LV</li>
       <li><span class="sw" style="border-color:${css("--chart-price")}"></span>400 미만</li>
       <li><span class="sw" style="border-color:${css("--lv-mid")}"></span>400~900</li>
-      <li><span class="sw" style="border-color:${css("--lv-high")}"></span>900 이상</li>
+      <li><span class="sw" style="border-color:${css("--lv-high")}"></span>900 이상</li>`}
       <li><span class="sw" style="border-color:${css("--chart-s20")}"></span>20일선</li>
       <li><span class="sw" style="border-color:${css("--chart-s200")}"></span>200일선</li>
       <li><span class="sw dash" style="border-color:${css("--chart-uj")}"></span>줍줍라인</li>
@@ -503,43 +505,11 @@ const disp = (a) => DISPLAY_NAME[(a && (a.id || a.symbol)) || ""] || DISPLAY_NAM
     return out;
   }
 
-  function resampleRows(R, interval) {
-    if (!R || !R.d || !R.d.length || interval === "d") return R;
-    const keys = Object.keys(R).filter((k) => Array.isArray(R[k]));
-    const out = {};
-    keys.forEach((k) => { out[k] = []; });
-    let curKey = "";
-    for (let i = 0; i < R.d.length; i++) {
-      const ds = R.d[i];
-      let bKey;
-      if (interval === "m") {
-        bKey = ds.slice(0, 7);
-      } else {
-        const dt = new Date(ds + "T00:00:00Z");
-        const diff = (dt.getUTCDay() + 6) % 7;
-        dt.setUTCDate(dt.getUTCDate() - diff);
-        bKey = dt.toISOString().slice(0, 10);
-      }
-      if (bKey !== curKey) {
-        curKey = bKey;
-        keys.forEach((k) => { out[k].push(R[k][i]); });
-      } else {
-        const last = out.d.length - 1;
-        keys.forEach((k) => {
-          if (k === "z") out[k][last] = Math.max(out[k][last] || 0, R[k][i] || 0);
-          else out[k][last] = R[k][i];
-        });
-      }
-    }
-    return out;
-  }
-
   function draw() {
     if (!wrap || !canvas || !overlay) return;
     const pack = state.cache[state.cur];
     if (!pack) return;
-    renderLegend();
-    const R = resampleRows(pack.rows, state.interval), n = R.d.length;
+    const R = MSOHLC.aggregate(pack.rows, state.interval), n = R.d.length;
     let start = 0;
     if (state.range > 0) {
       const last = new Date(R.d[n - 1]);
@@ -547,6 +517,14 @@ const disp = (a) => DISPLAY_NAME[(a && (a.id || a.symbol)) || ""] || DISPLAY_NAM
       const cut = last.toISOString().slice(0, 10);
       while (start < n - 1 && R.d[start] < cut) start++;
     }
+    const observed = state.mode === "candle" ? MSOHLC.count(R,start) : 0;
+    const candle = state.mode === "candle" && observed > 0;
+    const note = $("uj-candle-note");
+    if(note) {
+      note.hidden = state.mode !== "candle" || observed === n-start;
+      note.textContent = observed ? "봉 데이터 미확인 구간은 비워 표시" : "봉 데이터 미확인 · 종가선 표시";
+    }
+    renderLegend(candle);
     const dpr = window.devicePixelRatio || 1;
     const W = wrap.clientWidth, H = wrap.clientHeight;
     [canvas, overlay].forEach((c) => { c.width = W * dpr; c.height = H * dpr; });
@@ -561,8 +539,8 @@ const disp = (a) => DISPLAY_NAME[(a && (a.id || a.symbol)) || ""] || DISPLAY_NAM
     // 가격 범위
     let lo = Infinity, hi = -Infinity;
     for (let i = start; i < n; i++) {
-      for (const k of ["c", "s20", "s200", "uj"]) {
-        const v = R[k][i];
+      for (const k of ["c", "s20", "s200", "uj", ...(candle ? ["h","l"] : [])]) {
+        const v = R[k]?.[i];
         if (v != null && v > 0) { if (v < lo) lo = v; if (v > hi) hi = v; }
       }
     }
@@ -677,7 +655,8 @@ const disp = (a) => DISPLAY_NAME[(a && (a.id || a.symbol)) || ""] || DISPLAY_NAM
     const pc = [css("--chart-price"), css("--lv-mid"), css("--lv-high")];
     ctx.lineWidth = thin ? 1.1 : 1.7; ctx.lineJoin = "round";
     let segStart = start;
-    for (let i = start + 1; i <= n; i++) {
+    if (candle) MSOHLC.draw(ctx,R,start,xAt,yP,css("--color-up"),css("--color-down"),css("--chart-price"));
+    else for (let i = start + 1; i <= n; i++) {
       if (i < n && bucket(R.lv[i]) === bucket(R.lv[segStart])) continue;
       ctx.strokeStyle = pc[bucket(R.lv[segStart])];
       ctx.beginPath();
@@ -732,7 +711,7 @@ const disp = (a) => DISPLAY_NAME[(a && (a.id || a.symbol)) || ""] || DISPLAY_NAM
     ctx.textAlign = "left"; ctx.textBaseline = "bottom";
     ctx.fillText("줍줍LV", x0 + 2, ly0 - 4);
 
-    state.view = { R, start, n, xAt, x0, x1, yP, yL, padT, ly0, lowerH, topH, W, H, dpr };
+    state.view = { candle, R, start, n, xAt, x0, x1, yP, yL, padT, ly0, lowerH, topH, W, H, dpr };
     overlay.getContext("2d").clearRect(0, 0, overlay.width, overlay.height);
     tip.hidden = true;
   }
@@ -759,7 +738,9 @@ const disp = (a) => DISPLAY_NAME[(a && (a.id || a.symbol)) || ""] || DISPLAY_NAM
     if (lowV != null) dot(v.yL(lowV), css("--chart-price"));
 
     const row = (k, val) => `<div class="r"><span>${k}</span><span>${val}</span></div>`;
+    const b = v.candle && MSOHLC.bar(R,i);
     tip.innerHTML = `<div class="t">${R.d[i]} · ${ZONE_LABEL[R.z[i]]}</div>` +
+      (b ? row("시가",fmtNum(b.o,u))+row("고가",fmtNum(b.h,u))+row("저가",fmtNum(b.l,u)) : v.candle ? row("OHLC","미확인") : "") +
       row("종가", fmtNum(R.c[i], u)) + row("20일선", fmtNum(R.s20[i], u)) + row("200일선", fmtNum(R.s200[i], u)) +
       row("줍줍라인", fmtNum(R.uj[i], u)) + row("RSI", R.rsi[i] ?? "-") + row("줍줍LV", R.lv[i] ?? "-");
     tip.hidden = false;

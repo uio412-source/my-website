@@ -19,13 +19,13 @@
   };
 
   const state = {
-    on: false, items: [], avail: new Map(), cur: null, range: 1, interval: "d",
+    on: false, items: [], avail: new Map(), cur: null, range: 1, interval: "d", mode: "line",
     pack: null, cache: new Map(), view: null, loading: 0,
   };
 
   const store = () => { try { return JSON.parse(localStorage.getItem(SET_KEY)) || {}; } catch (e) { return {}; } };
   const saveStore = () => {
-    try { localStorage.setItem(SET_KEY, JSON.stringify({ on: state.on, symbol: state.cur, range: state.range, interval: state.interval })); } catch (e) {}
+    try { localStorage.setItem(SET_KEY, JSON.stringify({ on: state.on, symbol: state.cur, range: state.range, interval: state.interval, mode: state.mode })); } catch (e) {}
   };
 
   // ---------- 종목 목록 (관심종목 화면과 같은 저장값을 읽어 같은 순서로) ----------
@@ -102,6 +102,7 @@
     $("cm-name").title = item ? item.name : "";
     $("cm-lvn").textContent = level == null ? "–" : level;
     $("cm-lvbox").dataset.band = level == null ? "l" : BAND(level);
+    $("cm-lv-detail").textContent = (meta.lv == null ? "LV —" : "LV " + meta.lv) + (meta.zone == null ? "" : " · 음영 " + ["없음","관심","줍줍"][meta.zone]);
     $("cm-lvbox").setAttribute("aria-label", level == null ? "줍줍LV 정보 없음" : `줍줍LV ${level}단계 / 10`);
     $("cm-price").textContent = fmtPrice(meta.close, meta.unit);
     const chg = $("cm-chg");
@@ -111,7 +112,8 @@
       ? `<span class="sr-only">${c > 0 ? "상승" : c < 0 ? "하락" : "보합"} </span><span aria-hidden="true">${c > 0 ? "▲" : c < 0 ? "▼" : ""}</span>${(Math.abs(c) * 100).toFixed(2)}%`
       : "";
     chg.className = "cm-chg " + dirOf(meta.change);
-    $("cm-date").textContent = meta.date ? meta.date.slice(5).replace("-", ".") + " 종가" : "";
+    const expectedDate = state.avail.get(state.cur)?.expectedDate || meta.expectedDate;
+    $("cm-date").textContent = meta.date ? meta.date.slice(5).replace("-", ".") + " 종가" + (expectedDate && meta.date < expectedDate ? " · 최신 종가 대기" : "") : "";
     $("cm-zone").hidden = !(meta.lv != null && meta.lv >= 900);
     renderMeter(level);
     $("cm-plot").setAttribute("aria-label",
@@ -160,36 +162,6 @@
     return i;
   }
 
-  function resampleRows(R, interval) {
-    if (interval === "d" || !R || !R.d || !R.d.length) return R;
-    const keys = Object.keys(R), out = {};
-    for (const k of keys) out[k] = [];
-    let cur = null;
-    for (let i = 0; i < R.d.length; i++) {
-      const ds = R.d[i];
-      let b;
-      if (interval === "m") b = ds.slice(0, 7);
-      else {
-        const dt = new Date(ds + "T00:00:00Z");
-        dt.setUTCDate(dt.getUTCDate() - ((dt.getUTCDay() + 6) % 7));
-        b = dt.toISOString().slice(0, 10);
-      }
-      if (b === cur) {
-        const j = out.d.length - 1;
-        for (const k of keys) {
-          if (k === "z") {
-            const a = out.z[j], v = R.z[i];
-            out.z[j] = v == null ? a : a == null ? v : Math.max(a, v);
-          } else out[k][j] = R[k][i];
-        }
-      } else {
-        cur = b;
-        for (const k of keys) out[k].push(R[k][i]);
-      }
-    }
-    return out;
-  }
-
   function draw() {
     const pack = state.pack;
     const empty = $("cm-empty");
@@ -200,9 +172,10 @@
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       overlay.getContext("2d").clearRect(0, 0, overlay.width, overlay.height);
       empty.textContent = "이 종목은 차트 데이터를 준비 중이에요.";
+      $("cm-candle-note").hidden = true;
       return;
     }
-    const R = resampleRows(pack.rows, state.interval), n = R.d.length;
+    const R = MSOHLC.aggregate(pack.rows, state.interval), n = R.d.length;
     const W = plot.clientWidth, H = plot.clientHeight;
     if (!W || !H) return;
     const dpr = window.devicePixelRatio || 1;
@@ -215,6 +188,13 @@
     const dark = isDark();
     const start = visibleStart(R, state.range);
     const cnt = n - start;
+    const observed = state.mode === "candle" ? MSOHLC.count(R,start) : 0;
+    const candle = state.mode === "candle" && observed > 0;
+    const note = $("cm-candle-note");
+    note.hidden = state.mode !== "candle" || observed === cnt;
+    note.textContent = observed ? "봉 데이터 미확인 구간은 비워 표시" : "봉 데이터 미확인 · 종가선 표시";
+    const priceLegend=$("cm-leg").firstElementChild;
+    priceLegend.innerHTML = candle ? '<i style="--c:var(--color-up)"></i>양봉 <i style="--c:var(--color-down)"></i>음봉' : '<i style="--c:var(--chart-price)"></i>종가';
     // 그래프가 칸을 꽉 채우게: 좌우 여백 없이, 눈금 글자는 그래프 안쪽 오른쪽 끝에 (HJ 2026-12-13 "꽉 채워줘라 그래프들")
     const padT = 8, padB = 18, gap = 20;
     const x0 = 0, x1 = W - 4;
@@ -227,8 +207,8 @@
 
     let lo = Infinity, hi = -Infinity;
     for (let i = start; i < n; i++) {
-      for (const k of ["c", "s200", "uj"]) {
-        const v = R[k][i];
+      for (const k of ["c", "s200", "uj", ...(candle ? ["h","l"] : [])]) {
+        const v = R[k]?.[i];
         if (v != null && v > 0) { if (v < lo) lo = v; if (v > hi) hi = v; }
       }
     }
@@ -349,11 +329,12 @@
     const ujOnly = R.uj.map((v, i) => (v == null || (R.s200[i] != null && Math.abs(v - R.s200[i]) <= Math.abs(R.s200[i]) * 0.006)) ? null : v);
     line(ujOnly, yP, css("--chart-uj"), 1.2, [4, 3], Math.abs(hi - lo) * 0.12);
     line(R.s200, yP, css("--chart-s200"), 1.5);
-    line(R.c, yP, css("--chart-price"), narrow ? 1.25 : thin ? 1.4 : 1.7);
+    if(candle) MSOHLC.draw(ctx,R,start,xAt,yP,css("--color-up"),css("--color-down"),css("--chart-price"));
+    else line(R.c, yP, css("--chart-price"), narrow ? 1.25 : thin ? 1.4 : 1.7);
 
     // 현재 종가 점
     const lastV = R.c[n - 1];
-    if (lastV != null) {
+    if (!candle && lastV != null) {
       ctx.fillStyle = css("--chart-price");
       ctx.beginPath(); ctx.arc(xAt(n - 1), yP(lastV), 2.6, 0, Math.PI * 2); ctx.fill();
     }
@@ -403,7 +384,7 @@
     tags.forEach(([t, y, color]) => { ctx.strokeText(t, x1 - 2, y - 2); ctx.fillStyle = color; ctx.fillText(t, x1 - 2, y - 2); });
     ctx.restore();
 
-    state.view = { R, start, n, xAt, x0, x1, yP, yL, padT, pH, ly0, lvH, W, H, dpr };
+    state.view = { candle, R, start, n, xAt, x0, x1, yP, yL, padT, pH, ly0, lvH, W, H, dpr };
     overlay.getContext("2d").clearRect(0, 0, overlay.width, overlay.height);
     renderScaleButtons();
   }
@@ -447,7 +428,9 @@
     $("cm-lvn").textContent = level == null ? "–" : level;
     $("cm-lvbox").dataset.band = level == null ? "l" : BAND(level);
     $("cm-date").textContent = R.d[i].slice(5).replace("-", ".") + (R.lv[i] == null ? "" : ` · LV ${level}`);
-    $("cm-chg").textContent = "";
+    const b = v.candle && MSOHLC.bar(R,i);
+    $("cm-chg").textContent = b ? ("시 " + fmtPrice(b.o,meta.unit) + " · 고 " + fmtPrice(b.h,meta.unit) + " · 저 " + fmtPrice(b.l,meta.unit)) : v.candle ? "봉 미확인" : "";
+    $("cm-lv-detail").textContent = (lv == null ? "LV —" : "LV " + lv) + (R.z[i] == null ? "" : " · 음영 " + ["없음","관심","줍줍"][R.z[i]]);
     $("cm-zone").hidden = true;
     $("cm-row2").classList.add("live");
   }
@@ -536,6 +519,17 @@
     const saved = store();
     state.range = [0.25, 0.5, 1, 5, 0].includes(saved.range) ? saved.range : 1;
     state.interval = ["d", "w", "m"].includes(saved.interval) ? saved.interval : "d";
+    state.mode = saved.mode === "candle" ? "candle" : "line";
+    const modeButtons = $("cm-price-mode");
+    const showMode = () => modeButtons.querySelectorAll("button").forEach(b => {
+      b.classList.toggle("on",b.dataset.mode === state.mode);
+      b.setAttribute("aria-pressed",String(b.dataset.mode === state.mode));
+    });
+    showMode();
+    modeButtons.addEventListener("click",e => {
+      const b=e.target.closest("button"); if(!b) return;
+      state.mode=b.dataset.mode;showMode();saveStore();draw();
+    });
 
     $("cm-toggle").addEventListener("click", () => {
       setOn(!state.on);
