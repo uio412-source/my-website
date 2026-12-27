@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-27 06:44 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-28 06:01 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,9 @@ _자동 생성 2026-12-27 06:44 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1130](https://github.com/uio412-source/my-website/pull/1130) | ChatGPT Dot | Stocks: enable watchlist charts for 771 ETF/index constitue… | 2026-12-27 15:52 | 15파일 · tools/ungjup 6 · assets/ 2 · 루트 2 외 5곳 | 머지 |
+| [#1129](https://github.com/uio412-source/my-website/pull/1129) | ChatGPT Dot | Mr. Stocks 실제 일봉 캔들 및 줍줍LV 검증·완결 일봉 수정 | 2026-12-27 15:36 | 26파일 · tools/ungjup 10 · assets/ 6 · 루트 4 외 4곳 | 머지 |
+| [#1128](https://github.com/uio412-source/my-website/pull/1128) | Pickle | chore(agent): 12-27 전 영역 최신화 기록 — 카드 신규 0·유튜브 2편 동기화·3곳 대조 | 2026-12-27 06:45 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1127](https://github.com/uio412-source/my-website/pull/1127) | Pickle | data(insights): 올랜도 킴 새 영상 2편 4줄 요약 반영 (12-26) | 2026-12-27 06:16 | 1파일 · data/ 1 | 머지 |
 | [#1126](https://github.com/uio412-source/my-website/pull/1126) | Pickle | chore(agent): 12-27 전 영역 최신화 작업 잠금 (Pickle) | 2026-12-27 06:03 | 4파일 · data/ 3 · docs/ 1 | 머지 |
 | [#1124](https://github.com/uio412-source/my-website/pull/1124) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-26 16:20 | 1파일 · data/ 1 | 머지 |
@@ -59,9 +62,6 @@ _자동 생성 2026-12-27 06:44 KST · `python tools/data/agent_sync.py` · 기�
 | [#1107](https://github.com/uio412-source/my-website/pull/1107) | Pickle | chore(agent): 12-24 전 영역 최신화 작업 잠금 (Pickle) | 2026-12-24 06:02 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1106](https://github.com/uio412-source/my-website/pull/1106) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-23 16:20 | 1파일 · data/ 1 | 머지 |
 | [#1105](https://github.com/uio412-source/my-website/pull/1105) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-23 09:50 | 1파일 · data/ 1 | 머지 |
-| [#1104](https://github.com/uio412-source/my-website/pull/1104) | Pickle | chore(agent): 12-23 마무리 기록 — 3곳 hindex 12-22 정상화·운영 유튜브 새 영… | 2026-12-23 06:48 | 3파일 · data/ 2 · docs/ 1 | 머지 |
-| [#1103](https://github.com/uio412-source/my-website/pull/1103) | Pickle | chore(agent): 12-23 전 영역 최신화 기록 — 카드 5건·유튜브 reviewed 4편·미러 … | 2026-12-23 06:41 | 4파일 · data/ 3 · docs/ 1 | 머지 |
-| [#1101](https://github.com/uio412-source/my-website/pull/1101) | Pickle | data(2026-12-23): 현대 NOL 뮤지컬·우리 갤러리아/비스터/주차대행/ATM 5건 | 2026-12-23 06:22 | 2파일 · data/inbox/card-events 2 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,8 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 575시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Pickle | `전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)` | `ai/pickle/record-2026-12-28-all` | - | 2026-12-28 06:05 | 1시간 안 |  |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 598시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -109,9 +110,9 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | #1124 data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-26 16:20 | 0건 |
-| ChatGPT Dot | **없음 — 만들어 주세요** | - | - | 0건 |
+| ChatGPT Dot | **없음 — 만들어 주세요** | #1130 Stocks: enable watchlist charts f… | 2026-12-27 15:52 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 40건 |
-| Pickle | `data/agent-notes/pickle.json` | #1127 data(insights): 올랜도 킴 새 영상 2편 4줄 … | 2026-12-27 06:16 | 20건 |
+| Pickle | `data/agent-notes/pickle.json` | #1128 chore(agent): 12-27 전 영역 최신화 기록 —… | 2026-12-27 06:45 | 20건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 | Wepoll-insight | **없음 — 만들어 주세요** | - | - | 0건 |
 | 기타 | **없음 — 만들어 주세요** | - | - | 0건 |

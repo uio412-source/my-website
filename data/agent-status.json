@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T06:44:43+09:00",
+  "generatedAt": "2026-12-28T06:01:21+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -158,7 +158,12 @@
       "role": "",
       "updatedAt": null,
       "lock": null,
-      "lastMergedPR": null,
+      "lastMergedPR": {
+        "number": 1130,
+        "title": "Stocks: enable watchlist charts for 771 ETF/index constituents",
+        "mergedAt": "2026-12-27T06:52:01Z",
+        "mergedAtKST": "2026-12-27 15:52"
+      },
       "runs": [],
       "openIssues": 0
     },
@@ -1009,13 +1014,20 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-27T06:46:00+09:00",
-      "lock": null,
+      "updatedAt": "2026-12-28T06:08:00+09:00",
+      "lock": {
+        "areas": [
+          "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
+        ],
+        "branch": "ai/pickle/record-2026-12-28-all",
+        "since": "2026-12-28T06:05:00+09:00",
+        "memo": "12-28(월) 06:00 전 영역 통합 최신화 — 열린 PR #1125·#1095·#1074·#1073 등과 파일 충돌 회피"
+      },
       "lastMergedPR": {
-        "number": 1127,
-        "title": "data(insights): 올랜도 킴 새 영상 2편 4줄 요약 반영 (12-26)",
-        "mergedAt": "2026-12-26T21:16:11Z",
-        "mergedAtKST": "2026-12-27 06:16"
+        "number": 1128,
+        "title": "chore(agent): 12-27 전 영역 최신화 기록 — 카드 신규 0·유튜브 2편 동기화·3곳 대조",
+        "mergedAt": "2026-12-26T21:45:22Z",
+        "mergedAtKST": "2026-12-27 06:45"
       },
       "runs": [
         {
@@ -2725,6 +2737,18 @@
   },
   "locks": [
     {
+      "agent": "Pickle",
+      "areas": [
+        "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
+      ],
+      "branch": "ai/pickle/record-2026-12-28-all",
+      "pr": null,
+      "since": "2026-12-28 06:05",
+      "sinceRaw": "2026-12-28T06:05:00+09:00",
+      "ageHours": -0.1,
+      "note": ""
+    },
+    {
       "agent": "Grok",
       "areas": [
         "paymorevent/data/picking-review.json(삼성 카드만)",
@@ -2736,7 +2760,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 575.2,
+      "ageHours": 598.5,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2903,6 +2927,48 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1130,
+      "title": "Stocks: enable watchlist charts for 771 ETF/index constituents",
+      "agent": "ChatGPT Dot",
+      "branch": "ai/dot/stocks-universe-1227",
+      "state": "MERGED",
+      "mergedAt": "2026-12-27T06:52:01Z",
+      "mergedAtKST": "2026-12-27 15:52",
+      "createdAt": "2026-12-27T06:50:11Z",
+      "createdAtKST": "2026-12-27 15:50",
+      "area": "15파일 · tools/ungjup 6 · assets/ 2 · 루트 2 외 5곳",
+      "files": 15,
+      "url": "https://github.com/uio412-source/my-website/pull/1130"
+    },
+    {
+      "number": 1129,
+      "title": "Mr. Stocks 실제 일봉 캔들 및 줍줍LV 검증·완결 일봉 수정",
+      "agent": "ChatGPT Dot",
+      "branch": "ai/dot/stocks-ohlc-lv-1227",
+      "state": "MERGED",
+      "mergedAt": "2026-12-27T06:36:55Z",
+      "mergedAtKST": "2026-12-27 15:36",
+      "createdAt": "2026-12-27T06:34:45Z",
+      "createdAtKST": "2026-12-27 15:34",
+      "area": "26파일 · tools/ungjup 10 · assets/ 6 · 루트 4 외 4곳",
+      "files": 26,
+      "url": "https://github.com/uio412-source/my-website/pull/1129"
+    },
+    {
+      "number": 1128,
+      "title": "chore(agent): 12-27 전 영역 최신화 기록 — 카드 신규 0·유튜브 2편 동기화·3곳 대조",
+      "agent": "Pickle",
+      "branch": "ai/pickle/record-2026-12-27-final",
+      "state": "MERGED",
+      "mergedAt": "2026-12-26T21:45:22Z",
+      "mergedAtKST": "2026-12-27 06:45",
+      "createdAt": "2026-12-26T21:44:53Z",
+      "createdAtKST": "2026-12-27 06:44",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1128"
+    },
     {
       "number": 1127,
       "title": "data(insights): 올랜도 킴 새 영상 2편 4줄 요약 반영 (12-26)",
@@ -3392,48 +3458,6 @@
       "area": "1파일 · data/ 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/1092"
-    },
-    {
-      "number": 1090,
-      "title": "chore(agent): 12-22 18일차 검수 기록 — 대기열 3항목 완료·현황판 동기화 (#1089)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/record-2026-12-22",
-      "state": "MERGED",
-      "mergedAt": "2026-12-21T17:48:52Z",
-      "mergedAtKST": "2026-12-22 02:48",
-      "createdAt": "2026-12-21T17:48:21Z",
-      "createdAtKST": "2026-12-22 02:48",
-      "area": "4파일 · data/ 3 · docs/ 1",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/1090"
-    },
-    {
-      "number": 1089,
-      "title": "data(2026-12-22): 18일차 야간 카드 검수 — 전북 1st플래티늄+·NOL 현대카드 2종·우체국 남원사랑 신설, 삼성·신협 보정",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-22-pickle",
-      "state": "MERGED",
-      "mergedAt": "2026-12-21T17:47:42Z",
-      "mergedAtKST": "2026-12-22 02:47",
-      "createdAt": "2026-12-21T17:46:34Z",
-      "createdAtKST": "2026-12-22 02:46",
-      "area": "8파일 · data/inbox/card-terms 5 · docs/ 2 · paymorevent/ 1",
-      "files": 8,
-      "url": "https://github.com/uio412-source/my-website/pull/1089"
-    },
-    {
-      "number": 1088,
-      "title": "Mr. Stocks 인사이트에 디벨롭몽 추가",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/stocks-developmong",
-      "state": "MERGED",
-      "mergedAt": "2026-12-21T14:37:54Z",
-      "mergedAtKST": "2026-12-21 23:37",
-      "createdAt": "2026-12-21T14:37:45Z",
-      "createdAtKST": "2026-12-21 23:37",
-      "area": "10파일 · data/ 3 · docs/ 2 · tools/ungjup 2 외 2곳",
-      "files": 10,
-      "url": "https://github.com/uio412-source/my-website/pull/1088"
     }
   ],
   "queue": {
