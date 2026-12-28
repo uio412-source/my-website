@@ -1,0 +1,55 @@
+{
+  "type": "card-events",
+  "issuer": "하나카드",
+  "collectedAt": "2026-12-29",
+  "collector": "Pickle",
+  "listUrls": [
+    "https://m.hanacard.co.kr/MPAEVT100M.web"
+  ],
+  "events": [
+    {
+      "id": "hana-202701-amex-overseas-cashback-60758",
+      "kind": "card",
+      "title": "아멕스 손님을 위한 해외직구 CASHBACK",
+      "summary": "MyAmexShopping 연동 하나 아멕스카드로 제휴 스토어 경유 결제 시 캐시백",
+      "category": "포인트/캐시백",
+      "startsAt": "2027-01-01",
+      "endsAt": "2027-12-31",
+      "entryRequired": false,
+      "cards": [],
+      "conditions": [
+        "대상: 하나카드(AMEX 브랜드), 2027.01.01~2027.12.31",
+        "MyAmexShopping 가입 후 하나 아멕스카드 계정 연동→제휴 스토어 경유 결제 시 캐시백",
+        "제휴 스토어 예: YOOX·NET-A-PORTER·iHerb·MYTHERESA·MR PORTER 등 100여 곳",
+        "연동된 하나 아멕스카드 외 다른 카드·결제유형은 캐시백 미제공",
+        "할인코드·스토어 크레딧·바우처코드 구매, 배송비·세금·수수료, 취소·교환 건 제외",
+        "캐시백 지급 시점 고시환율에 따라 적립금액 변동, 준법심의 A-26-4373"
+      ],
+      "url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=60758",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    },
+    {
+      "id": "hana-202612-random-box",
+      "kind": "card",
+      "title": "100% 당첨! 랜덤박스 열기",
+      "summary": "매주 2회 랜덤박스 1원 결제 시 신세계 상품권 30만원권·올리브영 3만원권 등 100% 당첨",
+      "category": "응모형",
+      "startsAt": "2026-12-28",
+      "endsAt": "2027-01-31",
+      "entryRequired": true,
+      "cards": [],
+      "conditions": [
+        "대상: 하나 개인 신용·체크카드(하나BC·토스 제휴·선불 제외), 2026.12.28~2027.01.31",
+        "매주 월~일 1회+수요일 추가 1회(수요일 1등 경품 업그레이드: 12/30·1/6·1/13·1/20·1/27)",
+        "랜덤박스 1원 결제 시 신세계 상품권 30만원권·올리브영 3만원권·아메리카노 등 100% 당첨",
+        "랜덤박스 1원 결제는 상품권 업종(쿠프마케팅) 승인으로 이번 달 상품권한도에서 1원 차감",
+        "당첨 모바일쿠폰은 하나페이 쿠폰함 즉시 지급, 하나머니는 최대 이틀 이내 지급",
+        "준법심의 A-26-3696(2026.10.13~2027.10.12)"
+      ],
+      "url": "https://m.hanacard.co.kr/MKEVT1010M.web?EVN_SEQ=7254",
+      "cashbackAmount": null,
+      "channel": "카드사 공식"
+    }
+  ]
+}
