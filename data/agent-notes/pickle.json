@@ -1,16 +1,17 @@
 {
   "agent": "Pickle",
   "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-  "updatedAt": "2026-12-29T06:10:00+09:00",
-  "lock": {
-    "areas": [
-      "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
-    ],
-    "branch": "ai/pickle/record-2026-12-29-all",
-    "since": "2026-12-29T06:05:00+09:00",
-    "memo": "12-29(화) 06:00 전 영역 통합 최신화 — 열린 PR #1125·#1095·#1074·#1073 등과 파일 충돌 회피"
-  },
+  "updatedAt": "2026-12-29T06:45:00+09:00",
+  "lock": null,
   "runs": [
+    {
+      "at": "2026-12-29T06:45:00+09:00",
+      "kind": "all-areas",
+      "pr": 1137,
+      "summary": "12-29(화) 전 영역 통합 최신화. ① 카드 이벤트: 정적 — 하나 MKEVT1000M.ajax 1~5쪽 93건(전일 91) → 신규 1(60758 「아멕스 손님을 위한 해외직구 CASHBACK」 2027-01-01~2027-12-31, MyAmexShopping 연동 하나 AMEX 카드 제휴 스토어 경유 캐시백) + 기간 갱신 1(7254 「100% 당첨! 랜덤박스 열기」 2026-12-28~2027-01-31, 기존 hana-202612-random-box의 12-27 종료분 갱신) · BC lst-evnt-data 82건(전일 81) → 신규 2026120025 「토마토클래식〈베토벤 오디세이〉전좌석 20% 할인」(2026-12-21~2027-03-17, BC 개인 신용·체크 전좌석 20%·4매 제한·초등학생 이상, 상세 eventData 원문 확인) · KB 110건(10쪽)·NH 69건(6쪽)·롯데 58건·카카오페이 19건·네이버페이 22건 전수 일치 → 0. 브라우저 — 삼성 UHPPBE1401M0.jsp 12건 중 신규 3건: 3766291 「31일 단 하루 최대 25,000원 캐시백」(LINK 신청 2026-12-25~12-31·이용 12-31 하루, 음식점 5만원 이상 5,000원·백화점 20만원 이상 20,000원) 등록, 하나투어(3767223)·참좋은여행(3767146) 2건은 여행사 상품 판매 행사로 제외. 우리 H1BNF202S00.do(bnf02/prgevnt 경로, 더보기 2회) 48건 전수 → 신규 0. 현대 CPBEV0101_01.hc·apiCPBEV0101_05s.hc 15초 연결 타임아웃 → 미확인(12-25 수집분 87건 최신). 신한 진행중 목록 SPA·PR #1095 대기 보류. IBK 목록 URL 미확보, 토스페이·PAYCO 공개 목록 없음. 수집 PR #1139(삼성 1건) 06:26 자동 머지, #1137(하나 2·BC 1) 06:31 자동 머지(첫 브랜치에 잠금 커밋이 섞여 자동 머지 차단 → origin/main 기준으로 브랜치 재구성 후 머지). ② 상품공시실: 신한 '일부 상품 발급 중단 안내'(www.shinhancard.com/pconts/html/helpdesk/dataRoom/MOBFM164N/2015108_1119.html) MD5 037afb47… 전일 파일과 동일(2026-12-15·12-22 16:20 시행) → 변동 없음(모바일 m.shinhancard.com/mob/ 경로는 404). 현대 CPUUG2001_04.hc 타임아웃, KB·우리·하나·NH·삼성·롯데·BC 상품공시실 미확인. ③ 피킹률: picking_audit 06:11 — 카드 1,582·요율 모델 485·피킹률 1,445·정리본 1,560·B1 126·B2 751, 0건 유지 항목(A2·A4·A8~A11·A13~A18·C1·C2) 전부 0, A1 6·A3 54·A5 25·A6 50·A7 230·A12 24 — 12-28과 동일(회귀 없음). 원문 재대조·전수 산식은 야간 검수 소관으로 미실시. ④ 유튜브: 06:08 youtube_live.py 6채널 24편 요약 24/24. 새 영상 2편(2026-12-28) — 이지은 UXHWF1On0jw 「삼성전자, SK하이닉스 2027년에도 주도할까?…」(설명란 요점 4줄, description)·위폴 7jS1N4XrF2k 「AI 인프라 다음으로 보는 활용 기업…」(챕터 4줄, chapters) → youtube_live.json 동기화 PR #1138 머지 06:21. 최신 4편 밖으로 이지은 eXAjtK4QMUM·위폴 9XJWXFFIIbo. reviewed 승격 없음, 빈 요약·3줄·중복 0. 오선 COPtdXP1Z9o 자막 ReadTimeout 보류 유지. ⑤ 주식(줍줍LV): 최근 거래일 KRX 12-28·미국 12-28·BTC 12-27. dev 21:31 UTC·mir 21:24 UTC: 5종 12-28 — QQQ 678.67(LV 632)·SPY 738.58~738.64(490/489)·GLD 329.02(985)·KOSPI200 79,630(967), BTC 12-27 LV 815(49,236.99). holdings_lv 13종 12-28(BTC-USD 12-27, ANT null). prod idx 21:33 UTC 12-28 확인, prod holdings_lv 005930·000660은 12-24 스테일(06:35 시점) → 06:40 cron 재빌드 후 확인. ⑥ Earn 실시간(06:25): USDT 4.55(3.25)·USDC 4.99(3.8)·USDE 4.75·XUSD 2.73·TUSD 2.29·USD1 0.81·FDUSD 0.41·BFUSD 1.46·U 3.80(0.56)·RWUSD 3.70 → dev 21:28:18Z·mir 21:27:51Z·prod 21:12:21Z 동일값(USDC 4.98~4.99). 예적금(2026-12-29, 브라우저): 카카오뱅크 정기예금 3.10/3.50/3.60/3.80·자유적금 3.85(우대 0.20) 일치, 토스뱅크 원하는 날 만기 1.8/3.3/3.4/3.5/3.8/3.0·먼저 이자 받는 정기예금 3.1/3.3/3.6·자유적금 2.60/2.90/3.25(최고 3.75)/2.50/2.50·나눠모으기 1.4 일치, 케이뱅크 내맘대로 이자받는 정기예금 12개월 3.85 → 3.81%(3개월 3.55·6개월 3.65 동일·1개월 3.10) → savings/products.json 수정 PR #1140 머지 06:21, 주거래우대 자유적금 3.70/4.30·플러스박스 1.81/2.50 일치(전일 미확인 해소). ⑦ 호텔·여행: hotels 30건 updated 12-19·오늘 종료 0. Accor deals-corner 570,476B MD5 동일·Hilton offers 16개 동일(순서만)·Marriott offers.mi 국내 3종 기등록·Hyatt(브라우저) 델타 1박 크레딧(12-31)·5박 5,000P(12-31)·신규 호텔 2배 등 기간 신규 없음·IHG(브라우저) 상시 안내뿐 → 신규 0. travel: pay-events-pay 7건(네이버 5·토스 1·PAYCO 2)·pay-events 103·vendor-events 50·fx 12-28(USD 1,339.40·JPY100 823.87·EUR 1,430.08·CNY 200.42) 3곳 동일. 화요일이라 토요일 전용 travel-events·brand-services 수집 없음. ⑧ 미러 #106(카드 3파일+유튜브+예적금) 머지 06:23 → 06:30 미러 배포. dev·mir 이벤트 상세 4건 200 확인, prod는 06:35 시점 신규 3건 404(Cloudflare 재빌드 대기). 잠금 PR #1136, 수집 PR #1137·#1139, 유튜브 동기화 #1138, 예적금 #1140, 미러 #106.",
+      "tests": "inbox.py validate 733파일 통과 · picking_audit 0건 유지(A1 6·A3 54·B1 126·피킹률 1,445) · tools/data unittest 136건 OK · test_youtube_live 통과 · binance_earn --check 성공 · 이벤트 상세 페이지 dev·mir 200 확인 · 3곳 index/hlv/earn/fx/pe 대조 · 유료 모델 0회 · node 없음(calc·picking-parity·curation·savings/test·news-dedupe·label-audit 미실행)",
+      "live": "https://uio412-source.github.io/my-website/ · https://uio412-source.github.io/mr-sites/ · https://mr-series.pages.dev/ — 배포 #1136(06:05)·#1139 dispatch(06:29)·#1137 dispatch(06:33), 미러 #106(06:30)"
+    },
     {
       "at": "2026-12-28T06:43:00+09:00",
       "kind": "final-3site-check",
@@ -1574,7 +1575,7 @@
     },
     {
       "target": "cards:hyundai-list-1224",
-      "reason": "12-25 수집분(3D1062 등 87건)이 최신. 12-28 06:12 CPBEV0101_01.hc 브라우저도 '일시적으로 이용 어려움' 안내, curl apiCPBEV0101_05s.hc 000 — 오늘 전수 대조 불가",
+      "reason": "12-25 수집분(3D1062 등 87건)이 최신. 12-29 06:10 CPBEV0101_01.hc·apiCPBEV0101_05s.hc 15초 연결 타임아웃(2회) — 오늘 전수 대조 불가",
       "retry": "사이트 복구 후 POST apiCPBEV0101_05s.hc(rnum=1·index=0·evntCtgrVl=06)로 1쪽 87건 대조",
       "status": "open"
     },
@@ -1599,7 +1600,7 @@
     },
     {
       "target": "cards:products-1227",
-      "reason": "12-28 현대 CPUUG2001_04.hc 접속 불가, 신한 '일부 상품 발급 중단'(2015108_1119.html, 2026-12-15·12-22 16:20 시행) 변동 없음, KB·우리·하나·NH·삼성·롯데·BC 상품공시실 미점검",
+      "reason": "12-29 신한 '일부 상품 발급 중단'(2015108_1119.html, 2026-12-15·12-22 16:20 시행) MD5 전일과 동일, 현대 CPUUG2001_04.hc 타임아웃, KB·우리·하나·NH·삼성·롯데·BC 상품공시실 미점검",
       "retry": "현대 접속 회복 후 CPUUG2001_04.hc 최신 상품출시일 대조, 평일 상품공시실 회차에 나머지 7개사 순차 확인",
       "status": "open"
     },
@@ -1620,8 +1621,9 @@
     {
       "target": "savings:kbank-1228",
       "reason": "케이뱅크 내맘대로 정기예금·주거래우대 자유적금·플러스박스 — kbanknow.com 상품 경로 404·SPA로 12-28 당일 미확인(저장값 12-16 유지)",
-      "retry": "케이뱅크 예적금 페이지 JS 렌더 경로 확보 후 대조",
-      "status": "open"
+      "retry": "—",
+      "status": "resolved",
+      "ref": "PR #1140 (12-29) — kbanknow.com 상품 페이지 브라우저로 확인, 내맘대로 정기예금 12개월 3.81% 반영"
     }
   ]
 }
