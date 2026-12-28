@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T06:43:01+09:00",
+  "generatedAt": "2026-12-29T06:01:52+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -1014,13 +1014,20 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-28T06:43:00+09:00",
-      "lock": null,
+      "updatedAt": "2026-12-29T06:10:00+09:00",
+      "lock": {
+        "areas": [
+          "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
+        ],
+        "branch": "ai/pickle/record-2026-12-29-all",
+        "since": "2026-12-29T06:05:00+09:00",
+        "memo": "12-29(화) 06:00 전 영역 통합 최신화 — 열린 PR #1125·#1095·#1074·#1073 등과 파일 충돌 회피"
+      },
       "lastMergedPR": {
-        "number": 1134,
-        "title": "chore(agent): 12-28 전 영역 최신화 기록 — BC KT 3건 기간 연장·올랜도 유튜브 1편 동기화·3곳 대조",
-        "mergedAt": "2026-12-27T21:37:21Z",
-        "mergedAtKST": "2026-12-28 06:37"
+        "number": 1135,
+        "title": "chore(agent): 12-28 최종 3곳 대조 기록 — 운영 Cloudflare 반영·BC 3건 2027-01-31·유튜브 24편 3곳 일치",
+        "mergedAt": "2026-12-27T21:43:27Z",
+        "mergedAtKST": "2026-12-28 06:43"
       },
       "runs": [
         {
@@ -2744,6 +2751,18 @@
   },
   "locks": [
     {
+      "agent": "Pickle",
+      "areas": [
+        "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
+      ],
+      "branch": "ai/pickle/record-2026-12-29-all",
+      "pr": null,
+      "since": "2026-12-29 06:05",
+      "sinceRaw": "2026-12-29T06:05:00+09:00",
+      "ageHours": -0.1,
+      "note": ""
+    },
+    {
       "agent": "Grok",
       "areas": [
         "paymorevent/data/picking-review.json(삼성 카드만)",
@@ -2755,7 +2774,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 599.2,
+      "ageHours": 622.5,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2922,6 +2941,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1135,
+      "title": "chore(agent): 12-28 최종 3곳 대조 기록 — 운영 Cloudflare 반영·BC 3건 2027-01-31·유튜브 24편 3곳 일치",
+      "agent": "Pickle",
+      "branch": "ai/pickle/final-check-2026-12-28",
+      "state": "MERGED",
+      "mergedAt": "2026-12-27T21:43:27Z",
+      "mergedAtKST": "2026-12-28 06:43",
+      "createdAt": "2026-12-27T21:43:04Z",
+      "createdAtKST": "2026-12-28 06:43",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1135"
+    },
     {
       "number": 1134,
       "title": "chore(agent): 12-28 전 영역 최신화 기록 — BC KT 3건 기간 연장·올랜도 유튜브 1편 동기화·3곳 대조",
