@@ -1677,9 +1677,10 @@
     },
     {
       "target": "travel:prod-pay-events-pay-1230",
-      "reason": "운영 Cloudflare 21:42 UTC 빌드에서 PAYCO 2건(payco-GczmdbI·payco-1WnCp3J) 일시 누락 5건 — 직전 21:32 빌드 7건, dev·mir 7건, 로컬 재실행 7건(PAYCO 원본 695건 응답)",
-      "retry": "다음 Cloudflare 빌드 후 https://mr-series.pages.dev/travel/pay-events-pay.json count 7 확인(네이버 5·토스 1·PAYCO 2)",
-      "status": "open"
+      "reason": "운영 Cloudflare 21:42 UTC 빌드에서 PAYCO 2건(payco-GczmdbI·payco-1WnCp3J) 일시 누락 5건 — 직전 21:32 빌드 7건, dev·mir 7건, 로컬 재실행 7건(PAYCO 원본 695건 응답) → 다음 Cloudflare 빌드에서 7건 회복",
+      "retry": "—",
+      "status": "resolved",
+      "ref": "PR #1146 머지(06:46:43) 뒤 Cloudflare 빌드 21:47:53Z — prod pay-events-pay 7건 회복 확인(06:54 KST)"
     }
   ]
 }
