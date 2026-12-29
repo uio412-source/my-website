@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T06:37:54+09:00",
+  "generatedAt": "2026-12-30T06:03:37+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -1015,12 +1015,19 @@
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
       "updatedAt": "2026-12-29T06:45:00+09:00",
-      "lock": null,
+      "lock": {
+        "areas": [
+          "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
+        ],
+        "branch": "ai/pickle/record-2026-12-30-all",
+        "since": "2026-12-30T06:05:00+09:00",
+        "memo": "12-30(수) 06:00 전 영역 통합 최신화 — 열린 PR #1125·#1095·#1074·#1073 등과 파일 충돌 회피"
+      },
       "lastMergedPR": {
-        "number": 1137,
-        "title": "data: 수집 2026-12-29 (하나 신규 1·갱신 1, BC 신규 1)",
-        "mergedAt": "2026-12-28T21:31:16Z",
-        "mergedAtKST": "2026-12-29 06:31"
+        "number": 1141,
+        "title": "chore(agent): 12-29 전 영역 최신화 기록 (Pickle)",
+        "mergedAt": "2026-12-28T21:41:32Z",
+        "mergedAtKST": "2026-12-29 06:41"
       },
       "runs": [
         {
@@ -2752,6 +2759,18 @@
   },
   "locks": [
     {
+      "agent": "Pickle",
+      "areas": [
+        "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
+      ],
+      "branch": "ai/pickle/record-2026-12-30-all",
+      "pr": null,
+      "since": "2026-12-30 06:05",
+      "sinceRaw": "2026-12-30T06:05:00+09:00",
+      "ageHours": -0.0,
+      "note": ""
+    },
+    {
       "agent": "Grok",
       "areas": [
         "paymorevent/data/picking-review.json(삼성 카드만)",
@@ -2763,7 +2782,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 623.1,
+      "ageHours": 646.6,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2930,6 +2949,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1141,
+      "title": "chore(agent): 12-29 전 영역 최신화 기록 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/record-2026-12-29-final",
+      "state": "MERGED",
+      "mergedAt": "2026-12-28T21:41:32Z",
+      "mergedAtKST": "2026-12-29 06:41",
+      "createdAt": "2026-12-28T21:41:11Z",
+      "createdAtKST": "2026-12-29 06:41",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1141"
+    },
     {
       "number": 1137,
       "title": "data: 수집 2026-12-29 (하나 신규 1·갱신 1, BC 신규 1)",
@@ -3447,20 +3480,6 @@
       "area": "4파일 · data/ 3 · docs/ 1",
       "files": 4,
       "url": "https://github.com/uio412-source/my-website/pull/1103"
-    },
-    {
-      "number": 1101,
-      "title": "data(2026-12-23): 현대 NOL 뮤지컬·우리 갤러리아/비스터/주차대행/ATM 5건",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-23-pickle3",
-      "state": "MERGED",
-      "mergedAt": "2026-12-22T21:22:08Z",
-      "mergedAtKST": "2026-12-23 06:22",
-      "createdAt": "2026-12-22T21:11:41Z",
-      "createdAtKST": "2026-12-23 06:11",
-      "area": "2파일 · data/inbox/card-events 2",
-      "files": 2,
-      "url": "https://github.com/uio412-source/my-website/pull/1101"
     },
     {
       "number": 1102,
