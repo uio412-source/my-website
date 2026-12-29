@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T06:35:19+09:00",
+  "generatedAt": "2026-12-30T06:46:11+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -1017,10 +1017,10 @@
       "updatedAt": "2026-12-30T06:40:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1143,
-        "title": "data(card-events): 12-30 카드 이벤트 6건 (BC·NH·KB·하나·삼성) — Pickle",
-        "mergedAt": "2026-12-29T21:28:59Z",
-        "mergedAtKST": "2026-12-30 06:28"
+        "number": 1145,
+        "title": "chore(agent): 12-30 전 영역 최신화 기록 — 카드 6건·유튜브 2편·미국 12-29 종가·잠금 해제",
+        "mergedAt": "2026-12-29T21:36:05Z",
+        "mergedAtKST": "2026-12-30 06:36"
       },
       "runs": [
         {
@@ -2430,10 +2430,10 @@
           "pr": 1143,
           "summary": "12-30(수) 전 영역 통합 최신화. ① 카드 이벤트: 수집 PR #1143(06:28:59 자동 머지)으로 5파일 6건 — BC 신규 `bc-202612-2026120023` 「BC카드 전용 웰리힐리파크 최대 69% 할인」(2026-12-21~2027-11-30, 페이북 상세 eventData 원문) · NH 신규 `nh-202612-agl-overseas-golf-4872` 「AGL 해외골프 최대 30% 할인」(2026-12-29~2027-03-31, 공식 상세 썸네일 판독) · NH 갱신 `nh-202612-gs-thefresh-10-50` GS더프레시(2026-12-30~2027-01-31로 기간 변경, 상세 6686 조건 보강) · KB 신규 `kb-202701-1002962` 생활편의업종 무이자할부(2027-01-01~01-31, 목록 기준) · 하나 갱신 `hana-202612-military-items-60076` 군입대 필수템 특가(2026-12-29~2027-12-28, 기존 event-342fc1dd 대체) · 삼성 신규 `samsung-202612-banyantree-dining-3766637` 반얀트리 서울 다이닝 최대 15% 현장할인(2026-12-29~2027-01-31, 상세 원문). 목록 대조: 하나 92건(전일 93, 60742 제외)·BC 83(82)·KB 111(110)·NH 71(69)·롯데 57(58, 11389 광고성 제외)·카카오페이 19·네이버페이 22·삼성 12(브라우저, 여행사 상품 6건 광고성 제외, 3766637만 신규) → 나머지 변동 0. 현대 CPBEV/apiCPBEV0101 15초 타임아웃 2회, 신한 진행중 목록 SPA·PR #1095 대기, IBK 목록 URL 미확보, 토스페이·PAYCO 공개 목록 없음, 우리 목록 이번 회차 미확인. ② 상품공시실: 신한 '일부 상품 발급 중단 안내'(2015108_1119.html) MD5 037afb47… 전일과 동일 → 변동 없음. 현대·KB·우리·하나·NH·삼성·롯데·BC 미점검. ③ 피킹률: picking_audit 06:19 — 카드 1,582·요율 모델 485·피킹률 1,445·정리본 1,560·B1 126·B2 751, 0건 유지 항목(A2·A4·A8~A11·A13~A18·C1·C2) 전부 0, A1 6·A3 54·A5 25·A6 50·A7 230·A12 24 — 12-29와 동일(회귀 없음). tools/data unittest 136건 OK · inbox validate 신규 5파일 통과 · fetch_issuance_events --dry-run: 아정당 19·카카오페이 12·네이버페이 23(직전 24 유지)·뽐뿌 17(403 직전 유지). ④ 유튜브: 06:05 youtube_live.py 6채널 24편 요약 24/24. 새 영상 2편(2026-12-29): 이지은 W_XzA2fKoBY 「삼성전자 목표주가 37만→29만 원!…」(설명란 요점 4줄, summarySource description) · 위폴 HGO9KVPLei8 「2026 베스트 애널리스트가 짚어주는 2027년 1월 시장의 변수…」(챕터 4줄, chapters) → youtube_live.json 동기화 PR #1144 머지(06:26:30) → 미러 #107. test_youtube_live 통과. 자막 RequestBlocked·설명란 요점 4개 미만으로 보류한 신규 7편(오선 elBU1I3kssE·COPtdXP1Z9o, 올랜도 JQ3BnrvuF6A·cl4deUPpi9c·TdHTenQooWE, 위폴 X5LWKnnNbn8, 수페TV p8DpyEWuKYg)은 목록 미노출 유지. ⑤ 주식: 21:29 UTC 배포에서 미국 12-29 종가 반영 — dev/prod idx·holdings_lv updated 12-29 21:29/21:30 UTC, QQQ 674.72(LV 642)·SPY 736.27(492)·GLD 324.24(989)·KOSPI200 81,115(963) 12-29, BTC 48,965.03(818) 12-28. holdings_lv 13종 12-29(BTC 12-28·ANT null 예외). ⑥ Earn 실시간 06:10: USDT 4.55·USDC 4.94·USDE 4.75·XUSD 2.73·TUSD 2.29·USD1 0.81·FDUSD 0.44·BFUSD 1.46·U 3.80·RWUSD 3.70 → dev 21:30:25Z·prod 21:32:47Z 반영. 예적금 저장값 유지(케이뱅크 12개월 3.81% 등 12-29 확인값, 당일 재확인 생략). ⑦ 호텔·여행: Accor deals-corner ko 페이지 텍스트 전일과 동일(220줄 차이 0) → 신규 0, hotels 30건. pay-events-pay는 00:58 dev 빌드에서 PAYCO 2건 일시 누락(5건) → 로컬 재실행 7건 확인 후 21:29 배포에서 dev·prod 7건 회복. fx 12-29(USD 1,331.27·JPY100 817.77·EUR 1,419.40·CNY 199.51) 3곳 동일. pay-events 103·vendor 50. ⑧ 미러: #107 머지 06:27:24 → 06:36 배포 진행 중(개발·운영 선반영 확인).",
           "tests": "inbox.py validate 신규 5파일 통과 · tools/data unittest 136건 OK · picking_audit 0건 유지 항목 전부 0(A1 6·A3 54·A5 25·A6 50·A7 230·A12 24·B1 126·B2 751) · test_youtube_live 통과 · binance_earn --check 성공 · fetch_issuance_events --dry-run(naver·ppomppu 실패→직전 유지) · node 없음(savings/test만 번들 node로 4/4 통과; paymorevent 빌드·calc 등 테스트 미실행) · 유료 모델 0회",
-          "live": "https://uio412-source.github.io/my-website/ · https://uio412-source.github.io/mr-sites/ · https://mr-series.pages.dev/ — PR #1143(06:28:59 자동 머지)·#1144(06:26:30)·미러 #107(06:27:24). dev 21:29~21:30 UTC·prod 21:30~21:32 UTC 3곳 대조(미러 배포는 06:36 기준 진행 중)"
+          "live": "https://uio412-source.github.io/my-website/ · https://uio412-source.github.io/mr-sites/ · https://mr-series.pages.dev/ — PR #1143(06:28:59 자동 머지)·#1144(06:26:30)·미러 #107(06:27:24)·기록 #1145(06:36:05). 06:45 KST 최종: dev idx/hlv 21:36·yt 21:37·earn 21:37:16Z / mir idx 21:27·yt 21:31·earn 21:31:54Z / prod idx 21:36·yt 21:42·earn 21:42:53Z — 5종 12-29·신규 이벤트 상세 5건 dev·mir·prod 모두 200. prod pay-events-pay만 5건(PAYCO 2건 일시 누락)."
         }
       ],
-      "openIssues": 27
+      "openIssues": 28
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -2771,7 +2771,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 647.1,
+      "ageHours": 647.3,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2938,6 +2938,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1145,
+      "title": "chore(agent): 12-30 전 영역 최신화 기록 — 카드 6건·유튜브 2편·미국 12-29 종가·잠금 해제",
+      "agent": "Pickle",
+      "branch": "ai/pickle/record-2026-12-30-final",
+      "state": "MERGED",
+      "mergedAt": "2026-12-29T21:36:05Z",
+      "mergedAtKST": "2026-12-30 06:36",
+      "createdAt": "2026-12-29T21:35:37Z",
+      "createdAtKST": "2026-12-30 06:35",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1145"
+    },
     {
       "number": 1143,
       "title": "data(card-events): 12-30 카드 이벤트 6건 (BC·NH·KB·하나·삼성) — Pickle",
@@ -3469,20 +3483,6 @@
       "area": "1파일 · data/ 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/1106"
-    },
-    {
-      "number": 1105,
-      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/yt-summary-20261223-0950",
-      "state": "MERGED",
-      "mergedAt": "2026-12-23T00:50:59Z",
-      "mergedAtKST": "2026-12-23 09:50",
-      "createdAt": "2026-12-23T00:50:56Z",
-      "createdAtKST": "2026-12-23 09:50",
-      "area": "1파일 · data/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/1105"
     }
   ],
   "queue": {
@@ -4434,6 +4434,15 @@
       "status": "open",
       "reason": "케이뱅크·토스뱅크·카카오뱅크 금리표 당일 재확인 생략(서버 HTML에 금리 없음·브라우저 미실시). 저장값은 12-29 확인값 유지(케이뱅크 내맘대로 12개월 3.81% 등)",
       "retry": "브라우저로 kbanknow.com·tossbank.com·kakaobank 상품 페이지 재확인",
+      "ref": ""
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "travel:prod-pay-events-pay-1230",
+      "status": "open",
+      "reason": "운영 Cloudflare 21:42 UTC 빌드에서 PAYCO 2건(payco-GczmdbI·payco-1WnCp3J) 일시 누락 5건 — 직전 21:32 빌드 7건, dev·mir 7건, 로컬 재실행 7건(PAYCO 원본 695건 응답)",
+      "retry": "다음 Cloudflare 빌드 후 https://mr-series.pages.dev/travel/pay-events-pay.json count 7 확인(네이버 5·토스 1·PAYCO 2)",
       "ref": ""
     },
     {
