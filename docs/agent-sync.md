@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2026-12-30 06:35 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2026-12-30 06:46 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2026-12-30 06:35 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1145](https://github.com/uio412-source/my-website/pull/1145) | Pickle | chore(agent): 12-30 전 영역 최신화 기록 — 카드 6건·유튜브 2편·미국 12-29 종가·… | 2026-12-30 06:36 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1143](https://github.com/uio412-source/my-website/pull/1143) | Pickle | data(card-events): 12-30 카드 이벤트 6건 (BC·NH·KB·하나·삼성) — Pickle | 2026-12-30 06:28 | 5파일 · data/inbox/card-events 5 | 머지 |
 | [#1144](https://github.com/uio412-source/my-website/pull/1144) | Pickle | data(insights): 유튜브 새 영상 요약 동기화 — 이지은 W_XzA2fKoBY·위폴 HGO9KV… | 2026-12-30 06:26 | 1파일 · data/ 1 | 머지 |
 | [#1142](https://github.com/uio412-source/my-website/pull/1142) | Pickle | chore(agent): 12-30 전 영역 최신화 작업 잠금 (Pickle) | 2026-12-30 06:18 | 3파일 · data/ 2 · docs/ 1 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2026-12-30 06:35 KST · `python tools/data/agent_sync.py` · 기�
 | [#1122](https://github.com/uio412-source/my-website/pull/1122) | Pickle | chore(agent): 12-26 전 영역 최신화 기록 — 항공사 3건·카드 신규 0·피킹률 0건 유지·… | 2026-12-26 06:34 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1120](https://github.com/uio412-source/my-website/pull/1120) | Pickle | data(2026-12-26): 제주항공 2건·에어서울 1건 (토요일 항공사 수집) | 2026-12-26 06:25 | 2파일 · data/inbox/travel-events 2 | 머지 |
 | [#1121](https://github.com/uio412-source/my-website/pull/1121) | ChatGPT | data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-26 06:20 | 1파일 · data/ 1 | 머지 |
-| [#1119](https://github.com/uio412-source/my-website/pull/1119) | Pickle | chore(agent): 12-26 전 영역 최신화 작업 잠금 (Pickle) | 2026-12-26 06:16 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -111,7 +111,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | ChatGPT | `data/agent-notes/chatgpt.json` | #1124 data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-26 16:20 | 0건 |
 | ChatGPT Dot | **없음 — 만들어 주세요** | #1130 Stocks: enable watchlist charts f… | 2026-12-27 15:52 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 40건 |
-| Pickle | `data/agent-notes/pickle.json` | #1143 data(card-events): 12-30 카드 이벤트 6… | 2026-12-30 06:28 | 27건 |
+| Pickle | `data/agent-notes/pickle.json` | #1145 chore(agent): 12-30 전 영역 최신화 기록 —… | 2026-12-30 06:36 | 28건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 | Wepoll-insight | **없음 — 만들어 주세요** | - | - | 0건 |
 | 기타 | **없음 — 만들어 주세요** | - | - | 0건 |
@@ -120,7 +120,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 110건
+### 다시 볼 것 (open) — 111건
 
 - **2026-12-12 · Claude · **
   - 사유: 변환기가 새 정리본을 옮기지 못함(무실적 기본과 조건부 혜택 구분·혼합 실적 기간·구간별 통합 한도 근거 부족·옮길 줄 없음) — 예전 계획 유지, 정리본 원문 재검수 필요
@@ -450,6 +450,9 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 - **- · Pickle · savings:domestic-1230**
   - 사유: 케이뱅크·토스뱅크·카카오뱅크 금리표 당일 재확인 생략(서버 HTML에 금리 없음·브라우저 미실시). 저장값은 12-29 확인값 유지(케이뱅크 내맘대로 12개월 3.81% 등)
   - 재시도: 브라우저로 kbanknow.com·tossbank.com·kakaobank 상품 페이지 재확인
+- **- · Pickle · travel:prod-pay-events-pay-1230**
+  - 사유: 운영 Cloudflare 21:42 UTC 빌드에서 PAYCO 2건(payco-GczmdbI·payco-1WnCp3J) 일시 누락 5건 — 직전 21:32 빌드 7건, dev·mir 7건, 로컬 재실행 7건(PAYCO 원본 695건 응답)
+  - 재시도: 다음 Cloudflare 빌드 후 https://mr-series.pages.dev/travel/pay-events-pay.json count 7 확인(네이버 5·토스 1·PAYCO 2)
 - **- · Pickle · youtube:captions**
   - 사유: 12-18 자막 요청 ReadTimeout·watch 페이지 LOGIN_REQUIRED — 캡션 기반 자동 요약 6편(오선 eSBa7CLx9Z4·atlWZJD0IHM, 올랜도 FUqfvFPR1cc·UijBPkEptDI·TUKdwFfjaGI, 위폴 47jqTJNO2Ew·E7CmQwehC8Y·yPdy5w1z5hU, 수페TV cSfDvFbQLwg)의 reviewed 승격 불가
   - 재시도: Mac 로컬 요약 동기화 또는 자막 허용 러너에서 재시도
