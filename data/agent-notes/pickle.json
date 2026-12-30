@@ -1,9 +1,16 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-31T06:50:00+09:00",
+ "updatedAt": "2026-12-31T06:55:00+09:00",
  "lock": null,
  "runs": [
+  {
+   "at": "2026-12-31T06:55:00+09:00",
+   "kind": "final-3site-check",
+   "pr": 1154,
+   "summary": "12-31 최종 3곳 대조(06:51 KST): dev(idx/hlv/yt 21:45 UTC·earn 21:45:57Z·pe 109·pe-pay 6 06:45:48) / mir(21:33·earn 21:33:45Z·pe 109·pe-pay 6 06:33:36) / prod(21:47~21:49 UTC·earn 21:49:12Z·pe 109·pe-pay 6 06:49:04) — 5종 12-30 QQQ 661·SPY 524·GLD 992·KOSPI200 967 + BTC 12-29 LV 832, holdings_lv 13종 12-30(005930 972·000660 958), fx 12-30(USD 1,333.40·JPY100 820.41·EUR 1,413.00·CNY 200.15), earn 10종 동일값(USDT 4.56·USDC 5.19~5.20·USDE 4.75·XUSD 2.82·TUSD 2.29·USD1 0.77·FDUSD 0.44·BFUSD 1.46·U 3.80·RWUSD 3.70), 6채널 최신 4편(오선 3gjxlYeTT_U·올랜도 vkLARgOrbCM·이지은 vtaJmA6u1VQ·위폴 -2ivhpb2ULU·수페TV p8DpyEWuKYg·디벨롭몽 rTQXDKi1lFk), hotels 30(updated 12-19), pe 109, vendor 50. prod 재빌드(cf-public a2dba18 → 21:40~21:43)에서 pe 109·hlv 12-30 회복, 그 빌드의 pe-pay 5건(PAYCO 누락)은 다음 재빌드(e167db9, 21:47~21:49)에서 6건 회복.",
+   "tests": "3곳 index·holdings_lv·earn·fx·pay-events·pay-events-pay·hotels·yt 대조 — 내용 일치(USDC 5.19 vs 5.20 실시간 차이만)"
+  },
   {
    "at": "2026-12-31T06:50:00+09:00",
    "kind": "all-areas",
@@ -1697,13 +1704,15 @@
    "target": "travel:prod-pay-events-pay-1231",
    "reason": "12-31 06:27 KST 운영 Cloudflare 빌드에서 PAYCO 1건(휴그랩 9% 할인) 누락으로 5건(dev·mir 6건) — PAYCO 조회 일시 0건 패턴",
    "retry": "다음 Cloudflare 재빌드(dev 배포 후 cf-public 갱신)에서 6건 회복 확인; 계속 5건이면 deploy.yml workflow_dispatch",
-   "status": "open"
+   "status": "resolved",
+   "ref": "06:49:04 KST 운영 Cloudflare 빌드(e167db9)에서 pe-pay 6건 회복(네이버 4·토스 1·PAYCO 1) — dev·mir·prod 6건"
   },
   {
    "target": "stocks:prod-hlv-kr-1231",
    "reason": "12-31 06:21 UTC 운영 Cloudflare 빌드 holdings_lv 005930·000660이 12-29 스테일(expectedDate 12-30), dev·mir는 12-30 정상",
    "retry": "다음 Cloudflare 재빌드에서 12-30 정상화 확인",
-   "status": "open"
+   "status": "resolved",
+   "ref": "06:40 UTC 운영 Cloudflare 빌드에서 holdings_lv 005930·000660 12-30 정상화 — dev·mir·prod 13종 12-30"
   },
   {
    "target": "cards:hyundai-list-1231",

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T06:44:05+09:00",
+  "generatedAt": "2026-12-31T06:51:31+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -1014,15 +1014,22 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-31T06:50:00+09:00",
+      "updatedAt": "2026-12-31T06:55:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1152,
-        "title": "data(card-events): 12-31 우리카드 삼성월렛 해외결제 갤럭시 경품 이벤트 1건 — Pickle",
-        "mergedAt": "2026-12-30T21:30:41Z",
-        "mergedAtKST": "2026-12-31 06:30"
+        "number": 1154,
+        "title": "chore(agent): 12-31 전 영역 최신화 기록 — 카드 이벤트 11건·유튜브 13편·3곳 대조",
+        "mergedAt": "2026-12-30T21:44:54Z",
+        "mergedAtKST": "2026-12-31 06:44"
       },
       "runs": [
+        {
+          "at": "2026-12-31T06:55:00+09:00",
+          "kind": "final-3site-check",
+          "pr": 1154,
+          "summary": "12-31 최종 3곳 대조(06:51 KST): dev(idx/hlv/yt 21:45 UTC·earn 21:45:57Z·pe 109·pe-pay 6 06:45:48) / mir(21:33·earn 21:33:45Z·pe 109·pe-pay 6 06:33:36) / prod(21:47~21:49 UTC·earn 21:49:12Z·pe 109·pe-pay 6 06:49:04) — 5종 12-30 QQQ 661·SPY 524·GLD 992·KOSPI200 967 + BTC 12-29 LV 832, holdings_lv 13종 12-30(005930 972·000660 958), fx 12-30(USD 1,333.40·JPY100 820.41·EUR 1,413.00·CNY 200.15), earn 10종 동일값(USDT 4.56·USDC 5.19~5.20·USDE 4.75·XUSD 2.82·TUSD 2.29·USD1 0.77·FDUSD 0.44·BFUSD 1.46·U 3.80·RWUSD 3.70), 6채널 최신 4편(오선 3gjxlYeTT_U·올랜도 vkLARgOrbCM·이지은 vtaJmA6u1VQ·위폴 -2ivhpb2ULU·수페TV p8DpyEWuKYg·디벨롭몽 rTQXDKi1lFk), hotels 30(updated 12-19), pe 109, vendor 50. prod 재빌드(cf-public a2dba18 → 21:40~21:43)에서 pe 109·hlv 12-30 회복, 그 빌드의 pe-pay 5건(PAYCO 누락)은 다음 재빌드(e167db9, 21:47~21:49)에서 6건 회복.",
+          "tests": "3곳 index·holdings_lv·earn·fx·pay-events·pay-events-pay·hotels·yt 대조 — 내용 일치(USDC 5.19 vs 5.20 실시간 차이만)"
+        },
         {
           "at": "2026-12-31T06:50:00+09:00",
           "kind": "all-areas",
@@ -2441,7 +2448,7 @@
           "live": "https://uio412-source.github.io/my-website/ · https://uio412-source.github.io/mr-sites/ · https://mr-series.pages.dev/ — PR #1143(06:28:59 자동 머지)·#1144(06:26:30)·미러 #107(06:27:24)·기록 #1145(06:36:05). 06:45 KST 최종: dev idx/hlv 21:36·yt 21:37·earn 21:37:16Z / mir idx 21:27·yt 21:31·earn 21:31:54Z / prod idx 21:36·yt 21:42·earn 21:42:53Z — 5종 12-29·신규 이벤트 상세 5건 dev·mir·prod 모두 200. prod pay-events-pay만 5건(PAYCO 2건 일시 누락)."
         }
       ],
-      "openIssues": 29
+      "openIssues": 27
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -2779,7 +2786,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 671.2,
+      "ageHours": 671.4,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2946,6 +2953,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1154,
+      "title": "chore(agent): 12-31 전 영역 최신화 기록 — 카드 이벤트 11건·유튜브 13편·3곳 대조",
+      "agent": "Pickle",
+      "branch": "ai/pickle/record-2026-12-31-final",
+      "state": "MERGED",
+      "mergedAt": "2026-12-30T21:44:54Z",
+      "mergedAtKST": "2026-12-31 06:44",
+      "createdAt": "2026-12-30T21:44:16Z",
+      "createdAtKST": "2026-12-31 06:44",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1154"
+    },
     {
       "number": 1152,
       "title": "data(card-events): 12-31 우리카드 삼성월렛 해외결제 갤럭시 경품 이벤트 1건 — Pickle",
@@ -3477,20 +3498,6 @@
       "area": "5파일 · data/inbox/card-events 5",
       "files": 5,
       "url": "https://github.com/uio412-source/my-website/pull/1115"
-    },
-    {
-      "number": 1114,
-      "title": "chore(agent): 12-25 전 영역 최신화 작업 잠금 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/pickle/lock-1225",
-      "state": "MERGED",
-      "mergedAt": "2026-12-24T21:19:28Z",
-      "mergedAtKST": "2026-12-25 06:19",
-      "createdAt": "2026-12-24T21:01:39Z",
-      "createdAtKST": "2026-12-25 06:01",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/1114"
     }
   ],
   "queue": {
@@ -4456,24 +4463,6 @@
     {
       "date": "",
       "agent": "Pickle",
-      "target": "stocks:prod-hlv-kr-1231",
-      "status": "open",
-      "reason": "12-31 06:21 UTC 운영 Cloudflare 빌드 holdings_lv 005930·000660이 12-29 스테일(expectedDate 12-30), dev·mir는 12-30 정상",
-      "retry": "다음 Cloudflare 재빌드에서 12-30 정상화 확인",
-      "ref": ""
-    },
-    {
-      "date": "",
-      "agent": "Pickle",
-      "target": "travel:prod-pay-events-pay-1231",
-      "status": "open",
-      "reason": "12-31 06:27 KST 운영 Cloudflare 빌드에서 PAYCO 1건(휴그랩 9% 할인) 누락으로 5건(dev·mir 6건) — PAYCO 조회 일시 0건 패턴",
-      "retry": "다음 Cloudflare 재빌드(dev 배포 후 cf-public 갱신)에서 6건 회복 확인; 계속 5건이면 deploy.yml workflow_dispatch",
-      "ref": ""
-    },
-    {
-      "date": "",
-      "agent": "Pickle",
       "target": "youtube:captions",
       "status": "open",
       "reason": "12-18 자막 요청 ReadTimeout·watch 페이지 LOGIN_REQUIRED — 캡션 기반 자동 요약 6편(오선 eSBa7CLx9Z4·atlWZJD0IHM, 올랜도 FUqfvFPR1cc·UijBPkEptDI·TUKdwFfjaGI, 위폴 47jqTJNO2Ew·E7CmQwehC8Y·yPdy5w1z5hU, 수페TV cSfDvFbQLwg)의 reviewed 승격 불가",
@@ -4771,11 +4760,29 @@
     {
       "date": "",
       "agent": "Pickle",
+      "target": "stocks:prod-hlv-kr-1231",
+      "status": "resolved",
+      "reason": "12-31 06:21 UTC 운영 Cloudflare 빌드 holdings_lv 005930·000660이 12-29 스테일(expectedDate 12-30), dev·mir는 12-30 정상",
+      "retry": "다음 Cloudflare 재빌드에서 12-30 정상화 확인",
+      "ref": "06:40 UTC 운영 Cloudflare 빌드에서 holdings_lv 005930·000660 12-30 정상화 — dev·mir·prod 13종 12-30"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
       "target": "travel:prod-pay-events-pay-1230",
       "status": "resolved",
       "reason": "운영 Cloudflare 21:42 UTC 빌드에서 PAYCO 2건(payco-GczmdbI·payco-1WnCp3J) 일시 누락 5건 — 직전 21:32 빌드 7건, dev·mir 7건, 로컬 재실행 7건(PAYCO 원본 695건 응답) → 다음 Cloudflare 빌드에서 7건 회복",
       "retry": "—",
       "ref": "PR #1146 머지(06:46:43) 뒤 Cloudflare 빌드 21:47:53Z — prod pay-events-pay 7건 회복 확인(06:54 KST)"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "travel:prod-pay-events-pay-1231",
+      "status": "resolved",
+      "reason": "12-31 06:27 KST 운영 Cloudflare 빌드에서 PAYCO 1건(휴그랩 9% 할인) 누락으로 5건(dev·mir 6건) — PAYCO 조회 일시 0건 패턴",
+      "retry": "다음 Cloudflare 재빌드(dev 배포 후 cf-public 갱신)에서 6건 회복 확인; 계속 5건이면 deploy.yml workflow_dispatch",
+      "ref": "06:49:04 KST 운영 Cloudflare 빌드(e167db9)에서 pe-pay 6건 회복(네이버 4·토스 1·PAYCO 1) — dev·mir·prod 6건"
     },
     {
       "date": "",
