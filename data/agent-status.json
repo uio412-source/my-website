@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T06:51:31+09:00",
+  "generatedAt": "2027-01-01T02:46:39+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -1014,15 +1014,22 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2026-12-31T06:55:00+09:00",
+      "updatedAt": "2027-01-01T03:20:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1154,
-        "title": "chore(agent): 12-31 전 영역 최신화 기록 — 카드 이벤트 11건·유튜브 13편·3곳 대조",
-        "mergedAt": "2026-12-30T21:44:54Z",
-        "mergedAtKST": "2026-12-31 06:44"
+        "number": 1155,
+        "title": "chore(agent): 12-31 최종 3곳 대조 — 운영 pe 109·pe-pay 6·hlv 12-30 회복 확인, skipped resolved",
+        "mergedAt": "2026-12-30T21:52:23Z",
+        "mergedAtKST": "2026-12-31 06:52"
       },
       "runs": [
+        {
+          "at": "2027-01-01T03:20:00+09:00",
+          "kind": "card-terms",
+          "pr": null,
+          "summary": "2027-01-01 20일차 야간 카드 검수(02:40~03:20 KST, 브랜치 ai/chatgpt/data-2027-01-01-pickle). 19일차(12-23) 이후 20~22일차 실행이 없어 20일차로 이어 진행. B1 126장을 변환기 건너뜀 사유별로 다시 분류하고, 정리본만으로 요율 모델을 만들 수 있는 7장을 terms-plans.json.gz patches에 추가(1,215→1,222, 기존 패치 변경 0): woori-225501 로얄블루1000 2.67%(항공 마일리지 1,500원당 2마일·무실적) · lotte-P13387-A13387 LOCA PLATINUM 마일리지형 1.33%(150만 미만 1,500원당 1마일/이상 1,000원당 1마일 구간) · kj-CDR20250922004 대한항공SKYPASS 플래티넘 2.67%(해외 2마일·월 5천 마일 합산, 국내 1.33%) · kb-04285 스카이패스 티타늄 4.00%(해외·면세점 2마일, 국내 2.0%, 월 5천 마일) · hana-16884 Mile1 하나카드 2.75%(6대 LCC 1,500원당 45 UniMile, 여행 월 통합 10만 UniMile, UniMile 1원) · lotte-P14357-A14357 카버스엔로카 0.50%(국내외 1%·전월 30만, 둘째 달 기준) · nh-90010009 NH농협 올바른LIFE(할인형) 1.74%(30/80/150만 자동 계획 3개 — data/inbox/card-terms/2027-01-01-nh-pickle.json에서 놀이공원·워터파크 줄의 횟수 묶음 shared 제거). 무실적 카드는 spendingPlans가 아니라 rewardRates로 계산한다는 점, rewardRates note의 「연 2회」가 ANNUAL_ONLY로 오인된다는 점, 현장할인형 주유 4장(shinhan-202504010001·202504010002·202307110001·woori-104146)은 제외 규칙상 넣지 않는다는 점을 확인. shinhan-201507300001 The CLASSIC+는 원문 전월 30만원 확인했으나 paymentEligibility(관리비·국세 spend unknown) 때문에 minimumSpend 0→30만 시 C2가 새로 생겨 보류. picking_audit: 카드 1,582 · 요율 모델 485→490 · 피킹률 1,445→1,452 · B1 126→119 · A1 6·A3 54·A5 25·A6 50·A12 24 유지 · A2·A4·A8~A11·A13~A18·C1·C2 0 유지 · A7 230→233(새 계산 카드의 제외 줄) · 유료 모델 0회.",
+          "tests": "inbox.py validate 새 파일 오류 0(기존 12-12 Claude card-events listCheck 24건만) · unittest test_picking_audit 39건 OK · terms_to_rules 변경 없음 · terms_to_plans --dry-run 866장(전체 재생성 미커밋, 7장 선별 패치) · picking_audit 카드 1,582·피킹률 1,452·B1 119·A3 54·C2 0 · queue.py 카드 1,466(남은 10) 재생성 · 유료 모델 0회"
+        },
         {
           "at": "2026-12-31T06:55:00+09:00",
           "kind": "final-3site-check",
@@ -2786,11 +2793,21 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 671.4,
+      "ageHours": 691.3,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
+    {
+      "number": 1156,
+      "title": "chore(agent): 01-01 야간 카드 검수 작업 잠금 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2027-01-01-pickle",
+      "createdAtKST": "2027-01-01 02:42",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/1156",
+      "draft": false
+    },
     {
       "number": 1125,
       "title": "Mr. Stocks 관심종목에 미국 지수·SCHD 구성종목 571개 추가",
@@ -2953,6 +2970,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1155,
+      "title": "chore(agent): 12-31 최종 3곳 대조 — 운영 pe 109·pe-pay 6·hlv 12-30 회복 확인, skipped resolved",
+      "agent": "Pickle",
+      "branch": "ai/pickle/record-2026-12-31-close",
+      "state": "MERGED",
+      "mergedAt": "2026-12-30T21:52:23Z",
+      "mergedAtKST": "2026-12-31 06:52",
+      "createdAt": "2026-12-30T21:51:39Z",
+      "createdAtKST": "2026-12-31 06:51",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1155"
+    },
     {
       "number": 1154,
       "title": "chore(agent): 12-31 전 영역 최신화 기록 — 카드 이벤트 11건·유튜브 13편·3곳 대조",
@@ -3470,38 +3501,10 @@
       "area": "3파일 · data/ 2 · docs/ 1",
       "files": 3,
       "url": "https://github.com/uio412-source/my-website/pull/1117"
-    },
-    {
-      "number": 1116,
-      "title": "chore(agent): 12-25 전 영역 최신화 기록 — 카드 이벤트 6건(하나·NH 2·KB·BC·현대)·피킹률 0건 유지·미러 #97·3곳 대조",
-      "agent": "Pickle",
-      "branch": "ai/pickle/record-2026-12-25-all",
-      "state": "MERGED",
-      "mergedAt": "2026-12-24T21:43:08Z",
-      "mergedAtKST": "2026-12-25 06:43",
-      "createdAt": "2026-12-24T21:42:28Z",
-      "createdAtKST": "2026-12-25 06:42",
-      "area": "4파일 · data/ 3 · docs/ 1",
-      "files": 4,
-      "url": "https://github.com/uio412-source/my-website/pull/1116"
-    },
-    {
-      "number": 1115,
-      "title": "data: 수집 2026-12-25 (하나 VVIP 바우처·NH 2건·KB 고양하프마라톤·BC 무주덕유산리조트·현대 호텔 다이닝)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2026-12-25-pickle",
-      "state": "MERGED",
-      "mergedAt": "2026-12-24T21:25:27Z",
-      "mergedAtKST": "2026-12-25 06:25",
-      "createdAt": "2026-12-24T21:15:00Z",
-      "createdAtKST": "2026-12-25 06:15",
-      "area": "5파일 · data/inbox/card-events 5",
-      "files": 5,
-      "url": "https://github.com/uio412-source/my-website/pull/1115"
     }
   ],
   "queue": {
-    "built": "2026-12-23",
+    "built": "2027-01-01",
     "nextStart": {
       "cards": "hana-16798",
       "brandPrograms": "shinhan-mastercard-titanium"
@@ -3524,11 +3527,11 @@
       }
     },
     "lastCollected": {
-      "card-terms": "2026-12-22",
+      "card-terms": "2027-01-01",
       "brand-services": "2026-12-02",
-      "card-events": "2026-12-22",
+      "card-events": "2026-12-31",
       "hotel-events": "2026-12-19",
-      "travel-events": "2026-12-19",
+      "travel-events": "2026-12-26",
       "card-products": "2026-12-19"
     }
   },
