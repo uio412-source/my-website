@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T06:53:36+09:00",
+  "generatedAt": "2027-01-01T07:02:33+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -1014,15 +1014,22 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2027-01-01T06:54:00+09:00",
+      "updatedAt": "2027-01-01T07:02:00+09:00",
       "lock": null,
       "lastMergedPR": {
-        "number": 1158,
-        "title": "data(2027-01-01): 카드·페이 이벤트 수집 — BC 29·롯데 26·KB 20·카카오페이 15·하나 9·삼성 4·우리 3 (Pickle)",
-        "mergedAt": "2026-12-31T21:45:29Z",
-        "mergedAtKST": "2027-01-01 06:45"
+        "number": 1161,
+        "title": "chore(agent): 2027-01-01 전 영역 최신화 기록·잠금 해제 (Pickle)",
+        "mergedAt": "2026-12-31T21:54:09Z",
+        "mergedAtKST": "2027-01-01 06:54"
       },
       "runs": [
+        {
+          "at": "2027-01-01T07:02:00+09:00",
+          "kind": "final-3site-check",
+          "pr": 1161,
+          "summary": "01-01 최종 3곳 대조(07:02 KST): dev(idx/hlv/yt 21:59 UTC·earn 21:59:39Z·pe 59·pp 6 06:59:29·hotels 30 12-19) / mir(21:53 UTC·earn 21:54:00Z·pe 59·pp 6 06:53:53) / prod(21:47 UTC·earn 21:50:03Z·pe 59·pp 6 06:49:52) — index 5종 12-31 QQQ 693(662.52)·SPY 579(723.41)·GLD 989(326.88) + KOSPI200 967·BTC 810(12-30), holdings_lv 13종(005930 972·000660 958 12-30, NVDA 883 12-31), fx 12-31(USD 1,328.35·JPY100 816.95·EUR 1,406.06·CNY 199.26), earn 10종 동일값(USDT 4.49·USDC 4.88·USDE 4.75·XUSD 2.75·TUSD 2.29·USD1 0.74~0.75·FDUSD 0.40·BFUSD 1.46·U 3.80·RWUSD 3.70), yt 6채널 최신 4편(이지은 z39Ks4R4uFE 포함) 3곳 동일, 신규 이벤트 상세 16건 샘플 3곳 200. 미러 pp 5(06:40 빌드) → 06:52 workflow_dispatch 재빌드(21:53 UTC)에서 6건 회복. dev pp 5(06:55 빌드, PAYCO 일시 누락) → 06:58 workflow_dispatch 재빌드(21:59 UTC)에서 6건 회복. prod는 21:57 cf-public 푸시 후 Cloudflare 재빌드 예정(변경 데이터 없음).",
+          "tests": "3곳 index·hlv·earn·fx·pe·pp·hotels·yt 대조 일치(USD1 0.74 vs 0.75·earn checkedAt 차이만 실시간 차) · 신규 이벤트 상세 16건 3곳 200 · pp 3곳 6건 회복"
+        },
         {
           "at": "2027-01-01T06:52:00+09:00",
           "kind": "all-areas",
@@ -2463,7 +2470,7 @@
           "live": "https://uio412-source.github.io/my-website/ · https://uio412-source.github.io/mr-sites/ · https://mr-series.pages.dev/ — PR #1143(06:28:59 자동 머지)·#1144(06:26:30)·미러 #107(06:27:24)·기록 #1145(06:36:05). 06:45 KST 최종: dev idx/hlv 21:36·yt 21:37·earn 21:37:16Z / mir idx 21:27·yt 21:31·earn 21:31:54Z / prod idx 21:36·yt 21:42·earn 21:42:53Z — 5종 12-29·신규 이벤트 상세 5건 dev·mir·prod 모두 200. prod pay-events-pay만 5건(PAYCO 2건 일시 누락)."
         }
       ],
-      "openIssues": 37
+      "openIssues": 36
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
@@ -2801,7 +2808,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 695.4,
+      "ageHours": 695.5,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2968,6 +2975,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1161,
+      "title": "chore(agent): 2027-01-01 전 영역 최신화 기록·잠금 해제 (Pickle)",
+      "agent": "Pickle",
+      "branch": "ai/pickle/record-0101-final",
+      "state": "MERGED",
+      "mergedAt": "2026-12-31T21:54:09Z",
+      "mergedAtKST": "2027-01-01 06:54",
+      "createdAt": "2026-12-31T21:53:48Z",
+      "createdAtKST": "2027-01-01 06:53",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1161"
+    },
     {
       "number": 1158,
       "title": "data(2027-01-01): 카드·페이 이벤트 수집 — BC 29·롯데 26·KB 20·카카오페이 15·하나 9·삼성 4·우리 3 (Pickle)",
@@ -3499,20 +3520,6 @@
       "area": "3파일 · data/ 2 · docs/ 1",
       "files": 3,
       "url": "https://github.com/uio412-source/my-website/pull/1122"
-    },
-    {
-      "number": 1121,
-      "title": "data(insights): 유튜브 새 영상 4줄 요약 갱신",
-      "agent": "ChatGPT",
-      "branch": "ai/chatgpt/yt-summary-20261226-0620",
-      "state": "MERGED",
-      "mergedAt": "2026-12-25T21:20:59Z",
-      "mergedAtKST": "2026-12-26 06:20",
-      "createdAt": "2026-12-25T21:20:54Z",
-      "createdAtKST": "2026-12-26 06:20",
-      "area": "1파일 · data/ 1",
-      "files": 1,
-      "url": "https://github.com/uio412-source/my-website/pull/1121"
     }
   ],
   "queue": {
@@ -4550,15 +4557,6 @@
     {
       "date": "",
       "agent": "Pickle",
-      "target": "travel:mirror-pay-events-pay-0101",
-      "status": "open",
-      "reason": "06:40 미러 빌드 pay-events-pay 5건(dev·prod 6건) — PAYCO 1건 일시 누락",
-      "retry": "06:52 workflow_dispatch 재빌드 후 6건 회복 확인",
-      "ref": ""
-    },
-    {
-      "date": "",
-      "agent": "Pickle",
       "target": "youtube:captions",
       "status": "open",
       "reason": "12-18 자막 요청 ReadTimeout·watch 페이지 LOGIN_REQUIRED — 캡션 기반 자동 요약 6편(오선 eSBa7CLx9Z4·atlWZJD0IHM, 올랜도 FUqfvFPR1cc·UijBPkEptDI·TUKdwFfjaGI, 위폴 47jqTJNO2Ew·E7CmQwehC8Y·yPdy5w1z5hU, 수페TV cSfDvFbQLwg)의 reviewed 승격 불가",
@@ -4879,6 +4877,15 @@
       "reason": "12-31 06:21 UTC 운영 Cloudflare 빌드 holdings_lv 005930·000660이 12-29 스테일(expectedDate 12-30), dev·mir는 12-30 정상",
       "retry": "다음 Cloudflare 재빌드에서 12-30 정상화 확인",
       "ref": "06:40 UTC 운영 Cloudflare 빌드에서 holdings_lv 005930·000660 12-30 정상화 — dev·mir·prod 13종 12-30"
+    },
+    {
+      "date": "",
+      "agent": "Pickle",
+      "target": "travel:mirror-pay-events-pay-0101",
+      "status": "resolved",
+      "reason": "06:40 미러 빌드 pay-events-pay 5건(dev·prod 6건) — PAYCO 1건 일시 누락",
+      "retry": "06:52 workflow_dispatch 재빌드 후 6건 회복 확인",
+      "ref": "06:52 workflow_dispatch 재빌드(21:53 UTC 배포)에서 양쪽 6건 회복 — dev·mir·prod 6건(네이버 4·토스 1·PAYCO 1)"
     },
     {
       "date": "",

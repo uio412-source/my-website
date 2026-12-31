@@ -1,9 +1,16 @@
 {
   "agent": "Pickle",
   "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-  "updatedAt": "2027-01-01T06:54:00+09:00",
+  "updatedAt": "2027-01-01T07:02:00+09:00",
   "lock": null,
   "runs": [
+    {
+      "at": "2027-01-01T07:02:00+09:00",
+      "kind": "final-3site-check",
+      "pr": 1161,
+      "summary": "01-01 최종 3곳 대조(07:02 KST): dev(idx/hlv/yt 21:59 UTC·earn 21:59:39Z·pe 59·pp 6 06:59:29·hotels 30 12-19) / mir(21:53 UTC·earn 21:54:00Z·pe 59·pp 6 06:53:53) / prod(21:47 UTC·earn 21:50:03Z·pe 59·pp 6 06:49:52) — index 5종 12-31 QQQ 693(662.52)·SPY 579(723.41)·GLD 989(326.88) + KOSPI200 967·BTC 810(12-30), holdings_lv 13종(005930 972·000660 958 12-30, NVDA 883 12-31), fx 12-31(USD 1,328.35·JPY100 816.95·EUR 1,406.06·CNY 199.26), earn 10종 동일값(USDT 4.49·USDC 4.88·USDE 4.75·XUSD 2.75·TUSD 2.29·USD1 0.74~0.75·FDUSD 0.40·BFUSD 1.46·U 3.80·RWUSD 3.70), yt 6채널 최신 4편(이지은 z39Ks4R4uFE 포함) 3곳 동일, 신규 이벤트 상세 16건 샘플 3곳 200. 미러 pp 5(06:40 빌드) → 06:52 workflow_dispatch 재빌드(21:53 UTC)에서 6건 회복. dev pp 5(06:55 빌드, PAYCO 일시 누락) → 06:58 workflow_dispatch 재빌드(21:59 UTC)에서 6건 회복. prod는 21:57 cf-public 푸시 후 Cloudflare 재빌드 예정(변경 데이터 없음).",
+      "tests": "3곳 index·hlv·earn·fx·pe·pp·hotels·yt 대조 일치(USD1 0.74 vs 0.75·earn checkedAt 차이만 실시간 차) · 신규 이벤트 상세 16건 3곳 200 · pp 3곳 6건 회복"
+    },
     {
       "at": "2027-01-01T06:52:00+09:00",
       "kind": "all-areas",
@@ -1806,7 +1813,8 @@
       "target": "travel:mirror-pay-events-pay-0101",
       "reason": "06:40 미러 빌드 pay-events-pay 5건(dev·prod 6건) — PAYCO 1건 일시 누락",
       "retry": "06:52 workflow_dispatch 재빌드 후 6건 회복 확인",
-      "status": "open"
+      "status": "resolved",
+      "ref": "06:52 workflow_dispatch 재빌드(21:53 UTC 배포)에서 양쪽 6건 회복 — dev·mir·prod 6건(네이버 4·토스 1·PAYCO 1)"
     },
     {
       "target": "tests:picking-parity-0101",
