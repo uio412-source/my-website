@@ -1,0 +1,41 @@
+{
+ "type": "card-events",
+ "issuer": "하나카드",
+ "collectedAt": "2027-01-01",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card-hub.kakaopay.com/events/current/credit"
+ ],
+ "events": [
+  {
+   "id": "hana-202701-kakaopay-02fd54",
+   "kind": "cashback",
+   "title": "하나카드 최대 57만 이벤트",
+   "summary": "하나카드 최대 57만원 상당 이벤트",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [
+    "MOVING 카드 ALLDAY 모드",
+    "MOVING 카드 ONLINE 모드",
+    "MOVING 카드 PLAY 모드",
+    "MOVING 카드 LIFE 모드",
+    "MOVING 카드 GLOBAL 모드",
+    "구독킹 하나카드",
+    "트래블로그+(플러스) 신용카드",
+    "하나 스카이패스 아멕스 플래티늄 카드"
+   ],
+   "conditions": [
+    "하나카드 최대 57만원 상당 이벤트",
+    "카카오페이 카드연구소 이벤트 페이지에서 응모 필수(조건 충족 시 캐시백 지급)",
+    "대상 카드: MOVING 카드 ALLDAY 모드, MOVING 카드 ONLINE 모드, MOVING 카드 PLAY 모드, MOVING 카드 LIFE 모드, MOVING 카드",
+    "… GLOBAL 모드, 구독킹 하나카드, 트래블로그+(플러스) 신용카드, 하나 스카이패스 아멕스 플래티늄 카드"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b3228a67d2aa3667f02fd54?cardCorp=HANA",
+   "cashbackAmount": 570000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  }
+ ]
+}

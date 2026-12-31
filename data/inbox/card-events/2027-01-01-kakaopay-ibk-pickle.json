@@ -1,0 +1,35 @@
+{
+ "type": "card-events",
+ "issuer": "IBK기업은행",
+ "collectedAt": "2027-01-01",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card-hub.kakaopay.com/events/current/credit"
+ ],
+ "events": [
+  {
+   "id": "ibk-202701-kakaopay-281f9d",
+   "kind": "cashback",
+   "title": "IBK 최대 13만원 이벤트",
+   "summary": "최대 130,000원 이벤트",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [
+    "모두의 카드(신용)",
+    "IBK포인트3.8(신용)",
+    "IBK포인트",
+    "IBK KaPick"
+   ],
+   "conditions": [
+    "카카오페이 카드연구소 이벤트 페이지에서 응모 필수(조건 충족 시 캐시백 지급)",
+    "대상 카드: 모두의 카드(신용), IBK포인트3.8(신용), IBK포인트, IBK KaPick"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b34ab00289e4a362f281f9d?cardCorp=IBK",
+   "cashbackAmount": 130000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  }
+ ]
+}

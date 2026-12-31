@@ -1,0 +1,74 @@
+{
+ "type": "card-events",
+ "issuer": "삼성카드",
+ "collectedAt": "2027-01-01",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card-hub.kakaopay.com/events/current/credit"
+ ],
+ "events": [
+  {
+   "id": "samsung-202701-kakaopay-281fb9",
+   "kind": "cashback",
+   "title": "삼성카드 최대 10만원 1st카드 기존",
+   "summary": "최대 100,000원 이벤트",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [
+    "THE iD. 1st"
+   ],
+   "conditions": [
+    "카카오페이 카드연구소 이벤트 페이지에서 응모 필수(조건 충족 시 캐시백 지급)",
+    "대상 카드: THE iD. 1st"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b35bb8b289e4a362f281fb9?cardCorp=SAMSUNG",
+   "cashbackAmount": 100000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  },
+  {
+   "id": "samsung-202701-kakaopay-281f96",
+   "kind": "cashback",
+   "title": "삼성카드 최대 10만원 &마일리지",
+   "summary": "최대 100,000원 이벤트",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [
+    "삼성카드 &MILEAGE PLATINUM (스카이패스)"
+   ],
+   "conditions": [
+    "카카오페이 카드연구소 이벤트 페이지에서 응모 필수(조건 충족 시 캐시백 지급)",
+    "대상 카드: 삼성카드 &MILEAGE PLATINUM (스카이패스)"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b349963289e4a362f281f96?cardCorp=SAMSUNG",
+   "cashbackAmount": 100000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  },
+  {
+   "id": "samsung-202701-kakaopay-2819ee",
+   "kind": "cashback",
+   "title": "삼성카드 최대 29만원 SELECT ALL",
+   "summary": "최대 290,000원 이벤트",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [
+    "삼성 iD SELECT ALL"
+   ],
+   "conditions": [
+    "카카오페이 카드연구소 이벤트 페이지에서 응모 필수(조건 충족 시 캐시백 지급)",
+    "대상 카드: 삼성 iD SELECT ALL"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b346999289e4a362f2819ee?cardCorp=SAMSUNG",
+   "cashbackAmount": 290000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "type": "card-events",
+ "issuer": "우리카드",
+ "collectedAt": "2027-01-01",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/H1BNF202S00.do"
+ ],
+ "events": [
+  {
+   "id": "woori-202701-digital-subscription-30006606",
+   "kind": "cashback",
+   "title": "디지털 정기결제 캐시백 이벤트",
+   "summary": "쿠팡와우·넷플릭스·유튜브프리미엄·ChatGPT·Claude 등 정기결제 신규 승인 시 2~5천원",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "응모기간 2027.01.01~01.31(*응모 필수), 이용기간 2027.01.01~02.28",
+    "대상: 우리 개인 신용카드 고객(체크·법인·하이패스·선불/기프트 제외)",
+    "대상 업체별 정기결제 신규 승인 시: 디지털 멤버십 쿠팡와우 5천원·네이버플러스 3천원·배민클럽 2천원 / OTT 넷플릭스 5천원·유튜브프리미엄 5천원 / AI ChatGPT",
+    "… 5천원·Claude 5천원, 최대 3만원",
+    "신규 기준: 응모 이전월까지 6개월간(2026.07~12) 우리 신용카드 승인 이력 없는 경우, 업체별 최초 승인 1건만 인정",
+    "PC 홈페이지·모바일웹 결제만 적용(인앱결제 제외, 단 배민클럽은 배민페이카드·쿠팡와우는 앱 내 결제 시 적용), 캐시백 2027년 3월 중순 결제계좌 입금"
+   ],
+   "url": "https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/movePrgEvntDtl.do?evntSrno=30006606",
+   "cashbackAmount": 30000,
+   "cashbackIsMaximum": true,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "woori-202701-72man-30006600",
+   "kind": "cashback",
+   "title": "우리카드가 최대 72.2만원 드려요!",
+   "summary": "대상 카드로 12만원 이상 결제 시 12만원 청구할인 + 추가 이용 최대 4만원·해외 최대…",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [
+    "카드의정석2 PAY",
+    "카드의정석2 DAILY",
+    "카드의정석2 원더라이프",
+    "카드의정석2 ROUTINE",
+    "카드의정석2 SHOPPER",
+    "카드의정석2 7CORE",
+    "카드의정석2 MILE&POINT"
+   ],
+   "conditions": [
+    "응모기간 2027.01.01~01.31(응모 필수) / 대상: 직전 6개월(2026.07.01~12.31) 모든 우리카드 신용카드 결제 이력이 없고 2024년 1월부터 이용유도",
+    "… 이벤트 혜택 이력이 없는 고객, 온라인 채널 보유 고객",
+    "혜택1: 대상카드로 12만원 이상 결제 시 12만원 혜택(이용기간 2027.01.01~02.28, 우리WON페이 1건 이상 결제 필수, 2027.03.16 이후 결제대금 자동차감)",
+    "혜택2: 대상카드로 매월 5만원 이상 결제 시 매월 2만원, 최대 4만원 추가 혜택(2027.03.01~04.30)",
+    "혜택3: 해외 가맹점 30만원/1,000만원 이상 결제 시 3만원/50만원 혜택(2027.01.01~02.28)",
+    "혜택4: 생활 자동납부 최대 3.2만원·멤버십/OTT 자동납부 최대 3만원 캐시백(별도 응모 필요)"
+   ],
+   "url": "https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/movePrgEvntDtl.do?evntSrno=30006600",
+   "cashbackAmount": 722000,
+   "cashbackIsMaximum": true,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "woori-202701-volleyball-spike-30006394",
+   "kind": "card",
+   "title": "카드의정석2 SPIKE, 배구팬을 위한 특별한 혜택",
+   "summary": "2026~2027 V-리그 프로배구 온라인 입장권 신용카드 50% 청구할인·체크 30% 캐시백",
+   "category": "기타",
+   "startsAt": "2026-10-15",
+   "endsAt": "2027-04-22",
+   "entryRequired": true,
+   "cards": [
+    "카드의정석2 SPIKE",
+    "카드의정석2 SPIKE CHECK"
+   ],
+   "conditions": [
+    "대상카드: 카드의정석2 SPIKE(전월 국내외 30만원 이상, 연회비 실물 22,000원/모바일 16,000원), 카드의정석2 SPIKE CHECK(전월 20만원 이상, 연회비",
+    "… 없음)",
+    "프로배구 온라인 입장권: 신용카드 50% 청구할인(일 1만원 한도), 체크카드 30% 캐시백(일 5천원 한도)",
+    "외식·편의점·교통·티켓예매: 신용 5% 청구할인·체크 3% 캐시백(외식·편의점 오프라인, 티켓예매 온라인 결제만)",
+    "SPIKE 특별석 초대: 우리WON 프로배구단 홈경기(18경기) 총 72명(경기당 4명, 카드별 2인석 1·3인석 1), 누적결제금액 20만원 이상 회원 추첨 응모",
+    "라운드 응모기간 예: 4라운드 2026.12.17~2027.01.19, 당첨 발표 2027.01.21"
+   ],
+   "url": "https://pc.wooricard.com/dcpc/yh1/bnf/bnf02/prgevnt/movePrgEvntDtl.do?evntSrno=30006394",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  }
+ ]
+}
