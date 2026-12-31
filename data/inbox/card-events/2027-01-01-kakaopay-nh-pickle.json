@@ -1,0 +1,58 @@
+{
+ "type": "card-events",
+ "issuer": "NH농협카드",
+ "collectedAt": "2027-01-01",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card-hub.kakaopay.com/events/current/credit"
+ ],
+ "events": [
+  {
+   "id": "nh-202701-kakaopay-02fd4c",
+   "kind": "cashback",
+   "title": "농협 최대 22만원 이벤트",
+   "summary": "최대 220,000원 이벤트",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [
+    "NH농협 올바른 FLEX 카드",
+    "zgm.play 카드",
+    "zgm.streaming 카드",
+    "zgm. 할인카드",
+    "NH농협 K-패스 카드",
+    "별다줄 카드"
+   ],
+   "conditions": [
+    "카카오페이 카드연구소 이벤트 페이지에서 응모 필수(조건 충족 시 캐시백 지급)",
+    "대상 카드: NH농협 올바른 FLEX 카드, zgm.play 카드, zgm.streaming 카드, zgm. 할인카드, NH농협 K-패스 카드, 별다줄 카드"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b3204b87d2aa3667f02fd4c?cardCorp=NH",
+   "cashbackAmount": 220000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  },
+  {
+   "id": "nh-202701-kakaopay-02fd0e",
+   "kind": "cashback",
+   "title": "농협 연회비캐시백 지금이지",
+   "summary": "최대 24,000원 이벤트",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-11",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [
+    "zgm Easy카드"
+   ],
+   "conditions": [
+    "카카오페이 카드연구소 이벤트 페이지에서 응모 필수(조건 충족 시 캐시백 지급)",
+    "대상 카드: zgm Easy카드"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b28e0447d2aa3667f02fd0e?cardCorp=NH",
+   "cashbackAmount": 24000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "type": "card-events",
+ "issuer": "신한카드",
+ "collectedAt": "2027-01-01",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card-hub.kakaopay.com/events/current/credit"
+ ],
+ "events": [
+  {
+   "id": "shinhan-202701-kakaopay-281c52",
+   "kind": "cashback",
+   "title": "신한카드 74만원 이벤트",
+   "summary": "최대 740,000원 이벤트",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [
+    "신한카드 KaPick",
+    "신한카드 Deep Oil",
+    "신한카드 Mr.Life",
+    "신한카드 Simple Plan+",
+    "신한카드 Discount Plan+",
+    "신한카드 Hi-Point Plan+"
+   ],
+   "conditions": [
+    "카카오페이 카드연구소 이벤트 페이지에서 응모 필수(조건 충족 시 캐시백 지급)",
+    "대상 카드: 신한카드 KaPick, 신한카드 Deep Oil, 신한카드 Mr.Life, 신한카드 Simple Plan+, 신한카드 Discount Plan+, 신한카드",
+    "… Hi-Point Plan+"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b348e9b289e4a362f281c52?cardCorp=SHINHAN",
+   "cashbackAmount": 740000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  }
+ ]
+}

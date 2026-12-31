@@ -1,0 +1,58 @@
+{
+ "type": "card-events",
+ "issuer": "롯데카드",
+ "collectedAt": "2027-01-01",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card-hub.kakaopay.com/events/current/credit"
+ ],
+ "events": [
+  {
+   "id": "lotte-202701-kakaopay-50890b",
+   "kind": "cashback",
+   "title": "롯데전용관 최대 95만원 이벤트",
+   "summary": "최대 950,000원 이벤트",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [
+    "롯데카드 LOCA LIKIT 2.0",
+    "롯데카드 LOCA LIKIT 1.5",
+    "롯데카드 LOCA LIKIT Eat",
+    "롯데카드 LOCA LIKIT Play",
+    "롯데카드 LOCA LIKIT Shop"
+   ],
+   "conditions": [
+    "카카오페이 카드연구소 이벤트 페이지에서 응모 필수(조건 충족 시 캐시백 지급)",
+    "대상 카드: 롯데카드 LOCA LIKIT 2.0, 롯데카드 LOCA LIKIT 1.5, 롯데카드 LOCA LIKIT Eat, 롯데카드 LOCA LIKIT Play, 롯데카드",
+    "… LOCA LIKIT Shop"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b236186be8116622550890b?cardCorp=LOTTE",
+   "cashbackAmount": 950000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  },
+  {
+   "id": "lotte-202701-kakaopay-565ba0",
+   "kind": "cashback",
+   "title": "롯데전용관 최대 92만원 이벤트",
+   "summary": "최대 920,000원 이벤트",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [
+    "디지로카 365 카드"
+   ],
+   "conditions": [
+    "카카오페이 카드연구소 이벤트 페이지에서 응모 필수(조건 충족 시 캐시백 지급)",
+    "대상 카드: 디지로카 365 카드"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b3315cb19c7275c19565ba0?cardCorp=LOTTE",
+   "cashbackAmount": 920000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  }
+ ]
+}

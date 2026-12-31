@@ -1,0 +1,69 @@
+{
+ "type": "card-events",
+ "issuer": "우리카드",
+ "collectedAt": "2027-01-01",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card-hub.kakaopay.com/events/current/credit"
+ ],
+ "events": [
+  {
+   "id": "woori-202701-kakaopay-84239f",
+   "kind": "cashback",
+   "title": "우리카드 연회비 캐시백",
+   "summary": "최대 75,000원 이벤트",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [
+    "카드의정석2 SUPER",
+    "카드의정석2 SHOPPING+",
+    "카드의정석 TEN",
+    "D4카드의정석Ⅱ",
+    "카드의정석 I&U+",
+    "우리카드 UniMile",
+    "카드의정석2"
+   ],
+   "conditions": [
+    "카카오페이 카드연구소 이벤트 페이지에서 응모 필수(조건 충족 시 캐시백 지급)",
+    "대상 카드: 카드의정석2 SUPER, 카드의정석2 SHOPPING+, 카드의정석 TEN, D4카드의정석Ⅱ, 카드의정석 I&U+, 우리카드 UniMile, 카드의정석2"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b34afbd9001d10a7184239f?cardCorp=WOORI",
+   "cashbackAmount": 75000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  },
+  {
+   "id": "woori-202701-kakaopay-8423bf",
+   "kind": "cashback",
+   "title": "우리 최대 72.2만원 이벤트",
+   "summary": "12만원 이상 이용 시 12만원 청구할인",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [
+    "카드의정석2 PAY",
+    "카드의정석2 DAILY",
+    "카드의정석2 원더라이프",
+    "카드의정석2 ROUTINE",
+    "카드의정석2 SHOPPER",
+    "카드의정석2 7CORE",
+    "카드의정석2 MILE&POINT"
+   ],
+   "conditions": [
+    "12만원 이상 이용 시 12만원 청구할인",
+    "추가 이용 시 최대 4만원",
+    "해외 이용 시 최대 50만원",
+    "자동납부·정기결제 최대 6.2만원",
+    "카카오페이 카드연구소 이벤트 페이지에서 응모 필수(조건 충족 시 캐시백 지급)",
+    "대상 카드: 카드의정석2 PAY, 카드의정석2 DAILY, 카드의정석2 원더라이프, 카드의정석2 ROUTINE, 카드의정석2 SHOPPER, 카드의정석2 7CORE, 카드의정석2"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b35f09e9001d10a718423bf?cardCorp=WOORI",
+   "cashbackAmount": 722000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  }
+ ]
+}

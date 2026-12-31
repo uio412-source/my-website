@@ -1,0 +1,56 @@
+{
+ "type": "card-events",
+ "issuer": "BC카드",
+ "collectedAt": "2027-01-01",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card-hub.kakaopay.com/events/current/credit"
+ ],
+ "events": [
+  {
+   "id": "bc-202701-kakaopay-02fd30",
+   "kind": "cashback",
+   "title": "BC 바로 연회비캐시백 이벤트",
+   "summary": "최대 29,000원 이벤트",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [
+    "BC 바로 ZONE 카드",
+    "BC바로 MACAO 카드",
+    "BC 바로 On&Off 카드",
+    "BC 바로에어 마스터"
+   ],
+   "conditions": [
+    "카카오페이 카드연구소 이벤트 페이지에서 응모 필수(조건 충족 시 캐시백 지급)",
+    "대상 카드: BC 바로 ZONE 카드, BC바로 MACAO 카드, BC 바로 On&Off 카드, BC 바로에어 마스터"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b2c78f37d2aa3667f02fd30?cardCorp=BC",
+   "cashbackAmount": 29000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  },
+  {
+   "id": "bc-202701-kakaopay-02fd10",
+   "kind": "cashback",
+   "title": "BC 바로 연회비캐시백 카픽",
+   "summary": "최대 15,000원 이벤트",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [
+    "BC 바로 KaPick"
+   ],
+   "conditions": [
+    "카카오페이 카드연구소 이벤트 페이지에서 응모 필수(조건 충족 시 캐시백 지급)",
+    "대상 카드: BC 바로 KaPick"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b29d8e37d2aa3667f02fd10?cardCorp=BC",
+   "cashbackAmount": 15000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  }
+ ]
+}

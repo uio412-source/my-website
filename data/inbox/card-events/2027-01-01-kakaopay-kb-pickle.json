@@ -1,0 +1,40 @@
+{
+ "type": "card-events",
+ "issuer": "KB국민카드",
+ "collectedAt": "2027-01-01",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card-hub.kakaopay.com/events/current/credit"
+ ],
+ "events": [
+  {
+   "id": "kb-202701-kakaopay-281f9b",
+   "kind": "cashback",
+   "title": "KB 최대 103만원 이벤트",
+   "summary": "20만원 이상 이용 시 17+3만원 캐시백",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [
+    "KB YOU Prime 카드",
+    "KB NEED EDU 카드",
+    "KB국민 My WE:SH 카드",
+    "KB국민 굿데이카드",
+    "KB YOU Wish 카드"
+   ],
+   "conditions": [
+    "20만원 이상 이용 시 17+3만원 캐시백",
+    "추가 이용 시 최대 30만원 캐시백",
+    "해외 이용 이벤트 참여시 최대 50만원 캐시백",
+    "자동납부 신청 시 최대 3만원 상품권",
+    "카카오페이 카드연구소 이벤트 페이지에서 응모 필수(조건 충족 시 캐시백 지급)",
+    "대상 카드: KB YOU Prime 카드, KB NEED EDU 카드, KB국민 My WE:SH 카드, KB국민 굿데이카드, KB YOU Wish 카드"
+   ],
+   "url": "https://card-hub.kakaopay.com/events/current/credit/detail/6b34a935289e4a362f281f9b?cardCorp=KB",
+   "cashbackAmount": 1030000,
+   "cashbackIsMaximum": true,
+   "channel": "카카오페이"
+  }
+ ]
+}
