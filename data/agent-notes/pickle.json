@@ -1,8 +1,13 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2026-12-31T06:55:00+09:00",
- "lock": null,
+ "updatedAt": "2027-01-01T02:45:00+09:00",
+ "lock": {
+  "area": "card-terms·피킹률 야간 검수(20일차)",
+  "branch": "ai/chatgpt/data-2027-01-01-pickle",
+  "startedAt": "2027-01-01T02:45:00+09:00",
+  "note": "B1 잔여 카드 요율·배분계획 보완(무실적 마일리지·화물복지 주유·올바른LIFE·카버스엔로카·The CLASSIC+), collect-queue todo 확인"
+ },
  "runs": [
   {
    "at": "2026-12-31T06:55:00+09:00",
