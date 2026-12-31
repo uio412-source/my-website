@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T02:46:39+09:00",
+  "generatedAt": "2027-01-01T06:02:16+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -1014,13 +1014,20 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2027-01-01T03:20:00+09:00",
-      "lock": null,
+      "updatedAt": "2027-01-01T06:03:00+09:00",
+      "lock": {
+        "areas": [
+          "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
+        ],
+        "branch": "ai/pickle/record-2027-01-01-lock",
+        "since": "2027-01-01T06:01:00+09:00",
+        "memo": "2027-01-01(금) 06:00 전 영역 통합 최신화 — 열린 PR #1125·#1095·#1074·#1073 등과 파일 충돌 회피"
+      },
       "lastMergedPR": {
-        "number": 1155,
-        "title": "chore(agent): 12-31 최종 3곳 대조 — 운영 pe 109·pe-pay 6·hlv 12-30 회복 확인, skipped resolved",
-        "mergedAt": "2026-12-30T21:52:23Z",
-        "mergedAtKST": "2026-12-31 06:52"
+        "number": 1156,
+        "title": "data(2027-01-01): 20일차 야간 카드 검수 — B1 7장 피킹률 신규 산출(무실적 마일리지·UniMile·올바른LIFE·카버스엔로카)",
+        "mergedAt": "2026-12-31T17:48:02Z",
+        "mergedAtKST": "2027-01-01 02:48"
       },
       "runs": [
         {
@@ -2782,6 +2789,18 @@
   },
   "locks": [
     {
+      "agent": "Pickle",
+      "areas": [
+        "전 영역(Mr. Cards·Stocks·Savings·Hotels·Travel·미러 mr-sites)"
+      ],
+      "branch": "ai/pickle/record-2027-01-01-lock",
+      "pr": null,
+      "since": "2027-01-01 06:01",
+      "sinceRaw": "2027-01-01T06:01:00+09:00",
+      "ageHours": 0.0,
+      "note": ""
+    },
+    {
       "agent": "Grok",
       "areas": [
         "paymorevent/data/picking-review.json(삼성 카드만)",
@@ -2793,21 +2812,11 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 691.3,
+      "ageHours": 694.5,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
-    {
-      "number": 1156,
-      "title": "chore(agent): 01-01 야간 카드 검수 작업 잠금 (Pickle)",
-      "agent": "Pickle",
-      "branch": "ai/chatgpt/data-2027-01-01-pickle",
-      "createdAtKST": "2027-01-01 02:42",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "url": "https://github.com/uio412-source/my-website/pull/1156",
-      "draft": false
-    },
     {
       "number": 1125,
       "title": "Mr. Stocks 관심종목에 미국 지수·SCHD 구성종목 571개 추가",
@@ -2970,6 +2979,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1156,
+      "title": "data(2027-01-01): 20일차 야간 카드 검수 — B1 7장 피킹률 신규 산출(무실적 마일리지·UniMile·올바른LIFE·카버스엔로카)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2027-01-01-pickle",
+      "state": "MERGED",
+      "mergedAt": "2026-12-31T17:48:02Z",
+      "mergedAtKST": "2027-01-01 02:48",
+      "createdAt": "2026-12-31T17:42:14Z",
+      "createdAtKST": "2027-01-01 02:42",
+      "area": "9파일 · docs/ 4 · data/ 3 · data/inbox/card-terms 1 외 1곳",
+      "files": 9,
+      "url": "https://github.com/uio412-source/my-website/pull/1156"
+    },
     {
       "number": 1155,
       "title": "chore(agent): 12-31 최종 3곳 대조 — 운영 pe 109·pe-pay 6·hlv 12-30 회복 확인, skipped resolved",
