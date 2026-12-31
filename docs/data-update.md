@@ -1183,6 +1183,16 @@ node scripts/label-audit.mjs --card samsung-aap1452 --all    # 카드 하나 · 
 - **혜택별 전월실적이 정리본에 있는데 모델이 `무실적(0)`이면 A13입니다.** 정리본 값으로 요율 `minimumSpend`(또는 배분 계획의 구간)를 맞춥니다. `terms-plans.json.gz`에 자동 변환 패치가 있는 카드는 그 패치의 `rewardRates[].minimumSpend`를 고치고 `note`에 근거를 남깁니다(2026-12-13: 부산 2·우체국 1·전북 2·NH 1·하나 1).
 - **요율 `minimumSpend`를 올리면 최고 피킹률이 오르는 카드가 있습니다.** 한도가 실적 하한보다 먼저 차는 구조(예: 우체국 개이득 OTT 30%·월 1만원·전월 10만원)는 실적 하한을 채운 10만원 기준으로 계산되어 3.33% → 6.92%처럼 올라갑니다. A3(5% 초과)에 새로 잡히면 한도와 실적을 함께 확인하고, 근거가 원문에 있으면 그대로 둡니다.
 
+### 2027-01-01 (20일차) 확인한 원문 경로·규칙
+
+- **무실적(전월실적 0원) 카드는 `spendingPlans`가 아니라 `rewardRates`로 계산합니다.** `allocate_spending`이 `minimumSpend <= 0`인 계획을 버리므로, 무실적 카드의 마일리지·UniMile·요율 줄은 `terms-plans.json.gz` 패치에 `rewardRates` + `rewardModelComplete: true`·`rewardCoveragePending: false`·`rewardComponentsPending: false`로 적습니다(예: `woori-225501` 2.67% · `kb-04285` 4.00% · `kj-CDR20250922004` 2.67% · `hana-16884` 2.75%). `spendExcluded`를 적지 않으면 둘째 달 기준(혜택 결제는 실적 제외)으로 계산됩니다.
+- **`rewardRates[].note`에 「연 2회」 같은 문구를 쓰지 마세요.** `rate_out`이 `picking_exclusion`의 `ANNUAL_ONLY`로 보고 요율을 통째로 뺍니다(`lotte-P13387-A13387` 첫 시도에서 0개 옵션). 부가 제공은 「공항라운지·SPECIAL GIFT 같은 부가 제공은 계산에서 뺌」처럼 횟수 없이 적습니다.
+- **정리본에서 「현장할인」으로 판정되는 줄은 무실적이어도 피킹률에서 뺍니다.** 화물복지 55원 주유 4장(`shinhan-202504010001`·`shinhan-202504010002`·`shinhan-202307110001`·`woori-104146`)은 리터당 55원 = 2.75%로 계산해 볼 수 있지만 조건에 「현장 할인」이 있어 `terms_coupon_onsite`가 현장할인형으로 판정하고 A8이 새로 생깁니다 — 패치를 넣지 않습니다.
+- **`shared`는 금액 통합 한도에만 붙입니다(횟수 묶음에는 붙이지 않음).** `nh-90010009`의 놀이공원·워터파크 두 줄은 `shared: "놀이공원 통합"`이 「월 1회·연 6회」 횟수 묶음뿐인데도 `build_plan`이 「통합 한도 근거 없음」으로 계획 전체를 포기했습니다. 두 줄에서 `shared`만 빼고 횟수는 `limits`에 남기니 자동 계획 3개(30/80/150만)가 만들어졌습니다(두 줄은 놀이공원 = 이용률 낮은 업종으로 어차피 제외).
+- **실적 구간별 마일리지는 구간별 `rewardRates`로 나눠 적습니다.** `lotte-P13387-A13387`은 `minimumSpend: 0`·`maximumSpendExclusive: 1500000`(1,500원당 1마일)과 `minimumSpend: 1500000`(1,000원당 1마일) 두 요율로 나눴고, 최고 피킹률은 150만원 미만 구간의 1.33%로 계산됩니다(150만원 이상 구간은 둘째 달 기준 30,000 ÷ 300만 = 1.0%).
+- **`sharedTiers`·`sharedCap`가 있는 무실적 요율 카드의 예:** `hana-16884` Mile1 하나카드는 UniMile(1마일 1원, `reward-valuations.json` 설정값) 적립을 `rewardRates`로 옮겼고, `monthlyCapUnits: 100000`(여행 월 통합 10만 UniMile)과 `minimumSpend: 300000`을 함께 적어 둘째 달 기준 2.75%가 나옵니다. 면세점 줄은 `pickingExclude: "면세점 할인"`으로 제외했습니다.
+- **신한카드 The CLASSIC+(`shinhan-201507300001`)의 무실적 0원 메모는 원문과 다릅니다.** 공식 페이지에서 「전월 일시불/할부 이용금액 30만원 이상 이용 시 제공」을 확인했지만(`verified-card-rules` 2026-11-30 패치가 `minimumSpend: 0`), `paymentEligibility`의 관리비·국세 두 항목이 `spend: unknown`이라 30만원으로 올리면 C2가 새로 생깁니다. eligibility 원문 대조와 함께 다음 회차에 정정합니다.
+
 ### 2026-12-23 (19일차) 확인한 원문 경로·규칙
 
 - **B1(피킹률 빈칸)으로 남은 카드 중에는 `terms_to_plans.py`가 이미 배분 계획을 만들 수 있었는데 커밋본 `terms-plans.json.gz`에 아직 들어가지 않은 카드가 있습니다.** 19일차에 `terms_to_plans.build(True, report)`의 `patches`와 커밋본 `terms-plans.json.gz`의 `patches`를 대조해 비신한 13장을 선별 패치로 넣었고, 수협 2장(`suhyup-236`·`suhyup-786`)은 `sharedTiers` 보완으로 더했습니다(`ibk-033103`·`ibk-103401`·`ibk-104084`·`ibk-103039`·`ibk-755847`·`ibk-756228`·`ibk-225018`·`kb-09128`·`nh-90000396`·`lotte-P10636-A10636`·`woori-102865`·`woori-227977`·`mg-101353`). 18일차까지는 그날 수정한 카드만 패치해 둬, 정리본이 나중에 고쳐진 카드(17일차 우리 2장 등)가 B1로 남아 있었습니다. 다음 회차에도 B1을 먼저 이 대조로 훑습니다.

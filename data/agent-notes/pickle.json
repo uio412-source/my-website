@@ -1,14 +1,16 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2027-01-01T02:45:00+09:00",
- "lock": {
-  "area": "card-terms·피킹률 야간 검수(20일차)",
-  "branch": "ai/chatgpt/data-2027-01-01-pickle",
-  "startedAt": "2027-01-01T02:45:00+09:00",
-  "note": "B1 잔여 카드 요율·배분계획 보완(무실적 마일리지·화물복지 주유·올바른LIFE·카버스엔로카·The CLASSIC+), collect-queue todo 확인"
- },
+ "updatedAt": "2027-01-01T03:20:00+09:00",
+ "lock": null,
  "runs": [
+  {
+   "at": "2027-01-01T03:20:00+09:00",
+   "kind": "card-terms",
+   "pr": null,
+   "summary": "2027-01-01 20일차 야간 카드 검수(02:40~03:20 KST, 브랜치 ai/chatgpt/data-2027-01-01-pickle). 19일차(12-23) 이후 20~22일차 실행이 없어 20일차로 이어 진행. B1 126장을 변환기 건너뜀 사유별로 다시 분류하고, 정리본만으로 요율 모델을 만들 수 있는 7장을 terms-plans.json.gz patches에 추가(1,215→1,222, 기존 패치 변경 0): woori-225501 로얄블루1000 2.67%(항공 마일리지 1,500원당 2마일·무실적) · lotte-P13387-A13387 LOCA PLATINUM 마일리지형 1.33%(150만 미만 1,500원당 1마일/이상 1,000원당 1마일 구간) · kj-CDR20250922004 대한항공SKYPASS 플래티넘 2.67%(해외 2마일·월 5천 마일 합산, 국내 1.33%) · kb-04285 스카이패스 티타늄 4.00%(해외·면세점 2마일, 국내 2.0%, 월 5천 마일) · hana-16884 Mile1 하나카드 2.75%(6대 LCC 1,500원당 45 UniMile, 여행 월 통합 10만 UniMile, UniMile 1원) · lotte-P14357-A14357 카버스엔로카 0.50%(국내외 1%·전월 30만, 둘째 달 기준) · nh-90010009 NH농협 올바른LIFE(할인형) 1.74%(30/80/150만 자동 계획 3개 — data/inbox/card-terms/2027-01-01-nh-pickle.json에서 놀이공원·워터파크 줄의 횟수 묶음 shared 제거). 무실적 카드는 spendingPlans가 아니라 rewardRates로 계산한다는 점, rewardRates note의 「연 2회」가 ANNUAL_ONLY로 오인된다는 점, 현장할인형 주유 4장(shinhan-202504010001·202504010002·202307110001·woori-104146)은 제외 규칙상 넣지 않는다는 점을 확인. shinhan-201507300001 The CLASSIC+는 원문 전월 30만원 확인했으나 paymentEligibility(관리비·국세 spend unknown) 때문에 minimumSpend 0→30만 시 C2가 새로 생겨 보류. picking_audit: 카드 1,582 · 요율 모델 485→490 · 피킹률 1,445→1,452 · B1 126→119 · A1 6·A3 54·A5 25·A6 50·A12 24 유지 · A2·A4·A8~A11·A13~A18·C1·C2 0 유지 · A7 230→233(새 계산 카드의 제외 줄) · 유료 모델 0회.",
+   "tests": "inbox.py validate 새 파일 오류 0(기존 12-12 Claude card-events listCheck 24건만) · unittest test_picking_audit 39건 OK · terms_to_rules 변경 없음 · terms_to_plans --dry-run 866장(전체 재생성 미커밋, 7장 선별 패치) · picking_audit 카드 1,582·피킹률 1,452·B1 119·A3 54·C2 0 · queue.py 카드 1,466(남은 10) 재생성 · 유료 모델 0회"
+  },
   {
    "at": "2026-12-31T06:55:00+09:00",
    "kind": "final-3site-check",
