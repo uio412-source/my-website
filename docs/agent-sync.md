@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2027-01-02 02:41 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2027-01-02 02:49 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2027-01-02 02:41 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1164](https://github.com/uio412-source/my-website/pull/1164) | Pickle | chore(agent): 2027-01-02 21일차 야간 카드 검수 작업 잠금 (Pickle) | 2027-01-02 02:41 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1162](https://github.com/uio412-source/my-website/pull/1162) | Pickle | chore(agent): 01-01 최종 3곳 대조 기록 — pp 3곳 6건 회복·신규 상세 200 | 2027-01-01 07:02 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1161](https://github.com/uio412-source/my-website/pull/1161) | Pickle | chore(agent): 2027-01-01 전 영역 최신화 기록·잠금 해제 (Pickle) | 2027-01-01 06:54 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1158](https://github.com/uio412-source/my-website/pull/1158) | Pickle | data(2027-01-01): 카드·페이 이벤트 수집 — BC 29·롯데 26·KB 20·카카오페이 15… | 2027-01-01 06:45 | 15파일 · data/inbox/card-events 15 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2027-01-02 02:41 KST · `python tools/data/agent_sync.py` · 기�
 | [#1141](https://github.com/uio412-source/my-website/pull/1141) | Pickle | chore(agent): 12-29 전 영역 최신화 기록 (Pickle) | 2026-12-29 06:41 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1137](https://github.com/uio412-source/my-website/pull/1137) | Pickle | data: 수집 2026-12-29 (하나 신규 1·갱신 1, BC 신규 1) | 2026-12-29 06:31 | 2파일 · data/inbox/card-events 2 | 머지 |
 | [#1139](https://github.com/uio412-source/my-website/pull/1139) | Pickle | data: 수집 2026-12-29 추가 (삼성 12/31 하루 캐시백 1건) | 2026-12-29 06:26 | 1파일 · data/inbox/card-events 1 | 머지 |
-| [#1140](https://github.com/uio412-source/my-website/pull/1140) | Pickle | data(savings): 케이뱅크 내맘대로 정기예금 12개월 3.81% 반영 (2026-12-29) | 2026-12-29 06:21 | 1파일 · savings/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,6 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Pickle | `전 영역(Mr. Cards 카드 상품 전수 검수·피킹률, 이벤트·호텔·여행 최신화, 미러 mr-sites)` | `ai/chatgpt/data-2027-01-02-pickle` | - | 2027-01-02 02:45 | 1시간 안 |  |
 | Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 715시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
@@ -98,22 +97,22 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | [#286](https://github.com/uio412-source/my-website/pull/286) | ChatGPT | `ai/chatgpt/fix-terms-reward-conve…` | 2026-11-28 11:39 | 4파일 · tools/data 3 · paymorevent/ 1 | fix(cards): 피킹률 자동 변환의 조건 누락과 오래된 요율 재사용 방지 |
 | [#173](https://github.com/uio412-source/my-website/pull/173) | ChatGPT | `ai/chatgpt/fix-accor-meapac-booki…` | 2026-11-27 08:46 | 1파일 · hotels/ 1 | fix(hotels): 아코르 아태 세일 예약 마감 정정 |
 
-### 수집 대기열 (`data/collect-queue.json`, built 2027-01-01)
+### 수집 대기열 (`data/collect-queue.json`, built 2027-01-02)
 
 대기열은 만든 시점 기준입니다. `data/inbox/`에 key가 있으면 이미 한 항목이니 그 key는 빼고 고릅니다. `built`가 최근 수집 PR보다 이르면 inbox에 이미 있는 key가 `todo`로 남아 있을 수 있습니다 — 그럴 때는 `python tools/data/queue.py`로 갱신해 PR 하나로 올립니다.
 
 - **다음 시작점** — cards `hana-16798` · brandPrograms `shinhan-mastercard-titanium`
 - **남은 카드** 10 / 1466종 · **브랜드 프로그램** todo 24 · valet-only 1 / 88개 · **이벤트 출처** 한 번이라도 모은 곳 26 / 30곳
-- **최근 수집일** — card-terms 2027-01-01 · brand-services 2026-12-02 · card-events 2026-12-31 · hotel-events 2026-12-19 · travel-events 2026-12-26 · card-products 2026-12-19
+- **최근 수집일** — card-terms 2027-01-02 · brand-services 2026-12-02 · card-events 2027-01-01 · hotel-events 2026-12-19 · travel-events 2026-12-26 · card-products 2026-12-19
 
 ### 에이전트별 마지막 반영
 
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
-| ChatGPT | `data/agent-notes/chatgpt.json` | #1124 data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-26 16:20 | 0건 |
+| ChatGPT | `data/agent-notes/chatgpt.json` | - | - | 0건 |
 | ChatGPT Dot | **없음 — 만들어 주세요** | #1130 Stocks: enable watchlist charts f… | 2026-12-27 15:52 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 40건 |
-| Pickle | `data/agent-notes/pickle.json` | #1162 chore(agent): 01-01 최종 3곳 대조 기록 —… | 2027-01-01 07:02 | 36건 |
+| Pickle | `data/agent-notes/pickle.json` | #1164 chore(agent): 2027-01-02 21일차 야간 … | 2027-01-02 02:41 | 36건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 | Wepoll-insight | **없음 — 만들어 주세요** | - | - | 0건 |
 | 기타 | **없음 — 만들어 주세요** | - | - | 0건 |

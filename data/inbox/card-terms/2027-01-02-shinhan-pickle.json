@@ -1,0 +1,355 @@
+{
+ "type": "card-terms",
+ "issuer": "신한카드",
+ "collectedAt": "2027-01-02",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "shinhan-201605020001",
+   "queueKey": "shinhan-201605020001",
+   "name": "신한카드 YOLO ⓘ",
+   "cardType": "credit",
+   "url": "https://www.shinhancard.com/pconts/html/card/apply/credit/1187924_2207.html",
+   "termsUrl": null,
+   "brands": [
+    "국내전용",
+    "Visa"
+   ],
+   "annualFee": [
+    {
+     "brand": "국내전용",
+     "amount": 15000
+    },
+    {
+     "brand": "Visa",
+     "amount": 18000
+    }
+   ],
+   "variantGroup": "신한카드 YOLO ⓘ",
+   "docDate": "2026-10-15",
+   "minimumSpend": 300000,
+   "spendBasis": "전월(1일~말일) 거래시점 일시불·할부, 본인+가족 합산. 해외는 매입일, 교통카드는 전전월(모바일 후불교통은 전월)",
+   "grace": "사용등록월~다음 달 말일 30만~70만원 구간(7천원) 적용, 그 기간 70만원 이상 시 다음 달 해당 구간",
+   "spendInclusions": [],
+   "spendExclusions": [
+    "현금서비스·카드론",
+    "연회비·각종 수수료·이자",
+    "거래 취소 금액",
+    "할인 서비스 적용 거래",
+    "선불카드 충전(타사·당사)"
+   ],
+   "benefitInclusions": [],
+   "benefitExclusions": [
+    "무이자할부·슬림할부 거래",
+    "다른 할인행사 적용 거래"
+   ],
+   "sources": [
+    {
+     "file": "신한카드 상품 페이지 1187924_2207 (2026-12-11 확인, 심의필 제2026-C1a-15666호)",
+     "docDate": "2026-10-15"
+    },
+    {
+     "file": "공식 카드 상품 페이지 2027-01-02 대조(선택 업종 연 3회 변경 문구)",
+     "docDate": "2027-01-02"
+    }
+   ],
+   "unverified": [
+    "연회비: 페이지 금액 칸이 비어 카드 DB 값(국내전용 15,000원·Visa 18,000원)을 씀",
+    "선택처별 할인율은 회원이 고름(20% 1곳·15% 2곳·10% 3곳) — value는 미선택 시 기본 지정률"
+   ],
+   "benefits": [
+    {
+     "group": "YOLO 선택 할인",
+     "label": "택시",
+     "place": "택시",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "YOLO 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 25000
+      },
+      {
+       "spend": 1500000,
+       "cap": 40000
+      }
+     ],
+     "spendCounted": false,
+     "limits": "미선택 기본 10%, 선택 시 10·15·20%",
+     "conditions": [
+      "20% 1곳·15% 2곳·10% 3곳 중 회원이 선택(1년에 3회 변경, 본인회원만)",
+      "선택처별 월 이용금액 5만원까지 할인",
+      "결제일 할인, 본인+가족 통합할인한도",
+      "미선택 시 기본 10%"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "YOLO 선택 할인",
+     "label": "영화",
+     "place": "CGV·롯데시네마(웹·앱 직접 또는 현장결제, 매점 포함)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "YOLO 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 25000
+      },
+      {
+       "spend": 1500000,
+       "cap": 40000
+      }
+     ],
+     "merchants": [
+      "CGV",
+      "롯데시네마"
+     ],
+     "spendCounted": false,
+     "limits": "미선택 기본 10%, 선택 시 10·15·20%",
+     "conditions": [
+      "20% 1곳·15% 2곳·10% 3곳 중 회원이 선택(1년에 3회 변경, 본인회원만)",
+      "선택처별 월 이용금액 5만원까지 할인",
+      "결제일 할인, 본인+가족 통합할인한도",
+      "미선택 시 기본 10%",
+      "웹사이트·앱 직접 이용 또는 현장결제만"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "YOLO 선택 할인",
+     "label": "커피",
+     "place": "스타벅스·커피빈",
+     "value": "15%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "YOLO 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 25000
+      },
+      {
+       "spend": 1500000,
+       "cap": 40000
+      }
+     ],
+     "merchants": [
+      "스타벅스",
+      "커피빈"
+     ],
+     "spendCounted": false,
+     "limits": "미선택 기본 15%, 선택 시 10·15·20%",
+     "conditions": [
+      "20% 1곳·15% 2곳·10% 3곳 중 회원이 선택(1년에 3회 변경, 본인회원만)",
+      "선택처별 월 이용금액 5만원까지 할인",
+      "결제일 할인, 본인+가족 통합할인한도",
+      "미선택 시 기본 15%",
+      "상품권·선불카드 구매 제외"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "YOLO 선택 할인",
+     "label": "베이커리",
+     "place": "파리바게뜨·뚜레쥬르",
+     "value": "15%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "YOLO 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 25000
+      },
+      {
+       "spend": 1500000,
+       "cap": 40000
+      }
+     ],
+     "merchants": [
+      "파리바게뜨",
+      "뚜레쥬르"
+     ],
+     "spendCounted": false,
+     "limits": "미선택 기본 15%, 선택 시 10·15·20%",
+     "conditions": [
+      "20% 1곳·15% 2곳·10% 3곳 중 회원이 선택(1년에 3회 변경, 본인회원만)",
+      "선택처별 월 이용금액 5만원까지 할인",
+      "결제일 할인, 본인+가족 통합할인한도",
+      "미선택 시 기본 15%"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "YOLO 선택 할인",
+     "label": "소셜커머스",
+     "place": "쿠팡·티몬(웹·앱 직접 접속)",
+     "value": "10%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "YOLO 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 25000
+      },
+      {
+       "spend": 1500000,
+       "cap": 40000
+      }
+     ],
+     "merchants": [
+      "쿠팡",
+      "티몬"
+     ],
+     "spendCounted": false,
+     "limits": "미선택 기본 10%, 선택 시 10·15·20%",
+     "conditions": [
+      "20% 1곳·15% 2곳·10% 3곳 중 회원이 선택(1년에 3회 변경, 본인회원만)",
+      "선택처별 월 이용금액 5만원까지 할인",
+      "결제일 할인, 본인+가족 통합할인한도",
+      "미선택 시 기본 10%",
+      "웹사이트·앱 직접 접속 이용만"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "YOLO 선택 할인",
+     "label": "편의점",
+     "place": "GS25·CU·세븐일레븐",
+     "value": "20%",
+     "valueType": "할인",
+     "minimumSpend": 300000,
+     "tiers": null,
+     "cap": null,
+     "capScope": "월",
+     "shared": "YOLO 통합할인한도",
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 7000
+      },
+      {
+       "spend": 700000,
+       "cap": 15000
+      },
+      {
+       "spend": 1000000,
+       "cap": 25000
+      },
+      {
+       "spend": 1500000,
+       "cap": 40000
+      }
+     ],
+     "merchants": [
+      "GS25",
+      "CU",
+      "세븐일레븐"
+     ],
+     "spendCounted": false,
+     "limits": "미선택 기본 20%, 선택 시 10·15·20%",
+     "conditions": [
+      "20% 1곳·15% 2곳·10% 3곳 중 회원이 선택(1년에 3회 변경, 본인회원만)",
+      "선택처별 월 이용금액 5만원까지 할인",
+      "결제일 할인, 본인+가족 통합할인한도",
+      "미선택 시 기본 20%"
+     ],
+     "source": {
+      "page": null
+     }
+    },
+    {
+     "group": "쿠폰",
+     "label": "분기 커피 쿠폰",
+     "place": "스타벅스 아메리카노 모바일 쿠폰",
+     "value": "1매",
+     "valueType": "제공",
+     "minimumSpend": 0,
+     "tiers": null,
+     "cap": null,
+     "capScope": null,
+     "countLimit": 4,
+     "countScope": "연",
+     "limits": "분기 250만원 이상, 연 4매",
+     "conditions": [
+      "분기(1~3·4~6·7~9·10~12월) 일시불·할부 누적 250만원 이상(할인 전 금액), 본인+가족 합산",
+      "분기 다음 달 말 발송"
+     ],
+     "source": {
+      "page": null
+     }
+    }
+   ]
+  }
+ ]
+}
