@@ -1,0 +1,555 @@
+{
+ "type": "card-events",
+ "issuer": "NH농협카드",
+ "collectedAt": "2027-01-02",
+ "collector": "Pickle",
+ "listUrls": [
+  "https://card.nonghyup.com/servlet/IpCb0005M.act"
+ ],
+ "events": [
+  {
+   "id": "nh-202701-living-bills-35000-6671",
+   "kind": "cashback",
+   "title": "관리비/휴대폰/가스/전기/4대보험 최대 35,000원 혜택!",
+   "summary": "자동납부 신청·응모 시 항목별 GS25 모바일 상품권, 최대 3.5만원",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "대상: NH농협 개인카드(BC·기업·선불·기프트 등 제외), 2027.01.01~01.31, 행사기간 내 응모·자동납부 신청",
+    "아파트관리비 1만원, 이동통신·도시가스·전기요금·4대보험 각 5천원 GS25 모바일 상품권(최대 3.5만원)",
+    "자동납부 신청월 기준 익월 말일까지 1회 이상 정상 납부(예: 2027.02 신청→2027.03.31까지 승인) 및 혜택 시점까지 유지",
+    "최근 6개월 이내 이벤트 해당 업종 결제 이력 보유 시 제외, 알뜰폰·태블릿·별정통신·유선통신 제외",
+    "자동납부 종류별 각 1건만 혜택, 4대보험은 중복 불가 최대 1건, 동일 업종 내 타 이벤트 중복 불가",
+    "혜택 지급: 최초 승인월 기준 익익월 이내, 문의 카드고객상담센터 1644-4000"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6671",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-speedmate-coupon-6674",
+   "kind": "card",
+   "title": "자동차 정비는 NH농협카드로!스피드메이트 할인 쿠폰 이용하세요",
+   "summary": "스피드메이트 엔진오일·부동액·에어컨 등 정비 할인 쿠폰",
+   "category": "기타",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~12.31, NH농협카드(법인·선불·기프트 제외)",
+    "쿠폰번호 6154: 엔진오일 교환 25,000원 할인, 부동액·에어컨/히터 필터·에어컨 가스 10,000원 할인(1~12월)",
+    "쿠폰번호 6155: 수입차 엔진오일(쉘/캐스트롤)·에어컨 필터 30%, 미쉐린 타이어 20% 할인(1~12월)",
+    "타이어 할인(던롭·콘티넨탈 30%·로드메이트 25%)은 3·5·8·10월 국산차 대상",
+    "계산 전 쿠폰 제시 후 NH농협카드 결제, 수입차·1.3톤 초과차량 서비스 제외, 타 쿠폰·제휴 중복 불가",
+    "쿠폰 인쇄 및 문의 스피드메이트 고객센터 1600-1600"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6674",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-car-purchase-12-6675",
+   "kind": "card",
+   "title": "NH농협카드로 자동차 구매 시 최대 1.2% 혜택",
+   "summary": "자동차 구매 시 결제금액별 0.8~1.2% 캐시백(최대 1.2%)",
+   "category": "기타",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~12.31, NH농협 개인신용카드(체크·기업·선불·기프트 제외)",
+    "대상: 국산·수입 신차, 중고차, 오토바이(NH농협카드 업종 기준)",
+    "가상계좌 금액 500만원~1천만원 미만 0.8%, 1천만~2천만원 미만 1.0%, 2천만원 이상 1.2% 캐시백",
+    "자동차 가상계좌 전액 입금 후 판매점에서 일시불 승인(카드한도 무관), 입금액 90% 이상 승인 필요",
+    "채움카드는 승인일+7영업일 이내 NH포인트 적립, BC카드는 익월 카드대금 차감",
+    "카드 상품 탑재 서비스와 중복 불가, 테슬라는 카드결제 가능 여부 확인"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6675",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-hankook-tire-cashback-6676",
+   "kind": "cashback",
+   "title": "NH농협카드 한국타이어 캐시백 이벤트",
+   "summary": "한국타이어 결제 시 50만원↑ 2만원·90만원↑ 5만원 캐시백",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-12-31",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~12.31, NH농협카드 개인회원(BC·기업·선불·기프트 제외)",
+    "대상: 한국타이어 티스테이션·더타이어샵·티스테이션몰(이용 전 대상 가맹점 확인)",
+    "결제 전 카드사 이벤트 응모 후 결제: 50만원 이상 2만원, 90만원 이상 5만원 캐시백",
+    "캐시백은 결제일 익월 마지막 영업일에 결제계좌로 제공"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6676",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-q1-living-installment-6678",
+   "kind": "card",
+   "title": "2027년 1분기 생활편의 업종 할부혜택 안내",
+   "summary": "온라인 쇼핑·백화점 등 생활편의 업종 최대 6개월 무이자 할부",
+   "category": "기타",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-03-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~03.31, 개인 신용카드(BC 제외), 5만원 이상 결제",
+    "온라인 쇼핑 2~6개월 무이자, 7~10·12개월 부분무이자(4~6개월 1~2회차·7~10개월 1~3회차 고객부담)",
+    "백화점·손해보험·항공·전자제품·병원 2~4개월 무이자, 5~10·12개월 부분무이자",
+    "자동차 정비 2~3개월 무이자, 4~10·12개월 부분무이자(12개월 1~4회차 고객부담)",
+    "기업·체크·기프트카드 제외, 해외 매출·일시불 전환·상품권 구매 제외, 이용 횟수·금액 상한 없음",
+    "부분무이자 외 상세 조건은 카드고객상담센터 1644-4000"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6678",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-q1-tax-installment-6679",
+   "kind": "card",
+   "title": "2027년 1분기 세금 업종 할부혜택 안내",
+   "summary": "국세·지방세 할부결제 시 최대 12개월 부분무이자",
+   "category": "국세 / 지방세",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-03-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~03.31, 개인 신용카드(BC 제외), 5만원 이상 결제",
+    "국세/지방세 업종 4~10개월·12개월 부분무이자(4~6개월 1~2회차·7~10개월 1~3회차·12개월 1~4회차 고객부담)",
+    "기업·체크·기프트카드 제외, 일시불 할부 전환·할부 개월 변경·해외 매출 제외",
+    "이용 횟수·금액 상한 없음, 일부 카드는 무이자/부분무이자 이용 시 할인·적립 중복 불가",
+    "신용카드 납부 시 고객부담 납부수수료 발생, 세금은 납부 후 취소 불가"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6679",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-nhpay-first-megacoffee-6680",
+   "kind": "card",
+   "title": "NH pay가 처음이라면, 메가MGC커피를 드립니다!",
+   "summary": "NH pay 첫 가입 고객에게 메가MGC커피 쿠폰 증정",
+   "category": "응모형",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "이벤트 기간 2027.01.01~01.31, 응모하기 필수(응모/가입 순서 무관)",
+    "2027.01.01 기준 NH pay 기존 가입 이력이 있는 고객은 경품 제공 대상 제외, 타 NH pay 가입 이벤트와 중복 불가",
+    "NH농협 신용·체크카드가 없거나 NH pay머니·타사카드·비씨·기업·기프트·가족카드만 있으면 제외",
+    "혜택 제공일 기준 NH농협카드 해지·NH pay 탈회·유용한 혜택 Push 알림 미동의 시 제외, NH pay 쿠폰함 지급",
+    "조기 종료 가능, 문의 카드고객상담센터 1644-4000"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6680",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-coupang-naverplus-cashback-6683",
+   "kind": "cashback",
+   "title": "쿠팡와우/네이버+멤버십 구독 첫 구독료 캐시백!",
+   "summary": "쿠팡와우·네이버플러스 2개월 연속 구독 시 첫 구독료 캐시백(최대 1.3만원)",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "응모기간 2027.01.01~01.31, 결제기간 2027.01.01~02.28, 응모 필수(응모·이용 순서 무관)",
+    "대상 서비스: 쿠팡와우·네이버플러스 멤버십, 2개월 연속 정기결제 시 첫 구독료 캐시백(합산 최대 1.3만원)",
+    "대상: NH농협 개인카드(비씨·선불·기프트·법인 제외), 이전 6개월 해당 서비스 결제 이력 없는 고객(서비스별 산정)",
+    "공식 홈페이지 카드 정기결제만 해당(1회성 결제·앱마켓·간편결제·쿠폰충전·해외 우회결제 제외)",
+    "결제기간 종료 후 익월 말 이내 카드 연결계좌로 일괄 지급, 동일 업종 내 타 이벤트 중복 불가",
+    "NH농협카드 홈페이지·NHpay 앱에서 본인회원 응모, 해지·취소 시 지급 제외"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6683",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-ott-subscription-50000-6684",
+   "kind": "cashback",
+   "title": "넷플릭스 / 티빙 / 디즈니+  구독 최대 5만원 캐시백!",
+   "summary": "넷플릭스·티빙·디즈니+ 2개월 연속 구독 시 첫 구독료 캐시백(최대 5만원)",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "응모기간 2027.01.01~01.31, 결제기간 2027.01.01~02.28, 응모 필수(응모·이용 순서 무관)",
+    "대상 서비스: 넷플릭스·티빙·디즈니플러스, 2개월 연속 정기결제 시 첫 구독료 캐시백(합산 최대 5만원)",
+    "대상: NH농협 개인카드(비씨·선불·기프트·법인 제외), 이전 6개월 해당 서비스 결제 이력 없는 고객(서비스별 산정)",
+    "공식 홈페이지 카드 정기결제만 해당(1회성 결제·앱마켓·간편결제·쿠폰충전·해외 우회결제 제외)",
+    "결제기간 종료 후 익월 말 이내 카드 연결계좌로 일괄 지급, 동일 업종 내 타 이벤트 중복 불가",
+    "NH농협카드 홈페이지·NHpay 앱에서 본인회원 응모, 해지·취소 시 지급 제외"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6684",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-lottecinema-megacoffee-6687",
+   "kind": "card",
+   "title": "[NH농협카드 X 롯데시네마] 롯데시네마 할인 예매하고 메가커피 받자!",
+   "summary": "롯데시네마 관람권 매당 최대 4,500원 즉시할인·메가커피 쿠폰 증정",
+   "category": "기타",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-02-28",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~02.28, NH농협 신용/체크카드(BC·기업·선불·기프트 제외)",
+    "혜택1: 롯데시네마 정상 예매가 최대 15,000원→10,500원 즉시할인(매당 최대 4,500원, 월 4매)",
+    "혜택2: 행사기간 내 응모 후 NH pay 영화예매 결제 시 관람권 구매 1만원당 메가커피 아메리카노 쿠폰 1매(최대 10매)",
+    "일반관 기준, 스페셜관·특수좌석 추가요금 발생(샤롯데·3D 이용불가), 타 쿠폰·프로모션 중복 불가",
+    "메가커피 쿠폰은 2027년 3월 중 모바일쿠폰 지급, 예매 취소 시 혜택 미제공"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6687",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-auto-insurance-30000-6688",
+   "kind": "cashback",
+   "title": "자동차보험 가입, NH농협카드로 최대 3만원 캐시백 받자!",
+   "summary": "손보사 신규 자동차보험 가입 시 최대 3만원 캐시백",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-03-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~03.31, DB손해보험·삼성화재·현대해상·한화손보·캐롯 바로가기를 통한 신규 가입",
+    "본인 회원 최고 금액 1건 기준(가족카드 합산, 회원별 월 1회), 최대 3만원 캐시백",
+    "간편결제(네이버페이·카카오페이·삼성페이·PAYCO 등) 건 제외, 보험사 타 가입 이벤트 중복 불가",
+    "캐시백은 승인월 익월 말경 카드결제계좌 제공, 지급일 이전 계약취소·해지·승인취소 시 제외",
+    "하나손해보험 캐시백 행사는 2026.09.30 종료"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6688",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-samsungfire-auto-insurance-6689",
+   "kind": "cashback",
+   "title": "삼성화재 다이렉트 자동차 보험 농협카드 결제시 최대 3만원 캐시백",
+   "summary": "삼성화재 다이렉트 자동차보험 농협카드 결제 시 최대 3만원 캐시백",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-03-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~03.31 (이벤트 목록 기준)",
+    "삼성화재 다이렉트 자동차보험 농협카드 결제 시 최대 3만원 캐시백(상세 조건은 카드사 이벤트 페이지 확인)"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6689",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-korea-jobworld-44-6692",
+   "kind": "card",
+   "title": "한국잡월드 이용권 최대 44% 할인 이벤트",
+   "summary": "한국잡월드 이용권 최대 44% 할인(응모 시 쿠폰 추가 증정)",
+   "category": "기타",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-02-28",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~02.28 (이벤트 목록 기준), NH농협카드 결제 시 할인",
+    "1회 예약 시 한타임당 최대 14매까지 할인 예약 가능, 청소년 체험관은 회차별 개별 예약",
+    "응모하기를 하지 않으면 혜택2 쿠폰 증정 대상에서 제외(혜택2는 가족카드 제외)",
+    "예약 및 할인 제외 회차는 한국잡월드 홈페이지 예약 가능, 문의 1644-1333"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6692",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-ktx-18-6693",
+   "kind": "card",
+   "title": "농협카드로  KTX 예약하고  최대 18% 할인 받으세요!",
+   "summary": "KTX 예약 시 최대 18% 할인",
+   "category": "기타",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-12-31",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~12.31",
+    "NH농협카드로 KTX 예약 시 최대 18% 할인(응모 필요, 상세 조건은 카드사 이벤트 페이지 확인)"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6693",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-movv-incheon-private-van-6694",
+   "kind": "card",
+   "title": "NH농협카드 고객님을 위한 MOVV 인천공항 프라이빗밴 특별혜택",
+   "summary": "MOVV 인천공항 프라이빗밴 특별혜택",
+   "category": "해외/여행",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~12.31",
+    "NH농협카드 고객 대상 MOVV 인천공항 프라이빗밴 예약 특별혜택(상세 조건은 카드사 이벤트 페이지 확인)"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6694",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-overseas-data-20-6695",
+   "kind": "card",
+   "title": "해외 데이터(포켓와이파이/USIM/eSIM) 최대 20%+추가 20% 할인!",
+   "summary": "해외 데이터(포켓와이파이·USIM·eSIM) 최대 20%+추가 20% 할인",
+   "category": "해외/여행",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~12.31",
+    "NH농협카드로 포켓와이파이·USIM·eSIM 결제 시 최대 20%+추가 20% 할인(상세 조건은 카드사 이벤트 페이지 확인)"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6695",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-shogolf-range-6696",
+   "kind": "card",
+   "title": "쇼골프 골프연습장 할인 이벤트",
+   "summary": "쇼골프 골프연습장 결제 시 할인",
+   "category": "해외/여행",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~12.31",
+    "쇼골프 골프연습장 결제 시 할인된 금액으로 결제, 행사기간 내 이용 횟수 제한 없음",
+    "타 행사와 중복 할인 불가, 제휴사 사정으로 변경·조기 종료 가능"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6696",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-airport-service-discount-6697",
+   "kind": "card",
+   "title": "라운지에서 리무진까지 공항서비스 할인혜택 가득!",
+   "summary": "공항라운지·리무진·다이닝·커피·공항철도 이용권 할인",
+   "category": "해외/여행",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~12.31, NH농협카드(체크·기업·BC·선불·기프트 제외), THE LOUNGE 앱 회원가입 필수",
+    "국내 공항라운지 60,000→일반 28,000원/PLUS 18,000원, 전세계 공항라운지 68,000→일반 33,000원/PLUS 12,000원(전월 30만·월 1회·연 2회)",
+    "공항 다이닝 16,000→일반 13,000원/PLUS 12,000원(월 2회·연 4회), 공항 커피 5,000→PLUS 100원(월 1회·연 2회)",
+    "K공항리무진 18,000→일반 13,000원/PLUS 10,000원(월 2회·연 4회), 공항철도 직통열차 13,000→12,000원",
+    "상기 라운지·다이닝·커피·리무진 제공조건은 전월실적 30만원 이상 기준",
+    "타 제휴카드·쿠폰·프로모션 중복 불가, 제휴사 사정으로 변경·중단 가능"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6697",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-business-installment-6698",
+   "kind": "card",
+   "title": "[개인사업자] 업종별 무이자할부 이벤트",
+   "summary": "개인사업자 기업신용카드 업종별 5만원 이상 2~3개월 무이자 할부",
+   "category": "기타",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-03-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~03.31, 개인사업자 NH농협기업신용카드(법인·임의단체·체크·기프트 제외)",
+    "이벤트 업종 가맹점에서 5만원 이상 2~3개월 할부 결제 시 무이자(모든 할부 회차)",
+    "대상 업종: 쇼핑(인터넷쇼핑몰·백화점·하나로마트·대형마트·슈퍼 등), 생활(건축자재·전자제품·가구 등)",
+    "보험(손해보험·4대보험), 의료(병원·건강진단센터·약국·동물병원 등)",
+    "국내 5만원 이상 승인 건만 적용(해외 제외), 일시불 할부 전환·개월수 변경 시 제외, 할인/적립 중복 불가"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6698",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-business-card-annual-fee-cashback-6699",
+   "kind": "cashback",
+   "title": "개인사업자 기업카드 연회비 캐시백 이벤트",
+   "summary": "개인사업자 기업카드 연회비 캐시백",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~01.31, '상품서비스 안내' 전체 동의 회원만 참여(영업점 방문 신청)",
+    "사업자등록번호당 연 1회, 혜택 조건 충족 최고 연회비 카드 기준 제공",
+    "동일 상품 복수 발급 시 이용금액 합산, 국내 승인일·해외 매출전표 접수 기준 산정",
+    "혜택 제공일 기준 카드 미보유·연체·동의 아님·매출취소·결제계좌 비정상 시 제외"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6699",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-cashback-220000-6700",
+   "kind": "cashback",
+   "title": "NH농협카드 쓰고 최대 22만원 캐시백 받자!",
+   "summary": "NH농협카드 이용 시 최대 22만원 캐시백",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~01.31, 응모 필요",
+    "NH농협카드 쓰고 최대 22만원 캐시백(상세 조건은 카드사 이벤트 페이지 확인)"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6700",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-banksalad-cashback-6706",
+   "kind": "cashback",
+   "title": "[NH농협카드x뱅크샐러드] NH농협카드 쓰고 캐시백 받자!",
+   "summary": "NH농협카드×뱅크샐러드 캐시백 이벤트",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-01-31",
+   "entryRequired": true,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~01.31, 응모 필요",
+    "NH농협카드×뱅크샐러드 NH농협카드 쓰고 캐시백(상세 조건은 카드사 이벤트 페이지 확인)"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6706",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-wicard-hotel-baekmidang-6742",
+   "kind": "card",
+   "title": "[위카드(7종)] 호텔/백미당 혜택",
+   "summary": "위카드 7종 호텔 라운지·베이커리·백미당 무료 음료 혜택",
+   "category": "해외/여행",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~12.31, 위카드 7종 대상",
+    "호텔 라운지·베이커리/다이닝·백미당 무료 음료 등 호텔/백미당 혜택(상세 조건은 카드사 이벤트 페이지 확인)"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6742",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-hotel-lounge-drink-6743",
+   "kind": "card",
+   "title": "특급 호텔 라운지 무료 음료 1잔 제공",
+   "summary": "특급 호텔 라운지에서 무료 음료 1잔 제공",
+   "category": "해외/여행",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~12.31, 앰배서더 서울 풀만·안다즈 서울 강남·노보텔 앰배서더 서울 용산·파라다이스시티 등",
+    "호텔 라운지에서 무료 음료 1잔 제공(호텔별 지정 메뉴 택 1, 안다즈 서울 강남은 알코올 제외 전 메뉴)",
+    "일부 호텔 제외 기간 있음(안다즈 5/5·12/24·12/25·12/31, 노보텔 용산 12/24~25·12/30~31·세계불꽃축제일 등)",
+    "타 프로모션 중복 불가, 제공 메뉴·운영시간은 매장 사정에 따라 변경 가능"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6743",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-hotel-bakery-dining-6744",
+   "kind": "card",
+   "title": "특급 호텔 베이커리/다이닝 최대 3만원 할인",
+   "summary": "특급 호텔 베이커리·다이닝 최대 3만원 할인",
+   "category": "해외/여행",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~12.31, 앰배서더 서울 풀만·이비스 스타일 앰배서더 용산·카시아속초·웨스틴 조선 부산 등",
+    "호텔 베이커리/다이닝에서 최대 3만원 할인",
+    "리테일 품목 제외, 이비스 스타일 용산 할인 제외 기간 12/24~25·12/30~31·서울세계불꽃축제일",
+    "타 프로모션 중복 불가, 할인 제외 기간·제공 메뉴는 매장 사정에 따라 변경 가능"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6744",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-baekmidang-drink-6745",
+   "kind": "card",
+   "title": "백미당에서 무료 음료 1잔 제공",
+   "summary": "백미당 매장에서 무료 음료 1잔 제공(일부 매장 제외)",
+   "category": "기타",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-12-31",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "행사 기간 2027.01.01~12.31, 백미당 매장에서 무료 음료 1잔 제공",
+    "제외 매장: 교대점, 갤러리아 광교·대전·천안센터시티점, 김포공항점 등 일부 매장",
+    "참여 매장: 롯데·현대·신세계·갤러리아·AK플라자 입점 매장 및 D타워·IFC몰·판교·타임스퀘어 등"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6745",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  },
+  {
+   "id": "nh-202701-department-store-jan-6746",
+   "kind": "card",
+   "title": "2027년 1월 백화점·대형의류쇼핑센터 프로모션",
+   "summary": "1월 백화점·아울렛·스타필드 결제금액별 상품권·포인트 증정",
+   "category": "포인트/캐시백",
+   "startsAt": "2027-01-01",
+   "endsAt": "2027-02-09",
+   "entryRequired": false,
+   "cards": [],
+   "conditions": [
+    "기간 2027.01.01~02.09, 개인카드(비씨·선불·기프트 제외)",
+    "롯데백화점: 1/22~31 식품선물세트 30/60만원 이상 2/4만원, 1/29~2/5 화장품 20~100만원 이상 1~7만원 상품권",
+    "AK플라자: 1/1~3 패션 30~200만원 이상 3~20만원, 1/1~31 가전/가구 2~10백만원 이상 18~90만원(가구 26~130만원) AK상품권",
+    "현대아울렛: 1/18~2/6 명절선물세트 20/40만원 1/2만원, 1/29~2/9 전 브랜드 30~100만원 1~3만원 H.Point",
+    "롯데아울렛: 1/22~24 30~200만원 1~10만원, 1/29~31 패션 30만원 1만원 / 스타필드: 1/1~10 10/20만원 F&B 이용권"
+   ],
+   "url": "https://card.nonghyup.com/servlet/IpCb2002R.act?EVT_CRT_SQNO=6746",
+   "cashbackAmount": null,
+   "channel": "카드사 공식"
+  }
+ ]
+}
