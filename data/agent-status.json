@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T02:49:15+09:00",
+  "generatedAt": "2027-01-02T06:03:34+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -1009,13 +1009,20 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2027-01-02T03:00:00+09:00",
-      "lock": null,
+      "updatedAt": "2027-01-02T06:04:00+09:00",
+      "lock": {
+        "areas": [
+          "전 영역(Mr. Cards 카드·상품공시실·피킹률, 유튜브, 주식, 예적금·Earn, 호텔·여행, 미러 mr-sites)"
+        ],
+        "branch": "ai/chatgpt/data-2027-01-02-pickle",
+        "since": "2027-01-02T06:04:00+09:00",
+        "memo": "2027-01-02(토) 06:00 전 영역 통합 최신화 — 열린 PR #1163·#1125·#1095 등과 파일 충돌 회피"
+      },
       "lastMergedPR": {
-        "number": 1164,
-        "title": "chore(agent): 2027-01-02 21일차 야간 카드 검수 작업 잠금 (Pickle)",
-        "mergedAt": "2027-01-01T17:41:19Z",
-        "mergedAtKST": "2027-01-02 02:41"
+        "number": 1165,
+        "title": "data(2027-01-02): 21일차 야간 카드 검수 — B1 7장 피킹률 신규 산출(kt wiz·I-Campus·BLISS Mileage·YOLO·The Aureum·우체국 행福한 체크)",
+        "mergedAt": "2027-01-01T17:50:44Z",
+        "mergedAtKST": "2027-01-02 02:50"
       },
       "runs": [
         {
@@ -2799,6 +2806,18 @@
   },
   "locks": [
     {
+      "agent": "Pickle",
+      "areas": [
+        "전 영역(Mr. Cards 카드·상품공시실·피킹률, 유튜브, 주식, 예적금·Earn, 호텔·여행, 미러 mr-sites)"
+      ],
+      "branch": "ai/chatgpt/data-2027-01-02-pickle",
+      "pr": null,
+      "since": "2027-01-02 06:04",
+      "sinceRaw": "2027-01-02T06:04:00+09:00",
+      "ageHours": -0.0,
+      "note": ""
+    },
+    {
       "agent": "Grok",
       "areas": [
         "paymorevent/data/picking-review.json(삼성 카드만)",
@@ -2810,7 +2829,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 715.3,
+      "ageHours": 718.6,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -2987,6 +3006,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1165,
+      "title": "data(2027-01-02): 21일차 야간 카드 검수 — B1 7장 피킹률 신규 산출(kt wiz·I-Campus·BLISS Mileage·YOLO·The Aureum·우체국 행福한 체크)",
+      "agent": "Pickle",
+      "branch": "ai/chatgpt/data-2027-01-02-pickle",
+      "state": "MERGED",
+      "mergedAt": "2027-01-01T17:50:44Z",
+      "mergedAtKST": "2027-01-02 02:50",
+      "createdAt": "2027-01-01T17:49:52Z",
+      "createdAtKST": "2027-01-02 02:49",
+      "area": "12파일 · data/inbox/card-terms 4 · docs/ 4 · data/ 3 외 1곳",
+      "files": 12,
+      "url": "https://github.com/uio412-source/my-website/pull/1165"
+    },
     {
       "number": 1164,
       "title": "chore(agent): 2027-01-02 21일차 야간 카드 검수 작업 잠금 (Pickle)",
