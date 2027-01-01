@@ -295,8 +295,9 @@ export function eventCategory(o:Offer){
 }
 export function requiresEntry(o:Offer){return o.entryRequired??/응모|추첨|랜덤|출석/.test(o.title+' '+(o.participation??o.requirements).join(' '));}
 export function offerStatus(o:Offer,today=new Date(Date.now()+9*3600000).toISOString().slice(0,10)){
- if(o.status==='needs_review')return '조건 재확인';if(o.status==='official_hub')return '공식 이벤트 목록';
+ // 종료일이 지났으면 사람이 정한 상태(조건 재확인 등)보다 '종료'가 먼저입니다. 목록은 이미 빼는데 상세만 '조건 재확인'으로 뜨던 문제(2026-12-19 전수검사).
  if(o.status==='expired'||(o.endsAt&&o.endsAt<today))return '종료';
+ if(o.status==='needs_review')return '조건 재확인';if(o.status==='official_hub')return '공식 이벤트 목록';
  if(o.startsAt&&o.startsAt>today)return '예정';
  if(!o.startsAt&&o.startsAtLabel==='수신일'&&o.endsAt)return '수신 대상';if(!o.endsAt&&o.status==='active')return '진행 중';if(!o.startsAt||!o.endsAt)return '기간 확인 필요';return '진행 중';
 }
