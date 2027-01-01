@@ -299,7 +299,7 @@ def build_status(notes: dict, queue: dict, prs: list[dict] | None, previous: dic
         open_skips = [s for s in collect_skips({agent: doc}) if s["status"] in ("open", "workaround")]
         agents[agent] = {
             "noteFile": doc.get("_file"),
-            "role": doc.get("role") or doc.get("note") or "",
+            "role": {"Grok": "대안 탐색·검수", "Claude": "사이트 개발·검수", "Pickle": "정기 수집 전담·코드·문서"}.get(agent, doc.get("role") or doc.get("note") or ""),
             "updatedAt": doc.get("updatedAt"),
             "lock": doc.get("lock"),
             "lastMergedPR": ({"number": last["number"], "title": last["title"], "mergedAt": last["mergedAt"], "mergedAtKST": last["mergedAtKST"]} if last else None),
@@ -363,14 +363,14 @@ def render_md(status: dict, notes: dict) -> str:
     add("")
     add("| 에이전트 | 기록 파일(내 것만 고침) | 브랜치 | 수집 파일 이름 | 수집 PR 자동 머지 |")
     add("|---|---|---|---|---|")
-    add("| **ChatGPT** (예약 작업·Dot) | `data/agent-notes/chatgpt.json` | `ai/chatgpt/data-YYYY-MM-DD` | `YYYY-MM-DD-<출처>.json` (접미사 없음) | 됨(마지막 커밋 10분 뒤) |")
-    add("| **Claude** | `data/agent-notes/claude.json` | `ai/claude/<작업내용>` | `YYYY-MM-DD-<출처>-claude.json` | 안 됨(사람·에이전트가 확인 후 머지) |")
+    add("| **ChatGPT** (검수·개발) | `data/agent-notes/chatgpt.json` | `ai/chatgpt/<작업내용>` | — | — |")
+    add("| **Claude** (검수·개발) | `data/agent-notes/claude.json` | `ai/claude/<작업내용>` | — | — |")
     add("| **Pickle** | `data/agent-notes/pickle.json` | 수집 `ai/chatgpt/data-YYYY-MM-DD-pickle*` · 코드·문서 `ai/pickle/<작업내용>` | `YYYY-MM-DD-<출처>-pickle.json`, 같은 날 두 번째부터 `-pickle2`·`-pickle3` | 수집 PR만 됨 |")
-    add("| **Grok** (대안 탐색·반례 검토·수집/검수) | `data/agent-notes/grok.json` | 수집 `ai/chatgpt/data-YYYY-MM-DD-grok*` · 코드·문서·검수 `ai/grok/<작업내용>` | `YYYY-MM-DD-<출처>-grok.json`, 같은 날 두 번째부터 `-grok2`·`-grok3` | 수집 PR만 됨 |")
+    add("| **Grok** (검수·개발) | `data/agent-notes/grok.json` | `ai/grok/<작업내용>` | — | — |")
     add("")
-    add("- **`-pickle`은 Pickle만, `-claude`는 Claude만, `-grok`은 Grok만 씁니다.** 접미사 없는 수집 파일은 ChatGPT 것입니다.")
-    add("- 접미사는 영문 소문자·숫자·하이픈만. 같은 날 같은 출처를 둘이 모아도 파일 이름이 달라 겹치지 않습니다.")
-    add("- Pickle·Grok의 수집 브랜치는 `ai/chatgpt/data-`로 시작해야 자동 머지 대상이 됩니다. 커밋을 다 올린 뒤 PR을 엽니다. 이 PR은 워크플로만 머지합니다(직접 머지하지 않음). inbox 새 파일이 아닌 변경(기록·문서·기존 inbox 수정)은 `ai/<에이전트>/…` 브랜치로 따로 올립니다.")
+    add("- **정기 수집·재시도·inbox 제출은 Pickle 전담**입니다. 다른 에이전트는 코드·문서·검수 및 누락 제보를 담당합니다.")
+    add("- Pickle은 `python3 tools/data/inbox.py submit <새 파일 경로들>`로 확인합니다. 상세를 읽지 못한 행사는 보류하고 재시도 방법을 남깁니다.")
+    add("- Pickle의 수집 브랜치는 `ai/chatgpt/data-`로 시작해야 자동 머지 대상이 됩니다. 커밋을 다 올린 뒤 PR을 엽니다. 이 PR은 워크플로만 머지합니다(직접 머지하지 않음). inbox 새 파일이 아닌 변경(기록·문서·기존 inbox 수정)은 `ai/<에이전트>/…` 브랜치로 따로 올립니다.")
     add("- 새 에이전트가 들어오면 `ai/<이름>/…` 브랜치와 `data/agent-notes/<이름>.json`을 씁니다(표에 줄을 더하세요).")
     add("- **Mr. Deal(핫딜·온누리·브랜드·상품권 일정 포함)은 2026-12-02 Ahn 결정으로 전체 폐지. 관련 수집·게시를 하지 않는다.** 어느 에이전트도 Mr. Deal 관련 inbox·수집·게시 PR을 올리지 않는다.")
     add("")
@@ -378,7 +378,7 @@ def render_md(status: dict, notes: dict) -> str:
     add("")
     add("| 영역 | 기본 담당 | 규칙 |")
     add("|---|---|---|")
-    add("| `data/inbox/**` | ChatGPT · Pickle (수집) | 파일 이름 접미사로 분리(위 표). 다른 에이전트가 같은 종류·출처를 모을 때도 접미사를 다르게 |")
+    add("| `data/inbox/**` | Pickle 단독 | 새 파일만 제출하고 출처별 확인 결과와 다음 시작점을 기록 |")
     add("| `docs/roadmap.md` | 그날 작업한 에이전트 | 자기 작업이 끝날 때 한 일만 덧붙임(기존 줄 수정 금지) |")
     add("| `paymorevent/**` · `hotels/**` · `travel/**` · `assets/**` · `*.html` | Claude (코드) | 고치기 전에 잠금 표시. 같은 파일이 열린 PR에 있으면 그 PR이 머지된 뒤에 |")
     add("| `tools/data/**` · `docs/data-update.md` · `README.md` · `AGENTS.md` | 누구나 | 작은 변경만, 잠금 표시하고 한 PR에 한 가지 |")

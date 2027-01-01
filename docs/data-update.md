@@ -7,11 +7,11 @@
 - 큰 DB 파일(`paymorevent/data/*.json`, `cards.json.gz`, `hotels/*.json`, `travel/*.json`)은 **절대 직접 고치지 않습니다.**
 - `data/inbox/<종류>/YYYY-MM-DD-<출처>.json` 파일을 **새로 추가**하는 PR만 올립니다.
 - PR이 열리면 GitHub Actions(`수집 데이터 양식 검사`)가 양식을 검사하고(틀리면 빨간 X와 한국어 오류), `main`에 머지되면 배포 때 `tools/data/inbox.py merge`가 화면용 DB에 합칩니다.
-- `ai/chatgpt/data-*` 브랜치 PR은 **자동 머지**됩니다(`수집 PR 자동 머지`): 마지막 커밋 10분 뒤 `data/inbox` 새 파일만 있고 양식 검사를 통과하면 머지·배포. 그래서 **커밋을 다 올린 뒤에 PR을 여세요.** 기존 파일 수정·삭제나 inbox 밖 파일이 섞이면 자동 머지하지 않고 PR에 이유를 댓글로 남깁니다.
-- **머지 경로는 하나입니다(2026-12-12).** `ai/chatgpt/data-*` 수집 PR은 워크플로만 머지합니다. 올린 에이전트(Pickle·Grok 포함)는 직접 머지하지 않습니다 — 직접 머지하면 워크플로의 검사·배포·대기열 갱신을 건너뜁니다. inbox 기존 파일 수정, `docs/`·`data/agent-notes/`·화면 DB·코드처럼 inbox 새 파일이 아닌 것이 하나라도 섞이면 수집 PR이 아니므로 `ai/chatgpt/data-` 브랜치를 쓰지 말고 `ai/<에이전트>/…` 브랜치로 따로 올립니다(9장). 수집 파일과 기록·문서 수정이 같이 나오면 PR을 두 개로 나눕니다.
-- 같은 항목을 다음에 다시 수집하면(같은 `id`·같은 카드사+제목) **나중 파일 값이 이깁니다.** 매번 그 출처의 현재 내용 전체를 다시 담아도 됩니다.
+- 9장의 Pickle 수집 브랜치 PR은 **자동 머지**됩니다(`수집 PR 자동 머지`): 마지막 커밋 10분 뒤 `data/inbox` 새 파일만 있고 양식 검사를 통과하면 머지·배포. 그래서 **커밋을 다 올린 뒤에 PR을 여세요.** 기존 파일 수정·삭제나 inbox 밖 파일이 섞이면 자동 머지하지 않고 PR에 이유를 댓글로 남깁니다.
+- **머지 경로는 하나입니다(2026-12-12).** `ai/chatgpt/data-*` 수집 PR은 워크플로만 머지합니다. Pickle는 직접 머지하지 않습니다 — 직접 머지하면 워크플로의 검사·배포·대기열 갱신을 건너뜁니다. inbox 기존 파일 수정, `docs/`·`data/agent-notes/`·화면 DB·코드처럼 inbox 새 파일이 아닌 것이 하나라도 섞이면 수집 PR이 아니므로 `ai/chatgpt/data-` 브랜치를 쓰지 말고 `ai/<에이전트>/…` 브랜치로 따로 올립니다(9장). 수집 파일과 기록·문서 수정이 같이 나오면 PR을 두 개로 나눕니다.
+- 같은 id의 변경은 원문에서 바뀐 내용을 재확인하고 필수 상세를 모두 보존한 새 파일로 갱신합니다. 변경 없는 행사는 다시 넣지 않습니다.
 - 무엇을 먼저 모을지는 `data/collect-queue.json`(수집 대기열)에 있습니다. → **10장 실행 한도와 순서**
-- ChatGPT·Pickle·Claude가 함께 모읍니다. **작업을 시작하기 전에 9장 조율 규칙(대기열 · `data/inbox/` · 열린 PR 확인)을 먼저 보고 겹치지 않는 항목만 고릅니다.**
+- 정기 수집은 Pickle 한 곳에서만 합니다. **작업을 시작하기 전에 9장 조율 규칙(대기열 · `data/inbox/` · 열린 PR 확인)을 먼저 보고 겹치지 않는 항목만 고릅니다.**
 - 무엇이 됐고 **무엇이 안 됐는지**는 공용 현황판 `docs/agent-sync.md`·`data/agent-status.json`에 모입니다. 시작 전에 현황판 3·4장(잠금·실패 로그)을 보고, 끝나면 `data/agent-notes/<내 파일>.json`에 적고 `python tools/data/agent_sync.py`로 갱신합니다. → **9장**
 
 로컬 검사: `python tools/data/inbox.py validate` · 대기열 다시 만들기: `python tools/data/queue.py` · 현황판 갱신: `python tools/data/agent_sync.py`
@@ -20,9 +20,9 @@
 
 1. **고를 것 확인(9장)** — `data/collect-queue.json`의 `todo` · `data/inbox/**`의 key · 열린 PR · `docs/agent-sync.md` 잠금·실패 로그. 넷 중 하나라도 걸리면 그 항목은 건너뜁니다.
 2. **오늘 할 일(10장 표)** — 매일: 카드사 이벤트 → 상품공시실 → 상품설명서 10종. 토요일: 여행 이벤트 → 브랜드 서비스. 예산(페이지 45·레코드 250·파일 20, 토요일 70·350·30)의 80%를 쓰면 새 출처를 열지 않습니다.
-3. **파일 쓰기** — `data/inbox/<종류>/YYYY-MM-DD-<출처>[-<에이전트>].json` **새 파일만**(2장·각 장 표). 모르는 값은 `null`, 추측 금지, 공식 도메인만.
-4. **검사** — `python3 tools/data/inbox.py validate`가 통과할 때까지 고칩니다. 카드 혜택(`card-terms`)을 넣었으면 `python3 tools/data/picking_audit.py`에서 **0건 유지 항목**(14장 '검수 항목' 표 위 줄)이 늘지 않았는지 봅니다.
-5. **수집 PR** — 브랜치는 에이전트 상관없이 **`ai/chatgpt/data-YYYY-MM-DD[-<에이전트>]`**(9장 표). inbox 새 파일만 담고, **커밋을 다 올린 뒤** PR을 엽니다(12장 양식). 직접 머지하지 않습니다 — 워크플로가 10분 뒤 검사·머지·배포합니다.
+3. **파일 쓰기** — `data/inbox/<종류>/YYYY-MM-DD-<출처>-pickle.json` **새 파일만**(2장·각 장 표). 모르는 값은 `null`, 추측 금지, 공식 도메인만.
+4. **검사** — `python3 tools/data/inbox.py submit <이번 PR의 새 파일 경로들>`가 통과할 때까지 고칩니다. 카드 혜택(`card-terms`)을 넣었으면 `python3 tools/data/picking_audit.py`에서 **0건 유지 항목**(14장 '검수 항목' 표 위 줄)이 늘지 않았는지 봅니다.
+5. **수집 PR** — Pickle 브랜치는 **`ai/chatgpt/data-YYYY-MM-DD-pickle`**(9장 표). inbox 새 파일만 담고, **커밋을 다 올린 뒤** PR을 엽니다(12장 양식). 직접 머지하지 않습니다 — 워크플로가 10분 뒤 검사·머지·배포합니다.
 6. **기록 PR(따로)** — `data/agent-notes/<내 파일>.json`에 한 일·실패(`skipped`)를 적고 `python tools/data/agent_sync.py`(gh가 안 되면 `--no-gh`)로 현황판을 갱신해 **`ai/<에이전트>/…` 브랜치의 별도 PR**로 올립니다. 수집 PR에 섞으면 자동 머지가 멈춥니다.
 
 ### 최근 바뀐 규칙 (2026-12-01 ~ 12-19, 자세한 건 해당 장)
@@ -49,6 +49,9 @@
 ---
 
 ## 0. 데이터 지도 — 영역별로 무엇을 어디서 고치나 (2026-12-12 HJ "Mr. 사이트 전 영역 규칙서")
+
+**2027-01-01 수집 담당 변경** · inbox 6종은 Pickle 전담입니다. 표의 validate는 전체 파일 양식 검사이고 새 수집분은 9~10장 submit 검사까지 통과해야 합니다. 검수자는 누락 근거와 재시도 방법을 현황판에 남깁니다.
+
 
 모든 작업자(ChatGPT·Pickle·Claude·사람)가 **작업 전에 이 표에서 자기 영역 줄을 먼저 봅니다.** "직접 고침"이 아닌 파일은 손으로 고치지 않습니다.
 
@@ -100,8 +103,8 @@
 
 ## 2. 공통 규칙
 
-- 파일 이름: `YYYY-MM-DD-<영문 소문자 출처>.json` (예: `2026-11-21-hana.json`, `2026-11-21-koreanair.json`). **출처(카드사·회사) 하나당 파일 하나.** 같은 날 다른 에이전트도 모았다면 9장대로 뒤에 자기 접미사를 붙입니다(`2026-11-21-hana-pickle.json`).
-- `collectedAt`: 수집한 날, `collector`: 도구 이름(`ChatGPT`·`Pickle`·`Claude`).
+- 출처별 새 파일 `YYYY-MM-DD-<출처>-pickle.json`. 같은 날 추가분은 9장 순번을 따릅니다.
+- `collectedAt`은 파일 날짜(한국시간)와 같게, `collector`는 `Pickle`로 씁니다.
 - 금액은 **원 단위 정수**: 3천원 → `3000`, 1.5만원 → `15000`, 30만원 이상 → `300000`. 비율·마일 같은 혜택 크기는 문자열(`"10%"`, `"1.5마일"`).
 - 날짜는 `YYYY-MM-DD`. 모르면 `null`, 목록이 없으면 `[]`. **추측·계산해서 채우지 않습니다.**
 - 출처 주소는 **공식 도메인**만(카드사·국제브랜드·호텔 체인·항공사·면세점). 블로그·커뮤니티·비교 사이트 금지(간편결제사·발급 캐시백 공식 페이지만 예외: 네이버페이·카카오페이·토스페이·페이북, 3장 '간편결제사 카드 이벤트').
@@ -115,7 +118,7 @@
   "type": "card-events",
   "issuer": "하나카드",
   "collectedAt": "2026-11-21",
-  "collector": "ChatGPT",
+  "collector": "Pickle",
   "listUrls": ["https://m.hanacard.co.kr/MPAEVT100M.web"],
   "events": [
     {
@@ -141,7 +144,7 @@
 |---|---|
 | `issuer` | `신한카드` `KB국민카드` `삼성카드` `현대카드` `우리카드` `하나카드` `롯데카드` `NH농협카드` `BC카드` `IBK기업은행` 중 하나 |
 | `collectedAt` | 수집한 날 `YYYY-MM-DD` |
-| `collector` | 수집 도구 이름 (`ChatGPT`) |
+| `collector` | `Pickle` |
 | `listUrls` | 실제로 열어 본 공식 이벤트 목록 주소 |
 | `id` | `<카드사 영문>-<YYYYMM 시작월>-<영문 요약>` 소문자·숫자·하이픈. 카드사 영문: shinhan kb samsung hyundai woori hana lotte nh bc ibk |
 | `kind` | `card` 카드사 이벤트 / `cashback` **새로 발급**하면 주는 캐시백·연회비 환급 |
@@ -151,8 +154,8 @@
 | `startsAt` / `endsAt` | `YYYY-MM-DD`. 시작일 모르면 `null`. **끝나는 날이 없는 상시 안내는 넣지 않음.** 이미 끝난 것도 넣지 않음 |
 | `entryRequired` | 응모·참여 신청 버튼을 눌러야 하면 `true` |
 | `cards` | 대상 카드 이름(카드사 표기 그대로). 카드사 전체 대상이면 `[]` |
-| `conditions` | 받는 조건 0~6줄, 각 100자 이내. 대상·실적·지급 시기·제외만. 안내 문구 금지 |
-| `url` | 이벤트 상세 주소(없으면 목록 주소). https, 공식 도메인만 |
+| `conditions` | 실제 적용 조건 1~6줄, 각 100자 이내. 대상·실적·지급 시기·제외 등. 안내 문구 금지 |
+| `url` | 공식 이벤트 상세 주소(https). 목록만 확인되면 보류 |
 | `cashbackAmount` | 원 단위 정수(최대 금액). 현금성이 아니면 `null` |
 | `cashbackIsMaximum` | (선택) 금액이 "최대"면 `true` |
 | `channel` | (선택) 발급 경로. 기본 `카드사 공식`. 플랫폼 이벤트면 `네이버페이` `카카오페이` `페이북` `토스` 등 |
@@ -211,7 +214,7 @@
 {
   "type": "hotel-events",
   "collectedAt": "2026-11-21",
-  "collector": "ChatGPT",
+  "collector": "Pickle",
   "events": [
     {
       "id": "marriott-global-bonus-2026q4",
@@ -255,7 +258,7 @@
   "vendorType": "airline",
   "vendor": "대한항공",
   "collectedAt": "2026-11-21",
-  "collector": "ChatGPT",
+  "collector": "Pickle",
   "listUrls": ["https://www.koreanair.com/..."],
   "events": [
     {
@@ -288,7 +291,7 @@
   "type": "brand-services",
   "issuer": "삼성카드",
   "collectedAt": "2026-11-21",
-  "collector": "ChatGPT",
+  "collector": "Pickle",
   "programs": [
     {
       "id": "samsung-american-express-platinum-elite",
@@ -365,7 +368,7 @@
   "type": "card-terms",
   "issuer": "신한카드",
   "collectedAt": "2026-11-21",
-  "collector": "ChatGPT",
+  "collector": "Pickle",
   "cards": [
     {
       "cardId": "shinhan-201509030001",
@@ -499,7 +502,7 @@
   "type": "card-products",
   "issuer": "삼성카드",
   "collectedAt": "2026-11-21",
-  "collector": "ChatGPT",
+  "collector": "Pickle",
   "changes": [
     {
       "change": "new",
@@ -527,9 +530,9 @@
 
 - 새 날짜 필드를 넣어도 사이트에 바로 반영되지 않습니다. 쌓인 대기열은 사람이 "카드 상품 대기열 반영해 줘"라고 요청할 때 카드 DB에 넣습니다.
 
-## 9. 멀티 에이전트(ChatGPT · Pickle · Claude) 중복 방지 및 조율 규칙
+## 9. Pickle 수집과 검수 분담
 
-같은 대기열을 여러 에이전트(ChatGPT 예약 작업 · Pickle · Claude)가 번갈아 가며 모읍니다. 같은 항목을 두 번 모으면 시간과 레코드를 버리고, 같은 이름의 파일이 겹치면 PR이 충돌합니다. **작업을 시작하기 전에 아래 넷을 확인하고, 겹치지 않는 항목만 고릅니다.**
+정기 수집·재시도·inbox 제출은 **Pickle 전담**입니다. ChatGPT·Dot·Claude·Grok은 검수·오류 제보·코드·문서를 담당합니다. 기존 자동 갱신 스크립트와 독립 검수 일정은 유지합니다. 기존 자료를 확인하고 겹치지 않는 항목만 고릅니다.
 
 1. **대기열** `data/collect-queue.json` — `status`가 `todo`인 것만 고릅니다. `done`은 수집 완료, `valet-only`는 발레파킹만 넣어 둔 프로그램(라운지·공항 서비스가 남음)입니다. 파일 맨 위 `lastCollected`(종류별 최근 수집일)와 `nextStart`(종류별 다음 시작 key)에서 이어서 시작합니다. `eventSources`마다 붙은 `lastCollected`는 그 출처를 마지막으로 모은 날입니다(수집 파일 `listUrls`의 공식 도메인 기준, 호텔은 이벤트 `url`, `null`이면 아직 한 번도 안 모음) — 오래된 출처부터 챙기세요.
 2. **받은편지함** `data/inbox/**` — 파일 이름과 그 안의 `queueKey`·`cardId`·`id`를 모두 봅니다. 대기열이 낡았을 수 있으므로(자동 갱신이 아직 안 돌았거나 실패) 대기열에 `todo`로 남아 있어도 inbox에 key가 있으면 이미 한 항목입니다.
@@ -537,8 +540,8 @@
 4. **공용 현황판** `docs/agent-sync.md` · `data/agent-status.json` — 3장(잠금·열린 PR·다음 시작점)과 4장(실패·보류 로그)을 봅니다. 내가 하려는 항목이 4장에 `open`으로 있으면 같은 방법을 다시 시도하지 말고 거기 적힌 재시도 방법부터 씁니다.
 5. **피킹률 검수** — 카드 혜택·요율을 넣거나 고치는 작업이면 `python3 tools/data/picking_audit.py`로 전수 검사합니다. **0건 유지** 항목(A2·A4·A8·A9·A10·A11·A15·A16·C1·C2)이 늘었으면 고치고, A1·A3에 새 카드가 생겼으면 이유를 적습니다(14장 '검수 항목').
 
-- 고르지 않고 건너뛴 항목은 PR 본문 '건너뜀'·'다음 시작점'에 대기열 key로 적습니다. 같은 곳에서 같은 실패(로그인 필요·스크립트로만 그려짐 등)를 다음 에이전트가 반복하지 않습니다.
-- 수집한 항목은 `card-terms`의 `cardId`·`queueKey`, `brand-services`의 `queueKey`에 **대기열 key 그대로** 적습니다. 빠뜨리면 수집했는데도 대기열에 `todo`로 남아 다음 실행에서 또 모읍니다(검사 로그에 `안내:` 줄로 나옵니다).
+- 고르지 않고 건너뛴 항목은 PR 본문 '건너뜀'·'다음 시작점'에 대기열 key로 적습니다. 같은 곳에서 같은 실패(로그인 필요·스크립트로만 그려짐 등)를 다음 실행에서 반복하지 않습니다.
+- 수집한 항목은 `card-terms`의 `cardId`·`queueKey`, `brand-services`의 `queueKey`에 **대기열 key 그대로** 적습니다. 아직 대기열에 없는 신상품은 7장대로 cardId를 null로 두고 queueKey를 만들지 않습니다. 빠뜨리면 수집했는데도 대기열에 `todo`로 남아 다음 실행에서 또 모읍니다(검사 로그에 `안내:` 줄로 나옵니다).
 
 ### 에이전트별 파일·브랜치 이름
 
@@ -547,13 +550,10 @@
 
 | 에이전트 | 브랜치 | 파일 이름 |
 |---|---|---|
-| ChatGPT 예약 작업 | `ai/chatgpt/data-YYYY-MM-DD` | `YYYY-MM-DD-<출처>.json` |
 | Pickle | `ai/chatgpt/data-YYYY-MM-DD-pickle`, 같은 날 두 번째부터 `-pickle2`·`-pickle3` | `YYYY-MM-DD-<출처>-pickle.json`, `…-pickle2.json` |
-| Grok | 수집 `ai/chatgpt/data-YYYY-MM-DD-grok`, 같은 날 두 번째부터 `-grok2`·`-grok3` · 코드·문서·검수 `ai/grok/<작업내용>` | `YYYY-MM-DD-<출처>-grok.json`, `…-grok2.json` |
-| Claude·그 밖의 에이전트 | 수집 `ai/chatgpt/data-YYYY-MM-DD-<에이전트>`(예: `-claude`), 같은 날 두 번째부터 `-claude2` · 코드·문서·검수 `ai/<에이전트>/<작업내용>` | `YYYY-MM-DD-<출처>-<에이전트>.json` |
 
-- **수집 PR 브랜치는 에이전트가 누구든 `ai/chatgpt/data-`로 시작합니다**(자동 머지 워크플로가 이 접두사만 봅니다, `tools/data/automerge.py` `BRANCH_PREFIXES`). 예전 규칙대로 `ai/claude/data-…`로 올린 수집 PR #277(11-28)·#795(12-05)는 자동 머지 대상이 아니라 몇 주째 열려 있었습니다(2026-12-12 확인).
-- **Pickle은 브랜치·파일 이름에 반드시 `-pickle`을 붙이고, 다른 에이전트는 `-pickle`을 쓰지 않습니다.** 같은 날 같은 출처를 둘이 함께 모아도 파일이 겹치지 않습니다.
+- 자동 머지는 표의 Pickle 브랜치만 허용합니다. 브랜치명·파일명·collector는 제출 규약이며 계정 인증은 아닙니다.
+- 다른 에이전트는 수집 PR을 열거나 Pickle 이름을 쓰지 않습니다. 검수와 기록은 `ai/<에이전트>/<작업내용>`으로 분리합니다.
 - 접미사는 영문 소문자·숫자·하이픈만 씁니다(파일 이름 `YYYY-MM-DD-<영문 소문자 출처>.json`).
 - Pickle도 브랜치를 `ai/chatgpt/data-`로 시작하게 해 자동 머지 대상이 되게 하되, **커밋을 다 올린 뒤에 PR을 엽니다**(자동 머지는 마지막 커밋 10분 뒤에 봅니다).
 - 코드·문서를 고치는 PR(Pickle의 `ai/pickle/…` 등)은 자동 머지 대상이 아닙니다. 사람이 보고 머지합니다.
@@ -585,6 +585,15 @@
 
 ## 10. 실행 한도와 순서 (매일 한 번, 끝까지 마치기)
 
+### 상세 확인과 보류 기준
+
+- 매일 먼저 직전 보류 항목의 공식 상세·약관·공시 PDF를 확인합니다. 최초 재확인 대상은 #1158의 KB 20건입니다. 11장 KB 상세 경로를 확인하고, 기존 id로 변경분만 보완합니다. 종료된 행사를 새 행사로 올리지 않습니다.
+- 카드·여행 행사는 목록에서 발견한 뒤 공식 상세에서 대상 카드·판매 채널·응모 여부·결제/예약 기간·최소 금액·구간별 혜택·건당/월간 한도·선착순·지급일·제외/중복 조건 중 적용되는 것을 확인합니다. 발급 행사는 직전 이용 이력·유지 기간·회수 조건도 봅니다. 대상 미확인을 전체 대상으로, 응모 미확인을 false로 채우지 않습니다. 목록 완주 전에는 종료 판정을 하지 않습니다.
+- 상품설명서는 개정일·페이지, 전월실적 산정 제외와 혜택 제외, 할인 받은 결제의 실적 인정, 통합 한도·횟수·선택 서비스·현장할인을 구분합니다. 공시 변경은 시행일과 기존 회원 적용 여부를 확인합니다. 브랜드 서비스는 등급별 대상 카드·시설·동반인·예약·무료 시간·기간을 확인합니다. 호텔은 예약 마감과 숙박 기간·제외일·등록 여부를 구분합니다.
+- 숫자나 조건을 추측하지 않습니다. 필수 근거가 없으면 해당 행만 빼고 원문 URL·id·실패 이유·다음 방법을 기록합니다. 예산과 실패 제한을 지키고 미방문은 변경 없음으로 세지 않습니다. 토요일에는 미완료 브랜드 중 오래 밀린 항목부터, 발레만 있는 항목은 남은 서비스를 보완합니다.
+- `python3 tools/data/inbox.py submit data/inbox/card-events/2027-01-02-kb-pickle.json`처럼 실제 새 파일 경로를 모두 나열합니다. 전체 양식과 새 파일의 담당·날짜·중복 id·대기열 키, 카드·여행 이벤트의 목록 주소 재사용과 조건 누락을 검사합니다. 원문과 값의 일치는 Pickle이 별도로 대조합니다. 기존 자료는 validate와 배포 시 소급 차단하지 않습니다.
+- 병합 뒤 `lastCollected`를 해당 종류의 inbox 최신 collectedAt과 대조합니다. 같은 날 만든 대기열도 늦을 수 있습니다. 뒤처지면 자동 갱신 결과와 열린 PR을 확인하고 9장 절차로 재생성합니다.
+
 **하루 할 일** (한국시간 기준, 위에서부터 순서대로)
 
 | 순서 | 언제 | 할 일 | 대기열 |
@@ -609,7 +618,7 @@
 - 한 출처에서 두 번 실패(안 열림·스크립트로만 그려짐·로그인 필요)하면 건너뛰고 PR 본문에 적습니다.
 - 끝내지 못한 항목은 PR 본문 '다음 시작점'에 대기열 key로 적습니다.
 - 대기열 `data/collect-queue.json`에서 **status가 `todo`이고, `data/inbox/` 아래 어떤 파일에도 그 key(`queueKey`·`cardId`·`id`)가 없고, 열린 PR도 건드리지 않는 것**만 고릅니다(9장). 이렇게 하면 실행이 끊겨도 다음 번에 자연스럽게 이어집니다.
-- `card-terms`의 `cardId`·`queueKey`, `brand-services`의 `queueKey`는 **대기열 key 그대로** 적습니다. 빠뜨리면 다음 날 같은 걸 또 수집합니다.
+- `card-terms`의 `cardId`·`queueKey`, `brand-services`의 `queueKey`는 **대기열 key 그대로** 적습니다. 아직 대기열에 없는 신상품은 7장대로 cardId를 null로 두고 queueKey를 만들지 않습니다. 빠뜨리면 다음 날 같은 걸 또 수집합니다.
 - `valet-only`는 발레파킹만 손으로 넣어 둔 프로그램이라, 라운지·공항 서비스까지 채우러 다시 봐야 합니다.
 - PR은 커밋을 다 올린 뒤에 엽니다(검사를 통과하면 10분 뒤 자동 머지).
 
@@ -744,6 +753,7 @@
 
 ```
 ## 수집 결과
+예정 출처별로 확인 시각(KST) · 공식 URL · 마지막 페이지 · 신규/변경/중복/보류 건수 · 완료/변경 없음/부분 확인/실패/미방문 · 재시도 id와 방법을 남깁니다.
 | 종류 | 출처 | 레코드 | 대기열 key |
 |---|---|---|---|
 | card-terms | 신한카드 | 카드 12종 · 혜택 97줄 | shinhan-201509030001 외 11 |
@@ -758,7 +768,7 @@
 ## 다음 시작점
 cards: kb-09246 부터 · brandPrograms: lotte-visa-platinum 부터
 
-작업 도구: ChatGPT 예약 작업 / Pickle / Claude
+작업 도구: Pickle
 ```
 
 ## 13. 하지 말 것

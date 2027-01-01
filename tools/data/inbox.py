@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """수집 데이터 받은편지함(data/inbox) 검사·합치기.
 
-외부 수집기(ChatGPT 예약 작업 등)는 큰 DB 파일을 직접 고치지 않고
+수집 담당(Pickle)는 큰 DB 파일을 직접 고치지 않고
 data/inbox/<종류>/YYYY-MM-DD-<출처>.json 파일만 새로 추가합니다(표준 양식: docs/data-update.md).
 
   python tools/data/inbox.py validate   # PR 검사: 양식이 틀리면 실패(종료 코드 1)
@@ -1109,16 +1109,64 @@ todo·valet-only로 남아 있는 key를 로그에 남깁니다. 대기열은 py
     return notes
 
 
+def check_submission(docs, names, p: Problems):
+    """새 PR 범위만 검사한다. 기존 레코드의 같은 ID를 후속 PR에서 갱신할 수 있다."""
+    pending = {Path(name).relative_to(ROOT).as_posix() if Path(name).is_absolute()
+               and ROOT in Path(name).parents else Path(name).as_posix() for name in names}
+    if not pending:
+        p.add("submit", "이번 PR의 새 inbox 파일 경로를 지정하세요")
+    seen = {}
+    for kind, path, doc in docs:
+        rel = path.relative_to(ROOT).as_posix()
+        if rel not in pending:
+            continue
+        pending.remove(rel)
+        if doc["collector"] != "Pickle" or not re.search(r"-pickle[0-9]*\.json$", path.name):
+            p.add(rel, "수집 담당은 Pickle입니다. collector와 -pickle 접미사를 확인하세요")
+        if path.name[:10] != doc["collectedAt"]:
+            p.add(rel, "파일 날짜와 collectedAt이 다릅니다")
+        rows = {"card-terms": "cards", "brand-services": "programs",
+                "card-products": "changes"}.get(kind, "events")
+        for i, row in enumerate(doc[rows]):
+            where = f"{rel} {rows}[{i}] ({row.get('id') or row.get('queueKey') or i})"
+            if kind == "brand-services" or (kind == "card-terms" and (row.get("cardId") is not None or row.get("queueKey") is not None)):
+                key = row.get("queueKey")
+                if not isinstance(key, str) or not key.strip():
+                    p.add(where, "대기열 queueKey가 필요합니다")
+                elif kind == "card-terms" and key != row.get("cardId"):
+                    p.add(where, "cardId와 queueKey를 대기열 key로 맞추세요")
+            if kind == "card-products":
+                continue
+            for field in ("id", "queueKey", "cardId"):
+                value = row.get(field)
+                if not isinstance(value, str) or not value:
+                    continue
+                key = (kind, field, value)
+                if key in seen:
+                    p.add(where, f"{field} 중복 — {seen[key]}")
+                seen[key] = where
+            if kind in ("card-events", "travel-events"):
+                if row["url"].rstrip("/") in {url.rstrip("/") for url in doc["listUrls"]}:
+                    p.add(where, "목록 주소만 확인됨. 공식 상세 링크 재확인 필요")
+                if not any(c.strip() not in ("상세 참조", "확인 필요", "미확인", "없음", "-")
+                           for c in row["conditions"]):
+                    p.add(where, "대상·이용 조건 등 원문 근거가 있는 conditions 필요")
+    for name in sorted(pending):
+        p.add(name, "검사할 inbox 파일을 찾지 못했습니다")
+
+
 def main() -> int:
     cmd = sys.argv[1] if len(sys.argv) > 1 else "validate"
     p = Problems()
     docs = load_inbox(p)
     check_list_check_ids(docs, p)
+    if cmd == "submit" and not p:
+        check_submission(docs, sys.argv[2:], p)
     if p:
         print(f"받은편지함 양식 오류 {len(p)}건 (양식: docs/data-update.md)")
         for line in p:
             print(" -", line)
-        if cmd == "validate":
+        if cmd in ("validate", "submit"):
             return 1
         # 배포 때는 틀린 파일만 빼고 계속
         bad = {line.split(":")[0].split(" ")[0] for line in p}
