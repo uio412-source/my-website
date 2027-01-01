@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2027-01-02 06:44 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2027-01-02 06:45 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -79,6 +79,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
+| [#1170](https://github.com/uio412-source/my-website/pull/1170) | Pickle | `ai/pickle/record-2027-01-02` | 2027-01-02 06:44 | 3파일 · data/ 2 · docs/ 1 | chore(agent): 2027-01-02 전 영역 최신화 기록 — 카드 29건·제주항… |
 | [#1163](https://github.com/uio412-source/my-website/pull/1163) | ChatGPT | `ai/chatgpt/pickle-collection-qual…` | 2027-01-01 21:51 | 9파일 · tools/data 4 · data/ 2 · docs/ 2 … | Mr.sites 정기 수집을 Pickle로 일원화하고 신규 행사 상세·조건 검사 |
 | [#1125](https://github.com/uio412-source/my-website/pull/1125) | ChatGPT | `ai/chatgpt/stocks-universe-1226` | 2026-12-26 20:54 | 10파일 · data/ 3 · docs/ 3 · assets/ 2 외 … | Mr. Stocks 관심종목에 미국 지수·SCHD 구성종목 571개 추가 |
 | [#1095](https://github.com/uio412-source/my-website/pull/1095) | 기타 | `claude/shinhan-event-dates-2026-1…` | 2026-12-22 13:29 | 1파일 · data/inbox/card-events 1 | 신한카드 이벤트 6건 기간 연장 반영 |
@@ -110,7 +111,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | 에이전트 | 기록 파일 | 마지막 머지 PR | 반영 시각 | 다시 볼 것(open/workaround) |
 |---|---|---|---|---|
 | ChatGPT | `data/agent-notes/chatgpt.json` | - | - | 0건 |
-| ChatGPT Dot | **없음 — 만들어 주세요** | #1130 Stocks: enable watchlist charts f… | 2026-12-27 15:52 | 0건 |
+| ChatGPT Dot | **없음 — 만들어 주세요** | - | - | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 40건 |
 | Pickle | `data/agent-notes/pickle.json` | #1169 data(2027-01-02): NH농협카드 1월 이벤트 2… | 2027-01-02 06:35 | 41건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |

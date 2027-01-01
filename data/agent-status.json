@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T06:44:39+09:00",
+  "generatedAt": "2027-01-02T06:45:08+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -153,12 +153,7 @@
       "role": "",
       "updatedAt": null,
       "lock": null,
-      "lastMergedPR": {
-        "number": 1130,
-        "title": "Stocks: enable watchlist charts for 771 ETF/index constituents",
-        "mergedAt": "2026-12-27T06:52:01Z",
-        "mergedAtKST": "2026-12-27 15:52"
-      },
+      "lastMergedPR": null,
       "runs": [],
       "openIssues": 0
     },
@@ -1009,7 +1004,7 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2027-01-02T06:45:00+09:00",
+      "updatedAt": "2027-01-02T06:47:00+09:00",
       "lock": null,
       "lastMergedPR": {
         "number": 1169,
@@ -1018,6 +1013,13 @@
         "mergedAtKST": "2027-01-02 06:35"
       },
       "runs": [
+        {
+          "at": "2027-01-02T06:46:00+09:00",
+          "kind": "final-3site-check",
+          "pr": 1170,
+          "summary": "01-02 최종 3곳 대조(06:43 KST): dev(idx/hlv/yt 21:36 UTC·earn 21:37:03Z) / mir(21:38·21:38·yt 21:38·earn 21:38:43Z) / prod(21:38·21:38·yt 21:39·earn 21:39:53Z) — index 5종 12-31: QQQ 662.52(LV 693)·SPY 723.41(579)·GLD 326.88(989), KOSPI200 12-30 79,720(967), BTC 12-31 49,323.19(808). holdings_lv 13종: 069500 12-30 967·005930 972·000660 958, QQQ 693·SPY 579·VOO 605·SCHD 471·GLD 989·BTC-USD 808·NVDA 883·SPCX 468·GOOGL 891(12-31), ANT null(예외) — 3곳 일치. youtube_live 6채널 24편 3곳 동일(오선 D4Em-FOL2ns·올랜도 wbHPAujChLM·이지은 z39Ks4R4uFE·위폴 -2ivhpb2ULU·수페TV p8DpyEWuKYg·디벨롭몽 fhopeL33O7c 최신). earn 10종: USDT 4.48·USDC 4.72~4.73(실시간 차)·USDE 4.75·XUSD 2.88·TUSD 2.29·USD1 0.67·FDUSD 0.41·BFUSD 1.46·U 3.80·RWUSD 3.70. fx 12-31(built 01-01): USD 1,328.35·JPY100 816.95·EUR 1,406.06·CNY 199.26 3곳 동일. pay-events 60·pay-events-pay 6(네이버 4·토스 1·PAYCO 1)·vendor-events 15(제주항공 3건 추가: 4606·4620·4623)·hotels 30(updated 12-19) 3곳 동일. 신규 이벤트 상세 6건(KB 1002905·삼성 3766637·NH 6671·6687·6743·6746) dev·mir·prod 모두 200. PR: 잠금 #1166 · 수집 #1167(KB 1·삼성 1·제주 3)·#1169(NH 27) · 유튜브 #1168 · 미러 #111·#112 · 기록 #1170.",
+          "tests": "3곳 index·holdings_lv·youtube_live·earn·fx·pay-events·pay-events-pay·vendor-events·hotels·prep 대조 일치(USDC 4.72 vs 4.73 실시간 차만) · 신규 이벤트 상세 6건 3곳 200 · NH 상세 4건 3곳 200"
+        },
         {
           "at": "2027-01-02T06:44:00+09:00",
           "kind": "all-areas",
@@ -2818,11 +2820,21 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 719.2,
+      "ageHours": 719.3,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
+    {
+      "number": 1170,
+      "title": "chore(agent): 2027-01-02 전 영역 최신화 기록 — 카드 29건·제주항공 3건·유튜브 6편·3곳 대조",
+      "agent": "Pickle",
+      "branch": "ai/pickle/record-2027-01-02",
+      "createdAtKST": "2027-01-02 06:44",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "url": "https://github.com/uio412-source/my-website/pull/1170",
+      "draft": false
+    },
     {
       "number": 1163,
       "title": "Mr.sites 정기 수집을 Pickle로 일원화하고 신규 행사 상세·조건 검사",
@@ -3526,20 +3538,6 @@
       "area": "3파일 · data/ 2 · docs/ 1",
       "files": 3,
       "url": "https://github.com/uio412-source/my-website/pull/1131"
-    },
-    {
-      "number": 1130,
-      "title": "Stocks: enable watchlist charts for 771 ETF/index constituents",
-      "agent": "ChatGPT Dot",
-      "branch": "ai/dot/stocks-universe-1227",
-      "state": "MERGED",
-      "mergedAt": "2026-12-27T06:52:01Z",
-      "mergedAtKST": "2026-12-27 15:52",
-      "createdAt": "2026-12-27T06:50:11Z",
-      "createdAtKST": "2026-12-27 15:50",
-      "area": "15파일 · tools/ungjup 6 · assets/ 2 · 루트 2 외 5곳",
-      "files": 15,
-      "url": "https://github.com/uio412-source/my-website/pull/1130"
     }
   ],
   "queue": {
