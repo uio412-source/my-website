@@ -1,9 +1,15 @@
 {
   "agent": "ChatGPT",
-  "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-  "updatedAt": "2026-12-21T23:37:26+09:00",
+  "role": "ChatGPT·Dot — 수집 품질 검수, 코드·문서 개선. 정기 수집은 Pickle 전담.",
+  "updatedAt": "2027-01-01T21:50:28+09:00",
   "lock": null,
   "runs": [
+    {
+      "at": "2027-01-01T21:50:28+09:00",
+      "kind": "collection-review",
+      "summary": "Pickle 전담 규칙과 새 파일 제출 검사. #1158의 15개 파일 106건 중 KB 20건이 목록 주소·빈 조건으로 보류 대상. 기존 DB는 유지.",
+      "queueKeys": []
+    },
     {
       "at": "2026-12-21T23:37:26+09:00",
       "kind": "stocks-ui",
@@ -139,5 +145,13 @@
       ]
     }
   ],
-  "skipped": []
+  "skipped": [
+    {
+      "at": "2027-01-01T21:50:28+09:00",
+      "target": "Pickle 재확인 · #1158 KB국민 20건",
+      "reason": "목록 주소만 있고 조건이 비어 있음",
+      "retry": "11장 KB 상세 절차로 2027-01-01-kb-pickle.json의 유효 행사만 같은 id로 보완. 변경 확인 후 대기열 날짜 대조.",
+      "status": "open"
+    }
+  ]
 }

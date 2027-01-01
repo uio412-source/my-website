@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2027-01-01T07:02:33+09:00",
+  "generatedAt": "2027-01-01T21:50:28+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
-  "prFresh": true,
+  "prFresh": false,
   "agents": {
     "ChatGPT": {
       "noteFile": "data/agent-notes/chatgpt.json",
-      "role": "ChatGPT 예약 작업·Dot — 데이터 수집(data/inbox) 담당. 브랜치 ai/chatgpt/data-*, 파일 YYYY-MM-DD-<출처>.json(접미사 없음).",
-      "updatedAt": "2026-12-21T23:37:26+09:00",
+      "role": "ChatGPT·Dot — 수집 품질 검수, 코드·문서 개선. 정기 수집은 Pickle 전담.",
+      "updatedAt": "2027-01-01T21:50:28+09:00",
       "lock": null,
       "lastMergedPR": {
         "number": 1124,
@@ -16,6 +16,12 @@
         "mergedAtKST": "2026-12-26 16:20"
       },
       "runs": [
+        {
+          "at": "2027-01-01T21:50:28+09:00",
+          "kind": "collection-review",
+          "summary": "Pickle 전담 규칙과 새 파일 제출 검사. #1158의 15개 파일 106건 중 KB 20건이 목록 주소·빈 조건으로 보류 대상. 기존 DB는 유지.",
+          "queueKeys": []
+        },
         {
           "at": "2026-12-21T23:37:26+09:00",
           "kind": "stocks-ui",
@@ -151,7 +157,7 @@
           ]
         }
       ],
-      "openIssues": 0
+      "openIssues": 1
     },
     "ChatGPT Dot": {
       "noteFile": null,
@@ -169,7 +175,7 @@
     },
     "Claude": {
       "noteFile": "data/agent-notes/claude.json",
-      "role": "Claude — 사이트 코드·화면(paymorevent·hotels·travel·assets)과 도구·문서 개선 담당. 브랜치 ai/claude/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-claude.json.",
+      "role": "사이트 개발·검수",
       "updatedAt": "2026-12-18",
       "lock": null,
       "lastMergedPR": null,
@@ -1013,7 +1019,7 @@
     },
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
-      "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
+      "role": "정기 수집 전담·코드·문서",
       "updatedAt": "2027-01-01T07:02:00+09:00",
       "lock": null,
       "lastMergedPR": {
@@ -2474,7 +2480,7 @@
     },
     "Grok": {
       "noteFile": "data/agent-notes/grok.json",
-      "role": "Grok — 대안 경로 탐색(막힌 카드사·이벤트·공시실), 기존 DB·피킹률·혜택 표·발급 지원금 조건의 반례·오류·누락 검토, 데이터 수집/검수. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-grok*, 코드·문서·검수 ai/grok/<작업내용>, 수집 파일 YYYY-MM-DD-<출처>-grok.json.",
+      "role": "대안 탐색·검수",
       "updatedAt": "2026-12-03T07:30:00+09:00",
       "lock": {
         "areas": [
@@ -2808,7 +2814,7 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 695.5,
+      "ageHours": 710.3,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
@@ -3555,6 +3561,15 @@
     }
   },
   "skipped": [
+    {
+      "date": "2027-01-01",
+      "agent": "ChatGPT",
+      "target": "Pickle 재확인 · #1158 KB국민 20건",
+      "status": "open",
+      "reason": "목록 주소만 있고 조건이 비어 있음",
+      "retry": "11장 KB 상세 절차로 2027-01-01-kb-pickle.json의 유효 행사만 같은 id로 보완. 변경 확인 후 대기열 날짜 대조.",
+      "ref": ""
+    },
     {
       "date": "2026-12-12",
       "agent": "Claude",

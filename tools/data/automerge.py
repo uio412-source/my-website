@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """수집 PR 자동 머지 (.github/workflows/data-automerge.yml이 실행).
 
-ChatGPT 예약 작업 같은 수집기가 올린 PR이 아래를 모두 만족하면 main에 머지하고 배포를 돌립니다.
+Pickle이 올린 PR이 아래를 모두 만족하면 main에 머지하고 배포를 돌립니다.
 - 브랜치가 `ai/chatgpt/data-`로 시작하는 이 저장소 브랜치, 초안 아님, 받는 쪽이 main
 - 바뀐 파일이 전부 `data/inbox/<종류>/YYYY-MM-DD-<출처>.json` **새 파일**(수정·삭제·이름 변경 없음)
 - 마지막 커밋 후 MIN_AGE분이 지남(수집기가 아직 커밋을 올리는 중일 수 있어서)
-- main의 `tools/data/inbox.py validate` 통과. PR에서는 그 JSON 파일만 가져오고 PR 쪽 코드는 실행하지 않습니다.
+- main의 `tools/data/inbox.py submit` 통과. PR에서는 그 JSON 파일만 가져오고 PR 쪽 코드는 실행하지 않습니다.
 통과 못 한 PR은 그대로 두고 이유를 PR 댓글로 남깁니다(같은 커밋에는 한 번만).
 
   python tools/data/automerge.py              # 열린 수집 PR 전부
@@ -69,7 +69,7 @@ def age_minutes(sha: str) -> float:
 
 
 def validate(n: int, sha: str, names: list[str]) -> tuple[str, str]:
-    """main 체크아웃에 PR의 inbox 파일만 얹고 main의 inbox.py validate 실행 → ('ok'|'fail'|'moved', 기록)"""
+    """main 체크아웃에 PR의 inbox 파일만 얹고 main의 inbox.py submit 실행 → ('ok'|'fail'|'moved', 기록)"""
     ref = f"refs/automerge/{n}"
     sh("git", "fetch", "--quiet", "--no-tags", "--depth=1", "origin", f"+refs/pull/{n}/head:{ref}")
     try:
@@ -80,7 +80,7 @@ def validate(n: int, sha: str, names: list[str]) -> tuple[str, str]:
             if size > MAX_BYTES:
                 return "fail", f"`{name}`가 {size:,}바이트로 너무 큽니다(최대 {MAX_BYTES:,})"
         sh("git", "checkout", ref, "--", *names)
-        r = sh(sys.executable, "-I", "tools/data/inbox.py", "validate", check=False)
+        r = sh(sys.executable, "-I", "tools/data/inbox.py", "submit", *names, check=False)
         return ("ok" if r.returncode == 0 else "fail"), (r.stdout + r.stderr).strip()
     finally:  # data/inbox만 main 상태로 되돌림
         sh("git", "reset", "--quiet", "HEAD", "--", "data/inbox", check=False)
@@ -93,7 +93,7 @@ def comment_once(n: int, sha: str, text: str, dry: bool):
     mark = MARK.format(sha=sha)
     if any(mark in (c.get("body") or "") for c in api(f"repos/{REPO}/issues/{n}/comments", paginate=True)):
         return
-    body = f"{mark}\n**자동 머지 안 함** (`{sha[:7]}`)\n\n{text}\n\n고쳐서 새 커밋을 올리면 다시 검사합니다. 내용이 맞으면 직접 머지해도 됩니다."
+    body = f"{mark}\n**자동 머지 안 함** (`{sha[:7]}`)\n\n{text}\n\n고쳐서 새 커밋을 올리면 다시 검사합니다. 수집 PR은 워크플로에서만 머지합니다."
     if dry:
         print(f"  [dry-run] 댓글: {text[:200]}")
         return
@@ -111,6 +111,9 @@ def handle(pr: dict, dry: bool, min_age: float) -> str:
         return "skip"
     if not head["ref"].startswith(BRANCH_PREFIXES) or (head.get("repo") or {}).get("full_name") != REPO:
         return "skip"
+    if not re.fullmatch(r"ai/chatgpt/data-\d{4}-\d{2}-\d{2}-pickle[0-9]*", head["ref"]):
+        print(f"#{n}: Pickle 수집 브랜치만 자동 머지합니다(docs/data-update.md 9장)")
+        return "blocked"
     if pr.get("draft") or pr["base"]["ref"] != "main":
         print(f"#{n}: 초안이거나 main이 아닌 곳으로 가는 PR, 건너뜀")
         return "skip"
@@ -131,7 +134,7 @@ def handle(pr: dict, dry: bool, min_age: float) -> str:
         return "wait"
     if status == "fail":
         print(f"#{n}: 양식 검사 불통과\n{log}")
-        comment_once(n, sha, f"양식 검사(`tools/data/inbox.py validate`) 실패\n\n```\n{log[-3000:]}\n```", dry)
+        comment_once(n, sha, f"양식 검사(`tools/data/inbox.py submit`) 실패\n\n```\n{log[-3000:]}\n```", dry)
         return "blocked"
     if dry:
         print(f"#{n}: 통과 → [dry-run] 머지 안 함 ({len(files)}개 파일)")
