@@ -1,16 +1,17 @@
 {
  "agent": "Pickle",
  "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
- "updatedAt": "2027-01-02T06:04:00+09:00",
- "lock": {
-  "areas": [
-   "전 영역(Mr. Cards 카드·상품공시실·피킹률, 유튜브, 주식, 예적금·Earn, 호텔·여행, 미러 mr-sites)"
-  ],
-  "branch": "ai/chatgpt/data-2027-01-02-pickle",
-  "since": "2027-01-02T06:04:00+09:00",
-  "memo": "2027-01-02(토) 06:00 전 영역 통합 최신화 — 열린 PR #1163·#1125·#1095 등과 파일 충돌 회피"
- },
+ "updatedAt": "2027-01-02T06:45:00+09:00",
+ "lock": null,
  "runs": [
+  {
+   "at": "2027-01-02T06:44:00+09:00",
+   "kind": "all-areas",
+   "pr": 1167,
+   "summary": "2027-01-02(토) 06:00 전 영역 통합 최신화. ① 카드 이벤트 신규 29건(수집 PR #1167·#1169) — KB국민 1(1002905 「KB Pay 첫 만남 기념커피 쿠폰 받기」 2027.01.01~01.31, 목록 기준·상세 JS 미확인) · 삼성 1(3766637 「반얀트리 서울 다이닝 최대 15% 현장할인」 2026.12.29~2027.01.31, 브라우저 상세 확인; 엠베스트·단비교육 교육 제휴와 트립닷컴·여행사 무이자·하나투어·한진트래블은 기존 기준대로 제외) · NH농협 27(01-01 목록 RemoteDisconnected 이월분 — 목록 42건 6쪽 전수 후 DB 미매칭 27건을 상세 IpCb2002R 원문으로 등록: 1월 갱신 관리비 자동납부 6671·스피드메이트 6674·자동차 구매 6675·한국타이어 6676·NH pay 메가커피 6680·쿠팡와우/네이버+ 6683·넷플릭스/티빙/디즈니+ 6684·롯데시네마 6687·자동차보험 6688·6689·KTX 6693·MOVV 6694·해외 데이터 6695·쇼골프 6696·공항서비스 6697·개인사업자 무이자할부 6698·연회비 캐시백 6699·22만원 캐시백 6700·뱅크샐러드 6706·위카드 6742·백미당 6745 + 신규 1분기 생활편의 할부 6678·세금 할부 6679·한국잡월드 6692·특급 호텔 라운지 6743·베이커리/다이닝 6744·1월 백화점 프로모션 6746). 하나 63건·BC 49·롯데 41·카카오페이 15·네이버페이 25 전일과 동일(0). 브라우저: 삼성 목록 12건·우리 17건 전수(신규 각 1·0). 현대 목록·상품공시실 모두 '일시적으로 이용 어려움' 안내(87KB) → 미점검(12-25 수집분 최신). 신한 목록 SPA·PR #1095 대기, IBK URL 미확보, 토스페이·PAYCO 공개 목록 없음. ② 상품공시실: 신한 '일부 상품 발급 중단'(2015108_1119.html) MD5 037afb47… 전일과 동일(변동 없음). 현대 접속 불가·KB·우리·하나·NH·삼성·롯데·BC 미점검. ③ 피킹률: inbox merge 후 picking_audit 06:29 — 카드 1,582·요율 모델 490·피킹률 1,459·정리본 1,560·B1 112·B2 751·A1 6·A3 54·A5 25·A6 50·A7 236·A12 24, 0건 유지 항목(A2·A4·A8~A11·A13~A18·C1·C2) 전부 0(야간 검수 #1165와 동일, 회귀 없음). ④ 유튜브: 06:05 youtube_live.py 6채널 24편 요약 24/24. 로컬 자막 IpBlocked → 운영 Cloudflare 빌드(21:11 UTC)가 공개 자막으로 생성한 4줄 요약 6편을 PR #1168로 동기화 — 오선 D4Em-FOL2ns(12-31 요약)·JZxw-1XA5tM(12-30 요약), 올랜도 wbHPAujChLM(01-01)·iszyp6h49gk(12-31)·g8R_7xRFeAc(12-31), 디벨롭몽 fhopeL33O7c(12-31). 3곳 6채널 24편 동일. 미완료(요약 없음): 올랜도 wW-9fRMGPcQ(2027-01-01, 자막 IpBlocked). 오선 라이브 2편(t58h1y8j5XI·JuathqgZywE)은 '오늘의 요약' 규칙 외. test_youtube_live 통과. ⑤ 주식(줍줍LV): 1/1(금) 신정 휴장 — 국내 KRX 최근 거래일 12-30, 미국 12-31, BTC 12-31. 3곳 index: QQQ 12-31 662.52(LV 693)·SPY 723.41(579)·GLD 326.88(989)·KOSPI200 12-30 79,720(967)·BTC 12-31 49,323.19(808). holdings_lv 13종 069500 12-30 967·005930 972·000660 958, QQQ 693·SPY 579·VOO 605·SCHD 471·GLD 989·BTC-USD 808·NVDA 883·SPCX 468·GOOGL 891(12-31), ANT null 예외. ⑥ Earn 06:10 --check: USDT 4.48·USDC 4.73·USDE 4.75·XUSD 2.88·TUSD 2.29·USD1 0.67·FDUSD 0.41·BFUSD 1.46·U 3.80·RWUSD 3.70 → 3곳 earn checkedAt 21:37~21:39Z 동일값(USDC 4.72~4.73 실시간 차). 예적금(브라우저 01-02): 케이뱅크 내맘대로 12개월 3.81%·카카오뱅크 정기예금 1년 3.80%·토스뱅크 먼저 이자 받는 정기예금 3.1/3.3/3.6%·원하는 날 만기 1.8/3.3/3.4/3.5/3.8/3.0% → 저장값 일치(변동 없음). ⑦ 호텔·여행(토요일): hotels 30건 updated 12-19(3곳 동일). Accor 7오퍼·Hilton 16오퍼 제목 전일/12-31과 동일(신규 0), Hyatt offers 브라우저 확인 — 기등록 오퍼뿐(신규 0). Marriott offers.mi 404·IHG member-offers 404 → 미점검. travel: fx 12-31(USD 1,328.35·JPY100 816.95·EUR 1,406.06·CNY 199.26, built 01-01) 3곳 동일, pay-events 3곳 60, pay-events-pay 6(dev 06:27 빌드에서 PAYCO 회복), vendor-events 12→15. **제주항공 신규 3건**(브라우저 상세): 짐캐리 코트룸 16%(4606)·카카오페이 최대 10만원 즉시할인(4620)·두타몰 2% 쿠폰(4623) → travel-events inbox. 에어서울 4건 전일 동일(0). 진에어·티웨이·이스타·에어프레미아·아시아나·대한항공·면세점 4곳·인천공항·brand-services는 오늘 미점검. ⑧ 미러: #111(카드 2·제주 3·약관 5파일·유튜브 6편) 06:25 머지→06:26 배포, #112(NH 27건) 06:37 머지→06:38 배포. ⑨ 3곳 대조(06:43): dev idx/hlv 21:36·yt 21:36·earn 21:37:03Z / mir 21:38·21:38·yt 21:38·earn 21:38:43Z / prod 21:38·21:38·yt 21:39·earn 21:39:53Z — index 5종·hlv 13종·earn 10종·fx 12-31·pe 60·pp 6·vendor 15·hotels 30·yt 24편 3곳 일치, NH 신규 상세 dev·mir·prod 200.",
+   "tests": "inbox.py validate 769파일 통과(새 파일 4개: 2027-01-02 kb·samsung·jejuair·nh-pickle) · inbox.py merge 후 picking_audit 0건 유지(카드 1,582·피킹률 1,459·B1 112·C2 0) · test_youtube_live 통과 · binance_earn --check 성공 · 3곳 index·hlv·earn·fx·pe·pp·vendor·hotels·yt 대조 · NH 신규 상세 4건 3곳 200 · KB·삼성 상세 dev·mir·prod 200 · 유료 모델 0회",
+   "live": "https://uio412-source.github.io/my-website/ · https://uio412-source.github.io/mr-sites/ · https://mr-series.pages.dev/ — dev #1168 06:16·#1167 06:24·#1169 06:35 배포, 미러 #111 06:26·#112 06:38 배포, 운영 Cloudflare 21:38~21:39 UTC 빌드에서 NH 27건·제주 3건·유튜브 6편 반영"
+  },
   {
    "at": "2027-01-02T03:00:00+09:00",
    "kind": "card-terms",
@@ -1467,6 +1468,54 @@
  ],
  "skipped": [
   {
+   "target": "cards:hyundai-list-0102",
+   "reason": "현대카드 CPBEV0101_01.hc·상품공시실 CPUUG2001_04.hc 모두 200이지만 '일시적으로 이용 어려움' 안내(87KB) — 12-25 수집분 87건이 최신",
+   "retry": "현대카드 사이트 복구 후 브라우저 목록·상품공시실 대조",
+   "status": "open"
+  },
+  {
+   "target": "cards:shinhan-list-0102",
+   "reason": "신한 진행중 목록 SPA 빈 목록, 열린 PR #1095(claude, 기간 연장 6건) 대기 — 중복 회피 위해 미수집",
+   "retry": "PR #1095 머지 후 신한 상세 ID 검색 리드·목록 재확인",
+   "status": "open"
+  },
+  {
+   "target": "cards:ibk-list-0102",
+   "reason": "IBK 카드 이벤트 목록 정적 URL 미확보 — 이번 회차도 미수집",
+   "retry": "IBK 홈페이지 카드 이벤트 메뉴에서 URL 재확인",
+   "status": "open"
+  },
+  {
+   "target": "cards:naverpay-0102",
+   "reason": "네이버페이 프로모 페이지 개편으로 제목·기간 필드 없음 — 25건 전일과 동일 유지, 신규/변경 판별 불가",
+   "retry": "네이버페이 페이지 필드 복구 후 재대조",
+   "status": "open"
+  },
+  {
+   "target": "cards:products-0102",
+   "reason": "신한 '일부 상품 발급 중단'(2015108_1119.html) MD5 037afb47… 전일과 동일 확인. 현대 접속 불가('일시적으로 이용 어려움')·KB·우리·하나·NH·삼성·롯데·BC 상품공시실 미점검",
+   "retry": "현대 접속 회복 후 CPUUG2001_04.hc, 평일 회차에 나머지 7개사 순차 확인",
+   "status": "open"
+  },
+  {
+   "target": "hotels:marriott-ihg-0102",
+   "reason": "Marriott offers.mi 404(브라우저·API 302/_404), IHG member-offers 404 — 두 체인 오퍼 목록 미점검",
+   "retry": "각 체인 공식 오퍼 페이지의 새 경로 확인 후 대조",
+   "status": "open"
+  },
+  {
+   "target": "youtube:new-captions-0102",
+   "reason": "올랜도 킴 wW-9fRMGPcQ(2027-01-01) — 로컬 자막 IpBlocked, RSS 설명란 요점 없음. 운영 Cloudflare 빌드에도 요약이 안 붙어 목록 보류",
+   "retry": "자막 허용 러너 또는 설명란 요점 게시 후 4줄 요약 검토",
+   "status": "open"
+  },
+  {
+   "target": "travel:saturday-vendors-0102",
+   "reason": "토요일 몫 중 진에어·티웨이·이스타·에어프레미아·아시아나·대한항공, 면세점 4곳, 인천공항, brand-services 6~8개 미점검(제주항공·에어서울만 대조)",
+   "retry": "다음 토요일 회차에 남은 항공사·면세점·공항·brand-services 순차 수집",
+   "status": "open"
+  },
+  {
    "target": "cards:hyundai/lotte/shinhan lists 12-18",
    "reason": "현대카드 이벤트 페이지가 '일시적으로 이용 어려움' 안내(점검), 롯데 목록(LPBNFDA_V100.lc) 로딩 실패, 신한은 SPA 빈 목록 — 오늘 전수 대조 불가",
    "retry": "12-19 회차 브라우저로 재시도",
@@ -1772,7 +1821,8 @@
    "target": "cards:nh-list-0101",
    "reason": "NH농협 카드 이벤트 목록 POST card.nonghyup.com/servlet/IpCb2001R.act RemoteDisconnected 3회 실패 — 12-31 수집분 71건이 최신",
    "retry": "사이트 복구 후 POST 6쪽 재대조",
-   "status": "open"
+   "status": "resolved",
+   "ref": "PR #1169 (01-02): NH 목록 42건 6쪽 전수·DB 미매칭 27건 상세 IpCb2002R 확인 등록"
   },
   {
    "target": "cards:hyundai-list-0101",
@@ -1808,13 +1858,15 @@
    "target": "youtube:new-captions-0101",
    "reason": "오선 JZxw-1XA5tM(12-30), 올랜도 iszyp6h49gk·g8R_7xRFeAc(12-31), 디벨롭몽 fhopeL33O7c(12-31) — 자막 RequestBlocked·ReadTimeout, 설명란 요점 없음 → 요약 보류(목록 미노출). 오선 COPtdXP1Z9o(12-24) 기존 보류 유지",
    "retry": "자막 허용 러너 또는 설명란 요점 게시 후 4줄 요약 검토",
-   "status": "open"
+   "status": "resolved",
+   "ref": "PR #1168 (01-02): 운영 빌드 자막 4줄 요약 6편 동기화(JZxw-1XA5tM·iszyp6h49gk·g8R_7xRFeAc·fhopeL33O7c·D4Em-FOL2ns·wbHPAujChLM)"
   },
   {
    "target": "hotels:other-chains-0101",
    "reason": "Accor deals-corner ko 전일과 완전 동일(신규 0) 확인. Hilton offers 응답 7B 차단, Marriott·Hyatt·IHG 미점검 — 12-31 확인값 유지",
    "retry": "다음 회차에 각 체인 공식 오퍼 페이지 대조",
-   "status": "open"
+   "status": "resolved",
+   "ref": "01-02: Accor·Hilton·Hyatt 3곳 대조 완료(신규 0), Marriott offers.mi 404·IHG member-offers 404는 별도 open 기록"
   },
   {
    "target": "savings:domestic-0101",

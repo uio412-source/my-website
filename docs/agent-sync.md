@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2027-01-02 06:03 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2027-01-02 06:44 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,10 @@ _자동 생성 2027-01-02 06:03 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1169](https://github.com/uio412-source/my-website/pull/1169) | Pickle | data(2027-01-02): NH농협카드 1월 이벤트 27건 (Pickle) | 2027-01-02 06:35 | 1파일 · data/inbox/card-events 1 | 머지 |
+| [#1167](https://github.com/uio412-source/my-website/pull/1167) | Pickle | data(2027-01-02): 카드 이벤트 2건·제주항공 3건 (Pickle) | 2027-01-02 06:24 | 3파일 · data/inbox/card-events 2 · data/inbox/tra… | 머지 |
+| [#1168](https://github.com/uio412-source/my-website/pull/1168) | Pickle | data(insights): 유튜브 새 영상 요약 동기화 — 6편(오선 2·올랜도 3·디벨롭몽 1) | 2027-01-02 06:16 | 1파일 · data/ 1 | 머지 |
+| [#1166](https://github.com/uio412-source/my-website/pull/1166) | Pickle | chore(agent): 2027-01-02 전 영역 최신화 작업 잠금 (Pickle) | 2027-01-02 06:05 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1165](https://github.com/uio412-source/my-website/pull/1165) | Pickle | data(2027-01-02): 21일차 야간 카드 검수 — B1 7장 피킹률 신규 산출(kt wiz·I-… | 2027-01-02 02:50 | 12파일 · data/inbox/card-terms 4 · docs/ 4 · data… | 머지 |
 | [#1164](https://github.com/uio412-source/my-website/pull/1164) | Pickle | chore(agent): 2027-01-02 21일차 야간 카드 검수 작업 잠금 (Pickle) | 2027-01-02 02:41 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1162](https://github.com/uio412-source/my-website/pull/1162) | Pickle | chore(agent): 01-01 최종 3곳 대조 기록 — pp 3곳 6건 회복·신규 상세 200 | 2027-01-01 07:02 | 3파일 · data/ 2 · docs/ 1 | 머지 |
@@ -58,10 +62,6 @@ _자동 생성 2027-01-02 06:03 KST · `python tools/data/agent_sync.py` · 기�
 | [#1146](https://github.com/uio412-source/my-website/pull/1146) | Pickle | chore(agent): 12-30 최종 확인 보완 — prod 3곳 대조 시각·PAYCO 일시 누락 sk… | 2026-12-30 06:46 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1145](https://github.com/uio412-source/my-website/pull/1145) | Pickle | chore(agent): 12-30 전 영역 최신화 기록 — 카드 6건·유튜브 2편·미국 12-29 종가·… | 2026-12-30 06:36 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1143](https://github.com/uio412-source/my-website/pull/1143) | Pickle | data(card-events): 12-30 카드 이벤트 6건 (BC·NH·KB·하나·삼성) — Pickle | 2026-12-30 06:28 | 5파일 · data/inbox/card-events 5 | 머지 |
-| [#1144](https://github.com/uio412-source/my-website/pull/1144) | Pickle | data(insights): 유튜브 새 영상 요약 동기화 — 이지은 W_XzA2fKoBY·위폴 HGO9KV… | 2026-12-30 06:26 | 1파일 · data/ 1 | 머지 |
-| [#1142](https://github.com/uio412-source/my-website/pull/1142) | Pickle | chore(agent): 12-30 전 영역 최신화 작업 잠금 (Pickle) | 2026-12-30 06:18 | 3파일 · data/ 2 · docs/ 1 | 머지 |
-| [#1141](https://github.com/uio412-source/my-website/pull/1141) | Pickle | chore(agent): 12-29 전 영역 최신화 기록 (Pickle) | 2026-12-29 06:41 | 3파일 · data/ 2 · docs/ 1 | 머지 |
-| [#1137](https://github.com/uio412-source/my-website/pull/1137) | Pickle | data: 수집 2026-12-29 (하나 신규 1·갱신 1, BC 신규 1) | 2026-12-29 06:31 | 2파일 · data/inbox/card-events 2 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,6 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Pickle | `전 영역(Mr. Cards 카드·상품공시실·피킹률, 유튜브, 주식, 예적금·Earn, 호텔·여행, 미러 mr-sites)` | `ai/chatgpt/data-2027-01-02-pickle` | - | 2027-01-02 06:04 | 1시간 안 |  |
 | Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 719시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
@@ -113,7 +112,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | ChatGPT | `data/agent-notes/chatgpt.json` | - | - | 0건 |
 | ChatGPT Dot | **없음 — 만들어 주세요** | #1130 Stocks: enable watchlist charts f… | 2026-12-27 15:52 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 40건 |
-| Pickle | `data/agent-notes/pickle.json` | #1165 data(2027-01-02): 21일차 야간 카드 검수 —… | 2027-01-02 02:50 | 36건 |
+| Pickle | `data/agent-notes/pickle.json` | #1169 data(2027-01-02): NH농협카드 1월 이벤트 2… | 2027-01-02 06:35 | 41건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 | Wepoll-insight | **없음 — 만들어 주세요** | - | - | 0건 |
 | 기타 | **없음 — 만들어 주세요** | - | - | 0건 |
@@ -122,7 +121,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 상태 — `open` 다시 볼 것 · `workaround` 다른 경로로 처리함 · `resolved` 해결됨
 
-### 다시 볼 것 (open) — 119건
+### 다시 볼 것 (open) — 124건
 
 - **2026-12-12 · Claude · **
   - 사유: 변환기가 새 정리본을 옮기지 못함(무실적 기본과 조건부 혜택 구분·혼합 실적 기간·구간별 통합 한도 근거 부족·옮길 줄 없음) — 예전 계획 유지, 정리본 원문 재검수 필요
@@ -413,6 +412,9 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 - **- · Pickle · cards:hyundai-list-0101**
   - 사유: 현대카드 CPBEV0101_01.hc curl 타임아웃(000) 지속 — 12-25 수집분 87건이 최신
   - 재시도: 사이트 복구 후 브라우저 목록 대조
+- **- · Pickle · cards:hyundai-list-0102**
+  - 사유: 현대카드 CPBEV0101_01.hc·상품공시실 CPUUG2001_04.hc 모두 200이지만 '일시적으로 이용 어려움' 안내(87KB) — 12-25 수집분 87건이 최신
+  - 재시도: 현대카드 사이트 복구 후 브라우저 목록·상품공시실 대조
 - **- · Pickle · cards:hyundai-list-1224**
   - 사유: 12-25 수집분(3D1062 등 87건)이 최신. 12-29 06:10 CPBEV0101_01.hc·apiCPBEV0101_05s.hc 15초 연결 타임아웃(2회) — 오늘 전수 대조 불가
   - 재시도: 사이트 복구 후 POST apiCPBEV0101_05s.hc(rnum=1·index=0·evntCtgrVl=06)로 1쪽 87건 대조
@@ -425,6 +427,9 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 - **- · Pickle · cards:ibk-list-0101**
   - 사유: IBK 이벤트 목록 정적 URL 미확보
   - 재시도: IBK 홈페이지 카드 이벤트 메뉴에서 URL 재확인
+- **- · Pickle · cards:ibk-list-0102**
+  - 사유: IBK 카드 이벤트 목록 정적 URL 미확보 — 이번 회차도 미수집
+  - 재시도: IBK 홈페이지 카드 이벤트 메뉴에서 URL 재확인
 - **- · Pickle · cards:ibk-list-1223**
   - 사유: IBK 이벤트 목록 ingListEvent.ibk 경로 404 — 정적 URL 미확보
   - 재시도: IBK 홈페이지 카드 이벤트 메뉴에서 URL 재확인
@@ -434,11 +439,14 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 - **- · Pickle · cards:naverpay-0101**
   - 사유: 네이버페이 프로모 페이지 개편 — promotionId·cardCode·promotionOffer 4필드만 노출(제목·기간 없음)으로 신규/변경 판별 불가, 12-31 수집분 25건 유지
   - 재시도: 네이버페이 페이지 필드 복구 후 재대조
-- **- · Pickle · cards:nh-list-0101**
-  - 사유: NH농협 카드 이벤트 목록 POST card.nonghyup.com/servlet/IpCb2001R.act RemoteDisconnected 3회 실패 — 12-31 수집분 71건이 최신
-  - 재시도: 사이트 복구 후 POST 6쪽 재대조
+- **- · Pickle · cards:naverpay-0102**
+  - 사유: 네이버페이 프로모 페이지 개편으로 제목·기간 필드 없음 — 25건 전일과 동일 유지, 신규/변경 판별 불가
+  - 재시도: 네이버페이 페이지 필드 복구 후 재대조
 - **- · Pickle · cards:products-0101**
   - 사유: 신한 '일부 상품 발급 중단'(2015108_1119.html) MD5 037afb47… 전일과 동일 확인. 현대 접속 불가·KB·우리·하나·NH·삼성·롯데·BC 상품공시실 미점검
+  - 재시도: 현대 접속 회복 후 CPUUG2001_04.hc, 평일 회차에 나머지 7개사 순차 확인
+- **- · Pickle · cards:products-0102**
+  - 사유: 신한 '일부 상품 발급 중단'(2015108_1119.html) MD5 037afb47… 전일과 동일 확인. 현대 접속 불가('일시적으로 이용 어려움')·KB·우리·하나·NH·삼성·롯데·BC 상품공시실 미점검
   - 재시도: 현대 접속 회복 후 CPUUG2001_04.hc, 평일 회차에 나머지 7개사 순차 확인
 - **- · Pickle · cards:products-1224**
   - 사유: 현대 상품공시실(CPUUG2001_04.hc) 접속 장애, 삼성 상품공시실(UHPPCI0141M0.jsp)은 JS 렌더(검색 0건) — KB·우리·하나·NH·롯데·BC 상품공시실 오늘 미점검. 신한 '일부 상품 발급 중단'(12-15)만 변동 없음 확인
@@ -458,6 +466,9 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 - **- · Pickle · cards:shinhan-list-0101**
   - 사유: 신한 진행중 목록 SPA 빈 목록, 열린 PR #1095(claude, 기간 연장 6건) 대기 — 중복 회피 위해 미수집
   - 재시도: PR #1095 머지 후 신한 상세 ID 검색 리드·목록 재확인
+- **- · Pickle · cards:shinhan-list-0102**
+  - 사유: 신한 진행중 목록 SPA 빈 목록, 열린 PR #1095(claude, 기간 연장 6건) 대기 — 중복 회피 위해 미수집
+  - 재시도: PR #1095 머지 후 신한 상세 ID 검색 리드·목록 재확인
 - **- · Pickle · cards:shinhan-list-1223**
   - 사유: 신한 진행중 목록 SPA 빈 목록 — 열린 PR #1095(기간 연장 6건)와 중복 회피 위해 12-28도 미수집
   - 재시도: PR #1095 머지 후 재확인
@@ -467,9 +478,9 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 - **- · Pickle · hotels:ihg-offers-1223**
   - 사유: IHG member-offers URL이 onerewards tier-benefits로 리다이렉트 — 오퍼 목록 미확인(2X NO LIMITS는 기등록 ihg-2x-2027q1)
   - 재시도: IHG offers 페이지에서 신규 프로모 직접 확인
-- **- · Pickle · hotels:other-chains-0101**
-  - 사유: Accor deals-corner ko 전일과 완전 동일(신규 0) 확인. Hilton offers 응답 7B 차단, Marriott·Hyatt·IHG 미점검 — 12-31 확인값 유지
-  - 재시도: 다음 회차에 각 체인 공식 오퍼 페이지 대조
+- **- · Pickle · hotels:marriott-ihg-0102**
+  - 사유: Marriott offers.mi 404(브라우저·API 302/_404), IHG member-offers 404 — 두 체인 오퍼 목록 미점검
+  - 재시도: 각 체인 공식 오퍼 페이지의 새 경로 확인 후 대조
 - **- · Pickle · hotels:other-chains-1230**
   - 사유: 12-31 Accor deals-corner ko(570,476B) 7오퍼 모두 상시·기존 → 신규 0. Hilton·Marriott·Hyatt·IHG 브라우저/정적 대조는 오늘도 미실시
   - 재시도: 다음 회차에 각 체인 공식 오퍼 페이지 대조
@@ -479,11 +490,14 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 - **- · Pickle · tests:picking-parity-0101**
   - 사유: paymorevent picking-parity 37건 중 1건 실패(ibk-033103 — public/ai/cards.json의 pickingRate가 현재 계산과 불일치, 당일 변경과 무관한 빌드 산출물 stale)
   - 재시도: 배포 빌드 산출물 갱신 또는 export 재생성 후 재확인
+- **- · Pickle · travel:saturday-vendors-0102**
+  - 사유: 토요일 몫 중 진에어·티웨이·이스타·에어프레미아·아시아나·대한항공, 면세점 4곳, 인천공항, brand-services 6~8개 미점검(제주항공·에어서울만 대조)
+  - 재시도: 다음 토요일 회차에 남은 항공사·면세점·공항·brand-services 순차 수집
 - **- · Pickle · youtube:captions**
   - 사유: 12-18 자막 요청 ReadTimeout·watch 페이지 LOGIN_REQUIRED — 캡션 기반 자동 요약 6편(오선 eSBa7CLx9Z4·atlWZJD0IHM, 올랜도 FUqfvFPR1cc·UijBPkEptDI·TUKdwFfjaGI, 위폴 47jqTJNO2Ew·E7CmQwehC8Y·yPdy5w1z5hU, 수페TV cSfDvFbQLwg)의 reviewed 승격 불가
   - 재시도: Mac 로컬 요약 동기화 또는 자막 허용 러너에서 재시도
-- **- · Pickle · youtube:new-captions-0101**
-  - 사유: 오선 JZxw-1XA5tM(12-30), 올랜도 iszyp6h49gk·g8R_7xRFeAc(12-31), 디벨롭몽 fhopeL33O7c(12-31) — 자막 RequestBlocked·ReadTimeout, 설명란 요점 없음 → 요약 보류(목록 미노출). 오선 COPtdXP1Z9o(12-24) 기존 보류 유지
+- **- · Pickle · youtube:new-captions-0102**
+  - 사유: 올랜도 킴 wW-9fRMGPcQ(2027-01-01) — 로컬 자막 IpBlocked, RSS 설명란 요점 없음. 운영 Cloudflare 빌드에도 요약이 안 붙어 목록 보류
   - 재시도: 자막 허용 러너 또는 설명란 요점 게시 후 4줄 요약 검토
 - **- · Pickle · youtube:new-captions-1223**
   - 사유: 12-23 새 영상 3편(올랜도 SfbihIKeBmU·수페TV 8YXmEm2wQbo·디벨롭몽 8WjN50tX1AM)은 자막 기반 captions 자동 요약 — 제작자 설명에 요약 근거 없어 reviewed 승격 보류
@@ -529,7 +543,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
   - 사유: 우리 T1 체크카드 신청 증정·카드의정석2 SPIKE 배구팬 혜택 — 카드 발급 홍보라 제외
   - 대신 이렇게: —
 
-### 해결됨 (resolved) — 32건
+### 해결됨 (resolved) — 35건
 
 - **2026-11-29 · Grok · G마켓 상품 페이지 최종가 확인(쿤룬 L5 등)**
   - 사유: item.gmarket.co.kr 상품 페이지가 curl 403이라 뽐뿌에 올라온 전자기기 후보의 공식 최종가(카드·쿠폰 차감 전후)를 확인하지 못함
@@ -587,10 +601,18 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
   - 사유: 박지훈의 ACTION을 CATCH!(2026-12-03~12-23, 응모) — 상세 조건이 JS 렌더로 노출되지 않아 등록 보류
   - 해결 방법: 브라우저로 IpCb2002R.act 상세 렌더 후 조건 확인
   - 참고: PR #1083 (12-21): 롯데 58건·현대 1쪽·신한 상세·NH 목록 70건 전수 대조 완료
+- **- · Pickle · cards:nh-list-0101**
+  - 사유: NH농협 카드 이벤트 목록 POST card.nonghyup.com/servlet/IpCb2001R.act RemoteDisconnected 3회 실패 — 12-31 수집분 71건이 최신
+  - 해결 방법: 사이트 복구 후 POST 6쪽 재대조
+  - 참고: PR #1169 (01-02): NH 목록 42건 6쪽 전수·DB 미매칭 27건 상세 IpCb2002R 확인 등록
 - **- · Pickle · cards:woori-list-1230**
   - 사유: 우리카드 H1BNF202S00.do 정적 페이지 JS 렌더 — 12-30 이번 회차 미점검(12-29 06:10 브라우저 48건 대조 이후 변동 미확인)
   - 해결 방법: 브라우저로 bnf02/prgevnt 목록 재확인
   - 참고: PR #1152 (12-31): 브라우저 H1BNF202S00.do 더보기 2회 45건 전수 → 신규 1건(삼성월렛 해외결제 갤럭시 경품 30006632) 등록, 상세 movePrgEvntDtl.do?evntSrno=30006632 확인
+- **- · Pickle · hotels:other-chains-0101**
+  - 사유: Accor deals-corner ko 전일과 완전 동일(신규 0) 확인. Hilton offers 응답 7B 차단, Marriott·Hyatt·IHG 미점검 — 12-31 확인값 유지
+  - 해결 방법: 다음 회차에 각 체인 공식 오퍼 페이지 대조
+  - 참고: 01-02: Accor·Hilton·Hyatt 3곳 대조 완료(신규 0), Marriott offers.mi 404·IHG member-offers 404는 별도 open 기록
 - **- · Pickle · mirror:hotels/events.json**
   - 사유: 미러 라이브 31건(개발·운영 29건). 예약 마감된 accor-2x-stay-dine-festive-2026(bookBy 12-13)·accor-qatar-link-1000-2026(bookBy 12-14)이 미러에서만 남음
   - 해결 방법: 미러 병합 코드가 bookBy 지난 항목을 제외하도록 맞춘 뒤 재생성
@@ -627,6 +649,10 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
   - 사유: 12-31 06:27 KST 운영 Cloudflare 빌드에서 PAYCO 1건(휴그랩 9% 할인) 누락으로 5건(dev·mir 6건) — PAYCO 조회 일시 0건 패턴
   - 해결 방법: 다음 Cloudflare 재빌드(dev 배포 후 cf-public 갱신)에서 6건 회복 확인; 계속 5건이면 deploy.yml workflow_dispatch
   - 참고: 06:49:04 KST 운영 Cloudflare 빌드(e167db9)에서 pe-pay 6건 회복(네이버 4·토스 1·PAYCO 1) — dev·mir·prod 6건
+- **- · Pickle · youtube:new-captions-0101**
+  - 사유: 오선 JZxw-1XA5tM(12-30), 올랜도 iszyp6h49gk·g8R_7xRFeAc(12-31), 디벨롭몽 fhopeL33O7c(12-31) — 자막 RequestBlocked·ReadTimeout, 설명란 요점 없음 → 요약 보류(목록 미노출). 오선 COPtdXP1Z9o(12-24) 기존 보류 유지
+  - 해결 방법: 자막 허용 러너 또는 설명란 요점 게시 후 4줄 요약 검토
+  - 참고: PR #1168 (01-02): 운영 빌드 자막 4줄 요약 6편 동기화(JZxw-1XA5tM·iszyp6h49gk·g8R_7xRFeAc·fhopeL33O7c·D4Em-FOL2ns·wbHPAujChLM)
 - **- · Pickle · youtube:new-captions-1230**
   - 사유: 자막 RequestBlocked·RSS 설명란에 요점/챕터 4개 미만 — 오선 elBU1I3kssE(12-28)·COPtdXP1Z9o(12-24), 올랜도 JQ3BnrvuF6A·cl4deUPpi9c(12-29)·TdHTenQooWE(12-28, 설명란은 해시태그 3개뿐), 위폴 X5LWKnnNbn8(12-29, 타임라인 2줄), 수페TV p8DpyEWuKYg(12-29)
   - 해결 방법: 자막 허용 러너 또는 설명란 요점 게시 후 4줄 reviewed 검토
