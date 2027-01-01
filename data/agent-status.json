@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T07:02:33+09:00",
+  "generatedAt": "2027-01-02T02:41:05+09:00",
   "repo": "uio412-source/my-website",
   "how": "python tools/data/agent_sync.py 로 다시 만듭니다. 손으로 고치지 마세요. 기록은 data/agent-notes/<에이전트>.json.",
   "prFresh": true,
@@ -1014,13 +1014,20 @@
     "Pickle": {
       "noteFile": "data/agent-notes/pickle.json",
       "role": "Pickle(Claude 기반) — 데이터 수집(data/inbox)과 코드·문서 작업. 수집 브랜치 ai/chatgpt/data-YYYY-MM-DD-pickle*, 코드·문서 ai/pickle/<작업내용>, 수집 파일 접미사 -pickle·-pickle2·-pickle3.",
-      "updatedAt": "2027-01-01T07:02:00+09:00",
-      "lock": null,
+      "updatedAt": "2027-01-02T02:45:00+09:00",
+      "lock": {
+        "areas": [
+          "전 영역(Mr. Cards 카드 상품 전수 검수·피킹률, 이벤트·호텔·여행 최신화, 미러 mr-sites)"
+        ],
+        "branch": "ai/chatgpt/data-2027-01-02-pickle",
+        "since": "2027-01-02T02:45:00+09:00",
+        "memo": "2027-01-02(토) 21일차 야간 카드 검수 — 열린 PR #1163·#1125·#1095 등과 파일 충돌 회피"
+      },
       "lastMergedPR": {
-        "number": 1161,
-        "title": "chore(agent): 2027-01-01 전 영역 최신화 기록·잠금 해제 (Pickle)",
-        "mergedAt": "2026-12-31T21:54:09Z",
-        "mergedAtKST": "2027-01-01 06:54"
+        "number": 1162,
+        "title": "chore(agent): 01-01 최종 3곳 대조 기록 — pp 3곳 6건 회복·신규 상세 200",
+        "mergedAt": "2026-12-31T22:02:43Z",
+        "mergedAtKST": "2027-01-01 07:02"
       },
       "runs": [
         {
@@ -2797,6 +2804,18 @@
   },
   "locks": [
     {
+      "agent": "Pickle",
+      "areas": [
+        "전 영역(Mr. Cards 카드 상품 전수 검수·피킹률, 이벤트·호텔·여행 최신화, 미러 mr-sites)"
+      ],
+      "branch": "ai/chatgpt/data-2027-01-02-pickle",
+      "pr": null,
+      "since": "2027-01-02 02:45",
+      "sinceRaw": "2027-01-02T02:45:00+09:00",
+      "ageHours": -0.1,
+      "note": ""
+    },
+    {
       "agent": "Grok",
       "areas": [
         "paymorevent/data/picking-review.json(삼성 카드만)",
@@ -2808,11 +2827,21 @@
       "pr": null,
       "since": "2026-12-03 07:30",
       "sinceRaw": "2026-12-03T07:30:00+09:00",
-      "ageHours": 695.5,
+      "ageHours": 715.2,
       "note": "평일 7시 점검·삼성카드 전수 대조"
     }
   ],
   "openPRs": [
+    {
+      "number": 1163,
+      "title": "Mr.sites 정기 수집을 Pickle로 일원화하고 신규 행사 상세·조건 검사",
+      "agent": "ChatGPT",
+      "branch": "ai/chatgpt/pickle-collection-quality",
+      "createdAtKST": "2027-01-01 21:51",
+      "area": "9파일 · tools/data 4 · data/ 2 · docs/ 2 외 1곳",
+      "url": "https://github.com/uio412-source/my-website/pull/1163",
+      "draft": false
+    },
     {
       "number": 1125,
       "title": "Mr. Stocks 관심종목에 미국 지수·SCHD 구성종목 571개 추가",
@@ -2975,6 +3004,20 @@
     }
   ],
   "recentPRs": [
+    {
+      "number": 1162,
+      "title": "chore(agent): 01-01 최종 3곳 대조 기록 — pp 3곳 6건 회복·신규 상세 200",
+      "agent": "Pickle",
+      "branch": "ai/pickle/record-0101-final2",
+      "state": "MERGED",
+      "mergedAt": "2026-12-31T22:02:43Z",
+      "mergedAtKST": "2027-01-01 07:02",
+      "createdAt": "2026-12-31T22:02:36Z",
+      "createdAtKST": "2027-01-01 07:02",
+      "area": "3파일 · data/ 2 · docs/ 1",
+      "files": 3,
+      "url": "https://github.com/uio412-source/my-website/pull/1162"
+    },
     {
       "number": 1161,
       "title": "chore(agent): 2027-01-01 전 영역 최신화 기록·잠금 해제 (Pickle)",
@@ -3492,34 +3535,6 @@
       "area": "1파일 · data/ 1",
       "files": 1,
       "url": "https://github.com/uio412-source/my-website/pull/1124"
-    },
-    {
-      "number": 1123,
-      "title": "chore(agent): 12-26 운영 pay-events-pay Cloudflare 재빌드 회귀 기록",
-      "agent": "Pickle",
-      "branch": "ai/pickle/record-2026-12-26-cf",
-      "state": "MERGED",
-      "mergedAt": "2026-12-25T21:43:28Z",
-      "mergedAtKST": "2026-12-26 06:43",
-      "createdAt": "2026-12-25T21:43:14Z",
-      "createdAtKST": "2026-12-26 06:43",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/1123"
-    },
-    {
-      "number": 1122,
-      "title": "chore(agent): 12-26 전 영역 최신화 기록 — 항공사 3건·카드 신규 0·피킹률 0건 유지·3곳 대조",
-      "agent": "Pickle",
-      "branch": "ai/pickle/record-2026-12-26-all",
-      "state": "MERGED",
-      "mergedAt": "2026-12-25T21:34:11Z",
-      "mergedAtKST": "2026-12-26 06:34",
-      "createdAt": "2026-12-25T21:33:42Z",
-      "createdAtKST": "2026-12-26 06:33",
-      "area": "3파일 · data/ 2 · docs/ 1",
-      "files": 3,
-      "url": "https://github.com/uio412-source/my-website/pull/1122"
     }
   ],
   "queue": {
