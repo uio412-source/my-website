@@ -1,0 +1,187 @@
+{
+ "type": "card-terms",
+ "issuer": "우체국예금",
+ "collectedAt": "2027-01-02",
+ "collector": "Pickle",
+ "cards": [
+  {
+   "cardId": "post-650108600101",
+   "queueKey": "post-650108600101",
+   "name": "우체국 행福한 체크카드(MASTER)",
+   "cardType": "debit",
+   "status": "active",
+   "url": "https://mall.epostbank.go.kr/IPCDCI0000.do?gds_cd=650108600101",
+   "termsUrl": null,
+   "docDate": "2026-05-11",
+   "annualFee": [
+    {
+     "brand": "Mastercard",
+     "amount": 0
+    }
+   ],
+   "brands": [
+    "Mastercard"
+   ],
+   "minimumSpend": 300000,
+   "spendBasis": "전월 1일~말일 국내 이용금액",
+   "grace": "발급월 포함 다음 달 말일까지 일반 5천원·우체국 1만2천원",
+   "spendExclusions": [
+    "교통카드·현금카드 이용액",
+    "후불교통 등 신용카드 이용액",
+    "해외 이용액",
+    "우편서비스 이용액(우체국 서비스 실적에서만)"
+   ],
+   "benefitExclusions": [
+    "상품권·기프트카드·선불카드 구매·충전",
+    "해외 이용액",
+    "후불교통 등 신용카드 이용액"
+   ],
+   "benefits": [
+    {
+     "label": "병원·약국",
+     "place": "종합병원·병원·한방병원·치과병원·의원·한의원·치과의원·약국",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "shared": "일반서비스 한도",
+     "limits": "통합 5천·1만·2만원(전월 30·50·100만원)",
+     "conditions": [
+      "병·의원·약국 합산 월 4회",
+      "조산원·산후조리원·동물병원·건강진단·한약방 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ]
+    },
+    {
+     "label": "학원",
+     "place": "예체능학원·외국어학원·보습학원",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "shared": "일반서비스 한도",
+     "limits": "통합 5천·1만·2만원(전월 30·50·100만원)",
+     "conditions": [
+      "온라인 결제 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ]
+    },
+    {
+     "label": "대형마트",
+     "place": "이마트·홈플러스·롯데마트",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "shared": "일반서비스 한도",
+     "limits": "통합 5천·1만·2만원(전월 30·50·100만원)",
+     "conditions": [
+      "월 2회",
+      "온라인·상품권·SSM 제외"
+     ],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ]
+    },
+    {
+     "label": "문화",
+     "place": "인터파크·YES24 온라인 공연 예매",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "shared": "일반서비스 한도",
+     "limits": "통합 5천·1만·2만원(전월 30·50·100만원)",
+     "conditions": [],
+     "sharedTiers": [
+      {
+       "spend": 300000,
+       "cap": 5000
+      },
+      {
+       "spend": 500000,
+       "cap": 10000
+      },
+      {
+       "spend": 1000000,
+       "cap": 20000
+      }
+     ]
+    },
+    {
+     "label": "우편",
+     "place": "우편·소포·EMS·우표 구매 등 우편서비스",
+     "value": "12%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "shared": "우체국서비스 한도",
+     "limits": "월 1만2천원(전월 30만원 이상)",
+     "conditions": [],
+     "sharedCap": 12000
+    },
+    {
+     "label": "우체국쇼핑",
+     "place": "우체국쇼핑",
+     "value": "10%",
+     "valueType": "캐시백",
+     "minimumSpend": 300000,
+     "cap": null,
+     "capScope": null,
+     "shared": "우체국서비스 한도",
+     "limits": "월 1만2천원(전월 30만원 이상)",
+     "conditions": [],
+     "sharedCap": 12000
+    }
+   ],
+   "sources": [
+    {
+     "file": "정리본 limits 통합 5천·1만·2만원(전월 30·50·100만원) 구간을 sharedTiers로 옮김",
+     "docDate": "2027-01-02"
+    }
+   ]
+  }
+ ]
+}

@@ -3,7 +3,7 @@
 > `python3 tools/data/picking_audit.py --md docs/picking-audit.md`가 만든 검사 결과입니다. 손으로 고치지 말고 다시 생성하세요.
 > 화면과 같은 순서(`catalog-snapshot.json` → `verified-card-rules.json.gz` → `terms-rules.json.gz` → `picking-review.json`)로 계산하고, `pickingOptions()`(lib/catalog-model.ts)를 그대로 옮겨 쓴 사본입니다.
 
-- 검사일 2027-01-01 02:46 · 카드 1,582장 · 요율 모델 있음 490장 · 피킹률 계산됨 1,452장 · 상품설명서 정리본 1,560장 · 요율 확인 대기(rewardCoveragePending) 56장
+- 검사일 2027-01-02 02:47 · 카드 1,582장 · 요율 모델 있음 490장 · 피킹률 계산됨 1,459장 · 상품설명서 정리본 1,560장 · 요율 확인 대기(rewardCoveragePending) 55장
 
 ## A1 수수료 면제를 요율에 더한 카드(가정과 원문 확인) — 6건
 
@@ -160,7 +160,7 @@
 - 현대카드MY BUSINESS the Orange (`hyundai-mbto`) {"label": "이동 경비 10%", "note": "M포인트 1:1 원화 환산 여부 확인"}
 - 현대카드ZERO Edition3(포인트형) (`hyundai-mzroe3`) {"label": "국내외 가맹점", "note": "M포인트 1:1 원화 환산 여부 확인"}
 
-## A7 (자동 제외) 정액·입장형 혜택을 피킹률에서 뺀 카드 — 외식 지정 브랜드·영화관·입장형·쿠폰형 정액·연 n회 — 233건
+## A7 (자동 제외) 정액·입장형 혜택을 피킹률에서 뺀 카드 — 외식 지정 브랜드·영화관·입장형·쿠폰형 정액·연 n회 — 236건
 
 - 신세계 푸빌라 (`bc-102603`) {"excluded": ["특별 할인 (실적, 한도 제한 없음) 신세계백화점 아카데미 2.7% 할인(이용률 낮은 업종)"], "picking": 1.7}
 - Shopping & Joy (쇼핑앤조이) (`ibk-756545`) {"excluded": ["온라인 쇼핑 25%(건당 정액(쿠폰형))", "스타벅스 50%(건당 정액(쿠폰형))"], "picking": 2.0}
@@ -168,6 +168,8 @@
 - 그린카드 v2 (`ibk-756273`) {"excluded": ["영화 20%(정액·입장형 업종)"], "picking": 2.82}
 - 부자되세요 더 마일리지(체크) (`ibk-756228`) {"excluded": ["영화 2,000원 청구할인 20%(정액·입장형 업종)"], "picking": 0.45}
 - 알토스카드 (`ibk-101642`) {"excluded": ["외식 20%(적용처 아웃백·빕스·애슐리 — 정액·입장형 업종)"], "picking": 2.22}
+- 참! 좋은 kt wiz카드(신용) (`ibk-755889`) {"excluded": ["불고기브라더스 20% 현장할인 20%(현장할인형)"], "picking": 3.33}
+- 참! 좋은 kt wiz카드(체크) (`ibk-755892`) {"excluded": ["불고기브라더스 20% 현장할인 20%(현장할인형)"], "picking": 2.22}
 - ALL point 카드 (`kb-09162`) {"excluded": ["롯데월드 50%(이용률 낮은 업종)", "에버랜드 50%(이용률 낮은 업종)", "캐리비안베이 30%(이용률 낮은 업종)"], "picking": 1.7}
 - American Express Blue Card (`kb-09115`) {"excluded": ["패밀리레스토랑 30%(정액·입장형 업종)"], "picking": 3.84}
 - American Express Rose Gold Card (`kb-09116`) {"excluded": ["온라인 면세점 5%(면세점 할인)"], "picking": 4.44}
@@ -220,9 +222,7 @@
 - 내일배움카드(신용) (`nh-90000207`) {"excluded": ["외식 10%(적용처 아웃백·빕스·온더보더 — 정액·입장형 업종)"], "picking": 4.52}
 - 올바른FLEX카드 (`nh-90010051`) {"excluded": ["영화30%(정액·입장형 업종)", "영화 30%(정액·입장형 업종)"], "picking": 5.28}
 - 인천 New아이모아카드(신용) (`nh-90010043`) {"excluded": ["패밀리레스토랑 5%(정액·입장형 업종)", "놀이공원 자유이용권 50%(이용률 낮은 업종)", "지역 협력가맹점 주차료 50%·이용료 20~30%(현장할인형)"], "picking": 2.26}
-- 전북 New 아이조아카드(신용) (`nh-90010210`) {"excluded": ["패밀리 레스토랑 할인 5%(정액·입장형 업종)"], "picking": 2.57}
-- 충남 다자녀행복키움카드(신용) (`nh-90010045`) {"excluded": ["패밀리 레스토랑 할인 5%(정액·입장형 업종)", "놀이공원·문화시설 50%/30%(이용률 낮은 업종)"], "picking": 3.53}
-- … 외 173건 (--detail 로 전체 표)
+- … 외 176건 (--detail 로 전체 표)
 
 ## A8 정리본 적용처가 정액·입장형이거나 쿠폰형·현장할인형인데 계산에 남은 혜택(pickingExclude 누락) — 0건
 
@@ -291,18 +291,14 @@
 
 없음.
 
-## B1 상품설명서 정리본은 있는데 피킹률이 비는 카드 — 119건
+## B1 상품설명서 정리본은 있는데 피킹률이 비는 카드 — 112건
 
 - BC 후불하이패스카드_SIM타입 (`bc-103132`) {"issuer": "BC 바로카드", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
 - BC 후불하이패스카드_카드형 (`bc-103183`) {"issuer": "BC 바로카드", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
-- BLISS Mileage (`ibk-104506`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
 - BLISS.5 (IBK) TOP (`ibk-034721`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
-- I-Campus(일상생활형) (`ibk-104311`) {"issuer": "IBK기업은행", "termBenefits": 6, "minimumSpend": 300000, "rates": 0, "pending": true, "benefits": 2}
 - IBK-Syrup카드(신용) (`ibk-037086`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 300000, "rates": 0, "pending": false, "benefits": 2}
 - IBK-Syrup카드(체크) (`ibk-038357`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 300000, "rates": 0, "pending": false, "benefits": 2}
 - 일년의 설렘 (`ibk-927248`) {"issuer": "IBK기업은행", "termBenefits": 3, "minimumSpend": 500000, "rates": 0, "pending": true, "benefits": 2}
-- 참! 좋은 kt wiz카드(신용) (`ibk-755889`) {"issuer": "IBK기업은행", "termBenefits": 11, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
-- 참! 좋은 kt wiz카드(체크) (`ibk-755892`) {"issuer": "IBK기업은행", "termBenefits": 8, "minimumSpend": 200000, "rates": 0, "pending": false, "benefits": 2}
 - 하이틴즈(Hi TEENS Check) (`ibk-100026`) {"issuer": "IBK기업은행", "termBenefits": 2, "minimumSpend": 100000, "rates": 0, "pending": true, "benefits": 2}
 - 후불 하이패스카드 (`ibk-737263`) {"issuer": "IBK기업은행", "termBenefits": 1, "minimumSpend": 0, "rates": 0, "pending": true, "benefits": 1}
 - KB Pay 챌린지+카드 (`kb-09114`) {"issuer": "KB국민카드", "termBenefits": 3, "minimumSpend": 800000, "rates": 0, "pending": false, "benefits": 2}
@@ -353,7 +349,11 @@
 - 스타벅스 삼성카드 (`samsung-aap1870`) {"issuer": "삼성카드", "termBenefits": 4, "minimumSpend": 500000, "rates": 0, "pending": false, "benefits": 2}
 - 화물복지 삼성체크카드 (`samsung-abp1517`) {"issuer": "삼성카드", "termBenefits": 3, "minimumSpend": 0, "rates": 0, "pending": true, "benefits": 2}
 - Real Zero 부경대 학생증 파트너 체크 (`suhyup-841`) {"issuer": "수협은행", "termBenefits": 2, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
-- … 외 59건 (--detail 로 전체 표)
+- Real Zero 체크카드 (`suhyup-806`) {"issuer": "수협은행", "termBenefits": 2, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 1}
+- 119 소방사랑 GS칼텍스 신한카드 Big Plus (`shinhan-202207140001`) {"issuer": "신한카드", "termBenefits": 5, "minimumSpend": 200000, "rates": 0, "pending": false, "benefits": 2}
+- E1 LPG 화물복지 신한카드 (`shinhan-202401290001`) {"issuer": "신한카드", "termBenefits": 5, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
+- HD현대오일뱅크 55 화물복지 신한카드 (`shinhan-202504010002`) {"issuer": "신한카드", "termBenefits": 4, "minimumSpend": 0, "rates": 0, "pending": false, "benefits": 2}
+- … 외 52건 (--detail 로 전체 표)
 
 ## B2 정리본 혜택 표가 카드 DB보다 자세한 카드 — 751건
 
