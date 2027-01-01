@@ -1,6 +1,6 @@
 # 🤝 GPT · Claude · Pickle 공용 작업 현황판
 
-_자동 생성 2027-01-01 07:02 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
+_자동 생성 2027-01-02 02:41 KST · `python tools/data/agent_sync.py` · 기계용 JSON은 [`data/agent-status.json`](../data/agent-status.json)_
 
 > **작업 시작 전에 이 파일과 `data/agent-status.json`, `data/collect-queue.json`(`todo`만), `data/inbox/`의 key, 열린 PR을 봅니다.**
 > **끝나면 `data/agent-notes/<내 파일>.json`에 한 일·실패·다음 시작점을 적고 `python tools/data/agent_sync.py`를 돌립니다.**
@@ -37,6 +37,7 @@ _자동 생성 2027-01-01 07:02 KST · `python tools/data/agent_sync.py` · 기�
 
 | PR | 에이전트 | 내용 | 반영 시각 | 영역(파일) | 상태 |
 |---|---|---|---|---|---|
+| [#1162](https://github.com/uio412-source/my-website/pull/1162) | Pickle | chore(agent): 01-01 최종 3곳 대조 기록 — pp 3곳 6건 회복·신규 상세 200 | 2027-01-01 07:02 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1161](https://github.com/uio412-source/my-website/pull/1161) | Pickle | chore(agent): 2027-01-01 전 영역 최신화 기록·잠금 해제 (Pickle) | 2027-01-01 06:54 | 3파일 · data/ 2 · docs/ 1 | 머지 |
 | [#1158](https://github.com/uio412-source/my-website/pull/1158) | Pickle | data(2027-01-01): 카드·페이 이벤트 수집 — BC 29·롯데 26·KB 20·카카오페이 15… | 2027-01-01 06:45 | 15파일 · data/inbox/card-events 15 | 머지 |
 | [#1160](https://github.com/uio412-source/my-website/pull/1160) | Pickle | fix(card-events): 2027년 1월 연장·월간 갱신 이벤트 기간 정정 (하나·KB·BC·우리) | 2027-01-01 06:34 | 7파일 · data/inbox/card-events 7 | 머지 |
@@ -61,7 +62,6 @@ _자동 생성 2027-01-01 07:02 KST · `python tools/data/agent_sync.py` · 기�
 | [#1137](https://github.com/uio412-source/my-website/pull/1137) | Pickle | data: 수집 2026-12-29 (하나 신규 1·갱신 1, BC 신규 1) | 2026-12-29 06:31 | 2파일 · data/inbox/card-events 2 | 머지 |
 | [#1139](https://github.com/uio412-source/my-website/pull/1139) | Pickle | data: 수집 2026-12-29 추가 (삼성 12/31 하루 캐시백 1건) | 2026-12-29 06:26 | 1파일 · data/inbox/card-events 1 | 머지 |
 | [#1140](https://github.com/uio412-source/my-website/pull/1140) | Pickle | data(savings): 케이뱅크 내맘대로 정기예금 12개월 3.81% 반영 (2026-12-29) | 2026-12-29 06:21 | 1파일 · savings/ 1 | 머지 |
-| [#1138](https://github.com/uio412-source/my-website/pull/1138) | Pickle | data(insights): 유튜브 새 영상 2편(이지은·위폴 12-28) 4줄 요약 동기화 | 2026-12-29 06:21 | 1파일 · data/ 1 | 머지 |
 
 _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
@@ -71,7 +71,8 @@ _(최근 25건만. 전체는 `data/agent-status.json`의 `recentPRs`.)_
 
 | 에이전트 | 영역 | 브랜치 | PR | 시작 | 지난 시간 | 메모 |
 |---|---|---|---|---|---|---|
-| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 696시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
+| Pickle | `전 영역(Mr. Cards 카드 상품 전수 검수·피킹률, 이벤트·호텔·여행 최신화, 미러 mr-sites)` | `ai/chatgpt/data-2027-01-02-pickle` | - | 2027-01-02 02:45 | 1시간 안 |  |
+| Grok | `paymorevent/data/picking-review.json(삼성 카드만)`, `docs/samsung-audit-2026-12-03.md`, `data/inbox/card-events/*-grok.json`, `data/inbox/card-terms/2026-12-03-*-grok.json` | `ai/grok/samsung-audit-2026-12-03 · ai/chatgpt/data-2026-12-03-grok` | - | 2026-12-03 07:30 | 715시간 ⚠ 확인 필요 | 평일 7시 점검·삼성카드 전수 대조 |
 
 _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것이면 `lock`을 비우고, 남의 것이면 그 에이전트 기록을 봅니다._
 
@@ -79,6 +80,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 
 | PR | 에이전트 | 브랜치 | 만든 시각 | 영역(파일) | 내용 |
 |---|---|---|---|---|---|
+| [#1163](https://github.com/uio412-source/my-website/pull/1163) | ChatGPT | `ai/chatgpt/pickle-collection-qual…` | 2027-01-01 21:51 | 9파일 · tools/data 4 · data/ 2 · docs/ 2 … | Mr.sites 정기 수집을 Pickle로 일원화하고 신규 행사 상세·조건 검사 |
 | [#1125](https://github.com/uio412-source/my-website/pull/1125) | ChatGPT | `ai/chatgpt/stocks-universe-1226` | 2026-12-26 20:54 | 10파일 · data/ 3 · docs/ 3 · assets/ 2 외 … | Mr. Stocks 관심종목에 미국 지수·SCHD 구성종목 571개 추가 |
 | [#1095](https://github.com/uio412-source/my-website/pull/1095) | 기타 | `claude/shinhan-event-dates-2026-1…` | 2026-12-22 13:29 | 1파일 · data/inbox/card-events 1 | 신한카드 이벤트 6건 기간 연장 반영 |
 | [#1074](https://github.com/uio412-source/my-website/pull/1074) | 기타 | `claude/event-ended-status-and-dis…` | 2026-12-19 13:21 | 6파일 · paymorevent/ 2 · .github/ 1 · doc… | fix: 종료일 지난 이벤트 상세 '종료' 표시 · 단종 시행일 공개본 재빌드 |
@@ -111,7 +113,7 @@ _6시간이 넘은 잠금은 이미 끝난 작업일 수 있습니다. 내 것�
 | ChatGPT | `data/agent-notes/chatgpt.json` | #1124 data(insights): 유튜브 새 영상 4줄 요약 갱신 | 2026-12-26 16:20 | 0건 |
 | ChatGPT Dot | **없음 — 만들어 주세요** | #1130 Stocks: enable watchlist charts f… | 2026-12-27 15:52 | 0건 |
 | Claude | `data/agent-notes/claude.json` | - | - | 40건 |
-| Pickle | `data/agent-notes/pickle.json` | #1161 chore(agent): 2027-01-01 전 영역 최신화… | 2027-01-01 06:54 | 36건 |
+| Pickle | `data/agent-notes/pickle.json` | #1162 chore(agent): 01-01 최종 3곳 대조 기록 —… | 2027-01-01 07:02 | 36건 |
 | Grok | `data/agent-notes/grok.json` | - | - | 50건 |
 | Wepoll-insight | **없음 — 만들어 주세요** | - | - | 0건 |
 | 기타 | **없음 — 만들어 주세요** | - | - | 0건 |
